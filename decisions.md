@@ -850,3 +850,11 @@ Based on `trip-page-research.md`. All built on every trip page.
   - the Ayurveda partner, a bird guide, German-speaking driver-guides
   - the hero video rights, the Kotiya name check, Google Maps terms for the live site
 - Note: the owner interview of 2026-11-22 says big decisions (such as prices) need all 3 partners. Dulan records the decisions here as an owner partner.
+
+## 2026-12-01: Start the real website (plan: `app/PLAN.md`)
+
+- Dulan (owner): build the public website first (with booking and a simple admin); the trip builder, driver app and full admin come later.
+- Dulan: payment by PayHere + bank transfer, in test mode until the company is registered. PayPal later.
+- Dulan: hosting on Vercel + a managed PostgreSQL.
+- Dulan: English first, with every page ready for German (`/en`, `/de`).
+- Dulan: simple admin pages; every price comes from the database.
