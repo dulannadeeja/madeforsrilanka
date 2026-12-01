@@ -25,5 +25,11 @@ PostgreSQL, through Drizzle. Tables are in `schema.ts`. The SQL that creates the
 | `npm run db:generate` | After a change to `schema.ts`: write a new migration |
 | `npm run db:migrate` | Create or update the tables |
 | `npm run db:seed` | Load the sample data from the mockup (`seed/mockup-data.json`). It replaces content, never bookings |
+| `npm run db:setup` | Create or update the tables, then load the samples only if there are no trips yet. **Runs on every Vercel build** (`vercel-build`); skipped when `DATABASE_URL` is not set |
 
 The tests (`seed.test.ts`) build the whole database in memory (PGlite), load the samples twice and check them. They need no database server.
+
+## Hosting
+
+- Neon PostgreSQL, through the Vercel Marketplace (free plan). Vercel sets `DATABASE_URL` for the project.
+- The site runs in Frankfurt (`vercel.json`), close to the database and to visitors in Europe.
