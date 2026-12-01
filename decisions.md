@@ -763,3 +763,15 @@ Based on `trip-page-research.md`. All built on every trip page.
 - Dulan: tickets stay included.
 - Dulan: visitors give their hotel names in "My booking" up to 14 days before arrival. The deposit can be paid first.
 - 2026-12-01 · Dulan: "Yes": built "I'll book my own hotels" as planned. Sample amounts: USD 25 a night for the driver-guide's stay, 15 km free, USD 0.50 a km beyond that; the owner sets the real ones. Distances in My booking are rough, worked out from the town, and the crew confirms each hotel.
+
+## 2026-12-01: Car + driver-guide by the day; our cars and driver-guides (plan: `website/hire-fleet-plan.md`)
+
+- Dulan: build only the parts worth it now: car + driver-guide by the day, and showing our cars and driver-guides. Not now: a map with pins and price per km. Airport transfers later, only as an extra.
+- Dulan: price = a day rate per vehicle with km included, plus extra km, plus the driver-guide's stay per night. Sample amounts until the owner sets them.
+- Dulan: a 10-hour day, at most about 6 h of driving, no driving after 8 pm except to the airport. An extra-hour fee if it is safe. The planner warns about long days.
+- Dulan: expressway tolls are included, as their own line.
+- Dulan: the route = a stop for each night from our place list, with day-out days. Drive times and warnings are shown.
+- Dulan: visitors book their own hotels (the own-hotels rules). Tickets are optional, added with + on each day.
+- Dulan: 1 day is paid in full, with free cancellation until 24 h. 2+ days: 30% deposit and the trip rules. A 30-day maximum is proposed and still open.
+- Dulan: a car hire page with no menu change. "Our crew" grows to show driver-guides and cars, with its own section lower on the home page. Menu rows may be added if needed.
+- Dulan: cards show real photos and facts, and never a car model name. Driver-guides only with their written OK. Visitors can ask for a driver-guide; it is not guaranteed.
