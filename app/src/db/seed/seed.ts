@@ -1,0 +1,122 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- this file only reads the untyped mockup export once, to load samples */
+/**
+ * Loads the mockup data (website/fresh-short.html, exported to mockup-data.json) as labelled samples.
+ * Safe to run again: it clears the content tables first (never guests, bookings or payments).
+ */
+import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
+import * as t from "../schema";
+import { PRICE_SETTINGS } from "../price-keys";
+import data from "./mockup-data.json";
+
+type Db = PgDatabase<PgQueryResultHKT, any>;
+type Day = [string, string, string, "Easy" | "Moderate" | "Hard", string[], string[]];
+const D = data as any;
+
+const MOST_LOVED = ["the-classic", "full-island", "deep-dive", "family-island", "grand-island"];
+
+export async function seed(db: Db) {
+  await db.transaction(async (tx) => {
+    for (const table of [t.tripDays, t.tripRoutes, t.tripGroups, t.trips, t.experienceOptions, t.experiences, t.hotels,
+      t.roadLegs, t.places, t.seasonTypes, t.monthNotes, t.priceSettings, t.vehicles, t.driverGuides]) {
+      await tx.delete(table);
+    }
+
+    // Places: place pages (PLC), route stops (PNAME + PLL) and towns for the own-hotel check (OWNTOWN)
+    const coords = (id: string): [number, number] | null => D.PLL[id] ?? D.PLLX[id] ?? null;
+    const rows: (typeof t.places.$inferInsert)[] = [];
+    for (const [id, p] of Object.entries<any>(D.PLC)) {
+      const c = coords(p.p ?? id);
+      rows.push({ id, name: p.n, parentId: p.p ?? null, area: p.a ?? null, lat: c?.[0] ?? null, lng: c?.[1] ?? null,
+        what: p.what, more: p.more, bestTimeOfDay: p.tod, bestMonths: p.mo, howLong: p.dur, howHard: p.eff,
+        templeDress: !!p.wear, images: p.imgs ?? [], isPage: true });
+    }
+    for (const [id, name] of Object.entries<string>(D.PNAME)) {
+      if (D.PLC[id]) continue;
+      const c = coords(id);
+      rows.push({ id, name, lat: c?.[0] ?? null, lng: c?.[1] ?? null, images: D.PIMG[id] ? [D.PIMG[id]] : [] });
+    }
+    for (const [id, v] of Object.entries<any>(D.OWNTOWN)) {
+      if (rows.some((r) => r.id === id)) continue;
+      rows.push({ id, name: v[0], lat: v[1], lng: v[2] });
+    }
+    await tx.insert(t.places).values(rows);
+
+    // Road legs: km and minutes (LEGS), towns passed (PASS), tolls (HTOLL). One row per sorted pair.
+    const legs = new Map<string, typeof t.roadLegs.$inferInsert>();
+    const leg = (x: string, y: string) => {
+      const [a, b] = [x, y].sort();
+      const k = a + "|" + b;
+      if (!legs.has(k)) legs.set(k, { a, b });
+      return legs.get(k)!;
+    };
+    for (const [k, v] of Object.entries<any>(D.LEGS)) { const [a, b] = k.split("|"); Object.assign(leg(a, b), { km: v[0], minutes: v[1] }); }
+    for (const [k, v] of Object.entries<string>(D.PASS)) { const [a, b] = k.split("|"); leg(a, b).passBy = v; }
+    for (const [a, b, usd] of D.HTOLL as [string, string, number][]) leg(a, b).tollUsd = usd;
+    await tx.insert(t.roadLegs).values([...legs.values()]);
+
+    // Things to do
+    await tx.insert(t.experiences).values(D.EXP.map((x: any) => ({
+      id: x.id, name: x.n, placeLabel: x.pl, region: x.rg, timeText: x.t, fromPriceUsd: x.p, bestMonths: x.mo,
+      effort: x.e, goodWithKids: !!x.k, feelings: x.f ?? [], image: x.img, isDayTrip: !!x.day,
+      easierChoice: D.TALT[x.id] ?? null, details: D.EXD[x.id] ?? null,
+      placeId: Object.entries<any>(D.PLC).find(([, p]) => p.p && p.x?.length === 1 && p.x[0] === x.id)?.[0] ?? null,
+    })));
+    const opts: (typeof t.experienceOptions.$inferInsert)[] = [];
+    for (const [id, list] of Object.entries<any>(D.XOPT)) (list as any[]).forEach((o, i) =>
+      opts.push({ experienceId: id, position: i, name: o[0], detail: o[1], priceFor2Usd: o[2], extraPersonUsd: o[3] }));
+    await tx.insert(t.experienceOptions).values(opts);
+
+    // Seasons
+    await tx.insert(t.seasonTypes).values(Object.entries<any>(D.FT).map(([code, f]) => ({
+      code, greatMonths: f[0], okMonths: f[1], okNote: f[2]?.ok ?? null, badNote: f[2]?.bad ?? null })));
+    await tx.insert(t.monthNotes).values(Object.entries<string>(D.HOLI).map(([m, note]) => ({ month: +m, note })));
+
+    // Trips
+    const themesOf = (slug: string) => Object.entries<string[]>(D.TTHEME).filter(([, l]) => l.includes(slug)).map(([k]) => k);
+    await tx.insert(t.trips).values(D.TRIPS.map((x: any) => ({
+      slug: x.slug, name: D.TNAME[x.slug]?.[0] ?? x.name, plainLine: D.TNAME[x.slug]?.[1] ?? x.sub ?? null, oldName: x.name,
+      nights: x.n, image: x.img, pickThisIf: D.TWHY[x.slug] ?? null, lead: x.lead ?? null, bestFor: x.best ?? null,
+      seasonType: D.TFT[x.slug] ?? null, bestMonthsText: D.TBEST[x.slug] ?? null, startStops: x.stops ?? [],
+      whoFor: D.TG[x.slug] ?? [], themes: themesOf(x.slug), isPick: !!x.pick, isHidden: !!x.hide, redirectTo: x.to ?? null,
+      listOnlyUnderTheme: x.india ? "faith" : null, treatmentLabel: x.tx?.[0] ?? null, treatmentPerPersonUsd: x.tx?.[1] ?? null,
+    })));
+
+    // Routes and days (The Classic is built from its stops; trips with two routes keep both)
+    const routes: (typeof t.tripRoutes.$inferInsert)[] = [];
+    const days: (typeof t.tripDays.$inferInsert)[] = [];
+    const addDays = (slug: string, variant: string, list: Day[]) => list.forEach((d, i) => days.push({
+      tripSlug: slug, variant, position: i, dayLabel: d[0], placeText: d[1], title: d[2], effort: d[3], included: d[4] ?? [], addOns: d[5] ?? [] }));
+    for (const x of D.TRIPS) {
+      if (x.slug === "the-classic") {
+        routes.push({ tripSlug: x.slug, variant: "main", placeIds: D.CLASSIC });
+        D.STOPS.forEach((s: any, i: number) => days.push({ tripSlug: x.slug, variant: "main", position: i, dayLabel: s.d,
+          placeText: s.n, title: s.t, effort: s.e, included: D.CINC[i] ?? [], addOns: D.CADDS[i] ?? [], note: s.w }));
+      } else if (x.alt) {
+        for (const [variant, a] of Object.entries<any>(x.alt)) { routes.push({ tripSlug: x.slug, variant, label: a.label, placeIds: a.r }); addDays(x.slug, variant, a.d); }
+      } else {
+        if (D.TROUTE[x.slug]) routes.push({ tripSlug: x.slug, variant: "main", placeIds: D.TROUTE[x.slug] });
+        if (D.TDAYS[x.slug]) addDays(x.slug, "main", D.TDAYS[x.slug]);
+      }
+    }
+    await tx.insert(t.tripRoutes).values(routes);
+    await tx.insert(t.tripDays).values(days);
+    await tx.insert(t.tripGroups).values([
+      { name: "Most loved", position: 0, tripSlugs: MOST_LOVED, isMostLoved: true },
+      ...D.TGRP.map((g: [string, string[]], i: number) => ({ name: g[0], position: i + 1, tripSlugs: g[1] })),
+    ]);
+
+    // Hotels: 3 example hotels per stop (Simple, Boutique, Luxury)
+    const levels = ["Simple", "Boutique", "Luxury"] as const;
+    await tx.insert(t.hotels).values(Object.entries<string[]>(D.HOT).flatMap(([placeId, names]) =>
+      names.map((name, i) => ({ placeId, level: levels[i], name, isPartnerGuesthouse: /partner/i.test(name) }))));
+
+    // Prices, vehicles, driver-guides
+    await tx.insert(t.priceSettings).values(PRICE_SETTINGS);
+    await tx.insert(t.vehicles).values([
+      ...Object.entries<any>(D.HV).map(([id, v]) => ({ id, name: v.n, seats: v.seats, bigBags: v.bags, image: v.img, dayRateUsd: v.rate, extraKmUsd: v.km, line: v.line })),
+      ...D.CARS.filter((c: string[]) => !D.HV[c[0]]).map((c: string[]) => ({ id: c[0], name: c[1], seats: +c[2], bigBags: +c[3], image: c[4], onRequest: true })),
+    ]);
+    await tx.insert(t.driverGuides).values(D.GUIDES.map((g: string[]) => ({
+      firstName: g[0], languages: g[1], yearsWithGuests: +g[2], homeArea: g[3], line: g[4] })));
+  });
+}

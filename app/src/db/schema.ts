@@ -1,0 +1,272 @@
+/**
+ * MadeForSriLanka database (phase 1). Plan: app/PLAN.md step 2.
+ * Rules: decisions.md, website/product-truth.md.
+ * - Money is whole US dollars (integer columns ending in `_usd`).
+ * - `is_sample = true` marks data that is a sample until the owner gives real values.
+ */
+import { relations } from "drizzle-orm";
+import {
+  boolean, doublePrecision, integer, jsonb, pgEnum, pgTable, primaryKey, serial, smallint, text, timestamp, uniqueIndex,
+} from "drizzle-orm/pg-core";
+
+export const effortEnum = pgEnum("effort", ["Easy", "Moderate", "Hard"]);
+export const hotelLevelEnum = pgEnum("hotel_level", ["Simple", "Boutique", "Luxury"]);
+
+/* ---------- Places and the road between them ---------- */
+
+/** Main stops (no parent) and famous sights (parent = the stop they are in). Ids are the URL slugs. */
+export const places = pgTable("places", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  parentId: text("parent_id"),
+  area: text("area"),
+  lat: doublePrecision("lat"),
+  lng: doublePrecision("lng"),
+  what: text("what"),
+  more: text("more"),
+  bestTimeOfDay: text("best_time_of_day"),
+  bestMonths: text("best_months"),
+  howLong: text("how_long"),
+  howHard: text("how_hard"),
+  templeDress: boolean("temple_dress").notNull().default(false),
+  images: text("images").array().notNull().default([]),
+  isPage: boolean("is_page").notNull().default(false), // has a public place page
+  isSample: boolean("is_sample").notNull().default(true),
+});
+
+/** Road legs between two stops: km, minutes, towns you pass, expressway toll. Stored once per pair (a < b). */
+export const roadLegs = pgTable("road_legs", {
+  a: text("a").notNull(),
+  b: text("b").notNull(),
+  km: integer("km"),
+  minutes: integer("minutes"),
+  passBy: text("pass_by"),
+  tollUsd: integer("toll_usd").notNull().default(0),
+  isSample: boolean("is_sample").notNull().default(true),
+}, (t) => [primaryKey({ columns: [t.a, t.b] })]);
+
+/* ---------- Things to do ---------- */
+
+export const experiences = pgTable("experiences", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  placeLabel: text("place_label").notNull(),
+  placeId: text("place_id"),
+  region: text("region"),
+  timeText: text("time_text"),
+  fromPriceUsd: integer("from_price_usd"),
+  bestMonths: text("best_months"),
+  effort: effortEnum("effort"),
+  goodWithKids: boolean("good_with_kids").notNull().default(false),
+  feelings: text("feelings").array().notNull().default([]),
+  image: text("image"),
+  isDayTrip: boolean("is_day_trip").notNull().default(false),
+  easierChoice: text("easier_choice"), // shown on a hard day when "Easy walking" is ticked
+  details: jsonb("details"), // highlights, included, not included, timeline, bring, access, age, tip…
+  isSample: boolean("is_sample").notNull().default(true),
+});
+
+/** Price options for an experience: base price for 2 people + price for each extra person. */
+export const experienceOptions = pgTable("experience_options", {
+  id: serial("id").primaryKey(),
+  experienceId: text("experience_id").notNull().references(() => experiences.id, { onDelete: "cascade" }),
+  position: smallint("position").notNull(),
+  name: text("name").notNull(),
+  detail: text("detail"),
+  priceFor2Usd: integer("price_for_2_usd").notNull(),
+  extraPersonUsd: integer("extra_person_usd").notNull(),
+  isSample: boolean("is_sample").notNull().default(true),
+});
+
+/* ---------- Seasons ---------- */
+
+/** Season types (W = Dec–Apr winter, S = Jun–Sep east coast…): which months are great / OK, and why. Months 0–11. */
+export const seasonTypes = pgTable("season_types", {
+  code: text("code").primaryKey(),
+  greatMonths: smallint("great_months").array().notNull(),
+  okMonths: smallint("ok_months").array().notNull(),
+  okNote: text("ok_note"),
+  badNote: text("bad_note"),
+});
+
+export const monthNotes = pgTable("month_notes", {
+  month: smallint("month").primaryKey(), // 0–11
+  note: text("note").notNull(),
+});
+
+/* ---------- Trips ---------- */
+
+export const trips = pgTable("trips", {
+  slug: text("slug").primaryKey(),
+  name: text("name").notNull(), // feeling name, e.g. "First Love"
+  plainLine: text("plain_line"), // e.g. "Sigiriya, Kandy, the Ella train, Yala, Galle"
+  oldName: text("old_name"),
+  nights: smallint("nights").notNull(),
+  image: text("image"),
+  pickThisIf: text("pick_this_if"),
+  lead: text("lead"),
+  bestFor: text("best_for"),
+  seasonType: text("season_type").references(() => seasonTypes.code),
+  bestMonthsText: text("best_months_text"),
+  startStops: text("start_stops").array().notNull().default([]),
+  whoFor: text("who_for").array().notNull().default([]), // couples, families, friends, solo, slow
+  themes: text("themes").array().notNull().default([]), // wild, green, faith, well
+  isPick: boolean("is_pick").notNull().default(false),
+  isHidden: boolean("is_hidden").notNull().default(false),
+  redirectTo: text("redirect_to"), // hidden trips open this trip instead
+  listOnlyUnderTheme: text("list_only_under_theme"), // e.g. a trip shown only under "faith"
+  treatmentLabel: text("treatment_label"), // e.g. "Ayurveda treatments, 10 days"
+  treatmentPerPersonUsd: integer("treatment_per_person_usd"),
+  isSample: boolean("is_sample").notNull().default(true),
+});
+
+/** A trip may have more than one route (e.g. winter / summer). `variant` "main" is the default. */
+export const tripRoutes = pgTable("trip_routes", {
+  tripSlug: text("trip_slug").notNull().references(() => trips.slug, { onDelete: "cascade" }),
+  variant: text("variant").notNull().default("main"),
+  label: text("label"),
+  placeIds: text("place_ids").array().notNull(),
+}, (t) => [primaryKey({ columns: [t.tripSlug, t.variant] })]);
+
+export const tripDays = pgTable("trip_days", {
+  id: serial("id").primaryKey(),
+  tripSlug: text("trip_slug").notNull().references(() => trips.slug, { onDelete: "cascade" }),
+  variant: text("variant").notNull().default("main"),
+  position: smallint("position").notNull(),
+  dayLabel: text("day_label").notNull(), // "Day 1", "Day 4–5"
+  placeText: text("place_text").notNull(), // "Airport to Sigiriya"
+  title: text("title").notNull(),
+  effort: effortEnum("effort").notNull().default("Easy"),
+  included: text("included").array().notNull().default([]), // experience ids with tickets included
+  addOns: text("add_ons").array().notNull().default([]), // experience ids that can be added
+  note: text("note"),
+  isSample: boolean("is_sample").notNull().default(true),
+}, (t) => [uniqueIndex("trip_day_pos").on(t.tripSlug, t.variant, t.position)]);
+
+export const tripGroups = pgTable("trip_groups", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  position: smallint("position").notNull(),
+  tripSlugs: text("trip_slugs").array().notNull(),
+  isMostLoved: boolean("is_most_loved").notNull().default(false),
+});
+
+/* ---------- Hotels and prices ---------- */
+
+export const hotels = pgTable("hotels", {
+  id: serial("id").primaryKey(),
+  placeId: text("place_id").notNull(),
+  level: hotelLevelEnum("level").notNull(),
+  name: text("name").notNull(),
+  isPartnerGuesthouse: boolean("is_partner_guesthouse").notNull().default(false),
+  images: text("images").array().notNull().default([]),
+  isSample: boolean("is_sample").notNull().default(true),
+}, (t) => [uniqueIndex("hotel_place_level").on(t.placeId, t.level)]);
+
+/**
+ * Price settings in one place, edited in the admin. Keys are listed in `src/db/price-keys.ts`.
+ * Example: "hotel.Simple.per_room_night" = 70, "car.per_7_nights.up_to_2" = 780.
+ */
+export const priceSettings = pgTable("price_settings", {
+  key: text("key").primaryKey(),
+  valueUsd: doublePrecision("value_usd").notNull(),
+  label: text("label").notNull(),
+  isSample: boolean("is_sample").notNull().default(true),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Vehicles for hire by the day (car, van, large van, 4×4). Never a model name. */
+export const vehicles = pgTable("vehicles", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  seats: smallint("seats").notNull(),
+  bigBags: smallint("big_bags").notNull(),
+  image: text("image"),
+  dayRateUsd: integer("day_rate_usd"),
+  extraKmUsd: doublePrecision("extra_km_usd"),
+  line: text("line"),
+  onRequest: boolean("on_request").notNull().default(false),
+  isSample: boolean("is_sample").notNull().default(true),
+});
+
+/** Driver-guides shown on Our crew. Public only with their written OK. */
+export const driverGuides = pgTable("driver_guides", {
+  id: serial("id").primaryKey(),
+  firstName: text("first_name").notNull(),
+  languages: text("languages").notNull(),
+  yearsWithGuests: smallint("years_with_guests"),
+  homeArea: text("home_area"),
+  line: text("line"),
+  photo: text("photo"),
+  writtenOk: boolean("written_ok").notNull().default(false),
+  isSample: boolean("is_sample").notNull().default(true),
+});
+
+/* ---------- Guests, bookings, payments ---------- */
+
+export const bookingKindEnum = pgEnum("booking_kind", ["trip", "day_trip", "car_hire"]);
+export const bookingStatusEnum = pgEnum("booking_status", ["pending_payment", "deposit_paid", "paid", "cancelled"]);
+export const paymentMethodEnum = pgEnum("payment_method", ["payhere", "bank_transfer"]);
+export const paymentStatusEnum = pgEnum("payment_status", ["pending", "paid", "failed", "refunded"]);
+
+export const guests = pgTable("guests", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email"),
+  whatsapp: text("whatsapp"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const bookings = pgTable("bookings", {
+  id: serial("id").primaryKey(),
+  ref: text("ref").notNull().unique(), // e.g. MFSL-T0427
+  kind: bookingKindEnum("kind").notNull(),
+  guestId: integer("guest_id").notNull().references(() => guests.id),
+  tripSlug: text("trip_slug"),
+  arrivalDate: text("arrival_date"), // YYYY-MM-DD
+  plan: jsonb("plan").notNull(), // the exact choices (people, children's ages, nights, hotels, extras…)
+  priceLines: jsonb("price_lines").notNull(), // the lines shown at booking, as agreed
+  totalUsd: integer("total_usd").notNull(),
+  dueNowUsd: integer("due_now_usd").notNull(),
+  ownHotels: boolean("own_hotels").notNull().default(false),
+  driverGuideWish: text("driver_guide_wish"),
+  termsVersion: text("terms_version"),
+  status: bookingStatusEnum("status").notNull().default("pending_payment"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Visitor's own hotels, one row per stop (own-hotels rule: within ~15 km, else extra km). */
+export const bookingOwnHotels = pgTable("booking_own_hotels", {
+  id: serial("id").primaryKey(),
+  bookingId: integer("booking_id").notNull().references(() => bookings.id, { onDelete: "cascade" }),
+  stopPlaceId: text("stop_place_id").notNull(),
+  nights: smallint("nights").notNull(),
+  hotelName: text("hotel_name"),
+  town: text("town"),
+  distanceKm: integer("distance_km"),
+  extraUsd: integer("extra_usd"),
+  confirmed: boolean("confirmed").notNull().default(false),
+});
+
+export const payments = pgTable("payments", {
+  id: serial("id").primaryKey(),
+  bookingId: integer("booking_id").notNull().references(() => bookings.id),
+  method: paymentMethodEnum("method").notNull(),
+  amountUsd: integer("amount_usd").notNull(),
+  status: paymentStatusEnum("status").notNull().default("pending"),
+  providerRef: text("provider_ref"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/* ---------- Relations ---------- */
+
+export const tripsRelations = relations(trips, ({ many }) => ({ days: many(tripDays), routes: many(tripRoutes) }));
+export const tripDaysRelations = relations(tripDays, ({ one }) => ({ trip: one(trips, { fields: [tripDays.tripSlug], references: [trips.slug] }) }));
+export const tripRoutesRelations = relations(tripRoutes, ({ one }) => ({ trip: one(trips, { fields: [tripRoutes.tripSlug], references: [trips.slug] }) }));
+export const experiencesRelations = relations(experiences, ({ many }) => ({ options: many(experienceOptions) }));
+export const experienceOptionsRelations = relations(experienceOptions, ({ one }) => ({ experience: one(experiences, { fields: [experienceOptions.experienceId], references: [experiences.id] }) }));
+export const bookingsRelations = relations(bookings, ({ one, many }) => ({
+  guest: one(guests, { fields: [bookings.guestId], references: [guests.id] }),
+  payments: many(payments),
+  ownHotels: many(bookingOwnHotels),
+}));

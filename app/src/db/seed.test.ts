@@ -1,0 +1,63 @@
+import { describe, expect, it, beforeAll } from "vitest";
+import { PGlite } from "@electric-sql/pglite";
+import { drizzle } from "drizzle-orm/pglite";
+import { migrate } from "drizzle-orm/pglite/migrator";
+import { eq } from "drizzle-orm";
+import * as t from "./schema";
+import { seed } from "./seed/seed";
+
+const db = drizzle(new PGlite(), { schema: t });
+
+beforeAll(async () => {
+  await migrate(db, { migrationsFolder: "src/db/migrations" });
+  await seed(db);
+  await seed(db); // running twice must be safe
+}, 60_000);
+
+describe("database + sample data", () => {
+  it("has the 23 listed trips, 7 hidden ones and the right names", async () => {
+    const all = await db.select().from(t.trips);
+    expect(all.filter((x) => !x.isHidden).length).toBe(23);
+    expect(all.filter((x) => x.isHidden).length).toBe(7);
+    const fl = all.find((x) => x.slug === "the-classic")!;
+    expect(fl.name).toBe("First Love");
+    expect(fl.nights).toBe(7);
+    expect(all.find((x) => x.slug === "island-to-island")!.isHidden).toBe(true); // no Maldives packages
+  });
+
+  it("has day plans for every listed trip, and both routes for the two-route trip", async () => {
+    const days = await db.select().from(t.tripDays);
+    const trips = await db.select().from(t.trips).where(eq(t.trips.isHidden, false));
+    for (const tr of trips) expect(days.some((d) => d.tripSlug === tr.slug), tr.slug).toBe(true);
+    const surf = await db.select().from(t.tripRoutes).where(eq(t.tripRoutes.tripSlug, "surf-chill"));
+    expect(surf.map((r) => r.variant).sort()).toEqual(["s", "w"]);
+  });
+
+  it("has 22 place pages (12 stops + 10 sights) and towns for the own-hotel check", async () => {
+    const pl = await db.select().from(t.places);
+    const pages = pl.filter((p) => p.isPage);
+    expect(pages.length).toBe(22);
+    expect(pages.filter((p) => !p.parentId).length).toBe(12);
+    expect(pl.find((p) => p.id === "nine-arches")!.parentId).toBe("ella");
+    expect(pl.find((p) => p.id === "tangalle")?.lat).toBeTypeOf("number");
+  });
+
+  it("has 3 hotel levels per stop, 18 things to do, prices and vehicles, all marked as samples", async () => {
+    const h = await db.select().from(t.hotels);
+    expect(h.filter((x) => x.placeId === "kandy").map((x) => x.level).sort()).toEqual(["Boutique", "Luxury", "Simple"]);
+    expect((await db.select().from(t.experiences)).length).toBe(18);
+    const ps = await db.select().from(t.priceSettings);
+    expect(ps.find((p) => p.key === "driver.stay_per_night")!.valueUsd).toBe(25);
+    expect(ps.every((p) => p.isSample)).toBe(true);
+    const v = await db.select().from(t.vehicles);
+    expect(v.map((x) => x.id).sort()).toEqual(["car", "large", "van", "x4"]);
+    expect(v.every((x) => !/prius|kdh|ranger|raptor/i.test(x.name))).toBe(true); // never name car models
+  });
+
+  it("has road legs with pass-by towns and tolls", async () => {
+    const legs = await db.select().from(t.roadLegs);
+    const ag = legs.find((l) => l.a === "airport" && l.b === "galle");
+    expect(ag?.tollUsd).toBe(8);
+    expect(legs.find((l) => l.a === "airport" && l.b === "sigiriya")?.passBy).toBe("Kurunegala, Dambulla");
+  });
+});

@@ -1,0 +1,22 @@
+/** Every price setting the site uses. Values are samples until the owner sets real ones in the admin. */
+export const PRICE_SETTINGS: { key: string; valueUsd: number; label: string }[] = [
+  { key: "car.per_7_nights.up_to_2", valueUsd: 780, label: "Car + driver-guide, per 7 nights, up to 2 guests" },
+  { key: "car.per_7_nights.up_to_6", valueUsd: 1080, label: "Van + driver-guide, per 7 nights, 3–6 guests" },
+  { key: "car.per_7_nights.more", valueUsd: 1380, label: "Large van + driver-guide, per 7 nights, 7+ guests" },
+  { key: "car.upgrade_4x4", valueUsd: 520, label: "4×4 upgrade for 1–2 guests, per trip" },
+  { key: "hotel.Simple.per_room_night", valueUsd: 70, label: "Simple hotel, per room per night" },
+  { key: "hotel.Boutique.per_room_night", valueUsd: 130, label: "Boutique hotel, per room per night" },
+  { key: "hotel.Luxury.per_room_night", valueUsd: 260, label: "Luxury hotel, per room per night" },
+  { key: "tickets.adult_per_trip", valueUsd: 110, label: "Tickets and site guides, per adult (12+), per trip" },
+  { key: "tickets.child_2_11_per_trip", valueUsd: 55, label: "Tickets and site guides, per child aged 2–11, per trip" },
+  { key: "extra.honeymoon_surprise", valueUsd: 60, label: "Honeymoon surprise (cake and room flowers)" },
+  { key: "extra.ayurveda_per_person_day", valueUsd: 60, label: "Ayurveda add-on, per person per day (3 days)" },
+  { key: "driver.stay_per_night", valueUsd: 25, label: "Driver-guide's room and meals, per night (own hotels, car hire)" },
+  { key: "own_hotels.free_km", valueUsd: 15, label: "Own hotel within this many km of the stop: no change" },
+  { key: "own_hotels.extra_per_km", valueUsd: 0.5, label: "Own hotel further away: per extra km driven" },
+  { key: "hire.km_included_per_day", valueUsd: 150, label: "Car hire: km included per day" },
+  { key: "hire.extra_hour", valueUsd: 8, label: "Car hire: extra hour (only when safe)" },
+  { key: "hire.day_out_km", valueUsd: 60, label: "Car hire: km counted for a day out from the same base" },
+  { key: "hire.max_days", valueUsd: 30, label: "Car hire: longest hire in days" },
+  { key: "booking.deposit_percent", valueUsd: 30, label: "Deposit to book a trip (%)" },
+];
