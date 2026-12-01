@@ -1,0 +1,185 @@
+{
+ "who": [
+  {
+   "key": "friends",
+   "title": "Friends",
+   "sub": "Adventure and fun",
+   "say": "Friends? Yes! 4×4 waterfalls, a rock to climb, beach nights.",
+   "why": "Includes the hidden falls. Add a 4×4 day and beach nights.",
+   "cta": "Plan a friends trip",
+   "trip": "deep-dive",
+   "moments": [
+    {
+     "title": "Find hidden waterfalls by 4×4",
+     "place": "Around Elpitiya"
+    },
+    {
+     "title": "Climb the palace on a rock",
+     "place": "Sigiriya"
+    },
+    {
+     "title": "Dance at a beach party, ride home safe",
+     "place": "Unawatuna or Mirissa"
+    }
+   ]
+  },
+  {
+   "key": "couples",
+   "title": "Couples",
+   "sub": "Romance and sunsets",
+   "say": "In love? Yes! Sunsets, dinner on the sand, misty mornings.",
+   "why": "The big highlights for two. Add 2 beach nights at the end.",
+   "cta": "Plan a trip for two",
+   "trip": "the-classic",
+   "moments": [
+    {
+     "title": "Sunset on the Galle Fort walls",
+     "place": "Galle"
+    },
+    {
+     "title": "A table on the sand for two",
+     "place": "South coast"
+    },
+    {
+     "title": "Wake up above the clouds",
+     "place": "Hill country"
+    }
+   ]
+  },
+  {
+   "key": "families",
+   "title": "Families",
+   "sub": "Nature, wildlife, culture",
+   "say": "With kids? Yes! Leopards, elephants and a train through tea hills.",
+   "why": "Elephants, a jeep safari, the train and turtles. Short drives.",
+   "cta": "Plan a family trip",
+   "trip": "family-island",
+   "moments": [
+    {
+     "title": "Spot a leopard at sunrise",
+     "place": "Yala National Park"
+    },
+    {
+     "title": "Watch a hundred elephants gather",
+     "place": "Minneriya, Jul–Oct"
+    },
+    {
+     "title": "Ride the train through tea hills",
+     "place": "Kandy to Ella"
+    }
+   ]
+  },
+  {
+   "key": "slow",
+   "title": "Slow and easy",
+   "sub": "Culture at a gentle pace",
+   "say": "No rush? Yes! Temples, old cities and tea country, slowly.",
+   "why": "Old capitals, cave temples and tea country, with gentle walks.",
+   "cta": "Plan a slow trip",
+   "trip": "tea-hills-trains",
+   "moments": [
+    {
+     "title": "Cook rice and curry with a family",
+     "place": "Elpitiya"
+    },
+    {
+     "title": "Ride the train through tea hills",
+     "place": "Kandy to Ella"
+    },
+    {
+     "title": "Wake up above the clouds",
+     "place": "Hill country"
+    }
+   ]
+  },
+  {
+   "key": "solo",
+   "title": "Solo",
+   "sub": "Your own pace",
+   "say": "Solo? Yes! Your own pace, a local at the wheel.",
+   "why": "",
+   "cta": "Plan a solo trip",
+   "trip": "the-classic",
+   "moments": [
+    {
+     "title": "Climb the palace on a rock",
+     "place": "Sigiriya"
+    },
+    {
+     "title": "Cook rice and curry with a family",
+     "place": "Elpitiya"
+    },
+    {
+     "title": "Ride the train through tea hills",
+     "place": "Kandy to Ella"
+    }
+   ]
+  }
+ ],
+ "dream": [
+  {
+   "key": "wild",
+   "title": "Wild",
+   "line": "Leopards at sunrise",
+   "image": "yala-main",
+   "moment": "Spot a leopard at sunrise",
+   "place": "Yala"
+  },
+  {
+   "key": "calm",
+   "title": "Calm",
+   "line": "Tea hills and quiet",
+   "image": "hero_tea_estate",
+   "moment": "Wake up above the clouds",
+   "place": "Hill country"
+  },
+  {
+   "key": "rom",
+   "title": "Romantic",
+   "line": "Sunsets for two",
+   "image": "galle-main",
+   "moment": "Sunset on the fort walls",
+   "place": "Galle"
+  },
+  {
+   "key": "adv",
+   "title": "Adventurous",
+   "line": "Mud, falls, 4×4",
+   "image": "suv",
+   "moment": "Find hidden waterfalls",
+   "place": "Around Elpitiya"
+  },
+  {
+   "key": "beach",
+   "title": "Beach",
+   "line": "Whales and warm sea",
+   "image": "mirissa-main",
+   "moment": "Meet a blue whale at dawn",
+   "place": "Mirissa"
+  },
+  {
+   "key": "hist",
+   "title": "History",
+   "line": "Kings, rocks, ruins",
+   "image": "sigiriya-main",
+   "moment": "Climb the palace on a rock",
+   "place": "Sigiriya"
+  },
+  {
+   "key": "loc",
+   "title": "Real local",
+   "line": "Lunch with a family",
+   "image": "kandy-main",
+   "moment": "Cook rice and curry with a family",
+   "place": "Elpitiya"
+  },
+  {
+   "key": "soc",
+   "title": "Nights out",
+   "line": "Beach parties, safe rides",
+   "image": "beach-sunset",
+   "moment": "Dance at a beach party",
+   "place": "Unawatuna"
+  }
+ ]
+}
