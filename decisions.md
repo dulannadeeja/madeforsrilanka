@@ -747,3 +747,9 @@ Based on `trip-page-research.md`. All built on every trip page.
   - Each day shows numbered stops (start → each place or activity → night) and a meals line.
   - The map is a small preview + "View map", which opens a full-screen map with day tabs, "DAY n" pins and swipe cards.
   - "See details" on a stop opens a pop-up sheet, with a link to the place page.
+- 2026-12-01 · Dulan: "Yes" to the plan. Built:
+  - folding days (Day 1 open, 3 rows, then "See N more days")
+  - numbered stops in each day (start → activities, with ticket included or add-on price → night with the hotel), plus a meals line
+  - a map preview + "View map", which opens a full-screen map with day tabs, "DAY n · place" pins and swipe cards
+  - a "See details" sheet with a link to the place page
+  - Stop times are general (from the place and activity data).

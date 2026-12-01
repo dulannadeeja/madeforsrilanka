@@ -1870,6 +1870,43 @@ body:has(#layer .sheet) .cmpbar{display:none}
 @media print{#detx,#lbx,.tdet,.pg-c{display:none!important}.pkgrid .tinc,.pkgrid .tgood,.pkgrid .tfitbox,.pkgrid .tguide{display:grid!important}.tl-more{display:block}}
 .pl-hide{display:none}@media (max-width:560px){.pl-f{grid-template-columns:1fr 1fr}.pl-f li{padding:10px}}
 @media (max-width:440px){.bar.pk .bb-l{display:none}.bar.pk .bb-s{display:inline}}
+
+/* folding days, stops, full-screen map, stop sheet */
+.mprev{position:relative}.mprev .rm{height:240px;min-height:0}.fm-open{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;display:inline-flex;gap:8px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}.fm-open svg{width:18px;height:18px}
+details.dy{display:block;padding:0;border-bottom:1px solid var(--line)}
+.dy>summary{list-style:none;display:grid;grid-template-columns:30px 1fr auto 22px;gap:10px;align-items:center;padding:16px 0;cursor:pointer;min-height:56px}.dy>summary::-webkit-details-marker{display:none}
+.dy-hn{display:grid;justify-items:center}.dy-sm{width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.dy-ht{display:grid;gap:2px;min-width:0}.dy-ht b{font-size:16.5px;font-weight:600}.dy-ht small{font-size:13.5px;color:var(--mute,#666)}
+.dy-c{width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px;transition:transform .2s}.dy[open] .dy-c{transform:rotate(-135deg);margin-top:4px}
+.dy-b{padding:0 0 18px 40px;display:grid;gap:10px}
+.dy-s{list-style:none;margin:0;padding:0;display:grid;gap:0}.dy-s>li{display:grid;grid-template-columns:28px 1fr;gap:12px;position:relative;padding-bottom:16px}
+.dy-s>li:not(:last-child)::before{content:"";position:absolute;left:13px;top:28px;bottom:0;border-left:2px dotted var(--line)}
+.dy-n{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 13px var(--f)}.dy-moon{font-size:14px}
+.dy-s>li>div{display:grid;gap:4px;min-width:0}.dy-s b{font-weight:600}.dy-s small{display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:13.5px;color:var(--mute,#666)}.dy-s small svg{width:14px;height:14px}
+.dy-sd{justify-self:start;display:inline-flex;align-items:center;gap:2px;font-weight:600;min-height:36px}.dy-sd svg{width:14px;height:14px}
+.dy-s .dadd-b{justify-self:start}
+.dy-m{margin:0;font-size:14px}
+.dy-x{display:none!important}.dy-more{width:100%;margin:14px 0 6px}
+.days>article.day{padding-left:40px}
+#fmx{position:fixed;inset:0;z-index:95;background:var(--bg,#fff);display:grid;grid-template-rows:auto auto 1fr}#fmx[hidden]{display:none}
+.fm-h{display:flex;align-items:center;gap:10px;padding:10px 14px}.fm-h .dx-b{font-size:26px}
+.fm-t{display:flex;gap:2px;overflow-x:auto;padding:0 10px;border-bottom:1px solid var(--line);scrollbar-width:none}.fm-t::-webkit-scrollbar{display:none}.fm-t button{flex:none;border:0;background:none;font:600 15px var(--f);padding:12px 10px;border-bottom:3px solid transparent;color:inherit;cursor:pointer}.fm-t [aria-selected="true"]{border-bottom-color:var(--ink)}
+.fm-m{position:relative;min-height:0;height:100%}
+.fm-c{position:absolute;left:0;right:0;bottom:14px;z-index:3;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 14px;scrollbar-width:none}.fm-c::-webkit-scrollbar{display:none}
+.fm-k{flex:0 0 min(86vw,420px);scroll-snap-align:start;display:grid;grid-template-columns:110px 1fr;background:var(--bg,#fff);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.18);cursor:pointer;min-height:120px}.fm-k.on{box-shadow:0 0 0 2px var(--ink),0 8px 24px rgba(0,0,0,.18)}
+.fm-k img{width:110px;height:100%;object-fit:cover}.fm-k div{padding:12px;display:grid;gap:3px;align-content:start}.fm-k small{font-size:11.5px;font-weight:700;letter-spacing:.04em}.fm-k b{font-size:16px}.fm-k span{font-size:13.5px;color:var(--mute,#666)}.fm-k .linkb{justify-self:start;display:inline-flex;align-items:center;gap:2px;font-weight:600}.fm-k .linkb svg{width:14px;height:14px}
+#sdx{position:fixed;inset:0;z-index:98;background:rgba(10,10,8,.5);display:grid;align-items:end;justify-items:center}#sdx[hidden]{display:none}
+.sd-p{position:relative;background:var(--bg,#fff);width:min(100%,560px);max-height:88vh;overflow-y:auto;border-radius:24px 24px 0 0}
+@media (min-width:768px){#sdx{align-items:center}.sd-p{border-radius:24px}}
+.sd-p>img{width:100%;height:220px;object-fit:cover;display:block}.sd-p>.tg-n{position:absolute;right:10px;top:190px;bottom:auto;height:auto}
+.sd-x{position:absolute;top:12px;right:12px;font-size:26px;background:rgba(255,255,255,.9)!important}
+.sd-in{padding:16px 18px 26px;display:grid;gap:10px}.sd-in h2{font-size:24px}.sd-in .pl-a{margin:0}
+.sd-tip{display:grid;gap:2px;background:var(--card);border-radius:14px;padding:10px 12px;margin:0}
+.sd-f{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.sd-f li{display:grid;gap:2px;background:var(--card);border-radius:12px;padding:8px 10px;font-size:14px}
+.sd-inc{display:flex;gap:6px;align-items:center;font-weight:600;margin:0}.sd-inc svg{width:16px;height:16px}.sd-add{margin:0}
+.sd-l a{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:inherit}.sd-l svg{width:14px;height:14px}
+@media print{.dy-x{display:block!important}.dy-more,.fm-open,#fmx,#sdx{display:none!important}.dy-c{display:none}}
+.dy-s small{display:block}.dy-s small svg{display:inline;vertical-align:-2px;margin-right:2px}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1931,9 +1968,9 @@ window.RouteMap=(()=>{
       dragRotate:false,pitchWithRotate:false,cooperativeGestures:o.cooperative!==false,maxBounds:[[78.6,5.2],[82.9,10.3]],minZoom:6});
     map.touchZoomRotate.disableRotation();
     if(o.interactive!==false)map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
-    let cur={ids,visited:o.visited||0};
+    let cur={ids,visited:o.visited||0};const F=(a,b)=>{const f=features(a,b);if(o.label)f.stops.features.forEach((x,i)=>x.properties.name=o.label(i,x.properties.name));return f};
     map.on("load",()=>{
-      const f=features(cur.ids,cur.visited);
+      const f=F(cur.ids,cur.visited);
       map.addSource("route",{type:"geojson",data:f.route});map.addSource("stops",{type:"geojson",data:f.stops});
       map.addLayer({id:"route-case",type:"line",source:"route",layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":"#14140F","line-width":7,"line-opacity":o.mode==="trip"?["case",["==",["get","done"],1],0.9,0.5]:0.85}});
       map.addLayer({id:"route",type:"line",source:"route",layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":o.mode==="trip"?["case",["==",["get","done"],1],"#BEFF50","#FFFFFF"]:"#BEFF50","line-width":3.8}});
@@ -1943,7 +1980,7 @@ window.RouteMap=(()=>{
       if(o.onStop){map.on("click","stop",e=>o.onStop(+e.features[0].properties.n-1));map.on("mouseenter","stop",()=>map.getCanvas().style.cursor="pointer");map.on("mouseleave","stop",()=>map.getCanvas().style.cursor="")}
     });
     return {map,
-      set(ids2,visited2=0){cur={ids:ids2,visited:visited2};const f=features(ids2,visited2);const go=()=>{map.getSource("route").setData(f.route);map.getSource("stops").setData(f.stops);map.fitBounds(bounds(ids2),{padding:48,duration:matchMedia("(prefers-reduced-motion: reduce)").matches?0:800})};map.loaded()&&map.getSource("route")?go():map.once("load",go)},
+      set(ids2,visited2=0){cur={ids:ids2,visited:visited2};const f=F(ids2,visited2);const go=()=>{map.getSource("route").setData(f.route);map.getSource("stops").setData(f.stops);map.fitBounds(bounds(ids2),{padding:48,duration:matchMedia("(prefers-reduced-motion: reduce)").matches?0:800})};map.loaded()&&map.getSource("route")?go():map.once("load",go)},
       focus(i){const id=(cur.ids[i]);if(!id)return;const P=DATA.places[id];map.flyTo({center:[P[1],P[0]],zoom:Math.max(map.getZoom(),9.5),duration:matchMedia("(prefers-reduced-motion: reduce)").matches?0:900})},
       fit(){map.fitBounds(bounds(cur.ids),{padding:48})}}}
   function legInfo(a,b){return DATA&&DATA.legs[a+"|"+b]}
@@ -3147,24 +3184,70 @@ function detClose(){const o=document.getElementById("detx");if(o)o.hidden=true;d
 addEventListener("hashchange",()=>{detClose();lbClose()});
 /* Key facts under the trip title */
 function tKeyUI(){const n=TN();return `<ul class="tkey"><li>${I.car}Private car and driver-guide</li><li>${I.tick}${n} nights · ${n+1} days</li><li>${I.pin}Airport pickup</li><li>${I.chat||I.tick}English · German on request</li><li>${I.tick}Move your dates once, free</li></ul>`}
+
+/* Folding days, stops in each day, full-screen day map, stop sheet (Dulan, 2026-12-01; plan: day-map-plan.md) */
+function tRows(T){if(T.slug==="the-classic")return STOPS.map((s,i)=>({lab:s.d,place:s.n,title:s.t,eff:s.e,inc:CINC[i]||[],adds:CADDS[i]||[],a:i?CLID[STOPS[i-1].n]:"airport",b:CLID[s.n],N:i+1,j:i,id:"day"+i,leg:i}));
+ const D=TDAYS[T.slug]||[],dep=D.length&&dDep(D[D.length-1]),st=dep?D.slice(0,-1):D,P2=tDayPlaces(T.slug),N=tStops(T.slug);return st.map((d,j)=>({lab:d[0],place:d[1],title:d[2],eff:d[3],inc:d[4]||[],adds:d[5]||[],a:P2[j][0],b:P2[j][1],N:N[j],j}))}
+const sdKey=id=>expBy(id)?"x:"+id:"p:"+id;
+function tStopsOf(r){const L=[];r.inc.forEach(id=>{const x=expBy(id);if(x)L.push({k:"x:"+id,n:x.n,inc:1,id})});r.adds.forEach(id=>{const x=expBy(id);if(x)L.push({k:"x:"+id,n:x.n,add:1,id})});if(!L.length&&PLC[r.b]&&r.a!==r.b||!L.length&&PLC[r.b]&&r.j===0)L.push({k:"p:"+r.b,n:"Explore "+PNAME[r.b],pl:r.b});if(!L.length&&PLC[r.b])L.push({k:"p:"+r.b,n:"Free time in "+PNAME[r.b],pl:r.b});return L}
+const xDur=id=>{const p=PLC[PLX[id]];return p&&p.p?p.dur:(expBy(id)||{}).t||""};
+function tDayRow(r,hide){const L=r.a!==r.b?tLeg(r.a,r.b):null,ps=r.a!==r.b?tPass(r.a,r.b):null,n=dLen(r.lab)||1,lv=(S.pk.hs||{})[r.b]||S.pk.level,ht=HOT[r.b]?HOT[r.b][LVI[lv]]:"",SL=tStopsOf(r);
+ const meal=r.j===0?"Dinner on your own tonight":"Breakfast included"+(r.inc.includes("cook")?" · village lunch included":"");
+ let k=1;const li=(dot,body)=>`<li><span class="dy-n num">${dot}</span><div>${body}</div></li>`;
+ return `<details class="day dy${hide?" dy-x":""}${r.id&&S.focus!==null&&S.focus!==r.j?" dim":""}"${r.id?` id="${r.id}"`:""}${r.j===0?" open":""}><summary><span class="dy-hn">${r.N?`<span class="dnum num" aria-label="Stop ${r.N} on the map">${r.N}</span>`:'<span class="dy-sm"></span>'}</span><span class="dy-ht"><b>${r.lab}: ${r.place.replace(/ to /g,", ")}</b><small>${r.title}${r.leg?` · <span class="legkm" data-leg="${r.leg}"></span>`:""}</small></span><span class="eff ${r.eff==="Hard"&&!S.pk.mob?"hard":""}">${tEff(r.eff)}</span><span class="dy-c" aria-hidden="true"></span></summary>
+ <div class="dy-b"><ol class="dy-s">${li(k++,`<b>Start:</b> ${r.j===0?"Airport pickup when you land":`From your hotel in ${PNAME[r.a]||"your last stop"}`}${L?`<small>${I.car} About ${tTime(L[1])} by road · ${L[0]} km${ps?` · you pass by ${ps}`:""}</small>`:""}`)}
+ ${SL.map(x=>li(k++,`<b>${x.pl?plLink(x.pl,x.n):PLX[x.id]?`<a class="plk" href="#place/${PLX[x.id]}">${x.n}</a>`:x.n}</b><small>${x.id&&xDur(x.id)?xDur(x.id)+" · ":""}${x.inc?`${I.tick} Ticket included`:x.add?`Not included · add it for <b class="num">${usd(xPrice(xOpts(expBy(x.id))[0],S.pk.people))}</b>`:"Your driver-guide plans it with you"}</small>${x.add?tAddBtn(x.id):""}<button class="linkb dy-sd" data-sd="${x.k}">See details ${I.chev}</button>`)).join("")}
+ ${li(`<span class="dy-moon" aria-hidden="true">☾</span>`,`<b>${n>1?n+" nights":"Night"} in ${PLC[r.b]?plLink(r.b,PNAME[r.b]):PNAME[r.b]||r.b}</b>${ht?`<small>${ht}, or similar · ${lv}</small>`:""}`)}</ol>
+ <p class="dy-m">🍽 ${meal}</p>${tEasier(r.eff,r.inc)}</div></details>`}
+function tDaysUI(rows,tail){const show=3,more=rows.length>show;const shown=rows.slice(0,show).reduce((a,r)=>a+(dLen(r.lab)||1),0),left=TN()+1-shown;
+ return rows.map((r,i)=>tDayRow(r,more&&i>=show)).join("")+(more?`<div class="dy-x dy-tail">${tail}</div><button class="btn b-ol b-lg dy-more" data-dmore>See ${left} more day${left>1?"s":""}</button>`:tail)}
+function dyMore(){document.querySelectorAll(".dy-x").forEach(x=>x.classList.remove("dy-x"));const b=document.querySelector(".dy-more");if(b)b.remove()}
+/* Full-screen map */
+let FM=null;
+async function fmOpen(){const T=TRIP(),cl=T.slug==="the-classic",ids=cl?CLASSIC:(TROUTE[T.slug]||[]),rows=tRows(T);let o=document.getElementById("fmx");if(!o){o=document.createElement("div");o.id="fmx";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Trip map");document.body.appendChild(o)}
+ const cards=[];rows.forEach((r,ri)=>tStopsOf(r).forEach((x,si)=>cards.push({ri,si,r,x})));if(!cards.length)rows.forEach((r,ri)=>cards.push({ri,si:0,r,x:{k:"p:"+r.b,n:PNAME[r.b]}}));
+ const img=x=>{const id=x.id,p=id?PLC[PLX[id]]:PLC[x.pl||x.k.slice(2)];return (p&&p.imgs[0])||(id&&expBy(id)&&expBy(id).img)||"hero_coast"};
+ o.innerHTML=`<div class="fm-h"><button class="dx-b" data-fmx aria-label="Close map">×</button><b>${T.name}</b></div><nav class="fm-t" role="tablist" aria-label="Days">${rows.map((r,ri)=>`<button role="tab" data-fmt="${ri}" aria-selected="${ri===0}">${r.lab}</button>`).join("")}</nav><div class="fm-m" id="fm-el" role="region" aria-label="Map of ${T.name}"></div>
+ <div class="fm-c" id="fm-c">${cards.map((c,ci)=>`<article class="fm-k" data-fci="${ci}" data-fri="${c.ri}"><img src="img/${img(c.x)}.jpg" alt="" loading="lazy" decoding="async"><div><small>${c.r.lab.toUpperCase()} · STOP ${c.si+1}</small><b>${c.x.n}</b><span>${c.x.id&&xDur(c.x.id)?xDur(c.x.id):PNAME[c.r.b]||""}</span><button class="linkb" data-sd="${c.x.k}">See details ${I.chev}</button></div></article>`).join("")}</div>`;
+ o.hidden=false;document.body.style.overflow="hidden";FM={ids,rows,cards,m:null,cur:-1};o.querySelector(".dx-b").focus();
+ const dayOf=id=>rows.filter(r=>r.b===id).map(r=>r.lab.replace(/^Day /,""));
+ try{if(!window.RouteMap||!window.maplibregl)throw 0;FM.m=await RouteMap.mount(document.getElementById("fm-el"),ids,{cooperative:false,label:(i,nm)=>{const d=dayOf(ids[i]);return (i===0&&!d.length?"START":d.length?"DAY "+d.join(", "):"")+(nm?" · "+nm:"")}})}catch(e){const el=document.getElementById("fm-el");if(el)el.innerHTML=`<p class="tmap-f">${T.stops.join(" · ")}</p>`}
+ const strip=document.getElementById("fm-c");let tm=0;strip.addEventListener("scroll",()=>{clearTimeout(tm);tm=setTimeout(()=>{const w=strip.firstElementChild?strip.firstElementChild.offsetWidth+10:1;fmSel(Math.round(strip.scrollLeft/w),false)},120)},{passive:true});fmSel(0,false)}
+function fmSel(ci,scroll){if(!FM)return;ci=Math.max(0,Math.min(FM.cards.length-1,ci));const c=FM.cards[ci];if(!c)return;document.querySelectorAll("#fmx [data-fmt]").forEach(b=>b.setAttribute("aria-selected",+b.dataset.fmt===c.ri));const tb=document.querySelector(`#fmx [data-fmt="${c.ri}"]`);tb&&tb.scrollIntoView({inline:"center",block:"nearest"});document.querySelectorAll("#fmx .fm-k").forEach(k=>k.classList.toggle("on",+k.dataset.fci===ci));
+ if(scroll){const k=document.querySelector(`#fmx [data-fci="${ci}"]`);k&&k.scrollIntoView({inline:"start",block:"nearest",behavior:"smooth"})}
+ const mi=FM.ids.indexOf(c.r.b);if(FM.m&&mi>-1&&FM.cur!==mi){FM.cur=mi;FM.m.focus(mi)}}
+function fmClose(){const o=document.getElementById("fmx");if(o){o.hidden=true;o.innerHTML=""}FM=null;if(!document.getElementById("sdx")||document.getElementById("sdx").hidden)document.body.style.overflow=""}
+/* Stop details sheet */
+function sdOpen(key){const [t,id]=key.split(":"),X=t==="x"?expBy(id):null,P=X?PLC[PLX[id]]:PLC[id];if(!X&&!P)return;const T=TRIP(),inc=X&&tIncs(T).includes(id);
+ let o=document.getElementById("sdx");if(!o){o=document.createElement("div");o.id="sdx";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");document.body.appendChild(o)}
+ const im=(P&&P.imgs[0])||(X&&X.img)||"hero_coast",nm=X?X.n:P.n,tip=X&&EXD[id]&&EXD[id].tip,row=(k,v)=>v?`<li><b>${k}</b><span>${v}</span></li>`:"";
+ o.setAttribute("aria-label",nm);
+ o.innerHTML=`<div class="sd-p"><button class="dx-b sd-x" data-sdx aria-label="Close">×</button><img src="img/${im}.jpg" alt=""><span class="tg-n">Sample photo</span><div class="sd-in"><h2>${nm}</h2><p class="pl-a">${I.pin}${X?X.pl:(P.p?PNAME[P.p]+" · ":"")+(P.a||PLC[P.p].a)}</p>${P?`<p>${P.what}</p>`:""}${tip?`<p class="sd-tip"><b>Don't miss</b>${tip}</p>`:""}<ul class="sd-f">${row("How long",X?xDur(id):P.dur)}${row("How hard",P?P.eff:X.e)}${row("Best time",P&&P.tod)}</ul>
+ ${X?(inc?`<p class="sd-inc">${I.tick} Ticket included in this trip</p>`:`<p class="sd-add">Not included. Add it to this trip:</p>${tAddBtn(id)}`):""}
+ <p class="sd-l">${P?`<a href="#place/${PLX[id]||id}">More about ${P.n} ${I.chev}</a>`:X?`<a href="#do/${id}">More about this ${I.chev}</a>`:""}</p></div></div>`;
+ o.hidden=false;document.body.style.overflow="hidden";o.querySelector(".sd-x").focus()}
+function sdClose(){const o=document.getElementById("sdx");if(o)o.hidden=true;if(!FM)document.body.style.overflow=""}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dmore],[data-fmap],[data-fmx],[data-fmt],[data-fci],[data-sd],[data-sdx]");const sx=document.getElementById("sdx");if(!b){if(sx&&!sx.hidden&&e.target===sx)sdClose();return}const d=b.dataset;
+ if("dmore" in d)return dyMore();if("fmap" in d)return fmOpen();if("fmx" in d)return fmClose();if(d.sd){e.preventDefault();return sdOpen(d.sd)}if("sdx" in d)return sdClose();
+ if(d.fmt!==undefined){const ci=FM?FM.cards.findIndex(c=>c.ri===+d.fmt):-1;if(ci>-1)fmSel(ci,true);return}if(d.fci!==undefined&&!e.target.closest("button,a"))return fmSel(+d.fci,true)},true);
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const sx=document.getElementById("sdx");if(sx&&!sx.hidden)return sdClose();if(FM)return fmClose()});
+addEventListener("hashchange",()=>{sdClose();fmClose()});
+function CLTAIL(){const bn=S.pk.beach?(S.pk.bn||2):0,fly=S.pk.fly,L=fly?[15,20]:tLeg(bn?"mirissa":"galle","airport");return `${fly?`<article class="day"><div class="meta"><span>Night ${TN()} · Negombo, near the airport</span><span class="eff">Easy</span></div><h3>Your last night by the airport</h3><p class="dinfo">${I.car}<span>Same price. This night moves from ${bn?"the beach":"Galle"} to a hotel 15 minutes from the airport.</span></p></article>`:""}<article class="day dfly"><div class="meta"><span>Day ${TN()+1} · ${fly?"Fly on":"Fly home"}</span><span class="eff">Easy</span></div><h3>${fly?"Short drive to the airport for your onward flight":"Drive to the airport for your flight"}</h3><p class="dinfo">${I.car}<span>${L?`About ${tTime(L[1])} by road · ${L[0]} km`:"Short drive"}</span><span class="dot-s"></span><span>Breakfast included</span></p></article>`}
 function pkg(){steps(1);setTimeout(()=>{const h=document.querySelector("header.top");if(h)document.documentElement.style.setProperty("--tabtop",h.offsetHeight+"px")},0);const T=TRIP(),cl=T.slug==="the-classic";if(T.alt){const a=T.alt[tRoute(T)];TDAYS[T.slug]=a.d.map(x=>x.slice());TROUTE[T.slug]=a.r}S.pk.tx=T.tx||null;S.shch=tApplyShort(T);S.pk.hadj=tHadj(T,S.pk);{const ok=new Set(cl?CADDS.flat():(TDAYS[T.slug]||[]).flatMap(d=>d[5]));S.pk.adds=(S.pk.adds||[]).filter(id=>ok.has(id))}const p=price(S.pk,T.n);
  document.title=`Sri Lanka ${tDW(TN())} itinerary with a private driver · ${T.name} · MadeForSriLanka`;
  app.innerHTML=`<section class="pkhead"><div class="wrap"><h1>${T.name}</h1><p class="tsub tsub-l">${TN()} nights · ${tDays(TN())} days · ${T.sub||T.best}</p>${tGallery(T)}${tKeyUI()}<p class="lead">${cl?`${TN()} nights with your own private driver-guide. Leopards, tea hills, a palace on a rock and the south coast. Tap a stop to see its day. Change any of it, even on the road.`:`${TN()} nights with your own private driver-guide. ${T.lead||"Best for "+T.best+"."} Change any of it, even on the road.`}</p>${TBEST[T.slug]?`<p class="tbest tbest-l">Best months: ${TBEST[T.slug]}</p>`:""}${S.mon!==null?(()=>{const F=tFit(T,S.mon);return `<p class="tfit tfit-l ${F[0]}">${FITW[F[0]]} ${TMON[S.mon]}${F[1]?`<small>${F[1]}</small>`:""}${HOLI[S.mon]?`<small class="tholi">${HOLI[S.mon]}</small>`:""}</p>`})():""}${T.alt?`<div class="trs" role="group" aria-label="Route">${["w","s"].map(r=>`<button data-trs="${r}" aria-pressed="${tRoute(T)===r}">${T.alt[r].label}</button>`).join("")}</div>`:""}
   ${tHl(T)}<div class="ktip2"><span class="kc-av" aria-hidden="true">${leo({head:true,eyes:"open",mouth:"smile"})}</span><p>Tell Kotiya who's coming and when, and get this trip set up for you.</p><button class="btn b-ol" data-kplan="${T.n}">Plan with Kotiya ${I.chev}</button></div>
   <div class="stats num"><div><b>${TN()}</b><span>nights</span></div><div><b>${cl?6:(TROUTE[T.slug]||T.stops).length}</b><span>stops on the map</span></div><div><b>1</b><span>driver-guide, the whole trip</span></div><div><b>24/7</b><span>help during your trip</span></div></div></div></section>${tTabs()}
  <div class="wrap pkgrid"><div style="display:grid;gap:14px;min-width:0">${tFitUI()}
-  ${cl?"":`<div class="mapbox real" id="map"><div class="rm" id="rm" role="region" aria-label="Route map of ${T.name}"></div></div>
+  ${cl?"":`<div class="mapbox real mprev" id="map"><div class="rm" id="rm" role="region" aria-label="Route map of ${T.name}"></div><button class="btn b-ink fm-open" data-fmap>${I.pin} View map</button></div>
   <div class="days">${(()=>{const N=tStops(T.slug),P2=tDayPlaces(T.slug),D=TDAYS[T.slug]||[],dep=D.length&&dDep(D[D.length-1]),st=dep?D.slice(0,-1):D,bn=S.pk.beach?(S.pk.bn||2):0,east=TFT[T.slug]==="S"||(T.alt&&tRoute(T)==="s"),lastAt=P2.length?P2[st.length-1][1]:"airport";
-  const card=(d,j)=>{const a=P2[j][0],b=P2[j][1],L=a!==b?tLeg(a,b):null,ps=a!==b?tPass(a,b):null;return `<article class="day tl"><span class="tl-dot${N[j]?"":" sm"}">${N[j]?`<span class="dnum num" aria-label="Stop ${N[j]} on the map">${N[j]}</span>`:""}</span><div class="tl-b"><div class="meta"><span>${d[0]} · ${PLC[b]?d[1].replace(PNAME[b]||"@@",plLink(b,PNAME[b])):d[1]}</span><span class="eff ${d[3]==="Hard"&&!S.pk.mob?"hard":""}">${tEff(d[3])}</span></div><h3>${d[2]}</h3><p class="tl-s">${I.car}<span>${L?`About ${tTime(L[1])} by road · ${L[0]} km`:"Short drives only"}</span></p>${ps?`<p class="tl-pass">You pass by ${ps}</p>`:""}${tIncTags(d[4])}<details class="tl-more"><summary>See details</summary>${tEasier(d[3],d[4])}${tDayInfo(a,b,j===0,d[4])}${tDtip(d[4],b)}${tDayExtras([],d[5])}</details></div></article>`};
+  
   const beach=bn?`<article class="day"><div class="meta"><span>Day ${TN()-bn+1}${bn>1?"–"+TN():""} · Beach at the end</span><span class="eff">Easy</span></div><h3>${bn} extra nights by the sea</h3><p class="dinfo">${east?"On the dry east coast":"In the south, near Mirissa or Galle"}<span class="dot-s"></span>Breakfast included</p></article>`:"";
   const fly=S.pk.fly,onw=fly||T.slug==="island-to-island",L=onw?[15,20]:tLeg(bn?(east?"trinco":"mirissa"):lastAt,"airport");const flyc=fly?`<article class="day"><div class="meta"><span>Night ${TN()} · Negombo, near the airport</span><span class="eff">Easy</span></div><h3>Your last night by the airport</h3><p class="dinfo">${I.car}<span>Same price. This night moves from ${bn?"the beach":PNAME[lastAt]||"your last stop"} to a hotel 15 minutes from the airport.</span></p></article>`:"";
   const home=`<article class="day dfly"><div class="meta"><span>Day ${TN()+1} · ${onw?"Fly on":"Fly home"}</span><span class="eff">Easy</span></div><h3>${onw?"Short drive to the airport for your onward flight":dep?D[D.length-1][2]:"Drive to the airport for your flight"}</h3><p class="dinfo">${I.car}<span>${L?`About ${tTime(L[1])} by road · ${L[0]} km`:"Short drive"}</span><span class="dot-s"></span><span>Breakfast included</span></p></article>`;
-  return `<article class="day tl tl-end"><span class="tl-dot sm"></span><div class="tl-b"><p class="tl-se"><b>Start:</b> Airport pickup when you land</p></div></article>`+st.map(card).join("")+beach+flyc+home})()}<p class="note">Sample day plan. We fit it around you.</p></div>${tDetUI()}`}
-  ${cl?`<div class="mapbox real" id="map"><div class="rm" id="rm" role="region" aria-label="Route map of The Classic"></div></div>
-  <div class="days"><article class="day tl tl-end"><span class="tl-dot sm"></span><div class="tl-b"><p class="tl-se"><b>Start:</b> Airport pickup when you land</p></div></article>${STOPS.map((s,i)=>{const a=i?CLID[STOPS[i-1].n]:"airport",b=CLID[s.n],ps=i?tPass(a,b):null;return `<article class="day tl ${S.focus===null||S.focus===i?"":"dim"}" id="day${i}"><span class="tl-dot"><span class="dnum num" aria-label="Stop ${i+1} on the map">${i+1}</span></span><div class="tl-b">
-   <div class="meta"><span>${s.d} · ${PLC[b]?plLink(b,s.n):s.n}</span>${i?`<span class="legkm" data-leg="${i}"></span>`:""}<span class="eff ${s.e==="Hard"&&!S.pk.mob?"hard":""}">${tEff(s.e)}</span></div>
-   <h3>${s.t}</h3><p class="tl-s">${I.car}<span>${i?"Drive time above":"Short drive from the airport"}</span></p>${ps?`<p class="tl-pass">You pass by ${ps}</p>`:""}${tIncTags(CINC[i]||[])}<details class="tl-more"><summary>See details</summary>${tEasier(s.e,CINC[i]||[])}${tDtip(CINC[i]||[],b)}<p class="dinfo">${I.car}<span>${s.w}</span><span class="dot-s"></span><span>${i?"Breakfast included":"Dinner on your own tonight"}</span></p>${tDayExtras([],CADDS[i]||[])}</details>
-   </div></article>`}).join("")}${S.pk.beach?`<article class="day"><div class="meta"><span>Day ${TN()-(S.pk.bn||2)+1}–${TN()} · Beach near our home</span><span class="eff">Easy</span></div><h3>${S.pk.bn||2} extra nights by the sea</h3><p class="mute" style="margin-top:4px">Your driver-guide stays with you.</p></article>`:""}${(()=>{const bn=S.pk.beach?(S.pk.bn||2):0,fly=S.pk.fly,L=fly?[15,20]:tLeg(bn?"mirissa":"galle","airport");return `${fly?`<article class="day"><div class="meta"><span>Night ${TN()} · Negombo, near the airport</span><span class="eff">Easy</span></div><h3>Your last night by the airport</h3><p class="dinfo">${I.car}<span>Same price. This night moves from ${bn?"the beach":"Galle"} to a hotel 15 minutes from the airport.</span></p></article>`:""}<article class="day dfly"><div class="meta"><span>Day ${TN()+1} · ${fly?"Fly on":"Fly home"}</span><span class="eff">Easy</span></div><h3>${fly?"Short drive to the airport for your onward flight":"Drive to the airport for your flight"}</h3><p class="dinfo">${I.car}<span>${L?`About ${tTime(L[1])} by road · ${L[0]} km`:"Short drive"}</span><span class="dot-s"></span><span>Breakfast included</span></p></article>`})()}</div>${tDetUI()}`:""}
+  return tDaysUI(tRows(T),beach+flyc+home)})()}<p class="note">Sample day plan. We fit it around you.</p></div>${tDetUI()}`}
+  ${cl?`<div class="mapbox real mprev" id="map"><div class="rm" id="rm" role="region" aria-label="Route map of The Classic"></div><button class="btn b-ink fm-open" data-fmap>${I.pin} View map</button></div>
+  <div class="days">${(()=>{const tail=`${S.pk.beach?`<article class="day"><div class="meta"><span>Day ${TN()-(S.pk.bn||2)+1}–${TN()} · Beach near our home</span><span class="eff">Easy</span></div><h3>${S.pk.bn||2} extra nights by the sea</h3><p class="mute" style="margin-top:4px">Your driver-guide stays with you.</p></article>`:""}`;return tDaysUI(tRows(T),tail+CLTAIL())})()}</div>${tDetUI()}`:""}
  <div id="hstay">${tStayUI()}</div><div id="tprice">${tPriceUI()}</div>${tIncUI()}${tGuideUI()}${tGoodUI()}
  </div><aside class="panel" id="side">${panel()}</aside></div>${tSimilarUI()}
  <div class="bar pk"><div><div class="tot num"><span id="tpp">${usd(p.per)}</span><small class="tpp-l"> per person</small></div><small><span id="tot" class="num">${usd(p.total)}</span> <span id="tn">for ${grp(S.pk)} · ${S.pk.level} · sample</span></small></div><button class="btn b-lime b-lg" data-sheet><span class="bb-l">Make it yours and book</span><span class="bb-s">Book</span></button></div>${waBtn(true,"onbar")}`}
@@ -3390,7 +3473,7 @@ function book(name){const B=S.b,L=B.lock&&B.lock.n===name?B.lock:null;if(L)retur
 function toast(m){const t=document.createElement("div");t.className="toast";t.textContent="Mockup: "+m;document.body.appendChild(t);setTimeout(()=>t.remove(),5000)}
 function reTrip(){if(!$(".pkhead"))return;const y=scrollY;pkg();if(TRIP().slug==="the-classic")realMap("map","rm",{onStop:i=>focusStop(i)},island(0,S.focus)).then(m=>{RMAP=m;legKm()});else tMap();scrollTo(0,y)}
 function refresh(){S.pk.hadj=tHadj(TRIP(),S.pk);const p=price(S.pk,TRIP().n),sd=$("#side");if(sd)sd.innerHTML=panel();const hs=$("#hstay");if(hs)hs.innerHTML=tStayUI();const tp=$("#tprice");if(tp)tp.innerHTML=tPriceUI();const t=$("#tot");if(t){t.textContent=usd(p.total);$("#tn").textContent=`for ${grp(S.pk)} · ${S.pk.level} · sample`;const pp=$("#tpp");if(pp)pp.textContent=usd(p.per)}if(layer.dataset.kind==="pk")layer.querySelector(".sheet").innerHTML='<div class="grip"></div>'+panel()}
-function focusStop(i){S.focus=S.focus===i?null:i;if(RMAP){S.focus===null?RMAP.fit():RMAP.focus(S.focus)}else{$("#map").innerHTML=island(0,S.focus)}STOPS.forEach((_,j)=>$("#day"+j).classList.toggle("dim",S.focus!==null&&S.focus!==j));if(S.focus!==null)$("#day"+S.focus).scrollIntoView({behavior:"smooth",block:"nearest"})}
+function focusStop(i){S.focus=S.focus===i?null:i;if(RMAP){S.focus===null?RMAP.fit():RMAP.focus(S.focus)}else{$("#map").innerHTML=island(0,S.focus)}STOPS.forEach((_,j)=>$("#day"+j).classList.toggle("dim",S.focus!==null&&S.focus!==j));if(S.focus!==null){const r=$("#day"+S.focus);if(r.classList.contains("dy-x"))dyMore();r.open=true;r.scrollIntoView({behavior:"smooth",block:"nearest"})}}
 
 // Phone menu (option A)
 (()=>{const btn=document.getElementById("mbtn"),nav=document.getElementById("mmenu"),scrim=document.getElementById("mscrim"),h=document.querySelector("header.top");
