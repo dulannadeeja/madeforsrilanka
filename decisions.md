@@ -725,3 +725,12 @@ Based on `trip-page-research.md`. All built on every trip page.
   - "Your own private driver-guide" in the trip lead, the Included list and the guide box.
   - The price table shows "about USD X per person per day" (the price per person divided by days).
 - 2026-12-01 · Dulan: add a 5th "Most loved" trip. Added The Long Way Round (21 nights, Dec–Apr), because Dutch and German visitors search "3 weeks" often. The row: First Love, Two Weeks in Paradise, Heart of the Island, the family trip (by season), The Long Way Round.
+
+## 2026-12-01: Tripadvisor-style improvements (plan: `website/tripadvisor-plan.md`)
+
+- Dulan: build all 4: place pages, a phone details list, a timeline day plan, a photo counter.
+- Dulan: the bottom bar shows the price per person (large) and the group total (small).
+- Dulan: place pages for the 12 main stops + famous sights. The list of sights is proposed and Dulan will check it.
+- Dulan: no ticket prices or opening hours on place pages.
+- Dulan: the timeline shows a short line for each day + "See details".
+- Dulan: the details list is for phones only. Computers keep the open sections and the jump tabs.
