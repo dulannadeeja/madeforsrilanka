@@ -754,3 +754,11 @@ Based on `trip-page-research.md`. All built on every trip page.
   - a "See details" sheet with a link to the place page
   - Stop times are general (from the place and activity data).
 - 2026-12-01 · Dulan: "Price for each hotel level" is merged into "Where you stay". At the top: "All hotels", with Simple / Boutique / Luxury, the price per person and about USD X a day. Single stops can still be changed below, and those changes keep their choice. The jump tabs are now Overview · Days · Hotels & prices · Good to know.
+
+## 2026-12-01: "I'll book my own hotels" (plan: `website/own-hotels-plan.md`)
+
+- Dulan: offer it as a choice on every trip (Hotels: We book them / I'll book my own).
+- Dulan: we arrange the driver-guide's room and meals, for a fixed amount per night added to the price. Sample: USD 25 a night; the owner sets the real amount.
+- Dulan: we check each visitor hotel. Within about 15 km of the stop there is no change. Further away, we show the extra drive time and cost before payment. Sample: USD 0.50 per km; the owner sets the real rate.
+- Dulan: tickets stay included.
+- Dulan: visitors give their hotel names in "My booking" up to 14 days before arrival. The deposit can be paid first.
