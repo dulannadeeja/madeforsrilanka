@@ -742,3 +742,8 @@ Based on `trip-page-research.md`. All built on every trip page.
   - a photo counter and a full-screen photo viewer
   - a bottom bar showing the price per person + the group total
 - Place facts are general and stable: no prices, hours or ratings. The "You pass by" towns come from general road knowledge. All photos are samples.
+- 2026-12-01 · Dulan (plan: `website/day-map-plan.md`):
+  - Days fold. Day 1 starts open, and the first 3 rows show, then "See N more days".
+  - Each day shows numbered stops (start → each place or activity → night) and a meals line.
+  - The map is a small preview + "View map", which opens a full-screen map with day tabs, "DAY n" pins and swipe cards.
+  - "See details" on a stop opens a pop-up sheet, with a link to the place page.
