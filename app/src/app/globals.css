@@ -39,3 +39,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* A text link inside a sentence: a 44 px tall tap area without moving the text around it (easy-plan, Dulan 2026-12-01). */
+.tap { display: inline-block; padding-block: 12px; margin-block: -12px; }
+
+/* The map's own controls follow our sizes too: 44 px taps, 14 px text (Dulan, 2026-12-01). */
+.maplibregl-map .maplibregl-ctrl-group button { width: 44px; height: 44px; }
+.maplibregl-ctrl-attrib { font-size: 14px; }
+.maplibregl-ctrl-attrib a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+.maplibregl-ctrl-attrib-button { width: 44px !important; height: 44px !important; }

@@ -31,7 +31,7 @@ export function Showcase() {
         <H id="choices">Choices</H>
         <div className="grid max-w-md gap-4">
           <ChipGroup label="Hotels" value={level} onChange={setLevel} options={[{ value: "Simple", label: "Simple" }, { value: "Boutique", label: "Boutique" }, { value: "Luxury", label: "Luxury" }]} />
-          <div className="rounded-[24px] bg-card px-4 py-2"><Stepper label="Adults" value={adults} min={1} max={10} onChange={setAdults} /><Stepper label="Children" hint="0–17" value={kids} max={8} onChange={setKids} /></div>
+          <div className="rounded-[24px] bg-card px-4 py-2"><Stepper label="Adults" unit="adult" value={adults} min={1} max={10} onChange={setAdults} /><Stepper label="Children" hint="0–17" value={kids} max={8} onChange={setKids} /></div>
         </div>
         <H id="days">Folding days</H>
         <div className="rounded-[28px] bg-card px-5">

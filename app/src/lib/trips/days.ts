@@ -1,0 +1,122 @@
+/**
+ * Day plan helpers for the trip page, ported from website/fresh-short.html (tDayPlaces, tStops, tStayNights, tShort, tFacts).
+ * A day is stored as text ("Day 4–5", "Kandy to Ella"); these turn it into place ids, nights and drive facts.
+ */
+export type Day = { dayLabel: string; placeText: string; title: string; effort: "Easy" | "Moderate" | "Hard"; included: string[]; addOns: string[]; note?: string | null };
+export type Leg = { km: number; minutes: number; passBy?: string | null };
+export type LatLng = [number, number];
+
+/** Town names in day text → our stop ids (from the mockup's TPLACE). Order matters: the first match wins. */
+export const PLACE_WORDS: [string, string][] = [
+  ["Negombo", "airport"], ["Udawalawe", "udawalawe"], ["Hikkaduwa", "hikkaduwa"], ["Habarana", "sigiriya"], ["Minneriya", "sigiriya"],
+  ["Dambulla", "sigiriya"], ["Sigiriya", "sigiriya"], ["Polonnaruwa", "polonnaruwa"], ["Anuradhapura", "anuradhapura"], ["Trincomalee", "trinco"],
+  ["Kitulgala", "kandy"], ["Kandy", "kandy"], ["Nuwara Eliya", "nuwara"], ["Ella", "ella"], ["Arugam", "arugam"], ["Yala", "yala"],
+  ["Mirissa", "mirissa"], ["Elpitiya", "elpitiya"], ["Galle", "galle"],
+];
+/** Places where a shorter trip takes a night off first. */
+const BEACH = ["mirissa", "trinco", "galle", "arugam", "hikkaduwa"];
+
+const word = (t: string) => PLACE_WORDS.find((x) => t.includes(x[0]))?.[1] ?? null;
+export const placeOf = (t: string) => (/airport/i.test(t) ? "airport" : word(t));
+
+/** Nights a day covers: "Day 4–5" = 2, "Day 3" = 1. */
+export function dayLength(label: string) {
+  const m = label.match(/Day (\d+)(?:–(\d+))?/);
+  return m ? (m[2] ? +m[2] - +m[1] + 1 : 1) : 0;
+}
+export const isDeparture = (d: Pick<Day, "placeText">) => /to the airport/i.test(d.placeText);
+
+/** [from, to] place for each day. Days with no known place stay where you were. */
+export function dayPlaces(days: Pick<Day, "placeText">[]): [string, string][] {
+  let at = "airport";
+  return days.map((d) => {
+    const p = d.placeText.split(" to "), to = placeOf(p[p.length - 1]) ?? at, from = p.length > 1 ? (placeOf(p[0]) ?? at) : at;
+    const r: [string, string] = [from === to ? at : from, to];
+    at = to;
+    return r;
+  });
+}
+
+/** The map stop number for each day (0 = none): only the first day at a stop shows it. */
+export function stopNumbers(route: string[], days: Pick<Day, "placeText">[]) {
+  const seen = new Set<string>();
+  return days.map((d) => {
+    const p = d.placeText.split(" to "), t = p.length > 1 && !/airport/i.test(p[p.length - 1]) ? p[p.length - 1] : p[0];
+    const id = placeOf(t), n = id ? route.indexOf(id) : -1;
+    if (!id || n < 0 || seen.has(id)) return 0;
+    seen.add(id);
+    return n + 1;
+  });
+}
+
+/** Nights at each stop, in trip order. Beach nights go to the south (or the east coast); "flying on" moves the last night to the airport. */
+export function stayNights(days: Day[], o: { beachNights?: number; east?: boolean; flyOn?: boolean } = {}) {
+  const m: Record<string, number> = {}, add = (p: string, n: number) => { if (p && n > 0) m[p] = (m[p] ?? 0) + n; };
+  const st = days.length && isDeparture(days[days.length - 1]) ? days.slice(0, -1) : days, P = dayPlaces(days);
+  st.forEach((d, j) => add(P[j][1], dayLength(d.dayLabel)));
+  if (o.beachNights) add(o.east ? "trinco" : "mirissa", o.beachNights);
+  if (o.flyOn) { const k = Object.keys(m), l = k[k.length - 1]; if (l) { m[l]--; if (!m[l]) delete m[l]; } add("airport", 1); }
+  return m;
+}
+
+const isTreatment = (d: Day) => /treatment|Ayurveda/i.test(d.title);
+/** How many nights a trip can lose: one from each stop with 2+ nights (not treatment days). */
+export function maxShorter(days: Day[]) {
+  const st = days.length && isDeparture(days[days.length - 1]) ? days.slice(0, -1) : days;
+  return st.filter((d) => !isTreatment(d)).reduce((a, d) => a + Math.max(0, dayLength(d.dayLabel) - 1), 0);
+}
+
+/** Take k nights off: beach stops first, then the longest stays. Key sights stay. Returns the new days and what changed. */
+export function shorten(days: Day[], k: number) {
+  const d = days.map((x) => ({ ...x })), dep = d.length > 0 && isDeparture(d[d.length - 1]), st = dep ? d.length - 1 : d.length;
+  const changes: { place: string; from: number; to: number; i: number }[] = [];
+  const at = (i: number) => { const p = d[i].placeText.split(" to "); return word(p[p.length - 1]) ?? ""; };
+  const score = (i: number) => (BEACH.includes(at(i)) ? 100 : 0) + dayLength(d[i].dayLabel);
+  let left = k;
+  while (left > 0) {
+    let best = -1;
+    for (let i = 0; i < st; i++) {
+      if (dayLength(d[i].dayLabel) < 2 || isTreatment(d[i])) continue;
+      if (best < 0 || score(i) > score(best)) best = i;
+    }
+    if (best < 0) break;
+    const len = dayLength(d[best].dayLabel), m = d[best].dayLabel.match(/Day (\d+)–(\d+)/)!;
+    d[best].dayLabel = +m[2] - 1 === +m[1] ? `Day ${m[1]}` : `Day ${m[1]}–${+m[2] - 1}`;
+    const c = changes.find((x) => x.i === best);
+    if (c) c.to--; else changes.push({ i: best, place: d[best].placeText, from: len, to: len - 1 });
+    left--;
+  }
+  let day = 1;
+  d.forEach((x, i) => { const l = i < st ? dayLength(x.dayLabel) : 1; x.dayLabel = l > 1 ? `Day ${day}–${day + l - 1}` : `Day ${day}`; day += l; });
+  return { days: d, changes: changes.map(({ place, from, to }) => ({ place, from, to })), done: k - left };
+}
+
+/** Road leg between two stops: stored km and minutes, or a straight line × 1.35 at 45 km/h when we have none. */
+export function leg(a: string, b: string, legs: Record<string, Leg>, coords: Record<string, LatLng | null>): Leg | null {
+  const L = legs[a + "|" + b] ?? legs[b + "|" + a];
+  if (L) return L;
+  const p = coords[a], q = coords[b];
+  if (!p || !q) return null;
+  const r = Math.PI / 180, d = 2 * 6371 * Math.asin(Math.sqrt(Math.sin(((q[0] - p[0]) * r) / 2) ** 2 + Math.cos(p[0] * r) * Math.cos(q[0] * r) * Math.sin(((q[1] - p[1]) * r) / 2) ** 2));
+  const km = Math.round(d * 1.35);
+  return { km, minutes: Math.round((km / 45) * 60) };
+}
+
+/** "3 h", "2 h 50", "40 min" (rounded to 10 minutes). */
+export function driveTime(minutes: number) {
+  const m = Math.round(minutes / 10) * 10, h = Math.floor(m / 60), mm = m % 60;
+  return h ? `${h} h${mm ? " " + mm : ""}` : `${mm} min`;
+}
+
+/** "Is this trip right for you?": hard days, the longest drive, total km. */
+export function tripFacts(days: Day[], legs: Record<string, Leg>, coords: Record<string, LatLng | null>) {
+  let km = 0, longest: { leg: Leg; from: string; to: string } | null = null;
+  for (const [a, b] of dayPlaces(days)) {
+    if (a === b) continue;
+    const L = leg(a, b, legs, coords);
+    if (!L) continue;
+    km += L.km;
+    if (!longest || L.minutes > longest.leg.minutes) longest = { leg: L, from: a, to: b };
+  }
+  return { hard: days.filter((d) => d.effort === "Hard").length, km, longest };
+}

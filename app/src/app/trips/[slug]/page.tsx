@@ -1,17 +1,27 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
+import { getTripDetail } from "@/lib/data/trip";
 import { getCatalog } from "@/lib/data/catalog";
-import { ComingSoon } from "@/components/site/ComingSoon";
+import { TripView } from "@/components/trip/TripView";
 
 export const revalidate = 300;
-export const metadata: Metadata = { robots: { index: false } };
+export async function generateStaticParams() { return (await getCatalog()).trips.map((t) => ({ slug: t.slug })); }
 
-/** Temporary trip page; the full trip page comes in step 5 part 2. Old trip links go to their new trip. */
+const weeks = (n: number) => { const d = n + 1; return d >= 14 && d <= 15 ? "2-week" : d >= 21 && d <= 22 ? "3-week" : d >= 28 && d <= 29 ? "4-week" : `${d}-day`; };
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const t = await getTripDetail((await params).slug);
+  if (!t || "redirect" in t) return {};
+  return {
+    title: `Sri Lanka ${weeks(t.nights)} itinerary with a private driver · ${t.name} · MadeForSriLanka`,
+    description: `${t.name}: ${t.nights} nights, ${t.plainLine ?? ""}. Your own driver-guide, every price shown, change any day.`.replace(", .", "."),
+  };
+}
+
+/** A trip page: day plan, map, hotels and the price that follows every change (step 5 part 2). */
 export default async function TripPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const { trips, redirects } = await getCatalog();
-  if (redirects[slug]) permanentRedirect(`/trips/${redirects[slug]}`);
-  const t = trips.find((x) => x.slug === slug);
+  const t = await getTripDetail((await params).slug);
   if (!t) notFound();
-  return <ComingSoon title={t.name} line={`${t.nights} nights · ${t.nights + 1} days${t.plainLine ? ` · ${t.plainLine}` : ""}`} />;
+  if ("redirect" in t) permanentRedirect(`/trips/${t.redirect}`);
+  return <TripView t={t} />;
 }
