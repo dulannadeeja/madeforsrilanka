@@ -67,11 +67,11 @@ Connect these at claude.ai → Customize → Connectors, then start a new sessio
 
 Without them, the agent uses Google suggestions (`seo/tools/suggest.py`) and web search, and says "no number".
 
-## Still open (owner)
+## Still needed (real facts; all rules are confirmed by Dulan as owner, 2026-12-01)
 
-- Confirm the driving rule for all trips: about 6 h of driving in a 10-hour day (Dulan, 2026-12-01)
-- The phone number for "Talk to us"
-- Driver per day: 1 day allowed? Airport transfers: later, as an extra?
-- Real prices, hotels, and hotel and day photos
-- Reviews, the SLTDA licence, crew faces
-- Hero video rights; the Kotiya name trademark check; Google Maps terms for the live site
+- The "Talk to us" phone number
+- Real prices: day rates, km rates, the driver-guide's stay, hotel rates by season, tickets, activities, the toll table
+- Real hotel names and photos; place, car and day photos; driver-guide profiles with each one's written OK
+- Reviews, the SLTDA licence number, the company registration
+- The Ayurveda partner, a bird guide, German-speaking driver-guides
+- Hero video rights; the Kotiya name check; Google Maps terms for the live site

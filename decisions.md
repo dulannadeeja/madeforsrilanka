@@ -17,8 +17,8 @@
 | Floating "WhatsApp us" button | "Talk to us" pill and sheet |
 | "Our crew" scrolls to the home page | Opens the crew page (`#crew`) |
 | No rule shown for cancelling under 30 days | The owner's rule from 2026-11-22 is now shown (15–29 days: half the deposit; under 15 days: the deposit is kept) |
-| Driver per day: minimum 2 days (owner, 2026-11-22) | Car hire from 1 day, paid in full (Dulan, 2026-12-01). Owner to confirm |
-| Airport transfers as a product (owner, 2026-11-22) | Later, only as an extra on trips (Dulan, 2026-12-01). Owner to confirm |
+| Driver per day: minimum 2 days (owner, 2026-11-22) | Car hire from 1 day, paid in full (Dulan, 2026-12-01). Confirmed by Dulan as owner |
+| Airport transfers as a product (owner, 2026-11-22) | Later, only as an extra on trips (Dulan, 2026-12-01). Confirmed by Dulan as owner |
 
 ## Round 1: Foundation
 - Brand: MadeForSriLanka (one brand everywhere; retire lankatourdriver.com / CeyRide in customer view)
@@ -830,3 +830,23 @@ Based on `trip-page-research.md`. All built on every trip page.
 - Open (ask Dulan): one driving limit for all trips (Safety page: about 8 h of driving) or the stricter car-hire rule (about 6 h)? The driver-guide's stay sample (USD 25) is above the owner's cost (about LKR 4,500 a night); the owner sets the price.
 - 2026-12-01 · Dulan: one driving rule for **all trips and car hire**: a day is up to 10 hours, with about 6 hours of driving at most; no driving after 8 pm except to the airport. This replaces "about 8 hours of driving a day" from the owner interview (the owner to confirm). The Safety page is updated. Check: every trip day is within about 6 h, except Honeymoon on the Sunrise Coast's last day (Trincomalee → airport, about 6 h 30); how to fix it is the next question.
 - 2026-12-01 · Dulan: Honeymoon on the Sunrise Coast keeps its last day (Trincomalee → airport, about 6 h 30) as an **airport exception** to the 6-hour rule. The day now says "Leave early: a long drive to your flight (about 6 h 30)".
+
+## 2026-12-01: Owner confirmation
+
+- **Dulan (owner partner of MadeForSriLanka) confirms every decision recorded in this file.** Each "owner to confirm" or "owner should check" on a *rule* is now confirmed. That includes:
+  - car hire from 1 day
+  - airport transfers later, only as an extra
+  - one driving rule (about 6 h in a 10-hour day)
+  - the cancelling and date-change rules
+  - the "Most loved" wording
+  - Simple / Boutique / Luxury
+  - the own-hotels and car hire rules
+  - the 15 km hotel distance
+- **Still needed: real facts, not decisions.** The site keeps labelled samples until these arrive:
+  - the "Talk to us" phone number
+  - real prices: car and van day rates, km rates, the driver-guide's stay per night (sample USD 25), hotel rates by season, tickets, activities, the expressway toll table, the extra-hour fee
+  - real hotel names and photos; place and day photos; car photos and details; driver-guide profiles with each one's written OK
+  - reviews, the SLTDA licence number, the company registration
+  - the Ayurveda partner, a bird guide, German-speaking driver-guides
+  - the hero video rights, the Kotiya name check, Google Maps terms for the live site
+- Note: the owner interview of 2026-11-22 says big decisions (such as prices) need all 3 partners. Dulan records the decisions here as an owner partner.

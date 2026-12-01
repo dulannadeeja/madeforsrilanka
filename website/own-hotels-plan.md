@@ -2,7 +2,7 @@
 
 **Why:** many visitors book their own hotels and hire only a private car and driver-guide. "Private driver" searches appear in all 5 markets (`seo/2026-12-01-search-words.md`).
 
-## Decisions (Dulan, 2026-12-01; the owner confirms the sample amounts)
+## Decisions (Dulan, 2026-12-01; rules confirmed by Dulan as owner, 2026-12-01; the sample amounts still need real values)
 
 | # | Question | Answer |
 | --- | --- | --- |

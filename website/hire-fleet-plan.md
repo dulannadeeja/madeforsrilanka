@@ -5,7 +5,7 @@
 - Trust (real people, real cars) was our biggest gap in the research.
 - **Not built (Dulan, 2026-12-01):** a map with pins and price per km for any A → B. Fixed-price airport transfers come later, only as an extra on trips.
 
-## Decisions (Dulan, 2026-12-01; the owner confirms the sample amounts)
+## Decisions (Dulan, 2026-12-01; rules confirmed by Dulan as owner, 2026-12-01; the sample amounts still need real values)
 
 | # | Question | Answer |
 | --- | --- | --- |

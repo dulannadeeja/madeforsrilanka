@@ -67,10 +67,10 @@ Private Sri Lanka trips run by a small local crew from the south coast (Galle an
 
 | Topic | Owner interview | Later decision (wins) | Action |
 | --- | --- | --- | --- |
-| Driver per day | Minimum 2 days | 1 day allowed, paid in full (Dulan, 2026-12-01) | Owner to confirm |
-| Airport transfers | A product with zone prices | Later, only as an extra | Owner to confirm |
-| Driving limit | About 8 hours of driving a day | **All trips and car hire:** 10-hour day, about 6 h of driving, no driving after 8 pm except to the airport (Dulan, 2026-12-01) | Owner to confirm |
-| Driver-guide's stay (own hotels, car hire) | Room LKR 3,000 + meals LKR 1,500 a night (cost) | Sample USD 25 a night shown | Owner sets the real price |
+| Driver per day | Minimum 2 days | 1 day allowed, paid in full (Dulan, 2026-12-01) | Confirmed by Dulan (owner), 2026-12-01 |
+| Airport transfers | A product with zone prices | Later, only as an extra | Confirmed by Dulan (owner), 2026-12-01 |
+| Driving limit | About 8 hours of driving a day | **All trips and car hire:** 10-hour day, about 6 h of driving, no driving after 8 pm except to the airport (Dulan, 2026-12-01) | Confirmed by Dulan (owner), 2026-12-01 |
+| Driver-guide's stay (own hotels, car hire) | Room LKR 3,000 + meals LKR 1,500 a night (cost) | Sample USD 25 a night shown | Rule confirmed; the real amount is still needed |
 | Round tours | 4 packages | 23 ready trips | Done by Dulan's catalogue decisions |
 | Vibes | 6 vibes lead everything | Trips are grouped by season, interest and "Who's coming?" | Done by Dulan's later decisions |
 | Hotel levels | (not named) | Simple / Boutique / Luxury | — |
