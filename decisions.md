@@ -778,3 +778,12 @@ Based on `trip-page-research.md`. All built on every trip page.
 - 2026-12-01 · Dulan: "Yes": built car + driver-guide by the day (`#car-hire`) and the Our crew page (`#crew`: driver-guides + cars) with a home section. The "Our crew" menu links now open the crew page, and the phone menu row reads "Our crew · Driver-guides and cars". The Trips menu list has "Car + driver-guide by the day".
   - Prices on the hire page are not rounded, so the day line is exactly rate × days. Km rates are shown per 100 km (e.g. USD 50 per 100 km).
   - Drive times and km are estimates from our route data. Hill-country legs may take longer; the owner should check the main legs.
+
+## 2026-12-01: Easier for travellers aged 30–65 (plan: `website/easy-plan.md`)
+
+- Dulan: our target is travellers aged 30–65.
+- Dulan: text at least 16 px (small notes at least 14 px), and buttons and links at least 44 px tall.
+- Dulan: keep Kotiya as it is, but make its button the main one at the top of the home page and All trips.
+- Dulan: All trips shows the most loved trips first, then folded groups (3 + "See all"), with simpler cards that have one button. Card options move to the trip page.
+- Dulan: keep all 12 home sections, but the most important ones fit in the first 8 screens.
+- Dulan: a "Talk to us" pill (WhatsApp, call me back, email, phone) + a "Prefer to talk?" strip on every page. The phone number comes from the owner.
