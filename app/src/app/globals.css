@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* Design tokens from website/DESIGN.md (Fresh). Change DESIGN.md first, then here. */
+@theme {
+  --color-page: #F5F5EB;
+  --color-card: #FFFFFF;
+  --color-tint: rgb(25 25 15 / 0.05);
+  --color-line: rgb(25 25 15 / 0.10);
+  --color-sand: #D2D2C8;
+  --color-ink: #14140F;
+  --color-mute: #6E6E64;
+  --color-lime: #BEFF50;
+  --color-forest: #2F4A2A;
+  --color-clay: #A4472A;
+  --color-ochre: #E3A13B;
+
+  --font-sans: var(--font-onest), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sinhala: var(--font-noto-sinhala), sans-serif;
+
+  /* Sizes for travellers aged 30-65 (Dulan, 2026-12-01): reading 16 px, never under 14 px, taps 44 px */
+  --text-small: 14px;
+  --text-body: 16px;
+  --text-lead: 18px;
+  --spacing-tap: 44px;
+
+  --radius-card: 28px;
+  --radius-pill: 999px;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font: 400 17px/1.55 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
