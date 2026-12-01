@@ -8,16 +8,18 @@ import { Icon } from "./Icon";
  */
 export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  const close = useRef(onClose);
+  useEffect(() => { close.current = onClose; });
   useEffect(() => {
     if (!open) return;
     const back = document.activeElement as HTMLElement | null;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     ref.current?.focus();
-    const key = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") close.current(); };
     document.addEventListener("keydown", key);
     return () => { document.removeEventListener("keydown", key); document.body.style.overflow = prev; back?.focus(); };
-  }, [open, onClose]);
+  }, [open]); // runs only when the sheet opens or closes, so taps inside it keep their focus
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 grid items-end justify-items-center md:items-center">

@@ -8,7 +8,7 @@ import { Sheet } from "../ui/Sheet";
 /** "Talk to us" (Dulan, 2026-12-01): WhatsApp · Call me back · Email · Phone. The phone number comes from the owner. */
 export const CONTACT = { whatsapp: "", email: "hello@madeforsrilanka.com", phone: "" };
 
-function TalkSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function TalkSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
     <Sheet open={open} onClose={onClose} title="Talk to us">
       <p className="mb-4 text-lead text-mute">A real person from our crew answers, 7am–10pm Sri Lanka time.</p>
@@ -28,7 +28,7 @@ export function TalkButton() {
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} aria-label="Talk to us. A real person from our crew answers."
-        className="fixed bottom-[calc(18px+env(safe-area-inset-bottom,0px))] right-4 z-30 flex min-h-14 items-center gap-2.5 rounded-full bg-ink py-1.5 pl-1.5 pr-5 font-semibold text-white shadow-[0_14px_30px_rgba(20,20,15,.25)]">
+        className="fixed bottom-[calc(18px+env(safe-area-inset-bottom,0px))] in-data-[bar]:bottom-[calc(96px+env(safe-area-inset-bottom,0px))] lg:in-data-[bar]:bottom-[calc(18px+env(safe-area-inset-bottom,0px))] right-4 z-30 print:hidden flex min-h-14 items-center gap-2.5 rounded-full bg-ink py-1.5 pl-1.5 pr-5 font-semibold text-white shadow-[0_14px_30px_rgba(20,20,15,.25)]">
         <span className="grid size-[46px] place-items-center rounded-full bg-lime"><Image src="/img/kotiya-head.svg" alt="" width={36} height={36} /></span>
         <span className="grid leading-tight">Talk to us<small className="hidden text-small font-normal opacity-80 sm:block">Real people · 7am–10pm</small></span>
       </button>

@@ -1,0 +1,84 @@
+import "server-only";
+import { cache } from "react";
+import { asc, eq } from "drizzle-orm";
+import * as t from "@/db/schema";
+import { getDb } from "./db";
+import { getCatalog, type TripSummary } from "./catalog";
+import type { Day, Leg, LatLng } from "@/lib/trips/days";
+import type { ExperiencePrice, HotelLevel, PriceSettings } from "@/lib/pricing";
+
+export type PlaceInfo = { id: string; name: string; area: string | null; what: string | null; howLong: string | null; howHard: string | null;
+  bestTimeOfDay: string | null; image: string | null; isPage: boolean; parentId: string | null };
+export type ExpInfo = { id: string; name: string; timeText: string | null; effort: string | null; image: string | null; tip: string | null;
+  easierChoice: string | null; placeId: string | null; placeLabel: string };
+export type TripRoute = { variant: string; label: string | null; placeIds: string[]; days: Day[] };
+export type TripDetail = {
+  slug: string; name: string; plainLine: string | null; nights: number; image: string | null; lead: string | null; bestFor: string | null;
+  pickThisIf: string | null; bestMonthsText: string | null; seasonType: string | null; isMostLoved: boolean;
+  treatment: { label: string; perPersonUsd: number } | null;
+  routes: TripRoute[];
+  places: Record<string, PlaceInfo>; coords: Record<string, LatLng | null>; legs: Record<string, Leg>;
+  hotels: Record<string, Partial<Record<HotelLevel, string>>>; experiences: Record<string, ExpInfo>;
+  similar: TripSummary[];
+  gentle: { slug: string; name: string } | null; // the trip with no climbs and short drives
+  settings: PriceSettings; prices: Record<string, ExperiencePrice>;
+};
+
+/** One trip with everything its page needs. Returns a redirect slug for old trips, or null when there is no such trip. */
+export const getTripDetail = cache(async (slug: string): Promise<TripDetail | { redirect: string } | null> => {
+  const db = await getDb();
+  const [trip] = await db.select().from(t.trips).where(eq(t.trips.slug, slug));
+  if (!trip) return null;
+  if (trip.redirectTo) return { redirect: trip.redirectTo };
+  if (trip.isHidden) return null;
+  const [routes, days, places, legs, hotels, exps, catalog] = await Promise.all([
+    db.select().from(t.tripRoutes).where(eq(t.tripRoutes.tripSlug, slug)),
+    db.select().from(t.tripDays).where(eq(t.tripDays.tripSlug, slug)).orderBy(asc(t.tripDays.position)),
+    db.select().from(t.places), db.select().from(t.roadLegs), db.select().from(t.hotels), db.select().from(t.experiences), getCatalog(),
+  ]);
+  const byVariant = (v: string): Day[] => days.filter((d) => d.variant === v).map((d) => ({ dayLabel: d.dayLabel, placeText: d.placeText, title: d.title,
+    effort: d.effort, included: d.included, addOns: d.addOns, note: d.note }));
+  const order = ["main", "w", "s"];
+  const R: TripRoute[] = routes.sort((a, b) => order.indexOf(a.variant) - order.indexOf(b.variant))
+    .map((r) => ({ variant: r.variant, label: r.label, placeIds: r.placeIds, days: byVariant(r.variant) }));
+
+  const P: Record<string, PlaceInfo> = {}, coords: Record<string, LatLng | null> = {};
+  for (const p of places) {
+    P[p.id] = { id: p.id, name: p.name, area: p.area, what: p.what, howLong: p.howLong, howHard: p.howHard, bestTimeOfDay: p.bestTimeOfDay,
+      image: p.images[0] ?? null, isPage: p.isPage, parentId: p.parentId };
+    coords[p.id] = p.lat != null && p.lng != null ? [p.lat, p.lng] : null;
+  }
+  const L: Record<string, Leg> = {};
+  for (const l of legs) if (l.km != null && l.minutes != null) L[l.a + "|" + l.b] = { km: l.km, minutes: l.minutes, passBy: l.passBy };
+  const H: TripDetail["hotels"] = {};
+  for (const h of hotels) (H[h.placeId] ??= {})[h.level] = h.name;
+  const X: Record<string, ExpInfo> = {};
+  for (const x of exps) {
+    const det = (x.details ?? {}) as { tip?: string };
+    X[x.id] = { id: x.id, name: x.name, timeText: x.timeText, effort: x.effort, image: x.image, tip: det.tip ?? null, easierChoice: x.easierChoice,
+      placeId: x.placeId, placeLabel: x.placeLabel };
+  }
+
+  // Similar trips: same group, then same theme, then Most loved (as in the mockup).
+  const { trips, groups } = catalog;
+  const loved = groups.find((g) => g.isMostLoved);
+  const group = groups.find((g) => !g.isMostLoved && g.tripSlugs.includes(slug));
+  const themed = trips.filter((x) => x.slug !== slug && trip.themes.some((th) => x.themes.includes(th))).map((x) => x.slug);
+  const pool = [...(group?.tripSlugs ?? []), ...themed, ...(loved?.tripSlugs ?? [])].filter((v, i, a) => v !== slug && a.indexOf(v) === i);
+  const similar = pool.map((s) => trips.find((x) => x.slug === s)).filter((x): x is TripSummary => !!x).slice(0, 3);
+
+  const gentle = trips.find((x) => x.slug === "slow-gentle");
+  return {
+    slug, name: trip.name, plainLine: trip.plainLine, nights: trip.nights, image: trip.image, lead: trip.lead, bestFor: trip.bestFor,
+    pickThisIf: trip.pickThisIf, bestMonthsText: trip.bestMonthsText, seasonType: trip.seasonType, isMostLoved: !!loved?.tripSlugs.includes(slug),
+    treatment: trip.treatmentLabel ? { label: trip.treatmentLabel, perPersonUsd: trip.treatmentPerPersonUsd ?? 0 } : null,
+    routes: R, places: P, coords, legs: L, hotels: H, experiences: X, similar, gentle: gentle ? { slug: gentle.slug, name: gentle.name } : null, settings: catalog.settings, prices: catalog.experiences,
+  };
+});
+
+/** One place, for its page. */
+export const getPlace = cache(async (id: string) => {
+  const db = await getDb();
+  const [p] = await db.select().from(t.places).where(eq(t.places.id, id));
+  return p ?? null;
+});
