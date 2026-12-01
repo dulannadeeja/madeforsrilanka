@@ -787,3 +787,10 @@ Based on `trip-page-research.md`. All built on every trip page.
 - Dulan: All trips shows the most loved trips first, then folded groups (3 + "See all"), with simpler cards that have one button. Card options move to the trip page.
 - Dulan: keep all 12 home sections, but the most important ones fit in the first 8 screens.
 - Dulan: a "Talk to us" pill (WhatsApp, call me back, email, phone) + a "Prefer to talk?" strip on every page. The phone number comes from the owner.
+- 2026-12-01 · Dulan: "Yes": built the easier site (`website/easy-plan.md`). Measured on a phone afterwards:
+  - text under 14 px: 0 (only the map's © OpenStreetMap credit is smaller)
+  - small tap targets: 0 (checkboxes sit in 44 px label rows)
+  - All trips: 26 → 13 screens
+  - home: the 7 key sections all start within 8 screens (the last ends at 8.3)
+  - Also done: the hero button is now "Plan my trip with Kotiya"; Kotiya's box is at the top of All trips, with the other filters folded under "More filters"; trip cards have one button, "See this trip"; the home trips section shows the 5 most loved + "See all"; the "From the road" clips and reviews box moved into "Real trips"; the chat button is now "Talk to us" (WhatsApp, call back, email, phone placeholder), with a "Prefer to talk?" strip above every footer.
+  - The phone number is still needed from the owner.
