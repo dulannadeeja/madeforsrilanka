@@ -13,7 +13,8 @@ import { count } from "drizzle-orm";
 
 async function main() {
   const cmd = process.argv[2];
-  const url = process.env.DATABASE_URL;
+  // Migrations use the direct connection (Neon sets DATABASE_URL_UNPOOLED); the site uses the pooled DATABASE_URL.
+  const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
   if (!url && cmd === "setup") { console.log("setup skipped: DATABASE_URL is not set"); return; }
   if (!url) throw new Error("Set DATABASE_URL first");
   const sql = postgres(url, { max: 1 });
