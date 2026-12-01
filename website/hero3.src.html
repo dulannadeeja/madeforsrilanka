@@ -1,0 +1,225 @@
+<meta charset="utf-8">
+<title>MFSL Hero Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel brand, a review wall for Dulan
+   IDEA three hero directions pinned side by side as real phones and laptops, each with its verdict
+   PICTURE the six live frames (phone + laptop per direction) built in the site's own tokens
+   COLOUR stone ground, white cards, ink, lime action, clay for what big tours add
+   TYPE Onest
+   LAYOUT laptop: each direction is a band, phone left, laptop right, notes below; phone: stacked */
+:root{color-scheme:light;--page:#F5F5EB;--card:#fff;--ink:#14140F;--mute:#6E6E64;--line:rgba(25,25,15,.1);--lime:#BEFF50;--clay:#A4472A;--tint:#EBEBE1}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--page);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.04;letter-spacing:-.03em;margin:0 0 12px;font-weight:600;max-width:18ch}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px;font-weight:600}
+p{margin:0 0 10px}.mute{color:var(--mute)}.lead{font-size:18px;max-width:64ch}
+.white{background:var(--card)}
+.dir{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:22px}
+.tag{display:inline-flex;align-items:center;gap:10px;font-weight:600;margin-bottom:8px}
+.tag i{font-style:normal;background:var(--ink);color:#fff;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px}
+.pick{display:inline-block;background:var(--lime);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:600;margin-left:8px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.notes div{background:var(--page);border-radius:20px;padding:16px}
+.white .notes div{background:var(--page)}
+.notes h4{margin:0 0 6px;font-size:15px}
+.notes ul{margin:0;padding-left:18px;font-size:15px}
+/* frames */
+.phone{width:300px;border-radius:42px;background:#14140F;padding:9px;box-shadow:0 18px 40px rgba(20,20,15,.16)}
+.pscr{width:282px;height:600px;border-radius:33px;overflow:hidden;position:relative;background:var(--page)}
+.pscr>.s{width:360px;height:750px;transform:scale(.7834);transform-origin:0 0;position:relative}
+.lap{background:#14140F;border-radius:16px;padding:8px;box-shadow:0 18px 40px rgba(20,20,15,.16)}
+.lscr{border-radius:9px;overflow:hidden;position:relative;background:var(--page);aspect-ratio:1280/760}
+.lscr>.s{width:1280px;height:760px;transform-origin:0 0;position:absolute;left:0;top:0}
+.cap{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
+/* shared site bits */
+.s{font-size:16px;line-height:1.5;color:var(--ink);overflow:hidden}
+.nav{display:flex;align-items:center;gap:10px;padding:22px 16px}
+.nav svg.lk{height:28px;width:auto;display:block}
+.nav .ham{margin-left:auto;width:44px;height:44px;display:grid;place-items:center}
+.nav .ham::before{content:"";width:20px;height:9px;border-top:2.2px solid currentColor;border-bottom:2.2px solid currentColor}
+.d .nav{padding:20px 40px;gap:30px}.d .nav svg.lk{height:36px}
+.links{display:flex;gap:28px;font-size:16px}.d .links+.cta{margin-left:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font-weight:500;font-size:16px;white-space:nowrap;border:0}
+.lime{background:var(--lime);color:var(--ink)}.ol{box-shadow:inset 0 0 0 1.5px currentColor;background:none;color:inherit}.inkb{background:var(--ink);color:#fff}
+.btn svg{width:16px;height:16px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}
+.ticks span{display:inline-flex;gap:7px;align-items:center}
+.ticks span::before{content:"";width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314140F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12l5 5L20 6'/%3E%3C/svg%3E") center/contain no-repeat}
+.row{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.row:last-child{border-bottom:0}
+.row::before{content:"";flex:0 0 18px;height:18px;border-radius:50%;background-position:center;background-repeat:no-repeat;background-size:18px}
+.ok::before{background-color:var(--lime);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.3l3 3 6-6.3' fill='none' stroke='%2314140F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.no{color:var(--clay);text-decoration:line-through;text-decoration-thickness:1.5px}
+.no::before{box-shadow:inset 0 0 0 1.5px var(--clay);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 7l6 6M13 7l-6 6' stroke='%23A4472A' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")}
+.samp{font-size:12px;color:var(--mute)}
+/* 1 film first */
+.f1{background:#1d2622;color:#fff}
+.f1 .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.f1 .bg video{width:100%;height:100%;object-fit:cover}
+.f1 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,15,.15) 0,rgba(20,20,15,.35) 30%,rgba(20,20,15,.7) 55%,rgba(20,20,15,.88))}
+.f1 .nav{position:relative;margin:14px 12px 0;background:var(--page);color:var(--ink);border-radius:28px;padding:10px 12px 10px 16px}
+.d.f1 .nav{margin:18px 32px 0;padding:10px 12px 10px 24px}
+.f1 .copy{position:absolute;left:0;right:0;bottom:0;padding:0 20px 26px}
+.m.f1 h3{font-size:38px}
+.m.f1 .lede{font-size:15px;margin-bottom:12px}
+.m.f1 .ticks{gap:6px;margin-bottom:14px}
+.m.f1 .btns .btn{min-height:46px}
+.f1 h3{font-size:44px;line-height:.98;letter-spacing:-.035em;font-weight:500;margin:0 0 14px}
+.f1 .lede{font-size:16px;color:#ECECE2;margin-bottom:14px}
+.f1 .ticks{color:#fff;margin-bottom:18px}
+.f1 .ticks span{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border-radius:999px;padding:6px 12px;font-size:13.5px}
+.f1 .ticks span::before{filter:invert(1)}
+.f1 .btns{display:grid;gap:10px}
+.f1 .peek svg{width:16px;height:16px;flex:0 0 16px}
+.f1 .peek{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);color:var(--ink);border-radius:18px;padding:10px 14px;margin-top:12px;font-size:14px}
+.f1 .peek s{color:var(--clay)}
+.d.f1 .copy{padding:0 56px 52px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:40px;align-items:end}
+.d.f1 h3{font-size:80px;max-width:12ch}
+.d.f1 .lede{font-size:19px;max-width:44ch}
+.d.f1 .btns{display:flex;gap:12px}
+.d.f1 .card{background:var(--card);color:var(--ink);border-radius:22px;padding:14px 16px 10px}
+/* 2 two plans */
+.f2 .wrap2{padding:6px 20px 0}
+.f2 h3{font-size:42px;line-height:.98;letter-spacing:-.035em;font-weight:500;margin:6px 0 12px}
+.f2 .lede{color:var(--mute);font-size:16px;margin-bottom:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-radius:999px;padding:4px;margin-bottom:12px}
+.seg button{border:0;background:none;border-radius:999px;min-height:42px;font:500 15px Onest,sans-serif;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.plan{border-radius:22px;padding:14px 16px 10px;background:var(--card)}
+.plan.them{background:#EDEDE3}
+.plan .ph{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:15px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.plan .ph span{font-weight:400;font-size:12px;color:var(--mute)}
+.plan.them .row{color:#55554d}
+.plan.them .row.no{color:var(--clay)}
+.dot::before{box-shadow:inset 0 0 0 1.5px #9a9a90}
+.f2 .btns{display:grid;gap:10px;margin-top:16px}
+.d.f2 .wrap2{display:grid;grid-template-columns:minmax(0,1fr) 640px;gap:56px;padding:40px 56px 0;align-items:start}
+.d.f2 h3{font-size:76px;margin-top:20px}
+.d.f2 .lede{font-size:19px;max-width:40ch}
+.d.f2 .btns{display:flex;gap:12px;margin-top:22px}
+.d.f2 .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.d.f2 .film{margin-top:16px;height:178px;border-radius:24px;background-size:cover;background-position:center 60%;position:relative}
+.d.f2 .film span{position:absolute;left:14px;bottom:12px;background:rgba(255,255,255,.9);border-radius:999px;padding:6px 12px;font-size:13px}
+/* 3 start here */
+.f3 .wrap3{padding:2px 20px 0}
+.f3 h3{font-size:42px;line-height:.98;letter-spacing:-.035em;font-weight:500;margin:4px 0 10px;text-align:center}
+.f3 .lede{color:var(--mute);text-align:center;font-size:15.5px;margin-bottom:16px}
+.planner{background:var(--card);border-radius:26px;padding:16px;box-shadow:0 14px 34px rgba(20,20,15,.1)}
+.planner b{display:block;font-weight:500;font-size:15px;margin:2px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips button{border:0;background:var(--page);border-radius:999px;min-height:40px;padding:0 14px;font:500 14px Onest,sans-serif;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.planner .btn{width:100%}
+.planner small{display:block;text-align:center;color:var(--mute);font-size:12.5px;margin-top:8px}
+.f3 .strip{margin-top:14px;height:150px;border-radius:24px;background-size:cover;background-position:center;position:relative}
+.f3 .strip .ticks{position:absolute;left:10px;right:10px;bottom:10px;gap:6px}
+.f3 .strip .ticks span{background:rgba(255,255,255,.92);border-radius:999px;padding:5px 10px;font-size:12.5px}
+.d.f3 .wrap3{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:56px;padding:44px 56px 0;align-items:start}
+.d.f3 h3{font-size:76px;text-align:left;margin-top:18px}
+.d.f3 .lede{text-align:left;font-size:19px;max-width:40ch}
+.d.f3 .strip{height:230px;margin-top:22px}
+.d.f3 .ticks.top{margin-top:6px}
+/* compare */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+td:first-child{font-weight:600;white-space:nowrap}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.dir{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto}.notes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}}
+@media(prefers-reduced-motion:reduce){video{display:none}}
+</style>
+%%LOGO%%
+<section class="band"><div class="in">
+ <h1>Three hero directions</h1>
+ <p class="lead mute">Same message and words in all three: "Sri Lanka without the tourist traps", our driver-guide line, the three proofs, and "Plan my trip in 2 minutes". What changes is what the first screen leads with: the film, the difference, or the first step. Each one is shown on a phone and on a laptop. The phones work: tap the buttons.</p>
+</div></section>
+
+<section class="band white"><div class="in">
+ <div class="tag"><i>1</i>Film first</div>
+ <h2>The island fills the screen</h2>
+ <p class="mute">The video covers the whole first screen, like a travel film. Headline and buttons sit on the picture. The menu bar floats on top as a stone pill. A small white strip at the bottom hints at the swap.</p>
+ <div class="dir" data-d="1"></div>
+ <div class="notes">
+  <div><h4>Strong for</h4><ul><li>Emotion: the island sells itself</li><li>Feels premium, like a film</li></ul></div>
+  <div><h4>Weak for</h4><ul><li>Our difference is only in small words</li><li>White text depends on dark footage</li></ul></div>
+  <div><h4>Needs</h4><ul><li>Our own, good, dark-enough first frames</li><li>Video rights confirmed</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="in">
+ <div class="tag"><i>2</i>Two plans <span class="pick">My pick</span></div>
+ <h2>Show the difference on day one</h2>
+ <p class="mute">The same day, planned two ways: "a typical big tour" with its shop stops, and "with us" with the waterfall and the sunset. On a phone you switch between them; on a laptop they sit side by side. The video becomes a smaller strip under them.</p>
+ <div class="dir" data-d="2"></div>
+ <div class="notes">
+  <div><h4>Strong for</h4><ul><li>Our "why us" is clear in 3 seconds</li><li>Couples comparing 3–5 companies on a laptop</li></ul></div>
+  <div><h4>Weak for</h4><ul><li>Less emotional than a full film</li><li>Must never look like an attack</li></ul></div>
+  <div><h4>Needs</h4><ul><li>A real trip day, confirmed by the owner</li><li>Never name a company</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band white"><div class="in">
+ <div class="tag"><i>3</i>Start here</div>
+ <h2>The first step is in the hero</h2>
+ <p class="mute">Two quick questions right on the first screen: who is coming and how long. One tap starts the plan with those answers. The film becomes a strip with the three proofs on it. Like a search box on Airbnb, but friendlier.</p>
+ <div class="dir" data-d="3"></div>
+ <div class="notes">
+  <div><h4>Strong for</h4><ul><li>Most plans started: the first tap is easy</li><li>Coast tourists on a phone, booking for tomorrow</li></ul></div>
+  <div><h4>Weak for</h4><ul><li>Feels more like a tool than a story</li><li>The "no commission" idea is smaller</li></ul></div>
+  <div><h4>Needs</h4><ul><li>The quiz to start with these two answers</li><li>Day trips need their own entry</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Side by side</h2>
+ <div class="scroll" style="margin-top:14px"><table>
+  <thead><tr><th></th><th>1 Film first</th><th>2 Two plans</th><th>3 Start here</th></tr></thead>
+  <tbody>
+   <tr><td>Leads with</td><td>Emotion</td><td>Our difference</td><td>The first step</td></tr>
+   <tr><td>"No commission" message</td><td>Small</td><td>Very clear</td><td>Small</td></tr>
+   <tr><td>Best visitor</td><td>Dreamers, Instagram traffic</td><td>Couples comparing companies</td><td>Coast tourists on a phone</td></tr>
+   <tr><td>Change from today</td><td>Medium</td><td>Small: grows the swap card</td><td>Large: needs quiz changes</td></tr>
+   <tr><td>Risk</td><td>Footage quality and rights</td><td>The day must be real</td><td>Feels like a form</td></tr>
+  </tbody></table></div>
+ <p style="margin-top:16px"><b>My pick: 2, Two plans.</b> Your main point is "why not a big company". Direction 2 shows it before anyone reads a word, and it grows from the swap card you already liked. If you want more emotion, 2 can borrow 1's full-width film on laptops.</p>
+ <p class="samp">All trip stops and the day shown are samples, not a real trip yet. Photos are stills from the current hero video.</p>
+</div></section>
+
+<script>
+{
+const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const logo='<svg class="lk" viewBox="0 0 437 64" role="img" aria-label="MadeForSriLanka"><use href="#lg"/></svg>';
+const H='Sri Lanka without the tourist traps.';
+const L='Private trips with your own driver-guide, planned by our local crew, not a call centre. Every price shown before you book.';
+const T='<div class="ticks"><span>No commission stops</span><span>Same driver-guide all trip</span><span>Change the plan as you go</span></div>';
+const them=[['no','Gem shop stop, 45 min'],['dot','Kandy temple, 20 min, with 60 others'],['no','"Free" spice garden tour'],['dot','Lunch at the tour buffet'],['dot','Hotel by 4 pm']];
+const us=[['ok','Swim at Ravana Falls'],['ok','Kandy temple at opening, before the buses'],['ok','Tea at Lipton\'s Seat viewpoint'],['ok','Rice and curry at a roadside home'],['ok','Sunset at Nine Arches Bridge']];
+const rows=a=>a.map(r=>`<div class="row ${r[0]}">${r[1]}</div>`).join('');
+const plan=(k,a,title)=>`<div class="plan ${k}"><div class="ph">${title}<span>Day 3 · sample</span></div>${rows(a)}</div>`;
+const nav=d=>d?`<div class="nav">${logo}<div class="links"><span>Trips</span><span>Day trips</span><span>Before you go</span><span>Our crew</span></div><span class="cta btn lime" style="min-height:44px">Plan my trip ${chev}</span></div>`:`<div class="nav">${logo}<span class="ham" aria-hidden="true"></span></div>`;
+const V={
+ 1:d=>`<div class="s f1 ${d?'d':'m'}"><div class="bg" style="background-image:url(vid/${d?'hero-poster.jpg':'hero-poster-m.jpg'})">${d?'':'<video src="vid/hero-m.mp4" muted autoplay loop playsinline poster="vid/hero-poster-m.jpg" aria-hidden="true"></video>'}</div><div class="shade"></div>${nav(d)}
+  <div class="copy"><div><h3>${H}</h3><p class="lede">${L}</p>${T}<div class="btns"><span class="btn lime">Plan my trip in 2 minutes ${chev}</span><span class="btn ol">See trips</span></div>${d?'':'<div class="peek"><span><s>Gem shops</s>, waterfalls instead. See a sample day</span>'+chev+'</div>'}</div>
+  ${d?`<div class="card"><div class="ph" style="display:flex;justify-content:space-between;font-weight:600;font-size:15px;padding-bottom:6px;border-bottom:1px solid var(--line)">Day 3 · Kandy to Ella<span class="samp">Sample day</span></div>${rows([['no','Gem shop stop, 45 min'],['ok','Swim at Ravana Falls'],['no','"Free" spice garden tour'],['ok','Sunset at Nine Arches Bridge']])}</div>`:''}</div></div>`,
+ 2:d=>`<div class="s f2 ${d?'d':'m'}">${nav(d)}<div class="wrap2"><div><h3>${H}</h3><p class="lede">${L}</p>${d?T:''}<div class="btns"><span class="btn lime">Plan my trip in 2 minutes ${chev}</span>${d?'<span class="btn ol">See trips</span>':''}</div></div>
+  <div>${d?`<div class="pair">${plan('them',them,'A typical big tour')}${plan('us',us,'With us')}</div><div class="film" style="background-image:url(vid/hero-poster.jpg)"><span>Play our film · 21 s</span></div>`
+   :`<div class="seg" role="group" aria-label="Compare the same day"><button aria-pressed="false" data-p="them">Big tour</button><button aria-pressed="true" data-p="us">With us</button></div><div data-plan>${plan('us',us,'With us')}</div>`}</div></div></div>`,
+ 3:d=>`<div class="s f3 ${d?'d':'m'}">${nav(d)}<div class="wrap3"><div><h3>${H}</h3><p class="lede">${L}</p>${d?`<div class="ticks top">${T.slice(19,-6)}</div><div class="strip" style="background-image:url(vid/hero-poster.jpg)"></div>`:''}</div>
+  <div class="planner"><b>Who's coming?</b><div class="chips" data-g="who">${['Couple','Family','Friends','Just me'].map((c,i)=>`<button aria-pressed="${i==0}">${c}</button>`).join('')}</div>
+  <b>How long?</b><div class="chips" data-g="len">${['5 nights','7 nights','10 nights','14 nights'].map((c,i)=>`<button aria-pressed="${i==1}">${c}</button>`).join('')}</div>
+  <span class="btn lime" data-go>See my 7-night trip ${chev}</span><small>6 more quick taps after this · no sign-up</small></div>
+  ${d?'':`<div class="strip" style="background-image:url(vid/hero-poster-m.jpg)">${T}</div>`}</div></div>`};
+document.querySelectorAll('.dir').forEach(el=>{const k=el.dataset.d;el.innerHTML=`<div><div class="phone"><div class="pscr">${V[k](0)}</div></div><p class="cap">Phone</p></div><div><div class="lap"><div class="lscr">${V[k](1)}</div></div><p class="cap">Laptop</p></div>`});
+const fit=()=>document.querySelectorAll('.lscr').forEach(l=>{l.firstElementChild.style.transform=`scale(${l.clientWidth/1280})`});
+fit();new ResizeObserver(fit).observe(document.body);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.p){const s=b.closest('.s');s.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));s.querySelector('[data-plan]').innerHTML=b.dataset.p==='us'?plan('us',us,'With us'):plan('them',them,'A typical big tour');return}
+ const g=b.closest('.chips');if(g){g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(g.dataset.g==='len'){const go=b.closest('.planner').querySelector('[data-go]');go.innerHTML=`See my ${b.textContent.replace(' nights','-night')} trip ${chev}`}}});
+}
+</script>

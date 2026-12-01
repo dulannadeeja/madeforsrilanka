@@ -1,0 +1,234 @@
+## Graham & Lorraine (AU retired, April, 3 weeks, WhatsApp-first, tablet)
+- Outcome: WhatsApp on Three-Week Island Boutique; sure 7/10 after changes; book online 2/10; enquire 9/10.
+- Scores: found 7, clear diff 6, fit trust 5, company trust 5.
+- Bugs:
+  - Winter Sun says "Best Dec–Mar" next to "Great in April"
+  - Slow & Gentle card says "3 beach days" but the page has 6
+  - Hills & Train card shows a beach breakfast photo; Three-Week and Ayurveda share a photo
+  - last day is the airport day, so it looks like N-1 nights
+  - "Slow & easy" chip includes trips with Hard days
+  - the WhatsApp button covers prices on tablet
+  - the send-plan number example is always +44
+  - the menu says "27 ready trips" but the list says 21
+- Missing:
+  - a mobility field in Make it yours
+  - an easier choice or skip on Hard days
+  - a time zone on the hours
+  - phone, call-back or email
+  - cancellation rules near the Book button
+  - a gardens theme
+  - holiday notes (Easter, Sinhala/Tamil New Year 13–14 Apr, rain from late April)
+  - AUD
+  - "Winter Sun" means nothing to Australians
+## Priya (UK group of 7, Feb half-term, 10n, organiser, laptop)
+- Outcome: sent the Family Island plan to her email, then WhatsApp; sure 6/10; book online 3; enquire 9.
+- Scores: found 7, clear diff 7, fit 7, company trust 7.
+- Bugs:
+  - Kotiya family sizes stop at 2 adults + 3 children (dead end for 6 adults + 1 child)
+  - step jumps from 1 to 3 of 8
+  - "Plan with Kotiya" from a trip page drops 7 people / Family / Comfort and shows Boutique for 2
+  - clicking USD resets people to 2
+  - Copy link shows no "Copied" message
+  - the tickets line is a flat USD 110 per person on every trip
+  - the beach add-on differs slightly between trips (870 vs 865)
+  - "Add beach nights" is offered on trips that already end at the beach
+- Missing:
+  - adults + children with ages; a child price
+  - a room set-up choice
+  - vehicle seats and luggage
+  - group price on the cards
+  - Families + Slow combined (multi-generation)
+  - change the nights on a ready trip (Family Island at 10)
+  - GBP
+  - "Share with your group" wording; the shared summary needs rooms, van and per person
+  - add-on prices: say per person or per group
+## Tom & Leah (UK first-timers, Easter, 10n, ~£1,600 each, price hunter, small phone)
+- Outcome: Surf & Adventure + 2 beach nights (USD 2,400 for 2), sent the plan; sure 6/10; book online 5; enquire 8.
+- Scores: found 6, clear diff 5, fit 7, company trust 8.
+- Bugs:
+  - "Lowest price" sort is not in price order (the month fit sorts first)
+  - the Hills & Train photo shows a beach breakfast
+  - the breakdown adds to 2,034 but the total says 2,035 (rounding)
+  - the button says 21 trips but the list says 20
+  - Deep Dive offers the Minneriya elephant gathering in April (out of season)
+- Missing:
+  - price per night, or sort within the chosen length
+  - GBP
+  - a "highlights + beach in 10 nights" trip, or swap days instead of adding nights
+  - visa and tip amounts
+  - Easter and New Year notes
+  - deposit and cancellation rules near the price
+  - "+USD 365": say whether it's for 2 or each
+  - "Great" on everything stops helping
+  - "for friends" put off a couple from Surf & Adventure
+## Kylie (AU Perth family, kids 5 and 9, late Sep–early Oct 14n, impatient scanner, small phone)
+- Outcome: Summer Family (4 people, USD 4,560), Send me this plan to share with her partner; sure 7/10; book online 4; enquire 8.
+- Scores: found 8, clear diff 5, fit 6, company trust 7.
+- Bugs:
+  - no hotel for the Udawalawe night in Summer Family
+  - cards say "for 2" even with Families picked and 4 people set
+  - Make it yours opens with Family picked but 2 people
+  - the picked month chip scrolls out of view
+  - Summer Family says "Best Jul–Aug" but "Great in Sep", and is "Not ideal" in Oct
+  - Family Island's "Pick this if… Dec–Apr" sits next to "OK in Oct"
+  - the WhatsApp number example is +44
+- Missing:
+  - adults and children with ages, carried everywhere, plus a child seat box at checkout
+  - a date range across 2 months
+  - AUD
+  - email at checkout
+  - kids' pool and family room info
+  - Two-Week Island vs Summer Family: same price, difference unclear
+  - "Summer" wording is northern-hemisphere; use months
+## Martin (UK birder and photographer, Nov, 10n solo, niche seeker, laptop)
+- Outcome: WhatsApp for a custom wildlife trip; sure 4/10; book online 2; enquire 7.
+- Scores: found 3, clear diff 5, fit 5, company trust 7.
+- Bugs:
+  - Wildlife & Whales day 3: "Leopards at gate opening" after a 6 h drive
+  - WW presets "Family" when opened directly (the TG first-tag rule)
+  - Kotiya shows a month that looks already selected (Aug)
+  - the menu says "27 ready trips"
+  - the sticky header covers "Your trip so far"
+  - Surf & Adventure and Deep Dive have identical prices
+  - Kotiya "Wild" gives Deep Dive and suggests whales in November
+  - the month label doesn't show on the Kotiya result or on trip pages opened directly
+  - the Solo filter hides the 10+ night trips
+- Missing:
+  - a Wildlife & nature theme
+  - a 10-night wildlife trip (Yala x2, Bundala, Udawalawe, Sinharaja, Minneriya)
+  - birding and photography extras
+  - a naturalist guide
+  - notes on early starts and photo time
+  - a search box
+  - a November note that migrant birds arrive
+  - Deep Dive and Family Island leopard photos are misleading
+## Mia & Josh (AU Melbourne couple, 20 Dec, 3 weeks, price hunters, phone)
+- Outcome: sent the Christmas & New Year + 7 beach nights plan (USD 3,670), put Surf in the basket to compare; sure 6/10; book online 4; enquire 8.
+- Scores: found 7, clear diff 6, fit 7, company trust 7.
+- Bugs:
+  - Send me this plan always says n+2 nights (ignores bn)
+  - the basket silently replaces the trip, and two messages overlap
+  - beach nights leak to the next trip (night count and price don't match)
+  - the picked month chip isn't scrolled into view
+  - "See all 21" when the filtered list shows 16
+  - the sticky header covers the sort controls
+  - +44 example
+- Missing:
+  - AUD
+  - a surf and wildlife theme
+  - a peak Christmas price note
+  - 2 trips in the basket, or a comparison
+  - food on the trip pages
+- Confusing:
+  - Christmas and Slow & Gentle: same price and same photo
+  - "summer/winter" wording for Australians
+  - the Couples chip hides Surf & Adventure
+  - add-on price: per person or for 2?
+## James & Sophie (UK, before the Maldives, Mar, luxury, fast decider, phone)
+- Outcome: BOOKED The Classic Luxury USD 2,820 (deposit USD 850) via Make it yours; sure 7/10; book online 7; enquire 5.
+- Scores: found 9, clear diff 7, fit 6, company trust 6.
+- Bugs:
+  - **MONEY: the card's "Book this trip" (qbook) ignores the hotel switch.** The card shows Luxury USD 2,820; the pay sheet shows Comfort USD 1,490, deposit USD 450.
+  - 21 vs 20 count
+  - luxury prices look too low (sample hotel rates)
+- Missing:
+  - "Going on to the Maldives? We end at the airport" option, and swap Galle for a hills night
+  - end date at booking
+  - email
+  - rename the "Starts with" label to "Route"
+  - the hotel level from the trip page isn't carried back to the list
+## Andreas & Petra (DE, Feb, 3 weeks, comparison shopper, laptop) — round 1 was 4/10
+- Outcome: sent the Three-Week Island Boutique + German guide plan by email; sure 8/10; book online 5; enquire 8.
+- Scores: found 9, clear diff 6, fit 8, company trust 7.
+- Bugs:
+  - beach nights leak to the next trip (Deep Dive showed 17 nights and USD 4,325)
+  - guide language resets while beach nights carry over (uneven state)
+  - the send-plan summary leaves out German
+  - the last day says "then the airport" (night count unclear)
+  - Day 11 Yala "gate opening" after a 2 h drive
+  - photo repeats; Hills & Train shows a beach photo
+- Missing:
+  - EUR
+  - compare 2–3 trips side by side
+  - show the German guide everywhere
+  - shorten the beach week (8 → 5)
+  - real boutique hotels (Marriott isn't boutique)
+- Liked: month labels, the honest German note, Send me this plan.
+## Sanne (NL family, Aug, 16–18n, careful reader, laptop) — round 1 was 4/10
+- Outcome: sent the Summer Family + 4 beach nights plan by email (USD 5,740), then WhatsApp; sure 7/10; book online 4; enquire 8.
+- Scores: found 9, clear diff 5, fit 7, company trust 6.
+- Bugs:
+  - send-plan says 16 nights while the page says 18 (the n+2 bug)
+  - beach nights listed after the "then fly" day
+  - Summer Family day ranges add up to 13 nights, not 14
+  - no Udawalawe or beach-extension hotel
+  - the intro text stays at "14 nights"
+  - the email input in send-plan is unstyled, and typing is lost on the switch
+  - Christmas shown for August with 10+ nights (Not ideal but listed)
+  - "The Elephant Stables" is a Galle hotel, not Kandy (check)
+  - deposit rounding
+  - Green Season panel preset to Couple
+- Missing:
+  - children with ages and child price
+  - room setup
+  - pool and family-room info
+  - a 16–18 night ready trip
+  - EU date picker
+  - Summer Island vs Summer Family: difference unclear
+## Chloe (UK friends of 4, Jul, 10–11n, impatient scanner, phone) — round 1 was 5/10
+- Outcome: sent the Surf & Adventure plan (4 people, USD 3,385) to WhatsApp for the group; sure 8/10; book online 5; enquire 9.
+- Scores: found 9, clear diff 8, fit 7, company trust 7.
+- Bugs:
+  - the summer surf route's day ranges add up to 9 nights, not 10
+  - the total is 2 more than the lines (up5 rounding)
+  - the beach add-on note says "south" even when the summer route is chosen (it checks TFT, not the route)
+  - Make it yours starts on Couple after the Friends chip; "Share with my partner" wording
+  - the picked chips scroll out of view
+- Missing:
+  - group price on cards after choosing Friends or 4 people
+  - a surf photo
+  - food and nightlife in Arugam Bay
+  - a culture add-on
+  - split the deposit between friends
+  - a calming monsoon line near the month chips
+## Camille (FR solo woman, Mar, 12n, safety first, phone) — round 1 was 3/10
+- Outcome: sent the plan by email (not WhatsApp: she won't share her number before knowing the driver); sure 4/10; book online 2; enquire 7.
+- Scores: found 4, clear diff 6, fit 6, company trust 4.
+- Bugs:
+  - **MONEY: Send me this plan shows Ayurveda Retreat USD 2,650 instead of 3,250.** The treatment line (tx) is left out, because spSheet/kApply don't carry tx.
+  - the home Solo pick says "from 1,490 for 2"
+  - the trip page price bar says "for 2" after the Solo filter
+  - trip counts differ: 27 / 21 / 20
+  - Hills & Train photo
+  - asked for 12 nights, got 14 plus "add beach nights"
+  - "Share with my partner" on a solo plan
+  - Ramayana is missing from the full list (by design, but it confuses)
+  - the "Solo… does not change the price" note is wrong
+- Missing:
+  - Safety in the main menu and on the Solo pages
+  - driver facts (how they are checked, a female driver option, changing driver)
+  - a 10–12 night "Slow solo" trip (3–4 Ayurveda or yoga days + temples + train + beach)
+  - Ayurveda in Kotiya should mean "a few days", not the whole retreat
+  - the Solo filter hides the calm trips (Slow & Gentle, Winter Sun)
+  - "Great" on everything doesn't help choose
+## Hans & Ruth (CH retired, Jan, 4 weeks, planner user, tablet) — round 1 was 5/10
+- Outcome: Kotiya gave Winter Sun, Slowly; sent the Luxury + German plan by email; sure 8/10; book online 5; enquire 9.
+- Scores: found 9, clear diff 6, fit 7, company trust 7.
+- Bugs:
+  - nights off by one: the day plan has 27 nights for 28 (Day 28 is the flight day); same on Slow & Gentle
+  - Slow & Gentle last day shows the Mirissa → Galle leg, not the airport drive
+  - Heritance Ahungalla is on the coast, not inland Elpitiya
+  - All trips doesn't take the Kotiya answers
+  - Ayurveda tick doesn't visibly change the price
+  - Real local pre-ticked for slow travellers
+- Confusing:
+  - "Slow and easy" is a style, not a who; can't also pick Couples
+  - "Comfort" sounds good to older people but is the cheapest level (rename "Simple"?)
+  - "short train ride" shows a road time
+  - the trip page says "Plan with Kotiya" right after Kotiya planned it
+- Missing:
+  - CHF/EUR
+  - a mobility question
+  - Ayurveda doctor and daily treatments shown on Winter Sun, and in the Included list
+  - an exact arrival date
+  - the send summary leaves out the month and German
