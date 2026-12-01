@@ -858,3 +858,4 @@ Based on `trip-page-research.md`. All built on every trip page.
 - Dulan: hosting on Vercel + a managed PostgreSQL.
 - Dulan: English first, with every page ready for German (`/en`, `/de`).
 - Dulan: simple admin pages; every price comes from the database.
+- 2026-12-01 · Dulan: "PR + Vercel project". Pull request #1 (step 1) is open into `development`. A Vercel project `madeforsrilanka` (team "dulannadeeja's projects", root folder `app/`, production branch `development`) is linked to the repository. Every push gets a preview link.
