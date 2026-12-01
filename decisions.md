@@ -753,3 +753,4 @@ Based on `trip-page-research.md`. All built on every trip page.
   - a map preview + "View map", which opens a full-screen map with day tabs, "DAY n · place" pins and swipe cards
   - a "See details" sheet with a link to the place page
   - Stop times are general (from the place and activity data).
+- 2026-12-01 · Dulan: "Price for each hotel level" is merged into "Where you stay". At the top: "All hotels", with Simple / Boutique / Luxury, the price per person and about USD X a day. Single stops can still be changed below, and those changes keep their choice. The jump tabs are now Overview · Days · Hotels & prices · Good to know.
