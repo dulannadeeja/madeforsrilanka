@@ -1,0 +1,29 @@
+# Database (step 2)
+
+PostgreSQL, through Drizzle. Tables are in `schema.ts`. The SQL that creates them is in `migrations/`.
+
+| Table | What is in it |
+| --- | --- |
+| `places` | 12 main stops and 10 famous sights (place pages), route stops, and towns for the own-hotel distance check |
+| `road_legs` | For each pair of places: km, minutes, towns you pass, expressway toll |
+| `experiences`, `experience_options` | Things to do, and their price options (price for 2 + each extra person) |
+| `season_types`, `month_notes` | Great / OK months for each season type; holiday notes by month |
+| `trips`, `trip_routes`, `trip_days`, `trip_groups` | Ready trips (feeling name + plain line), their routes (some trips have 2), day plans, groups such as "Most loved" |
+| `hotels` | 3 example hotels per stop (Simple, Boutique, Luxury) |
+| `price_settings` | Every price the site uses, by key (see `price-keys.ts`) |
+| `vehicles`, `driver_guides` | For car hire and the crew page (never car model names; guides only with their written OK) |
+| `guests`, `bookings`, `booking_own_hotels`, `payments` | Bookings, the exact plan and price lines agreed, own hotels, PayHere / bank payments |
+
+**Rules:**
+- Money is whole USD.
+- `is_sample = true` marks sample data. All seed data is a sample until the owner changes it in the admin.
+
+## Commands (inside `app/`, with `DATABASE_URL` set)
+
+| Command | What |
+| --- | --- |
+| `npm run db:generate` | After a change to `schema.ts`: write a new migration |
+| `npm run db:migrate` | Create or update the tables |
+| `npm run db:seed` | Load the sample data from the mockup (`seed/mockup-data.json`). It replaces content, never bookings |
+
+The tests (`seed.test.ts`) build the whole database in memory (PGlite), load the samples twice and check them. They need no database server.
