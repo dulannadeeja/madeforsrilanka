@@ -762,3 +762,4 @@ Based on `trip-page-research.md`. All built on every trip page.
 - Dulan: we check each visitor hotel. Within about 15 km of the stop there is no change. Further away, we show the extra drive time and cost before payment. Sample: USD 0.50 per km; the owner sets the real rate.
 - Dulan: tickets stay included.
 - Dulan: visitors give their hotel names in "My booking" up to 14 days before arrival. The deposit can be paid first.
+- 2026-12-01 · Dulan: "Yes": built "I'll book my own hotels" as planned. Sample amounts: USD 25 a night for the driver-guide's stay, 15 km free, USD 0.50 a km beyond that; the owner sets the real ones. Distances in My booking are rough, worked out from the town, and the crew confirms each hotel.
