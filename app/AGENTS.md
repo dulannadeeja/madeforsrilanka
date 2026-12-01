@@ -12,6 +12,13 @@ Next.js (App Router) + TypeScript + Tailwind CSS. The plan and its steps are in 
 | `npm test` | Vitest only (`src/**/*.test.ts`); builds the database in memory (PGlite) |
 | `npm run db:generate` / `db:migrate` / `db:seed` | Database: see `src/db/README.md` (needs `DATABASE_URL`) |
 
+## Building blocks (`src/components/`)
+
+- **ui/** Button and ButtonLink (lime, ink, outline; 46 or 54 px), Chip and ChipGroup, Stepper, Sheet, JumpTabs, FoldingDay, PhotoGallery (counter + full-screen viewer), RouteMap (our own map), Icon.
+- **site/** SiteHeader (the locked navigation from DESIGN.md), SiteFooter + the "Prefer to talk?" strip, TalkButton ("Talk to us" pill and sheet).
+- See them all at `/components` (not indexed, not linked).
+- **The map** uses maplibre-gl 6.20 (5.x had a critical advisory), with `public/map/` (our Sri Lanka map data + fonts). Its worker file is copied to `public/` on every install (`postinstall`); it is git-ignored and not linted.
+
 ## Rules
 
 - Design tokens live in `src/app/globals.css` (`@theme`). Change `../website/DESIGN.md` first, then the tokens.
