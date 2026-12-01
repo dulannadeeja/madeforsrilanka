@@ -1,3 +1,5 @@
+> **Dated plan (2026-11-29/30).** Later decisions changed it; see `decisions.md` and `product-truth.md` for the current state. Trips now have feeling names (e.g. The Classic → First Love, Deep Dive → Heart of the Island, Two-Week Island → Two Weeks in Paradise, Three-Week Island → The Long Way Round). "Comfort" is now "Simple". Island to Island (Sri Lanka + Maldives) was removed: we sell no Maldives packages. Card options (nights, hotels) moved from the cards to the trip page.
+
 # Ready packages + Things to do: plan (Dulan, 2026-11-29)
 
 Approach A (decided): ready trips stay the main path; a priced "Things to do" library gives add-ons on every trip (only on the trip's route), day trips, and Kotiya suggestions, plus one Things to do page.

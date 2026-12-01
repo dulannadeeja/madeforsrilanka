@@ -1,3 +1,5 @@
+> **Dated brief (2026-11-22).** Current audience: travellers aged 30–65 (Dulan, 2026-12-01). The main button is now "Plan my trip with Kotiya". Current state: `DESIGN.md` › Latest changes and `product-truth.md`.
+
 Scope: MadeForSriLanka website (Persuade): home, vibe accordion, trip pages with price panel, quiz, quick booking, guest trip page (Operate inside the same world).
 Audience: European couples 30–55 planning on laptop; coast tourists on phone booking for tomorrow.
 

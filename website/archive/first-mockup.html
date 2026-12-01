@@ -1,0 +1,614 @@
+<title>MadeForSriLanka Mockup</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: phone-first app shell; one column of "one idea per screen" sections, sheets slide up from the bottom. */
+:root{
+  --jungle:#1F4D3A; --sunset:#F26B3A; --gold:#E3A72F; --sand:#F7F1E7; --ink:#16211C;
+  --bg:var(--sand); --surface:#FFFDF8; --surface2:#EFE6D6; --fg:var(--ink); --muted:#5B655F;
+  --line:#E2D7C4; --brand:var(--jungle); --onbrand:#FFFFFF; --cta:var(--sunset); --oncta:var(--ink);
+  --ok:#2E8B57; --okbg:#E3F1E8; --shadow:0 6px 18px rgba(60,40,10,.10);
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:20px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101814; --surface:#17221C; --surface2:#203028; --fg:#EEF1EC; --muted:#A9B5AD; --line:#2C3D34;
+  --brand:#2D6B51; --onbrand:#FFFFFF; --cta:#F47B4E; --oncta:#16211C; --ok:#5CC48A; --okbg:#1D3527;
+  --shadow:0 6px 18px rgba(0,0,0,.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101814; --surface:#17221C; --surface2:#203028; --fg:#EEF1EC; --muted:#A9B5AD; --line:#2C3D34;
+  --brand:#2D6B51; --onbrand:#FFFFFF; --cta:#F47B4E; --oncta:#16211C; --ok:#5CC48A; --okbg:#1D3527;
+  --shadow:0 6px 18px rgba(0,0,0,.4); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.5 var(--body);margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(26px,6vw,36px)}
+h3{font-size:20px}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.muted{color:var(--muted)}
+.eyebrow{font:600 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mock{font-size:12px;color:var(--muted);background:var(--surface2);border-radius:999px;padding:3px 10px;display:inline-block}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;min-height:58px}
+.logo{display:flex;align-items:center;gap:8px;font:800 19px var(--display);color:var(--brand);text-decoration:none;background:none;border:0;padding:0}
+.logo b{color:var(--sunset)}
+.spacer{flex:1}
+.lang{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 10px;font-size:14px}
+.btn{border:0;border-radius:999px;padding:13px 20px;font-weight:700;background:var(--cta);color:var(--oncta);min-height:46px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--fg);border:2px solid var(--fg)}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.sm{padding:8px 14px;min-height:38px;font-size:15px}
+.btn[disabled]{background:var(--surface2);color:var(--muted);cursor:not-allowed}
+.btn,.lang,.logo{white-space:nowrap}
+@media(max-width:430px){.lang{display:none}.logo{font-size:17px}.bar .btn.sm{padding:8px 12px}}
+.stepper{display:flex;align-items:center;gap:8px;font-size:13px;min-height:30px;color:var(--muted);overflow-x:auto;white-space:nowrap}
+.stepper .s{display:flex;gap:6px;align-items:center}
+.stepper .n{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--surface2)}
+.stepper .s.on{color:var(--fg);font-weight:700}.stepper .s.on .n{background:var(--cta);color:var(--oncta)}
+.stepper .s.done .n{background:var(--ok);color:#fff}
+.stepper .dash{width:18px;height:2px;background:var(--line)}
+.nav-hide{display:none}
+@media (min-width:860px){.nav-hide{display:flex;gap:18px;font-weight:600;font-size:15px}.nav-hide a{color:var(--fg);text-decoration:none}}
+
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden;
+ background:linear-gradient(180deg,rgba(10,20,14,.15),rgba(10,20,14,.65)),
+ radial-gradient(120% 80% at 70% 20%,#F6C46A 0%,#E08A3C 30%,#5B7A3A 62%,#1F4D3A 100%)}
+.hero .wrap{padding-block:56px 40px;display:grid;gap:18px}
+.hero h1{font-size:clamp(40px,11vw,76px);max-width:12ch}
+.hero .sub{font-size:18px;max-width:34ch;opacity:.95}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap}
+.trust{font-size:14px;opacity:.95;display:flex;gap:6px 14px;flex-wrap:wrap}
+.trust span::before{content:"✓ ";color:var(--gold);font-weight:700}
+.vidtag{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:14px;font-size:12px;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:999px}
+
+section.blk{padding-block:44px}
+.head{display:grid;gap:8px;margin-bottom:22px}
+.promises{display:grid;gap:12px}
+@media(min-width:760px){.promises{grid-template-columns:repeat(3,1fr)}}
+.promise{background:var(--surface);border-radius:var(--r);padding:18px;display:grid;gap:6px;box-shadow:var(--shadow)}
+.promise .k{font:800 13px var(--display);color:var(--sunset);letter-spacing:.06em}
+.promise h3{font-size:19px}
+
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mate{display:grid;gap:8px}
+.avatar{aspect-ratio:3/4;border-radius:16px;background:linear-gradient(160deg,var(--gold),var(--jungle));position:relative;max-width:100%}
+.avatar span{position:absolute;left:8px;bottom:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:999px}
+.mate b{font-family:var(--display);font-size:17px}
+.mate small{color:var(--muted);font-size:13px;line-height:1.3}
+
+/* vibes */
+.vibes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:860px){.vibes{grid-template-columns:repeat(6,1fr)}}
+.vibe{border:0;border-radius:18px;aspect-ratio:3/4;color:#fff;text-align:left;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;outline:2px solid transparent;transition:transform .2s,outline-color .2s;position:relative;max-width:100%}
+.vibe .ic{font-size:26px}
+.vibe b{font:800 22px var(--display)}
+.vibe small{font-size:13px;opacity:.9}
+.vibe[aria-pressed="true"]{outline:3px solid var(--sunset);transform:translateY(-3px)}
+.v-wild{background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.6)),linear-gradient(140deg,#8C6A2B,#3E4F25)}
+.v-calm{background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.55)),linear-gradient(140deg,#7FB3A7,#2D6E6A)}
+.v-rom{background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.55)),linear-gradient(140deg,#F2A67E,#9B3F4D)}
+.v-soc{background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.6)),linear-gradient(140deg,#E3A72F,#7A2E5C)}
+.v-adv{background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.6)),linear-gradient(140deg,#6F8F4E,#2B3B2A)}
+.v-loc{background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.6)),linear-gradient(140deg,#C98A4B,#6B4226)}
+.moments{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:16px}
+.exp{flex:0 0 min(78%,300px);scroll-snap-align:start;background:var(--surface);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.exp .ph{aspect-ratio:4/3;position:relative;max-width:100%}
+.exp .ph .tl{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.4);color:#fff;font-size:12px;border-radius:999px;padding:3px 9px}
+.exp .ph .tr{position:absolute;right:10px;top:10px;background:#fff;color:var(--ink);font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px}
+.exp .bd{padding:14px;display:grid;gap:6px;flex:1}
+.exp h3{font-size:19px}
+.exp .place{font-size:13px;color:var(--muted)}
+.exp .real{font-style:italic;font-size:14px;color:var(--muted)}
+.facts{display:flex;gap:12px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* quiz teaser */
+.teaser{background:var(--brand);color:var(--onbrand);border-radius:28px;padding:24px;display:grid;gap:14px;grid-template-columns:auto 1fr;align-items:center}
+.teaser p{opacity:.9}
+.teaser .btn{grid-column:1/-1;justify-self:start}
+
+/* packages */
+.packs{display:grid;gap:14px}
+@media(min-width:760px){.packs{grid-template-columns:repeat(2,1fr)}}
+.pack{background:var(--surface);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;text-align:left;border:0;padding:0}
+.pack .top{color:#fff;padding:18px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55)),linear-gradient(130deg,#E08A3C,#1F4D3A)}
+.pack .top b{font:800 24px var(--display)}
+.pack .mid{padding:14px 18px;display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;background:var(--surface2);border-radius:999px;padding:4px 10px}
+.pack .foot{background:var(--surface2);padding:12px 18px;display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:auto}
+.pack .foot small{font-size:13px;color:var(--muted)}
+.pack .foot strong{font-variant-numeric:tabular-nums}
+
+.already{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px}
+.mini{flex:0 0 220px;background:var(--surface);border-radius:18px;padding:14px;display:grid;gap:6px;box-shadow:var(--shadow);border:0;text-align:left}
+.mini.sig{background:var(--brand);color:var(--onbrand)}
+.mini .p{font-weight:700;font-variant-numeric:tabular-nums}
+
+.dont{display:grid;gap:12px}
+@media(min-width:760px){.dont{grid-template-columns:1fr 1fr}}
+.col{background:var(--surface);border-radius:var(--r);padding:18px;display:grid;gap:10px}
+.col ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.col.no li::before{content:"✕ ";color:#C2412D;font-weight:800}
+.col.yes li::before{content:"✓ ";color:var(--ok);font-weight:800}
+
+.footer{background:var(--brand);color:var(--onbrand);padding-block:32px;margin-top:20px}
+.footer .wrap{display:grid;gap:10px;font-size:14px}
+
+/* package view */
+.phero{color:#fff;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.6)),linear-gradient(140deg,#F0B35A,#2B5A40)}
+.phero .wrap{padding-block:36px 28px;display:grid;gap:10px}
+.phero h1{font-size:clamp(34px,9vw,56px)}
+.pgrid{display:grid;gap:22px;padding-block:24px 120px}
+@media(min-width:960px){.pgrid{grid-template-columns:1fr 360px;align-items:start;padding-bottom:40px}}
+.mapbox{background:var(--surface);border-radius:var(--r);padding:12px;box-shadow:var(--shadow)}
+.mapbox svg{width:100%;height:auto;display:block;max-width:100%}
+.days{display:grid;gap:12px}
+.day{background:var(--surface);border-radius:var(--r);padding:16px;display:grid;gap:6px;box-shadow:var(--shadow)}
+.day .meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--muted)}
+.effort{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--okbg);color:var(--ok)}
+.effort.hard{background:#FBE7DD;color:#B4441F}
+.day details{font-size:15px}
+.day summary{cursor:pointer;color:var(--brand);font-weight:600}
+.panel{display:none}
+@media(min-width:960px){.panel{display:block;position:sticky;top:110px;background:var(--surface);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}}
+
+/* sticky bottom bar + sheets */
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);
+ padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+ display:flex;align-items:center;gap:12px;justify-content:space-between}
+@media(min-width:960px){.bottombar.pkgbar{display:none}}
+.bottombar .tot{font:800 20px var(--display);font-variant-numeric:tabular-nums}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--surface);border-radius:24px 24px 0 0;max-height:88vh;overflow:auto;
+ padding:8px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+ animation:up .22s ease-out;max-width:620px;margin:0 auto}
+@keyframes up{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:6px auto 12px}
+.sheet h3{margin-bottom:4px}
+.fld{display:grid;gap:8px;padding-block:12px;border-bottom:1px solid var(--line)}
+.fld label,.fld .lb{font-weight:600;font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.opt{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600}
+.opt[aria-pressed="true"]{border-color:var(--sunset);background:var(--surface2)}
+.num{width:44px;height:44px;padding:0;border-radius:50%;font-variant-numeric:tabular-nums}
+.stp{display:flex;align-items:center;gap:14px}
+.stp button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:none;font-size:20px;font-weight:700}
+.stp output{min-width:24px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.up{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.upc{border:2px solid var(--line);border-radius:16px;padding:10px;text-align:left;background:var(--surface);display:grid;gap:4px}
+.upc[aria-pressed="true"]{border-color:var(--sunset)}
+.upc small{color:var(--muted);font-size:13px}
+.upc .sw{height:46px;border-radius:10px;background:linear-gradient(120deg,#6F8F4E,#2B3B2A)}
+.bd-table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.bd-table td{padding:6px 0;border-bottom:1px dashed var(--line)}
+.bd-table td:last-child{text-align:right}
+.bd-table tr.total td{font-weight:800;border-bottom:0;font-size:17px}
+input[type=text],input[type=tel]{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px;font:inherit;background:var(--surface);color:var(--fg)}
+.dates{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.dt{flex:0 0 62px;border:2px solid var(--line);border-radius:14px;padding:8px 4px;background:var(--surface);display:grid;gap:2px;text-align:center;font-size:13px}
+.dt b{font-size:19px;font-family:var(--display)}
+.dt[aria-pressed="true"]{border-color:var(--sunset);background:var(--surface2)}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;z-index:60;font-size:15px;max-width:90vw}
+
+/* quiz */
+.quiz{max-width:620px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 150px max(16px,env(safe-area-inset-left,0px));display:grid;gap:18px}
+.qtop{display:flex;align-items:center;gap:12px}
+.qback{border:0;background:none;font-size:24px;padding:4px 8px}
+.prog{flex:1;height:14px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--sunset);border-radius:999px;transition:width .25s}
+.leo{display:flex;gap:12px;align-items:flex-start}
+.bubble{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:12px 14px;font:700 19px/1.3 var(--display);position:relative}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{border:2px solid var(--line);background:var(--surface);border-radius:18px;padding:14px;display:grid;gap:4px;text-align:left;min-height:92px;align-content:end}
+.tile .ic{font-size:24px}
+.tile b{font-size:16px}
+.tile small{color:var(--muted);font-size:13px}
+.tile[aria-pressed="true"]{border-color:var(--sunset);background:var(--surface2);transform:translateY(-2px)}
+.tile .rank{justify-self:end;background:var(--sunset);color:var(--ink);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:800;font-size:13px}
+.qfoot{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:25;
+ padding:10px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:8px}
+.qfoot .in{max-width:620px;margin:0 auto;width:100%;display:grid;gap:8px}
+.sofar{justify-self:center;background:var(--surface2);border-radius:999px;padding:6px 14px;font-size:14px;font-variant-numeric:tabular-nums}
+.qfoot .btn{width:100%}
+input[type=range]{width:100%;accent-color:var(--sunset)}
+.result{background:var(--brand);color:var(--onbrand);border-radius:24px;padding:22px;display:grid;gap:10px;text-align:center;justify-items:center}
+
+/* trip view */
+.trip{padding-bottom:40px}
+.tmap{background:#20302A;position:relative}
+.tmap svg{width:100%;height:auto;display:block;max-height:52vh;max-width:100%}
+.counter{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:12px;background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;box-shadow:var(--shadow);font-variant-numeric:tabular-nums}
+.tsheet{background:var(--surface);border-radius:24px 24px 0 0;margin-top:-22px;position:relative;padding-top:6px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{border:0;background:var(--surface2);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.tab[aria-selected="true"]{background:var(--brand);color:var(--onbrand)}
+.stop{display:grid;grid-template-columns:28px 1fr;gap:10px;padding-block:10px;border-bottom:1px solid var(--line)}
+.dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--surface2)}
+.dot.v{background:var(--ok);color:#fff}
+.driver{display:flex;gap:12px;align-items:center;background:var(--surface2);border-radius:18px;padding:12px;margin-block:12px}
+.driver .av{width:48px;height:48px;border-radius:50%;background:linear-gradient(160deg,var(--gold),var(--jungle));flex:0 0 auto}
+.fab{display:flex;gap:10px;flex-wrap:wrap;margin-block:10px}
+.help{border:2px solid #C2412D;color:#C2412D;background:none}
+.index{display:grid;gap:10px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="top">
+  <div class="wrap bar">
+    <button class="logo" data-go="home" aria-label="MadeForSriLanka home">
+      <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="15" fill="#E3A72F"/><circle cx="9" cy="10" r="5" fill="#E3A72F"/><circle cx="31" cy="10" r="5" fill="#E3A72F"/><circle cx="14" cy="20" r="2.2" fill="#16211C"/><circle cx="26" cy="20" r="2.2" fill="#16211C"/><path d="M17 27q3 3 6 0" stroke="#16211C" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="29" r="1.6" fill="#7A4B12"/><circle cx="29" cy="28" r="1.6" fill="#7A4B12"/><circle cx="20" cy="12" r="1.6" fill="#7A4B12"/></svg>
+      MadeFor<b>SriLanka</b>
+    </button>
+    <nav class="nav-hide" aria-label="Main"><a href="#home">Vibes</a><a href="#trip-classic">Trips</a><a href="#home">Already here?</a><a href="#home">How it works</a><a href="#home">Crew</a></nav>
+    <span class="spacer"></span>
+    <button class="lang" aria-label="Language">EN · DE</button>
+    <button class="btn sm" data-go="quiz">Plan my trip</button>
+  </div>
+  <div class="wrap stepper" id="stepper" aria-label="Your progress"></div>
+</header>
+
+<main id="app"></main>
+<div id="layer"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const app=$("#app"), layer=$("#layer");
+const usd=n=>"USD "+n.toLocaleString("en-US");
+const r5=n=>Math.ceil(n/5)*5;
+
+/* ---------- sample data (mockup only) ---------- */
+const VIBES=[
+ {k:"wild",ic:"🐆",name:"Wild",sub:"Leopards, elephants",cls:"v-wild"},
+ {k:"calm",ic:"🌿",name:"Calm",sub:"Tea hills, quiet beaches",cls:"v-calm"},
+ {k:"rom",ic:"❤️",name:"Romantic",sub:"Sunsets for two",cls:"v-rom"},
+ {k:"soc",ic:"🎉",name:"Social",sub:"Beach nights, cooking",cls:"v-soc"},
+ {k:"adv",ic:"⛰️",name:"Adventurous",sub:"4×4, waterfalls, hikes",cls:"v-adv"},
+ {k:"loc",ic:"🏡",name:"Real local",sub:"Villages, homestays",cls:"v-loc"}];
+const MOMENTS={
+ wild:[["Spot a leopard at sunrise","Yala National Park","The best chance on Earth to see a wild leopard.","Engines off. Silence. Then a tail in the grass.","12 h","from USD 190 for 2","v-wild"],
+       ["Watch 100 elephants gather","Minneriya","The biggest elephant meeting in Asia.","Dust, trumpets, and babies running to keep up.","5 h","in round tours","v-adv"],
+       ["Meet a blue whale at dawn","Mirissa","The largest animal ever, close to the coast.","A spout on the horizon, then the boat goes quiet.","5 h","from USD 120 for 2","v-calm"]],
+ calm:[["Ride the train through tea hills","Kandy to Ella","Sri Lanka's most beautiful train line.","Doors open, cool air, pickers waving from the slopes.","7 h","in round tours","v-calm"],
+       ["Have a beach almost to yourself","Near Tangalle","Golden sand without the crowds.","Coconut, hammock, one fishing boat on the horizon.","Half day","free time","v-rom"]],
+ rom:[["Sunset on the Galle Fort walls","Galle","A 400-year-old fort above the ocean.","Kids diving off the rocks while the sky turns orange.","3 h","from USD 85 for 2","v-rom"],
+      ["Dinner on the sand for two","South coast","Your own table, lanterns and the sound of waves.","The chef grills the catch of the day in front of you.","Evening","add-on","v-soc"]],
+ soc:[["Dance at a beach party, ride home safe","Unawatuna or Mirissa","The south coast's weekly beach parties.","Fire dancers, bare feet, and a sober driver waiting.","Back by 1 am","from USD 30 per car","v-soc"],
+      ["Cook rice and curry with a family","Elpitiya","Learn 6 curries in a village kitchen.","Coconut scraped by hand, then lunch on banana leaves.","4 h","from USD 70 for 2","v-loc"]],
+ adv:[["Find hidden waterfalls by 4×4","Around Elpitiya","Falls most visitors never hear about.","Muddy track, last bend, then cold water and nobody else.","7 h","from USD 160 for 2","v-adv"],
+      ["Climb Sigiriya rock","Sigiriya","A 1,500-year-old palace on top of a rock.","1,200 steps, wind at the top, jungle to the horizon.","4 h","in round tours","v-wild"]],
+ loc:[["Sleep in a village homestay","Elpitiya","Live like a local family for a night.","Roosters at dawn, hoppers for breakfast, a new friend.","1 night","from USD 45 per room","v-loc"],
+      ["Peel cinnamon with the experts","South coast","Where the world's true cinnamon comes from.","The smell stays on your hands all day.","3 h","from USD 60 for 2","v-calm"]]};
+const PACKS=[
+ {id:"taste",name:"Quick Taste",n:5,route:"Airport → Sigiriya → Kandy → Coast",chips:["Sigiriya rock","Temple drums","Beach day"],base:620},
+ {id:"classic",name:"The Classic",n:7,route:"Airport → Sigiriya → Kandy → Ella → Yala → Coast",chips:["Ella train","Leopard safari","Galle Fort"],base:780},
+ {id:"deep",name:"Deep Dive",n:10,route:"+ Polonnaruwa, Nuwara Eliya, hidden waterfalls",chips:["Elephant gathering","Tea estate","Hidden waterfall"],base:1050},
+ {id:"full",name:"The Full Island",n:14,route:"+ 3 beach nights near our home base",chips:["Every highlight","Easy days","Village homestay"],base:1380}];
+const DAYS=[
+ ["Land, breathe, cool coconut","Airport → Negombo","Day 1","Easy","from your flight"],
+ ["Climb a palace on a rock","Sigiriya · Dambulla caves","Day 2","Hard","Start 6:30 am · Plan B: Pidurangala view"],
+ ["Hear the drums wake the temple","Kandy","Day 3","Easy","Start 8:00 am · Plan B: tea factory"],
+ ["Ride the train through tea hills","Kandy → Ella","Day 4","Easy","Train 8:47 am, reserved seats"],
+ ["Walk to Nine Arch Bridge","Ella","Day 5","Moderate","Start 7:00 am · Plan B: café and spice garden"],
+ ["Spot a leopard at sunrise","Yala National Park","Day 6","Moderate","Start 5:00 am · jeep included"],
+ ["Sunset on the Galle Fort walls","Galle · south coast","Day 7","Easy","Farewell lunch with a village family"]];
+
+/* ---------- state ---------- */
+const S={vibe:null,pkg:{people:2,style:"Couple",level:"Boutique",beach:false,upgrade:"none"},
+ quiz:{step:0,who:2,kids:0,regions:[],types:[],pace:50,level:"Boutique"},
+ book:{date:1,zone:"Mirissa / Weligama",adults:2,kids:0}};
+
+function price(p){
+  const rooms=Math.ceil(p.people/2), nights=7+(p.beach?2:0);
+  const car = p.people<=2 ? 780 : 1080;
+  const up = p.upgrade==="ranger"||p.upgrade==="raptor" ? 520 : 0;
+  const hotelNight={Comfort:70,Boutique:130,Luxury:260}[p.level];
+  const hotels=rooms*hotelNight*nights;
+  const tickets=110*p.people;
+  const extra = p.style==="Honeymoon"?60:(p.style==="Family"?0:0);
+  const lines=[["Car, driver & km (sample)",car+up],["Hotels · "+p.level+" · "+nights+" nights",hotels],["Tickets, jeep, site guides",tickets]];
+  if(extra) lines.push(["Honeymoon surprise",extra]);
+  const sum=lines.reduce((a,l)=>a+l[1],0);
+  return {lines,total:r5(sum),per:r5(sum/p.people)};
+}
+
+/* ---------- stepper ---------- */
+function stepper(cur){
+  const names=["Vibe","Trip & price","Book"];
+  $("#stepper").innerHTML=names.map((n,i)=>{
+    const c=i<cur?"done":(i===cur?"on":"");
+    return (i?'<span class="dash"></span>':'')+`<span class="s ${c}"><span class="n">${i<cur?"✓":i+1}</span>${n}</span>`;
+  }).join("");
+}
+
+/* ---------- views ---------- */
+function home(){
+  stepper(0);
+  app.innerHTML=`
+  <section class="hero"><span class="vidtag">Your drone loop plays here</span>
+    <div class="wrap">
+      <span class="eyebrow" style="color:#fff;opacity:.85">Private trips · Sri Lanka</span>
+      <h1>Your Sri Lanka. Your way. Honest price.</h1>
+      <p class="sub">Private trips by a young local crew. No commission traps.</p>
+      <div class="row"><button class="btn" data-go="quiz">Plan my trip</button><button class="btn light" data-scroll="packs">See trips</button></div>
+      <div class="trust"><span>Free cancellation</span><span>Change your plan anytime</span><span>Same driver all trip</span></div>
+    </div></section>
+
+  <section class="blk"><div class="wrap promises">
+    <div class="promise"><span class="k">PROMISE 1</span><h3>Honest price, no commission traps</h3><p class="muted">Every cost shown. No gem shops, no surprise fees.</p></div>
+    <div class="promise"><span class="k">PROMISE 2</span><h3>Change your plan anytime</h3><p class="muted">Even mid-trip, in one tap. Extra km free (fair use).</p></div>
+    <div class="promise"><span class="k">PROMISE 3</span><h3>Same driver, 24/7 on the road</h3><p class="muted">One friendly face the whole trip. Help day and night.</p></div>
+  </div></section>
+
+  <section class="blk" style="padding-top:0"><div class="wrap">
+    <div class="head"><span class="eyebrow">Meet the crew</span><h2>Three locals. One promise: the real Sri Lanka.</h2></div>
+    <div class="crew">
+      <div class="mate"><div class="avatar"><span>Photo</span></div><b>Partner 1</b><small>I plan your route.</small></div>
+      <div class="mate"><div class="avatar"><span>Photo</span></div><b>Partner 2</b><small>I look after you on the road.</small></div>
+      <div class="mate"><div class="avatar"><span>Photo</span></div><b>Partner 3</b><small>I built the trip planner.</small></div>
+    </div>
+    <p class="mock" style="margin-top:12px">Real names and photos go here</p>
+  </div></section>
+
+  <section class="blk" style="padding-top:0" id="vibes"><div class="wrap">
+    <div class="head"><span class="eyebrow">Step 1</span><h2>What's your vibe?</h2><p class="muted">Tap how you want to feel. We'll show you the moments.</p></div>
+    <div class="vibes">${VIBES.map(v=>`<button class="vibe ${v.cls}" data-vibe="${v.k}" aria-pressed="${S.vibe===v.k}"><span class="ic" aria-hidden="true">${v.ic}</span><b>${v.name}</b><small>${v.sub}</small></button>`).join("")}</div>
+    <div id="moments"></div>
+  </div></section>
+
+  <section class="blk" style="padding-top:0"><div class="wrap">
+    <div class="teaser">${leopard(56)}<div><h3 style="font-size:24px">Not sure? Let the leopard plan it.</h3><p>8 quick taps. Get your travel personality, a route and a real price.</p></div><button class="btn" data-go="quiz">Start the 2-minute quiz</button></div>
+  </div></section>
+
+  <section class="blk" style="padding-top:0" id="packs"><div class="wrap">
+    <div class="head"><span class="eyebrow">Step 2</span><h2>Pick your Sri Lanka</h2><p class="muted">Every trip is private and fully yours to change. <span class="mock">Sample prices</span></p></div>
+    <div class="packs">${PACKS.map(p=>`<button class="pack" data-go="trip-classic">
+      <div class="top"><span class="eyebrow" style="color:#fff;opacity:.85">${p.n} nights</span><b>${p.name} · ${p.n} nights</b></div>
+      <div class="mid">${miniMap()}<div style="display:grid;gap:8px"><small class="muted">${p.route}</small><div class="chips">${p.chips.map(c=>`<span class="chip">${c}</span>`).join("")}</div></div></div>
+      <div class="foot"><div><strong>From ${usd(r5(p.base*1.9))} total for 2</strong><br><small>Comfort · everything included</small></div><span class="btn sm">Make it yours</span></div>
+    </button>`).join("")}</div>
+  </div></section>
+
+  <section class="blk" style="padding-top:0"><div class="wrap">
+    <div class="head"><span class="eyebrow">Already in Sri Lanka?</span><h2>Book for tomorrow</h2><p class="muted">Pickup from your hotel. Free cancellation until 24 h before.</p></div>
+    <div class="already">
+      <button class="mini" data-book="Yala leopard safari"><b>Spot a leopard at sunrise</b><small class="muted">Yala · 12 h · pickup 3:30 am</small><span class="p">${usd(190)} for 2</span></button>
+      <button class="mini" data-book="Mirissa whale watching"><b>Meet a blue whale</b><small class="muted">Mirissa · 5 h</small><span class="p">${usd(120)} for 2</span></button>
+      <button class="mini sig" data-book="Raptor 4×4 adventure"><b>Raptor 4×4 adventure</b><small style="opacity:.85">Signature · hidden waterfalls</small><span class="p">${usd(160)} for 2</span></button>
+      <button class="mini" data-book="South coast night out"><b>Beach party, safe ride home</b><small class="muted">Back by 1 am</small><span class="p">${usd(30)} per car</span></button>
+      <button class="mini" data-book="Airport transfer"><b>Airport transfer</b><small class="muted">Fixed price per zone</small><span class="p">from ${usd(55)}</span></button>
+    </div>
+  </div></section>
+
+  <section class="blk" style="padding-top:0"><div class="wrap dont">
+    <div class="col no"><h3>What we don't do</h3><ul><li>No gem-shop or spice-garden detours. Ever.</li><li>No "my cousin's restaurant".</li><li>No surprise fees at the end.</li><li>No group buses. Only your group.</li></ul></div>
+    <div class="col yes"><h3>What we do</h3><ul><li>Show every cost before you pay.</li><li>Change your plan when you want, even mid-trip.</li><li>Take you to places we grew up with.</li><li>Answer you 24/7 while you travel.</li></ul></div>
+  </div></section>
+
+  <section class="blk" style="padding-top:0"><div class="wrap">
+    <div class="head"><span class="eyebrow">Honest price</span><h2>See exactly where your money goes</h2></div>
+    <div class="col" style="max-width:520px">${breakdown(price(S.pkg))}<button class="btn" data-go="trip-classic">Try it: swap a day</button></div>
+  </div></section>
+
+  <footer class="footer"><div class="wrap"><b style="font-family:var(--display);font-size:20px">MadeFor<span style="color:var(--gold)">SriLanka</span></b>
+    <span>Travel guides · FAQ · Safety · Terms · Privacy</span>
+    <span style="opacity:.75">Company and licence numbers appear here only once they are issued.</span>
+    <button class="btn sm light" style="justify-self:start" data-go="my-trip">Preview: guest trip page</button></div></footer>`;
+  if(S.vibe) showMoments(S.vibe,false);
+}
+
+function showMoments(k,scroll){
+  const list=MOMENTS[k];
+  $("#moments").innerHTML=`<div class="moments">${list.map(m=>`<article class="exp"><div class="ph ${m[6]}"><span class="tl">${VIBES.find(v=>v.k===k).ic} ${VIBES.find(v=>v.k===k).name}</span><span class="tr">Vibe check ▶</span></div>
+   <div class="bd"><h3>${m[0]}</h3><span class="place">${m[1]}</span><p>${m[2]}</p><p class="real">"${m[3]}"</p><div class="facts"><span>⏱ ${m[4]}</span><span>💵 ${m[5]}</span></div>
+   <button class="btn sm" data-go="trip-classic">See trips with this</button></div></article>`).join("")}</div>`;
+  if(scroll) $("#moments").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function breakdown(p){
+  return `<table class="bd-table">${p.lines.map(l=>`<tr><td>${l[0]}</td><td>${usd(l[1])}</td></tr>`).join("")}
+  <tr class="total"><td>Total for your group</td><td>${usd(p.total)}</td></tr></table>
+  <small class="muted">${usd(p.per)} per person · rounded up to USD 5 · sample numbers</small>`;
+}
+
+function miniMap(){
+  return `<svg viewBox="0 0 90 120" aria-label="Route on a map of Sri Lanka" role="img"><path d="M38 6c10 2 22 18 30 36s14 40 8 56-22 20-34 14S14 92 12 72 22 4 38 6z" fill="var(--surface2)" stroke="var(--line)" stroke-width="2"/>
+  <path d="M22 70 L40 40 L46 62 L58 74 L66 92 L44 104" fill="none" stroke="var(--sunset)" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 5"/>
+  ${[[22,70],[40,40],[46,62],[58,74],[66,92],[44,104]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="3.5" fill="var(--brand)"/>`).join("")}</svg>`;
+}
+
+function leopard(size){
+  return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true" style="flex:0 0 auto"><circle cx="20" cy="22" r="15" fill="#E3A72F"/><circle cx="9" cy="10" r="5" fill="#E3A72F"/><circle cx="31" cy="10" r="5" fill="#E3A72F"/><circle cx="14" cy="20" r="2.4" fill="#16211C"/><circle cx="26" cy="20" r="2.4" fill="#16211C"/><circle cx="14.8" cy="19.2" r=".8" fill="#fff"/><circle cx="26.8" cy="19.2" r=".8" fill="#fff"/><path d="M17 27q3 3 6 0" stroke="#16211C" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="29" r="1.6" fill="#7A4B12"/><circle cx="29" cy="28" r="1.6" fill="#7A4B12"/><circle cx="20" cy="12" r="1.6" fill="#7A4B12"/><circle cx="31" cy="16" r="1.3" fill="#7A4B12"/><circle cx="9" cy="17" r="1.3" fill="#7A4B12"/></svg>`;
+}
+
+function pkgView(){
+  stepper(1);
+  const p=price(S.pkg);
+  app.innerHTML=`
+  <section class="phero"><div class="wrap"><span class="eyebrow" style="color:#fff;opacity:.85">7 nights · private</span>
+    <h1>The Classic · 7 nights</h1><p>Leopards, tea hills, a palace on a rock and the south coast. Change any day, even mid-trip.</p>
+    <div class="trust"><span>Honest price</span><span>Change anytime</span><span>Same driver, 24/7</span></div></div></section>
+  <div class="wrap pgrid">
+    <div style="display:grid;gap:16px;min-width:0">
+      <div class="mapbox">${routeMap(0)}<small class="muted">The route draws itself as you scroll the days.</small></div>
+      <div class="days">${DAYS.map((d,i)=>`<article class="day"><span class="eyebrow">${d[2]}</span><h3>${d[0]}</h3>
+        <div class="meta"><span>${d[1]}</span><span class="effort ${d[3]==="Hard"?"hard":""}">${d[3]}</span></div>
+        <details><summary>See details</summary><p class="muted" style="margin-top:6px">${d[4]}. Drive times, what's included and the rain plan sit here, out of the way.</p></details>
+        ${i===2?'<button class="btn sm ghost" data-swap>Try it: swap this day for a beach day</button>':''}</article>`).join("")}</div>
+      <div class="col no" style="background:var(--surface)"><h3>What we don't do</h3><ul><li>No shop stops for commission.</li><li>No surprise fees.</li></ul></div>
+    </div>
+    <aside class="panel" id="sidepanel">${panelInner()}</aside>
+  </div>
+  <div class="bottombar pkgbar"><div><div class="tot" id="bbtot">${usd(p.total)}</div><small class="muted">for ${S.pkg.people} · ${S.pkg.level} · sample</small></div><button class="btn" data-sheet="pkg">Make it yours ▲</button></div>`;
+}
+
+function panelInner(){
+  const p=price(S.pkg), P=S.pkg;
+  const seg=(key,opts)=>`<div class="seg">${opts.map(o=>`<button class="opt" data-set="${key}" data-val="${o}" aria-pressed="${P[key]===o}">${o}</button>`).join("")}</div>`;
+  return `<h3>Make it yours</h3>
+  <div class="fld"><span class="lb">Who's coming</span><div class="stp"><button data-ppl="-1" aria-label="Fewer people">−</button><output>${P.people}</output><button data-ppl="1" aria-label="More people">+</button><small class="muted">${P.people<=2?"Prius picked for you":"KDH van picked for you"}</small></div></div>
+  <div class="fld"><span class="lb">Style</span>${seg("style",["Couple","Family","Honeymoon"])}</div>
+  <div class="fld"><span class="lb">Hotels</span>${seg("level",["Comfort","Boutique","Luxury"])}</div>
+  <div class="fld"><label><input type="checkbox" id="beach" ${P.beach?"checked":""}> Add 2 beach nights near our home base</label></div>
+  ${P.people<=2?`<div class="fld"><span class="lb">Upgrade your ride</span><div class="up">
+    <button class="upc" data-up="ranger" aria-pressed="${P.upgrade==="ranger"}"><span class="sw"></span><b>Ranger 4×4</b><small>+ ${usd(520)}</small></button>
+    <button class="upc" data-up="raptor" aria-pressed="${P.upgrade==="raptor"}"><span class="sw" style="background:linear-gradient(120deg,#E08A3C,#2B3B2A)"></span><b>Raptor 4×4</b><small>+ ${usd(520)}</small></button></div></div>`:""}
+  <div class="fld" style="border:0">${breakdown(p)}</div>
+  <button class="btn" style="width:100%" data-done="Booking would open here: 30% deposit, hotels confirmed within 24 h.">Book now · free cancellation</button>
+  <button class="btn ghost" style="width:100%;margin-top:8px" data-go="quiz">Ask a question</button>`;
+}
+
+function routeMap(visited){
+  const pts=[[60,250],[118,120],[132,178],[150,212],[176,232],[196,282],[140,318]];
+  const names=["Airport","Sigiriya","Kandy","Ella","Ella","Yala","Galle"];
+  const solid=pts.slice(0,visited+1).map(p=>p.join(",")).join(" ");
+  return `<svg viewBox="0 0 260 360" role="img" aria-label="Route map, ${visited} of 7 places visited">
+   <path d="M110 18c26 6 60 48 80 96s34 104 20 146-56 54-88 38S36 260 32 206 60 8 110 18z" fill="var(--surface2)" stroke="var(--line)" stroke-width="2"/>
+   <polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="var(--muted)" stroke-width="3" stroke-dasharray="6 6"/>
+   ${visited?`<polyline points="${solid}" fill="none" stroke="var(--ok)" stroke-width="4" stroke-linecap="round"/>`:""}
+   ${pts.map((p,i)=>`<g><circle cx="${p[0]}" cy="${p[1]}" r="11" fill="${i<visited?"var(--ok)":"var(--surface)"}" stroke="${i<visited?"var(--ok)":"var(--brand)"}" stroke-width="2"/>
+     <text x="${p[0]}" y="${p[1]+4}" text-anchor="middle" font-size="11" font-weight="700" fill="${i<visited?"#fff":"var(--fg)"}">${i<visited?"✓":i+1}</text>
+     ${i!==4?`<text x="${p[0]+16}" y="${p[1]+4}" font-size="11" fill="var(--fg)">${names[i]}</text>`:""}</g>`).join("")}
+  </svg>`;
+}
+
+/* ---------- quiz ---------- */
+const REGIONS=["South coast","Hill country","Cultural triangle","Wildlife south-east","East coast","North"];
+const TYPES=[["🐆","Wildlife & nature","wild"],["🛕","Temples & history","loc"],["🍃","Tea hills & trains","calm"],["🏖️","Beaches & relaxing","calm"],["🍛","Food & village life","loc"],["🥾","Adventure & hiking","adv"],["🌺","Wellness & ayurveda","calm"],["💧","Hidden places & waterfalls","adv"]];
+const PERS={wild:"Wild Tracker",calm:"Beach Dreamer",rom:"Sunset Sweetheart",soc:"Party Leopard",adv:"Hidden-Path Explorer",loc:"Village Foodie"};
+const QSTEPS=["Who's coming with you?","Which parts of the island call you?","What do you love? Pick up to 3.","How fast do you like to travel?","Your travel personality"];
+
+function quizView(){
+  stepper(0);
+  const Q=S.quiz, st=Q.step, last=QSTEPS.length-1;
+  const pct=Math.round(((st+1)/QSTEPS.length)*100);
+  let body="";
+  if(st===0){body=`<div class="fld" style="border:0"><span class="lb">Adults</span><div class="seg">${[1,2,3,4,5,6,7,8].map(n=>`<button class="opt num" data-q="who" data-val="${n}" aria-pressed="${Q.who===n}">${n}</button>`).join("")}</div>
+   <span class="lb" style="margin-top:8px">Children</span><div class="seg">${[0,1,2,3,4].map(n=>`<button class="opt num" data-q="kids" data-val="${n}" aria-pressed="${Q.kids===n}">${n}</button>`).join("")}</div></div>`;}
+  if(st===1){body=`<div class="tiles">${REGIONS.map(r=>`<button class="tile" data-reg="${r}" aria-pressed="${Q.regions.includes(r)}"><span class="ic" aria-hidden="true">📍</span><b>${r}</b><small>Tap to add</small></button>`).join("")}</div><p class="mock">The real version is an illustrated map you tap</p>`;}
+  if(st===2){body=`<div class="tiles">${TYPES.map(t=>{const i=Q.types.indexOf(t[1]);return `<button class="tile" data-type="${t[1]}" aria-pressed="${i>-1}">${i>-1?`<span class="rank">${i+1}</span>`:""}<span class="ic" aria-hidden="true">${t[0]}</span><b>${t[1]}</b></button>`}).join("")}</div>`;}
+  if(st===3){body=`<div class="fld" style="border:0"><input type="range" id="pace" min="0" max="100" value="${Q.pace}" aria-label="Pace"><div style="display:flex;justify-content:space-between" class="muted"><span>Relaxed</span><span>Packed</span></div></div>`;}
+  if(st===last){
+    const counts={};Q.types.forEach((t,i)=>{const k=TYPES.find(x=>x[1]===t)[2];counts[k]=(counts[k]||0)+(3-i)});
+    const top=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0]||"wild";
+    body=`<div class="result">${leopard(96)}<span class="eyebrow" style="color:#fff;opacity:.8">You are a</span><h2>${PERS[top]}</h2>
+      <p>Suggested route: The Classic · ${Q.pace>60?7:10} nights, with ${Q.regions[0]||"the south coast"}.</p>
+      <p style="font:800 22px var(--display)">${usd(r5(2600*(Q.who/2)))} – ${usd(r5(3400*(Q.who/2)))} for your group</p>
+      <small style="opacity:.8">Sample range</small></div>
+      <div class="fld" style="border:0"><label for="qname">Where should we send your full day-by-day plan?</label><input type="text" id="qname" placeholder="Your name"><input type="tel" id="qwa" placeholder="WhatsApp number with country code"></div>`;
+  }
+  const can = st===0||(st===1&&Q.regions.length)||(st===2&&Q.types.length)||st===3||st===last;
+  app.innerHTML=`<div class="quiz">
+    <div class="qtop"><button class="qback" data-qback aria-label="Back">←</button><div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div></div>
+    <div class="leo">${leopard(54)}<div class="bubble">${QSTEPS[st]}</div></div>
+    ${body}</div>
+   <div class="qfoot"><div class="in"><span class="sofar">🗺 ${Q.regions.length} regions · 📅 ${Q.pace>60?7:10} days · 💵 ~${usd(r5(2600*(Q.who/2)))}</span>
+   <button class="btn" ${can?"":"disabled"} data-qnext>${st===last?"Send me my full plan":(st===last-1?"Almost done!":"Continue")}</button></div></div>`;
+}
+
+/* ---------- guest trip page ---------- */
+function tripView(){
+  stepper(2);
+  document.documentElement.dataset.theme=document.documentElement.dataset.theme||"";
+  app.innerHTML=`<section class="trip">
+   <div class="tmap"><div class="wrap" style="position:relative;max-width:520px">${routeMap(4)}<span class="counter">Day 4 · 9 of 23 places</span></div></div>
+   <div class="tsheet"><div class="wrap" style="max-width:620px">
+     <div class="grab"></div>
+     <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">Today</button><button class="tab" role="tab" aria-selected="false">Plan</button><button class="tab" role="tab" aria-selected="false">Photos</button><button class="tab" role="tab" aria-selected="false">Help</button></div>
+     <h2 style="font-size:26px">Ride the train through tea hills</h2><p class="muted">Kandy → Ella · Day 4</p>
+     <div class="stop"><span class="dot v">✓</span><div><b>Breakfast with a hill view</b><br><small class="muted">Visited · 7:15 am</small></div></div>
+     <div class="stop"><span class="dot">2</span><div><b>Kandy station · train 8:47 am</b><br><small class="muted">Reserved seats · your driver takes the bags ahead</small></div></div>
+     <div class="stop"><span class="dot">3</span><div><b>Meet your driver at Ella station</b><br><small class="muted">About 3:30 pm</small></div></div>
+     <div class="driver"><span class="av"></span><div style="flex:1"><b>Your driver</b><br><small class="muted">English · German</small></div><button class="btn sm">WhatsApp</button></div>
+     <p class="muted">Tonight: your hotel in Ella</p>
+     <div class="fab"><button class="btn" data-done="The change sheet would open: skip, add, swap, rest day. Time, km and cost shown first.">Change my plan</button><button class="btn help" data-done="Help: call the 24/7 number, then the steps for breakdown, sickness, weather or lost passport.">Help</button></div>
+     <div class="col" style="background:var(--surface2)"><b>How was today?</b><div class="seg"><button class="opt">😀</button><button class="opt">😐</button><button class="opt">😟</button></div><small class="muted">Something here isn't right? Tap to tell us.</small></div>
+     <button class="btn ghost sm" style="margin-top:14px" data-go="home">← Back to the website</button>
+   </div></div></section>`;
+}
+
+/* ---------- sheets ---------- */
+function openSheet(html){
+  layer.innerHTML=`<div class="scrim" data-close></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;
+}
+function closeSheet(){layer.innerHTML="";}
+function bookSheet(name){
+  const B=S.book, today=new Date();
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i+1);return d});
+  const total=r5(95*Math.max(B.adults,2)/2*2*(1+B.kids*.15));
+  openSheet(`<h3>${name}</h3><p class="muted">Pickup from your hotel · <span class="mock">sample price</span></p>
+   <div class="fld"><span class="lb">When</span><div class="dates">${days.map((d,i)=>`<button class="dt" data-bdate="${i}" aria-pressed="${B.date===i+1}"><span>${i===0?"Tomorrow":d.toLocaleDateString("en-GB",{weekday:"short"})}</span><b>${d.getDate()}</b></button>`).join("")}</div></div>
+   <div class="fld"><span class="lb">Pickup area</span><div class="seg">${["Hikkaduwa","Galle / Unawatuna","Mirissa / Weligama","Tangalle"].map(z=>`<button class="opt" data-bzone="${z}" aria-pressed="${B.zone===z}">${z}</button>`).join("")}</div><input type="text" id="hotel" placeholder="Hotel name"></div>
+   <div class="fld"><span class="lb">Who</span><div class="seg">${[1,2,3,4,5,6,7,8].map(n=>`<button class="opt num" data-badults="${n}" aria-pressed="${B.adults===n}">${n}</button>`).join("")}</div></div>
+   <div class="fld"><span class="lb">You</span><input type="text" id="bname" placeholder="Your name"><input type="tel" id="bwa" placeholder="WhatsApp number with country code"></div>
+   <button class="btn" style="width:100%;margin-top:12px" data-done="Payment would open here. Confirmation and driver details arrive on WhatsApp.">Pay ${usd(total)}</button>
+   <p class="muted" style="text-align:center;font-size:14px;margin-top:8px">Free cancellation until 24 h before</p>`);
+  layer.dataset.book=name;
+}
+
+function toast(msg){
+  const t=document.createElement("div");t.className="toast";t.textContent="Mockup: "+msg;document.body.appendChild(t);
+  setTimeout(()=>t.remove(),3200);
+}
+
+/* ---------- router ---------- */
+function route(){
+  closeSheet();
+  const h=(location.hash||"#home").slice(1);
+  if(h==="quiz") quizView(); else if(h==="trip-classic") pkgView(); else if(h==="my-trip") tripView(); else home();
+  window.scrollTo(0,0);
+}
+function go(v){ if(("#"+v)===location.hash) route(); else location.hash=v; }
+function refreshPkg(){
+  const p=price(S.pkg);
+  const sp=$("#sidepanel"); if(sp) sp.innerHTML=panelInner();
+  const bb=$("#bbtot"); if(bb){bb.textContent=usd(p.total); bb.nextElementSibling&&0;}
+  const sh=layer.querySelector(".sheet"); if(sh && layer.dataset.kind==="pkg") sh.innerHTML='<div class="grab"></div>'+panelInner();
+  const sm=document.querySelector(".pkgbar small"); if(sm) sm.textContent=`for ${S.pkg.people} · ${S.pkg.level} · sample`;
+}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,[data-close]"); if(!t) return;
+  const d=t.dataset;
+  if(d.go){e.preventDefault();go(d.go);return}
+  if(d.scroll){document.getElementById(d.scroll).scrollIntoView({behavior:"smooth"});return}
+  if("close" in d){closeSheet();return}
+  if(d.vibe){S.vibe=d.vibe;document.querySelectorAll("[data-vibe]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.vibe===d.vibe));showMoments(d.vibe,true);return}
+  if(d.book){bookSheet(d.book);layer.dataset.kind="book";return}
+  if(d.sheet==="pkg"){openSheet(panelInner());layer.dataset.kind="pkg";return}
+  if(d.set){S.pkg[d.set]=d.val;refreshPkg();return}
+  if(d.ppl){S.pkg.people=Math.min(8,Math.max(1,S.pkg.people+(+d.ppl)));if(S.pkg.people>2)S.pkg.upgrade="none";refreshPkg();return}
+  if(d.up){S.pkg.upgrade=S.pkg.upgrade===d.up?"none":d.up;refreshPkg();return}
+  if("swap" in d){t.textContent="Swapped: Day 3 is now a beach day. Price updated.";S.pkg.beach=!S.pkg.beach;refreshPkg();return}
+  if(d.done){toast(d.done);return}
+  if(d.bdate){S.book.date=+d.bdate+1;bookSheet(layer.dataset.book);return}
+  if(d.bzone){S.book.zone=d.bzone;bookSheet(layer.dataset.book);return}
+  if(d.badults){S.book.adults=+d.badults;bookSheet(layer.dataset.book);return}
+  const Q=S.quiz;
+  if(d.q){Q[d.q]=+d.val;quizView();return}
+  if(d.reg){const i=Q.regions.indexOf(d.reg);i>-1?Q.regions.splice(i,1):Q.regions.push(d.reg);quizView();return}
+  if(d.type){const i=Q.types.indexOf(d.type);if(i>-1)Q.types.splice(i,1);else if(Q.types.length<3)Q.types.push(d.type);quizView();return}
+  if("qback" in d){if(Q.step>0){Q.step--;quizView()}else go("home");return}
+  if("qnext" in d){if(Q.step<QSTEPS.length-1){Q.step++;quizView()}else toast("Your full plan would arrive within 24 hours as a private trip page.");return}
+});
+document.addEventListener("change",e=>{
+  if(e.target.id==="beach"){S.pkg.beach=e.target.checked;refreshPkg()}
+});
+document.addEventListener("input",e=>{
+  if(e.target.id==="pace"){S.quiz.pace=+e.target.value;const s=document.querySelector(".sofar");if(s)s.textContent=`🗺 ${S.quiz.regions.length} regions · 📅 ${S.quiz.pace>60?7:10} days · 💵 ~${usd(r5(2600*(S.quiz.who/2)))}`}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+window.addEventListener("hashchange",route);
+route();
+})();
+</script>

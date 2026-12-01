@@ -14,13 +14,38 @@ The website design for MadeForSriLanka: private Sri Lanka round trips with one d
 | `website/img/`, `website/vid/`, `website/map/` | Sample photos, the hero videos, real map data (OpenStreetMap) |
 | `logo/` | Logo, favicons, the download zip and the build scripts |
 | `maps/` | Real map demo; `maps/source/` has the scripts that made the map data |
-| `research/` | Competitor research, visitor tests and the expert audit |
+| `research/` | Dated research: competitors, visitor tests, the expert audit, the owner interview of 22 Nov (`research/archive/`) |
 | `seo/` | Search-word reports, data and tools |
+| `tests/` | Browser checks for the website (`tests/run-all.sh`) |
+| [website/product-truth.md](website/product-truth.md) | **The current state in one page**: what we sell, trips, money rules, conflicts |
+| `website/*-plan.md` | The plan for each feature, with Dulan's answers |
+| `website/archive/` | Old design directions (Spice, Luxe, Collage, the first mockup) |
 | `.claude/agents/seo-specialist.md` | The SEO agent |
 
-## Live copy (claude.ai)
+## Live copies (claude.ai)
 
-- Website mockup: https://claude.ai/artifact/RzetN5orLGRTT1vDfiThbY
+The repository is the master. The claude.ai pages are copies, refreshed from these files.
+
+| Page | Link | File |
+| --- | --- | --- |
+| **Website mockup (current)** | https://claude.ai/artifact/RzetN5orLGRTT1vDfiThbY | `website/fresh-short.html` |
+| Owner interview, 22 Nov (Doc, dated) | https://claude.ai/artifact/95o3PBpmZbbW23Cq7DeCRE | `research/archive/source-of-truth-2026-11-22.md` |
+| Colour palette | https://claude.ai/artifact/JYxf4JC6WNGLP97tu2R3HP | `website/palette.html` |
+| Typography | https://claude.ai/artifact/UtAZyhMFjYgcBtNvLwim9c | `website/typography.html` |
+| Spacing and components | https://claude.ai/artifact/JrpzQfcTwJAMBf3VhvZgYt | `website/components.html` |
+| Voice and tone | https://claude.ai/artifact/XgPjD8vtnFy2LkuWYBug1r | `website/voice.html` |
+| Photography | https://claude.ai/artifact/4vp88Z6cyLrxht2BS2YXzr | `website/photography.html` |
+| Icons | https://claude.ai/artifact/Ba7aYZPiaF1T3Qgrc8k6FT | `website/icons.html` |
+| Motion | https://claude.ai/artifact/HkdvJnaoh7QovToSq1W9c3 | `website/motion.html` |
+| Travel guides | https://claude.ai/artifact/Lu4EVJR15PdDf2mwtbGTmd | `website/guides.html` |
+| Maps | https://claude.ai/artifact/GEPwzf6kD41fF747iFUvkJ | `maps/design.html` |
+| Real route maps | https://claude.ai/artifact/YVpucgZWeL3jK53jzwtaAU | `maps/index.html` |
+| Hero directions / proposal | https://claude.ai/artifact/CcgGtjgWxdqKV78RmZR7vp · https://claude.ai/artifact/9p4vv8f8TjJ3VkFK1s4tnT | `website/hero-directions.html`, `website/hero-proposal.html` |
+| Kotiya planner directions | https://claude.ai/artifact/AZbqNMvXBHi7FMyazWnsD6 | `website/planner-directions.html` |
+| Real trips directions | https://claude.ai/artifact/3axNc7zTkDXZXdm11fiNiy | `website/real-trips.html` |
+| Phone menu options | https://claude.ai/artifact/3mE29wpx1TnbsqfXTXmdEK | `website/mobilemenu.html` |
+
+**Older studies, kept on claude.ai only as records:** Hero Ideas, Font Choice Mockups, Kotiya Mascot Studies, Kotiya Logo Studies, Route Maps Without Redrawing, Spice, Luxe, Collage. The chosen results are in `website/DESIGN.md`, `logo/` and `maps/`. Spice, Luxe and Collage are also in `website/archive/`.
 
 ## How to open the pages
 
@@ -44,7 +69,9 @@ Without them, the agent uses Google suggestions (`seo/tools/suggest.py`) and web
 
 ## Still open (owner)
 
+- One driving limit for every trip (about 8 h on the Safety page) or the stricter car hire rule (about 6 h)?
+- The phone number for "Talk to us"
+- Driver per day: 1 day allowed? Airport transfers: later, as an extra?
 - Real prices, hotels, and hotel and day photos
 - Reviews, the SLTDA licence, crew faces
-- The cancelling rule for less than 30 days before the trip
 - Hero video rights; the Kotiya name trademark check; Google Maps terms for the live site

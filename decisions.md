@@ -1,5 +1,25 @@
 # MadeForSriLanka: interview answers (working notes)
 
+> **How to read this file.** It is the history of every decision, oldest first. **A later line replaces an earlier one** on the same topic. The owner interview of 2026-11-22 is saved in `research/archive/source-of-truth-2026-11-22.md`. Where it differs from this file, this file wins. The current state in one page: `website/product-truth.md`.
+
+## Replaced decisions (quick list, updated 2026-12-01)
+
+| Older decision | Replaced by |
+| --- | --- |
+| Hotel levels Comfort / Boutique / Luxury | Simple / Boutique / Luxury |
+| Trip names (The Classic, Deep Dive, Two-Week Island, Three-Week Island…) | Feeling names + a plain line (First Love, Heart of the Island, Two Weeks in Paradise, The Long Way Round…) |
+| "Most loved" with Sri Lanka + Maldives (Island to Island) | No Maldives packages. The 5th trip is The Long Way Round |
+| "Our favourites to start with" | "Most loved" |
+| A separate "Price for each hotel level" section | Merged into "Where you stay" ("All hotels" row) |
+| One long timeline of days | Folding days with stops, a map preview + full-screen map |
+| Options (nights, hotels) and "Book this trip" on every card | Cards have one button, "See this trip"; options on the trip page |
+| "Plan my trip in 2 minutes" button | "Plan my trip with Kotiya" |
+| Floating "WhatsApp us" button | "Talk to us" pill and sheet |
+| "Our crew" scrolls to the home page | Opens the crew page (`#crew`) |
+| No rule shown for cancelling under 30 days | The owner's rule from 2026-11-22 is now shown (15–29 days: half the deposit; under 15 days: the deposit is kept) |
+| Driver per day: minimum 2 days (owner, 2026-11-22) | Car hire from 1 day, paid in full (Dulan, 2026-12-01). Owner to confirm |
+| Airport transfers as a product (owner, 2026-11-22) | Later, only as an extra on trips (Dulan, 2026-12-01). Owner to confirm |
+
 ## Round 1: Foundation
 - Brand: MadeForSriLanka (one brand everywhere; retire lankatourdriver.com / CeyRide in customer view)
 - Not connected to SNS Rent Car (separate business)
@@ -794,3 +814,17 @@ Based on `trip-page-research.md`. All built on every trip page.
   - home: the 7 key sections all start within 8 screens (the last ends at 8.3)
   - Also done: the hero button is now "Plan my trip with Kotiya"; Kotiya's box is at the top of All trips, with the other filters folded under "More filters"; trip cards have one button, "See this trip"; the home trips section shows the 5 most loved + "See all"; the "From the road" clips and reviews box moved into "Real trips"; the chat button is now "Talk to us" (WhatsApp, call back, email, phone placeholder), with a "Prefer to talk?" strip above every footer.
   - The phone number is still needed from the owner.
+
+## 2026-12-01: Check of all docs and artifacts (Dulan: "Check all docs and artifacts. Update missing and conflicts info. Move important docs and files to repo")
+
+- Saved the claude.ai Doc "MadeForSriLanka Source of Truth" (2026-11-22) as `research/archive/source-of-truth-2026-11-22.md`.
+- Brought the site in line with the owner's rules from that Doc:
+  - the cancelling rule under 30 days, and the date-change details
+  - book 14 days ahead; quotes hold 7 days
+  - "if we cancel: full refund or free date change"
+  - we follow the flight and wait free up to 3 hours
+  - children: under 2 free, 2–11 half-price tickets, 12+ adult
+  - car hire totals rounded up to USD 5 inside the car line
+- The phone menu's trip list now uses the current names (it still showed Quick Taste / The Classic / Deep Dive / The Full Island).
+- Updated `product-truth.md` (current), `DESIGN.md` (Latest changes) and the notes on the dated plans, and added the "Replaced decisions" list above.
+- Open (ask Dulan): one driving limit for all trips (Safety page: about 8 h of driving) or the stricter car-hire rule (about 6 h)? The driver-guide's stay sample (USD 25) is above the owner's cost (about LKR 4,500 a night); the owner sets the price.

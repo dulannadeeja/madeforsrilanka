@@ -1,0 +1,497 @@
+<title>MadeForSriLanka Spice</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Rubik:wght@400;500;700&family=Noto+Sans+Sinhala:wght@600&display=swap">
+<style>
+/* Layout: drenched spice-coloured blocks, one statement per screen; saffron wide caps carry every headline; dotted rules divide. */
+:root{
+  color-scheme:dark;
+  --espresso:#24110A; --cinnamon:#7A3418; --cinnamon-2:#8E4220; --saffron:#F4A93A; --saffron-2:#FFC766;
+  --lotus:#E2477F; --cream:#FFF1DC; --cream-2:#F1DCBC; --lime:#A0CC3D; --chilli:#C8341C;
+  --wide:"Archivo","Rubik",system-ui,sans-serif; --body:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--espresso)}
+body{margin:0;background:var(--espresso);color:var(--cream);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+::selection{background:var(--saffron);color:var(--espresso)}
+:focus-visible{outline:3px solid var(--saffron-2);outline-offset:3px;border-radius:6px}
+h1,h2,h3,.caps{font-family:var(--wide);font-weight:900;font-stretch:125%;font-variation-settings:"wdth" 125;text-transform:uppercase;letter-spacing:-.02em;line-height:.92;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:tabular-nums}
+.dots{height:0;border-top:3px dotted currentColor;opacity:.75}
+.small{font:600 13px/1.4 var(--wide);font-stretch:112%;font-variation-settings:"wdth" 112;text-transform:uppercase;letter-spacing:.02em}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--cinnamon);z-index:30}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--cinnamon);color:var(--saffron)}
+.nav{display:flex;align-items:center;gap:8px;min-height:62px}
+.mark{display:flex;align-items:center;gap:7px;font:900 15px/1 var(--wide);font-stretch:118%;font-variation-settings:"wdth" 118;letter-spacing:-.01em}
+.mark b{color:var(--lime)} .mark span{color:var(--cream)}
+.pills{display:none;gap:6px}.pills a{color:var(--saffron);text-decoration:none}
+@media(min-width:920px){.pills{display:flex}}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;font:800 13px/1 var(--wide);font-stretch:112%;font-variation-settings:"wdth" 112;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;transition:transform .16s cubic-bezier(.2,.8,.2,1),background .16s}
+.pill:active{transform:scale(.97)}
+.p-sf{background:var(--saffron);color:var(--espresso)} .p-sf:hover{background:var(--saffron-2)}
+.p-ol{box-shadow:inset 0 0 0 2px currentColor}
+.p-es{background:var(--espresso);color:var(--saffron)}
+.p-cr{background:var(--cream);color:var(--espresso)}
+.p-lg{min-height:54px;padding:0 26px;font-size:15px}
+.pill[disabled]{opacity:.35;cursor:not-allowed}
+.grow{flex:1}
+@media(max-width:430px){.mark{font-size:12.5px;gap:5px}.mark svg{width:24px;height:24px}.nav .p-sf{padding:0 12px;font-size:12px}}
+.steps{display:flex;gap:10px;align-items:center;overflow-x:auto;white-space:nowrap;padding-bottom:10px;color:var(--cream-2)}
+.steps i{width:18px;border-top:2px dotted var(--saffron);opacity:.6}
+.steps .on{color:var(--saffron)} .steps .done{color:var(--cream)}
+.steps .done::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:6px}
+
+/* blocks */
+.blk{padding-block:56px}
+.c-cin{background:var(--cinnamon);color:var(--saffron)}
+.c-esp{background:var(--espresso);color:var(--saffron)}
+.c-saf{background:var(--saffron);color:var(--espresso)}
+.c-lot{background:var(--lotus);color:var(--espresso)}
+.c-cre{background:var(--cream);color:var(--espresso)}
+.read{font:400 17px/1.55 var(--body);text-transform:none;max-width:44ch}
+.c-cin .read,.c-esp .read{color:var(--cream)}
+
+/* HERO */
+.hero{padding-top:10px;padding-bottom:0;overflow:hidden}
+.hello{font:600 15px/1 "Noto Sans Sinhala",var(--body);color:var(--cream-2);padding-top:20px}
+.hero h1{font-size:clamp(40px,11.6vw,98px);margin-top:16px}
+.hero h1 span{display:block;color:var(--cream)}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.trust{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;color:var(--cream-2)}
+.trust span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--saffron);margin-right:7px;vertical-align:2px}
+.hero-photo{margin-top:30px;position:relative}
+.hero-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:22px 22px 0 0}
+@media(min-width:920px){.hero-photo img{aspect-ratio:21/8}}
+.tag{position:absolute;left:14px;bottom:14px;background:var(--espresso);color:var(--saffron);border-radius:999px;padding:9px 14px}
+.ph{position:absolute;right:14px;top:14px;font:500 11px var(--body);background:rgba(36,17,10,.75);color:var(--cream);padding:5px 10px;border-radius:999px}
+
+/* manifesto */
+.manifesto{display:grid}
+.badge{width:44px;height:44px;border-radius:50%;background:var(--saffron);color:var(--espresso);display:grid;place-items:center;font:900 16px var(--wide)}
+.manifesto h2{font-size:clamp(28px,6.4vw,60px);line-height:1}
+
+/* split promise */
+.split{display:grid;gap:0}
+@media(min-width:920px){.split{grid-template-columns:1fr 1fr}}
+.split .img img{width:100%;height:100%;min-height:340px;object-fit:cover}
+.split .txt{padding:44px max(18px,env(safe-area-inset-left,0px)) 44px max(18px,env(safe-area-inset-left,0px));display:grid;gap:24px;align-content:center}
+@media(min-width:920px){.split .txt{padding:64px}}
+.split h2{font-size:clamp(40px,8vw,80px)}
+.prom{display:grid;gap:16px}
+.prom li{list-style:none;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.prom ul{margin:0;padding:0;display:grid;gap:18px}
+.prom b{display:block;font:900 19px/1.05 var(--wide);font-stretch:118%;font-variation-settings:"wdth" 118;text-transform:uppercase;color:var(--saffron)}
+.prom p{color:var(--cream);font-size:15px;margin-top:4px}
+
+/* vibes: giant words */
+.vibes{display:grid;gap:4px;margin-top:22px}
+.vword{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;width:100%;text-align:left;padding-block:6px;border-bottom:3px dotted rgba(36,17,10,.45);transition:color .2s,transform .2s}
+.vword .caps{font-size:clamp(30px,8.4vw,104px);line-height:1}
+.vword small{font:500 14px var(--body);text-transform:none;opacity:.85;white-space:nowrap}
+.vword[aria-pressed="true"]{color:var(--cream)}
+.vword[aria-pressed="true"] .caps{transform:translateX(8px)}
+.vword .caps{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.moments{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 2px 6px}
+.mom{flex:0 0 min(84%,340px);scroll-snap-align:start;background:var(--espresso);color:var(--cream);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.mom img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.mom .in{padding:18px;display:grid;gap:10px}
+.mom h3{font-size:24px;color:var(--saffron);line-height:1}
+.mom .where{font-size:13px;color:var(--cream-2)}
+.mom .real{color:var(--saffron-2)}
+.facts{display:flex;gap:14px;font-size:14px;color:var(--cream-2)}
+.facts span{display:inline-flex;gap:6px;align-items:center}
+.hint{margin-top:18px;font-weight:500}
+
+/* trips */
+.trip{display:grid;border-radius:26px;overflow:hidden;margin-top:18px}
+@media(min-width:920px){.trip{grid-template-columns:1.1fr 1fr}.trip.flip .img{order:2}}
+.trip .img{position:relative;min-height:240px}
+.trip .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.trip .txt{padding:26px;display:grid;gap:16px;align-content:start}
+.trip h3{font-size:clamp(36px,8vw,64px)}
+.trip .nights{font:600 16px var(--body)}
+.stops{display:flex;flex-wrap:wrap;gap:6px}
+.stop-chip{border-radius:999px;padding:6px 12px;font:600 13px var(--body);box-shadow:inset 0 0 0 2px currentColor}
+.trip .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:3px dotted currentColor}
+.trip .price{font:900 30px/1 var(--wide);font-stretch:112%;font-variation-settings:"wdth" 112}
+.trip .price small{display:block;font:500 13px var(--body);margin-top:6px;opacity:.85}
+
+/* ticket rows */
+.rows{margin-top:24px;border-top:3px dotted var(--espresso)}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding-block:16px;border-bottom:3px dotted var(--espresso);text-align:left;width:100%}
+.row b{font:900 clamp(20px,4.6vw,34px)/1 var(--wide);font-stretch:118%;font-variation-settings:"wdth" 118;text-transform:uppercase}
+.row small{grid-column:1;font-size:14px}
+.row .pr{grid-row:1/3;grid-column:2;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.row .pr .pill{margin-top:8px}
+
+/* never / always */
+.na{display:grid;gap:30px;margin-top:26px}
+@media(min-width:920px){.na{grid-template-columns:1fr 1fr}}
+.na h3{font-size:34px}
+.na ul{list-style:none;padding:0;margin:16px 0 0;display:grid}
+.na li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding-block:12px;border-bottom:3px dotted rgba(244,169,58,.45);color:var(--cream);align-items:center}
+
+/* ruled price */
+.ruled{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;color:var(--espresso);font-size:16px}
+.ruled td{padding:12px 0;border-bottom:3px dotted rgba(36,17,10,.4);vertical-align:baseline}
+.ruled td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+.ruled small{display:block;font-size:13px;opacity:.8;margin-top:2px}
+.ruled tr.t td{border-bottom:0;font:900 26px/1 var(--wide);font-stretch:112%;font-variation-settings:"wdth" 112;text-transform:uppercase;padding-top:16px}
+.note{font-size:13px;margin-top:10px;opacity:.85}
+.pricebox{max-width:620px;margin-top:22px}
+
+/* crew */
+.crew{display:grid;gap:14px;margin-top:24px}
+@media(min-width:920px){.crew{grid-template-columns:repeat(3,1fr)}}
+.mate{display:grid;gap:12px}
+.mate .pic{aspect-ratio:4/5;border-radius:22px;background:var(--cinnamon-2);display:grid;place-items:center;color:var(--cream-2);font-size:13px;text-align:center;padding:16px}
+.mate b{font:900 22px/1 var(--wide);font-stretch:118%;font-variation-settings:"wdth" 118;text-transform:uppercase;color:var(--saffron)}
+.mate p{color:var(--cream);font-size:15px}
+
+footer.f{background:var(--saffron);color:var(--espresso);padding-block:40px 30px;overflow:hidden}
+footer .big{font:900 clamp(30px,8.6vw,150px)/.88 var(--wide);font-stretch:125%;font-variation-settings:"wdth" 125;letter-spacing:-.03em;text-transform:uppercase;margin-top:26px}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:500}
+footer a{color:var(--espresso)}
+
+/* PACKAGE */
+.pkhead h1{font-size:clamp(46px,13vw,130px)}
+.pkhead .read{margin-top:16px}
+.pkgrid{display:grid;gap:18px;padding-block:22px 130px}
+@media(min-width:1000px){.pkgrid{grid-template-columns:minmax(0,1fr) 400px;align-items:start;padding-bottom:60px}}
+.mapbox{background:var(--espresso);border-radius:26px;padding:16px}
+.mapbox svg{width:100%;height:auto;display:block;max-height:470px}
+.stopbtn{cursor:pointer}
+.days{display:grid;border-top:3px dotted var(--saffron)}
+.day{padding-block:18px;border-bottom:3px dotted var(--saffron);display:grid;gap:8px;transition:opacity .25s}
+.day.dim{opacity:.32}
+.day .meta{display:flex;gap:8px 14px;flex-wrap:wrap;color:var(--cream-2);font-size:14px}
+.day h3{font-size:clamp(24px,5.4vw,40px);color:var(--saffron);line-height:1}
+.eff{font-weight:700;color:var(--lime)} .eff.hard{color:var(--lotus)}
+.day details{color:var(--cream);font-size:15px}
+.day summary{cursor:pointer;font-weight:700;color:var(--saffron-2);list-style:none}
+.day summary::-webkit-details-marker{display:none}
+.panel{display:none}
+@media(min-width:1000px){.panel{display:block;position:sticky;top:110px;background:var(--saffron);color:var(--espresso);border-radius:26px;padding:22px}}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--saffron);color:var(--espresso);display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:12px max(18px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+@media(min-width:1000px){.bar.pk{display:none}}
+.bar .tot{white-space:nowrap;font:900 22px/1 var(--wide);font-stretch:112%;font-variation-settings:"wdth" 112}
+.bar small{font-size:13px}
+
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(20,8,4,.62);z-index:40}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:660px;margin:0 auto;max-height:90vh;overflow:auto;background:var(--saffron);color:var(--espresso);border-radius:26px 26px 0 0;
+ padding:10px max(18px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));animation:rise .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{transform:translateY(40px);opacity:.35}to{transform:none;opacity:1}}
+.grip{width:48px;height:5px;border-radius:9px;background:rgba(36,17,10,.35);margin:4px auto 14px}
+.sheet h3{font-size:30px}
+.fld{display:grid;gap:10px;padding-block:14px;border-bottom:3px dotted rgba(36,17,10,.35)}
+.lb{font:800 13px var(--wide);font-stretch:112%;font-variation-settings:"wdth" 112;text-transform:uppercase}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--espresso);font-weight:600;font-size:15px;color:var(--espresso)}
+.opt[aria-pressed="true"]{background:var(--espresso);color:var(--saffron)}
+.opt.r{width:44px;padding:0}
+.stp{display:flex;align-items:center;gap:14px}
+.stp button{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--espresso);font-size:22px;font-weight:700;color:var(--espresso)}
+.stp output{font:900 26px var(--wide);min-width:24px;text-align:center}
+.ups{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.up{display:grid;gap:6px;text-align:left;padding:8px;border-radius:18px;box-shadow:inset 0 0 0 2px var(--espresso);color:var(--espresso)}
+.up img{aspect-ratio:4/3;object-fit:cover;border-radius:12px;width:100%}
+.up b{font:900 15px var(--wide);font-stretch:112%;font-variation-settings:"wdth" 112;text-transform:uppercase}
+.up small{font-size:13px}
+.up[aria-pressed="true"]{background:var(--espresso);color:var(--saffron)}
+.check{display:flex;gap:10px;align-items:center;font-weight:600}
+.check input{width:22px;height:22px;accent-color:var(--espresso)}
+input[type=text],input[type=tel]{width:100%;min-height:50px;border-radius:999px;border:0;box-shadow:inset 0 0 0 2px var(--espresso);padding:0 18px;font:inherit;background:transparent;color:var(--espresso)}
+input::placeholder{color:rgba(36,17,10,.62);text-transform:uppercase;font:600 13px var(--wide);font-stretch:112%}
+.dates{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.dt{flex:0 0 66px;padding:8px 4px;border-radius:18px;box-shadow:inset 0 0 0 2px var(--espresso);display:grid;text-align:center;font-size:12px;font-weight:600;color:var(--espresso)}
+.dt b{font:900 22px var(--wide)}
+.dt[aria-pressed="true"]{background:var(--espresso);color:var(--saffron)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:70;background:var(--cream);color:var(--espresso);padding:12px 18px;border-radius:16px;max-width:90vw;font-size:15px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+
+/* QUIZ */
+.quiz{max-width:680px;margin:0 auto;padding:20px max(18px,env(safe-area-inset-right,0px)) 170px max(18px,env(safe-area-inset-left,0px));display:grid;gap:22px}
+.qtop{display:flex;align-items:center;gap:12px}
+.qtop button{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--espresso);display:grid;place-items:center;color:var(--espresso)}
+.bar2{flex:1;height:14px;border-radius:99px;background:rgba(36,17,10,.18);overflow:hidden}
+.bar2 i{display:block;height:100%;background:var(--espresso);border-radius:99px;transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.qq h2{font-size:clamp(38px,10vw,72px);color:var(--espresso)}
+.qq p{margin-top:10px;font-weight:500}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{min-height:104px;padding:14px;border-radius:20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 0 0 2px var(--espresso);color:var(--espresso);position:relative}
+.tile b{font:900 16px/1.05 var(--wide);font-stretch:112%;font-variation-settings:"wdth" 112;text-transform:uppercase}
+.tile[aria-pressed="true"]{background:var(--espresso);color:var(--saffron)}
+.tile .rk{position:absolute;right:10px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--saffron);color:var(--espresso);display:grid;place-items:center;font:900 13px var(--wide)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-width:48px;min-height:48px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--espresso);font:900 17px var(--wide);color:var(--espresso)}
+.chip[aria-pressed="true"]{background:var(--espresso);color:var(--saffron)}
+.ql{font:800 13px var(--wide);font-stretch:112%;font-variation-settings:"wdth" 112;text-transform:uppercase;color:var(--espresso);margin-bottom:-8px}
+input[type=range]{width:100%;accent-color:var(--espresso);height:30px}
+.qfoot{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--espresso);
+ padding:12px max(18px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+.qfoot .in{max-width:680px;margin:0 auto;display:grid;gap:10px}
+.sofar{justify-self:center;color:var(--cream-2);font-size:14px}
+.qfoot .pill{width:100%}
+.result{background:var(--espresso);color:var(--cream);border-radius:26px;padding:24px;display:grid;gap:12px}
+.result h2{font-size:clamp(40px,11vw,72px);color:var(--saffron)}
+.result .ruled{color:var(--cream)}
+.result .ruled td{border-color:rgba(244,169,58,.45)}
+.quizpage{min-height:100vh}
+
+/* TRIP */
+.today{display:grid;gap:0;border-top:3px dotted var(--saffron)}
+.st{display:grid;grid-template-columns:34px 1fr;gap:12px;padding-block:14px;border-bottom:3px dotted var(--saffron)}
+.dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:900 13px var(--wide);box-shadow:inset 0 0 0 2px var(--saffron);color:var(--saffron)}
+.dot.v{background:var(--lime);color:var(--espresso);box-shadow:none}
+.st b{color:var(--cream)} .st small{color:var(--cream-2)}
+.drv{display:flex;align-items:center;gap:12px;background:var(--cinnamon);border-radius:22px;padding:14px;margin-top:16px}
+.drv .av{width:54px;height:54px;border-radius:50%;background:var(--cinnamon-2);display:grid;place-items:center;font-size:10px;color:var(--cream-2);text-align:center;flex:0 0 auto}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.p-help{box-shadow:inset 0 0 0 2px var(--lotus);color:var(--lotus)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<header class="top">
+  <div class="wrap nav">
+    <button class="mark" data-go="home" aria-label="MadeForSriLanka, home">
+      <svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#FFF1DC" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 62c0-20 14-34 34-34 16 0 28 10 30 26 2 12-4 20-12 20"/><path d="M70 74v12M56 76v10M36 76v10M24 72v14"/><path d="M18 62c-6 6-6 16 2 20"/><circle cx="66" cy="46" r="3" fill="#FFF1DC"/></svg>
+      <b>MADEFOR</b><span>SRILANKA</span>
+    </button>
+    <span class="grow"></span>
+    <nav class="pills" aria-label="Main"><a class="pill p-ol" href="#home">Vibes</a><a class="pill p-ol" href="#the-classic">Trips</a><a class="pill p-ol" href="#home">Already here?</a><a class="pill p-ol" href="#home">Crew</a></nav>
+    <button class="pill p-sf" data-go="plan">Plan my trip</button>
+  </div>
+  <div class="wrap steps small" id="steps"></div>
+</header>
+<main id="app"></main>
+<div id="layer"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),app=$("#app"),layer=$("#layer");
+const usd=n=>"USD "+n.toLocaleString("en-US"),up5=n=>Math.ceil(n/5)*5;
+const I={
+ clock:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ tag:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
+ yes:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A0CC3D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>',
+ no:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E2477F" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ arrow:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+};
+const VIBES=[["wild","Wild","Leopards, elephants"],["calm","Calm","Tea hills, quiet sand"],["rom","Romantic","Sunsets for two"],["soc","Social","Beach nights, cooking"],["adv","Adventurous","4×4, waterfalls"],["loc","Real local","Villages, homestays"]];
+const M={
+ wild:[["Spot a leopard at sunrise","Yala National Park","Engines off. Silence. Then a tail in the grass.","12 h","USD 190 for 2","yala-main"],["Watch a hundred elephants gather","Minneriya, Jul–Oct","Dust, trumpets, babies running to keep up.","5 h","in round tours","sigiriya-main"]],
+ calm:[["Ride the train through tea hills","Kandy to Ella","Doors open, cool air, pickers waving from the slopes.","7 h","in round tours","ella-main"],["Wake up above the clouds","Hill country","Mist, a kettle, nothing to do until noon.","1 morning","in round tours","hero_tea_estate"]],
+ rom:[["Sunset on the Galle Fort walls","Galle","Kids dive off the rocks while the sky turns orange.","3 h","USD 85 for 2","galle-main"],["A table on the sand for two","South coast","The cook grills your fish in front of you.","evening","add-on","beach-sunset"]],
+ soc:[["Dance at a beach party, ride home safe","Unawatuna or Mirissa","Fire dancers, bare feet, a sober driver waiting.","back by 1 am","USD 30 per car","mirissa-main"]],
+ adv:[["Find hidden waterfalls by 4×4","Around Elpitiya","Mud track, last bend, cold water, nobody else.","7 h","USD 160 for 2","hero_coast"],["Climb the palace on a rock","Sigiriya","1,200 steps, wind at the top, jungle to the horizon.","4 h","in round tours","sigiriya-main"]],
+ loc:[["Sleep in a village homestay","Elpitiya","Roosters at dawn, hoppers for breakfast.","1 night","USD 45 per room","kandy-main"],["Cook rice and curry with a family","Elpitiya","Coconut scraped by hand, lunch on banana leaves.","4 h","USD 70 for 2","philosophy_tea_train_v2"]]};
+const TRIPS=[
+ {name:"Quick Taste",n:5,img:"sigiriya-main",stops:["Airport","Sigiriya","Kandy","Coast"],from:1180,c:"c-saf"},
+ {name:"The Classic",n:7,img:"ella-main",stops:["Airport","Sigiriya","Kandy","Ella","Yala","Galle"],from:1910,c:"c-lot"},
+ {name:"Deep Dive",n:10,img:"yala-main",stops:["+ Polonnaruwa","Nuwara Eliya","hidden falls"],from:2640,c:"c-cre"},
+ {name:"The Full Island",n:14,img:"mirissa-main",stops:["Everything","3 beach nights","village stay"],from:3420,c:"c-saf"}];
+const STOPS=[
+ {x:70,y:248,n:"Airport",d:"Day 1",t:"Land, breathe, cool coconut",e:"Easy",w:"From your flight · first night near the airport"},
+ {x:146,y:104,n:"Sigiriya",d:"Day 2",t:"Climb the palace on a rock",e:"Hard",w:"Start 6:30 am · rain plan: Pidurangala view"},
+ {x:138,y:170,n:"Kandy",d:"Day 3",t:"Hear the drums wake the temple",e:"Easy",w:"Start 8:00 am · rain plan: tea factory"},
+ {x:176,y:214,n:"Ella",d:"Day 4–5",t:"Ride the train through tea hills",e:"Moderate",w:"Train 8:47 am, reserved seats"},
+ {x:206,y:270,n:"Yala",d:"Day 6",t:"Spot a leopard at sunrise",e:"Moderate",w:"Start 5:00 am · jeep included"},
+ {x:128,y:318,n:"Galle",d:"Day 7",t:"Sunset on the Galle Fort walls",e:"Easy",w:"Farewell lunch with a village family"}];
+const S={vibe:null,focus:null,pk:{people:2,style:"Couple",level:"Boutique",beach:false,up:"none"},q:{step:0,who:2,kids:0,reg:[],types:[],pace:45},b:{date:0,zone:"Mirissa / Weligama",adults:2}};
+
+function price(p){const rooms=Math.ceil(p.people/2),nights=7+(p.beach?2:0);
+ const car=(p.people<=2?780:1080)+(p.up!=="none"?520:0),hotel=rooms*({Comfort:70,Boutique:130,Luxury:260}[p.level])*nights,tix=110*p.people,ex=p.style==="Honeymoon"?60:0;
+ const L=[["Car, driver and every km",car,p.people<=2?(p.up==="none"?"Prius, picked for 2":p.up+" upgrade"):"KDH van, picked for your group"],["Hotels",hotel,p.level+" · "+nights+" nights · "+rooms+" room"+(rooms>1?"s":"")],["Tickets, jeep, site guides",tix,"untick any you skip"]];
+ if(ex)L.push(["Honeymoon surprise",ex,"cake and room flowers"]);const sum=L.reduce((a,l)=>a+l[1],0);return {L,total:up5(sum),per:up5(sum/p.people)}}
+function ruled(p){return `<table class="ruled num">${p.L.map(l=>`<tr><td>${l[0]}<small>${l[2]}</small></td><td>${usd(l[1])}</td></tr>`).join("")}<tr class="t"><td>Total</td><td>${usd(p.total)}</td></tr></table><p class="note">${usd(p.per)} per person · rounded up to USD 5 · sample numbers</p>`}
+function steps(c){$("#steps").innerHTML=["Find your vibe","See your trip and price","Book"].map((t,i)=>(i?"<i></i>":"")+`<span class="${i<c?"done":i===c?"on":""}">${t}</span>`).join("")}
+
+function home(){steps(0);const pc=price(S.pk);
+ app.innerHTML=`
+ <section class="c-cin hero"><div class="wrap">
+  <div class="dots"></div>
+  <p class="hello">ආයුබෝවන් · Ayubowan, welcome</p>
+  <h1>Your Sri Lanka. Your way. <span>Honest price.</span></h1>
+  <p class="read" style="margin-top:18px">Private trips by a young local crew. No commission traps, no surprise fees, and you can change the plan any time.</p>
+  <div class="row"><button class="pill p-sf p-lg" data-go="plan">Plan my trip</button><button class="pill p-ol p-lg" data-scroll="trips">See trips</button></div>
+  <div class="trust small"><span>Free cancellation</span><span>Change anytime</span><span>Same driver all trip</span></div>
+  <div class="hero-photo"><img src="img/sigiriya-main.jpg" alt="Sigiriya rock rising out of the forest"><span class="tag small">Sigiriya · Day 2 of The Classic</span><span class="ph">Placeholder photo · your drone loop goes here</span></div>
+ </div></section>
+
+ <section class="c-esp blk"><div class="wrap manifesto">
+  <h2>We were tired of gem-shop detours, cousin's restaurants and surprise fees. So we started our own thing.</h2>
+ </div></section>
+
+ <section class="c-cin split">
+  <div class="img"><img src="img/galle-main.jpg" alt="Galle Fort lighthouse above the ocean"></div>
+  <div class="txt"><h2>Made for real trips</h2>
+   <div class="prom"><ul>
+    <li><span class="badge">1</span><div><b>Honest price, no traps</b><p>Every cost shown before you pay. No shop stops. Ever.</p></div></li>
+    <li><span class="badge">2</span><div><b>Change your plan anytime</b><p>Even mid-trip, with one tap. Extra km free (fair use).</p></div></li>
+    <li><span class="badge">3</span><div><b>Same driver, 24/7</b><p>One friendly face the whole trip, help day and night.</p></div></li>
+   </ul></div>
+   <div><button class="pill p-sf" data-go="the-classic">See how pricing works ${I.arrow}</button></div>
+  </div>
+ </section>
+
+ <section class="c-saf blk" id="vibes"><div class="wrap">
+  <h2 style="font-size:clamp(28px,6vw,52px)">How do you want to feel?</h2>
+  <p class="read" style="margin-top:10px">Tap a word. We'll show you the real moments behind it.</p>
+  <div class="vibes">${VIBES.map(v=>`<button class="vword" data-vibe="${v[0]}" aria-pressed="${S.vibe===v[0]}"><span class="caps">${v[1]}</span><small>${v[2]}</small></button>`).join("")}</div>
+  <div id="moments">${S.vibe?"":`<p class="hint">Nothing picked yet. Most people start with Wild.</p>`}</div>
+ </div></section>
+
+ <section class="c-esp blk" id="trips"><div class="wrap">
+  <h2 style="font-size:clamp(36px,9vw,92px)">Pick your length</h2>
+  <p class="read" style="margin-top:12px">Four starting trips, five to fourteen nights. Every day can change, even on the road.</p>
+  ${TRIPS.map((t,i)=>`<article class="trip ${t.c} ${i%2?"flip":""}">
+   <div class="img"><img src="img/${t.img}.jpg" alt="" loading="lazy"></div>
+   <div class="txt"><h3>${t.name}</h3><span class="nights">${t.n} nights · private · your own driver</span>
+    <div class="stops">${t.stops.map(s=>`<span class="stop-chip">${s}</span>`).join("")}</div>
+    <div class="foot"><div class="price num">${usd(t.from)}<small>total for 2 · Comfort hotels · sample</small></div><button class="pill p-es" data-go="the-classic">Make it yours ${I.arrow}</button></div></div>
+  </article>`).join("")}
+ </div></section>
+
+ <section class="c-saf blk"><div class="wrap">
+  <h2 style="font-size:clamp(36px,9vw,92px)">Already on the coast?</h2>
+  <p class="read" style="margin-top:12px">Pickup from your hotel tomorrow. Free cancellation until 24 hours before.</p>
+  <div class="rows">
+   ${[["Spot a leopard at sunrise","Yala · 12 h · pickup 3:30 am","USD 190 for 2"],["Hidden waterfalls by Raptor 4×4","Our signature day · 7 h","USD 160 for 2"],["Meet a blue whale at dawn","Mirissa · 5 h","USD 120 for 2"],["Beach party, safe ride home","Back by 1 am","USD 30 per car"],["Airport transfer","Fixed price for your area","from USD 55"]].map(r=>`<button class="row" data-book="${r[0]}"><b>${r[0]}</b><small>${r[1]}</small><span class="pr num">${r[2]}<br><span class="pill p-es">Book</span></span></button>`).join("")}
+  </div>
+ </div></section>
+
+ <section class="c-esp blk"><div class="wrap">
+  <h2 style="font-size:clamp(36px,9vw,92px)">What we refuse to do</h2>
+  <div class="na">
+   <div><h3 style="color:var(--lotus)">Never</h3><ul>${["A gem-shop or spice-garden detour","“My cousin's restaurant”","A surprise fee on the last day","A bus full of strangers"].map(t=>`<li>${I.no}<span>${t}</span></li>`).join("")}</ul></div>
+   <div><h3>Always</h3><ul>${["Every cost shown before you pay","Your plan changes when you want","Places we grew up with","Help 24/7 while you travel"].map(t=>`<li>${I.yes}<span>${t}</span></li>`).join("")}</ul></div>
+  </div>
+ </div></section>
+
+ <section class="c-lot blk"><div class="wrap">
+  <h2 style="font-size:clamp(36px,9vw,92px)">Where every dollar goes</h2>
+  <p class="read" style="margin-top:12px">The Classic, 7 nights, for 2. Change anything and the numbers change with you.</p>
+  <div class="pricebox">${ruled(pc)}<div style="margin-top:18px"><button class="pill p-es p-lg" data-go="the-classic">Try it: change a day</button></div></div>
+ </div></section>
+
+ <section class="c-cin blk"><div class="wrap">
+  <h2 style="font-size:clamp(36px,9vw,92px)">Three locals. One promise.</h2>
+  <p class="read" style="margin-top:12px">We grew up between the coast and the tea hills. We drive, plan and answer your messages ourselves.</p>
+  <div class="crew">${["I plan your route","I look after you on the road","I built the trip planner"].map(r=>`<div class="mate"><div class="pic">Real photo of the partner goes here</div><b>Partner name</b><p>${r}</p></div>`).join("")}</div>
+ </div></section>
+
+ <footer class="f"><div class="wrap">
+  <div class="links"><span>Travel guides</span><span>FAQ</span><span>Safety</span><span>Terms</span><span>Privacy</span><a href="#my-trip">Preview the guest trip page</a></div>
+  <p style="margin-top:12px;font-size:14px">Company and SLTDA numbers appear here once they are issued.</p>
+  <div class="big" aria-hidden="true">MadeFor<br>SriLanka</div>
+ </div></footer>`;
+ if(S.vibe)moments(S.vibe,false)}
+function moments(k,sc){$("#moments").innerHTML=`<div class="moments">${M[k].map(m=>`<article class="mom"><img src="img/${m[5]}.jpg" alt="" loading="lazy"><div class="in"><h3>${m[0]}</h3><span class="where">${m[1]}</span><p class="real">“${m[2]}”</p><div class="facts num"><span>${I.clock}${m[3]}</span><span>${I.tag}${m[4]}</span></div><div><button class="pill p-sf" data-go="the-classic">See trips with this</button></div></div></article>`).join("")}</div>`;if(sc)$("#moments").scrollIntoView({behavior:"smooth",block:"nearest"})}
+
+function island(visited,focus){const pts=STOPS.map(s=>`${s.x},${s.y}`).join(" "),vis=STOPS.slice(0,visited+1).map(s=>`${s.x},${s.y}`).join(" ");
+ return `<svg viewBox="0 0 280 370" role="img" aria-label="Route map of Sri Lanka">
+  <path d="M120 22c30 8 62 54 84 106s38 112 22 156-60 58-96 40S40 270 36 210 66 10 120 22z" fill="#7A3418"/>
+  <polyline points="${pts}" fill="none" stroke="#F4A93A" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+  ${visited>0?`<polyline points="${vis}" fill="none" stroke="#A0CC3D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`:""}
+  ${STOPS.map((s,i)=>{const on=focus===null||focus===i,v=i<visited;return `<g class="stopbtn" data-stop="${i}" tabindex="0" role="button" aria-label="${s.n}, ${s.d}" opacity="${on?1:.3}">
+   <circle cx="${s.x}" cy="${s.y}" r="${focus===i?16:13}" fill="${v?"#A0CC3D":"#F4A93A"}"/>
+   <text x="${s.x}" y="${s.y+4.5}" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="12" fill="#24110A">${i+1}</text>
+   <text x="${s.x+(s.x>180?-21:21)}" y="${s.y+4}" text-anchor="${s.x>180?"end":"start"}" font-family="Rubik" font-weight="700" font-size="13" fill="#FFF1DC">${s.n}</text></g>`}).join("")}</svg>`}
+
+function pkg(){steps(1);const p=price(S.pk);
+ app.innerHTML=`<section class="c-cin blk pkhead" style="padding-bottom:30px"><div class="wrap"><div class="dots"></div><h1 style="margin-top:20px">The Classic</h1><p class="read">7 nights, private. Leopards, tea hills, a palace on a rock and the south coast. Tap a stop to see its day. Change any of it, even on the road.</p></div></section>
+ <div class="wrap pkgrid"><div style="display:grid;gap:16px;min-width:0">
+  <div class="mapbox" id="map">${island(0,S.focus)}</div>
+  <div class="days">${STOPS.map((s,i)=>`<article class="day ${S.focus===null||S.focus===i?"":"dim"}" id="day${i}">
+   <div class="meta small"><span>${s.d} · ${s.n}</span><span class="eff ${s.e==="Hard"?"hard":""}">${s.e}</span></div>
+   <h3>${s.t}</h3><details><summary>See details</summary><p style="margin-top:6px">${s.w}. Drive times, what's included and the rain plan live here.</p></details>
+   ${i===2?'<div><button class="pill p-ol" style="color:var(--saffron)" data-swap>Swap this day for a beach day</button></div>':""}</article>`).join("")}</div>
+ </div><aside class="panel" id="side">${panel()}</aside></div>
+ <div class="bar pk"><div><div class="tot num" id="tot">${usd(p.total)}</div><small id="tn">for ${S.pk.people} · ${S.pk.level} · sample</small></div><button class="pill p-es p-lg" data-sheet>Make it yours</button></div>`}
+function panel(){const P=S.pk,p=price(P),seg=(k,o)=>`<div class="opts">${o.map(v=>`<button class="opt" data-set="${k}" data-val="${v}" aria-pressed="${P[k]===v}">${v}</button>`).join("")}</div>`;
+ return `<h3>Make it yours</h3>
+ <div class="fld"><span class="lb">Who's coming</span><div class="stp"><button data-ppl="-1" aria-label="One fewer">−</button><output class="num">${P.people}</output><button data-ppl="1" aria-label="One more">+</button></div></div>
+ <div class="fld"><span class="lb">Style</span>${seg("style",["Couple","Family","Honeymoon"])}</div>
+ <div class="fld"><span class="lb">Hotels</span>${seg("level",["Comfort","Boutique","Luxury"])}</div>
+ <div class="fld"><label class="check"><input type="checkbox" id="beach" ${P.beach?"checked":""}> Two beach nights near our home</label></div>
+ ${P.people<=2?`<div class="fld"><span class="lb">Upgrade your ride</span><div class="ups">
+  <button class="up" data-up="Ranger" aria-pressed="${P.up==="Ranger"}"><img src="img/suv.jpg" alt=""><b>Ranger 4×4</b><small>+ ${usd(520)}</small></button>
+  <button class="up" data-up="Raptor" aria-pressed="${P.up==="Raptor"}"><img src="img/hero_coast.jpg" alt=""><b>Raptor 4×4</b><small>+ ${usd(520)}</small></button></div></div>`:""}
+ <div class="fld" style="border:0">${ruled(p)}</div>
+ <button class="pill p-es p-lg" style="width:100%" data-done="Booking opens here: 30% deposit, hotels confirmed within 24 hours.">Book · free cancellation</button>
+ <button class="pill p-ol p-lg" style="width:100%;margin-top:8px" data-done="Opens WhatsApp with this plan attached.">Ask us on WhatsApp</button>`}
+
+const REG=["South coast","Hill country","Cultural triangle","Wildlife south-east","East coast","North"];
+const TYP=[["Wildlife and nature","wild"],["Temples and history","loc"],["Tea hills and trains","calm"],["Beaches, doing nothing","calm"],["Food and village life","loc"],["Adventure and hiking","adv"],["Wellness and ayurveda","calm"],["Hidden waterfalls","adv"]];
+const PER={wild:"Wild Tracker",calm:"Beach Dreamer",rom:"Sunset Sweetheart",soc:"Party Leopard",adv:"Hidden-Path Explorer",loc:"Village Foodie"};
+const Q=["Who's coming?","Which parts call you?","What do you love? Pick up to three.","How fast do you travel?","You're a"];
+function quiz(){steps(0);document.body.style.background="var(--saffron)";
+ const q=S.q,st=q.step,last=Q.length-1,pct=Math.round((st+1)/Q.length*100),days=q.pace>60?7:10,lo=up5(1300*q.who),hi=up5(1700*q.who);let body="";
+ if(st===0)body=`<p class="ql">Adults</p><div class="chips">${[1,2,3,4,5,6,7,8].map(n=>`<button class="chip num" data-q="who" data-v="${n}" aria-pressed="${q.who===n}">${n}</button>`).join("")}</div><p class="ql">Children</p><div class="chips">${[0,1,2,3,4].map(n=>`<button class="chip num" data-q="kids" data-v="${n}" aria-pressed="${q.kids===n}">${n}</button>`).join("")}</div>`;
+ if(st===1)body=`<div class="tiles">${REG.map(r=>`<button class="tile" data-reg="${r}" aria-pressed="${q.reg.includes(r)}"><b>${r}</b><small>${q.reg.includes(r)?"Added":"Tap to add"}</small></button>`).join("")}</div>`;
+ if(st===2)body=`<div class="tiles">${TYP.map(t=>{const i=q.types.indexOf(t[0]);return `<button class="tile" data-type="${t[0]}" aria-pressed="${i>-1}">${i>-1?`<span class="rk">${i+1}</span>`:""}<span></span><b>${t[0]}</b></button>`}).join("")}</div>`;
+ if(st===3)body=`<input type="range" id="pace" min="0" max="100" value="${q.pace}" aria-label="Pace"><div style="display:flex;justify-content:space-between;font-weight:600;color:var(--espresso)"><span>Slow, lots of free time</span><span>See it all</span></div>`;
+ if(st===last){const c={};q.types.forEach((t,i)=>{const k=TYP.find(x=>x[0]===t)[1];c[k]=(c[k]||0)+3-i});const top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||"wild";
+  body=`<div class="result"><h2>${PER[top]}</h2><p>Your starting trip: The Classic, ${days} nights${q.reg[0]?", with extra time in the "+q.reg[0].toLowerCase():""}.</p><table class="ruled num"><tr class="t"><td>Your group</td><td>${usd(lo)}–${usd(hi)}</td></tr></table><p class="note">Sample range. The leopard illustration goes here.</p></div>
+  <p class="ql">Where should we send your full plan?</p><input type="text" id="qn" placeholder="Your name"><input type="tel" id="qw" placeholder="WhatsApp, with country code">`}
+ const ok=st===0||(st===1&&q.reg.length)||(st===2&&q.types.length)||st>=3;
+ app.innerHTML=`<div class="c-saf quizpage"><div class="quiz"><div class="qtop"><button data-qback aria-label="Back">${I.back}</button><div class="bar2" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div></div>
+  <div class="qq"><h2>${Q[st]}</h2>${st===0?"<p>Eight quick taps. About two minutes.</p>":""}</div>${body}</div></div>
+  <div class="qfoot"><div class="in"><span class="sofar num">${q.reg.length} regions · ${days} days · from ${usd(lo)} for your group</span><button class="pill p-sf p-lg" ${ok?"":"disabled"} data-qnext>${st===last?"Send me my full plan":st===last-1?"Almost done":"Continue"}</button></div></div>`}
+
+function trip(){steps(2);
+ app.innerHTML=`<section class="c-cin blk" style="padding-bottom:26px"><div class="wrap"><p class="small" style="color:var(--lime)">Day 4 · 9 of 23 places visited</p><h1 style="font-size:clamp(40px,11vw,96px);margin-top:12px">Today: the tea hill train</h1></div></section>
+ <div class="wrap pkgrid" style="padding-bottom:60px"><div class="mapbox">${island(3,null)}</div>
+ <div><div class="today">
+  <div class="st"><span class="dot v"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24110A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span><div><b>Breakfast with a hill view</b><br><small>Visited 7:15 am</small></div></div>
+  <div class="st"><span class="dot">2</span><div><b>Kandy station, train 8:47 am</b><br><small>Reserved seats · your driver takes the bags ahead</small></div></div>
+  <div class="st"><span class="dot">3</span><div><b>Meet your driver at Ella station</b><br><small>About 3:30 pm · tonight's hotel in Ella</small></div></div></div>
+  <div class="drv"><span class="av">Driver photo</span><div style="flex:1"><b class="caps" style="font-size:16px;color:var(--saffron)">Your driver</b><br><small style="color:var(--cream-2)">English · German</small></div><button class="pill p-sf" data-done="Opens WhatsApp with your driver.">Message</button></div>
+  <div class="acts"><button class="pill p-sf p-lg" data-done="Change sheet: skip, add, swap, rest day. Time, km and cost shown first.">Change my plan</button><button class="pill p-help p-lg" data-done="Help: the 24/7 number, then steps for breakdown, sickness, weather, lost passport.">Help</button></div>
+  <div style="margin-top:22px"><p class="small" style="color:var(--saffron)">How was today?</p><div class="acts" style="margin-top:8px"><button class="pill p-ol" style="color:var(--cream)">Great</button><button class="pill p-ol" style="color:var(--cream)">Okay</button><button class="pill p-ol" style="color:var(--cream)">Not good</button></div></div>
+ </div></div>`}
+
+function sheet(h,k){layer.innerHTML=`<div class="scrim" data-close></div><div class="sheet" role="dialog" aria-modal="true"><div class="grip"></div>${h}</div>`;layer.dataset.kind=k}
+function close(){layer.innerHTML="";layer.dataset.kind=""}
+function book(name){const B=S.b,ds=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i+1);return d}),tot=up5(95*Math.max(2,B.adults));
+ sheet(`<h3>${name}</h3><p style="margin-top:6px;font-weight:500">Pickup from your hotel · sample price</p>
+ <div class="fld"><span class="lb">When</span><div class="dates">${ds.map((d,i)=>`<button class="dt" data-bd="${i}" aria-pressed="${B.date===i}"><span>${i===0?"Tomorrow":d.toLocaleDateString("en-GB",{weekday:"short"})}</span><b class="num">${d.getDate()}</b></button>`).join("")}</div></div>
+ <div class="fld"><span class="lb">Pickup area</span><div class="opts">${["Hikkaduwa","Galle / Unawatuna","Mirissa / Weligama","Tangalle"].map(z=>`<button class="opt" data-bz="${z}" aria-pressed="${B.zone===z}">${z}</button>`).join("")}</div><input type="text" id="hotel" placeholder="Hotel name"></div>
+ <div class="fld"><span class="lb">How many people</span><div class="opts">${[1,2,3,4,5,6,7,8].map(n=>`<button class="opt r num" data-ba="${n}" aria-pressed="${B.adults===n}">${n}</button>`).join("")}</div></div>
+ <div class="fld" style="border:0"><span class="lb">You</span><input type="text" id="bn" placeholder="Your name"><input type="tel" id="bw" placeholder="WhatsApp, with country code"></div>
+ <button class="pill p-es p-lg num" style="width:100%" data-done="Payment opens here. Confirmation and your driver's details arrive on WhatsApp.">Pay ${usd(tot)}</button>
+ <p style="text-align:center;font-size:14px;margin-top:10px;font-weight:500">Free cancellation until 24 hours before</p>`,"book:"+name)}
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent="Mockup: "+m;document.body.appendChild(t);setTimeout(()=>t.remove(),3400)}
+function refresh(){const p=price(S.pk),sd=$("#side");if(sd)sd.innerHTML=panel();const t=$("#tot");if(t){t.textContent=usd(p.total);$("#tn").textContent=`for ${S.pk.people} · ${S.pk.level} · sample`}if(layer.dataset.kind==="pk")layer.querySelector(".sheet").innerHTML='<div class="grip"></div>'+panel()}
+function focusStop(i){S.focus=S.focus===i?null:i;$("#map").innerHTML=island(0,S.focus);STOPS.forEach((_,j)=>$("#day"+j).classList.toggle("dim",S.focus!==null&&S.focus!==j));if(S.focus!==null)$("#day"+S.focus).scrollIntoView({behavior:"smooth",block:"nearest"})}
+function route(){close();document.body.style.background="";const h=(location.hash||"#home").slice(1);({plan:quiz,"the-classic":pkg,"my-trip":trip}[h]||home)();window.scrollTo(0,0)}
+function go(v){if("#"+v===location.hash)route();else location.hash=v}
+document.addEventListener("click",e=>{const s=e.target.closest("[data-stop]");if(s)return focusStop(+s.dataset.stop);
+ const t=e.target.closest("button,[data-close]");if(!t)return;const d=t.dataset;
+ if(d.go)return go(d.go);if(d.scroll)return document.getElementById(d.scroll).scrollIntoView({behavior:"smooth"});if("close" in d)return close();
+ if(d.vibe){S.vibe=d.vibe;document.querySelectorAll("[data-vibe]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.vibe===d.vibe));return moments(d.vibe,true)}
+ if(d.book)return book(d.book);if("sheet" in d)return sheet(panel(),"pk");
+ if(d.set){S.pk[d.set]=d.val;return refresh()}
+ if(d.ppl){S.pk.people=Math.min(8,Math.max(1,S.pk.people+ +d.ppl));if(S.pk.people>2)S.pk.up="none";return refresh()}
+ if(d.up){S.pk.up=S.pk.up===d.up?"none":d.up;return refresh()}
+ if("swap" in d){S.pk.beach=!S.pk.beach;t.textContent=S.pk.beach?"Swapped: day 3 is a beach day. Price updated.":"Swap this day for a beach day";return refresh()}
+ if(d.done)return toast(d.done);
+ const nm=(layer.dataset.kind||"").slice(5);if(d.bd){S.b.date=+d.bd;return book(nm)}if(d.bz){S.b.zone=d.bz;return book(nm)}if(d.ba){S.b.adults=+d.ba;return book(nm)}
+ const q=S.q;if(d.q){q[d.q]=+d.v;return quiz()}
+ if(d.reg){const i=q.reg.indexOf(d.reg);i>-1?q.reg.splice(i,1):q.reg.push(d.reg);return quiz()}
+ if(d.type){const i=q.types.indexOf(d.type);if(i>-1)q.types.splice(i,1);else if(q.types.length<3)q.types.push(d.type);return quiz()}
+ if("qback" in d){if(q.step>0){q.step--;quiz()}else go("home");return}
+ if("qnext" in d){if(q.step<Q.length-1){q.step++;quiz()}else toast("Your full plan arrives within 24 hours as a private trip page.");return}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close();const s=e.target.closest&&e.target.closest("[data-stop]");if(s&&(e.key==="Enter"||e.key===" ")){e.preventDefault();focusStop(+s.dataset.stop)}});
+document.addEventListener("change",e=>{if(e.target.id==="beach"){S.pk.beach=e.target.checked;refresh()}});
+document.addEventListener("input",e=>{if(e.target.id==="pace"){S.q.pace=+e.target.value;const s=$(".sofar");if(s)s.textContent=`${S.q.reg.length} regions · ${S.q.pace>60?7:10} days · from ${usd(up5(1300*S.q.who))} for your group`}});
+addEventListener("hashchange",route);route();
+})();
+</script>

@@ -1,26 +1,75 @@
-# MadeForSriLanka — product truth
+# MadeForSriLanka: product truth (current, 2026-12-01)
 
-Source: the owner's decisions recorded in the "MadeForSriLanka Source of Truth" doc (2026-11-22).
+**Sources:**
+- the owner interview of 2026-11-22 (`research/archive/source-of-truth-2026-11-22.md`)
+- every later decision in `decisions.md`
+
+When the two differ, **`decisions.md` wins**. The "Conflicts" table below lists the known differences.
 
 ## What it is
-Private Sri Lanka trips run by three young local partners based on the south coast (Galle/Elpitiya). Round tours (Quick Taste 5n, The Classic 7n, Deep Dive 10n, The Full Island 14n), day tours from the south coast, driver per day, airport transfers, safe "night out" rides, village homestays, a Raptor 4x4 adventure.
+
+Private Sri Lanka trips run by a small local crew from the south coast (Galle and Elpitiya). Only the guest's own group, with one driver-guide for the whole trip. Every price is shown online before booking.
 
 ## Audience
-First: European couples and families, 30–55, first visit, planning 3–6 months ahead on a laptop, comparing 3–5 companies. Second: tourists already on the south coast, on a phone, booking for tomorrow.
 
-## What they must believe
-Honest price with no commission traps; they can change the plan anytime, even mid-trip; the same driver looks after them 24/7. Real Sri Lanka shown by locals, with energy.
+| Group | Detail |
+| --- | --- |
+| Main | Travellers aged **30–65** (Dulan, 2026-12-01). Couples, families and friends from the UK, Germany, Switzerland, the Netherlands and Australia. Usually on a first visit. They plan months ahead on a laptop and look again on a phone |
+| Second | Tourists already on the south coast, booking a day trip for tomorrow on a phone |
 
-## Brand commitments (keep)
-- Name and wordmark "MadeForSriLanka" ("MadeFor" + "SriLanka"), line-drawn elephant logo mark from the current site.
-- Tagline: "Your Sri Lanka. Your way. Honest price."
-- Mascot: an original friendly Sri Lankan leopard (quiz guide).
-- Real Sri Lanka imagery only (owner's drone and travel videos); no stock, no AI images, no other countries.
-- Plain easy English (non-native readers), German "du". No unproven claims ("best", awards, licence until issued).
-- Experience-first: moment headlines before place names; 6 vibes (Wild, Calm, Romantic, Social, Adventurous, Real local); light pages, details on tap; guided path Vibe → Trip & price → Book.
+## What we sell now (on the website)
 
-## Must not feel like
-An old tour-company site (walls of text, "Day 1: visit X"), a generic SaaS landing page, or AI-template travel (cream + serif + terracotta, gradient blobs).
+| Product | Status | Notes |
+| --- | --- | --- |
+| **Ready round trips** (23) | Live in the mockup | Feeling names + a plain line, e.g. "First Love · 7 nights · 8 days". 5 "Most loved". Groups: Dec–Apr round trips, Jun–Sep east coast, By interest, Short and special |
+| **Change any trip** | Live | Nights, people and children with ages, rooms, hotel per stop (Simple / Boutique / Luxury), **"I'll book my own hotels"**, add-ons per day, Flying on, easy walking |
+| **Things to do / day trips** | Live | Priced activities; can be booked as a day trip or added to a trip |
+| **Car + driver-guide by the day** | Live (`#car-hire`) | Day rate with 150 km a day included, tolls included, own hotels, a route of night stops, fair daily limits |
+| **Place pages** (22) | Live (`#place/…`) | 12 main stops + 10 famous sights |
+| Airport transfers | **Later**, only as an extra on trips (Dulan, 2026-12-01) | The owner interview planned fixed prices by zone; on hold |
+| Map pins with a price per km | **Not now** (Dulan, 2026-12-01) | |
+| Night-out rides, village homestays | From the owner interview; **not on the site yet** | The footer has a homestay link placeholder |
+| Maldives packages | **Never** (Dulan, 2026-12-01) | |
 
-## Surfaces
-Website (Persuade): home, vibe explorer, package page with live price panel, quiz, quick booking. Guest trip page (Operate). Driver app and admin (Operate).
+## Current trips (sample prices from, per person, 2 people, Simple hotels)
+
+| Group | Trips |
+| --- | --- |
+| Most loved | First Love 7n · Two Weeks in Paradise 14n · Heart of the Island 10n · Little Explorers 12n (summer: Elephants & Sandcastles) · The Long Way Round 21n |
+| Dec–Apr round trips | First Love 7n · Heart of the Island 10n · Two Weeks in Paradise 14n · The Long Way Round 21n · A Month in the Sun 28n |
+| Jun–Sep, east coast | Sunrise Coast & Ancient Kings 12n · Elephants & Sandcastles 14n · Honeymoon on the Sunrise Coast 10n · A Week on the Sunrise Coast 8n |
+| By interest | Honeymoon Bliss 9n · Temples, Tea & Calm 12n · Little Explorers 12n · Heal & Restore 14n · Ride the Waves 10n · Wings & Wild 10n · Leopards & Whales 5n · Gentle Island 12n · Christmas by the Indian Ocean 12n |
+| Short and special | 48 Hours in the Hill Capital 2n · Misty Hills & the Blue Train 4n · Barefoot South Coast 4n · Night of a Thousand Drums 6n |
+
+## Money rules shown on the site
+
+| Rule | |
+| --- | --- |
+| Trips | 30% deposit, rest on arrival. Book at least 14 days ahead. Quotes hold for 7 days |
+| Cancelling a trip | 30+ days before: full refund minus payment fees. 15–29 days: half the deposit is kept. Under 15 days or no-show: the deposit is kept |
+| Date change | One free move, until 30 days before, to a date within 12 months (price differences apply) |
+| If we cancel | Full refund or a free date change |
+| Day trips and 1-day car hire | Paid in full; free cancellation until 24 hours before |
+| Children | Under 2 free; ages 2–11 half-price tickets; 12+ adult tickets. Children pay only their hotel share and tickets |
+| Rounding | Totals are rounded up to the nearest USD 5, inside the car line (never a separate fee) |
+| Currency | USD, EUR, GBP, AUD shown; charged in USD |
+
+## Brand
+
+- **Name:** MadeForSriLanka. **Headline:** "Sri Lanka without the tourist traps."
+- **Words:** "driver-guide" (not "driver") with guests. Never name car models.
+- **Mascot:** Kotiya, a friendly leopard. The planner button is "Plan my trip with Kotiya".
+- **Not said:** "best", awards, a licence until it is issued, sustainability, fake reviews.
+- **Promises:** no commission stops; the same driver-guide for the whole trip; change the plan as you go; 24/7 help during the trip.
+
+## Conflicts between the owner interview (2026-11-22) and later decisions
+
+| Topic | Owner interview | Later decision (wins) | Action |
+| --- | --- | --- | --- |
+| Driver per day | Minimum 2 days | 1 day allowed, paid in full (Dulan, 2026-12-01) | Owner to confirm |
+| Airport transfers | A product with zone prices | Later, only as an extra | Owner to confirm |
+| Driving limit | About 8 hours of driving a day (Safety page) | Car hire: 10-hour day, about 6 h of driving, no driving after 8 pm | Open: one rule for both? |
+| Driver-guide's stay (own hotels, car hire) | Room LKR 3,000 + meals LKR 1,500 a night (cost) | Sample USD 25 a night shown | Owner sets the real price |
+| Round tours | 4 packages | 23 ready trips | Done by Dulan's catalogue decisions |
+| Vibes | 6 vibes lead everything | Trips are grouped by season, interest and "Who's coming?" | Done by Dulan's later decisions |
+| Hotel levels | (not named) | Simple / Boutique / Luxury | — |

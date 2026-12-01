@@ -1,3 +1,5 @@
+> **Dated plan (2026-11-28).** "Comfort" is now "Simple". The planner itself is unchanged, and its button is now the main button: "Plan my trip with Kotiya" (Dulan, 2026-12-01). Current state: `decisions.md`.
+
 # Plan with Kotiya: decisions (Dulan, 2026-11-28)
 
 Idea: Kotiya guides every visitor to a trip, instead of leaving them to explore.

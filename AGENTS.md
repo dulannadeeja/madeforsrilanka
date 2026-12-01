@@ -12,7 +12,7 @@ This is Dulan's private Sri Lanka tour website: private round trips with one dri
 
 ## Source of truth, higher wins
 
-1. `decisions.md`: every decision, with the date and who decided. Add a dated line for each new decision.
+1. `decisions.md`: every decision, with the date and who decided. Add a dated line for each new decision. A later line replaces an earlier one. The owner interview of 2026-11-22 (`research/archive/source-of-truth-2026-11-22.md`) holds the owner's original rules; `decisions.md` wins where they differ. Keep `website/product-truth.md` (the current state) in step.
 2. `website/DESIGN.md`: the design system. Its "Navigation — LOCKED" section changes only when Dulan asks.
 3. `website/fresh-short.html`: the current website mockup.
 4. `research/` and `seo/`: research and reports. These are advice, not decisions.
@@ -36,8 +36,9 @@ This is Dulan's private Sri Lanka tour website: private round trips with one dri
 
 ## Checks
 
+- Run `tests/run-all.sh` with a local server running (see `tests/README.md`). When a page changes on purpose, update its check in the same commit.
 - Open pages through a local server (see `README.md`).
-- Check a phone width (320 and 390 px) and a computer width (1280 px):
+- Check a phone width (320 and 390 px) and a computer width (1280 px). Keep text at least 14 px (reading text 16 px) and buttons at least 44 px tall (Dulan, 2026-12-01):
   - no sideways scrolling
   - no page errors
 
