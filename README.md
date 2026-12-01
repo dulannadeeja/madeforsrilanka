@@ -69,7 +69,7 @@ Without them, the agent uses Google suggestions (`seo/tools/suggest.py`) and web
 
 ## Still open (owner)
 
-- One driving limit for every trip (about 8 h on the Safety page) or the stricter car hire rule (about 6 h)?
+- Confirm the driving rule for all trips: about 6 h of driving in a 10-hour day (Dulan, 2026-12-01)
 - The phone number for "Talk to us"
 - Driver per day: 1 day allowed? Airport transfers: later, as an extra?
 - Real prices, hotels, and hotel and day photos

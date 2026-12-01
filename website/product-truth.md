@@ -50,6 +50,7 @@ Private Sri Lanka trips run by a small local crew from the south coast (Galle an
 | Date change | One free move, until 30 days before, to a date within 12 months (price differences apply) |
 | If we cancel | Full refund or a free date change |
 | Day trips and 1-day car hire | Paid in full; free cancellation until 24 hours before |
+| Driving | A day is up to 10 hours, with about 6 hours of driving at most. No driving after 8 pm, except to the airport |
 | Children | Under 2 free; ages 2–11 half-price tickets; 12+ adult tickets. Children pay only their hotel share and tickets |
 | Rounding | Totals are rounded up to the nearest USD 5, inside the car line (never a separate fee) |
 | Currency | USD, EUR, GBP, AUD shown; charged in USD |
@@ -68,7 +69,7 @@ Private Sri Lanka trips run by a small local crew from the south coast (Galle an
 | --- | --- | --- | --- |
 | Driver per day | Minimum 2 days | 1 day allowed, paid in full (Dulan, 2026-12-01) | Owner to confirm |
 | Airport transfers | A product with zone prices | Later, only as an extra | Owner to confirm |
-| Driving limit | About 8 hours of driving a day (Safety page) | Car hire: 10-hour day, about 6 h of driving, no driving after 8 pm | Open: one rule for both? |
+| Driving limit | About 8 hours of driving a day | **All trips and car hire:** 10-hour day, about 6 h of driving, no driving after 8 pm except to the airport (Dulan, 2026-12-01) | Owner to confirm |
 | Driver-guide's stay (own hotels, car hire) | Room LKR 3,000 + meals LKR 1,500 a night (cost) | Sample USD 25 a night shown | Owner sets the real price |
 | Round tours | 4 packages | 23 ready trips | Done by Dulan's catalogue decisions |
 | Vibes | 6 vibes lead everything | Trips are grouped by season, interest and "Who's coming?" | Done by Dulan's later decisions |
