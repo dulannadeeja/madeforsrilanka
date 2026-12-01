@@ -1,6 +1,6 @@
 # app/: the real MadeForSriLanka website
 
-Next.js (App Router) + TypeScript + Tailwind CSS. The plan and its steps are in `PLAN.md`. Rules come from `../decisions.md` and `../website/product-truth.md`. The looks and wording come from `../website/fresh-short.html` and `../website/DESIGN.md`.
+Next.js (App Router) + TypeScript + Tailwind CSS. Live at https://madeforsrilanka.vercel.app (Vercel, branch `development`); the address is `SITE_URL` in `src/app/layout.tsx` (`NEXT_PUBLIC_SITE_URL` when the real domain comes). The plan and its steps are in `PLAN.md`. Rules come from `../decisions.md` and `../website/product-truth.md`. The looks and wording come from `../website/fresh-short.html` and `../website/DESIGN.md`.
 
 ## Commands (run inside `app/`)
 
