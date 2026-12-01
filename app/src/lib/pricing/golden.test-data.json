@@ -1,0 +1,7944 @@
+{
+ "cases": [
+  {
+   "name": "n2 Simple 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      225,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      140,
+      "Simple \u00b7 2 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 475,
+    "per": 475
+   }
+  },
+  {
+   "name": "n2 Simple 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      225,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      140,
+      "Simple \u00b7 2 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 585,
+    "per": 293
+   }
+  },
+  {
+   "name": "n2 Simple 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      310,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      280,
+      "Simple \u00b7 2 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 920,
+    "per": 307
+   }
+  },
+  {
+   "name": "n2 Simple 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      310,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      280,
+      "Simple \u00b7 2 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1030,
+    "per": 258
+   }
+  },
+  {
+   "name": "n2 Simple 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      310,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      420,
+      "Simple \u00b7 2 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1390,
+    "per": 232
+   }
+  },
+  {
+   "name": "n2 Simple 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      395,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      560,
+      "Simple \u00b7 2 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1725,
+    "per": 246
+   }
+  },
+  {
+   "name": "n2 Simple 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      395,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      560,
+      "Simple \u00b7 2 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1835,
+    "per": 229
+   }
+  },
+  {
+   "name": "n2 Boutique 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      225,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      260,
+      "Boutique \u00b7 2 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 595,
+    "per": 595
+   }
+  },
+  {
+   "name": "n2 Boutique 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      225,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      260,
+      "Boutique \u00b7 2 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 705,
+    "per": 353
+   }
+  },
+  {
+   "name": "n2 Boutique 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      310,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      520,
+      "Boutique \u00b7 2 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1160,
+    "per": 387
+   }
+  },
+  {
+   "name": "n2 Boutique 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      310,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      520,
+      "Boutique \u00b7 2 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1270,
+    "per": 318
+   }
+  },
+  {
+   "name": "n2 Boutique 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      310,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      780,
+      "Boutique \u00b7 2 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1750,
+    "per": 292
+   }
+  },
+  {
+   "name": "n2 Boutique 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      395,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1040,
+      "Boutique \u00b7 2 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2205,
+    "per": 315
+   }
+  },
+  {
+   "name": "n2 Boutique 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      395,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1040,
+      "Boutique \u00b7 2 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2315,
+    "per": 289
+   }
+  },
+  {
+   "name": "n2 Luxury 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      225,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      520,
+      "Luxury \u00b7 2 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 855,
+    "per": 855
+   }
+  },
+  {
+   "name": "n2 Luxury 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      225,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      520,
+      "Luxury \u00b7 2 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 965,
+    "per": 483
+   }
+  },
+  {
+   "name": "n2 Luxury 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      310,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1040,
+      "Luxury \u00b7 2 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1680,
+    "per": 560
+   }
+  },
+  {
+   "name": "n2 Luxury 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      310,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1040,
+      "Luxury \u00b7 2 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1790,
+    "per": 448
+   }
+  },
+  {
+   "name": "n2 Luxury 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      310,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1560,
+      "Luxury \u00b7 2 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2530,
+    "per": 422
+   }
+  },
+  {
+   "name": "n2 Luxury 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      395,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2080,
+      "Luxury \u00b7 2 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3245,
+    "per": 464
+   }
+  },
+  {
+   "name": "n2 Luxury 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 2,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      395,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2080,
+      "Luxury \u00b7 2 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3355,
+    "per": 419
+   }
+  },
+  {
+   "name": "n4 Simple 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      450,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      280,
+      "Simple \u00b7 4 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 840,
+    "per": 840
+   }
+  },
+  {
+   "name": "n4 Simple 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      450,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      280,
+      "Simple \u00b7 4 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 950,
+    "per": 475
+   }
+  },
+  {
+   "name": "n4 Simple 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      620,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      560,
+      "Simple \u00b7 4 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1510,
+    "per": 503
+   }
+  },
+  {
+   "name": "n4 Simple 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      620,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      560,
+      "Simple \u00b7 4 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1620,
+    "per": 405
+   }
+  },
+  {
+   "name": "n4 Simple 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      620,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      840,
+      "Simple \u00b7 4 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2120,
+    "per": 353
+   }
+  },
+  {
+   "name": "n4 Simple 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      790,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1120,
+      "Simple \u00b7 4 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2680,
+    "per": 383
+   }
+  },
+  {
+   "name": "n4 Simple 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      790,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1120,
+      "Simple \u00b7 4 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2790,
+    "per": 349
+   }
+  },
+  {
+   "name": "n4 Boutique 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      450,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      520,
+      "Boutique \u00b7 4 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1080,
+    "per": 1080
+   }
+  },
+  {
+   "name": "n4 Boutique 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      450,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      520,
+      "Boutique \u00b7 4 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1190,
+    "per": 595
+   }
+  },
+  {
+   "name": "n4 Boutique 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      620,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1040,
+      "Boutique \u00b7 4 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1990,
+    "per": 663
+   }
+  },
+  {
+   "name": "n4 Boutique 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      620,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1040,
+      "Boutique \u00b7 4 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2100,
+    "per": 525
+   }
+  },
+  {
+   "name": "n4 Boutique 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      620,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1560,
+      "Boutique \u00b7 4 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2840,
+    "per": 473
+   }
+  },
+  {
+   "name": "n4 Boutique 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      790,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2080,
+      "Boutique \u00b7 4 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3640,
+    "per": 520
+   }
+  },
+  {
+   "name": "n4 Boutique 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      790,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2080,
+      "Boutique \u00b7 4 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3750,
+    "per": 469
+   }
+  },
+  {
+   "name": "n4 Luxury 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      450,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      1040,
+      "Luxury \u00b7 4 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1600,
+    "per": 1600
+   }
+  },
+  {
+   "name": "n4 Luxury 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      450,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      1040,
+      "Luxury \u00b7 4 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1710,
+    "per": 855
+   }
+  },
+  {
+   "name": "n4 Luxury 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      620,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2080,
+      "Luxury \u00b7 4 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3030,
+    "per": 1010
+   }
+  },
+  {
+   "name": "n4 Luxury 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      620,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2080,
+      "Luxury \u00b7 4 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3140,
+    "per": 785
+   }
+  },
+  {
+   "name": "n4 Luxury 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      620,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      3120,
+      "Luxury \u00b7 4 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 4400,
+    "per": 733
+   }
+  },
+  {
+   "name": "n4 Luxury 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      790,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      4160,
+      "Luxury \u00b7 4 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 5720,
+    "per": 817
+   }
+  },
+  {
+   "name": "n4 Luxury 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 4,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      790,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      4160,
+      "Luxury \u00b7 4 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 5830,
+    "per": 729
+   }
+  },
+  {
+   "name": "n5 Simple 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      560,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      350,
+      "Simple \u00b7 5 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1020,
+    "per": 1020
+   }
+  },
+  {
+   "name": "n5 Simple 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      560,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      350,
+      "Simple \u00b7 5 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1130,
+    "per": 565
+   }
+  },
+  {
+   "name": "n5 Simple 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      775,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      700,
+      "Simple \u00b7 5 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1805,
+    "per": 602
+   }
+  },
+  {
+   "name": "n5 Simple 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      775,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      700,
+      "Simple \u00b7 5 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1915,
+    "per": 479
+   }
+  },
+  {
+   "name": "n5 Simple 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      775,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1050,
+      "Simple \u00b7 5 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2485,
+    "per": 414
+   }
+  },
+  {
+   "name": "n5 Simple 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      990,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1400,
+      "Simple \u00b7 5 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3160,
+    "per": 451
+   }
+  },
+  {
+   "name": "n5 Simple 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      990,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1400,
+      "Simple \u00b7 5 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3270,
+    "per": 409
+   }
+  },
+  {
+   "name": "n5 Boutique 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      560,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      650,
+      "Boutique \u00b7 5 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1320,
+    "per": 1320
+   }
+  },
+  {
+   "name": "n5 Boutique 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      560,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      650,
+      "Boutique \u00b7 5 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1430,
+    "per": 715
+   }
+  },
+  {
+   "name": "n5 Boutique 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      775,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1300,
+      "Boutique \u00b7 5 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2405,
+    "per": 802
+   }
+  },
+  {
+   "name": "n5 Boutique 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      775,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1300,
+      "Boutique \u00b7 5 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2515,
+    "per": 629
+   }
+  },
+  {
+   "name": "n5 Boutique 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      775,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1950,
+      "Boutique \u00b7 5 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3385,
+    "per": 564
+   }
+  },
+  {
+   "name": "n5 Boutique 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      990,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2600,
+      "Boutique \u00b7 5 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 4360,
+    "per": 623
+   }
+  },
+  {
+   "name": "n5 Boutique 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      990,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2600,
+      "Boutique \u00b7 5 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 4470,
+    "per": 559
+   }
+  },
+  {
+   "name": "n5 Luxury 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      560,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      1300,
+      "Luxury \u00b7 5 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1970,
+    "per": 1970
+   }
+  },
+  {
+   "name": "n5 Luxury 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      560,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      1300,
+      "Luxury \u00b7 5 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2080,
+    "per": 1040
+   }
+  },
+  {
+   "name": "n5 Luxury 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      775,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2600,
+      "Luxury \u00b7 5 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3705,
+    "per": 1235
+   }
+  },
+  {
+   "name": "n5 Luxury 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      775,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2600,
+      "Luxury \u00b7 5 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3815,
+    "per": 954
+   }
+  },
+  {
+   "name": "n5 Luxury 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      775,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      3900,
+      "Luxury \u00b7 5 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 5335,
+    "per": 889
+   }
+  },
+  {
+   "name": "n5 Luxury 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      990,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      5200,
+      "Luxury \u00b7 5 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 6960,
+    "per": 994
+   }
+  },
+  {
+   "name": "n5 Luxury 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 5,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      990,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      5200,
+      "Luxury \u00b7 5 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 7070,
+    "per": 884
+   }
+  },
+  {
+   "name": "n7 Simple 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      780,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      490,
+      "Simple \u00b7 7 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1380,
+    "per": 1380
+   }
+  },
+  {
+   "name": "n7 Simple 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      780,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      490,
+      "Simple \u00b7 7 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1490,
+    "per": 745
+   }
+  },
+  {
+   "name": "n7 Simple 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1080,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      980,
+      "Simple \u00b7 7 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2390,
+    "per": 797
+   }
+  },
+  {
+   "name": "n7 Simple 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1080,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      980,
+      "Simple \u00b7 7 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2500,
+    "per": 625
+   }
+  },
+  {
+   "name": "n7 Simple 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1080,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1470,
+      "Simple \u00b7 7 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3210,
+    "per": 535
+   }
+  },
+  {
+   "name": "n7 Simple 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1380,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1960,
+      "Simple \u00b7 7 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 4110,
+    "per": 587
+   }
+  },
+  {
+   "name": "n7 Simple 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1380,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1960,
+      "Simple \u00b7 7 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 4220,
+    "per": 528
+   }
+  },
+  {
+   "name": "n7 Boutique 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      780,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      910,
+      "Boutique \u00b7 7 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1800,
+    "per": 1800
+   }
+  },
+  {
+   "name": "n7 Boutique 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      780,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      910,
+      "Boutique \u00b7 7 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1910,
+    "per": 955
+   }
+  },
+  {
+   "name": "n7 Boutique 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1080,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1820,
+      "Boutique \u00b7 7 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3230,
+    "per": 1077
+   }
+  },
+  {
+   "name": "n7 Boutique 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1080,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1820,
+      "Boutique \u00b7 7 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3340,
+    "per": 835
+   }
+  },
+  {
+   "name": "n7 Boutique 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1080,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2730,
+      "Boutique \u00b7 7 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 4470,
+    "per": 745
+   }
+  },
+  {
+   "name": "n7 Boutique 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1380,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      3640,
+      "Boutique \u00b7 7 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 5790,
+    "per": 827
+   }
+  },
+  {
+   "name": "n7 Boutique 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1380,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      3640,
+      "Boutique \u00b7 7 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 5900,
+    "per": 738
+   }
+  },
+  {
+   "name": "n7 Luxury 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      780,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      1820,
+      "Luxury \u00b7 7 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2710,
+    "per": 2710
+   }
+  },
+  {
+   "name": "n7 Luxury 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      780,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      1820,
+      "Luxury \u00b7 7 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2820,
+    "per": 1410
+   }
+  },
+  {
+   "name": "n7 Luxury 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1080,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      3640,
+      "Luxury \u00b7 7 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 5050,
+    "per": 1683
+   }
+  },
+  {
+   "name": "n7 Luxury 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1080,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      3640,
+      "Luxury \u00b7 7 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 5160,
+    "per": 1290
+   }
+  },
+  {
+   "name": "n7 Luxury 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1080,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      5460,
+      "Luxury \u00b7 7 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 7200,
+    "per": 1200
+   }
+  },
+  {
+   "name": "n7 Luxury 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1380,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      7280,
+      "Luxury \u00b7 7 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 9430,
+    "per": 1347
+   }
+  },
+  {
+   "name": "n7 Luxury 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1380,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      7280,
+      "Luxury \u00b7 7 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 9540,
+    "per": 1193
+   }
+  },
+  {
+   "name": "n10 Simple 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1115,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      700,
+      "Simple \u00b7 10 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1925,
+    "per": 1925
+   }
+  },
+  {
+   "name": "n10 Simple 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1115,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      700,
+      "Simple \u00b7 10 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2035,
+    "per": 1018
+   }
+  },
+  {
+   "name": "n10 Simple 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1545,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1400,
+      "Simple \u00b7 10 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3275,
+    "per": 1092
+   }
+  },
+  {
+   "name": "n10 Simple 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1545,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1400,
+      "Simple \u00b7 10 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3385,
+    "per": 846
+   }
+  },
+  {
+   "name": "n10 Simple 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1545,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2100,
+      "Simple \u00b7 10 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 4305,
+    "per": 718
+   }
+  },
+  {
+   "name": "n10 Simple 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1975,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2800,
+      "Simple \u00b7 10 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 5545,
+    "per": 792
+   }
+  },
+  {
+   "name": "n10 Simple 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1975,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2800,
+      "Simple \u00b7 10 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 5655,
+    "per": 707
+   }
+  },
+  {
+   "name": "n10 Boutique 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1115,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      1300,
+      "Boutique \u00b7 10 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2525,
+    "per": 2525
+   }
+  },
+  {
+   "name": "n10 Boutique 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1115,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      1300,
+      "Boutique \u00b7 10 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2635,
+    "per": 1318
+   }
+  },
+  {
+   "name": "n10 Boutique 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1545,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2600,
+      "Boutique \u00b7 10 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 4475,
+    "per": 1492
+   }
+  },
+  {
+   "name": "n10 Boutique 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1545,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2600,
+      "Boutique \u00b7 10 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 4585,
+    "per": 1146
+   }
+  },
+  {
+   "name": "n10 Boutique 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1545,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      3900,
+      "Boutique \u00b7 10 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 6105,
+    "per": 1018
+   }
+  },
+  {
+   "name": "n10 Boutique 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1975,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      5200,
+      "Boutique \u00b7 10 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 7945,
+    "per": 1135
+   }
+  },
+  {
+   "name": "n10 Boutique 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1975,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      5200,
+      "Boutique \u00b7 10 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 8055,
+    "per": 1007
+   }
+  },
+  {
+   "name": "n10 Luxury 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1115,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      2600,
+      "Luxury \u00b7 10 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3825,
+    "per": 3825
+   }
+  },
+  {
+   "name": "n10 Luxury 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1115,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      2600,
+      "Luxury \u00b7 10 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3935,
+    "per": 1968
+   }
+  },
+  {
+   "name": "n10 Luxury 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1545,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      5200,
+      "Luxury \u00b7 10 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 7075,
+    "per": 2358
+   }
+  },
+  {
+   "name": "n10 Luxury 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1545,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      5200,
+      "Luxury \u00b7 10 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 7185,
+    "per": 1796
+   }
+  },
+  {
+   "name": "n10 Luxury 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1545,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      7800,
+      "Luxury \u00b7 10 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 10005,
+    "per": 1668
+   }
+  },
+  {
+   "name": "n10 Luxury 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1975,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      10400,
+      "Luxury \u00b7 10 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 13145,
+    "per": 1878
+   }
+  },
+  {
+   "name": "n10 Luxury 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1975,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      10400,
+      "Luxury \u00b7 10 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 13255,
+    "per": 1657
+   }
+  },
+  {
+   "name": "n12 Simple 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1340,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      840,
+      "Simple \u00b7 12 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2290,
+    "per": 2290
+   }
+  },
+  {
+   "name": "n12 Simple 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1340,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      840,
+      "Simple \u00b7 12 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2400,
+    "per": 1200
+   }
+  },
+  {
+   "name": "n12 Simple 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1855,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1680,
+      "Simple \u00b7 12 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3865,
+    "per": 1288
+   }
+  },
+  {
+   "name": "n12 Simple 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1855,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1680,
+      "Simple \u00b7 12 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3975,
+    "per": 994
+   }
+  },
+  {
+   "name": "n12 Simple 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1855,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2520,
+      "Simple \u00b7 12 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 5035,
+    "per": 839
+   }
+  },
+  {
+   "name": "n12 Simple 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2370,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      3360,
+      "Simple \u00b7 12 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 6500,
+    "per": 929
+   }
+  },
+  {
+   "name": "n12 Simple 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2370,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      3360,
+      "Simple \u00b7 12 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 6610,
+    "per": 826
+   }
+  },
+  {
+   "name": "n12 Boutique 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1340,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      1560,
+      "Boutique \u00b7 12 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3010,
+    "per": 3010
+   }
+  },
+  {
+   "name": "n12 Boutique 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1340,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      1560,
+      "Boutique \u00b7 12 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3120,
+    "per": 1560
+   }
+  },
+  {
+   "name": "n12 Boutique 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1855,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      3120,
+      "Boutique \u00b7 12 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 5305,
+    "per": 1768
+   }
+  },
+  {
+   "name": "n12 Boutique 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1855,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      3120,
+      "Boutique \u00b7 12 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 5415,
+    "per": 1354
+   }
+  },
+  {
+   "name": "n12 Boutique 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1855,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      4680,
+      "Boutique \u00b7 12 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 7195,
+    "per": 1199
+   }
+  },
+  {
+   "name": "n12 Boutique 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2370,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      6240,
+      "Boutique \u00b7 12 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 9380,
+    "per": 1340
+   }
+  },
+  {
+   "name": "n12 Boutique 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2370,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      6240,
+      "Boutique \u00b7 12 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 9490,
+    "per": 1186
+   }
+  },
+  {
+   "name": "n12 Luxury 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1340,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      3120,
+      "Luxury \u00b7 12 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 4570,
+    "per": 4570
+   }
+  },
+  {
+   "name": "n12 Luxury 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1340,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      3120,
+      "Luxury \u00b7 12 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 4680,
+    "per": 2340
+   }
+  },
+  {
+   "name": "n12 Luxury 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1855,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      6240,
+      "Luxury \u00b7 12 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 8425,
+    "per": 2808
+   }
+  },
+  {
+   "name": "n12 Luxury 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1855,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      6240,
+      "Luxury \u00b7 12 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 8535,
+    "per": 2134
+   }
+  },
+  {
+   "name": "n12 Luxury 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1855,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      9360,
+      "Luxury \u00b7 12 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 11875,
+    "per": 1979
+   }
+  },
+  {
+   "name": "n12 Luxury 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2370,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      12480,
+      "Luxury \u00b7 12 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 15620,
+    "per": 2231
+   }
+  },
+  {
+   "name": "n12 Luxury 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2370,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      12480,
+      "Luxury \u00b7 12 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 15730,
+    "per": 1966
+   }
+  },
+  {
+   "name": "n14 Simple 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1560,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      980,
+      "Simple \u00b7 14 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2650,
+    "per": 2650
+   }
+  },
+  {
+   "name": "n14 Simple 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1560,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      980,
+      "Simple \u00b7 14 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2760,
+    "per": 1380
+   }
+  },
+  {
+   "name": "n14 Simple 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2160,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1960,
+      "Simple \u00b7 14 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 4450,
+    "per": 1483
+   }
+  },
+  {
+   "name": "n14 Simple 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2160,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      1960,
+      "Simple \u00b7 14 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 4560,
+    "per": 1140
+   }
+  },
+  {
+   "name": "n14 Simple 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2160,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2940,
+      "Simple \u00b7 14 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 5760,
+    "per": 960
+   }
+  },
+  {
+   "name": "n14 Simple 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2760,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      3920,
+      "Simple \u00b7 14 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 7450,
+    "per": 1064
+   }
+  },
+  {
+   "name": "n14 Simple 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2760,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      3920,
+      "Simple \u00b7 14 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 7560,
+    "per": 945
+   }
+  },
+  {
+   "name": "n14 Boutique 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1560,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      1820,
+      "Boutique \u00b7 14 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3490,
+    "per": 3490
+   }
+  },
+  {
+   "name": "n14 Boutique 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1560,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      1820,
+      "Boutique \u00b7 14 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3600,
+    "per": 1800
+   }
+  },
+  {
+   "name": "n14 Boutique 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2160,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      3640,
+      "Boutique \u00b7 14 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 6130,
+    "per": 2043
+   }
+  },
+  {
+   "name": "n14 Boutique 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2160,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      3640,
+      "Boutique \u00b7 14 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 6240,
+    "per": 1560
+   }
+  },
+  {
+   "name": "n14 Boutique 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2160,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      5460,
+      "Boutique \u00b7 14 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 8280,
+    "per": 1380
+   }
+  },
+  {
+   "name": "n14 Boutique 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2760,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      7280,
+      "Boutique \u00b7 14 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 10810,
+    "per": 1544
+   }
+  },
+  {
+   "name": "n14 Boutique 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2760,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      7280,
+      "Boutique \u00b7 14 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 10920,
+    "per": 1365
+   }
+  },
+  {
+   "name": "n14 Luxury 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1560,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      3640,
+      "Luxury \u00b7 14 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 5310,
+    "per": 5310
+   }
+  },
+  {
+   "name": "n14 Luxury 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1560,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      3640,
+      "Luxury \u00b7 14 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 5420,
+    "per": 2710
+   }
+  },
+  {
+   "name": "n14 Luxury 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2160,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      7280,
+      "Luxury \u00b7 14 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 9770,
+    "per": 3257
+   }
+  },
+  {
+   "name": "n14 Luxury 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2160,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      7280,
+      "Luxury \u00b7 14 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 9880,
+    "per": 2470
+   }
+  },
+  {
+   "name": "n14 Luxury 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2160,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      10920,
+      "Luxury \u00b7 14 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 13740,
+    "per": 2290
+   }
+  },
+  {
+   "name": "n14 Luxury 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2760,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      14560,
+      "Luxury \u00b7 14 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 18090,
+    "per": 2584
+   }
+  },
+  {
+   "name": "n14 Luxury 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2760,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      14560,
+      "Luxury \u00b7 14 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 18200,
+    "per": 2275
+   }
+  },
+  {
+   "name": "n21 Simple 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2340,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      1470,
+      "Simple \u00b7 21 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3920,
+    "per": 3920
+   }
+  },
+  {
+   "name": "n21 Simple 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2340,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      1470,
+      "Simple \u00b7 21 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 4030,
+    "per": 2015
+   }
+  },
+  {
+   "name": "n21 Simple 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      3240,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2940,
+      "Simple \u00b7 21 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 6510,
+    "per": 2170
+   }
+  },
+  {
+   "name": "n21 Simple 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      3240,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2940,
+      "Simple \u00b7 21 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 6620,
+    "per": 1655
+   }
+  },
+  {
+   "name": "n21 Simple 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      3240,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      4410,
+      "Simple \u00b7 21 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 8310,
+    "per": 1385
+   }
+  },
+  {
+   "name": "n21 Simple 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      4140,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      5880,
+      "Simple \u00b7 21 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 10790,
+    "per": 1541
+   }
+  },
+  {
+   "name": "n21 Simple 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      4140,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      5880,
+      "Simple \u00b7 21 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 10900,
+    "per": 1363
+   }
+  },
+  {
+   "name": "n21 Boutique 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2340,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      2730,
+      "Boutique \u00b7 21 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 5180,
+    "per": 5180
+   }
+  },
+  {
+   "name": "n21 Boutique 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2340,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      2730,
+      "Boutique \u00b7 21 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 5290,
+    "per": 2645
+   }
+  },
+  {
+   "name": "n21 Boutique 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      3240,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      5460,
+      "Boutique \u00b7 21 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 9030,
+    "per": 3010
+   }
+  },
+  {
+   "name": "n21 Boutique 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      3240,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      5460,
+      "Boutique \u00b7 21 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 9140,
+    "per": 2285
+   }
+  },
+  {
+   "name": "n21 Boutique 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      3240,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      8190,
+      "Boutique \u00b7 21 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 12090,
+    "per": 2015
+   }
+  },
+  {
+   "name": "n21 Boutique 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      4140,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      10920,
+      "Boutique \u00b7 21 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 15830,
+    "per": 2261
+   }
+  },
+  {
+   "name": "n21 Boutique 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      4140,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      10920,
+      "Boutique \u00b7 21 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 15940,
+    "per": 1993
+   }
+  },
+  {
+   "name": "n21 Luxury 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2340,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      5460,
+      "Luxury \u00b7 21 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 7910,
+    "per": 7910
+   }
+  },
+  {
+   "name": "n21 Luxury 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2340,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      5460,
+      "Luxury \u00b7 21 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 8020,
+    "per": 4010
+   }
+  },
+  {
+   "name": "n21 Luxury 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      3240,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      10920,
+      "Luxury \u00b7 21 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 14490,
+    "per": 4830
+   }
+  },
+  {
+   "name": "n21 Luxury 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      3240,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      10920,
+      "Luxury \u00b7 21 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 14600,
+    "per": 3650
+   }
+  },
+  {
+   "name": "n21 Luxury 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      3240,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      16380,
+      "Luxury \u00b7 21 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 20280,
+    "per": 3380
+   }
+  },
+  {
+   "name": "n21 Luxury 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      4140,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      21840,
+      "Luxury \u00b7 21 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 26750,
+    "per": 3821
+   }
+  },
+  {
+   "name": "n21 Luxury 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 21,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      4140,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      21840,
+      "Luxury \u00b7 21 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 26860,
+    "per": 3358
+   }
+  },
+  {
+   "name": "n28 Simple 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      3120,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      1960,
+      "Simple \u00b7 28 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 5190,
+    "per": 5190
+   }
+  },
+  {
+   "name": "n28 Simple 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      3120,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      1960,
+      "Simple \u00b7 28 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 5300,
+    "per": 2650
+   }
+  },
+  {
+   "name": "n28 Simple 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      4320,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      3920,
+      "Simple \u00b7 28 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 8570,
+    "per": 2857
+   }
+  },
+  {
+   "name": "n28 Simple 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      4320,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      3920,
+      "Simple \u00b7 28 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 8680,
+    "per": 2170
+   }
+  },
+  {
+   "name": "n28 Simple 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      4320,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      5880,
+      "Simple \u00b7 28 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 10860,
+    "per": 1810
+   }
+  },
+  {
+   "name": "n28 Simple 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      5520,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      7840,
+      "Simple \u00b7 28 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 14130,
+    "per": 2019
+   }
+  },
+  {
+   "name": "n28 Simple 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      5520,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      7840,
+      "Simple \u00b7 28 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 14240,
+    "per": 1780
+   }
+  },
+  {
+   "name": "n28 Boutique 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      3120,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      3640,
+      "Boutique \u00b7 28 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 6870,
+    "per": 6870
+   }
+  },
+  {
+   "name": "n28 Boutique 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      3120,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      3640,
+      "Boutique \u00b7 28 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 6980,
+    "per": 3490
+   }
+  },
+  {
+   "name": "n28 Boutique 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      4320,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      7280,
+      "Boutique \u00b7 28 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 11930,
+    "per": 3977
+   }
+  },
+  {
+   "name": "n28 Boutique 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      4320,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      7280,
+      "Boutique \u00b7 28 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 12040,
+    "per": 3010
+   }
+  },
+  {
+   "name": "n28 Boutique 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      4320,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      10920,
+      "Boutique \u00b7 28 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 15900,
+    "per": 2650
+   }
+  },
+  {
+   "name": "n28 Boutique 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      5520,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      14560,
+      "Boutique \u00b7 28 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 20850,
+    "per": 2979
+   }
+  },
+  {
+   "name": "n28 Boutique 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Boutique",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      5520,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      14560,
+      "Boutique \u00b7 28 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 20960,
+    "per": 2620
+   }
+  },
+  {
+   "name": "n28 Luxury 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      3120,
+      "Car, just for you"
+     ],
+     [
+      "Hotels",
+      7280,
+      "Luxury \u00b7 28 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 10510,
+    "per": 10510
+   }
+  },
+  {
+   "name": "n28 Luxury 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      3120,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      7280,
+      "Luxury \u00b7 28 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 10620,
+    "per": 5310
+   }
+  },
+  {
+   "name": "n28 Luxury 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      4320,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      14560,
+      "Luxury \u00b7 28 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 19210,
+    "per": 6403
+   }
+  },
+  {
+   "name": "n28 Luxury 4p",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      4320,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      14560,
+      "Luxury \u00b7 28 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      440,
+      "for the places marked included"
+     ]
+    ],
+    "total": 19320,
+    "per": 4830
+   }
+  },
+  {
+   "name": "n28 Luxury 6p",
+   "input": {
+    "people": 6,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      4320,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      21840,
+      "Luxury \u00b7 28 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      660,
+      "for the places marked included"
+     ]
+    ],
+    "total": 26820,
+    "per": 4470
+   }
+  },
+  {
+   "name": "n28 Luxury 7p",
+   "input": {
+    "people": 7,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      5520,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      29120,
+      "Luxury \u00b7 28 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      770,
+      "for the places marked included"
+     ]
+    ],
+    "total": 35410,
+    "per": 5059
+   }
+  },
+  {
+   "name": "n28 Luxury 8p",
+   "input": {
+    "people": 8,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 28,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      5520,
+      "Large van \u00b7 10 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      29120,
+      "Luxury \u00b7 28 nights \u00b7 4 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      880,
+      "for the places marked included"
+     ]
+    ],
+    "total": 35520,
+    "per": 4440
+   }
+  },
+  {
+   "name": "kids 0,5,13",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English",
+    "kids": [
+     0,
+     5,
+     13
+    ]
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2160,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2940,
+      "Simple \u00b7 14 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      385,
+      "under 2 free \u00b7 ages 2\u201311 half price \u00b7 12+ adult price"
+     ]
+    ],
+    "total": 5485,
+    "per": 1097
+   }
+  },
+  {
+   "name": "kids 1,11",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English",
+    "kids": [
+     1,
+     11
+    ]
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1080,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      980,
+      "Simple \u00b7 7 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      275,
+      "under 2 free \u00b7 ages 2\u201311 half price \u00b7 12+ adult price"
+     ]
+    ],
+    "total": 2335,
+    "per": 584
+   }
+  },
+  {
+   "name": "kids 12,12,3",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English",
+    "kids": [
+     12,
+     12,
+     3
+    ]
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1545,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2100,
+      "Simple \u00b7 10 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      495,
+      "under 2 free \u00b7 ages 2\u201311 half price \u00b7 12+ adult price"
+     ]
+    ],
+    "total": 4140,
+    "per": 828
+   }
+  },
+  {
+   "name": "rooms 2 for 2",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English",
+    "rooms": 2
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      780,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      980,
+      "Simple \u00b7 7 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1980,
+    "per": 990
+   }
+  },
+  {
+   "name": "rooms 3 for 4 + kid",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English",
+    "kids": [
+     6
+    ],
+    "rooms": 3
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2160,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2940,
+      "Simple \u00b7 14 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      495,
+      "under 2 free \u00b7 ages 2\u201311 half price \u00b7 12+ adult price"
+     ]
+    ],
+    "total": 5595,
+    "per": 1119
+   }
+  },
+  {
+   "name": "beach 4",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": true,
+    "up": "none",
+    "bn": 4,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2010,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      1260,
+      "Simple \u00b7 18 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3490,
+    "per": 1745
+   }
+  },
+  {
+   "name": "shorter 2",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English",
+    "sh": 2
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      895,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      560,
+      "Simple \u00b7 8 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1675,
+    "per": 838
+   }
+  },
+  {
+   "name": "beach 7 lux",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Luxury",
+    "beach": true,
+    "up": "none",
+    "bn": 7,
+    "lang": "English"
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2340,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      5460,
+      "Luxury \u00b7 21 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 8020,
+    "per": 4010
+   }
+  },
+  {
+   "name": "4x4 2p",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "4\u00d74",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1300,
+      "4\u00d74 upgrade"
+     ],
+     [
+      "Hotels",
+      490,
+      "Simple \u00b7 7 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2010,
+    "per": 1005
+   }
+  },
+  {
+   "name": "4x4 1p",
+   "input": {
+    "people": 1,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "4\u00d74",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1300,
+      "4\u00d74 upgrade"
+     ],
+     [
+      "Hotels",
+      490,
+      "Simple \u00b7 7 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      110,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1900,
+    "per": 1900
+   }
+  },
+  {
+   "name": "4x4 ignored 3p",
+   "input": {
+    "people": 3,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "4\u00d74",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1080,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      980,
+      "Simple \u00b7 7 nights \u00b7 2 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      330,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2390,
+    "per": 797
+   }
+  },
+  {
+   "name": "honeymoon",
+   "input": {
+    "people": 2,
+    "style": "Honeymoon",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English"
+   },
+   "base": 9,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1005,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      630,
+      "Simple \u00b7 9 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ],
+     [
+      "Honeymoon surprise",
+      60,
+      "cake and room flowers"
+     ]
+    ],
+    "total": 1915,
+    "per": 958
+   }
+  },
+  {
+   "name": "ayurveda add",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English",
+    "ayx": true
+   },
+   "base": 12,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1340,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      840,
+      "Simple \u00b7 12 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ],
+     [
+      "Ayurveda, 3 days",
+      360,
+      "sample \u00b7 partner to confirm"
+     ]
+    ],
+    "total": 2760,
+    "per": 1380
+   }
+  },
+  {
+   "name": "treatment",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English",
+    "tx": [
+     "Ayurveda treatments, 10 days",
+     600
+    ]
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1560,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      980,
+      "Simple \u00b7 14 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ],
+     [
+      "Ayurveda treatments, 10 days",
+      1200,
+      "sample \u00b7 partner to confirm"
+     ]
+    ],
+    "total": 3960,
+    "per": 1980
+   }
+  },
+  {
+   "name": "treatment+ayx",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English",
+    "tx": [
+     "Ayurveda treatments, 10 days",
+     600
+    ],
+    "ayx": true
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1560,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      980,
+      "Simple \u00b7 14 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ],
+     [
+      "Ayurveda treatments, 10 days",
+      1200,
+      "sample \u00b7 partner to confirm"
+     ]
+    ],
+    "total": 3960,
+    "per": 1980
+   }
+  },
+  {
+   "name": "own hotels",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English",
+    "own": true
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1560,
+      "Car, picked for 2"
+     ],
+     [
+      "Driver-guide's stay",
+      350,
+      "14 nights \u00b7 USD 25 a night \u00b7 sample"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 2130,
+    "per": 1065
+   }
+  },
+  {
+   "name": "own hotels 4p kid",
+   "input": {
+    "people": 4,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English",
+    "own": true,
+    "kids": [
+     8
+    ]
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1545,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Driver-guide's stay",
+      250,
+      "10 nights \u00b7 USD 25 a night \u00b7 sample"
+     ],
+     [
+      "Tickets and site guides",
+      495,
+      "under 2 free \u00b7 ages 2\u201311 half price \u00b7 12+ adult price"
+     ]
+    ],
+    "total": 2290,
+    "per": 458
+   }
+  },
+  {
+   "name": "own + beach",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": true,
+    "up": "none",
+    "bn": 3,
+    "lang": "English",
+    "own": true
+   },
+   "base": 7,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1115,
+      "Car, picked for 2"
+     ],
+     [
+      "Driver-guide's stay",
+      250,
+      "10 nights \u00b7 USD 25 a night \u00b7 sample"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 1585,
+    "per": 793
+   }
+  },
+  {
+   "name": "adds yala whales",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English",
+    "adds": [
+     "yala",
+     "whales"
+    ]
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1560,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      980,
+      "Simple \u00b7 14 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ],
+     [
+      "Things to do on your days",
+      310,
+      "Spot a leopard at sunrise, Meet a blue whale at dawn"
+     ]
+    ],
+    "total": 3070,
+    "per": 1535
+   }
+  },
+  {
+   "name": "adds 5p",
+   "input": {
+    "people": 5,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English",
+    "adds": [
+     "yala",
+     "train",
+     "cook"
+    ]
+   },
+   "base": 10,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1545,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      2100,
+      "Simple \u00b7 10 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      550,
+      "for the places marked included"
+     ],
+     [
+      "Things to do on your days",
+      645,
+      "Spot a leopard at sunrise, Ride the train through tea hills, Cook rice and curry with a family"
+     ]
+    ],
+    "total": 4840,
+    "per": 968
+   }
+  },
+  {
+   "name": "hadj",
+   "input": {
+    "people": 2,
+    "style": "Couple",
+    "level": "Simple",
+    "beach": false,
+    "up": "none",
+    "bn": 2,
+    "lang": "English",
+    "hadj": 650
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      1560,
+      "Car, picked for 2"
+     ],
+     [
+      "Hotels",
+      1630,
+      "Simple \u00b7 14 nights \u00b7 1 room"
+     ],
+     [
+      "Tickets and site guides",
+      220,
+      "for the places marked included"
+     ]
+    ],
+    "total": 3410,
+    "per": 1705
+   }
+  },
+  {
+   "name": "everything",
+   "input": {
+    "people": 3,
+    "style": "Honeymoon",
+    "level": "Boutique",
+    "beach": true,
+    "up": "none",
+    "bn": 3,
+    "lang": "English",
+    "kids": [
+     4,
+     15
+    ],
+    "ayx": true,
+    "adds": [
+     "galle",
+     "tea"
+    ],
+    "hadj": 240
+   },
+   "base": 14,
+   "out": {
+    "L": [
+     [
+      "Car, driver-guide and every km",
+      2625,
+      "Van \u00b7 6 seats and room for your bags"
+     ],
+     [
+      "Hotels",
+      6870,
+      "Boutique \u00b7 17 nights \u00b7 3 rooms"
+     ],
+     [
+      "Tickets and site guides",
+      495,
+      "under 2 free \u00b7 ages 2\u201311 half price \u00b7 12+ adult price"
+     ],
+     [
+      "Ayurveda, 3 days",
+      540,
+      "sample \u00b7 partner to confirm"
+     ],
+     [
+      "Honeymoon surprise",
+      60,
+      "cake and room flowers"
+     ],
+     [
+      "Things to do on your days",
+      225,
+      "Galle Fort at sunset, Tea factory visit and tasting"
+     ]
+    ],
+    "total": 10815,
+    "per": 2163
+   }
+  }
+ ],
+ "hire": [
+  {
+   "name": "default 6 days",
+   "input": {
+    "people": 2,
+    "kids": 0,
+    "start": "airport",
+    "end": "airport",
+    "date": "",
+    "x4": false,
+    "adds": {},
+    "d": [
+     {
+      "p": "sigiriya"
+     },
+     {
+      "p": "sigiriya",
+      "out": true
+     },
+     {
+      "p": "kandy"
+     },
+     {
+      "p": "ella"
+     },
+     {
+      "p": "galle"
+     }
+    ]
+   },
+   "out": {
+    "L": [
+     [
+      "Car and driver-guide \u00b7 6 days",
+      574,
+      "USD 95 a day \u00b7 150 km a day included \u00b7 sample \u00b7 total rounded up to the nearest USD 5"
+     ],
+     [
+      "Extra km",
+      0,
+      "about 793 km in all \u00b7 within the 900 km included"
+     ],
+     [
+      "Expressway tolls",
+      11,
+      "for the planned route \u00b7 sample"
+     ],
+     [
+      "Driver-guide's stay",
+      125,
+      "5 nights \u00b7 USD 25 a night \u00b7 sample"
+     ]
+    ],
+    "total": 710,
+    "per": 355,
+    "D": 6,
+    "km": 793
+   }
+  },
+  {
+   "name": "1 day out galle",
+   "input": {
+    "people": 2,
+    "kids": 0,
+    "start": "galle",
+    "end": "galle",
+    "date": "",
+    "x4": false,
+    "adds": {},
+    "d": []
+   },
+   "out": {
+    "L": [
+     [
+      "Car and driver-guide \u00b7 1 day",
+      95,
+      "USD 95 a day \u00b7 150 km a day included \u00b7 sample"
+     ],
+     [
+      "Extra km",
+      0,
+      "about 60 km in all \u00b7 within the 150 km included"
+     ],
+     [
+      "Expressway tolls",
+      0,
+      "no expressway on this route"
+     ],
+     [
+      "Driver-guide's stay",
+      0,
+      "no nights"
+     ]
+    ],
+    "total": 95,
+    "per": 48,
+    "D": 1,
+    "km": 60
+   }
+  },
+  {
+   "name": "1 day airport to galle",
+   "input": {
+    "people": 2,
+    "kids": 0,
+    "start": "airport",
+    "end": "galle",
+    "date": "",
+    "x4": false,
+    "adds": {},
+    "d": []
+   },
+   "out": {
+    "L": [
+     [
+      "Car and driver-guide \u00b7 1 day",
+      97,
+      "USD 95 a day \u00b7 150 km a day included \u00b7 sample \u00b7 total rounded up to the nearest USD 5"
+     ],
+     [
+      "Extra km",
+      15,
+      "29 km over 150 km \u00b7 USD 50 per 100 km \u00b7 sample"
+     ],
+     [
+      "Expressway tolls",
+      8,
+      "for the planned route \u00b7 sample"
+     ],
+     [
+      "Driver-guide's stay",
+      0,
+      "no nights"
+     ]
+    ],
+    "total": 120,
+    "per": 60,
+    "D": 1,
+    "km": 179
+   }
+  },
+  {
+   "name": "van 5p",
+   "input": {
+    "people": 4,
+    "kids": 1,
+    "start": "airport",
+    "end": "airport",
+    "date": "",
+    "x4": false,
+    "adds": {},
+    "d": [
+     {
+      "p": "kandy"
+     },
+     {
+      "p": "ella"
+     },
+     {
+      "p": "yala"
+     },
+     {
+      "p": "mirissa"
+     }
+    ]
+   },
+   "out": {
+    "L": [
+     [
+      "Van and driver-guide \u00b7 5 days",
+      654,
+      "USD 130 a day \u00b7 150 km a day included \u00b7 sample \u00b7 total rounded up to the nearest USD 5"
+     ],
+     [
+      "Extra km",
+      0,
+      "about 700 km in all \u00b7 within the 750 km included"
+     ],
+     [
+      "Expressway tolls",
+      16,
+      "for the planned route \u00b7 sample"
+     ],
+     [
+      "Driver-guide's stay",
+      100,
+      "4 nights \u00b7 USD 25 a night \u00b7 sample"
+     ]
+    ],
+    "total": 770,
+    "per": 154,
+    "D": 5,
+    "km": 700
+   }
+  },
+  {
+   "name": "large 8p",
+   "input": {
+    "people": 8,
+    "kids": 0,
+    "start": "airport",
+    "end": "airport",
+    "date": "",
+    "x4": false,
+    "adds": {},
+    "d": [
+     {
+      "p": "sigiriya"
+     },
+     {
+      "p": "trinco"
+     },
+     {
+      "p": "trinco",
+      "out": true
+     }
+    ]
+   },
+   "out": {
+    "L": [
+     [
+      "Large van and driver-guide \u00b7 4 days",
+      642,
+      "USD 160 a day \u00b7 150 km a day included \u00b7 sample \u00b7 total rounded up to the nearest USD 5"
+     ],
+     [
+      "Extra km",
+      0,
+      "about 598 km in all \u00b7 within the 600 km included"
+     ],
+     [
+      "Expressway tolls",
+      3,
+      "for the planned route \u00b7 sample"
+     ],
+     [
+      "Driver-guide's stay",
+      75,
+      "3 nights \u00b7 USD 25 a night \u00b7 sample"
+     ]
+    ],
+    "total": 720,
+    "per": 90,
+    "D": 4,
+    "km": 598
+   }
+  },
+  {
+   "name": "long arugam",
+   "input": {
+    "people": 2,
+    "kids": 0,
+    "start": "airport",
+    "end": "airport",
+    "date": "",
+    "x4": false,
+    "adds": {},
+    "d": [
+     {
+      "p": "arugam"
+     },
+     {
+      "p": "arugam",
+      "out": true
+     }
+    ]
+   },
+   "out": {
+    "L": [
+     [
+      "Car and driver-guide \u00b7 3 days",
+      285,
+      "USD 95 a day \u00b7 150 km a day included \u00b7 sample"
+     ],
+     [
+      "Extra km",
+      100,
+      "200 km over 450 km \u00b7 USD 50 per 100 km \u00b7 sample"
+     ],
+     [
+      "Expressway tolls",
+      0,
+      "no expressway on this route"
+     ],
+     [
+      "Driver-guide's stay",
+      50,
+      "2 nights \u00b7 USD 25 a night \u00b7 sample"
+     ]
+    ],
+    "total": 435,
+    "per": 218,
+    "D": 3,
+    "km": 650
+   }
+  },
+  {
+   "name": "adds",
+   "input": {
+    "people": 2,
+    "kids": 0,
+    "start": "airport",
+    "end": "airport",
+    "date": "",
+    "x4": false,
+    "adds": {
+     "0": [
+      "sigiriya",
+      "dambulla"
+     ],
+     "1": [
+      "tooth"
+     ]
+    },
+    "d": [
+     {
+      "p": "sigiriya"
+     },
+     {
+      "p": "kandy"
+     }
+    ]
+   },
+   "out": {
+    "L": [
+     [
+      "Car and driver-guide \u00b7 3 days",
+      289,
+      "USD 95 a day \u00b7 150 km a day included \u00b7 sample \u00b7 total rounded up to the nearest USD 5"
+     ],
+     [
+      "Extra km",
+      0,
+      "about 356 km in all \u00b7 within the 450 km included"
+     ],
+     [
+      "Expressway tolls",
+      6,
+      "for the planned route \u00b7 sample"
+     ],
+     [
+      "Driver-guide's stay",
+      50,
+      "2 nights \u00b7 USD 25 a night \u00b7 sample"
+     ],
+     [
+      "Things to do",
+      130,
+      "Climb the palace on a rock, Dambulla cave temple, Temple of the Tooth"
+     ]
+    ],
+    "total": 475,
+    "per": 238,
+    "D": 3,
+    "km": 356
+   }
+  },
+  {
+   "name": "10 days south",
+   "input": {
+    "people": 2,
+    "kids": 0,
+    "start": "galle",
+    "end": "airport",
+    "date": "",
+    "x4": false,
+    "adds": {},
+    "d": [
+     {
+      "p": "mirissa"
+     },
+     {
+      "p": "mirissa",
+      "out": true
+     },
+     {
+      "p": "yala"
+     },
+     {
+      "p": "ella"
+     },
+     {
+      "p": "ella",
+      "out": true
+     },
+     {
+      "p": "nuwara"
+     },
+     {
+      "p": "kandy"
+     },
+     {
+      "p": "kandy",
+      "out": true
+     },
+     {
+      "p": "sigiriya"
+     }
+    ]
+   },
+   "out": {
+    "L": [
+     [
+      "Car and driver-guide \u00b7 10 days",
+      951,
+      "USD 95 a day \u00b7 150 km a day included \u00b7 sample \u00b7 total rounded up to the nearest USD 5"
+     ],
+     [
+      "Extra km",
+      0,
+      "about 840 km in all \u00b7 within the 1500 km included"
+     ],
+     [
+      "Expressway tolls",
+      9,
+      "for the planned route \u00b7 sample"
+     ],
+     [
+      "Driver-guide's stay",
+      225,
+      "9 nights \u00b7 USD 25 a night \u00b7 sample"
+     ]
+    ],
+    "total": 1185,
+    "per": 593,
+    "D": 10,
+    "km": 842
+   },
+   "note": "Changed from the mockup (840): the mockup used 139 km for Mirissa\u2192Yala but 141 km for Yala\u2192Mirissa. A road is one length, so 141 km both ways (decided while building step 3). Price unchanged: within the 1,500 km included."
+  }
+ ],
+ "own": [
+  {
+   "a": "sigiriya",
+   "b": "dambulla",
+   "km": 22
+  },
+  {
+   "a": "mirissa",
+   "b": "tangalle",
+   "km": 52
+  },
+  {
+   "a": "galle",
+   "b": "unawatuna",
+   "km": 6
+  },
+  {
+   "a": "kandy",
+   "b": "peradeniya",
+   "km": 6
+  },
+  {
+   "a": "airport",
+   "b": "negombo",
+   "km": 8
+  },
+  {
+   "a": "ella",
+   "b": "haputale",
+   "km": 20
+  }
+ ],
+ "xp": [
+  {
+   "id": "yala",
+   "n": 1,
+   "usd": 190
+  },
+  {
+   "id": "yala",
+   "n": 2,
+   "usd": 190
+  },
+  {
+   "id": "yala",
+   "n": 3,
+   "usd": 250
+  },
+  {
+   "id": "yala",
+   "n": 5,
+   "usd": 370
+  },
+  {
+   "id": "yala",
+   "n": 8,
+   "usd": 550
+  },
+  {
+   "id": "whales",
+   "n": 1,
+   "usd": 120
+  },
+  {
+   "id": "whales",
+   "n": 2,
+   "usd": 120
+  },
+  {
+   "id": "whales",
+   "n": 3,
+   "usd": 180
+  },
+  {
+   "id": "whales",
+   "n": 5,
+   "usd": 300
+  },
+  {
+   "id": "whales",
+   "n": 8,
+   "usd": 480
+  },
+  {
+   "id": "sigiriya",
+   "n": 1,
+   "usd": 70
+  },
+  {
+   "id": "sigiriya",
+   "n": 2,
+   "usd": 70
+  },
+  {
+   "id": "sigiriya",
+   "n": 3,
+   "usd": 105
+  },
+  {
+   "id": "sigiriya",
+   "n": 5,
+   "usd": 175
+  },
+  {
+   "id": "sigiriya",
+   "n": 8,
+   "usd": 280
+  },
+  {
+   "id": "cook",
+   "n": 1,
+   "usd": 70
+  },
+  {
+   "id": "cook",
+   "n": 2,
+   "usd": 70
+  },
+  {
+   "id": "cook",
+   "n": 3,
+   "usd": 105
+  },
+  {
+   "id": "cook",
+   "n": 5,
+   "usd": 175
+  },
+  {
+   "id": "cook",
+   "n": 8,
+   "usd": 280
+  },
+  {
+   "id": "train",
+   "n": 1,
+   "usd": 40
+  },
+  {
+   "id": "train",
+   "n": 2,
+   "usd": 40
+  },
+  {
+   "id": "train",
+   "n": 3,
+   "usd": 60
+  },
+  {
+   "id": "train",
+   "n": 5,
+   "usd": 100
+  },
+  {
+   "id": "train",
+   "n": 8,
+   "usd": 160
+  },
+  {
+   "id": "rafting",
+   "n": 1,
+   "usd": 90
+  },
+  {
+   "id": "rafting",
+   "n": 2,
+   "usd": 90
+  },
+  {
+   "id": "rafting",
+   "n": 3,
+   "usd": 135
+  },
+  {
+   "id": "rafting",
+   "n": 5,
+   "usd": 225
+  },
+  {
+   "id": "rafting",
+   "n": 8,
+   "usd": 360
+  }
+ ],
+ "legs": [
+  {
+   "a": "airport",
+   "b": "sigiriya",
+   "leg": [
+    154,
+    178
+   ]
+  },
+  {
+   "a": "kandy",
+   "b": "ella",
+   "leg": [
+    135,
+    163
+   ]
+  },
+  {
+   "a": "ella",
+   "b": "arugam",
+   "leg": [
+    133,
+    149
+   ]
+  },
+  {
+   "a": "airport",
+   "b": "nuwara",
+   "leg": [
+    138,
+    184
+   ]
+  },
+  {
+   "a": "galle",
+   "b": "yala",
+   "leg": [
+    162,
+    155
+   ]
+  },
+  {
+   "a": "sigiriya",
+   "b": "airport",
+   "leg": [
+    154,
+    178
+   ]
+  }
+ ]
+}

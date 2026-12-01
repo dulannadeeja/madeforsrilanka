@@ -59,5 +59,6 @@ describe("database + sample data", () => {
     const ag = legs.find((l) => l.a === "airport" && l.b === "galle");
     expect(ag?.tollUsd).toBe(8);
     expect(legs.find((l) => l.a === "airport" && l.b === "sigiriya")?.passBy).toBe("Kurunegala, Dambulla");
+    expect(legs.find((l) => l.a === "mirissa" && l.b === "yala")?.km).toBe(141); // one length per road
   });
 });

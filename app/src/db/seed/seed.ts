@@ -49,7 +49,8 @@ export async function seed(db: Db) {
       if (!legs.has(k)) legs.set(k, { a, b });
       return legs.get(k)!;
     };
-    for (const [k, v] of Object.entries<any>(D.LEGS)) { const [a, b] = k.split("|"); Object.assign(leg(a, b), { km: v[0], minutes: v[1] }); }
+    // The mockup stores two roads in both directions with slightly different values (e.g. Yala–Mirissa 141 / 139 km). A road is one length: keep the first.
+    for (const [k, v] of Object.entries<any>(D.LEGS)) { const [a, b] = k.split("|"); const l = leg(a, b); if (l.km == null) Object.assign(l, { km: v[0], minutes: v[1] }); }
     for (const [k, v] of Object.entries<string>(D.PASS)) { const [a, b] = k.split("|"); leg(a, b).passBy = v; }
     for (const [a, b, usd] of D.HTOLL as [string, string, number][]) leg(a, b).tollUsd = usd;
     await tx.insert(t.roadLegs).values([...legs.values()]);
