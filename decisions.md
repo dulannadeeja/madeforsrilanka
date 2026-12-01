@@ -734,3 +734,11 @@ Based on `trip-page-research.md`. All built on every trip page.
 - Dulan: no ticket prices or opening hours on place pages.
 - Dulan: the timeline shows a short line for each day + "See details".
 - Dulan: the details list is for phones only. Computers keep the open sections and the jump tabs.
+- 2026-12-01 · Dulan: "Start". The 10 famous sights are used as proposed. Built:
+  - 22 place pages (`#place/<id>`) and a "Places to visit" list (`#places`), linked from the timeline, hotels, highlights and things to do
+  - a timeline day plan, with "See details" for each day
+  - a details list with "See all details" on phones
+  - key facts under the trip title
+  - a photo counter and a full-screen photo viewer
+  - a bottom bar showing the price per person + the group total
+- Place facts are general and stable: no prices, hours or ratings. The "You pass by" towns come from general road knowledge. All photos are samples.
