@@ -11,7 +11,7 @@ const V: Record<Variant, string> = {
 };
 type Common = { variant?: Variant; large?: boolean; chevron?: boolean; full?: boolean; className?: string; children: React.ReactNode };
 const base = (v: Variant, large?: boolean, full?: boolean) =>
-  cx("inline-flex items-center justify-center gap-1.5 rounded-full font-medium leading-none whitespace-nowrap transition",
+  cx("inline-flex items-center justify-center gap-1.5 rounded-full font-medium max-w-full text-center leading-tight min-[360px]:whitespace-nowrap transition",
     large ? "min-h-[54px] px-6 text-[17px]" : "min-h-[46px] px-5 text-base", full && "w-full", V[v]);
 
 export function Button({ variant = "lime", large, chevron, full, className, children, ...rest }: Common & React.ButtonHTMLAttributes<HTMLButtonElement>) {

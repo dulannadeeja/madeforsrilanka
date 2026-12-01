@@ -1,0 +1,48 @@
+import "server-only";
+import { cache } from "react";
+import { asc } from "drizzle-orm";
+import * as t from "@/db/schema";
+import { getDb } from "./db";
+import { priceTrip, settingsFromRows, type HotelLevel, type ExperiencePrice } from "@/lib/pricing";
+import type { SeasonType } from "@/lib/seasons";
+
+export type TripSummary = {
+  slug: string; name: string; plainLine: string | null; nights: number; image: string | null; pickThisIf: string | null;
+  bestMonthsText: string | null; startStops: string[]; whoFor: string[]; themes: string[]; isPick: boolean;
+  listOnlyUnderTheme: string | null; seasonType: string | null;
+  /** price per person for 2 adults, per hotel level, and with own hotels */
+  from: Record<HotelLevel, number> & { own: number };
+  totalFor2: Record<HotelLevel, number>;
+};
+
+/** Everything the trip lists need, read once per request. */
+export const getCatalog = cache(async () => {
+  const db = await getDb();
+  const [trips, groups, seasons, notes, settingsRows, exps, opts] = await Promise.all([
+    db.select().from(t.trips), db.select().from(t.tripGroups).orderBy(asc(t.tripGroups.position)),
+    db.select().from(t.seasonTypes), db.select().from(t.monthNotes), db.select().from(t.priceSettings),
+    db.select().from(t.experiences), db.select().from(t.experienceOptions),
+  ]);
+  const settings = settingsFromRows(settingsRows);
+  const experiences: Record<string, ExperiencePrice> = {};
+  for (const x of exps) {
+    const o = opts.filter((y) => y.experienceId === x.id).sort((a, b) => a.position - b.position)[0];
+    if (o) experiences[x.id] = { id: x.id, name: x.name, priceFor2Usd: o.priceFor2Usd, extraPersonUsd: o.extraPersonUsd };
+  }
+  const price = (tr: typeof trips[number], level: HotelLevel, own = false) =>
+    priceTrip({ adults: 2, level, ownHotels: own, treatment: tr.treatmentLabel ? { label: tr.treatmentLabel, perPersonUsd: tr.treatmentPerPersonUsd ?? 0 } : null }, tr.nights, settings);
+  const listed: TripSummary[] = trips.filter((x) => !x.isHidden).map((x) => {
+    const p = { Simple: price(x, "Simple"), Boutique: price(x, "Boutique"), Luxury: price(x, "Luxury") };
+    return {
+      slug: x.slug, name: x.name, plainLine: x.plainLine, nights: x.nights, image: x.image, pickThisIf: x.pickThisIf,
+      bestMonthsText: x.bestMonthsText, startStops: x.startStops, whoFor: x.whoFor, themes: x.themes, isPick: x.isPick,
+      listOnlyUnderTheme: x.listOnlyUnderTheme, seasonType: x.seasonType,
+      from: { Simple: p.Simple.perPerson, Boutique: p.Boutique.perPerson, Luxury: p.Luxury.perPerson, own: price(x, "Simple", true).perPerson },
+      totalFor2: { Simple: p.Simple.total, Boutique: p.Boutique.total, Luxury: p.Luxury.total },
+    };
+  });
+  const redirects = Object.fromEntries(trips.filter((x) => x.redirectTo).map((x) => [x.slug, x.redirectTo!]));
+  const seasonTypes: Record<string, SeasonType> = Object.fromEntries(seasons.map((s) => [s.code, s]));
+  const monthNotes: Record<number, string> = Object.fromEntries(notes.map((n) => [n.month, n.note]));
+  return { trips: listed, groups, seasonTypes, monthNotes, settings, experiences, redirects };
+});
