@@ -775,3 +775,6 @@ Based on `trip-page-research.md`. All built on every trip page.
 - Dulan: 1 day is paid in full, with free cancellation until 24 h. 2+ days: 30% deposit and the trip rules. A 30-day maximum is proposed and still open.
 - Dulan: a car hire page with no menu change. "Our crew" grows to show driver-guides and cars, with its own section lower on the home page. Menu rows may be added if needed.
 - Dulan: cards show real photos and facts, and never a car model name. Driver-guides only with their written OK. Visitors can ask for a driver-guide; it is not guaranteed.
+- 2026-12-01 · Dulan: "Yes": built car + driver-guide by the day (`#car-hire`) and the Our crew page (`#crew`: driver-guides + cars) with a home section. The "Our crew" menu links now open the crew page, and the phone menu row reads "Our crew · Driver-guides and cars". The Trips menu list has "Car + driver-guide by the day".
+  - Prices on the hire page are not rounded, so the day line is exactly rate × days. Km rates are shown per 100 km (e.g. USD 50 per 100 km).
+  - Drive times and km are estimates from our route data. Hill-country legs may take longer; the owner should check the main legs.
