@@ -31,6 +31,9 @@ export const places = pgTable("places", {
   templeDress: boolean("temple_dress").notNull().default(false),
   images: text("images").array().notNull().default([]),
   isPage: boolean("is_page").notNull().default(false), // has a public place page
+  position: smallint("position").notNull().default(0), // order on the Places page
+  thingsToDo: text("things_to_do").array().notNull().default([]), // experience ids shown under "Things to do here"
+  alsoHere: text("also_here").array().notNull().default([]), // famous sights listed under "Also in <place>"
   isSample: boolean("is_sample").notNull().default(true),
 });
 
@@ -58,12 +61,27 @@ export const experiences = pgTable("experiences", {
   bestMonths: text("best_months"),
   effort: effortEnum("effort"),
   goodWithKids: boolean("good_with_kids").notNull().default(false),
+  position: smallint("position").notNull().default(0), // order on the Things to do page
+  goodForOlder: boolean("good_for_older").notNull().default(false), // "Good for older travellers"; with Easy, shown under "Easy and slow"
+  lat: doublePrecision("lat"), // map pin (approximate, sample)
+  lng: doublePrecision("lng"),
   feelings: text("feelings").array().notNull().default([]),
   image: text("image"),
   isDayTrip: boolean("is_day_trip").notNull().default(false),
   easierChoice: text("easier_choice"), // shown on a hard day when "Easy walking" is ticked
   details: jsonb("details"), // highlights, included, not included, timeline, bring, access, age, tip…
   isSample: boolean("is_sample").notNull().default(true),
+});
+
+/** Areas on the Things to do page (South coast, Cultural triangle…): the experience regions they cover. Shown when they have 4+ things to do. */
+export const areas = pgTable("areas", {
+  slug: text("slug").primaryKey(),
+  name: text("name").notNull(),
+  position: smallint("position").notNull(),
+  regions: text("regions").array().notNull(),
+  image: text("image"),
+  line: text("line"),
+  tip: text("tip"),
 });
 
 /** Price options for an experience: base price for 2 people + price for each extra person. */

@@ -13,7 +13,7 @@ export type RouteMapHandle = { focus: (i: number) => void; fit: () => void };
 type Props = { ids: string[]; label?: (i: number, name: string) => string; onStop?: (i: number) => void; cooperative?: boolean; className?: string; ariaLabel: string };
 
 let ready: Promise<{ data: Data; ml: typeof import("maplibre-gl") }> | null = null;
-function init() {
+export function init() {
   if (ready) return ready;
   ready = (async () => {
     const [ml, { Protocol, PMTiles }, buf, data] = await Promise.all([
@@ -29,7 +29,7 @@ function init() {
   return ready;
 }
 
-async function style() {
+export async function style() {
   const basemaps = await import("@protomaps/basemaps");
   const fl = { ...basemaps.namedFlavor("light"), background: "#EEF1E6", earth: "#F5F5EB", water: "#BFD8DC", park_a: "#DCE8CC", park_b: "#D3E2C2",
     wood_a: "#D6E4C8", wood_b: "#CCDDBB", scrub_a: "#E3EBD5", scrub_b: "#DCE6CB", beach: "#F2E8CC", highway: "#FFFFFF", major: "#FFFFFF",

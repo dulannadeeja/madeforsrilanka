@@ -7,6 +7,8 @@ import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import * as t from "../schema";
 import { PRICE_SETTINGS } from "../price-keys";
 import data from "./mockup-data.json";
+import xll from "./xll.json"; // approximate map pins for things to do (the mockup's XLL), samples
+const XLL: Record<string, number[]> = xll;
 
 type Db = PgDatabase<PgQueryResultHKT, any>;
 type Day = [string, string, string, "Easy" | "Moderate" | "Hard", string[], string[]];
@@ -17,18 +19,18 @@ const MOST_LOVED = ["the-classic", "full-island", "deep-dive", "family-island", 
 export async function seed(db: Db) {
   await db.transaction(async (tx) => {
     for (const table of [t.tripDays, t.tripRoutes, t.tripGroups, t.trips, t.experienceOptions, t.experiences, t.hotels,
-      t.roadLegs, t.places, t.seasonTypes, t.monthNotes, t.priceSettings, t.vehicles, t.driverGuides]) {
+      t.roadLegs, t.places, t.areas, t.seasonTypes, t.monthNotes, t.priceSettings, t.vehicles, t.driverGuides]) {
       await tx.delete(table);
     }
 
     // Places: place pages (PLC), route stops (PNAME + PLL) and towns for the own-hotel check (OWNTOWN)
     const coords = (id: string): [number, number] | null => D.PLL[id] ?? D.PLLX[id] ?? null;
     const rows: (typeof t.places.$inferInsert)[] = [];
-    for (const [id, p] of Object.entries<any>(D.PLC)) {
+    for (const [pos, [id, p]] of Object.entries<any>(D.PLC).entries()) {
       const c = coords(p.p ?? id);
       rows.push({ id, name: p.n, parentId: p.p ?? null, area: p.a ?? null, lat: c?.[0] ?? null, lng: c?.[1] ?? null,
         what: p.what, more: p.more, bestTimeOfDay: p.tod, bestMonths: p.mo, howLong: p.dur, howHard: p.eff,
-        templeDress: !!p.wear, images: p.imgs ?? [], isPage: true });
+        templeDress: !!p.wear, images: p.imgs ?? [], isPage: true, position: pos, thingsToDo: p.x ?? [], alsoHere: p.s ?? [] });
     }
     for (const [id, name] of Object.entries<string>(D.PNAME)) {
       if (D.PLC[id]) continue;
@@ -56,12 +58,13 @@ export async function seed(db: Db) {
     await tx.insert(t.roadLegs).values([...legs.values()]);
 
     // Things to do
-    await tx.insert(t.experiences).values(D.EXP.map((x: any) => ({
+    await tx.insert(t.experiences).values(D.EXP.map((x: any, i: number) => ({ position: i,
       id: x.id, name: x.n, placeLabel: x.pl, region: x.rg, timeText: x.t, fromPriceUsd: x.p, bestMonths: x.mo,
-      effort: x.e, goodWithKids: !!x.k, feelings: x.f ?? [], image: x.img, isDayTrip: !!x.day,
+      effort: x.e, goodWithKids: !!x.k, goodForOlder: !!x.o, lat: XLL[x.id]?.[0] ?? null, lng: XLL[x.id]?.[1] ?? null, feelings: x.f ?? [], image: x.img, isDayTrip: !!x.day,
       easierChoice: D.TALT[x.id] ?? null, details: D.EXD[x.id] ?? null,
       placeId: Object.entries<any>(D.PLC).find(([, p]) => p.p && p.x?.length === 1 && p.x[0] === x.id)?.[0] ?? null,
     })));
+    await tx.insert(t.areas).values(D.AREAS.map((a: any, i: number) => ({ slug: a.slug, name: a.n, position: i, regions: a.regs, image: a.img, line: a.line, tip: a.tip })));
     const opts: (typeof t.experienceOptions.$inferInsert)[] = [];
     for (const [id, list] of Object.entries<any>(D.XOPT)) (list as any[]).forEach((o, i) =>
       opts.push({ experienceId: id, position: i, name: o[0], detail: o[1], priceFor2Usd: o[2], extraPersonUsd: o[3] }));

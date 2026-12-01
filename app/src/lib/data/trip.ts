@@ -65,7 +65,7 @@ export const getTripDetail = cache(async (slug: string): Promise<TripDetail | { 
   const group = groups.find((g) => !g.isMostLoved && g.tripSlugs.includes(slug));
   const themed = trips.filter((x) => x.slug !== slug && trip.themes.some((th) => x.themes.includes(th))).map((x) => x.slug);
   const pool = [...(group?.tripSlugs ?? []), ...themed, ...(loved?.tripSlugs ?? [])].filter((v, i, a) => v !== slug && a.indexOf(v) === i);
-  const similar = pool.map((s) => trips.find((x) => x.slug === s)).filter((x): x is TripSummary => !!x).slice(0, 3);
+  const similar = pool.map((s) => trips.find((x) => x.slug === s)).filter((x): x is TripSummary => !!x && !x.listOnlyUnderTheme).slice(0, 3); // a trip shown only under one theme (e.g. Sita) is never "similar"
 
   const gentle = trips.find((x) => x.slug === "slow-gentle");
   return {
