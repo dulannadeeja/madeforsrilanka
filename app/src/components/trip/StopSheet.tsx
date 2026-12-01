@@ -16,7 +16,7 @@ export function StopSheet({ stop, onClose }: { stop: string | null; onClose: () 
   const img = P?.image ?? X?.image ?? "hero_coast";
   const parent = P?.parentId ? t.places[P.parentId] : null;
   const facts: [string, string | null | undefined][] = [["How long", X ? (P?.parentId ? P.howLong : X.timeText) : P?.howLong], ["How hard", P ? P.howHard : X?.effort], ["Best time", P?.bestTimeOfDay]];
-  const more = P?.isPage ? `/places/${P.id}` : null;
+  const more = P?.isPage ? `/places/${P.id}` : X ? `/things-to-do/${X.id}` : null;
   return (
     <Sheet open={!!stop && !!name} onClose={onClose} title={name}>
       <div className="relative -mx-5 mb-4 aspect-[16/9] bg-tint"><Image src={`/img/${img}.jpg`} alt="" fill sizes="560px" className="object-cover" /><span className="absolute bottom-2 left-2 rounded-full bg-ink/65 px-2.5 py-0.5 text-small text-white">Sample photo</span></div>
@@ -25,7 +25,7 @@ export function StopSheet({ stop, onClose }: { stop: string | null; onClose: () 
       {X?.tip && <p className="mt-3 rounded-[16px] bg-tint p-3"><b className="block">Don&apos;t miss</b>{X.tip}</p>}
       <dl className="mt-3 grid gap-1">{facts.filter(([, v]) => v).map(([k, v]) => <div key={k} className="flex gap-3"><dt className="w-24 shrink-0 font-semibold">{k}</dt><dd>{v}</dd></div>)}</dl>
       {X && (inc ? <p className="mt-3 flex items-center gap-1 font-medium"><Icon name="tick" /> Ticket included in this trip</p> : <><p className="mt-3">Not included. Add it to this trip:</p><AddButton id={id} /></>)}
-      {more && <p className="mt-3"><Link href={more} className="inline-flex min-h-[44px] items-center gap-1 font-medium underline">More about {P ? P.name : placeName(t, id)} <Icon name="chev" size={16} /></Link></p>}
+      {more && <p className="mt-3"><Link href={more} className="inline-flex min-h-[44px] items-center gap-1 font-medium underline">{P?.isPage ? `More about ${P.name}` : X ? "More about this" : `More about ${placeName(t, id)}`} <Icon name="chev" size={16} /></Link></p>}
     </Sheet>
   );
 }

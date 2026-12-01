@@ -1,0 +1,68 @@
+import "server-only";
+import { cache } from "react";
+import { asc } from "drizzle-orm";
+import * as t from "@/db/schema";
+import { getDb } from "./db";
+import { getCatalog, type TripSummary } from "./catalog";
+import { dayPlaces, leg, type Leg, type LatLng } from "@/lib/trips/days";
+
+export type ExpOption = { name: string; detail: string | null; priceFor2Usd: number; extraPersonUsd: number };
+export type ExpDetails = { hl?: string[]; inc?: string[]; exc?: string[]; st?: [string, string][]; br?: string; ac?: string; age?: string; tip?: string; pk?: string; sh?: string[] };
+export type Thing = {
+  id: string; name: string; placeLabel: string; region: string | null; timeText: string | null; fromPriceUsd: number; bestMonths: string | null;
+  effort: "Easy" | "Moderate" | "Hard" | null; kids: boolean; older: boolean; feelings: string[]; image: string | null; isDayTrip: boolean;
+  lat: number | null; lng: number | null; placePage: string | null; options: ExpOption[];
+};
+export type Area = { slug: string; name: string; regions: string[]; image: string | null; line: string | null; tip: string | null };
+export type PlaceCard = { id: string; name: string; sub: string; image: string | null };
+
+/** Things to do, areas, place pages, and how each trip uses each place and activity. Read once per request. */
+export const getThings = cache(async () => {
+  const db = await getDb();
+  const [exps, opts, areaRows, places, routes, days, legs, catalog] = await Promise.all([
+    db.select().from(t.experiences).orderBy(asc(t.experiences.position)), db.select().from(t.experienceOptions).orderBy(asc(t.experienceOptions.position)),
+    db.select().from(t.areas).orderBy(asc(t.areas.position)), db.select().from(t.places).orderBy(asc(t.places.position)), db.select().from(t.tripRoutes),
+    db.select().from(t.tripDays).orderBy(asc(t.tripDays.position)), db.select().from(t.roadLegs), getCatalog(),
+  ]);
+  // An activity's place page: the place that lists it as its only thing to do (as in the mockup).
+  const placeOf: Record<string, string> = {};
+  for (const p of places) if (p.isPage && p.thingsToDo.length === 1) placeOf[p.thingsToDo[0]] = p.id;
+  const things: Thing[] = exps.map((x) => ({
+    id: x.id, name: x.name, placeLabel: x.placeLabel, region: x.region, timeText: x.timeText, fromPriceUsd: x.fromPriceUsd ?? 0, bestMonths: x.bestMonths,
+    effort: x.effort, kids: x.goodWithKids, older: x.goodForOlder, feelings: x.feelings, image: x.image, isDayTrip: x.isDayTrip, lat: x.lat, lng: x.lng,
+    placePage: placeOf[x.id] ?? null,
+    options: opts.filter((o) => o.experienceId === x.id).map((o) => ({ name: o.name, detail: o.detail, priceFor2Usd: o.priceFor2Usd, extraPersonUsd: o.extraPersonUsd })),
+  }));
+  const details: Record<string, ExpDetails> = Object.fromEntries(exps.map((x) => [x.id, (x.details ?? {}) as ExpDetails]));
+  const inArea = (a: Area) => things.filter((x) => x.region && a.regions.includes(x.region));
+  const areas: Area[] = areaRows.filter((a) => inArea(a).length >= 4); // an area page needs 4+ things to do
+
+  // How each visible trip uses places and activities: tickets included, can be added, or a night there.
+  const use: Record<string, { included: Set<string>; adds: Set<string>; stays: Set<string> }> = {};
+  for (const tr of catalog.trips) { // (all trips; lists below leave out trips shown only under one theme)
+    const u = (use[tr.slug] = { included: new Set<string>(), adds: new Set<string>(), stays: new Set<string>() });
+    const order = ["main", "w", "s"], R = routes.filter((x) => x.tripSlug === tr.slug).sort((a, b) => order.indexOf(a.variant) - order.indexOf(b.variant));
+    for (const [ri, r] of R.entries()) {
+      const D = days.filter((d) => d.tripSlug === tr.slug && d.variant === r.variant);
+      // Tickets and extras from the route the trip page opens with; nights from every route (as in the mockup).
+      if (ri === 0) D.forEach((d) => { d.included.forEach((i) => u.included.add(i)); d.addOns.forEach((i) => u.adds.add(i)); });
+      r.placeIds.forEach((p) => u.stays.add(p));
+      dayPlaces(D).forEach(([, to]) => u.stays.add(to));
+    }
+  }
+  const P = Object.fromEntries(places.map((p) => [p.id, p]));
+  const coords: Record<string, LatLng | null> = Object.fromEntries(places.map((p) => [p.id, p.lat != null && p.lng != null ? [p.lat, p.lng] as LatLng : null]));
+  const L: Record<string, Leg> = {};
+  for (const l of legs) if (l.km != null && l.minutes != null) L[l.a + "|" + l.b] = { km: l.km, minutes: l.minutes, passBy: l.passBy };
+  const card = (id: string): PlaceCard => { const p = P[id]; return { id, name: p.name, sub: p.parentId ? P[p.parentId]?.name ?? "" : p.area ?? "", image: p.images[0] ?? null }; };
+  const pages = places.filter((p) => p.isPage);
+  return { things, details, areas, inArea, use, places: P, pages, coords, legs: L, card, trips: catalog.trips.filter((x) => !x.listOnlyUnderTheme), settings: catalog.settings,
+    leg: (a: string, b: string) => leg(a, b, L, coords) };
+});
+
+/** Trips that use an activity (tickets included first, then "you can add it"), shortest first. */
+export function tripsWith(d: Awaited<ReturnType<typeof getThings>>, ids: string[]) {
+  return d.trips.map((tr) => { const u = d.use[tr.slug]; const how = ids.some((i) => u.included.has(i)) ? "Included" : ids.some((i) => u.adds.has(i)) ? "You can add it" : "";
+    return { trip: tr, how }; }).filter((r) => r.how).sort((a, b) => (a.how === b.how ? 0 : a.how === "Included" ? -1 : 1) || a.trip.nights - b.trip.nights);
+}
+export type TripUse = { trip: TripSummary; how: string };

@@ -1,7 +1,24 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/site/ComingSoon";
+import Link from "next/link";
+import { getThings } from "@/lib/data/things";
+import { PlaceTiles } from "@/components/things/PlaceTiles";
+import { Icon } from "@/components/ui/Icon";
 
-export const metadata: Metadata = { title: "Places · MadeForSriLanka", robots: { index: false } };
-export default function Page() {
-  return <ComingSoon title="Places" line="The main stops and famous sights, with the trips that visit them." />;
+export const revalidate = 300;
+export const metadata: Metadata = { title: "Places to visit in Sri Lanka · MadeForSriLanka", description: "The stops on our trips, and the famous sights in them: best time, how long, how hard, and the trips that visit each one." };
+
+/** Places to visit (mockup places(), step 5 part 3): main stops, then famous sights. */
+export default async function Page() {
+  const d = await getThings();
+  return (
+    <div className="mx-auto max-w-[1280px] px-4 pb-24 pt-4">
+      <Link href="/things-to-do" className="inline-flex min-h-[44px] items-center gap-1 font-medium"><Icon name="back" size={18} /> Things to do</Link>
+      <h1 className="mt-2 text-[clamp(36px,4.6vw,60px)] font-medium leading-[1] tracking-[-0.03em]">Places to visit in Sri Lanka</h1>
+      <p className="mt-2 text-lead text-mute">The stops on our trips, and the famous sights in them.</p>
+      <h2 className="mt-8 text-[26px] font-medium tracking-tight">Main stops</h2>
+      <PlaceTiles list={d.pages.filter((p) => !p.parentId).map((p) => d.card(p.id))} />
+      <h2 className="mt-10 text-[26px] font-medium tracking-tight">Famous sights</h2>
+      <PlaceTiles list={d.pages.filter((p) => p.parentId).map((p) => d.card(p.id))} />
+    </div>
+  );
 }

@@ -1,0 +1,56 @@
+{
+  "feelings": [
+    [
+      "all",
+      "All"
+    ],
+    [
+      "wild",
+      "Wild"
+    ],
+    [
+      "calm",
+      "Calm"
+    ],
+    [
+      "rom",
+      "Romantic"
+    ],
+    [
+      "adv",
+      "Adventure"
+    ],
+    [
+      "beach",
+      "Beach"
+    ],
+    [
+      "hist",
+      "History"
+    ],
+    [
+      "loc",
+      "Local"
+    ]
+  ],
+  "placesToVisit": [
+    "sigiriya-rock",
+    "tooth",
+    "nine-arches",
+    "yala",
+    "galle-fort",
+    "whales"
+  ],
+  "priceCaps": [
+    0,
+    50,
+    100,
+    160
+  ],
+  "pickupZones": [
+    "Hikkaduwa",
+    "Galle / Unawatuna",
+    "Mirissa / Weligama",
+    "Tangalle"
+  ]
+}

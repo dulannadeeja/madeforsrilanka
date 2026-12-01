@@ -17,6 +17,7 @@ Next.js (App Router) + TypeScript + Tailwind CSS. The plan and its steps are in 
 - **ui/** Button and ButtonLink (lime, ink, outline; 46 or 54 px), Chip and ChipGroup, Stepper, Sheet, JumpTabs, FoldingDay, PhotoGallery (counter + full-screen viewer), RouteMap (our own map), Icon.
 - **site/** SiteHeader (the locked navigation from DESIGN.md), SiteFooter + the "Prefer to talk?" strip, TalkButton ("Talk to us" pill and sheet).
 - **trip/** The trip page: `usePlan` (one plan → days, stays and the price from the price engine), DayList, WhereYouStay, MakeItYours, StopSheet, FullMap, PhoneDetails. Day text → places, nights and shorter trips: `src/lib/trips/days.ts`, checked against the mockup (`golden.test-data.json`).
+- **things/** Things to do, places and areas: ThingCard (save heart, kept in this browser), ThingsBrowser (rows, filters, map), DayTripBox, PlaceTiles. Data: `src/lib/data/things.ts`. **ui/PinMap** shows one price pin per place.
 - See them all at `/components` (not indexed, not linked).
 - **The map** uses maplibre-gl 6.20 (5.x had a critical advisory), with `public/map/` (our Sri Lanka map data + fonts). Its worker file is copied to `public/` on every install (`postinstall`); it is git-ignored and not linted.
 
@@ -26,7 +27,7 @@ Next.js (App Router) + TypeScript + Tailwind CSS. The plan and its steps are in 
 - Sizes: reading text 16 px, never under 14 px, tap targets at least 44 px.
 - Money: whole USD. Totals are rounded up to USD 5 inside a service line (`src/lib/money.ts`). Every money rule gets a test.
 - Never type prices into page text: they come from `price_settings` and the other tables in the database.
-- Change `src/db/schema.ts`, then run `npm run db:generate`, and commit the new migration with it.
+- Change `src/db/schema.ts`, then run `npm run db:generate`, and commit the new migration with it. The live database was filled once and is not re-seeded: when a migration adds sample content, it also fills it for existing rows (see `0001_places_areas.sql`), and the seed fills it for a new database.
 - Samples stay labelled "sample" until real data replaces them.
 - Never name car models. No Maldives. No claims without proof.
 - One branch and one pull request into `development` per step. Dulan merges.
