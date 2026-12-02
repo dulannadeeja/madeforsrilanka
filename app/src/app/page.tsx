@@ -12,11 +12,13 @@ import { CompareDay } from "@/components/home/CompareDay";
 import { DollarCalc } from "@/components/home/DollarCalc";
 import { DreamBoard } from "@/components/home/DreamBoard";
 import { RealTrips } from "@/components/home/RealTrips";
+import { Raptor } from "@/components/home/Raptor";
 import homeData from "@/content/home-data.json";
 import { getFleet } from "@/lib/data/fleet";
 import { getThings } from "@/lib/data/things";
 import { get } from "@/lib/pricing";
 import { GuideCard, CarCard } from "@/components/crew/FleetCards";
+import { AskButton, AskLink } from "@/components/site/AskButton";
 
 export const revalidate = 300;
 export const metadata: Metadata = { title: "MadeForSriLanka · Private Sri Lanka tours with a driver-guide" };
@@ -25,6 +27,12 @@ const Sec = ({ id, white, children }: { id?: string; white?: boolean; children: 
   <section id={id} className={white ? "bg-card py-14 md:py-20" : "py-14 md:py-20"}><div className="mx-auto max-w-[1280px] px-4">{children}</div></section>
 );
 const H2 = ({ children, center }: { children: React.ReactNode; center?: boolean }) => <h2 className={`text-[clamp(30px,4.2vw,48px)] font-medium leading-[1.05] tracking-[-0.03em] ${center ? "text-center" : ""}`}>{children}</h2>;
+/** The big "Plan my trip with Kotiya" button (mockup .kmain), in the hero and under How it works. */
+const KotiyaButton = () => (
+  <Link href="/plan" className="inline-flex min-h-16 max-w-full items-center gap-3 rounded-full bg-lime py-2.5 pl-2.5 pr-5 text-left">
+    <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white"><Image src="/img/kotiya-head.svg" alt="" width={38} height={38} /></span>
+    <span className="grid"><b className="text-lg font-semibold">Plan my trip with Kotiya</b><small className="text-small">2 minutes · a few simple questions</small></span><Icon name="chev" />
+  </Link>);
 const Lead = ({ children }: { children: React.ReactNode }) => <p className="mt-2 max-w-[62ch] text-lead text-mute">{children}</p>;
 
 /** Home (website/fresh-short.html; order and sizes from easy-plan, Dulan 2026-12-01). Key sections first. */
@@ -45,10 +53,7 @@ export default async function Home() {
         <p className="mx-auto mt-4 max-w-[52ch] text-lead text-mute">Private trips with your own driver-guide, planned by our local crew, not a call centre. Every price shown before you book.</p>
         <ul className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1.5">{["No commission stops", "Same driver-guide all trip", "Change the plan as you go"].map((c) => <li key={c} className="flex items-center gap-1.5"><Icon name="tick" />{c}</li>)}</ul>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href="/plan" className="inline-flex min-h-16 max-w-full items-center gap-3 rounded-full bg-lime py-2.5 pl-2.5 pr-5 text-left">
-            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white"><Image src="/img/kotiya-head.svg" alt="" width={38} height={38} /></span>
-            <span className="grid"><b className="text-lg font-semibold">Plan my trip with Kotiya</b><small className="text-small">2 minutes · a few simple questions</small></span><Icon name="chev" />
-          </Link>
+          <KotiyaButton />
           <ButtonLink href="#trips" variant="outline" large>See trips <Icon name="down" size={16} /></ButtonLink>
         </div>
         <p className="mt-3 text-small text-mute">Book only when you love it</p>
@@ -92,57 +97,93 @@ export default async function Home() {
       </Sec>
 
       {/* 5 How it works */}
-      <Sec id="how">
-        <H2>How it works</H2>
-        <ol className="mt-6 grid gap-4 md:grid-cols-4">
-          {[["Tell us what you like", "A few quick questions with Kotiya, about two minutes. No sign-up."], ["See your trip and price", "A day-by-day route on a real map, with every cost shown. Change anything; the price follows."], ["Book when you love it", "A 30% deposit, the rest on arrival. Then change any day, even on the road."], ["Met at the airport", "Your driver-guide waits at arrivals and stays with you all trip. Real people from our crew answer within an hour, 7am–10pm. 24/7 once your trip starts."]].map(([t, d], i) => (
-            <li key={t} className="rounded-[24px] bg-card p-5"><span className="grid size-10 place-items-center rounded-full bg-lime font-semibold">{i + 1}</span><b className="mt-3 block text-lead font-semibold">{t}</b><p className="mt-1 text-mute">{d}</p></li>
+      <Sec id="how" white>
+        <H2 center>How it works</H2>
+        {/* Phones: a slim numbered timeline; from 600 px: boxes (mockup #how, Dulan 2026-11-28) */}
+        <ol className="relative mt-3.5 grid sm:mt-[50px] sm:grid-cols-2 sm:gap-3.5 min-[1100px]:grid-cols-4">
+          <span aria-hidden className="absolute bottom-[30px] left-[15px] top-[18px] w-0.5 rounded-sm bg-sand sm:hidden" />
+          {[["Tell us what you like", "Five quick questions with Kotiya, about two minutes. No sign-up."], ["See your trip and price", "A day-by-day route on a real map, with every cost shown. Change anything; the price follows."], ["Book when you love it", "A 30% deposit, the rest on arrival. Then change any day, even on the road."], ["Met at the airport", "Your driver-guide waits at arrivals and stays with you all trip. Real people from our crew answer WhatsApp within an hour, 7am–10pm. 24/7 once your trip starts."]].map(([t, d], i) => (
+            <li key={t} className="relative grid grid-cols-[32px_minmax(0,1fr)] gap-x-3.5 gap-y-px py-[7px] sm:grid-cols-1 sm:content-start sm:gap-2 sm:rounded-[26px] sm:bg-page sm:p-[26px]">
+              <span className="row-span-2 grid size-8 place-items-center rounded-full bg-lime text-[14px] font-semibold shadow-[0_0_0_4px_var(--color-card)] sm:row-span-1 sm:mb-3.5 sm:size-11 sm:text-base sm:shadow-none">{i + 1}</span>
+              <h3 className="pt-[5px] text-[16.5px] font-medium leading-tight sm:pt-0 sm:text-[22px]">{t}</h3>
+              <p className="text-[14px] leading-[1.45] text-mute sm:text-[15.5px]">{d}</p>
+            </li>
           ))}
         </ol>
-        <div className="mt-6"><ButtonLink href="/plan" large chevron>Plan my trip with Kotiya</ButtonLink></div>
+        <div className="mt-3.5 flex justify-center sm:mt-8"><KotiyaButton /></div>
       </Sec>
 
       {/* 6 Crew + 7 driver-guides and cars */}
-      <Sec id="crew" white>
-        <H2>Three island insiders. We plan, we drive, we answer.</H2>
-        <Lead>We&apos;re locals who still explore our own island. The best places we find go straight into your trip, so no two of our trips are the same.</Lead>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {[["Plans your route", "Builds your days and answers your messages before the trip"], ["Looks after you on the road", "Drives, guides and changes the plan with you"], ["Built the trip planner", "Keeps prices honest and the trip page up to date"]].map(([r, d]) => (
-            <article key={r} className="overflow-hidden rounded-[24px] bg-page"><div className="grid aspect-[4/3] place-items-center bg-tint text-mute">Real photo here</div><div className="p-4"><b className="font-semibold">Partner name</b><span className="block text-small text-mute">{r}</span><p className="mt-1">{d}</p></div></article>
-          ))}
+      <Sec id="crew">
+        {/* mockup #crew: intro + WhatsApp card on the left, three crew tiles on the right (stacked on phones) */}
+        <div className="grid items-center gap-5 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-12">
+          <div>
+            <h2 className="max-w-[14ch] text-[28px] font-medium leading-[1.05] tracking-[-0.03em] sm:text-[clamp(30px,4.2vw,48px)]">Three island insiders. We plan, we drive, we answer.</h2>
+            <p className="mt-2 text-[15px] leading-normal text-mute sm:mt-3.5 sm:text-lead">We&apos;re locals who still explore our own island. The best places we find go straight into your trip, so no two of our trips are the same.</p>
+            <div className="mt-[22px] flex max-w-[520px] items-end gap-3">
+              <span className="relative grid size-[72px] shrink-0 place-items-center rounded-[22px] bg-lime">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/img/kotiya-phones.svg" alt="" className="size-[62px]" />
+                <span aria-hidden className="absolute -right-3 -top-3 flex items-center gap-[3px] rounded-[12px_12px_12px_3px] bg-ink px-2 py-[7px]">{[0, 1, 2].map((i) => <i key={i} className="size-[5px] rounded-full bg-lime" />)}</span>
+              </span>
+              <div className="grid flex-1 gap-2.5 rounded-[22px_22px_22px_6px] bg-card px-4 py-3.5">
+                <p className="text-[15.5px] leading-normal"><b className="block font-semibold">Rather talk to a person?</b> Our crew answers on WhatsApp, 7am–10pm.</p>
+                <AskButton variant="ink" large={false} className="justify-self-start">WhatsApp our crew</AskButton>
+              </div>
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+            {[["Plans your route", "Builds your days and answers your messages before the trip"], ["Looks after you on the road", "Drives, guides and changes the plan with you"], ["Built the trip planner", "Keeps prices honest and the trip page up to date"]].map(([r, d]) => (
+              <article key={r} className="grid content-start gap-1.5 rounded-[18px] bg-card p-1.5 sm:gap-2.5 sm:rounded-[24px] sm:p-2">
+                <div className="grid aspect-square place-items-center rounded-[14px] bg-tint p-2.5 text-center text-[14px] text-[#5A5A51] sm:aspect-[3/4] sm:rounded-[18px]">Real photo here</div>
+                <div className="grid gap-[3px] px-1 pb-1.5 sm:px-2 sm:pb-2.5"><b className="text-[14.5px] font-medium tracking-[-0.01em] sm:text-[18px]">Partner name</b><span className="text-[14px] font-medium text-forest">{r}</span><p className="mt-0.5 hidden text-[14px] leading-[1.4] text-mute sm:block">{d}</p></div>
+              </article>
+            ))}
+          </div>
         </div>
-        <h3 className="mt-12 text-[26px] font-medium">Meet your driver-guides and cars</h3><p className="text-mute">Real people, comfortable cars. Sample cards until real photos arrive.</p>
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">{guides.map((g) => <GuideCard key={g.id} g={g} small />)}</div>
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">{cars.filter((c) => !c.onRequest).slice(0, 3).map((c) => <CarCard key={c.id} c={c} small />)}</div>
-        <p className="mt-4 font-semibold">Your own route? Hire a car and driver-guide by the day.</p>
-        <div className="mt-4 flex flex-wrap gap-3"><ButtonLink href="/crew" variant="outline" chevron>Meet our crew</ButtonLink><ButtonLink href="/car-hire" chevron>Hire a car and driver-guide by the day</ButtonLink></div>
+      </Sec>
+
+      {/* mockup homeFleet */}
+      <Sec>
+        <H2 center>Meet your driver-guides and cars</H2>
+        <p className="mx-auto mt-2 max-w-[62ch] text-center text-lead text-mute">Real people, comfortable cars. Sample cards until real photos arrive.</p>
+        <div className="mt-3 grid gap-2 sm:grid-cols-3 sm:gap-3">{guides.map((g) => <GuideCard key={g.id} g={g} small />)}</div>
+        <div className="mt-3 hidden gap-3 sm:grid sm:grid-cols-3">{cars.filter((c) => !c.onRequest).slice(0, 3).map((c) => <CarCard key={c.id} c={c} small />)}</div>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[22px] bg-[color-mix(in_srgb,var(--color-lime)_35%,var(--color-card))] px-[18px] py-4">
+          <div className="grid gap-0.5"><b className="font-semibold">Your own route?</b><span>Hire a car and driver-guide by the day.</span></div>
+          <div className="flex flex-wrap gap-3"><ButtonLink href="/car-hire" chevron>Hire by the day</ButtonLink><ButtonLink href="/crew" variant="outline">Meet our crew</ButtonLink></div>
+        </div>
       </Sec>
 
       {/* 8 Before you fly */}
-      <Sec id="basics">
-        <H2>Before you fly</H2><Lead>The four things guests ask us most. Short answers here, full guides written by us.</Lead>
-        <div className="mt-6 grid gap-2">
-          {[["Do I need a visa?", "Most visitors apply online for an ETA before they fly. Check the official government site for your country."], ["How do we get around?", "In your own private car or van, with your driver-guide, the whole trip. No buses, no strangers."], ["When is the best time to go?", "December to April for the south, west and hills; June to September for the east coast. Every trip shows Great / OK / Not ideal for your month."], ["What about money?", "Cards work in most hotels; carry some rupees for small shops and tips. Your trip price is shown in full before you book."]].map(([q, a]) => (
-            <details key={q} className="rounded-[20px] bg-card px-5"><summary className="flex min-h-14 cursor-pointer list-none items-center justify-between font-semibold [&::-webkit-details-marker]:hidden">{q}<Icon name="down" /></summary><p className="pb-4">{a}</p></details>
-          ))}
+      <Sec id="basics" white>
+        {/* mockup .basics2: intro left, four questions right; the first one starts open */}
+        <div className="grid items-start gap-[22px] min-[900px]:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] min-[900px]:gap-12">
+          <div>
+            <H2>Before you fly</H2>
+            <p className="mt-3 text-lead text-mute">The four things guests ask us most. Short answers here, full guides written by us.</p>
+            <p className="mt-[18px] flex flex-wrap items-center gap-x-1 text-[15px] text-mute">Something else? <AskLink>Ask us on WhatsApp</AskLink></p>
+          </div>
+          <div className="grid">
+            {[["Do I need a visa?", "Most visitors apply online for an ETA before they fly. Check the official government site for your country."], ["How do we get around?", "Distances look short, but roads are slow. Your driver-guide plans days with real drive times, so you are never rushed."], ["When is the best time to go?", "Two monsoons hit different coasts. The south and west are best from December to April, the east coast from May to September."], ["What about money?", "The currency is the Sri Lankan rupee. Cards work in most hotels. Carry some cash for small shops and tips."]].map(([q, a], i) => (
+              <details key={q} open={i === 0} className="group border-b border-line first:border-t">
+                <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-4 py-3.5 text-[17px] font-medium leading-tight tracking-[-0.015em] min-[900px]:text-[19px] [&::-webkit-details-marker]:hidden">{q}
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-page group-open:bg-lime"><Icon name="plus" size={14} className="group-open:hidden" /><Icon name="minus" size={14} className="hidden group-open:block" /></span></summary>
+                <p className="max-w-[58ch] text-mute">{a}</p>
+                <Link href="/before-you-go" className="mb-2 mt-1 inline-flex min-h-[44px] items-center gap-1 text-[15px] font-medium">Read the full guide <Icon name="chev" size={15} /></Link>
+              </details>
+            ))}
+          </div>
         </div>
       </Sec>
 
       {/* Lower sections */}
-      <Sec id="dream" white><H2>How do you want to feel?</H2><Lead>Save the ones that call you.</Lead><div className="mt-6"><DreamBoard dream={homeData.dream} /></div></Sec>
+      <Sec id="dream" white><H2 center>How do you want to feel?</H2><p className="mx-auto mt-2 max-w-[62ch] text-center text-mute">Save the ones that call you.</p><DreamBoard dream={homeData.dream} /></Sec>
 
-      <section id="raptor" className="bg-[#0F0F0B] py-14 text-white md:py-20"><div className="mx-auto max-w-[1280px] px-4">
-        <H2>Some roads need a 4×4.</H2>
-        <p className="mt-2 max-w-[60ch] text-lead text-white/75">A private 4×4 for your group, with your driver-guide at the wheel. Off the tar road by day, then back to your hotel in comfort.</p>
-        <div className="mt-6 grid gap-4 md:grid-cols-[1.4fr_1fr]">
-          <div className="relative overflow-hidden rounded-[24px]"><video muted loop playsInline controls preload="none" poster="/vid/raptor-poster.jpg" src="/vid/raptor.mp4" className="aspect-video w-full object-cover" aria-label="Sample film: back roads by 4×4" /><span className="absolute left-3 top-3 rounded-full bg-ink/60 px-2.5 py-0.5 text-small">Sample video</span></div>
-          <div className="grid gap-3">
-            {falls && <Link href="/things-to-do/falls" className="block rounded-[20px] bg-white/10 p-4"><b className="font-semibold">One day: {falls.name}</b><p className="text-white/75">{falls.timeText} · hotel pickup · {formatMoney(falls.fromPriceUsd)} for 1–2</p></Link>}
-            <div className="rounded-[20px] bg-white/10 p-4"><b className="font-semibold">Your whole trip: make any round trip a 4×4 trip</b><p className="text-white/75">Added to your trip price, from {formatMoney(get(settings, "car.upgrade_4x4"))}</p></div>
-            <p className="text-small text-white/70">4×4s are limited, so we confirm yours when you book.</p>
-          </div>
-        </div>
-      </div></section>
+      <Raptor ways={[
+        ...(falls ? [{ kind: "One day", title: falls.name, meta: `${falls.timeText} · hotel pickup`, price: <>{formatMoney(falls.fromPriceUsd)} <small className="text-[14px] font-normal tracking-normal text-[#A9A99C]">for 1–2</small></>, cta: "Book", href: "/things-to-do/falls" }] : []),
+        { kind: "Your whole trip", title: "Make any round trip a 4×4 trip", meta: "Every day, added to your trip price", price: <><small className="text-[14px] font-normal tracking-normal text-[#A9A99C]">from</small> {formatMoney(get(settings, "car.upgrade_4x4"))}</>, cta: "See it on a trip", href: `/trips/${lead?.slug ?? "the-classic"}` },
+      ]} />
 
       <Sec id="dollar"><H2>Where every dollar goes</H2><Lead>First Love, 7 nights. Change the group or the hotels and watch every line move. No hidden lines.</Lead><div className="mt-6"><DollarCalc settings={settings} /></div></Sec>
 

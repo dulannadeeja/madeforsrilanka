@@ -14,21 +14,38 @@ export function DreamBoard({ dream }: { dream: Dream[] }) {
   const raw = useSyncExternalStore(subscribe, read, () => "[]");
   const saved: string[] = parse(raw);
   const toggle = (k: string) => { const n = saved.includes(k) ? saved.filter((x) => x !== k) : [...saved, k]; try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* private mode */ } listeners.forEach((l) => l()); };
+  const titles = dream.filter((d) => saved.includes(d.key)).map((d) => d.title);
+  const href = `/plan${saved.length ? `?feel=${saved.join(",")}` : ""}`;
   return (
-    <div>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {dream.map((d) => (
-          <button key={d.key} type="button" aria-pressed={saved.includes(d.key)} onClick={() => toggle(d.key)} className="relative aspect-[4/5] overflow-hidden rounded-[20px] text-left text-white">
-            <Image src={`/img/${d.image}.jpg`} alt="" fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
-            <span className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-ink/80" />
-            <span className={`absolute right-3 top-3 grid size-11 place-items-center rounded-full text-lg ${saved.includes(d.key) ? "bg-lime text-ink" : "bg-white/85 text-ink"}`} aria-hidden>{saved.includes(d.key) ? "♥" : "♡"}</span>
-            <span className="absolute bottom-3 left-3 right-3 grid"><b className="text-lead font-semibold">{d.title}</b><small className="text-small">{d.line}</small></span>
-            <span className="sr-only">{saved.includes(d.key) ? "Saved" : "Save"}</span>
-          </button>
-        ))}
+    <div className="mt-4 sm:mt-6">
+      {/* mockup dreamUI: a swipe row on phones (42% cards), 4 across from 600 px */}
+      <div className="-mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-2.5 sm:overflow-visible sm:px-0">
+        {dream.map((d) => { const on = saved.includes(d.key); return (
+          <button key={d.key} type="button" aria-pressed={on} onClick={() => toggle(d.key)} className={`relative aspect-[3/4] shrink-0 basis-[42%] snap-start overflow-hidden rounded-[18px] bg-[#26261F] text-left text-white sm:basis-auto sm:rounded-[22px] ${on ? "shadow-[0_0_0_3px_var(--color-lime)]" : ""}`}>
+            <Image src={`/img/${d.image}.jpg`} alt="" fill sizes="(min-width: 600px) 25vw, 42vw" className="object-cover" />
+            <span className="absolute inset-x-0 bottom-0 top-[45%] bg-gradient-to-b from-transparent to-[rgba(20,20,15,.82)]" />
+            <span aria-hidden className={`absolute right-2 top-2 grid size-[34px] place-items-center rounded-full text-[17px] leading-none backdrop-blur-md sm:right-2.5 sm:top-2.5 sm:size-10 sm:text-[20px] ${on ? "bg-lime text-[#E0463B]" : "bg-[rgba(20,20,15,.45)] text-white"}`}>{on ? "♥" : "♡"}</span>
+            <span className="absolute bottom-2.5 left-2.5 right-3 z-[1] grid gap-0.5 sm:bottom-[13px] sm:left-3.5"><b className="text-[17px] font-medium leading-[1.1] tracking-[-0.02em] sm:text-[21px]">{d.title}</b><small className="text-[14px] text-[#E8E8DE] sm:max-[899px]:hidden">{d.line}</small></span>
+            <span className="sr-only">{on ? "Saved" : "Save"}</span>
+          </button>); })}
       </div>
-      <p className="mt-3 text-small text-mute">Tap a photo to save it. Kotiya plans the rest.</p>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[24px] bg-card p-4"><div><b className="font-semibold">Not sure where to start?</b><p>A few quick taps. Your trip and price. No sign-up.</p></div><ButtonLink href={`/plan${saved.length ? `?feel=${saved.join(",")}` : ""}`} chevron>Plan with Kotiya</ButtonLink></div>
+      <div aria-live="polite" className={`mt-3.5 flex min-h-[76px] flex-wrap items-center gap-2.5 rounded-[20px] px-3 py-2.5 sm:flex-nowrap sm:gap-3.5 sm:rounded-[24px] sm:px-3.5 sm:py-3 ${saved.length ? "bg-lime" : "bg-page"}`}>
+        {saved.length ? <>
+          <div className="grid min-w-0 flex-1 gap-0.5"><b className="text-[16px] font-semibold">Your dream: {titles.join(" · ")}</b><span className="text-[14px] text-[#3A3A32]">Kotiya plans a trip around it.</span></div>
+          <ButtonLink href={href} variant="ink" chevron className="max-sm:w-full">Plan my dream with Kotiya</ButtonLink>
+        </> : <span className="mx-auto text-[15px] text-mute">Tap a photo to save it. Kotiya plans the rest.</span>}
+      </div>
+      {/* "Not sure where to start?" (mockup #kotiya .kt-solo) */}
+      <div className="mx-auto mt-5 max-w-[760px] rounded-[24px] bg-lime p-3.5 sm:rounded-[28px] sm:p-[22px]">
+        <div className="flex items-end gap-2.5 sm:items-center sm:gap-3.5">
+          <span className="w-16 shrink-0 rounded-[14px] bg-page p-[5px] sm:w-[120px] sm:rounded-[24px] sm:p-2.5"><Image src="/img/kotiya-head.svg" alt="" width={110} height={110} className="h-auto w-full" /></span>
+          <div className="min-w-0 rounded-[24px_24px_24px_6px] bg-white px-3.5 py-3 sm:px-5 sm:py-[18px]">
+            <h2 className="text-[19px] font-medium leading-tight tracking-[-0.02em] sm:text-[clamp(24px,2.6vw,36px)]">Not sure where to start?</h2>
+            <p className="mt-1 text-[14px] leading-[1.45] text-[#3A3A32] sm:mt-2.5 sm:text-[16.5px]">A few quick taps. Your trip and price. No sign-up.</p>
+            <ButtonLink href={href} variant="ink" large chevron className="mt-3.5">Plan with Kotiya</ButtonLink>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
