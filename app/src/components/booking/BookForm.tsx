@@ -1,0 +1,46 @@
+"use client";
+import Link from "next/link";
+import { useActionState, useSyncExternalStore } from "react";
+import { createBooking, type FormState } from "@/lib/booking/actions";
+import { formatMoney } from "@/lib/pricing";
+import { GUIDE_WISH_KEY } from "@/components/crew/FleetCards";
+import { Icon } from "@/components/ui/Icon";
+
+const noSub = () => () => {};
+const readWish = () => { try { return localStorage.getItem(GUIDE_WISH_KEY) ?? ""; } catch { return ""; } };
+const input = "min-h-[48px] w-full rounded-[14px] bg-tint px-4 outline-none focus:shadow-[inset_0_0_0_2px_var(--color-ink)] aria-[invalid=true]:shadow-[inset_0_0_0_2px_#C2410C]";
+
+/** The booking form: date, name, WhatsApp, email, how to pay, and the booking rules. The price is worked out again on the server. */
+export function BookForm({ q, dateLabel, minDate, date, dueNow, payInFull, rules }: { q: string; dateLabel: string; minDate: string; date: string | null; dueNow: number; payInFull: boolean; rules: string[] }) {
+  const [state, act, busy] = useActionState<FormState, FormData>(createBooking, null);
+  const wish = useSyncExternalStore(noSub, readWish, () => "");
+  const bad = (f: string) => (state?.field === f ? true : undefined);
+  return (
+    <form action={act} className="grid gap-4" noValidate>
+      <input type="hidden" name="q" value={q} />
+      <input type="hidden" name="wish" value={wish} />
+      <label className="grid gap-1"><b className="font-semibold">{dateLabel}</b>
+        <input type="date" name="date" required min={minDate} defaultValue={date ?? ""} aria-invalid={bad("date")} className={input} /></label>
+      <fieldset className="grid gap-2"><legend className="mb-1 font-semibold">You</legend>
+        <input name="name" autoComplete="name" placeholder="Your name" aria-label="Your name" required aria-invalid={bad("name")} className={input} />
+        <input name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" placeholder="WhatsApp, with country code (+44 …)" aria-label="WhatsApp number, with country code" required aria-invalid={bad("whatsapp")} className={input} />
+        <input name="email" type="email" inputMode="email" autoComplete="email" placeholder="Email, for your receipt" aria-label="Email, for your receipt" required aria-invalid={bad("email")} className={input} />
+      </fieldset>
+      {wish && <p className="text-small text-mute">Driver-guide wish: {wish} · we confirm within 24 hours.</p>}
+      <fieldset className="grid gap-2"><legend className="mb-1 font-semibold">How to pay</legend>
+        <label className="flex min-h-[56px] items-center gap-3 rounded-[14px] bg-tint px-4"><input type="radio" name="method" value="bank_transfer" defaultChecked className="size-5 accent-ink" />
+          <span className="grid"><b className="font-semibold">Bank transfer</b><small className="text-small text-mute">We show our bank details on the next page</small></span></label>
+        <label className="flex min-h-[56px] items-center gap-3 rounded-[14px] bg-tint px-4 opacity-60"><input type="radio" name="method" value="payhere" disabled className="size-5 accent-ink" />
+          <span className="grid"><b className="font-semibold">Card (PayHere)</b><small className="text-small text-mute">Opens soon</small></span></label>
+      </fieldset>
+      <div className="rounded-[16px] bg-tint p-4"><b className="font-semibold">Booking rules</b>
+        <ul className="mt-1 grid list-disc gap-1 pl-5">{rules.map((r) => <li key={r}>{r}</li>)}</ul>
+        <label className="mt-2 flex min-h-[44px] items-center gap-3"><input type="checkbox" name="agree" className="size-5 shrink-0 accent-ink" aria-invalid={bad("agree")} />I agree to the booking rules</label>
+      </div>
+      {state?.error && <p role="alert" className="flex gap-2 rounded-[14px] bg-[#FFF1E0] p-3 font-medium"><Icon name="close" className="mt-0.5 shrink-0" />{state.error}</p>}
+      <button type="submit" disabled={busy} className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full bg-lime px-6 text-[17px] font-medium disabled:opacity-60">
+        {busy ? "Saving…" : `Book · ${formatMoney(dueNow)} ${payInFull ? "to pay" : "deposit"}`} <Icon name="chev" /></button>
+      <p className="text-center text-small text-mute">Nothing is charged on this page. <Link href="/safety" className="tap underline">Safety and what if</Link></p>
+    </form>
+  );
+}

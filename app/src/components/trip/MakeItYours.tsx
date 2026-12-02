@@ -2,32 +2,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { depositUsd, formatMoney, get, type TripLine } from "@/lib/pricing";
+import { depositUsd, formatMoney, get } from "@/lib/pricing";
 import { Stepper } from "@/components/ui/Stepper";
 import { ChipGroup } from "@/components/ui/Chip";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { TalkSheet } from "@/components/site/TalkToUs";
 import { useTrip } from "./context";
-import { LEVELS, type Style } from "./usePlan";
+import { LEVELS, planToQuery, type Style } from "./usePlan";
+import { lineText, vehicleText } from "@/lib/trips/lines";
 
 const LEVEL_NOTE = { Simple: "Clean 3-star hotels, a pool where possible.", Boutique: "Small hotels with character, most with a pool.", Luxury: "The best hotel at each stop." };
-export const vehicleText = (h: number) => h <= 2 ? "Car with air conditioning · up to 3 guests and 2 big bags" : h <= 6 ? "Van · 6 seats and room for your bags" : "Large van · 10 seats and room for your bags";
-
-/** One line of the price, in plain words (the mockup's price() labels). */
-export function lineText(l: TripLine, o: { heads: number; up: boolean; level: string; changed: number; kids: number; stayRate: number }): [string, string] {
-  switch (l.key) {
-    case "car": return ["Car, driver-guide and every km", o.heads <= 2 ? (o.up ? "4×4 upgrade" : o.heads === 1 ? "Car, just for you" : "Car, picked for 2") : vehicleText(o.heads)];
-    case "hotels": return ["Hotels", `${o.level}${o.changed ? ` + ${o.changed} changed` : ""} · ${l.nights} nights · ${l.rooms} room${l.rooms === 1 ? "" : "s"}`];
-    case "driverStay": return ["Driver-guide's stay", `${l.nights} nights · ${formatMoney(o.stayRate)} a night · sample`];
-    case "tickets": return ["Tickets and site guides", o.kids ? "under 2 free · ages 2–11 half price · 12+ adult price" : "for the places marked included"];
-    case "ayurveda": return ["Ayurveda, 3 days", "sample · partner to confirm"];
-    case "treatment": return [l.label ?? "Treatments", "sample · partner to confirm"];
-    case "honeymoon": return ["Honeymoon surprise", "cake and room flowers"];
-    case "addOns": return ["Things to do on your days", (l.names ?? []).join(", ")];
-  }
-}
-
 export function PriceLines() {
   const { price, heads, plan, t } = useTrip();
   const o = { heads, up: plan.up, level: plan.level, changed: Object.keys(plan.hs).length, kids: plan.kids.length, stayRate: get(t.settings, "driver.stay_per_night") };
@@ -120,7 +105,7 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
       <div className="pt-2"><PriceLines /></div>
       <p className="mt-3 flex gap-2 text-small"><Icon name="tick" size={16} className="mt-0.5 shrink-0" /><span><b>Booking here?</b> A village cooking lunch is free. Same price as other sites.</span></p>
       <div className="mt-3 grid gap-2">
-        <ButtonLink href={`/book?trip=${t.slug}`} large full chevron>Book with a {get(t.settings, "booking.deposit_percent")}% deposit</ButtonLink>
+        <ButtonLink href={`/book?trip=${t.slug}&${planToQuery(P)}`} large full chevron>Book with a {get(t.settings, "booking.deposit_percent")}% deposit</ButtonLink>
         <small className="text-center text-small text-mute">Deposit today: {formatMoney(depositUsd(price.total, t.settings))}. The rest when you arrive.</small>
         <Button variant="outline" large full onClick={() => window.print()}>Download as PDF</Button>
         <Button variant="outline" large full onClick={() => setTalk(true)}>Ask us on WhatsApp</Button>
