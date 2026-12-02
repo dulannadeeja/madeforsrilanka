@@ -11,10 +11,10 @@ import { quote } from "./quote";
 import { bookingFor } from "./read";
 import { bookingOpen } from "./open";
 import { payHereConfig } from "./payhere";
+import { TERMS_VERSION } from "./terms";
 import { baseUrl, sendBookingEmail } from "@/lib/email/booking-mails";
 
 export type FormState = { error?: string; field?: string } | null;
-const TERMS_VERSION = "2026-12-01 sample";
 const CODE = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O, 1/I: easy to read out on the phone
 const newRef = (kind: string) => `MFSL-${kind === "trip" ? "T" : kind === "day_trip" ? "D" : "H"}${Array.from(randomBytes(5), (b) => CODE[b % CODE.length]).join("")}`;
 const digits = (s: string) => s.replace(/\D/g, "");

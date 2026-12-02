@@ -13,7 +13,7 @@ export function SiteFooter() {
         <div className="mx-auto grid max-w-[1280px] grid-cols-2 gap-8 px-4 md:grid-cols-4">
           {col("Trips", [["All ready trips", "/trips"], ["Plan with Kotiya", "/plan"], ["Car + driver-guide by the day", "/car-hire"]])}
           {col("Explore", [["Things to do", "/things-to-do"], ["Places to visit", "/places"], ["Before you go", "/before-you-go"]])}
-          {col("About", [["Our crew", "/crew"], ["Safety and what if", "/safety"], ["My booking", "/my-booking"]])}
+          {col("About", [["Our crew", "/crew"], ["Safety and what if", "/safety"], ["My booking", "/my-booking"], ["Booking terms", "/terms"]])}
           <div><p className="font-semibold">MadeForSriLanka</p><p className="mt-2 text-small">Private Sri Lanka trips with a local driver-guide. Based near Galle and Elpitiya.</p></div>
         </div>
       </footer>

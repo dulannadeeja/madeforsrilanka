@@ -39,7 +39,7 @@ export function BookForm({ q, dateLabel, minDate, date, dueNow, payInFull, rules
       </fieldset>
       <div className="rounded-[16px] bg-tint p-4"><b className="font-semibold">Booking rules</b>
         <ul className="mt-1 grid list-disc gap-1 pl-5">{rules.map((r) => <li key={r}>{r}</li>)}</ul>
-        <label className="mt-2 flex min-h-[44px] items-center gap-3"><input type="checkbox" name="agree" className="size-5 shrink-0 accent-ink" aria-invalid={bad("agree")} />I agree to the booking rules</label>
+        <label className="mt-2 flex min-h-[44px] items-center gap-3"><input type="checkbox" name="agree" className="size-5 shrink-0 accent-ink" aria-invalid={bad("agree")} /><span>I agree to the booking rules and the <Link href="/terms" target="_blank" className="underline">booking terms</Link></span></label>
       </div>
       {state?.error && <p role="alert" className="flex gap-2 rounded-[14px] bg-[#FFF1E0] p-3 font-medium"><Icon name="close" className="mt-0.5 shrink-0" />{state.error}</p>}
       <button type="submit" disabled={busy} className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full bg-lime px-6 text-[17px] font-medium disabled:opacity-60">
