@@ -28,12 +28,12 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   return (
     <div className="mx-auto max-w-[1280px] px-4 pb-24 pt-4">
       <Link href="/things-to-do" className="inline-flex min-h-[44px] items-center gap-1 font-medium"><Icon name="back" size={18} /> Things to do</Link>
-      <div className="mt-2 grid gap-2 md:grid-cols-[2fr_1fr_1fr] md:grid-rows-2">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] md:row-span-2 md:aspect-auto md:min-h-[360px]">
+      <div className="mt-2 grid h-[200px] grid-cols-[2fr_1fr] grid-rows-2 gap-2 sm:h-auto md:grid-cols-[2fr_1fr_1fr]">
+        <div className="relative row-span-2 overflow-hidden rounded-[20px] sm:aspect-[4/3] md:aspect-auto md:min-h-[360px]">
           {x.image && <Image src={`/img/${x.image}.jpg`} alt={x.name} fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />}
           <span className="absolute bottom-3 left-3 rounded-full bg-ink/65 px-2.5 py-0.5 text-small text-white">Placeholder photo</span>
         </div>
-        {shots.slice(0, 4).map((s) => <div key={s} className="hidden place-items-center rounded-[20px] bg-tint p-3 text-center text-small text-mute md:grid">Real photo here: {s}</div>)}
+        {shots.slice(0, 4).map((s, i) => <div key={s} className={`place-items-center overflow-hidden rounded-[14px] bg-tint p-2 text-center text-[14px] leading-tight text-mute sm:rounded-[20px] sm:p-3 ${i < 2 ? "grid" : "hidden md:grid"}`}>Real photo here: {s}</div>)}
       </div>
       <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start">
         <div>

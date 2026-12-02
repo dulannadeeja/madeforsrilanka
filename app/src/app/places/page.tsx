@@ -13,11 +13,11 @@ export default async function Page() {
   return (
     <div className="mx-auto max-w-[1280px] px-4 pb-24 pt-4">
       <Link href="/things-to-do" className="inline-flex min-h-[44px] items-center gap-1 font-medium"><Icon name="back" size={18} /> Things to do</Link>
-      <h1 className="mt-2 text-[clamp(36px,4.6vw,60px)] font-medium leading-[1] tracking-[-0.03em]">Places to visit in Sri Lanka</h1>
-      <p className="mt-2 text-lead text-mute">The stops on our trips, and the famous sights in them.</p>
-      <h2 className="mt-8 text-[26px] font-medium tracking-tight">Main stops</h2>
+      <h1 className="mt-1 text-[clamp(32px,6vw,52px)] font-medium leading-[1] tracking-[-0.03em]">Places to visit in Sri Lanka</h1>
+      <p className="mt-2 max-w-[62ch] text-[17px] text-mute">The stops on our trips, and the famous sights in them.</p>
+      <h2 className="mb-2.5 mt-[34px] text-[19px] font-medium leading-tight tracking-[-0.015em] sm:text-[22px]">Main stops</h2>
       <PlaceTiles list={d.pages.filter((p) => !p.parentId).map((p) => d.card(p.id))} />
-      <h2 className="mt-10 text-[26px] font-medium tracking-tight">Famous sights</h2>
+      <h2 className="mb-2.5 mt-[34px] text-[19px] font-medium leading-tight tracking-[-0.015em] sm:text-[22px]">Famous sights</h2>
       <PlaceTiles list={d.pages.filter((p) => p.parentId).map((p) => d.card(p.id))} />
     </div>
   );
