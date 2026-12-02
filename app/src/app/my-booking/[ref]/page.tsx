@@ -16,7 +16,7 @@ const fmtDate = (d: string | null) => (d ? new Date(d + "T00:00").toLocaleDateSt
 const STATUS: Record<string, string> = { pending_payment: "Waiting for your payment", deposit_paid: "Booked · deposit paid", paid: "Booked · paid in full", cancelled: "Cancelled" };
 
 /** One booking, opened with its secret link (step 6 part 1). Shows what was booked, what to pay and how, and the own-hotels form. */
-export default async function Page({ params, searchParams }: { params: Promise<{ ref: string }>; searchParams: Promise<{ t?: string; new?: string; saved?: string }> }) {
+export default async function Page({ params, searchParams }: { params: Promise<{ ref: string }>; searchParams: Promise<{ t?: string; new?: string; saved?: string; paid?: string; cancelled?: string }> }) {
   const [{ ref }, sp] = await Promise.all([params, searchParams]);
   const got = await bookingFor(ref, sp.t);
   if (!got) return (
@@ -48,6 +48,14 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           <div className="flex justify-between gap-3 py-2 font-semibold"><dt>Total</dt><dd className="tabular-nums">{formatMoney(b.totalUsd)}</dd></div></dl>
         {b.driverGuideWish && <p className="text-small text-mute">Driver-guide wish: {b.driverGuideWish} · we confirm within 24 hours.</p>}
       </section>
+      {due && due.method === "payhere" && <section className="grid gap-2 rounded-[24px] bg-card p-5">
+        {sp.paid ? <><h2 className="text-[24px] font-medium tracking-tight">We&apos;re confirming your card payment</h2>
+          <p>PayHere tells us when it is done, usually within a minute. Open this page again soon. If you were charged and it still shows here after an hour, talk to us with your code {b.ref}.</p></>
+          : <><h2 className="text-[24px] font-medium tracking-tight">{sp.cancelled ? "The card payment was cancelled" : `Pay ${formatMoney(due.amountUsd)} by card`}</h2>
+            <p>{sp.cancelled ? "Nothing was charged. You can try again." : "On PayHere's secure page. We never see your card number."}</p>
+            <Link href={`/pay/${b.ref}?t=${sp.t}`} className="inline-flex min-h-[54px] items-center justify-center rounded-full bg-lime px-6 text-[17px] font-medium">Pay {formatMoney(due.amountUsd)} by card</Link></>}
+      </section>}
+      {!due && pays.some((p) => p.status === "paid") && <p role="status" className="flex gap-2 rounded-[16px] bg-lime p-4 font-medium"><Icon name="tick" className="mt-0.5 shrink-0" />Paid: {formatMoney(pays.filter((p) => p.status === "paid").reduce((a, p) => a + p.amountUsd, 0))}. Thank you!{b.status === "deposit_paid" ? ` The rest, ${formatMoney(b.totalUsd - pays.filter((p) => p.status === "paid").reduce((a, p) => a + p.amountUsd, 0))}, when you arrive.` : ""}</p>}
       {due && due.method === "bank_transfer" && <section className="rounded-[24px] bg-card p-5">
         <h2 className="text-[24px] font-medium tracking-tight">Pay {formatMoney(due.amountUsd)} by bank transfer</h2>
         <p className="mt-1">Write <b>{b.ref}</b> as the payment reference. We confirm on WhatsApp when it arrives (1–3 working days).</p>

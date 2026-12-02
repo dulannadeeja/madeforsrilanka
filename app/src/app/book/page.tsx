@@ -5,6 +5,7 @@ import { formatMoney, get } from "@/lib/pricing";
 import { getCatalog } from "@/lib/data/catalog";
 import { BookForm } from "@/components/booking/BookForm";
 import { bookingOpen } from "@/lib/booking/open";
+import { payHereConfig } from "@/lib/booking/payhere";
 import { AskButton } from "@/components/site/AskButton";
 import { Icon } from "@/components/ui/Icon";
 
@@ -46,7 +47,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         </dl>
       </div>
       <section aria-label="Your details" className="rounded-[28px] bg-card p-5 lg:sticky lg:top-24">
-        {bookingOpen() ? <BookForm q={Q.query} dateLabel={Q.dateLabel} minDate={Q.minDate} date={Q.date} dueNow={Q.dueNow} payInFull={Q.payInFull} rules={rules} />
+        {bookingOpen() ? <BookForm q={Q.query} dateLabel={Q.dateLabel} minDate={Q.minDate} date={Q.date} dueNow={Q.dueNow} payInFull={Q.payInFull} rules={rules} card={!!payHereConfig()} />
           : <div className="grid gap-3"><h2 className="text-[24px] font-medium tracking-tight">Online booking opens soon</h2><p>Talk to us and we book this for you, at this price.</p><AskButton>Talk to us on WhatsApp</AskButton></div>}
       </section>
     </div>
