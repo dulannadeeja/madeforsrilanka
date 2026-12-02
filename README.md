@@ -22,13 +22,20 @@ The website design for MadeForSriLanka: private Sri Lanka round trips with one d
 | `website/archive/` | Old design directions (Spice, Luxe, Collage, the first mockup) |
 | `.claude/agents/seo-specialist.md` | The SEO agent |
 
+## The website
+
+| What | Link |
+| --- | --- |
+| **The website (live)** | https://www.madeforsrilanka.com (built from `app/`, branch `development`; madeforsrilanka.com forwards here; also at madeforsrilanka.vercel.app) |
+| Test sites | Each pull request gets its own Vercel test link (shown on the pull request) |
+
 ## Live copies (claude.ai)
 
 The repository is the master. The claude.ai pages are copies, refreshed from these files.
 
 | Page | Link | File |
 | --- | --- | --- |
-| **Website mockup (current)** | https://claude.ai/artifact/RzetN5orLGRTT1vDfiThbY | `website/fresh-short.html` |
+| Website mockup (design guide for `app/`) | https://claude.ai/artifact/RzetN5orLGRTT1vDfiThbY | `website/fresh-short.html` |
 | Owner interview, 22 Nov (Doc, dated) | https://claude.ai/artifact/95o3PBpmZbbW23Cq7DeCRE | `research/archive/source-of-truth-2026-11-22.md` |
 | Colour palette | https://claude.ai/artifact/JYxf4JC6WNGLP97tu2R3HP | `website/palette.html` |
 | Typography | https://claude.ai/artifact/UtAZyhMFjYgcBtNvLwim9c | `website/typography.html` |
