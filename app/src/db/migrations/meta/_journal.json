@@ -43,6 +43,13 @@
       "when": 1796213644847,
       "tag": "0005_plan_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796214660828,
+      "tag": "0006_real_prices",
+      "breakpoints": true
     }
   ]
 }

@@ -32,7 +32,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const towns: [string, string][] = places.filter((p) => p.lat != null && !p.parentId).map((p) => [p.id, p.name]);
   const deadline = b.arrivalDate ? new Date(new Date(b.arrivalDate + "T00:00").getTime() - 14 * 864e5).toLocaleDateString("en-GB", { day: "numeric", month: "long" }) : "14 days before you arrive";
   const rows: OwnRow[] = own.sort((x, y) => x.id - y.id).map((r) => ({ id: r.id, stop: name(r.stopPlaceId), nights: r.nights, hotel: r.hotelName, town: r.town,
-    status: !r.town ? null : r.distanceKm == null ? "We'll check this hotel." : r.extraUsd ? `About ${r.distanceKm} km from ${name(r.stopPlaceId)}: about +${formatMoney(r.extraUsd)} of driving (sample). We'll confirm before you pay.` : `✓ Within the free distance of ${name(r.stopPlaceId)} · no change` }));
+    status: !r.town ? null : r.distanceKm == null ? "We'll check this hotel." : r.extraUsd ? `About ${r.distanceKm} km from ${name(r.stopPlaceId)}: about +${formatMoney(r.extraUsd)} of driving. We'll confirm before you pay.` : `✓ Within the free distance of ${name(r.stopPlaceId)} · no change` }));
   return (
     <div className="mx-auto grid max-w-[880px] gap-5 px-4 pb-24 pt-6">
       {sp.new && <div className="flex gap-3 rounded-[24px] bg-lime p-5"><Icon name="tick" size={28} className="shrink-0" /><div><h1 className="text-[clamp(28px,4vw,40px)] font-medium leading-tight tracking-tight">Booked! Your code is {b.ref}</h1>

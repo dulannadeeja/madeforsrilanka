@@ -47,7 +47,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <div className="mt-3 grid gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">{L.map((x) => <ThingCard key={x.id} x={x} />)}</div>
       {T.length > 0 && <><h2 className="mt-12 text-[26px] font-medium tracking-tight">Stay here on these trips</h2>
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{T.map(({ trip: t }) => <Link key={t.slug} href={`/trips/${t.slug}`} className="grid rounded-[16px] bg-card p-4"><b className="font-semibold">{t.name}</b><span className="text-small text-mute">{t.nights} nights · from {formatMoney(t.totalFor2.Simple)} for 2</span></Link>)}</div></>}
-      <p className="mt-6 text-small text-mute">Sample prices and best months.</p>
+      <p className="mt-6 text-small text-mute">Best months are a guide.</p>
     </div>
   );
 }

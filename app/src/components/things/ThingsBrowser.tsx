@@ -68,7 +68,7 @@ export function ThingsBrowser({ things, children }: { things: Thing[]; children?
         <span className="min-w-0"><b className="block">Saved ({mine.length})</b><small className="block truncate text-small text-mute">{mine.slice(0, 2).map((x) => x.name).join(" · ")}{mine.length > 2 ? " …" : ""}</small></span>
         <ButtonLink href={`/plan?want=${mine.map((x) => x.id).join(",")}`} chevron className="shrink-0">Add to a trip</ButtonLink>
       </div>}
-      <p className="mt-10 text-small text-mute">Sample prices and best months. Day trips pick you up from your hotel on the south coast. <Link href="/places" className="tap underline">Places to visit</Link></p>
+      <p className="mt-10 text-small text-mute">Best months are a guide. Day trips pick you up from your hotel on the south coast. <Link href="/places" className="tap underline">Places to visit</Link></p>
     </>
   );
 }

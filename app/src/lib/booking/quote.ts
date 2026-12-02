@@ -64,7 +64,7 @@ async function dayTripQuote(q: URLSearchParams): Promise<Quote | null> {
   const pickup = data.pickupZones.includes(one(q, "pickup")) ? one(q, "pickup") : null;
   const total = experiencePrice({ id: x.id, name: x.name, priceFor2Usd: o.priceFor2Usd, extraPersonUsd: o.extraPersonUsd }, people);
   return {
-    kind: "day_trip", title: x.name, lines: [{ label: `${x.name} · ${o.name}`, sub: `${ppl(people)} · ${formatMoney(o.priceFor2Usd)} for 1–2${o.extraPersonUsd ? ` + ${formatMoney(o.extraPersonUsd)} for each extra person` : ""} · sample`, amount: total }],
+    kind: "day_trip", title: x.name, lines: [{ label: `${x.name} · ${o.name}`, sub: `${ppl(people)} · ${formatMoney(o.priceFor2Usd)} for 1–2${o.extraPersonUsd ? ` + ${formatMoney(o.extraPersonUsd)} for each extra person` : ""}`, amount: total }],
     total, dueNow: total, payInFull: true, summary: [ppl(people), pickup ? `Pickup: ${pickup}` : "Pickup: tell us your hotel", ...(o.detail ? [o.detail] : [])],
     dateLabel: "Which day?", minDate: lkDate(1), date: isoDate(one(q, "from")), tripSlug: null,
     query: new URLSearchParams({ do: x.id, option: String(x.options.indexOf(o)), people: String(people), ...(pickup ? { pickup } : {}) }).toString(),
@@ -88,7 +88,7 @@ async function hireQuote(q: URLSearchParams): Promise<Quote | null> {
   const stays: Record<string, number> = {};
   p.rows.filter((r) => !r.last).forEach((r) => { stays[r.to] = (stays[r.to] ?? 0) + 1; });
   return {
-    kind: "car_hire", title: `Car and driver-guide, ${p.dayCount} day${p.dayCount > 1 ? "s" : ""}`, lines: p.lines.map((l) => ({ label: L[l.key], sub: "sample", amount: l.amount })),
+    kind: "car_hire", title: `Car and driver-guide, ${p.dayCount} day${p.dayCount > 1 ? "s" : ""}`, lines: p.lines.map((l) => ({ label: L[l.key], sub: "", amount: l.amount })),
     total: p.total, dueNow: one1 ? p.total : depositUsd(p.total, h.settings), payInFull: one1,
     summary: [ppl(adults + kids), `${car?.name ?? "Car"} · ${vehicleText(adults + kids)}`, `Pickup at ${name(start)} · ends at ${name(end)}`,
       `Nights: ${days.filter((d) => !d.dayOut).map((d) => name(d.sleepAt)).join(", ") || "none"}`, "Your own hotels", ...(q.get("x4") === "1" ? ["4×4 asked (we confirm the price)"] : [])],

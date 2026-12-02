@@ -24,9 +24,9 @@ export function WhereYouStay() {
           <p>Book any hotel near these stops. Pick one with a driver room if you can; we arrange your driver-guide&apos;s room and meals either way.</p>
           <ul className="grid gap-1">{stops.map((p) => <li key={p} className="flex justify-between gap-3 border-b border-line py-2"><b className="font-semibold">{nameLink(p)}</b><span>{stay[p]} night{stay[p] > 1 ? "s" : ""}{p === "airport" && P.fly ? " · before your flight" : ""}</span></li>)}</ul>
           <ul className="grid list-disc gap-1 pl-5">
-            <li>Your price has no hotels. It adds the driver-guide&apos;s stay: {formatMoney(stayRate)} a night × {n} nights (sample).</li>
+            <li>Your price has no hotels. It adds the driver-guide&apos;s stay: {formatMoney(stayRate)} a night × {n} nights.</li>
             <li>Send us your hotels in My booking, up to 14 days before you arrive.</li>
-            <li>Hotels within about {get(t.settings, "own_hotels.free_km")} km of a stop: no change. Further away: we tell you the extra driving cost before you pay (sample: {formatMoney(get(t.settings, "own_hotels.extra_per_km") * 100)} per 100 km).</li>
+            <li>Hotels within about {get(t.settings, "own_hotels.free_km")} km of a stop: no change. Further away: we tell you the extra driving cost before you pay ({formatMoney(get(t.settings, "own_hotels.extra_per_km") * 100)} per 100 km).</li>
           </ul>
         </div>
       ) : <>

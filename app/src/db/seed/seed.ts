@@ -124,5 +124,7 @@ export async function seed(db: Db) {
     ]);
     await tx.insert(t.driverGuides).values(D.GUIDES.map((g: string[]) => ({
       firstName: g[0], languages: g[1], yearsWithGuests: +g[2], homeArea: g[3], line: g[4] })));
+    // Prices are real (owner, 2026-12-02: "sell at the sample prices"). Hotel names, photos and driver-guides stay samples.
+    for (const table of [t.priceSettings, t.vehicles, t.experienceOptions]) await tx.update(table).set({ isSample: false });
   });
 }

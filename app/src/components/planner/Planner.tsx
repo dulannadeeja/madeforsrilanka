@@ -134,7 +134,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
       <div className="mt-2 grid">{rows.map(([s, l, v]) => (
         <button key={s} type="button" disabled={!v} onClick={() => edit(s)} aria-label={v ? `Change ${l.toLowerCase()}: ${v}` : undefined}
           className="flex min-h-[48px] items-center justify-between gap-3 border-b border-line text-left disabled:text-mute"><span className="text-mute">{l}</span><b className="font-semibold">{v || "–"}</b></button>))}</div>
-      <p className="mt-3 flex items-baseline justify-between gap-3"><span className="text-small text-mute">{priced ? (a.level ? "Total, sample" : "With Boutique hotels for now, sample") : "Price shows when you pick nights"}</span><b className="text-[22px] font-medium tabular-nums">{priced ? formatMoney(priced.total) : "–"}</b></p>
+      <p className="mt-3 flex items-baseline justify-between gap-3"><span className="text-small text-mute">{priced ? (a.level ? "Total" : "With Boutique hotels for now") : "Price shows when you pick nights"}</span><b className="text-[22px] font-medium tabular-nums">{priced ? formatMoney(priced.total) : "–"}</b></p>
     </aside>);
 
   const nn = t.nights + nd, hard = a.who === "slow" || a.mob === 1 ? t.hard : [];
@@ -151,7 +151,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
           <p>{T.stops}</p>
           {hard.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />One hard day: {hard.join(", ")}. Tell us and we swap it for an easy morning.</p>}
           <p className="text-mute">{feelLabel(a.feel ?? [])} · {a.level} hotels · {heads} {heads === 1 ? "person" : "people"}{ch ? ` (${ch} ${ch > 1 ? "children" : "child"})` : ""}{typeof a.mon === "number" ? ` · arriving in ${MONTHS[a.mon]}` : ""}{a.hm === 1 ? " · honeymoon cake and flowers" : ""}</p>
-          <p className="text-[34px] font-medium tabular-nums">{formatMoney(priced.total)} <small className="text-base font-normal text-mute">total · about {formatMoney(priced.perPerson)} each · sample price</small></p>
+          <p className="text-[34px] font-medium tabular-nums">{formatMoney(priced.total)} <small className="text-base font-normal text-mute">total · about {formatMoney(priced.perPerson)} each</small></p>
           <p className="flex gap-2"><Icon name="tick" className="mt-0.5 shrink-0" />Car, driver-guide and every km · hotels · tickets and site guides{a.do?.length ? " · things you picked" : ""}</p>
           {offIds.length > 0 && typeof a.mon === "number" && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />Not running in {MONTHS[a.mon]}: {offIds.map((id) => data.things[id].name).join(", ")}. Your driver-guide plans something else that day.</p>}
           {((a.do?.length ?? 0) > 0 || sug.length > 0) && <div className="grid gap-2 rounded-[18px] bg-tint p-3">

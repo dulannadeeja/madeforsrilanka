@@ -14,6 +14,8 @@ import { DreamBoard } from "@/components/home/DreamBoard";
 import { RealTrips } from "@/components/home/RealTrips";
 import homeData from "@/content/home-data.json";
 import { getFleet } from "@/lib/data/fleet";
+import { getThings } from "@/lib/data/things";
+import { get } from "@/lib/pricing";
 import { GuideCard, CarCard } from "@/components/crew/FleetCards";
 
 export const revalidate = 300;
@@ -29,6 +31,7 @@ const Lead = ({ children }: { children: React.ReactNode }) => <p className="mt-2
 export default async function Home() {
   const { trips, groups, settings } = await getCatalog();
   const { guides, cars } = await getFleet();
+  const falls = (await getThings()).things.find((x) => x.id === "falls");
   const by = Object.fromEntries(trips.map((t) => [t.slug, t]));
   const loved = (groups.find((g) => g.isMostLoved)?.tripSlugs ?? []).map((s) => by[s]).filter(Boolean);
   const lead = by["the-classic"];
@@ -51,7 +54,7 @@ export default async function Home() {
         <p className="mt-3 text-small text-mute">Book only when you love it</p>
         <p className="mt-1"><Link href="/things-to-do" className="inline-flex min-h-[44px] items-center gap-1 font-medium">Already in Sri Lanka? Day trips from your hotel <Icon name="chev" size={16} /></Link></p>
         <div className="relative"><HeroVideo />
-          {lead && <div className="absolute bottom-4 right-4 hidden rounded-[20px] bg-lime p-4 text-left md:block"><div className="text-small font-semibold">{lead.name} · {lead.nights} nights · for 2</div><div className="text-[28px] font-medium tabular-nums">{formatMoney(lead.totalFor2.Simple)}</div><small className="text-small">Car, driver-guide, hotels and tickets. Sample price.</small></div>}
+          {lead && <div className="absolute bottom-4 right-4 hidden rounded-[20px] bg-lime p-4 text-left md:block"><div className="text-small font-semibold">{lead.name} · {lead.nights} nights · for 2</div><div className="text-[28px] font-medium tabular-nums">{formatMoney(lead.totalFor2.Simple)}</div><small className="text-small">Car, driver-guide, hotels and tickets.</small></div>}
         </div>
       </section>
 
@@ -127,9 +130,9 @@ export default async function Home() {
         <div className="mt-6 grid gap-4 md:grid-cols-[1.4fr_1fr]">
           <div className="relative overflow-hidden rounded-[24px]"><video muted loop playsInline controls preload="none" poster="/vid/raptor-poster.jpg" src="/vid/raptor.mp4" className="aspect-video w-full object-cover" aria-label="Sample film: back roads by 4×4" /><span className="absolute left-3 top-3 rounded-full bg-ink/60 px-2.5 py-0.5 text-small">Sample video</span></div>
           <div className="grid gap-3">
-            <div className="rounded-[20px] bg-white/10 p-4"><b className="font-semibold">One day: Hidden waterfalls by 4×4</b><p className="text-white/75">7 h · hotel pickup · USD 160 for 1–2 (sample)</p></div>
-            <div className="rounded-[20px] bg-white/10 p-4"><b className="font-semibold">Your whole trip: make any round trip a 4×4 trip</b><p className="text-white/75">Added to your trip price, from USD 520 (sample)</p></div>
-            <p className="text-small text-white/70">Sample prices. 4×4s are limited, so we confirm yours when you book.</p>
+            {falls && <Link href="/things-to-do/falls" className="block rounded-[20px] bg-white/10 p-4"><b className="font-semibold">One day: {falls.name}</b><p className="text-white/75">{falls.timeText} · hotel pickup · {formatMoney(falls.fromPriceUsd)} for 1–2</p></Link>}
+            <div className="rounded-[20px] bg-white/10 p-4"><b className="font-semibold">Your whole trip: make any round trip a 4×4 trip</b><p className="text-white/75">Added to your trip price, from {formatMoney(get(settings, "car.upgrade_4x4"))}</p></div>
+            <p className="text-small text-white/70">4×4s are limited, so we confirm yours when you book.</p>
           </div>
         </div>
       </div></section>

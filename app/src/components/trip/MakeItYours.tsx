@@ -25,7 +25,7 @@ export function PriceLines() {
         ); })}
       </dl>
       <div className="mt-3 flex items-center justify-between rounded-[16px] bg-lime px-4 py-3 text-[22px] font-medium"><span>Total</span><span className="tabular-nums" data-total>{formatMoney(price.total)}</span></div>
-      <p className="mt-2 text-small text-mute">about {formatMoney(price.perPerson)} per person · sample numbers</p>
+      <p className="mt-2 text-small text-mute">about {formatMoney(price.perPerson)} per person</p>
     </div>
   );
 }
@@ -67,7 +67,7 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
       </Fld>
       <Fld>
         <ChipGroup label="Hotels" value={P.own ? "own" : "we"} onChange={(v) => set({ own: v === "own" })} options={[{ value: "we", label: "We book them" }, { value: "own", label: "I'll book my own" }]} />
-        {P.own ? <Note>You book the hotels. We add the driver-guide&apos;s stay: {formatMoney(get(t.settings, "driver.stay_per_night"))} a night (sample).</Note> : <>
+        {P.own ? <Note>You book the hotels. We add the driver-guide&apos;s stay: {formatMoney(get(t.settings, "driver.stay_per_night"))} a night.</Note> : <>
           <ChipGroup label="Hotel level" value={P.level} onChange={(v) => set({ level: v, hs: {} })} options={LEVELS.map((v) => ({ value: v, label: v }))} />
           <Note>{LEVEL_NOTE[P.level]}</Note></>}
       </Fld>

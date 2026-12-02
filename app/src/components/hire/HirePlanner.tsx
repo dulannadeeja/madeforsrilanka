@@ -48,10 +48,10 @@ export function HirePlanner({ data }: { data: HireData }) {
   const passBy = (a: string, b: string) => legs.get([a, b].sort().join("|"))?.passBy;
   const rounded = p.lines[0].amount - v.dayRateUsd * p.dayCount;
   const label: Record<string, [string, string]> = {
-    dayRate: [`${car.name} and driver-guide · ${p.dayCount} day${p.dayCount > 1 ? "s" : ""}`, `${formatMoney(v.dayRateUsd)} a day · ${kmDay} km a day included · sample${rounded ? " · total rounded up to the nearest USD 5" : ""}`],
-    extraKm: ["Extra km", p.extraKm ? `${p.extraKm} km over ${kmDay * p.dayCount} km · ${formatMoney(v.extraKmUsd * 100)} per 100 km · sample` : `about ${p.km} km in all · within the ${kmDay * p.dayCount} km included`],
-    tolls: ["Expressway tolls", p.lines.find((l) => l.key === "tolls")!.amount ? "for the planned route · sample" : "no expressway on this route"],
-    driverStay: ["Driver-guide's stay", p.dayCount > 1 ? `${p.dayCount - 1} night${p.dayCount > 2 ? "s" : ""} · ${formatMoney(get(s, "driver.stay_per_night"))} a night · sample` : "no nights"],
+    dayRate: [`${car.name} and driver-guide · ${p.dayCount} day${p.dayCount > 1 ? "s" : ""}`, `${formatMoney(v.dayRateUsd)} a day · ${kmDay} km a day included${rounded ? " · total rounded up to the nearest USD 5" : ""}`],
+    extraKm: ["Extra km", p.extraKm ? `${p.extraKm} km over ${kmDay * p.dayCount} km · ${formatMoney(v.extraKmUsd * 100)} per 100 km` : `about ${p.km} km in all · within the ${kmDay * p.dayCount} km included`],
+    tolls: ["Expressway tolls", p.lines.find((l) => l.key === "tolls")!.amount ? "for the planned route" : "no expressway on this route"],
+    driverStay: ["Driver-guide's stay", p.dayCount > 1 ? `${p.dayCount - 1} night${p.dayCount > 2 ? "s" : ""} · ${formatMoney(get(s, "driver.stay_per_night"))} a night` : "no nights"],
     addOns: ["Things to do", Object.values(h.adds).flat().map((x) => data.things[x]?.name).filter(Boolean).join(", ")],
   };
   const pay = one ? p.total : depositUsd(p.total, s);
@@ -67,7 +67,7 @@ export function HirePlanner({ data }: { data: HireData }) {
         <div key={l.key} className="flex items-start justify-between gap-3 border-b border-line py-3"><dt><span className="block">{label[l.key][0]}</span><small className="text-small text-mute">{label[l.key][1]}</small></dt><dd className="shrink-0 tabular-nums">{formatMoney(l.amount)}</dd></div>))}
       </dl>
       <div className="mt-3 flex items-center justify-between rounded-[16px] bg-lime px-4 py-3 text-[22px] font-medium"><span>Total</span><span className="tabular-nums" data-total>{formatMoney(p.total)}</span></div>
-      <p className="mt-2 text-small text-mute">{formatMoney(p.perPerson)} per person · sample prices</p>
+      <p className="mt-2 text-small text-mute">{formatMoney(p.perPerson)} per person</p>
       <div className="mt-3 grid gap-2">
         <ButtonLink href={bookHref} large full chevron>{one ? "Book and pay" : `Book with a ${get(s, "booking.deposit_percent")}% deposit`}</ButtonLink>
         <small className="text-center text-small text-mute">{one ? `Pay now ${formatMoney(pay)} · free cancellation until 24 hours before` : `Deposit now ${formatMoney(pay)} · the rest when you arrive`}</small>
@@ -108,7 +108,7 @@ export function HirePlanner({ data }: { data: HireData }) {
                 {r.last ? <label className="grid gap-1 sm:flex sm:items-center sm:gap-3"><b className="font-semibold">Day {r.index + 1}: end at</b>{sel(h.end, (x) => set({ end: x }), "Where the hire ends")}</label> : <>
                   <label className="grid gap-1 sm:flex sm:items-center sm:gap-3"><b className="font-semibold">Day {r.index + 1}: sleep in</b>{sel(day.out ? r.from : day.p, (x) => setDay(r.index, { p: x }), `Where you sleep after day ${r.index + 1}`, day.out)}</label>
                   <label className="flex min-h-[44px] items-center gap-3"><input type="checkbox" className="size-5 accent-ink" checked={!!day.out} onChange={(e) => setDay(r.index, { out: e.target.checked, p: e.target.checked ? r.from : day.p })} />A day out from here, back the same evening</label></>}
-                <p className="flex gap-2"><Icon name="car" className="mt-0.5 shrink-0" /><span>{r.dayOut ? `A day out from ${name(r.from)}: about ${get(s, "hire.day_out_km")} km (sample)` : `${name(r.from)} to ${name(r.to)} · about ${driveTime(r.minutes)} by road · ${r.km} km`}{r.tollUsd ? ` · tolls ${formatMoney(r.tollUsd)} (sample)` : ""}</span></p>
+                <p className="flex gap-2"><Icon name="car" className="mt-0.5 shrink-0" /><span>{r.dayOut ? `A day out from ${name(r.from)}: about ${get(s, "hire.day_out_km")} km` : `${name(r.from)} to ${name(r.to)} · about ${driveTime(r.minutes)} by road · ${r.km} km`}{r.tollUsd ? ` · tolls ${formatMoney(r.tollUsd)}` : ""}</span></p>
                 {pb && <p className="text-small text-mute">You pass by {pb}</p>}
                 {warn && <p className="font-medium">⚠ More than {MAX_DRIVE_MINUTES / 60} hours of driving. That is too long for one safe day. <button type="button" onClick={() => split(r)} className="inline-flex min-h-[44px] items-center underline">Add a night in between</button></p>}
                 {r.last && h.end === "airport" && <p className="text-mute">Drop-off at the airport for your flight.</p>}
@@ -128,8 +128,8 @@ export function HirePlanner({ data }: { data: HireData }) {
           <ul className="mt-2 grid list-disc gap-1.5 pl-5">
             <li>A driving day is up to 10 hours, with about 6 hours of driving at most.</li>
             <li>No driving after 8 pm, except to the airport.</li>
-            <li>Longer days only when safe: {formatMoney(get(s, "hire.extra_hour"))} an extra hour (sample).</li>
-            <li>{kmDay} km a day included. Extra km: {formatMoney(v.extraKmUsd * 100)} per 100 km (sample).</li>
+            <li>Longer days only when safe: {formatMoney(get(s, "hire.extra_hour"))} an extra hour.</li>
+            <li>{kmDay} km a day included. Extra km: {formatMoney(v.extraKmUsd * 100)} per 100 km.</li>
             <li>Expressway tolls for the planned route are included. New tolls from changes on the road go on the final bill.</li>
             <li>You book your hotels. Pick ones within about {get(s, "own_hotels.free_km")} km of each stop, with a driver room if you can. We arrange your driver-guide&apos;s room and meals.</li>
             <li>Tickets are not included. Add them with + on each day, or pay at the gate.</li>
@@ -141,7 +141,7 @@ export function HirePlanner({ data }: { data: HireData }) {
 
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-line bg-card px-4 pb-[calc(10px+env(safe-area-inset-bottom,0px))] pt-2.5 lg:hidden">
         <div className="min-w-0"><div className="text-[22px] font-medium tabular-nums">{formatMoney(p.perPerson)}<small className="text-small font-normal"> per person</small></div>
-          <small className="block truncate text-small text-mute">{formatMoney(p.total)} for {guests} · {p.dayCount} day{p.dayCount > 1 ? "s" : ""} · sample</small></div>
+          <small className="block truncate text-small text-mute">{formatMoney(p.total)} for {guests} · {p.dayCount} day{p.dayCount > 1 ? "s" : ""}</small></div>
         <button type="button" onClick={() => setSheet(true)} className="inline-flex min-h-[54px] shrink-0 items-center rounded-full bg-lime px-6 text-[17px] font-medium">Book</button>
       </div>
       <Sheet open={sheet} onClose={() => setSheet(false)} title="Your price">{price()}</Sheet>
