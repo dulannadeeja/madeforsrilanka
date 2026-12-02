@@ -26,7 +26,7 @@ The website design for MadeForSriLanka: private Sri Lanka round trips with one d
 
 | What | Link |
 | --- | --- |
-| **The website (live)** | https://madeforsrilanka.vercel.app (built from `app/`, branch `development`) |
+| **The website (live)** | https://www.madeforsrilanka.com (built from `app/`, branch `development`; madeforsrilanka.com forwards here; also at madeforsrilanka.vercel.app) |
 | Test sites | Each pull request gets its own Vercel test link (shown on the pull request) |
 
 ## Live copies (claude.ai)

@@ -8,8 +8,8 @@ import { TalkButton } from "@/components/site/TalkToUs";
 const onest = Onest({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600"], variable: "--font-onest", display: "swap" });
 const sinhala = Noto_Sans_Sinhala({ subsets: ["sinhala"], weight: ["500"], variable: "--font-noto-sinhala", display: "swap" });
 
-/** The site's own address (links in Google and link previews). Set NEXT_PUBLIC_SITE_URL when the real domain is ready. */
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://madeforsrilanka.vercel.app";
+/** The site's own address (links in Google and link previews). NEXT_PUBLIC_SITE_URL can override it, e.g. for a test site. */
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.madeforsrilanka.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
