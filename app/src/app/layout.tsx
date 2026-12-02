@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { TalkButton } from "@/components/site/TalkToUs";
+import { KotiyaContinue } from "@/components/planner/KotiyaContinue";
 
 const onest = Onest({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600"], variable: "--font-onest", display: "swap" });
 const sinhala = Noto_Sans_Sinhala({ subsets: ["sinhala"], weight: ["500"], variable: "--font-noto-sinhala", display: "swap" });
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <div id="main">{children}</div>
         <SiteFooter />
         <TalkButton />
+        <KotiyaContinue />
       </body>
     </html>
   );

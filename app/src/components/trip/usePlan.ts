@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { experiencePrice, get, hotelAdjustment, priceTrip, rooms as roomCount, heads as headCount, type HotelLevel, type TripPlan } from "@/lib/pricing";
 import { dayPlaces, isDeparture, maxShorter, shorten, stayNights, stopNumbers, type Day } from "@/lib/trips/days";
 import type { TripDetail } from "@/lib/data/trip";
@@ -18,9 +18,29 @@ export function firstPlan(t: TripDetail): Plan {
     mob: false, fly: false, ayx: false, lang: "English", up: false, adds: [], variant: t.routes[0]?.variant ?? "main" };
 }
 
-/** The trip as the guest changes it: days, stays and the price, all from one plan. */
+/** A plan from the page link, e.g. from Kotiya: ?adults=2&ages=8&level=Boutique&nd=2&hm=1&mob=1&ayx=1&adds=whales. Unknown values are ignored. */
+export function planFromQuery(t: TripDetail, search: string): Plan {
+  const p = firstPlan(t), q = new URLSearchParams(search), num = (k: string) => (q.has(k) ? Number(q.get(k)) : NaN);
+  const adults = num("adults"); if (Number.isInteger(adults) && adults >= 1 && adults <= 12) p.adults = adults;
+  const ages = (q.get("ages") ?? "").split(",").filter(Boolean).map(Number).filter((n) => Number.isInteger(n) && n >= 0 && n <= 17).slice(0, 8);
+  if (ages.length) p.kids = ages;
+  const level = q.get("level"); if (level && (LEVELS as string[]).includes(level)) p.level = level as Plan["level"];
+  const nd = num("nd"); if (Number.isInteger(nd) && nd >= -14 && nd <= 14) p.nd = nd;
+  if (q.get("hm") === "1") p.style = "Honeymoon"; else if (p.kids.length) p.style = "Family"; else if (p.adults === 1) p.style = "Solo";
+  if (q.get("mob") === "1") p.mob = true;
+  if (q.get("ayx") === "1" && !t.treatment) p.ayx = true;
+  const adds = (q.get("adds") ?? "").split(",").filter((id) => t.prices[id]); if (adds.length) p.adds = adds;
+  return p;
+}
+const noSubscribe = () => () => {};
+
+/** The trip as the guest changes it: days, stays and the price, all from one plan. It starts from the page link (Kotiya) when there is one. */
 export function usePlan(t: TripDetail) {
-  const [plan, setPlan] = useState<Plan>(() => firstPlan(t));
+  const search = useSyncExternalStore(noSubscribe, () => location.search, () => "");
+  const start = useMemo(() => planFromQuery(t, search), [t, search]);
+  const [edits, setEdits] = useState<Plan | null>(null);
+  const plan = edits ?? start;
+  const setPlan = (f: Plan | ((x: Plan) => Plan)) => setEdits((x) => (typeof f === "function" ? f(x ?? start) : f));
   const set = (p: Partial<Plan>) => setPlan((x) => ({ ...x, ...p }));
   const v = useMemo(() => derive(t, plan), [t, plan]);
   return { plan, set, setPlan, ...v };

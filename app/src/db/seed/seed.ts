@@ -8,7 +8,9 @@ import * as t from "../schema";
 import { PRICE_SETTINGS } from "../price-keys";
 import data from "./mockup-data.json";
 import xll from "./xll.json"; // approximate map pins for things to do (the mockup's XLL), samples
+import xsea from "./xsea.json"; // months each thing runs, and why not (the mockup's XSEA, XWHY)
 const XLL: Record<string, number[]> = xll;
+const XSEA: Record<string, number[]> = xsea.months, XWHY: Record<string, string> = xsea.why;
 
 type Db = PgDatabase<PgQueryResultHKT, any>;
 type Day = [string, string, string, "Easy" | "Moderate" | "Hard", string[], string[]];
@@ -60,7 +62,7 @@ export async function seed(db: Db) {
     // Things to do
     await tx.insert(t.experiences).values(D.EXP.map((x: any, i: number) => ({ position: i,
       id: x.id, name: x.n, placeLabel: x.pl, region: x.rg, timeText: x.t, fromPriceUsd: x.p, bestMonths: x.mo,
-      effort: x.e, goodWithKids: !!x.k, goodForOlder: !!x.o, lat: XLL[x.id]?.[0] ?? null, lng: XLL[x.id]?.[1] ?? null, feelings: x.f ?? [], image: x.img, isDayTrip: !!x.day,
+      effort: x.e, goodWithKids: !!x.k, goodForOlder: !!x.o, months: XSEA[x.id] ?? null, offNote: XWHY[x.id] ?? null, lat: XLL[x.id]?.[0] ?? null, lng: XLL[x.id]?.[1] ?? null, feelings: x.f ?? [], image: x.img, isDayTrip: !!x.day,
       easierChoice: D.TALT[x.id] ?? null, details: D.EXD[x.id] ?? null,
       placeId: Object.entries<any>(D.PLC).find(([, p]) => p.p && p.x?.length === 1 && p.x[0] === x.id)?.[0] ?? null,
     })));
