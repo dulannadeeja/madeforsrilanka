@@ -19,7 +19,7 @@ export function GuideCard({ g, small }: { g: Guide; small?: boolean }) {
   const [wish, setWish] = useWish(), on = wish === g.name;
   return (
     <article className={`overflow-hidden rounded-[24px] bg-card ${small ? "max-[640px]:grid max-[640px]:grid-cols-[84px_minmax(0,1fr)] max-[640px]:items-center max-[640px]:rounded-[20px] max-[640px]:shadow-[inset_0_0_0_1px_var(--color-line)]" : ""}`}>
-      <div className={`grid aspect-[4/3] place-items-center bg-tint text-center text-mute ${small ? "max-[640px]:aspect-square max-[640px]:h-[84px] max-[640px]:text-[14px]" : ""}`}>Real photo here</div>
+      <div className={`grid aspect-[5/2] place-items-center bg-tint text-center text-mute sm:aspect-[4/3] ${small ? "max-[640px]:aspect-square max-[640px]:h-[84px] max-[640px]:text-[14px]" : ""}`}>Real photo here</div>
       <div className={`grid gap-1 p-4 ${small ? "max-[640px]:gap-0.5 max-[640px]:px-3 max-[640px]:py-2" : ""}`}>
         <b className="text-[18px] font-semibold">{g.name}</b><span>{g.languages}</span>
         <small className="text-small text-mute">{g.years} years with guests · from {g.home} · sample</small>
@@ -37,7 +37,7 @@ export function GuideCard({ g, small }: { g: Guide; small?: boolean }) {
 export function CarCard({ c, small }: { c: Car; small?: boolean }) {
   return (
     <article className="overflow-hidden rounded-[24px] bg-card">
-      <div className="relative aspect-[4/3] bg-tint">{c.image && <Image src={`/img/${c.image}.jpg`} alt="" fill sizes="(min-width: 768px) 25vw, 90vw" className="object-cover" />}
+      <div className="relative aspect-[16/10] bg-tint">{c.image && <Image src={`/img/${c.image}.jpg`} alt="" fill sizes="(min-width: 768px) 25vw, 90vw" className="object-cover" />}
         <span className="absolute bottom-2 left-2 rounded-full bg-ink/65 px-2.5 py-0.5 text-small text-white">Sample photo</span></div>
       <div className="grid gap-1 p-4">
         <b className="text-[18px] font-semibold">{c.name}</b><span>Up to {c.seats} guests · {c.bigBags} big bags</span>

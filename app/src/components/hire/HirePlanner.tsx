@@ -104,7 +104,7 @@ export function HirePlanner({ data }: { data: HireData }) {
           {p.rows.map((r) => {
             const day = h.d[r.index], warn = r.tooLong, near = data.stops.find((x) => x.id === r.to)?.near ?? [], adds = h.adds[r.index] ?? [], pb = !r.dayOut && passBy(r.from, r.to);
             return (
-              <article key={r.index} className={`grid gap-2 rounded-[20px] p-4 ${warn ? "bg-[#FFF1E0] shadow-[inset_0_0_0_1.5px_#C2410C]" : "bg-tint"}`}>
+              <article key={r.index} className={`grid gap-1.5 text-[14.5px] ${warn ? "rounded-[20px] bg-[#FFF1E0] p-4 shadow-[inset_0_0_0_1.5px_#C2410C]" : "border-b border-line pb-4 pt-1"}`}>
                 {r.last ? <label className="grid gap-1 sm:flex sm:items-center sm:gap-3"><b className="font-semibold">Day {r.index + 1}: end at</b>{sel(h.end, (x) => set({ end: x }), "Where the hire ends")}</label> : <>
                   <label className="grid gap-1 sm:flex sm:items-center sm:gap-3"><b className="font-semibold">Day {r.index + 1}: sleep in</b>{sel(day.out ? r.from : day.p, (x) => setDay(r.index, { p: x }), `Where you sleep after day ${r.index + 1}`, day.out)}</label>
                   <label className="flex min-h-[44px] items-center gap-3"><input type="checkbox" className="size-5 accent-ink" checked={!!day.out} onChange={(e) => setDay(r.index, { out: e.target.checked, p: e.target.checked ? r.from : day.p })} />A day out from here, back the same evening</label></>}
@@ -112,9 +112,10 @@ export function HirePlanner({ data }: { data: HireData }) {
                 {pb && <p className="text-small text-mute">You pass by {pb}</p>}
                 {warn && <p className="font-medium">⚠ More than {MAX_DRIVE_MINUTES / 60} hours of driving. That is too long for one safe day. <button type="button" onClick={() => split(r)} className="inline-flex min-h-[44px] items-center underline">Add a night in between</button></p>}
                 {r.last && h.end === "airport" && <p className="text-mute">Drop-off at the airport for your flight.</p>}
-                {near.length > 0 && <div className="flex flex-wrap gap-2">{near.map((id) => { const on = adds.includes(id); return (
-                  <button key={id} type="button" aria-pressed={on} onClick={() => toggleAdd(r.index, id)} className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-left ${on ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>
-                    <span aria-hidden>{on ? "✓" : "+"}</span>{data.things[id]?.name} <b className="tabular-nums">+{formatMoney(experiencePrice(data.prices[id], guests))}</b></button>); })}</div>}
+                {near.length > 0 && <div className="grid">{near.map((id) => { const on = adds.includes(id); return (
+                  <button key={id} type="button" aria-pressed={on} onClick={() => toggleAdd(r.index, id)} className="flex min-h-[44px] w-full items-center gap-2.5 text-left text-[14.5px]">
+                    <span aria-hidden className={`grid size-5 shrink-0 place-items-center rounded-full text-[12px] ${on ? "bg-ink text-white" : "shadow-[inset_0_0_0_1.5px_var(--color-ink)]"}`}>{on ? "✓" : "+"}</span>
+                    <span className="min-w-0 flex-1">{data.things[id]?.name}</span><b className="shrink-0 font-medium tabular-nums">+{formatMoney(experiencePrice(data.prices[id], guests))}</b></button>); })}</div>}
                 {!r.last && <button type="button" onClick={() => removeDay(r.index)} aria-label={`Remove day ${r.index + 1}`} className="inline-flex min-h-[44px] w-fit items-center underline">Remove this day</button>}
               </article>
             );
