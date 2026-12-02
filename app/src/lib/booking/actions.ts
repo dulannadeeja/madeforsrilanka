@@ -1,6 +1,7 @@
 "use server";
 import { randomBytes } from "node:crypto";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { and, eq } from "drizzle-orm";
 import * as t from "@/db/schema";
 import { getDb } from "@/lib/data/db";
@@ -10,6 +11,7 @@ import { quote } from "./quote";
 import { bookingFor } from "./read";
 import { bookingOpen } from "./open";
 import { payHereConfig } from "./payhere";
+import { baseUrl, sendBookingEmail } from "@/lib/email/booking-mails";
 
 export type FormState = { error?: string; field?: string } | null;
 const TERMS_VERSION = "2026-12-01 sample";
@@ -50,6 +52,8 @@ export async function createBooking(_: FormState, f: FormData): Promise<FormStat
     await tx.insert(t.payments).values({ bookingId: b.id, method, amountUsd: Q.dueNow, status: "pending" });
     if (Q.ownStays.length) await tx.insert(t.bookingOwnHotels).values(Q.ownStays.map(([stop, nights]) => ({ bookingId: b.id, stopPlaceId: stop, nights })));
   });
+  const base = await baseUrl();
+  after(() => sendBookingEmail(ref, base)); // after the guest is on their way: a slow email never holds up the booking
   redirect(method === "payhere" ? `/pay/${ref}?t=${token}` : `/my-booking/${ref}?t=${token}&new=1`);
 }
 
