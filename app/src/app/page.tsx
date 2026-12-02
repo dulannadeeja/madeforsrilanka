@@ -11,7 +11,7 @@ import { WhoComing } from "@/components/home/WhoComing";
 import { CompareDay } from "@/components/home/CompareDay";
 import { DollarCalc } from "@/components/home/DollarCalc";
 import { DreamBoard } from "@/components/home/DreamBoard";
-import { RealTrips } from "@/components/home/RealTrips";
+import { RealTrips, FromTheRoad } from "@/components/home/RealTrips";
 import { Raptor } from "@/components/home/Raptor";
 import homeData from "@/content/home-data.json";
 import { getFleet } from "@/lib/data/fleet";
@@ -33,7 +33,6 @@ const KotiyaButton = () => (
     <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white"><Image src="/img/kotiya-head.svg" alt="" width={38} height={38} /></span>
     <span className="grid"><b className="text-lg font-semibold">Plan my trip with Kotiya</b><small className="text-small">2 minutes · a few simple questions</small></span><Icon name="chev" />
   </Link>);
-const Lead = ({ children }: { children: React.ReactNode }) => <p className="mt-2 max-w-[62ch] text-lead text-mute">{children}</p>;
 
 /** Home (website/fresh-short.html; order and sizes from easy-plan, Dulan 2026-12-01). Key sections first. */
 export default async function Home() {
@@ -72,7 +71,7 @@ export default async function Home() {
         </p>
         <h3 className="mt-5 text-[19px] font-medium leading-tight tracking-[-0.015em] sm:text-[22px]">Most loved</h3>
         <p className="mt-1 text-[14.5px] text-mute">Five trips most first-time visitors look for. Change any of them.</p>
-        <div className="-mx-4 mt-3 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-4 pb-1.5 pt-0.5 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:p-0 lg:grid-cols-3">
+        <div className="-mx-4 mt-3 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-4 pb-1.5 pt-0.5 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-3 sm:overflow-visible sm:p-0 lg:grid-cols-3 xl:grid-cols-5">
           {loved.map((t) => <div key={t.slug} className="flex shrink-0 basis-[84%] snap-start sm:basis-auto [&>article]:w-full"><TripCard trip={t} /></div>)}
         </div>
         <h3 className="mt-7 text-[20px] font-medium leading-tight">Or find yours</h3>
@@ -100,7 +99,7 @@ export default async function Home() {
       <Sec id="how" white>
         <H2 center>How it works</H2>
         {/* Phones: a slim numbered timeline; from 600 px: boxes (mockup #how, Dulan 2026-11-28) */}
-        <ol className="relative mt-3.5 grid sm:mt-[50px] sm:grid-cols-2 sm:gap-3.5 min-[1100px]:grid-cols-4">
+        <ol className="relative mt-3.5 grid sm:mt-[50px] sm:grid-cols-2 sm:gap-3.5 lg:grid-cols-4">
           <span aria-hidden className="absolute bottom-[30px] left-[15px] top-[18px] w-0.5 rounded-sm bg-sand sm:hidden" />
           {[["Tell us what you like", "Five quick questions with Kotiya, about two minutes. No sign-up."], ["See your trip and price", "A day-by-day route on a real map, with every cost shown. Change anything; the price follows."], ["Book when you love it", "A 30% deposit, the rest on arrival. Then change any day, even on the road."], ["Met at the airport", "Your driver-guide waits at arrivals and stays with you all trip. Real people from our crew answer WhatsApp within an hour, 7am–10pm. 24/7 once your trip starts."]].map(([t, d], i) => (
             <li key={t} className="relative grid grid-cols-[32px_minmax(0,1fr)] gap-x-3.5 gap-y-px py-[7px] sm:grid-cols-1 sm:content-start sm:gap-2 sm:rounded-[26px] sm:bg-page sm:p-[26px]">
@@ -185,12 +184,13 @@ export default async function Home() {
         { kind: "Your whole trip", title: "Make any round trip a 4×4 trip", meta: "Every day, added to your trip price", price: <><small className="text-[14px] font-normal tracking-normal text-[#A9A99C]">from</small> {formatMoney(get(settings, "car.upgrade_4x4"))}</>, cta: "See it on a trip", href: `/trips/${lead?.slug ?? "the-classic"}` },
       ]} />
 
-      <Sec id="dollar"><H2>Where every dollar goes</H2><Lead>First Love, 7 nights. Change the group or the hotels and watch every line move. No hidden lines.</Lead><div className="mt-6"><DollarCalc settings={settings} /></div></Sec>
+      <Sec id="dollar"><DollarCalc settings={settings} trip={lead?.name ?? "First Love"} tripHref={`/trips/${lead?.slug ?? "the-classic"}`} /></Sec>
 
-      <Sec id="real" white>
-        <H2>Real trips</H2><Lead>Photos and clips from our guests and our crew.</Lead><div className="mt-6"><RealTrips /></div>
-        <h3 className="mt-12 text-[26px] font-medium">Guest reviews</h3>
-        <p className="mt-1 rounded-[20px] bg-page p-5">Only real reviews go here, each with its source (Google or TripAdvisor) and a link. We have none to show yet.</p>
+      <Sec id="real">
+        <h2 className="text-[30px] font-medium leading-[1.05] tracking-[-0.03em] sm:text-[clamp(30px,4.2vw,48px)]">Real trips</h2>
+        <p className="mt-2 text-[15px] text-mute sm:text-lead">Photos and clips from our guests and our crew. Tap any one to watch, then swipe for more.</p>
+        <RealTrips />
+        <FromTheRoad />
       </Sec>
     </main>
   );

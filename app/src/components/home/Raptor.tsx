@@ -39,11 +39,11 @@ export function Raptor({ ways }: { ways: Way[] }) {
           <p aria-hidden className="absolute bottom-3 left-3.5 right-[18px] z-[2] text-[17px] font-medium tracking-[-0.01em] sm:bottom-4 sm:left-[18px] sm:text-[19px] min-[900px]:hidden">{CH[now][0]}</p>
         </div>
         <ol aria-label="In this film" className="mt-10 hidden [grid-area:ch] min-[900px]:grid">
-          {CH.map(([t, s], i) => <li key={t}><button type="button" aria-current={i === now} onClick={() => seek(s)} className={`block w-full py-[3px] text-left text-[clamp(24px,2.4vw,34px)] font-medium leading-[1.18] tracking-[-0.025em] transition-colors hover:text-[#C9C9BC] ${i === now ? "text-[#F5F5EB]" : "text-[#8F8F84]"}`}>{t}</button></li>)}
+          {CH.map(([t, s], i) => <li key={t}><button type="button" aria-current={i === now} onClick={() => seek(s)} className={`block min-h-[44px] w-full py-[3px] text-left text-[clamp(24px,2.4vw,34px)] font-medium leading-[1.18] tracking-[-0.025em] transition-colors hover:text-[#C9C9BC] ${i === now ? "text-[#F5F5EB]" : "text-[#8F8F84]"}`}>{t}</button></li>)}
         </ol>
         <div className="mt-4 [grid-area:duo] sm:mt-[26px] min-[900px]:mt-11 min-[900px]:grid min-[900px]:grid-cols-2 min-[900px]:gap-x-8 min-[900px]:border-t min-[900px]:border-[rgba(245,245,235,.14)] min-[900px]:pt-6">
           <div role="tablist" aria-label="4×4 days" className="inline-grid grid-cols-2 rounded-full bg-[rgba(245,245,235,.08)] p-1 min-[900px]:hidden">
-            {(["adv", "com"] as const).map((k) => <button key={k} role="tab" type="button" aria-selected={mode === k} onClick={() => setMode(k)} className={`min-h-10 rounded-full px-[18px] text-[14.5px] font-medium sm:min-h-[44px] sm:px-[22px] sm:text-[15px] ${mode === k ? "bg-lime text-ink" : "text-[#C9C9BC]"}`}>{MODES[k][0]}</button>)}
+            {(["adv", "com"] as const).map((k) => <button key={k} role="tab" type="button" aria-selected={mode === k} onClick={() => setMode(k)} className={`min-h-[44px] rounded-full px-[18px] text-[14.5px] font-medium sm:min-h-[44px] sm:px-[22px] sm:text-[15px] ${mode === k ? "bg-lime text-ink" : "text-[#C9C9BC]"}`}>{MODES[k][0]}</button>)}
           </div>
           {(["adv", "com"] as const).map((k) => (
             <div key={k} className={`mt-0.5 min-[900px]:mt-0 min-[900px]:block ${mode === k ? "" : "hidden"}`}>
