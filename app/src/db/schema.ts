@@ -239,7 +239,8 @@ export const guests = pgTable("guests", {
 
 export const bookings = pgTable("bookings", {
   id: serial("id").primaryKey(),
-  ref: text("ref").notNull().unique(), // e.g. MFSL-T0427
+  ref: text("ref").notNull().unique(), // e.g. MFSL-T4K7QZ
+  accessToken: text("access_token"), // secret in the My booking link; the guest can also open it with the ref + their WhatsApp or email
   kind: bookingKindEnum("kind").notNull(),
   guestId: integer("guest_id").notNull().references(() => guests.id),
   tripSlug: text("trip_slug"),

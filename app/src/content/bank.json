@@ -1,0 +1,5 @@
+{
+  "sample": true,
+  "note": "Sample: the owner gives the real bank details before booking goes live.",
+  "rows": [["Bank", "Owner to give"], ["Account name", "MadeForSriLanka (owner to give)"], ["Account number", "Owner to give"], ["SWIFT code", "Owner to give"], ["Branch", "Owner to give"]]
+}
