@@ -1,0 +1,31 @@
+import "server-only";
+import { cache } from "react";
+import { asc } from "drizzle-orm";
+import * as t from "@/db/schema";
+import { getDb } from "./db";
+import { getCatalog } from "./catalog";
+import { maxShorter, type Day } from "@/lib/trips/days";
+import type { PlannerThing, PlannerTrip } from "@/lib/planner";
+
+export type PlannerData = Awaited<ReturnType<typeof getPlannerData>>;
+
+/** What Kotiya needs, sent to the browser once: every ready trip (nights, how much shorter it can be, tickets and extras), things to do, prices. */
+export const getPlannerData = cache(async () => {
+  const db = await getDb();
+  const [tripRows, routes, days, exps, catalog] = await Promise.all([db.select().from(t.trips), db.select().from(t.tripRoutes),
+    db.select().from(t.tripDays).orderBy(asc(t.tripDays.position)), db.select().from(t.experiences).orderBy(asc(t.experiences.position)), getCatalog()]);
+  const order = ["main", "w", "s"];
+  const trips: Record<string, PlannerTrip & { image: string | null; plainLine: string | null; from: number }> = {};
+  for (const tr of tripRows) {
+    if (tr.redirectTo || tr.isHidden) continue;
+    const variant = routes.filter((r) => r.tripSlug === tr.slug).sort((a, b) => order.indexOf(a.variant) - order.indexOf(b.variant))[0]?.variant ?? "main";
+    const D: Day[] = days.filter((d) => d.tripSlug === tr.slug && d.variant === variant).map((d) => ({ dayLabel: d.dayLabel, placeText: d.placeText, title: d.title, effort: d.effort, included: d.included, addOns: d.addOns }));
+    trips[tr.slug] = { slug: tr.slug, name: tr.name, nights: tr.nights, maxShort: maxShorter(D), stops: tr.startStops.join(" · "),
+      included: D.flatMap((d) => d.included), adds: D.flatMap((d) => d.addOns), hard: D.filter((d) => d.effort === "Hard").map((d) => d.title),
+      treatment: tr.treatmentLabel ? { label: tr.treatmentLabel, perPersonUsd: tr.treatmentPerPersonUsd ?? 0 } : null,
+      image: tr.image, plainLine: tr.plainLine, from: catalog.trips.find((x) => x.slug === tr.slug)?.from.Simple ?? 0 };
+  }
+  const things: Record<string, PlannerThing> = Object.fromEntries(exps.map((x) => [x.id, { id: x.id, name: x.name, kids: x.goodWithKids, effort: x.effort,
+    feelings: x.feelings, months: x.months, offNote: x.offNote, image: x.image, timeText: x.timeText }]));
+  return { trips, things, settings: catalog.settings, prices: catalog.experiences };
+});

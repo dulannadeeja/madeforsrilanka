@@ -19,6 +19,7 @@ Next.js (App Router) + TypeScript + Tailwind CSS. Live at https://www.madeforsri
 - **trip/** The trip page: `usePlan` (one plan → days, stays and the price from the price engine), DayList, WhereYouStay, MakeItYours, StopSheet, FullMap, PhoneDetails. Day text → places, nights and shorter trips: `src/lib/trips/days.ts`, checked against the mockup (`golden.test-data.json`).
 - **things/** Things to do, places and areas: ThingCard (save heart, kept in this browser), ThingsBrowser (rows, filters, map), DayTripBox, PlaceTiles. Data: `src/lib/data/things.ts`. **ui/PinMap** shows one price pin per place.
 - **hire/HirePlanner** car + driver-guide by the day (price: `priceHire`); **crew/FleetCards** driver-guide and car cards. "Ask for guide …" is kept in this browser (`mfsl-guide-wish`) for booking to read. Data: `src/lib/data/fleet.ts`.
+- **planner/** Kotiya (`/plan`): one question at a time, then one ready trip with the price. Logic in `src/lib/planner.ts`, checked against the mockup (`planner.test-data.json`); answers kept in this browser (`mfsl-kotiya`, `useKotiya`), with a "Continue planning" corner button. "See my full trip" opens `/trips/<trip>?adults=…&ages=…&level=…&nd=…&hm=…&mob=…&ayx=…&adds=…` (read by `usePlan`).
 - See them all at `/components` (not indexed, not linked).
 - **The map** uses maplibre-gl 6.20 (5.x had a critical advisory), with `public/map/` (our Sri Lanka map data + fonts). Its worker file is copied to `public/` on every install (`postinstall`); it is git-ignored and not linted.
 
