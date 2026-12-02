@@ -14,7 +14,7 @@ import { Icon } from "@/components/ui/Icon";
 export function TripCard({ trip, level = "Simple", month, monthFit, monthNote }: { trip: TripSummary; level?: HotelLevel; month?: number | null; monthFit?: { fit: Fit; note: string }; monthNote?: string }) {
   const fitColor: Record<Fit, string> = { great: "bg-lime/60", ok: "bg-[#F6E7C1]", bad: "bg-[#F3D9CF]" };
   return (
-    <article className="flex min-w-0 flex-col overflow-hidden rounded-[24px] bg-card shadow-[0_0_0_1px_var(--color-line)]">
+    <article className={`flex min-w-0 flex-col overflow-hidden rounded-[24px] ${trip.isPick ? "bg-[color-mix(in_srgb,var(--color-lime)_22%,#fff)] shadow-[inset_0_0_0_2px_var(--color-lime)]" : "bg-card shadow-[0_0_0_1px_var(--color-line)]"}`}>
       <div className="relative h-[170px] md:h-[210px]">
         {trip.image && <Image src={`/img/${trip.image}.jpg`} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />}
         <span className="absolute left-3 top-3 rounded-full bg-card px-3 py-1 text-small font-semibold tabular-nums">{trip.nights} nights</span>

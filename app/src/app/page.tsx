@@ -58,13 +58,20 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 2 Most loved trips */}
+      {/* 2 Most loved trips (mockup favRow: a swipe row on phones, a grid from 600 px) */}
       <Sec id="trips" white>
-        <H2>Ready trips</H2>
-        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-small"><span>Airport pickup</span><span>Same driver-guide all trip</span><span>Move dates once, free</span><span>Book here: free village cooking lunch</span></p>
-        <h3 className="mt-8 text-[26px] font-medium">Most loved</h3><p className="text-mute">Five trips most first-time visitors look for. Change any of them.</p>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{loved.map((t) => <TripCard key={t.slug} trip={t} />)}</div>
-        <div className="mt-6 text-center"><ButtonLink href="/trips" variant="ink" large chevron>See all ready trips</ButtonLink></div>
+        <H2 center>Ready trips</H2>
+        <p className="mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[14px] text-mute">
+          {([["car", "Airport pickup"], ["user", "Same driver-guide all trip"], ["undo", "Move dates once, free"], ["tick", "Book here: free village cooking lunch"]] as const).map(([ic, t], i) => (
+            <span key={t} className="inline-flex items-center gap-1">{i > 0 && <i className="mr-1.5 size-1 rounded-full bg-sand" aria-hidden />}<Icon name={ic} size={14} />{t}</span>))}
+        </p>
+        <h3 className="mt-5 text-[19px] font-medium leading-tight tracking-[-0.015em] sm:text-[22px]">Most loved</h3>
+        <p className="mt-1 text-[14.5px] text-mute">Five trips most first-time visitors look for. Change any of them.</p>
+        <div className="-mx-4 mt-3 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-4 pb-1.5 pt-0.5 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:p-0 lg:grid-cols-3">
+          {loved.map((t) => <div key={t.slug} className="flex shrink-0 basis-[84%] snap-start sm:basis-auto [&>article]:w-full"><TripCard trip={t} /></div>)}
+        </div>
+        <h3 className="mt-7 text-[20px] font-medium leading-tight">Or find yours</h3>
+        <div className="mt-4 text-center"><ButtonLink href="/trips" variant="ink" large chevron>See all ready trips</ButtonLink></div>
       </Sec>
 
       {/* 3 Who's coming */}

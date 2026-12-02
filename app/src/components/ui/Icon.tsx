@@ -11,6 +11,8 @@ const P: Record<string, string> = {
   menu: "M4 8h16M4 16h16",
   plus: "M12 5v14M5 12h14",
   minus: "M5 12h14",
+  user: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1.5-4 4.5-6 8-6s6.5 2 8 6",
+  undo: "M9 14L4 9l5-5M4 9h11a5 5 0 010 10h-3",
 };
 export type IconName = keyof typeof P;
 export function Icon({ name, size = 18, label, className }: { name: IconName; size?: number; label?: string; className?: string }) {
