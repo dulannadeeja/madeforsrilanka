@@ -6,6 +6,7 @@ import { formatMoney } from "@/lib/pricing/currency";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { TripCard } from "@/components/trips/TripCard";
+import { CompareBar } from "@/components/trips/Compare";
 import { HeroVideo } from "@/components/home/HeroVideo";
 import { WhoComing } from "@/components/home/WhoComing";
 import { CompareDay } from "@/components/home/CompareDay";
@@ -192,6 +193,7 @@ export default async function Home() {
         <RealTrips />
         <FromTheRoad />
       </Sec>
+      <CompareBar />
     </main>
   );
 }

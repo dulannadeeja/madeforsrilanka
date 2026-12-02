@@ -6,6 +6,7 @@ import { formatMoney } from "@/lib/pricing/currency";
 import { FIT_WORD, MONTHS, type Fit } from "@/lib/seasons";
 import { cx } from "@/components/ui/cx";
 import { Icon } from "@/components/ui/Icon";
+import { CompareButton } from "./Compare";
 
 /**
  * Trip card (easy-plan, Dulan 2026-12-01): photo with nights, feeling name, "N nights · N+1 days · plain line",
@@ -14,30 +15,34 @@ import { Icon } from "@/components/ui/Icon";
 export function TripCard({ trip, level = "Simple", month, monthFit, monthNote }: { trip: TripSummary; level?: HotelLevel; month?: number | null; monthFit?: { fit: Fit; note: string }; monthNote?: string }) {
   const fitColor: Record<Fit, string> = { great: "bg-lime/60", ok: "bg-[#F6E7C1]", bad: "bg-[#F3D9CF]" };
   return (
-    <article className={`flex min-w-0 flex-col overflow-hidden rounded-[24px] ${trip.isPick ? "bg-[color-mix(in_srgb,var(--color-lime)_22%,#fff)] shadow-[inset_0_0_0_2px_var(--color-lime)]" : "bg-card shadow-[0_0_0_1px_var(--color-line)]"}`}>
-      <div className="relative h-[170px] md:h-[210px]">
+    <article className={`flex min-w-0 flex-col rounded-[26px] p-2 ${trip.isPick ? "bg-[color-mix(in_srgb,var(--color-lime)_22%,#fff)] shadow-[inset_0_0_0_2px_var(--color-lime)]" : "bg-page"}`}>
+      <div className="relative h-[170px] overflow-hidden rounded-[20px] sm:h-auto sm:aspect-[4/3]">
         {trip.image && <Image src={`/img/${trip.image}.jpg`} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />}
-        <span className="absolute left-3 top-3 rounded-full bg-card px-3 py-1 text-small font-semibold tabular-nums">{trip.nights} nights</span>
-        {trip.isPick && <span className="absolute bottom-3 left-3 rounded-full bg-lime px-3 py-1 text-small font-semibold">Our pick for a first visit</span>}
+        <span className="absolute left-2.5 top-2.5 rounded-full bg-card px-3 py-1 text-[14px] font-semibold tabular-nums">{trip.nights} nights</span>
+        {trip.isPick && <span className="absolute right-2.5 top-2.5 rounded-full bg-lime px-[11px] py-[5px] text-[14px] font-semibold">Our pick for a first visit</span>}
+        <span className="absolute bottom-2.5 right-3"><CompareButton trip={trip} /></span>
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <h3 className="text-[22px] font-medium leading-tight tracking-tight">{trip.name}</h3>
-        <p className="text-base text-mute">{trip.nights} nights · {trip.nights + 1} days{trip.plainLine ? ` · ${trip.plainLine}` : ""}</p>
-        {trip.pickThisIf && <p className="text-base"><b className="font-semibold">Pick this if</b> {trip.pickThisIf}</p>}
+      <div className="flex flex-1 flex-col gap-1.5 px-3 pb-2.5 pt-4">
+        <h3 className="text-[21px] font-medium leading-tight tracking-[-0.02em] sm:text-[24px]">{trip.name}</h3>
+        <p className="text-[14px] font-medium text-mute">{trip.nights} nights · {trip.nights + 1} days{trip.plainLine ? ` · ${trip.plainLine}` : ""}</p>
+        {trip.pickThisIf && <p className="text-[14.5px] leading-[1.4]"><b className="font-semibold">Pick this if</b> {trip.pickThisIf}</p>}
+        {trip.startStops.length > 0 && <p className="text-[14px] leading-[1.4] text-mute"><span className="mr-1 text-[14px] font-semibold text-forest">Starts with</span>{trip.startStops.join(" · ")}</p>}
         {month != null && monthFit ? (
           <p className={cx("rounded-2xl px-3 py-2 text-small", fitColor[monthFit.fit])}>
             <b className="font-semibold">{FIT_WORD[monthFit.fit]} {MONTHS[month]}</b>
             {monthFit.note && <span className="block">{monthFit.note}</span>}
             {monthNote && <span className="block">{monthNote}</span>}
           </p>
-        ) : trip.bestMonthsText ? <p className="text-small font-semibold text-forest">Best: {trip.bestMonthsText}</p> : null}
-        <div className="mt-auto border-t border-line pt-3">
+        ) : trip.bestMonthsText ? <p className="mt-1.5 text-[14px] font-semibold text-forest">Best: {trip.bestMonthsText}</p> : null}
+      </div>
+        <div className="mx-3 mt-auto border-t border-line pb-2 pt-3.5">
           <p className="tabular-nums"><span className="text-small text-mute">From </span><b className="text-[22px] font-medium">{formatMoney(trip.from[level])}</b><span className="text-small text-mute"> per person</span></p>
           <p className="text-small text-mute tabular-nums">{formatMoney(trip.totalFor2[level])} for 2 · {level} hotels</p>
-          <p className="text-small font-semibold tabular-nums">or without hotels: from {formatMoney(trip.from.own)} per person</p>
+          <p className="text-small text-mute tabular-nums">or without hotels: from {formatMoney(trip.from.own)} per person</p>
         </div>
-        <Link href={`/trips/${trip.slug}`} className="mt-1 inline-flex min-h-[54px] w-full items-center justify-center gap-1.5 rounded-full bg-lime text-[17px] font-medium">See this trip <Icon name="chev" size={16} /></Link>
-      </div>
+        <div className="mt-2.5 grid grid-cols-2 gap-2 px-1 pb-1 min-[900px]:grid-cols-1">
+          <Link href={`/trips/${trip.slug}`} className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-lime px-2.5 text-center text-[14.5px] font-medium sm:min-h-[46px] sm:text-[17px]">See this trip <Icon name="chev" size={16} /></Link>
+        </div>
     </article>
   );
 }
