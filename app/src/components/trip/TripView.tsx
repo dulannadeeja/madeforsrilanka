@@ -97,8 +97,8 @@ export function TripView({ t }: { t: TripDetail }) {
       </div>
 
       {t.similar.length > 0 && <section className="mx-auto max-w-[1280px] px-4 pb-32 lg:pb-20 print:hidden">
-        <h2 className="text-[30px] font-medium tracking-tight">Similar trips</h2>
-        <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{t.similar.map((x) => <TripCard key={x.slug} trip={x} />)}</div>
+        <h2 className="text-[22px] font-medium tracking-tight sm:text-[30px]">Similar trips</h2>
+        <div className="-mx-4 mt-3 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-4 pb-1.5 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:p-0 lg:grid-cols-3">{t.similar.map((x) => <div key={x.slug} className="flex shrink-0 basis-[84%] snap-start sm:basis-auto [&>article]:w-full"><TripCard trip={x} /></div>)}</div>
       </section>}
 
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-line bg-card px-4 pb-[calc(10px+env(safe-area-inset-bottom,0px))] pt-2.5 lg:hidden print:hidden">

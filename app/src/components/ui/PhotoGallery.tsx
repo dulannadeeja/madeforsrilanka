@@ -16,11 +16,12 @@ export function PhotoGallery({ photos, label = "Sample photos" }: { photos: { sr
   }, [open, step]);
   return (
     <div className="relative">
-      <div className="flex snap-x snap-mandatory gap-1.5 overflow-x-auto rounded-[20px] [scrollbar-width:none]"
+      {/* Phones: swipe, with the next photo peeking. Computers: one big photo and four small ones (mockup), when there are 5+. */}
+      <div className={`flex snap-x snap-mandatory gap-1.5 overflow-x-auto rounded-[20px] [scrollbar-width:none] ${photos.length >= 5 ? "md:grid md:h-[340px] md:grid-cols-4 md:grid-rows-2 md:overflow-hidden" : ""}`}
         onScroll={(e) => { const el = e.currentTarget; setI(Math.min(photos.length - 1, Math.round(el.scrollLeft / (el.firstElementChild as HTMLElement).offsetWidth))); }}>
         {photos.map((p, n) => (
           <button key={p.src + n} type="button" onClick={() => setOpen(n)} aria-label={`See photo ${n + 1} of ${photos.length}`}
-            className="relative h-[300px] w-full shrink-0 snap-start cursor-zoom-in md:h-[340px] md:w-[calc(50%-3px)]">
+            className={`relative h-[200px] w-[86%] shrink-0 snap-start cursor-zoom-in sm:h-[300px] sm:w-full md:h-[340px] md:w-[calc(50%-3px)] ${photos.length >= 5 ? `md:h-auto md:w-auto ${n === 0 ? "md:col-span-2 md:row-span-2" : n > 4 ? "md:hidden" : ""}` : ""}`}>
             <Image src={p.src} alt={p.alt ?? ""} fill sizes="(min-width: 768px) 50vw, 100vw" className="rounded-[20px] object-cover" priority={n === 0} />
           </button>
         ))}

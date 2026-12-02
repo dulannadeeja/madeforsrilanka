@@ -29,10 +29,10 @@ export function PhoneDetails() {
   return (
     <section id="tdet" className="scroll-mt-40 sm:hidden">
       <h2 className="text-[24px] font-medium tracking-tight">Details</h2>
-      <ul className="mt-2 rounded-[24px] bg-card px-5">
-        {DET.map(([k, l]) => <li key={k} className="border-b border-line last:border-0"><button type="button" onClick={() => show(k)} className="flex min-h-14 w-full items-center justify-between font-semibold">{l}<Icon name="chev" /></button></li>)}
+      <ul className="mt-2 border-t border-line">
+        {DET.map(([k, l]) => <li key={k} className="border-b border-line"><button type="button" onClick={() => show(k)} className="flex min-h-[52px] w-full items-center justify-between text-[15px] font-semibold">{l}<Icon name="chev" /></button></li>)}
       </ul>
-      <button type="button" onClick={() => show("inc")} className="mt-3 min-h-[54px] w-full rounded-full text-[17px] font-medium shadow-[inset_0_0_0_1.5px_var(--color-ink)]">See all details</button>
+      <button type="button" onClick={() => show("inc")} className="mt-3 min-h-[46px] w-full rounded-full text-[16px] font-medium shadow-[inset_0_0_0_1.5px_var(--color-ink)]">See all details</button>
       <Sheet open={!!open} onClose={() => setOpen(null)} title={t.name}>
         <div className="grid gap-6">{DET.map(([k, l]) => <section key={k} id={"dx-" + k} className="scroll-mt-4"><h3 className="mb-2 text-lg font-semibold">{l}</h3>{body[k]}</section>)}</div>
       </Sheet>
