@@ -42,10 +42,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         {a.tip && <div className="flex gap-3 self-start rounded-[20px] bg-lime p-4"><Image src="/img/kotiya-head.svg" alt="" width={40} height={40} /><p><b className="block">Kotiya&apos;s tip</b>{a.tip}</p></div>}
         <PinMap pins={pinsOf(L)} ariaLabel={`Map of things to do in ${a.name}`} className="h-[320px] overflow-hidden rounded-[24px] bg-[#EEF1E6]" />
       </div>
-      <ThingRow title={<><span className="grid size-10 place-items-center rounded-full bg-lime"><Image src="/img/kotiya-head.svg" alt="" width={32} height={32} /></span>Kotiya&apos;s picks here</>} list={picks} pick />
-      <h2 className="mt-12 text-[30px] font-medium tracking-tight">All {L.length} in {a.name}</h2>
-      <div className="mt-3 grid gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">{L.map((x) => <ThingCard key={x.id} x={x} />)}</div>
-      {T.length > 0 && <><h2 className="mt-12 text-[26px] font-medium tracking-tight">Stay here on these trips</h2>
+      <ThingRow title={<><span className="grid size-[30px] place-items-center rounded-full bg-lime sm:size-10"><Image src="/img/kotiya-head.svg" alt="" width={32} height={32} className="size-6 sm:size-8" /></span>Kotiya&apos;s picks here</>} list={picks} pick />
+      <h2 className="mt-10 text-[20px] font-medium leading-tight tracking-[-0.02em] sm:text-[24px]">All {L.length} in {a.name}</h2>
+      <div className="mt-3 grid grid-cols-2 gap-x-2.5 gap-y-[18px] sm:grid-cols-3 sm:gap-x-3.5 sm:gap-y-[22px] lg:grid-cols-4">{L.map((x) => <ThingCard key={x.id} x={x} />)}</div>
+      {T.length > 0 && <><h2 className="mb-2.5 mt-[34px] text-[19px] font-medium leading-tight tracking-[-0.015em] sm:text-[22px]">Stay here on these trips</h2>
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{T.map(({ trip: t }) => <Link key={t.slug} href={`/trips/${t.slug}`} className="grid rounded-[16px] bg-card p-4"><b className="font-semibold">{t.name}</b><span className="text-small text-mute">{t.nights} nights · from {formatMoney(t.totalFor2.Simple)} for 2</span></Link>)}</div></>}
       <p className="mt-6 text-small text-mute">Best months are a guide.</p>
     </div>
