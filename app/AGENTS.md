@@ -18,6 +18,7 @@ Next.js (App Router) + TypeScript + Tailwind CSS. The plan and its steps are in 
 - **site/** SiteHeader (the locked navigation from DESIGN.md), SiteFooter + the "Prefer to talk?" strip, TalkButton ("Talk to us" pill and sheet).
 - **trip/** The trip page: `usePlan` (one plan → days, stays and the price from the price engine), DayList, WhereYouStay, MakeItYours, StopSheet, FullMap, PhoneDetails. Day text → places, nights and shorter trips: `src/lib/trips/days.ts`, checked against the mockup (`golden.test-data.json`).
 - **things/** Things to do, places and areas: ThingCard (save heart, kept in this browser), ThingsBrowser (rows, filters, map), DayTripBox, PlaceTiles. Data: `src/lib/data/things.ts`. **ui/PinMap** shows one price pin per place.
+- **hire/HirePlanner** car + driver-guide by the day (price: `priceHire`); **crew/FleetCards** driver-guide and car cards. "Ask for guide …" is kept in this browser (`mfsl-guide-wish`) for booking to read. Data: `src/lib/data/fleet.ts`.
 - See them all at `/components` (not indexed, not linked).
 - **The map** uses maplibre-gl 6.20 (5.x had a critical advisory), with `public/map/` (our Sri Lanka map data + fonts). Its worker file is copied to `public/` on every install (`postinstall`); it is git-ignored and not linted.
 

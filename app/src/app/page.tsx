@@ -13,6 +13,8 @@ import { DollarCalc } from "@/components/home/DollarCalc";
 import { DreamBoard } from "@/components/home/DreamBoard";
 import { RealTrips } from "@/components/home/RealTrips";
 import homeData from "@/content/home-data.json";
+import { getFleet } from "@/lib/data/fleet";
+import { GuideCard, CarCard } from "@/components/crew/FleetCards";
 
 export const revalidate = 300;
 export const metadata: Metadata = { title: "MadeForSriLanka · Private Sri Lanka tours with a driver-guide" };
@@ -26,6 +28,7 @@ const Lead = ({ children }: { children: React.ReactNode }) => <p className="mt-2
 /** Home (website/fresh-short.html; order and sizes from easy-plan, Dulan 2026-12-01). Key sections first. */
 export default async function Home() {
   const { trips, groups, settings } = await getCatalog();
+  const { guides, cars } = await getFleet();
   const by = Object.fromEntries(trips.map((t) => [t.slug, t]));
   const loved = (groups.find((g) => g.isMostLoved)?.tripSlugs ?? []).map((s) => by[s]).filter(Boolean);
   const lead = by["the-classic"];
@@ -99,6 +102,9 @@ export default async function Home() {
           ))}
         </div>
         <h3 className="mt-12 text-[26px] font-medium">Meet your driver-guides and cars</h3><p className="text-mute">Real people, comfortable cars. Sample cards until real photos arrive.</p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">{guides.map((g) => <GuideCard key={g.id} g={g} small />)}</div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">{cars.filter((c) => !c.onRequest).slice(0, 3).map((c) => <CarCard key={c.id} c={c} small />)}</div>
+        <p className="mt-4 font-semibold">Your own route? Hire a car and driver-guide by the day.</p>
         <div className="mt-4 flex flex-wrap gap-3"><ButtonLink href="/crew" variant="outline" chevron>Meet our crew</ButtonLink><ButtonLink href="/car-hire" chevron>Hire a car and driver-guide by the day</ButtonLink></div>
       </Sec>
 
