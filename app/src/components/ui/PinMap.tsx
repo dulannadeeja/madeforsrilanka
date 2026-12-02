@@ -26,8 +26,13 @@ export function PinMap({ pins, className, ariaLabel }: { pins: Pin[]; className?
       marks.current.forEach((m) => m.remove());
       marks.current = pins.map((p) => {
         const a = document.createElement("a");
-        a.href = p.href; a.textContent = p.label; a.setAttribute("aria-label", `${p.name}, ${p.label}`);
-        a.className = "inline-flex min-h-[44px] items-center rounded-full bg-card px-3 text-small font-semibold tabular-nums text-ink shadow-[0_2px_8px_rgba(20,20,15,.25),inset_0_0_0_1.5px_var(--color-ink)]";
+        a.href = p.href; a.setAttribute("aria-label", `${p.name}, ${p.label}`);
+        // mockup .xpin: a dark price pill with a little point, lime on hover; the link stays 44 px tall to tap
+        a.className = "group grid min-h-[44px] min-w-[44px] place-items-center";
+        const pill = document.createElement("span");
+        pill.textContent = p.label;
+        pill.className = "relative whitespace-nowrap rounded-full bg-ink px-[9px] py-[5px] text-[14px] font-semibold tabular-nums text-white shadow-[0_4px_12px_rgba(0,0,0,.25)] transition-transform after:absolute after:-bottom-[5px] after:left-1/2 after:size-[9px] after:-translate-x-1/2 after:rotate-45 after:rounded-[1px] after:bg-ink group-hover:scale-[1.08] group-hover:bg-lime group-hover:text-ink group-hover:after:bg-lime group-focus-visible:bg-lime group-focus-visible:text-ink";
+        a.appendChild(pill);
         a.addEventListener("click", (e) => { e.preventDefault(); router.push(p.href); });
         return new ml.Marker({ element: a }).setLngLat([p.lng, p.lat]).addTo(map.current!);
       });

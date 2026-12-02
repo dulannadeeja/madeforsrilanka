@@ -32,24 +32,24 @@ export function ThingsBrowser({ things, children }: { things: Thing[]; children?
   const picks = [...things].sort((a, b) => Number(b.isDayTrip) - Number(a.isDayTrip)).slice(0, 3);
   return (
     <>
-      <ThingRow title={<><span className="grid size-10 place-items-center rounded-full bg-lime"><Image src="/img/kotiya-head.svg" alt="" width={32} height={32} /></span>Kotiya&apos;s picks</>} list={picks} pick />
+      <ThingRow title={<><span className="grid size-[30px] place-items-center rounded-full bg-lime sm:size-10"><Image src="/img/kotiya-head.svg" alt="" width={32} height={32} className="size-6 sm:size-8" /></span>Kotiya&apos;s picks</>} list={picks} pick />
       {children}
       <ThingRow title="Wildlife" list={things.filter((x) => x.feelings.includes("wild"))} onAll={() => seeAll({ feel: "wild" })} />
       <ThingRow title="With kids" list={things.filter((x) => x.kids && x.effort !== "Hard")} onAll={() => seeAll({ kids: true })} />
       <ThingRow title="Easy and slow" list={things.filter((x) => x.effort === "Easy" && x.older)} onAll={() => seeAll({ easy: true })} />
 
-      <section id="all" className="mt-12 scroll-mt-28">
+      <section id="all" className="mt-10 scroll-mt-28">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 className="text-[30px] font-medium tracking-tight">All {things.length} things to do</h2>
+          <h2 className="text-[20px] font-medium leading-tight tracking-[-0.02em] sm:text-[24px]">All {things.length} things to do</h2>
           <div className="flex gap-2"><Button variant="outline" onClick={() => setSheet(true)}>Filters{active.length ? ` (${active.length})` : ""}</Button>
             <Button variant={map ? "ink" : "outline"} aria-pressed={map} onClick={() => setMap(!map)}>{map ? "List" : "Map"}</Button></div>
         </div>
         {active.length > 0 && <div className="mt-3 flex flex-wrap items-center gap-2">
           {active.map(([k, l]) => <button key={k} type="button" onClick={() => setF({ ...f, [k]: NONE[k] })} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-tint px-4">{l} <span aria-hidden>×</span><span className="sr-only">remove</span></button>)}
           <button type="button" onClick={() => setF(NONE)} className="inline-flex min-h-[44px] items-center px-2 underline">Clear all</button></div>}
-        <p className="mt-3 text-mute tabular-nums" aria-live="polite">{L.length} {L.length === 1 ? "thing" : "things"}</p>
+        <p className="mt-2.5 text-[14px] text-mute tabular-nums" aria-live="polite">{L.length} {L.length === 1 ? "thing" : "things"}</p>
         {map ? <div className="mt-3"><PinMap pins={pinsOf(L)} ariaLabel="Map of the things to do" className="h-[460px] overflow-hidden rounded-[24px] bg-[#EEF1E6]" /></div>
-          : L.length ? <div className="mt-3 grid gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">{L.map((x) => <ThingCard key={x.id} x={x} />)}</div>
+          : L.length ? <div className="mt-3 grid grid-cols-2 gap-x-2.5 gap-y-[18px] sm:grid-cols-3 sm:gap-x-3.5 sm:gap-y-[22px] lg:grid-cols-4">{L.map((x) => <ThingCard key={x.id} x={x} />)}</div>
           : <p className="mt-3 rounded-[20px] bg-card p-5">Nothing matches. Try fewer filters.</p>}
       </section>
 

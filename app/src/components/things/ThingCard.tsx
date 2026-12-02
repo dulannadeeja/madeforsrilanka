@@ -12,19 +12,21 @@ export const priceText = (x: Thing) => `${x.options.length > 1 ? "From " : ""}${
 /** A thing-to-do card: photo, badge, name, place and time, price for 1–2, and a heart to save it. */
 export function ThingCard({ x, pick, className = "" }: { x: Thing; pick?: boolean; className?: string }) {
   const { has, toggle } = useSavedList(SAVED_KEY), on = has(x.id), b = badgeOf(x, pick);
+  const from = x.options.length > 1;
   return (
     <article className={`relative ${className}`}>
-      <Link href={`/things-to-do/${x.id}`} className="grid gap-1">
-        <span className="relative block aspect-[4/3] overflow-hidden rounded-[20px] bg-tint">
-          {x.image && <Image src={`/img/${x.image}.jpg`} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 40vw, 80vw" className="object-cover" />}
-          {b && <span className={`absolute left-2.5 top-2.5 rounded-full px-2.5 py-1 text-small font-semibold ${pick ? "bg-lime" : "bg-card"}`}>{b}</span>}
+      {/* mockup .yc: tall photo (4:5), badge, heart, name, place · time, price */}
+      <Link href={`/things-to-do/${x.id}`} className="grid gap-[3px]">
+        <span className="relative mb-1.5 block aspect-[4/5] overflow-hidden rounded-[16px] bg-[#26261F] sm:rounded-[20px]">
+          {x.image && <Image src={`/img/${x.image}.jpg`} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw" className="object-cover transition-transform duration-500 hover:scale-[1.04]" />}
+          {b && <span className={`absolute left-2 top-2 rounded-full px-2 py-[3px] text-[14px] font-semibold text-ink sm:left-2.5 sm:top-2.5 sm:px-2.5 sm:py-1 ${pick ? "bg-lime" : "bg-white"}`}>{b}</span>}
         </span>
-        <b className="mt-1 text-[17px] font-semibold leading-snug">{x.name}</b>
-        <span className="text-small text-mute">{x.placeLabel}{x.timeText ? ` · ${x.timeText}` : ""}</span>
-        <span className="tabular-nums">{priceText(x)}</span>
+        <b className="text-[14.5px] font-medium leading-[1.3] sm:text-[16px]">{x.name}</b>
+        <span className="text-[14px] text-mute">{x.placeLabel}{x.timeText ? ` · ${x.timeText}` : ""}</span>
+        <span className="text-[14px] text-mute tabular-nums">{from ? "From " : ""}<b className="font-semibold text-ink">{formatMoney(x.fromPriceUsd)}</b> for 1–2</span>
       </Link>
       <button type="button" aria-pressed={on} aria-label={`${on ? "Remove from saved" : "Save"}: ${x.name}`} onClick={() => toggle(x.id)}
-        className="absolute right-2 top-2 grid size-11 place-items-center rounded-full bg-card/90 text-xl">{on ? "♥" : "♡"}</button>
+        className={`absolute right-1.5 top-1.5 grid size-11 place-items-center rounded-full text-[17px] leading-none backdrop-blur-md sm:right-2 sm:top-2 sm:text-[19px] ${on ? "bg-white text-[#E0463B]" : "bg-[rgba(20,20,15,.45)] text-white"}`}>{on ? "♥" : "♡"}</button>
     </article>
   );
 }
@@ -33,11 +35,11 @@ export function ThingCard({ x, pick, className = "" }: { x: Thing; pick?: boolea
 export function ThingRow({ title, list, onAll, pick }: { title: React.ReactNode; list: Thing[]; onAll?: () => void; pick?: boolean }) {
   if (!list.length) return null;
   return (
-    <section className="mt-10">
-      <div className="flex items-end justify-between gap-3"><h2 className="flex items-center gap-2 text-[26px] font-medium tracking-tight">{title}</h2>
-        {onAll && <button type="button" onClick={onAll} className="inline-flex min-h-[44px] items-center font-medium underline underline-offset-4">See all</button>}</div>
-      <div className="mt-3 flex snap-x gap-4 overflow-x-auto pb-2 [scrollbar-width:none]">
-        {list.map((x) => <ThingCard key={x.id} x={x} pick={pick} className="w-[260px] shrink-0 snap-start" />)}
+    <section className="mt-6 sm:mt-[30px]">
+      <div className="flex items-baseline justify-between gap-3"><h2 className="flex items-center gap-2.5 text-[19px] font-medium leading-tight tracking-[-0.015em] sm:text-[22px]">{title}</h2>
+        {onAll && <button type="button" onClick={onAll} className="inline-flex min-h-[44px] items-center text-[15px] font-medium underline underline-offset-4">See all</button>}</div>
+      <div className="-mx-4 mt-3 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-4 pb-1.5 pt-0.5 [scrollbar-width:none] sm:gap-3.5">
+        {list.map((x) => <ThingCard key={x.id} x={x} pick={pick} className="shrink-0 basis-[46%] snap-start sm:basis-[min(260px,62%)]" />)}
       </div>
     </section>
   );
