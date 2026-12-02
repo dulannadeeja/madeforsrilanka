@@ -6,11 +6,13 @@ import * as schema from "@/db/schema";
  * Without it (local work, CI builds, tests): an in-memory PostgreSQL (PGlite), created and loaded with the samples once.
  */
 type AnyDb = ReturnType<typeof import("drizzle-orm/postgres-js").drizzle<typeof schema>>;
-let dbPromise: Promise<AnyDb> | null = null;
+// One database per server process. Kept on globalThis because Next.js can load this file more than once
+// (pages and API routes); with the in-memory test database that would mean two different databases.
+const g = globalThis as unknown as { mfslDb?: Promise<AnyDb> };
 
 export function getDb(): Promise<AnyDb> {
-  if (dbPromise) return dbPromise;
-  dbPromise = (async () => {
+  if (g.mfslDb) return g.mfslDb;
+  g.mfslDb = (async () => {
     const url = process.env.DATABASE_URL;
     if (url) {
       const { drizzle } = await import("drizzle-orm/postgres-js");
@@ -26,5 +28,5 @@ export function getDb(): Promise<AnyDb> {
     await seed(db);
     return db as unknown as AnyDb;
   })();
-  return dbPromise;
+  return g.mfslDb;
 }

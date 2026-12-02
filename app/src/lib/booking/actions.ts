@@ -9,6 +9,7 @@ import { checkOwnHotel, type LatLng } from "@/lib/pricing";
 import { quote } from "./quote";
 import { bookingFor } from "./read";
 import { bookingOpen } from "./open";
+import { payHereConfig } from "./payhere";
 
 export type FormState = { error?: string; field?: string } | null;
 const TERMS_VERSION = "2026-12-01 sample";
@@ -29,12 +30,14 @@ export async function createBooking(_: FormState, f: FormData): Promise<FormStat
   if (digits(wa).length < 7 || !/^\+?[\d\s()-]+$/.test(wa)) return { error: "Please check your WhatsApp number. Start with your country code, like +44.", field: "whatsapp" };
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: "Please check your email address.", field: "email" };
   if (f.get("agree") !== "on") return { error: "Please tick that you agree to the booking rules.", field: "agree" };
-  if (method === "payhere") return { error: "Card payment opens soon. Please choose bank transfer for now.", field: "method" };
+  const country = clean(f.get("country"), 60);
+  if (method === "payhere" && !payHereConfig()) return { error: "Card payment opens soon. Please choose bank transfer for now.", field: "method" };
+  if (method === "payhere" && country.length < 2) return { error: "Please write the country you live in (the card page needs it).", field: "country" };
   const wish = clean(f.get("wish"), 60) || null;
   const db = await getDb(), token = randomBytes(18).toString("base64url");
   let ref = "";
   await db.transaction(async (tx) => {
-    const [g] = await tx.insert(t.guests).values({ name, email, whatsapp: wa }).returning({ id: t.guests.id });
+    const [g] = await tx.insert(t.guests).values({ name, email, whatsapp: wa, country: country || null }).returning({ id: t.guests.id });
     for (let i = 0; i < 5 && !ref; i++) {
       const r = newRef(Q.kind), [exists] = await tx.select({ id: t.bookings.id }).from(t.bookings).where(eq(t.bookings.ref, r));
       if (!exists) ref = r;
@@ -47,7 +50,7 @@ export async function createBooking(_: FormState, f: FormData): Promise<FormStat
     await tx.insert(t.payments).values({ bookingId: b.id, method, amountUsd: Q.dueNow, status: "pending" });
     if (Q.ownStays.length) await tx.insert(t.bookingOwnHotels).values(Q.ownStays.map(([stop, nights]) => ({ bookingId: b.id, stopPlaceId: stop, nights })));
   });
-  redirect(`/my-booking/${ref}?t=${token}&new=1`);
+  redirect(method === "payhere" ? `/pay/${ref}?t=${token}` : `/my-booking/${ref}?t=${token}&new=1`);
 }
 
 /** "Open my booking": the code plus the WhatsApp number or email used to book. The same answer for every miss, so codes can't be guessed one by one. */

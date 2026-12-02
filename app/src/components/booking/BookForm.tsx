@@ -1,22 +1,25 @@
 "use client";
 import Link from "next/link";
-import { useActionState, useSyncExternalStore } from "react";
+import { startTransition, useActionState, useState, useSyncExternalStore } from "react";
 import { createBooking, type FormState } from "@/lib/booking/actions";
 import { formatMoney } from "@/lib/pricing";
 import { GUIDE_WISH_KEY } from "@/components/crew/FleetCards";
 import { Icon } from "@/components/ui/Icon";
 
 const noSub = () => () => {};
+/** Send the form without React clearing it, so a guest who gets an error keeps what they typed. */
+export const keep = (act: (f: FormData) => void) => (e: React.FormEvent<HTMLFormElement>) => { e.preventDefault(); const f = new FormData(e.currentTarget); startTransition(() => act(f)); };
 const readWish = () => { try { return localStorage.getItem(GUIDE_WISH_KEY) ?? ""; } catch { return ""; } };
 const input = "min-h-[48px] w-full rounded-[14px] bg-tint px-4 outline-none focus:shadow-[inset_0_0_0_2px_var(--color-ink)] aria-[invalid=true]:shadow-[inset_0_0_0_2px_#C2410C]";
 
 /** The booking form: date, name, WhatsApp, email, how to pay, and the booking rules. The price is worked out again on the server. */
-export function BookForm({ q, dateLabel, minDate, date, dueNow, payInFull, rules }: { q: string; dateLabel: string; minDate: string; date: string | null; dueNow: number; payInFull: boolean; rules: string[] }) {
+export function BookForm({ q, dateLabel, minDate, date, dueNow, payInFull, rules, card }: { q: string; dateLabel: string; minDate: string; date: string | null; dueNow: number; payInFull: boolean; rules: string[]; card: boolean }) {
   const [state, act, busy] = useActionState<FormState, FormData>(createBooking, null);
   const wish = useSyncExternalStore(noSub, readWish, () => "");
+  const [method, setMethod] = useState(card ? "payhere" : "bank_transfer");
   const bad = (f: string) => (state?.field === f ? true : undefined);
   return (
-    <form action={act} className="grid gap-4" noValidate>
+    <form onSubmit={keep(act)} className="grid gap-4" noValidate>
       <input type="hidden" name="q" value={q} />
       <input type="hidden" name="wish" value={wish} />
       <label className="grid gap-1"><b className="font-semibold">{dateLabel}</b>
@@ -28,10 +31,11 @@ export function BookForm({ q, dateLabel, minDate, date, dueNow, payInFull, rules
       </fieldset>
       {wish && <p className="text-small text-mute">Driver-guide wish: {wish} · we confirm within 24 hours.</p>}
       <fieldset className="grid gap-2"><legend className="mb-1 font-semibold">How to pay</legend>
-        <label className="flex min-h-[56px] items-center gap-3 rounded-[14px] bg-tint px-4"><input type="radio" name="method" value="bank_transfer" defaultChecked className="size-5 accent-ink" />
+        <label className={`flex min-h-[56px] items-center gap-3 rounded-[14px] bg-tint px-4 ${card ? "" : "opacity-60"}`}><input type="radio" name="method" value="payhere" disabled={!card} checked={method === "payhere"} onChange={() => setMethod("payhere")} className="size-5 accent-ink" />
+          <span className="grid"><b className="font-semibold">Card (PayHere)</b><small className="text-small text-mute">{card ? "Visa, Mastercard, Amex. You pay on PayHere's secure page" : "Opens soon"}</small></span></label>
+        <label className="flex min-h-[56px] items-center gap-3 rounded-[14px] bg-tint px-4"><input type="radio" name="method" value="bank_transfer" checked={method === "bank_transfer"} onChange={() => setMethod("bank_transfer")} className="size-5 accent-ink" />
           <span className="grid"><b className="font-semibold">Bank transfer</b><small className="text-small text-mute">We show our bank details on the next page</small></span></label>
-        <label className="flex min-h-[56px] items-center gap-3 rounded-[14px] bg-tint px-4 opacity-60"><input type="radio" name="method" value="payhere" disabled className="size-5 accent-ink" />
-          <span className="grid"><b className="font-semibold">Card (PayHere)</b><small className="text-small text-mute">Opens soon</small></span></label>
+        {method === "payhere" && <input name="country" autoComplete="country-name" placeholder="Country you live in" aria-label="Country you live in" aria-invalid={bad("country")} className={input} />}
       </fieldset>
       <div className="rounded-[16px] bg-tint p-4"><b className="font-semibold">Booking rules</b>
         <ul className="mt-1 grid list-disc gap-1 pl-5">{rules.map((r) => <li key={r}>{r}</li>)}</ul>
