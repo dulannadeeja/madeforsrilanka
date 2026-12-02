@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { AskButton } from "@/components/site/AskButton";
 import { ButtonLink } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
 
 export const metadata: Metadata = { title: "Safety and what if · MadeForSriLanka", description: "Our safety rules for every private trip in Sri Lanka: cars, driving hours, children, sites, what we do if something goes wrong, and help 24/7." };
 
@@ -21,16 +20,16 @@ export default function Page() {
     <div className="mx-auto max-w-[960px] px-4 pb-24 pt-6">
       <h1 className="text-[clamp(36px,4.6vw,60px)] font-medium leading-[1] tracking-[-0.03em]">Safety and what if</h1>
       <p className="mt-2 text-lead text-mute">Our rules for every trip. Short and plain.</p>
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
+      <div className="mt-5 grid gap-2.5 md:grid-cols-2 md:gap-4">
         {groups.map(([h, items]) => (
-          <section key={h} className="rounded-[24px] bg-card p-5">
-            <h2 className="text-[22px] font-medium tracking-tight">{h}</h2>
-            <ul className="mt-3 grid gap-2">{items.map((i) => <li key={i} className="flex gap-2"><Icon name="tick" className="mt-0.5 shrink-0" />{i}</li>)}</ul>
+          <section key={h} className="rounded-[20px] bg-card px-4 py-3.5 md:rounded-[24px] md:p-5">
+            <h2 className="text-[17px] font-semibold tracking-[-0.01em] md:text-[20px] md:font-medium">{h}</h2>
+            <ul className="mt-2 grid list-disc gap-1 pl-5 text-[14.5px] leading-snug md:text-base">{items.map((i) => <li key={i}>{i}</li>)}</ul>
           </section>
         ))}
       </div>
-      <p className="mt-6 text-small text-mute">Our licence and insurance details show here once they are confirmed.</p>
-      <div className="mt-6 flex flex-wrap gap-3"><AskButton>Ask us a safety question</AskButton><ButtonLink href="/trips" variant="outline" large chevron>See ready trips</ButtonLink></div>
+      <p className="mt-4 text-small text-mute">Our licence and insurance details show here once they are confirmed.</p>
+      <div className="mt-4 flex flex-wrap gap-3"><AskButton variant="ink">Ask us a safety question</AskButton><ButtonLink href="/trips" variant="outline" large chevron>See ready trips</ButtonLink></div>
     </div>
   );
 }
