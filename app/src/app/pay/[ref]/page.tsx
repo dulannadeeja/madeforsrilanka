@@ -5,6 +5,7 @@ import { bookingFor } from "@/lib/booking/read";
 import { checkoutHash, payHereAmount, payHereConfig } from "@/lib/booking/payhere";
 import { formatMoney } from "@/lib/pricing";
 import { AutoSubmit } from "@/components/booking/AutoSubmit";
+import { SITE_URL } from "@/app/layout";
 
 export const metadata: Metadata = { title: "Pay · MadeForSriLanka", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -20,7 +21,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   if (!got || !c) redirect(got ? `/my-booking/${ref}?t=${t}` : "/my-booking");
   const pay = got.pays.find((p) => p.method === "payhere" && p.status === "pending");
   if (!pay) redirect(`/my-booking/${ref}?t=${t}`);
-  const h = await headers(), base = `${h.get("x-forwarded-proto") ?? "https"}://${h.get("x-forwarded-host") ?? h.get("host")}`;
+  const h = await headers(), host = h.get("x-forwarded-host") ?? h.get("host");
+  // PayHere only trusts the domain it was set up for (www.madeforsrilanka.com). On the live site, other addresses
+  // (e.g. madeforsrilanka.vercel.app) are sent there first, or PayHere answers "Unauthorized payment request".
+  if (process.env.VERCEL_ENV === "production" && host !== new URL(SITE_URL).host) redirect(`${SITE_URL}/pay/${ref}?t=${t}`);
+  const base = `${h.get("x-forwarded-proto") ?? "https"}://${host}`;
   const back = `${base}/my-booking/${ref}?t=${t}`, orderId = `${ref}-${pay.id}`, amount = payHereAmount(pay.amountUsd), currency = "USD";
   const [first, ...rest] = got.g.name.split(/\s+/), plan = got.b.plan as { title?: string };
   const fields = {
