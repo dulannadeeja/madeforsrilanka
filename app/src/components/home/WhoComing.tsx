@@ -1,39 +1,50 @@
 "use client";
-import Image from "next/image";
 import { useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { formatMoney } from "@/lib/pricing/currency";
 
 type Who = { key: string; title: string; sub: string; say: string; cta: string; trip: string; moments: { title: string; place: string }[] };
-/** "Who's coming?" Five groups; each shows three moments and Kotiya's pick. */
+/** "Who's coming?" (mockup whoUI): five picture tiles; the panel shows Kotiya's words, three moments and Kotiya's pick. */
 export function WhoComing({ who, picks }: { who: Who[]; picks: Record<string, { name: string; nights: number; totalFor2: number }> }) {
   const [k, setK] = useState(who[0].key);
   const w = who.find((x) => x.key === k)!, p = picks[w.trip];
+  // Group pictures of Kotiya, drawn by the mockup (public/img/kotiya-<key>.svg). Decorative.
+  // eslint-disable-next-line @next/next/no-img-element
+  const pic = (key: string, cls: string) => <img src={`/img/kotiya-${key}.svg`} alt="" className={cls} />;
   return (
-    <div>
-      <div role="tablist" aria-label="Who's coming" className="flex gap-2 overflow-x-auto p-0.5 [scrollbar-width:none]">
+    <div className="text-left">
+      <div role="tablist" aria-label="Who's coming" className="grid grid-cols-5 gap-1.5 sm:gap-2.5">
         {who.map((x) => (
           <button key={x.key} role="tab" aria-selected={x.key === k} aria-controls="wpanel" onClick={() => setK(x.key)}
-            className={`grid min-h-[64px] shrink-0 content-center rounded-[20px] px-4 text-left ${x.key === k ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-line)]"}`}>
-            <b className="font-semibold">{x.title}</b><small className="text-small opacity-80">{x.sub}</small>
+            className={`grid min-w-0 content-start justify-items-center gap-1 rounded-[14px] p-1 pb-2 text-center sm:rounded-[22px] sm:p-3.5 ${x.key === k ? "bg-[color-mix(in_srgb,var(--color-lime)_22%,#fff)] shadow-[inset_0_0_0_2px_var(--color-ink)]" : "bg-card shadow-[inset_0_0_0_1px_var(--color-line)]"}`}>
+            <span className="block w-full max-w-[120px] rounded-[10px] bg-lime sm:rounded-[14px]">{pic(x.key, "block h-auto w-full")}</span>
+            <b className="text-[14px] font-normal leading-tight sm:text-[18px]">{x.title}</b>
+            <small className="hidden text-[14px] text-mute sm:block">{x.sub}</small>
           </button>
         ))}
       </div>
-      <div id="wpanel" role="tabpanel" className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 rounded-[28px] bg-card p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div className="grid gap-3">
-          <p className="flex items-center gap-3 text-lead"><Image src="/img/kotiya-head.svg" alt="" width={44} height={44} />{w.say}</p>
-          <ul className="grid gap-2">{w.moments.map((m) => <li key={m.title} className="grid rounded-2xl bg-page px-4 py-3"><b className="font-semibold">{m.title}</b><small className="flex items-center gap-1 text-small text-mute"><Icon name="pin" size={14} />{m.place}</small></li>)}</ul>
+      <div id="wpanel" role="tabpanel" className="mt-2.5 grid gap-3.5 rounded-[22px] bg-card p-3.5 sm:mt-3.5 sm:gap-4 sm:rounded-[28px] sm:p-6">
+        <div className="flex items-end gap-2.5 sm:gap-3.5">
+          <span className="w-[100px] shrink-0 rounded-[16px] bg-lime p-[3px] sm:w-[150px] sm:rounded-[22px] sm:p-[5px]">{pic(w.key, "block h-auto w-full")}</span>
+          <p key={w.key} className="flex-1 rounded-[22px_22px_22px_6px] bg-page px-3.5 py-3 text-[15px] leading-normal sm:px-[18px] sm:py-3.5 sm:text-[17px]">{w.say}</p>
         </div>
-        {p && <div className="grid content-start gap-2 rounded-[20px] bg-page p-4">
-          <span className="text-small font-semibold uppercase tracking-wide text-mute">Kotiya&apos;s pick</span>
-          <b className="text-[22px] font-medium">{p.name} · {p.nights} nights</b>
-          <span className="tabular-nums">from {formatMoney(p.totalFor2)} for 2</span>
-          <div className="mt-2 grid gap-2 sm:flex sm:flex-wrap">
-            <ButtonLink href={`/plan?who=${w.key}`} chevron>{w.cta} with Kotiya</ButtonLink>
-            <ButtonLink href={`/trips/${w.trip}`} variant="outline">See {p.name}</ButtonLink>
-          </div>
-        </div>}
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-3.5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-[22px]">
+          <ul className="grid">{w.moments.map((m, i) => (
+            <li key={m.title} className={`grid gap-0.5 py-2.5 ${i ? "border-t border-line" : "pt-0"}`}>
+              <b className="text-[16px] font-medium tracking-[-0.01em] sm:text-[18px]">{m.title}</b>
+              <small className="flex items-center gap-1 text-[14px] text-mute"><Icon name="pin" size={14} />{m.place}</small>
+            </li>))}</ul>
+          {p && <div className="grid gap-1 rounded-[22px] bg-page p-3.5 sm:px-[18px] sm:py-4">
+            <span className="text-[14px] font-medium text-mute">Kotiya&apos;s pick</span>
+            <b className="text-[18px] font-medium leading-tight tracking-[-0.015em] sm:text-[20px]">{p.name} · {p.nights} nights</b>
+            <span className="text-[14.5px] text-mute tabular-nums">from {formatMoney(p.totalFor2)} for 2</span>
+            <div className="mt-2.5 grid gap-2">
+              <ButtonLink href={`/plan?who=${w.key}`} full chevron>{w.cta} with Kotiya</ButtonLink>
+              <ButtonLink href={`/trips/${w.trip}`} variant="outline" full>See {p.name}</ButtonLink>
+            </div>
+          </div>}
+        </div>
       </div>
     </div>
   );

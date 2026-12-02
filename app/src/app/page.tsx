@@ -75,17 +75,17 @@ export default async function Home() {
       </Sec>
 
       {/* 3 Who's coming */}
-      <Sec id="vibes"><H2>Who&apos;s coming?</H2><Lead>Pick one. Kotiya shows your kind of trip.</Lead><div className="mt-6"><WhoComing who={homeData.who} picks={picks} /></div></Sec>
+      <Sec id="vibes"><H2 center>Who&apos;s coming?</H2><p className="mx-auto mt-2 max-w-[62ch] text-center text-mute">Pick one. Kotiya shows your kind of trip.</p><div className="mt-4 sm:mt-6"><WhoComing who={homeData.who} picks={picks} /></div></Sec>
 
       {/* 4 Why us */}
       <Sec id="why" white>
         <div className="text-center"><H2 center>0 shop stops.<br />Not one, ever.</H2><p className="mx-auto mt-3 max-w-[60ch] text-lead text-mute">Most Sri Lanka tours run the same fixed route for every guest, stop where the commission is, and drive past everything else. We plan it the way we travel our own island.</p></div>
-        <div className="mx-auto mt-8 max-w-3xl"><CompareDay /></div>
-        <h3 className="mt-12 text-center text-[26px] font-medium">The kind of stops we make instead</h3>
-        <p className="mx-auto mt-1 max-w-[52ch] text-center text-mute">Places most tourists never find, time with the people who live there, and simple fun along the way.</p>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <CompareDay />
+        <h3 className="mb-[18px] mt-14 text-center text-[clamp(22px,2.4vw,28px)] font-medium leading-[1.15] tracking-[-0.025em]">The kind of stops we make instead</h3>
+        <p className="mx-auto -mt-2 mb-[18px] max-w-[52ch] text-center text-mute">Places most tourists never find, time with the people who live there, and simple fun along the way.</p>
+        <div className="-mx-4 mt-3 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 pb-1.5 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-3 md:overflow-visible md:p-0">
           {[["Lunch and stories with a local family", "Rice and curry on banana leaves, tea after, and maybe a street cricket game with the neighbours.", "kandy-main"], ["A waterfall most tourists never find", "The coach drives past. We take the track, walk ten minutes, and jump in.", "hero_tea_estate"], ["Floating down a quiet river on a tube", "Warm water, jungle on both banks, life jacket on, and nothing to do but drift.", "beach-sunset"]].map(([t, d, img]) => (
-            <figure key={t} className="overflow-hidden rounded-[24px] bg-page"><div className="relative aspect-[4/3]"><Image src={`/img/${img}.jpg`} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" /><span className="absolute bottom-2 left-2 rounded-full bg-ink/65 px-2.5 py-0.5 text-small text-white">Placeholder photo</span></div><figcaption className="p-4"><b className="font-semibold">{t}</b><p className="mt-1 text-mute">{d}</p></figcaption></figure>
+            <figure key={t} className="m-0 grid shrink-0 basis-[68%] snap-start content-start gap-1.5 rounded-[20px] bg-page p-1.5 md:basis-auto md:gap-2.5 md:rounded-[26px] md:p-2"><div className="relative aspect-[16/10] overflow-hidden rounded-[15px] md:aspect-[4/3] md:rounded-[20px]"><Image src={`/img/${img}.jpg`} alt="" fill sizes="(min-width: 768px) 33vw, 70vw" className="object-cover" /><span className="absolute left-2 top-2 rounded-full bg-ink/65 px-2 py-1 text-[14px] text-white md:left-2.5 md:top-2.5">Placeholder photo</span></div><figcaption className="grid gap-0.5 px-2 pb-2 pt-0.5 md:gap-1 md:px-2.5 md:pb-2.5"><b className="text-[16px] font-medium leading-tight tracking-[-0.02em] md:text-[19px]">{t}</b><span className="line-clamp-3 text-[14px] leading-[1.4] text-mute md:text-[15px]">{d}</span></figcaption></figure>
           ))}
         </div>
         <p className="mt-4 text-center text-small text-mute">Just three examples. Every trip gets its own stops, picked around what you love.</p>
