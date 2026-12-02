@@ -103,7 +103,7 @@ export function TripView({ t }: { t: TripDetail }) {
 
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-line bg-card px-4 pb-[calc(10px+env(safe-area-inset-bottom,0px))] pt-2.5 lg:hidden print:hidden">
         <div className="min-w-0"><div className="text-[22px] font-medium tabular-nums">{formatMoney(price.perPerson)}<small className="text-small font-normal"> per person</small></div>
-          <small className="block truncate text-small text-mute"><span className="tabular-nums">{formatMoney(price.total)}</span> for {group} · {P.own ? "your own hotels" : P.level} · sample</small></div>
+          <small className="block truncate text-small text-mute"><span className="tabular-nums">{formatMoney(price.total)}</span> for {group} · {P.own ? "your own hotels" : P.level}</small></div>
         <button type="button" onClick={() => setSheet(true)} className="inline-flex min-h-[54px] shrink-0 items-center rounded-full bg-lime px-6 text-[17px] font-medium"><span className="hidden sm:inline">Make it yours and book</span><span className="sm:hidden">Book</span></button>
       </div>
       <Sheet open={sheet} onClose={() => setSheet(false)} title="Make it yours"><MakeItYours inSheet /></Sheet>

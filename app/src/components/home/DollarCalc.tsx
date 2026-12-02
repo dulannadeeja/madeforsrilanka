@@ -30,7 +30,7 @@ export function DollarCalc({ settings }: { settings: PriceSettings }) {
             <tr><td className="pt-3 text-lead font-semibold">Total</td><td className="pt-3 text-right text-lead font-semibold">{formatMoney(p.total)}</td></tr>
           </tbody>
         </table>
-        <p className="mt-1 text-small text-mute">about {formatMoney(p.perPerson)} per person · sample numbers</p>
+        <p className="mt-1 text-small text-mute">about {formatMoney(p.perPerson)} per person</p>
       </div>
     </div>
   );

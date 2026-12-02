@@ -43,7 +43,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           {Q.lines.map((l) => <div key={l.label} className="flex items-start justify-between gap-3 border-b border-line py-3"><dt><span className="block">{l.label}</span><small className="text-small text-mute">{l.sub}</small></dt><dd className="shrink-0 tabular-nums">{formatMoney(l.amount)}</dd></div>)}
           <div className="flex justify-between gap-3 py-3 text-[20px] font-medium"><dt>Total</dt><dd className="tabular-nums">{formatMoney(Q.total)}</dd></div>
           <div className="flex justify-between gap-3 rounded-[14px] bg-lime px-4 py-3 text-[20px] font-medium"><dt>{Q.payInFull ? "To pay now" : `Deposit now (${dep}%)`}</dt><dd className="tabular-nums">{formatMoney(Q.dueNow)}</dd></div>
-          {!Q.payInFull && <p className="mt-2 text-small text-mute">The rest, {formatMoney(Q.total - Q.dueNow)}, when you arrive. Sample prices.</p>}
+          {!Q.payInFull && <p className="mt-2 text-small text-mute">The rest, {formatMoney(Q.total - Q.dueNow)}, when you arrive.</p>}
         </dl>
       </div>
       <section aria-label="Your details" className="rounded-[28px] bg-card p-5 lg:sticky lg:top-24">

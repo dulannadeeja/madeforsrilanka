@@ -34,13 +34,13 @@ export function DayTripBox({ x }: { x: Thing }) {
         <Stepper label="People" unit="person" value={ppl} min={1} max={12} onChange={setPpl} />
         <div><b className="text-small text-mute">Pickup</b>
           <div role="group" aria-label="Pickup" className="mt-2 flex flex-wrap gap-2">{data.pickupZones.map((z) => <button key={z} type="button" aria-pressed={zone === z} onClick={() => setZone(z)} className={`min-h-[44px] rounded-full px-4 ${zone === z ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>{z}</button>)}</div></div>
-        <p className="text-[22px] font-medium tabular-nums">{formatMoney(total)} <small className="text-base font-normal text-mute">for {people(ppl)} · sample</small></p>
+        <p className="text-[22px] font-medium tabular-nums">{formatMoney(total)} <small className="text-base font-normal text-mute">for {people(ppl)}</small></p>
         <p className="-mt-3 text-small text-mute">{extra}</p>
         <p className="flex gap-2 text-small"><Icon name="tick" size={16} className="mt-0.5 shrink-0" />We confirm within 24 h · free cancellation until 24 h before</p>
         <ButtonLink href={`/book?${q}`} large full chevron>Book {formatMoney(total)}</ButtonLink>
         <p className="text-center text-small text-mute">You pick the date on the next step.</p>
       </> : <>
-        <p className="text-[22px] font-medium tabular-nums">{formatMoney(o.priceFor2Usd)} <small className="text-base font-normal text-mute">for 1–2 · sample</small></p>
+        <p className="text-[22px] font-medium tabular-nums">{formatMoney(o.priceFor2Usd)} <small className="text-base font-normal text-mute">for 1–2</small></p>
         <p className="-mt-3 text-small text-mute">{extra}</p>
         <p>Done on the way, as part of a round trip.</p>
         <ButtonLink href={`/plan?want=${x.id}`} large full chevron>Plan a trip with this</ButtonLink>

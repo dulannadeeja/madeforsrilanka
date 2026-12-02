@@ -57,7 +57,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             <span className="relative size-20 shrink-0 overflow-hidden rounded-[14px] bg-tint">{t.image && <Image src={`/img/${t.image}.jpg`} alt="" fill sizes="80px" className="object-cover" />}</span>
             <span className="grid"><b className="font-semibold">{t.name}</b><small className="text-small text-mute">{t.nights} nights · {t.nights + 1} days · <em>{how}</em></small><span className="tabular-nums">from {formatMoney(t.from.Simple)} per person</span></span>
           </Link>))}</SeeAllTrips>
-        <p className="mt-2 text-small text-mute">Sample prices, for 2 people with Simple hotels.</p>
+        <p className="mt-2 text-small text-mute">Prices for 2 people with Simple hotels.</p>
       </>}
       {X.length > 0 && <><H2 id="do">Things to do here</H2><div className="mt-3 grid gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">{X.map((x) => <ThingCard key={x.id} x={x} />)}</div></>}
       {sib.length > 0 && <><H2 id="also">Also in {home.name}</H2><PlaceTiles list={sib.map(d.card)} /></>}

@@ -23,7 +23,7 @@ export default async function Page() {
       <p className="mt-1 text-mute">Chosen by the size of your group. Every car has air conditioning. Sample photos.</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{cars.map((c) => <CarCard key={c.id} c={c} />)}</div>
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[24px] bg-lime p-5">
-        <p><b className="block text-lead">Prefer your own route?</b>Hire a car and driver-guide by the day{from ? `, from ${formatMoney(from)} a day (sample)` : ""}.</p>
+        <p><b className="block text-lead">Prefer your own route?</b>Hire a car and driver-guide by the day{from ? `, from ${formatMoney(from)} a day` : ""}.</p>
         <ButtonLink href="/car-hire" variant="ink" large chevron>Hire by the day</ButtonLink>
       </div>
       <h2 className="mt-12 text-[30px] font-medium tracking-tight">The planners</h2>

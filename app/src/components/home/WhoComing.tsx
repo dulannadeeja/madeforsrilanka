@@ -28,7 +28,7 @@ export function WhoComing({ who, picks }: { who: Who[]; picks: Record<string, { 
         {p && <div className="grid content-start gap-2 rounded-[20px] bg-page p-4">
           <span className="text-small font-semibold uppercase tracking-wide text-mute">Kotiya&apos;s pick</span>
           <b className="text-[22px] font-medium">{p.name} · {p.nights} nights</b>
-          <span className="tabular-nums">from {formatMoney(p.totalFor2)} for 2 · sample</span>
+          <span className="tabular-nums">from {formatMoney(p.totalFor2)} for 2</span>
           <div className="mt-2 grid gap-2 sm:flex sm:flex-wrap">
             <ButtonLink href={`/plan?who=${w.key}`} chevron>{w.cta} with Kotiya</ButtonLink>
             <ButtonLink href={`/trips/${w.trip}`} variant="outline">See {p.name}</ButtonLink>

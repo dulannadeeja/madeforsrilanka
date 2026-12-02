@@ -60,7 +60,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <div className="mt-5"><AskButton>Ask us about this on WhatsApp</AskButton></div>
           {on.length > 0 && <><H2>On these trips</H2>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">{on.map(({ trip: t, how }) => <Link key={t.slug} href={`/trips/${t.slug}`} className="grid rounded-[16px] bg-card p-4"><b className="font-semibold">{t.name}</b><span className="text-small text-mute">{t.nights} nights · {how === "Included" ? "ticket included" : "you can add it"} · from {formatMoney(t.totalFor2.Simple)} for 2</span></Link>)}</div></>}
-          <p className="mt-6 text-small text-mute">Sample details, times and prices. Our crew confirms them.</p>
+          <p className="mt-6 text-small text-mute">Times can change with the weather. Our crew confirms them.</p>
         </div>
         <aside className="lg:sticky lg:top-24"><DayTripBox x={x} /></aside>
       </div>

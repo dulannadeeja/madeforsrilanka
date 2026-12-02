@@ -7,10 +7,10 @@ export function lineText(l: TripLine, o: { heads: number; up: boolean; level: st
   switch (l.key) {
     case "car": return ["Car, driver-guide and every km", o.heads <= 2 ? (o.up ? "4×4 upgrade" : o.heads === 1 ? "Car, just for you" : "Car, picked for 2") : vehicleText(o.heads)];
     case "hotels": return ["Hotels", `${o.level}${o.changed ? ` + ${o.changed} changed` : ""} · ${l.nights} nights · ${l.rooms} room${l.rooms === 1 ? "" : "s"}`];
-    case "driverStay": return ["Driver-guide's stay", `${l.nights} nights · ${formatMoney(o.stayRate)} a night · sample`];
+    case "driverStay": return ["Driver-guide's stay", `${l.nights} nights · ${formatMoney(o.stayRate)} a night`];
     case "tickets": return ["Tickets and site guides", o.kids ? "under 2 free · ages 2–11 half price · 12+ adult price" : "for the places marked included"];
-    case "ayurveda": return ["Ayurveda, 3 days", "sample · partner to confirm"];
-    case "treatment": return [l.label ?? "Treatments", "sample · partner to confirm"];
+    case "ayurveda": return ["Ayurveda, 3 days", "partner to confirm"];
+    case "treatment": return [l.label ?? "Treatments", "partner to confirm"];
     case "honeymoon": return ["Honeymoon surprise", "cake and room flowers"];
     case "addOns": return ["Things to do on your days", (l.names ?? []).join(", ")];
   }

@@ -62,7 +62,7 @@ export function GoodToKnow() {
     ["What do I wear at temples?", "Cover shoulders and knees. Take off shoes and hats. A light scarf helps."],
     ["Is vegetarian food easy?", "Yes. Rice and curry has many vegetable dishes. Tell us about any allergy."],
     ["Are tips included?", "No. Tips are up to you."],
-    ["Can I book my own hotels?", `Yes. Choose “I'll book my own” under Where you stay. We add the driver-guide's stay (${formatMoney(get(s, "driver.stay_per_night"))} a night, sample). Send us your hotels up to 14 days before you arrive. Hotels more than about ${get(s, "own_hotels.free_km")} km from a stop may add a small driving cost; we tell you before you pay.`],
+    ["Can I book my own hotels?", `Yes. Choose “I'll book my own” under Where you stay. We add the driver-guide's stay (${formatMoney(get(s, "driver.stay_per_night"))} a night). Send us your hotels up to 14 days before you arrive. Hotels more than about ${get(s, "own_hotels.free_km")} km from a stop may add a small driving cost; we tell you before you pay.`],
     ["Do you stop at shops?", "No. 0 shop stops, unless you ask."],
   ];
   return (

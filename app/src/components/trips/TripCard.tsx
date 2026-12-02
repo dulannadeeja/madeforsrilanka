@@ -33,7 +33,7 @@ export function TripCard({ trip, level = "Simple", month, monthFit, monthNote }:
         ) : trip.bestMonthsText ? <p className="text-small font-semibold text-forest">Best: {trip.bestMonthsText}</p> : null}
         <div className="mt-auto border-t border-line pt-3">
           <p className="tabular-nums"><span className="text-small text-mute">From </span><b className="text-[22px] font-medium">{formatMoney(trip.from[level])}</b><span className="text-small text-mute"> per person</span></p>
-          <p className="text-small text-mute tabular-nums">{formatMoney(trip.totalFor2[level])} for 2 · {level} hotels · sample</p>
+          <p className="text-small text-mute tabular-nums">{formatMoney(trip.totalFor2[level])} for 2 · {level} hotels</p>
           <p className="text-small font-semibold tabular-nums">or without hotels: from {formatMoney(trip.from.own)} per person</p>
         </div>
         <Link href={`/trips/${trip.slug}`} className="mt-1 inline-flex min-h-[54px] w-full items-center justify-center gap-1.5 rounded-full bg-lime text-[17px] font-medium">See this trip <Icon name="chev" size={16} /></Link>

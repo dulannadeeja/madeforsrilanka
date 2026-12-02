@@ -1,4 +1,4 @@
-/** Every price setting the site uses. Values are samples until the owner sets real ones in the admin. */
+/** Every price setting the site uses. The owner accepted these as the real prices on 2026-12-02; later changes are made in the admin. */
 export const PRICE_SETTINGS: { key: string; valueUsd: number; label: string }[] = [
   { key: "car.per_7_nights.up_to_2", valueUsd: 780, label: "Car + driver-guide, per 7 nights, up to 2 guests" },
   { key: "car.per_7_nights.up_to_6", valueUsd: 1080, label: "Van + driver-guide, per 7 nights, 3–6 guests" },
