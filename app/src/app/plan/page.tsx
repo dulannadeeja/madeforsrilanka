@@ -11,5 +11,5 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 /** Plan my trip with Kotiya (step 5 part 5). */
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const [data, sp] = await Promise.all([getPlannerData(), searchParams]);
-  return <Planner data={data} preset={{ who: one(sp.who), feel: one(sp.feel), trip: one(sp.trip), want: one(sp.want) }} />;
+  return <div className="bg-card"><Planner data={data} preset={{ who: one(sp.who), feel: one(sp.feel), trip: one(sp.trip), want: one(sp.want) }} /></div>;
 }

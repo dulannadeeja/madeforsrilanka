@@ -47,6 +47,9 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const [sel, setSel] = useState<Feel[] | null>(null), [dsel, setDsel] = useState<string[] | null>(null), [talk, setTalk] = useState(false);
   const top = useRef<HTMLDivElement>(null), done = useRef(false);
   // Presets from links: Who's coming (home), a feeling (dream board), a trip's nights (trip page), saved things to do.
+  // the dark price bar on phones: lift the "Talk to us" button above it
+  const planning = !!nextStep(saved);
+  useEffect(() => { if (!planning) return; document.body.dataset.bar = ""; return () => { delete document.body.dataset.bar; }; }, [planning]);
   useEffect(() => {
     if (done.current) return; done.current = true;
     const a: Answers = { ...saved }, who = preset.who && WHO_KEY[preset.who];
@@ -82,10 +85,12 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   let body: React.ReactNode = null;
   if (!nx) body = null;
   else if (nx === "who") body = (
-    <div className="grid gap-2 sm:grid-cols-2">{homeData.who.map((w) => (
-      <button key={w.key} type="button" onClick={() => set({ who: WHO_KEY[w.key] })} className="flex min-h-16 items-center gap-3 rounded-[18px] bg-card p-3 text-left shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint">
-        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-lime"><Image src="/img/kotiya-head.svg" alt="" width={34} height={34} /></span>
-        <span className="grid"><b className="font-semibold">{w.title}</b><small className="text-small text-mute">{w.sub}</small></span>
+    // mockup: five picture tiles with Kotiya's group pictures (like Who's coming? on the home page)
+    <div className="grid grid-cols-5 gap-1.5 sm:gap-2.5">{homeData.who.map((w) => (
+      <button key={w.key} type="button" onClick={() => set({ who: WHO_KEY[w.key] })} className="grid min-w-0 content-start justify-items-center gap-1 rounded-[14px] bg-card p-1 pb-2 text-center shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint sm:rounded-[22px] sm:p-3.5">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <span className="block w-full max-w-[120px] rounded-[10px] bg-lime sm:rounded-[14px]"><img src={`/img/kotiya-${w.key}.svg`} alt="" className="block h-auto w-full" /></span>
+        <b className="text-[14px] font-normal leading-tight sm:text-[18px]">{w.title}</b><small className="hidden text-[14px] text-mute sm:block">{w.sub}</small>
       </button>))}</div>);
   else if (nx === "mon") body = (
     <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
@@ -128,14 +133,18 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     : a.who === "friends" ? (a.size ? `${a.size} friends` : "Friends") : a.who === "slow" ? (a.ssize ? `${a.ssize === 2 ? "Two of us" : `${ad} people`}, slow and easy` : "Slow and easy") : "Just me";
   const rows: [Step, string, string][] = [["who", "Who", whoText], ["mon", "When", a.mon === undefined ? "" : a.mon === "none" ? "Not sure yet" : MONTHS[a.mon]], ["len", "Nights", n0 ? `${n0} nights` : ""],
     ["feel", "Feeling", a.feel ? feelLabel(a.feel) + (a.ayur ? " + Ayurveda" : "") : ""], ["do", "To do", a.do === undefined ? "" : a.do.length ? `${a.do.length} picked` : "Nothing extra"], ["level", "Hotels", a.level ?? ""]];
-  const summary = (
-    <aside aria-label="Your trip so far" className={`rounded-[24px] bg-card p-5 ${nx ? "" : "hidden lg:block"}`}>
-      <h2 className="text-[20px] font-semibold">Your trip so far</h2>
+  const priceLine = <><span className="text-[14px] text-white/70">{priced ? (a.level ? "Total" : "With Boutique hotels for now") : "Price shows when you pick nights"}</span><b className="text-[22px] font-medium tabular-nums text-lime">{priced ? formatMoney(priced.total) : "–"}</b></>;
+  // mockup: a dark panel beside the questions on computers; on phones only a dark price bar at the bottom
+  const summary = (<>
+    <aside aria-label="Your trip so far" className={`hidden rounded-[24px] bg-[#14140F] p-5 text-white lg:sticky lg:top-24 ${nx ? "lg:block" : "lg:block"}`}>
+      <h2 className="text-[17px] font-semibold">Your trip so far</h2>
       <div className="mt-2 grid">{rows.map(([s, l, v]) => (
         <button key={s} type="button" disabled={!v} onClick={() => edit(s)} aria-label={v ? `Change ${l.toLowerCase()}: ${v}` : undefined}
-          className="flex min-h-[48px] items-center justify-between gap-3 border-b border-line text-left disabled:text-mute"><span className="text-mute">{l}</span><b className="font-semibold">{v || "–"}</b></button>))}</div>
-      <p className="mt-3 flex items-baseline justify-between gap-3"><span className="text-small text-mute">{priced ? (a.level ? "Total" : "With Boutique hotels for now") : "Price shows when you pick nights"}</span><b className="text-[22px] font-medium tabular-nums">{priced ? formatMoney(priced.total) : "–"}</b></p>
-    </aside>);
+          className="flex min-h-[44px] items-center justify-between gap-3 border-b border-white/15 text-left text-[14.5px]"><span className="text-white/70">{l}</span><b className="font-semibold">{v || "–"}</b></button>))}</div>
+      <p className="mt-3 flex items-baseline justify-between gap-3">{priceLine}</p>
+    </aside>
+    {nx && <div className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 rounded-t-[22px] bg-[#14140F] px-4 pb-[calc(14px+env(safe-area-inset-bottom,0px))] pt-3.5 text-white lg:hidden">{priceLine}</div>}
+  </>);
 
   const nn = t.nights + nd, hard = a.who === "slow" || a.mob === 1 ? t.hard : [];
   const offIds = [...new Set([...t.included, ...(a.do ?? [])])].filter((id) => data.things[id] && isOff(data.things[id], a.mon));
@@ -183,9 +192,10 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
           <div className="h-2 flex-1 overflow-hidden rounded-full bg-tint" aria-hidden><i className="block h-full bg-ink transition-[width]" style={{ width: `${nx ? ((num - 1) / of) * 100 : 100}%` }} /></div>
           <span className="text-small font-semibold tabular-nums">{nx ? (a.who === undefined ? "Step 1" : `Step ${num} of ${of}`) : "Done"}</span>
         </div>
-        <div className="flex items-start gap-3 rounded-[24px] bg-lime p-4">
-          <span className="grid size-14 shrink-0 place-items-center rounded-full bg-white"><Image src="/img/kotiya-head.svg" alt="Kotiya, our leopard guide" width={46} height={46} className="motion-safe:animate-[bounce_1s_ease-out_1]" key={nx ?? "done"} /></span>
-          <div>{pre && <p>{pre}</p>}<h1 className="text-[clamp(26px,3.6vw,38px)] font-medium leading-tight tracking-tight">{q}</h1></div>
+        {/* mockup: Kotiya in a lime box, the question in a speech bubble */}
+        <div className="flex items-center gap-2.5 sm:gap-3.5">
+          <span className="w-[72px] shrink-0 rounded-[18px] bg-lime p-1 sm:w-[104px] sm:rounded-[22px] sm:p-1.5"><Image src="/img/kotiya.svg" alt="Kotiya, our leopard guide" width={96} height={96} className="h-auto w-full motion-safe:animate-[bounce_1s_ease-out_1]" key={nx ?? "done"} /></span>
+          <div className="min-w-0 flex-1 rounded-[22px_22px_22px_6px] bg-page px-3.5 py-3 sm:px-5 sm:py-4">{pre && <p className="text-[14.5px] text-mute sm:text-[15px]">{pre}</p>}<h1 className="text-[clamp(22px,3.2vw,34px)] font-medium leading-tight tracking-tight">{q}</h1></div>
         </div>
         <div aria-live="polite">{body}{result}</div>
         {nx && <p className="text-center text-small text-mute">Ends with your trip and every price. No sign-up.</p>}
