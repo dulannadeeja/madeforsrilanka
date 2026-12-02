@@ -280,6 +280,21 @@ export const payments = pgTable("payments", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/**
+ * "Send me this plan" (no sign-up). Kept so we send each plan once, can limit sending, and (only with the tick) a crew member may follow up.
+ * Unbooked plans are deleted after 12 months (decisions.md: data retention).
+ */
+export const planRequests = pgTable("plan_requests", {
+  id: serial("id").primaryKey(),
+  email: text("email").notNull(),
+  tripSlug: text("trip_slug").notNull(),
+  query: text("query").notNull(), // the exact plan, as a link query
+  followUp: boolean("follow_up").notNull().default(false), // "a real person may message me" (off by default)
+  ipHash: text("ip_hash"), // to limit sending from one place; not the address itself
+  sent: boolean("sent").notNull().default(false),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 /* ---------- Relations ---------- */
 
 export const tripsRelations = relations(trips, ({ many }) => ({ days: many(tripDays), routes: many(tripRoutes) }));

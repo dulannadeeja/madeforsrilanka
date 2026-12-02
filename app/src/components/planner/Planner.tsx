@@ -10,6 +10,7 @@ import type { PlannerData } from "@/lib/data/planner";
 import { Icon } from "@/components/ui/Icon";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { TalkSheet } from "@/components/site/TalkToUs";
+import { SendPlan } from "@/components/booking/SendPlan";
 import homeData from "@/content/home-data.json";
 
 type Opt = [string | number, string, string?];
@@ -165,7 +166,8 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
           <div className="mt-1 grid gap-2 sm:grid-cols-2">
             <ButtonLink href={`/trips/${t.slug}?${query}`} variant="ink" large chevron>See my full trip</ButtonLink>
             <ButtonLink href={`/book?trip=${t.slug}&${query}`} large>Book with {get(data.settings, "booking.deposit_percent")}% deposit</ButtonLink>
-            <Button variant="outline" large onClick={() => setTalk(true)} className="sm:col-span-2">Talk to a real person</Button>
+            <SendPlan path={`/trips/${t.slug}?${query}`} q={`trip=${t.slug}&${query}`} title={t.name} />
+            <Button variant="outline" large onClick={() => setTalk(true)}>Talk to a real person</Button>
           </div>
           <button type="button" onClick={reset} className="mx-auto inline-flex min-h-[44px] items-center underline">Start again</button>
         </div>

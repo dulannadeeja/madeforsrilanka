@@ -33,7 +33,7 @@ From the owner interview (2026-11-22):
 | Languages | next-intl (`/en`, `/de`) |
 | Maps | MapLibre + our own Sri Lanka map file (`website/map/`) — no Google Maps fees |
 | Tests | Vitest (money rules), Playwright (pages, like `tests/`) |
-| Email | One transactional email service (to choose before booking goes live) |
+| Email | Resend (Dulan, 2026-12-02) |
 | Code checks | GitHub Actions: type check, lint, tests on every push |
 
 ## Phase 1 steps (one GitHub issue each)
