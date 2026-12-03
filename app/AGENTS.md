@@ -15,7 +15,7 @@ Next.js (App Router) + TypeScript + Tailwind CSS. Live at https://www.madeforsri
 ## Building blocks (`src/components/`)
 
 - **ui/** Button and ButtonLink (lime, ink, outline; 46 or 54 px), Chip and ChipGroup, Stepper, Sheet, JumpTabs, FoldingDay, PhotoGallery (counter + full-screen viewer), RouteMap (our own map), Icon.
-- **site/** SiteHeader (the locked navigation from DESIGN.md), SiteFooter + the "Prefer to talk?" strip, TalkButton ("Talk to us" pill and sheet).
+- **site/** SiteHeader (the locked navigation from DESIGN.md), SiteFooter + the "Prefer to talk?" strip, TalkButton ("Talk to us" pill and sheet). "Call me back" in the sheet saves a `callback_requests` row and emails our crew (`src/lib/talk/`; to `EMAIL_REPLY_TO`, else hello@madeforsrilanka.com; limited per phone and per place). The 404 page is `src/app/not-found.tsx`.
 - **trip/** The trip page: `usePlan` (one plan → days, stays and the price from the price engine), DayList, WhereYouStay, MakeItYours, StopSheet, FullMap, PhoneDetails. Day text → places, nights and shorter trips: `src/lib/trips/days.ts`, checked against the mockup (`golden.test-data.json`).
 - **things/** Things to do, places and areas: ThingCard (save heart, kept in this browser), ThingsBrowser (rows, filters, map), DayTripBox, PlaceTiles. Data: `src/lib/data/things.ts`. **ui/PinMap** shows one price pin per place.
 - **hire/HirePlanner** car + driver-guide by the day (price: `priceHire`); **crew/FleetCards** driver-guide and car cards. "Ask for guide …" is kept in this browser (`mfsl-guide-wish`) for booking to read. Data: `src/lib/data/fleet.ts`.

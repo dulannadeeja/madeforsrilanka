@@ -3,7 +3,7 @@ import { FooterTalk, TalkStrip } from "./TalkToUs";
 
 /**
  * Lime footer with rounded top (mockup footer.f): four link columns, the big wordmark, then the copyright line.
- * Licence and company numbers only once they are real. No Privacy or homestay page yet, so no links to them.
+ * Licence and company numbers only once they are real. No homestay page yet, and no Instagram or TikTok until the owner gives the accounts, so no links to them.
  */
 export function SiteFooter() {
   const col = (title: string, links: [string, string][]) => (
@@ -16,7 +16,7 @@ export function SiteFooter() {
         <div className="mx-auto max-w-[1280px] px-4">
           <div className="grid grid-cols-2 gap-7 md:grid-cols-4">
             {col("Trips", [["Ready trips", "/trips"], ["Things to do", "/things-to-do"], ["Plan my trip", "/plan"], ["Car + driver-guide", "/car-hire"]])}
-            {col("Before you go", [["Travel guides", "/before-you-go"], ["Places to visit", "/places"], ["Safety", "/safety"]])}
+            {col("Before you go", [["Travel guides", "/before-you-go"], ["FAQ", "/#basics"], ["Places to visit", "/places"], ["Safety", "/safety"]])}
             {col("About", [["Our crew", "/crew"], ["My booking", "/my-booking"], ["Booking terms", "/terms"], ["Privacy", "/privacy"]])}
             <FooterTalk />
           </div>
