@@ -11,6 +11,7 @@ import { TalkSheet } from "@/components/site/TalkToUs";
 import { SendPlan } from "@/components/booking/SendPlan";
 import { useTrip } from "./context";
 import { LEVELS, planToQuery, type Style } from "./usePlan";
+import { AddTripButton } from "@/components/basket/BasketButtons";
 import { lineText, vehicleText } from "@/lib/trips/lines";
 
 const LEVEL_NOTE = { Simple: "Clean 3-star hotels, a pool where possible.", Boutique: "Small hotels with character, most with a pool.", Luxury: "The best hotel at each stop." };
@@ -108,6 +109,7 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
       <div className="mt-3 grid gap-2">
         <ButtonLink href={`/book?trip=${t.slug}&${planToQuery(P)}`} large full chevron>Book with a {get(t.settings, "booking.deposit_percent")}% deposit</ButtonLink>
         <small className="text-center text-small text-mute">Deposit today: {formatMoney(depositUsd(price.total, t.settings))}. The rest when you arrive.</small>
+        <AddTripButton slug={t.slug} query={planToQuery(P).toString()} />
         <SendPlan variant="ink" path={`/trips/${t.slug}?${planToQuery(P)}`} q={`trip=${t.slug}&${planToQuery(P)}`} title={t.name} />
         <Button variant="outline" large full onClick={() => window.print()}>Download as PDF</Button>
         <Button variant="outline" large full onClick={() => setTalk(true)}>Ask us on WhatsApp</Button>
