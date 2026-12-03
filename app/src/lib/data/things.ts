@@ -12,6 +12,8 @@ export type Thing = {
   id: string; name: string; placeLabel: string; region: string | null; timeText: string | null; fromPriceUsd: number; bestMonths: string | null;
   effort: "Easy" | "Moderate" | "Hard" | null; kids: boolean; older: boolean; feelings: string[]; image: string | null; isDayTrip: boolean;
   lat: number | null; lng: number | null; placePage: string | null; options: ExpOption[];
+  /** Months it runs (0–11); null = all year. offNote says why it does not run in the other months. */
+  months: number[] | null; offNote: string | null;
 };
 export type Area = { slug: string; name: string; regions: string[]; image: string | null; line: string | null; tip: string | null };
 export type PlaceCard = { id: string; name: string; sub: string; image: string | null };
@@ -29,7 +31,7 @@ export const getThings = cache(async () => {
   for (const p of places) if (p.isPage && p.thingsToDo.length === 1) placeOf[p.thingsToDo[0]] = p.id;
   const things: Thing[] = exps.map((x) => ({
     id: x.id, name: x.name, placeLabel: x.placeLabel, region: x.region, timeText: x.timeText, fromPriceUsd: x.fromPriceUsd ?? 0, bestMonths: x.bestMonths,
-    effort: x.effort, kids: x.goodWithKids, older: x.goodForOlder, feelings: x.feelings, image: x.image, isDayTrip: x.isDayTrip, lat: x.lat, lng: x.lng,
+    effort: x.effort, kids: x.goodWithKids, older: x.goodForOlder, feelings: x.feelings, image: x.image, isDayTrip: x.isDayTrip, lat: x.lat, lng: x.lng, months: x.months, offNote: x.offNote,
     placePage: placeOf[x.id] ?? null,
     options: opts.filter((o) => o.experienceId === x.id).map((o) => ({ name: o.name, detail: o.detail, priceFor2Usd: o.priceFor2Usd, extraPersonUsd: o.extraPersonUsd })),
   }));
