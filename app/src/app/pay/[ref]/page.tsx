@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { bookingFor } from "@/lib/booking/read";
@@ -7,7 +8,10 @@ import { formatMoney } from "@/lib/pricing";
 import { AutoSubmit } from "@/components/booking/AutoSubmit";
 import { SITE_URL } from "@/app/layout";
 
-export const metadata: Metadata = { title: "Pay · MadeForSriLanka", robots: { index: false } };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Pay");
+  return { title: t("metaTitle"), robots: { index: false } };
+}
 export const dynamic = "force-dynamic";
 
 /**
@@ -16,7 +20,7 @@ export const dynamic = "force-dynamic";
  * so the guest returns to My booking and the payment shows as "being confirmed".
  */
 export default async function Page({ params, searchParams }: { params: Promise<{ ref: string }>; searchParams: Promise<{ t?: string }> }) {
-  const [{ ref }, { t }] = await Promise.all([params, searchParams]);
+  const [{ ref }, { t }, tp] = await Promise.all([params, searchParams, getTranslations("Pay")]);
   const got = await bookingFor(ref, t), c = payHereConfig();
   if (!got || !c) redirect(got ? `/my-booking/${ref}?t=${t}` : "/my-booking");
   const pay = got.pays.find((p) => p.method === "payhere" && p.status === "pending");
@@ -32,15 +36,15 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     merchant_id: c.merchantId, return_url: `${back}&paid=1`, cancel_url: `${back}&cancelled=1`, notify_url: `${base}/api/payhere/notify`,
     order_id: orderId, items: `${plan.title ?? "Booking"} (${ref})`.slice(0, 100), currency, amount,
     first_name: first || got.g.name, last_name: rest.join(" ") || "-", email: got.g.email ?? "", phone: got.g.whatsapp ?? "",
-    address: "Not given", city: "Not given", country: got.g.country ?? "Not given",
+    address: "Not given", city: "Not given", country: got.g.country ?? "Not given", // i18n-ignore: sent to PayHere, not shown
     hash: checkoutHash(c, orderId, amount, currency),
   };
   return (
     <div className="mx-auto grid max-w-[520px] gap-4 px-4 py-14 text-center">
-      <h1 className="text-[clamp(28px,4vw,40px)] font-medium tracking-tight">Opening the secure card page…</h1>
-      <p>Pay {formatMoney(pay.amountUsd)} for booking <b>{ref}</b> on PayHere{c.live ? "" : " (test mode: no real money)"}.</p>
-      <AutoSubmit action={c.checkoutUrl} fields={fields} label={`Pay ${formatMoney(pay.amountUsd)} by card`} />
-      <p className="text-small text-mute">Card details go straight to PayHere. We never see your card number.</p>
+      <h1 className="text-[clamp(28px,4vw,40px)] font-medium tracking-tight">{tp("opening")}</h1>
+      <p>{tp.rich("line", { money: formatMoney(pay.amountUsd), ref, test: c.live ? "no" : "yes", b: (x) => <b>{x}</b> })}</p>
+      <AutoSubmit action={c.checkoutUrl} fields={fields} label={tp("button", { money: formatMoney(pay.amountUsd) })} />
+      <p className="text-small text-mute">{tp("note")}</p>
     </div>
   );
 }
