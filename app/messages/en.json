@@ -503,47 +503,47 @@
       "ella": {
         "when": "Day 4 · Ella",
         "caption": "Train through the tea hills",
-        "seen": "The Classic"
+        "seen": "First Love"
       },
       "yala": {
         "when": "Day 6 · Yala",
         "caption": "A leopard on the rock at sunrise",
-        "seen": "The Classic"
+        "seen": "First Love"
       },
       "galle": {
         "when": "Day 7 · Galle",
         "caption": "Sunset on the fort walls",
-        "seen": "The Classic"
+        "seen": "First Love"
       },
       "sigiriya": {
         "when": "Day 2 · Sigiriya",
         "caption": "Top of the rock before the heat",
-        "seen": "The Classic"
+        "seen": "First Love"
       },
       "coast": {
         "when": "On the road · south coast",
         "caption": "Windows down, coast road",
-        "seen": "The Full Island"
+        "seen": "Two Weeks in Paradise"
       },
       "mirissa": {
         "when": "Day 12 · Mirissa",
         "caption": "Blue whales at dawn",
-        "seen": "The Full Island"
+        "seen": "Two Weeks in Paradise"
       },
       "train": {
         "when": "Day 5 · Ella",
         "caption": "The open train door",
-        "seen": "Deep Dive"
+        "seen": "Heart of the Island"
       },
       "kandy": {
         "when": "Day 3 · Kandy",
         "caption": "Drums at the temple",
-        "seen": "Deep Dive"
+        "seen": "Heart of the Island"
       },
       "beach": {
         "when": "Day 9 · south coast",
         "caption": "A quiet beach, nobody else",
-        "seen": "The Full Island"
+        "seen": "Two Weeks in Paradise"
       },
       "falls2": {
         "when": "Day trip · 4×4",
@@ -589,7 +589,7 @@
         "train": {
           "title": "Kandy to Ella by train",
           "sub": "Drone and phone footage",
-          "seen": "The Classic"
+          "seen": "First Love"
         }
       },
       "reviews": "Guest reviews",
