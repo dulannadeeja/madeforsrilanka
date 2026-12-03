@@ -17,7 +17,7 @@ export function SiteFooter() {
           <div className="grid grid-cols-2 gap-7 md:grid-cols-4">
             {col("Trips", [["Ready trips", "/trips"], ["Things to do", "/things-to-do"], ["Plan my trip", "/plan"], ["Car + driver-guide", "/car-hire"]])}
             {col("Before you go", [["Travel guides", "/before-you-go"], ["Places to visit", "/places"], ["Safety", "/safety"]])}
-            {col("About", [["Our crew", "/crew"], ["My booking", "/my-booking"], ["Booking terms", "/terms"]])}
+            {col("About", [["Our crew", "/crew"], ["My booking", "/my-booking"], ["Booking terms", "/terms"], ["Privacy", "/privacy"]])}
             <FooterTalk />
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
