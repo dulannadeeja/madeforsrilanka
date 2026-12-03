@@ -3,6 +3,7 @@ import { useMoney } from "@/lib/pricing/useMoney";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { depositUsd, experiencePrice, get, leg, MAX_DRIVE_MINUTES, priceHire, vehicleFor, type HirePlan, type HireRow, type LegTable } from "@/lib/pricing";
 import { driveTime } from "@/lib/trips/days";
 import type { HireData } from "@/lib/data/fleet";
@@ -21,6 +22,7 @@ const MAX_GUESTS = 10;
 
 /** Car and driver-guide by the day (hire-fleet-plan.md, decisions.md 2026-12-01). The price is the price engine's priceHire. */
 export function HirePlanner({ data }: { data: HireData }) {
+  const t = useTranslations("Hire");
   const formatMoney = useMoney(); // prices in the visitor's currency
   const [h, setH] = useState<H>(FIRST), [sheet, setSheet] = useState(false), [talk, setTalk] = useState(false);
   // Lift the "Talk to us" button above the price bar on phones.
@@ -50,11 +52,11 @@ export function HirePlanner({ data }: { data: HireData }) {
   const passBy = (a: string, b: string) => legs.get([a, b].sort().join("|"))?.passBy;
   const rounded = p.lines[0].amount - v.dayRateUsd * p.dayCount;
   const label: Record<string, [string, string]> = {
-    dayRate: [`${car.name} and driver-guide · ${p.dayCount} day${p.dayCount > 1 ? "s" : ""}`, `${formatMoney(v.dayRateUsd)} a day · ${kmDay} km a day included${rounded ? " · total rounded up to the nearest USD 5" : ""}`],
-    extraKm: ["Extra km", p.extraKm ? `${p.extraKm} km over ${kmDay * p.dayCount} km · ${formatMoney(v.extraKmUsd * 100)} per 100 km` : `about ${p.km} km in all · within the ${kmDay * p.dayCount} km included`],
-    tolls: ["Expressway tolls", p.lines.find((l) => l.key === "tolls")!.amount ? "for the planned route" : "no expressway on this route"],
-    driverStay: ["Driver-guide's stay", p.dayCount > 1 ? `${p.dayCount - 1} night${p.dayCount > 2 ? "s" : ""} · ${formatMoney(get(s, "driver.stay_per_night"))} a night` : "no nights"],
-    addOns: ["Things to do", Object.values(h.adds).flat().map((x) => data.things[x]?.name).filter(Boolean).join(", ")],
+    dayRate: [t("lines.dayRate", { car: car.name, n: p.dayCount }), ((x: string) => (rounded ? t("lines.rounded", { text: x }) : x))(t("lines.dayRateNote", { price: formatMoney(v.dayRateUsd), km: kmDay }))],
+    extraKm: [t("lines.extraKm"), p.extraKm ? t("lines.extraKmNote", { over: p.extraKm, incl: kmDay * p.dayCount, price: formatMoney(v.extraKmUsd * 100) }) : t("lines.withinKm", { km: p.km, incl: kmDay * p.dayCount })],
+    tolls: [t("lines.tolls"), p.lines.find((l) => l.key === "tolls")!.amount ? t("lines.tollsRoute") : t("lines.tollsNone")],
+    driverStay: [t("lines.stay"), p.dayCount > 1 ? t("lines.stayNote", { n: p.dayCount - 1, price: formatMoney(get(s, "driver.stay_per_night")) }) : t("lines.noNights")],
+    addOns: [t("lines.addOns"), Object.values(h.adds).flat().map((x) => data.things[x]?.name).filter(Boolean).join(", ")],
   };
   const pay = one ? p.total : depositUsd(p.total, s);
   const bookHref = `/book?${new URLSearchParams({ hire: h.d.map((d) => d.p + (d.out ? "*" : "")).join(","), start: h.start, end: h.end, adults: String(h.adults), kids: String(h.kids), ...(h.date ? { from: h.date } : {}), ...(h.x4 ? { x4: "1" } : {}) })}`;
@@ -64,90 +66,90 @@ export function HirePlanner({ data }: { data: HireData }) {
     </select>);
   const price = () => (
     <div>
-      <h2 className="text-[24px] font-medium tracking-tight">Your price</h2>
+      <h2 className="text-[24px] font-medium tracking-tight">{t("yourPrice")}</h2>
       <dl className="mt-2">{p.lines.map((l) => (
         <div key={l.key} className="flex items-start justify-between gap-3 border-b border-line py-3"><dt><span className="block">{label[l.key][0]}</span><small className="text-small text-mute">{label[l.key][1]}</small></dt><dd className="shrink-0 tabular-nums">{formatMoney(l.amount)}</dd></div>))}
       </dl>
-      <div className="mt-3 flex items-center justify-between rounded-[16px] bg-lime px-4 py-3 text-[22px] font-medium"><span>Total</span><span className="tabular-nums" data-total>{formatMoney(p.total)}</span></div>
-      <p className="mt-2 text-small text-mute">{formatMoney(p.perPerson)} per person</p>
+      <div className="mt-3 flex items-center justify-between rounded-[16px] bg-lime px-4 py-3 text-[22px] font-medium"><span>{t("total")}</span><span className="tabular-nums" data-total>{formatMoney(p.total)}</span></div>
+      <p className="mt-2 text-small text-mute">{t("perPerson", { price: formatMoney(p.perPerson) })}</p>
       <div className="mt-3 grid gap-2">
-        <ButtonLink href={bookHref} large full chevron>{one ? "Book and pay" : `Book with a ${get(s, "booking.deposit_percent")}% deposit`}</ButtonLink>
-        <small className="text-center text-small text-mute">{one ? `Pay now ${formatMoney(pay)} · free cancellation until 24 hours before` : `Deposit now ${formatMoney(pay)} · the rest when you arrive`}</small>
-        <Button variant="outline" large full onClick={() => setTalk(true)}>Ask us on WhatsApp</Button>
+        <ButtonLink href={bookHref} large full chevron>{one ? t("bookPay") : t("bookDeposit", { n: get(s, "booking.deposit_percent") })}</ButtonLink>
+        <small className="text-center text-small text-mute">{one ? t("payNow", { price: formatMoney(pay) }) : t("depositNow", { price: formatMoney(pay) })}</small>
+        <Button variant="outline" large full onClick={() => setTalk(true)}>{t("whatsapp")}</Button>
       </div>
-      <p className="mt-3 text-center"><Link href="/plan" className="inline-flex min-h-[44px] items-center underline">Want us to book hotels too? Make it a planned trip</Link></p>
+      <p className="mt-3 text-center"><Link href="/plan" className="inline-flex min-h-[44px] items-center underline">{t("planned")}</Link></p>
     </div>);
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start">
       <div className="grid gap-6">
         <section className="rounded-[24px] bg-card p-5">
-          <h2 className="text-[24px] font-medium tracking-tight">Your group</h2>
-          <Stepper label="Adults" unit="adult" value={h.adults} min={1} max={MAX_GUESTS - h.kids} onChange={(x) => set({ adults: x })} />
-          <Stepper label="Children" hint="0–17" unit="child" value={h.kids} min={0} max={MAX_GUESTS - h.adults} onChange={(x) => set({ kids: x })} />
+          <h2 className="text-[24px] font-medium tracking-tight">{t("group")}</h2>
+          <Stepper label={t("adults")} unit={t("adultUnit")} value={h.adults} min={1} max={MAX_GUESTS - h.kids} onChange={(x) => set({ adults: x })} />
+          <Stepper label={t("children")} hint="0–17" unit={t("childUnit")} value={h.kids} min={0} max={MAX_GUESTS - h.adults} onChange={(x) => set({ kids: x })} />
           <div className="mt-2 flex items-center gap-3 rounded-[16px] bg-tint p-3">
             {car.image && <span className="relative size-20 shrink-0 overflow-hidden rounded-[12px]"><Image src={`/img/${car.image}.jpg`} alt="" fill sizes="80px" className="object-cover" /></span>}
-            <span className="grid"><b className="font-semibold">{car.name}</b><span>{car.line} · air conditioning</span>
-              <small className="text-small text-mute">Chosen for {guests} guest{guests > 1 ? "s" : ""}. Child seats free for ages 7 and under. <Link href="/crew" className="tap underline">See our cars</Link></small></span>
+            <span className="grid"><b className="font-semibold">{car.name}</b><span>{t("carLine", { line: car.line ?? "" })}</span>
+              <small className="text-small text-mute">{t("chosenFor", { n: guests })} <Link href="/crew" className="tap underline">{t("seeCars")}</Link></small></span>
           </div>
-          <label className="mt-3 flex min-h-[44px] items-center gap-3"><input type="checkbox" className="size-5 accent-ink" checked={h.x4} onChange={(e) => set({ x4: e.target.checked })} />I&apos;d like a 4×4 (on request; we confirm the price)</label>
+          <label className="mt-3 flex min-h-[44px] items-center gap-3"><input type="checkbox" className="size-5 accent-ink" checked={h.x4} onChange={(e) => set({ x4: e.target.checked })} />{t("x4")}</label>
         </section>
 
         <section className="rounded-[24px] bg-card p-5">
-          <h2 className="text-[24px] font-medium tracking-tight">When</h2>
-          <label className="mt-2 grid gap-1 sm:flex sm:items-center sm:gap-3">First day
+          <h2 className="text-[24px] font-medium tracking-tight">{t("when")}</h2>
+          <label className="mt-2 grid gap-1 sm:flex sm:items-center sm:gap-3">{t("firstDay")}
             <input type="date" value={h.date} min={new Date().toISOString().slice(0, 10)} onChange={(e) => set({ date: e.target.value })} className="min-h-[46px] rounded-[14px] bg-tint px-3" /></label>
-          <p className="mt-2 text-mute">{p.dayCount} day{p.dayCount > 1 ? "s" : ""}{p.dayCount > 1 ? ` · ${p.dayCount - 1} night${p.dayCount > 2 ? "s" : ""}` : ""}. Up to {maxDays} days (longer: ask us).</p>
+          <p className="mt-2 text-mute">{t("upTo", { text: p.dayCount > 1 ? t("daysNights", { days: p.dayCount, nights: p.dayCount - 1 }) : t("days", { days: p.dayCount }), max: maxDays })}</p>
         </section>
 
         <section className="grid gap-3 rounded-[24px] bg-card p-5">
-          <h2 className="text-[24px] font-medium tracking-tight">Your route</h2>
-          <label className="grid gap-1 sm:flex sm:items-center sm:gap-3"><b className="font-semibold">Start: pickup at</b>{sel(h.start, (x) => set({ start: x }), "Where the hire starts")}</label>
+          <h2 className="text-[24px] font-medium tracking-tight">{t("route")}</h2>
+          <label className="grid gap-1 sm:flex sm:items-center sm:gap-3"><b className="font-semibold">{t("start")}</b>{sel(h.start, (x) => set({ start: x }), t("startLabel"))}</label>
           {p.rows.map((r) => {
             const day = h.d[r.index], warn = r.tooLong, near = data.stops.find((x) => x.id === r.to)?.near ?? [], adds = h.adds[r.index] ?? [], pb = !r.dayOut && passBy(r.from, r.to);
             return (
               <article key={r.index} className={`grid gap-1.5 text-[14.5px] ${warn ? "rounded-[20px] bg-[#FFF1E0] p-4 shadow-[inset_0_0_0_1.5px_#C2410C]" : "border-b border-line pb-4 pt-1"}`}>
-                {r.last ? <label className="grid gap-1 sm:flex sm:items-center sm:gap-3"><b className="font-semibold">Day {r.index + 1}: end at</b>{sel(h.end, (x) => set({ end: x }), "Where the hire ends")}</label> : <>
-                  <label className="grid gap-1 sm:flex sm:items-center sm:gap-3"><b className="font-semibold">Day {r.index + 1}: sleep in</b>{sel(day.out ? r.from : day.p, (x) => setDay(r.index, { p: x }), `Where you sleep after day ${r.index + 1}`, day.out)}</label>
-                  <label className="flex min-h-[44px] items-center gap-3"><input type="checkbox" className="size-5 accent-ink" checked={!!day.out} onChange={(e) => setDay(r.index, { out: e.target.checked, p: e.target.checked ? r.from : day.p })} />A day out from here, back the same evening</label></>}
-                <p className="flex gap-2"><Icon name="car" className="mt-0.5 shrink-0" /><span>{r.dayOut ? `A day out from ${name(r.from)}: about ${get(s, "hire.day_out_km")} km` : `${name(r.from)} to ${name(r.to)} · about ${driveTime(r.minutes)} by road · ${r.km} km`}{r.tollUsd ? ` · tolls ${formatMoney(r.tollUsd)}` : ""}</span></p>
-                {pb && <p className="text-small text-mute">You pass by {pb}</p>}
-                {warn && <p className="font-medium">⚠ More than {MAX_DRIVE_MINUTES / 60} hours of driving. That is too long for one safe day. <button type="button" onClick={() => split(r)} className="inline-flex min-h-[44px] items-center underline">Add a night in between</button></p>}
-                {r.last && h.end === "airport" && <p className="text-mute">Drop-off at the airport for your flight.</p>}
+                {r.last ? <label className="grid gap-1 sm:flex sm:items-center sm:gap-3"><b className="font-semibold">{t("endAt", { n: r.index + 1 })}</b>{sel(h.end, (x) => set({ end: x }), t("endLabel"))}</label> : <>
+                  <label className="grid gap-1 sm:flex sm:items-center sm:gap-3"><b className="font-semibold">{t("sleepIn", { n: r.index + 1 })}</b>{sel(day.out ? r.from : day.p, (x) => setDay(r.index, { p: x }), t("sleepLabel", { n: r.index + 1 }), day.out)}</label>
+                  <label className="flex min-h-[44px] items-center gap-3"><input type="checkbox" className="size-5 accent-ink" checked={!!day.out} onChange={(e) => setDay(r.index, { out: e.target.checked, p: e.target.checked ? r.from : day.p })} />{t("dayOut")}</label></>}
+                <p className="flex gap-2"><Icon name="car" className="mt-0.5 shrink-0" /><span>{r.dayOut ? t("dayOutLine", { place: name(r.from), km: get(s, "hire.day_out_km") }) : t("legLine", { from: name(r.from), to: name(r.to), time: driveTime(r.minutes), km: r.km })}{r.tollUsd ? t("tollLine", { price: formatMoney(r.tollUsd) }) : ""}</span></p>
+                {pb && <p className="text-small text-mute">{t("passBy", { place: pb })}</p>}
+                {warn && <p className="font-medium">{t("tooLong", { h: MAX_DRIVE_MINUTES / 60 })} <button type="button" onClick={() => split(r)} className="inline-flex min-h-[44px] items-center underline">{t("split")}</button></p>}
+                {r.last && h.end === "airport" && <p className="text-mute">{t("dropoff")}</p>}
                 {near.length > 0 && <div className="grid">{near.map((id) => { const on = adds.includes(id); return (
                   <button key={id} type="button" aria-pressed={on} onClick={() => toggleAdd(r.index, id)} className="flex min-h-[44px] w-full items-center gap-2.5 text-left text-[14.5px]">
                     <span aria-hidden className={`grid size-5 shrink-0 place-items-center rounded-full text-[12px] ${on ? "bg-ink text-white" : "shadow-[inset_0_0_0_1.5px_var(--color-ink)]"}`}>{on ? "✓" : "+"}</span>
                     <span className="min-w-0 flex-1">{data.things[id]?.name}</span><b className="shrink-0 font-medium tabular-nums">+{formatMoney(experiencePrice(data.prices[id], guests))}</b></button>); })}</div>}
-                {!r.last && <button type="button" onClick={() => removeDay(r.index)} aria-label={`Remove day ${r.index + 1}`} className="inline-flex min-h-[44px] w-fit items-center underline">Remove this day</button>}
+                {!r.last && <button type="button" onClick={() => removeDay(r.index)} aria-label={t("removeLabel", { n: r.index + 1 })} className="inline-flex min-h-[44px] w-fit items-center underline">{t("remove")}</button>}
               </article>
             );
           })}
-          {p.dayCount < maxDays && <Button variant="outline" onClick={addDay}>+ Add a day</Button>}
-          <div className="overflow-hidden rounded-[20px]"><RouteMap key={ids.join("|")} ids={ids} ariaLabel="Map of your route" /></div>
+          {p.dayCount < maxDays && <Button variant="outline" onClick={addDay}>{t("addDay")}</Button>}
+          <div className="overflow-hidden rounded-[20px]"><RouteMap key={ids.join("|")} ids={ids} ariaLabel={t("mapLabel")} /></div>
         </section>
 
         <section className="rounded-[24px] bg-card p-5">
-          <h2 className="text-[24px] font-medium tracking-tight">Fair rules</h2>
+          <h2 className="text-[24px] font-medium tracking-tight">{t("rules.title")}</h2>
           <ul className="mt-2 grid list-disc gap-1.5 pl-5">
-            <li>A driving day is up to 10 hours, with about 6 hours of driving at most.</li>
-            <li>No driving after 8 pm, except to the airport.</li>
-            <li>Longer days only when safe: {formatMoney(get(s, "hire.extra_hour"))} an extra hour.</li>
-            <li>{kmDay} km a day included. Extra km: {formatMoney(v.extraKmUsd * 100)} per 100 km.</li>
-            <li>Expressway tolls for the planned route are included. New tolls from changes on the road go on the final bill.</li>
-            <li>You book your hotels. Pick ones within about {get(s, "own_hotels.free_km")} km of each stop, with a driver room if you can. We arrange your driver-guide&apos;s room and meals.</li>
-            <li>Tickets are not included. Add them with + on each day, or pay at the gate.</li>
-            <li>{one ? "1 day: pay in full; free cancellation until 24 hours before." : `${get(s, "booking.deposit_percent")}% deposit; the rest when you arrive. Full refund 30 or more days before, minus payment fees. Move your dates once, free.`}</li>
+            <li>{t("rules.r1")}</li>
+            <li>{t("rules.r2")}</li>
+            <li>{t("rules.r3", { price: formatMoney(get(s, "hire.extra_hour")) })}</li>
+            <li>{t("rules.r4", { km: kmDay, price: formatMoney(v.extraKmUsd * 100) })}</li>
+            <li>{t("rules.r5")}</li>
+            <li>{t("rules.r6", { km: get(s, "own_hotels.free_km") })}</li>
+            <li>{t("rules.r7")}</li>
+            <li>{one ? t("rules.oneDay") : t("rules.deposit", { n: get(s, "booking.deposit_percent") })}</li>
           </ul>
         </section>
       </div>
-      <aside aria-label="Your price" className="hidden rounded-[28px] bg-card p-5 lg:sticky lg:top-24 lg:block">{price()}</aside>
+      <aside aria-label={t("yourPrice")} className="hidden rounded-[28px] bg-card p-5 lg:sticky lg:top-24 lg:block">{price()}</aside>
 
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-line bg-card px-4 pb-[calc(10px+env(safe-area-inset-bottom,0px))] pt-2.5 lg:hidden">
-        <div className="min-w-0"><div className="text-[22px] font-medium tabular-nums">{formatMoney(p.perPerson)}<small className="text-small font-normal"> per person</small></div>
-          <small className="block truncate text-small text-mute">{formatMoney(p.total)} for {guests} · {p.dayCount} day{p.dayCount > 1 ? "s" : ""}</small></div>
-        <button type="button" onClick={() => setSheet(true)} className="inline-flex min-h-[54px] shrink-0 items-center rounded-full bg-lime px-6 text-[17px] font-medium">Book</button>
+        <div className="min-w-0"><div className="text-[22px] font-medium tabular-nums">{formatMoney(p.perPerson)}<small className="text-small font-normal">{t("perPersonShort")}</small></div>
+          <small className="block truncate text-small text-mute">{t("barLine", { price: formatMoney(p.total), guests, days: p.dayCount })}</small></div>
+        <button type="button" onClick={() => setSheet(true)} className="inline-flex min-h-[54px] shrink-0 items-center rounded-full bg-lime px-6 text-[17px] font-medium">{t("book")}</button>
       </div>
-      <Sheet open={sheet} onClose={() => setSheet(false)} title="Your price">{price()}</Sheet>
+      <Sheet open={sheet} onClose={() => setSheet(false)} title={t("yourPrice")}>{price()}</Sheet>
       <TalkSheet open={talk} onClose={() => setTalk(false)} />
     </div>
   );

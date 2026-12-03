@@ -13,10 +13,8 @@ const NOT_MOVED_YET = new Set([
   "src/app/basket/checkout/page.tsx",
   "src/app/basket/page.tsx",
   "src/app/book/page.tsx",
-  "src/app/car-hire/page.tsx",
   "src/app/components/Showcase.tsx",
   "src/app/components/page.tsx",
-  "src/app/crew/page.tsx",
   "src/app/my-booking/[ref]/page.tsx",
   "src/app/my-booking/[ref]/trip/page.tsx",
   "src/app/my-booking/page.tsx",
@@ -30,8 +28,6 @@ const NOT_MOVED_YET = new Set([
   "src/components/booking/ChargedInUsd.tsx",
   "src/components/booking/MyBookingForms.tsx",
   "src/components/booking/SendPlan.tsx",
-  "src/components/crew/FleetCards.tsx",
-  "src/components/hire/HirePlanner.tsx",
 ]);
 
 const files = execSync("git ls-files -co --exclude-standard 'src/**/*.tsx'", { encoding: "utf8" }).trim().split("\n").filter(Boolean);
