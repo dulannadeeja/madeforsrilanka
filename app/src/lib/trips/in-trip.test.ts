@@ -1,0 +1,42 @@
+import { describe, expect, it } from "vitest";
+import { getTripDetail, type TripDetail } from "@/lib/data/trip";
+import { planFromQuery } from "./plan";
+import { bookedDays, tripMoment } from "./in-trip";
+
+const trip = async (slug: string) => (await getTripDetail(slug)) as TripDetail;
+
+describe("the guest's trip, day by day", () => {
+  it("The Classic as booked: every day once, in order, ending at the airport", async () => {
+    const t = await trip("the-classic"), d = bookedDays(t, planFromQuery(t, "adults=2"));
+    expect(d[0].first).toBe(1);
+    for (let i = 1; i < d.length; i++) expect(d[i].first).toBe(d[i - 1].last + 1);
+    expect(d[d.length - 1].place).toBe("The airport");
+  }, 60_000);
+
+  it("extra beach nights come before the flight home, and the trip gets longer", async () => {
+    const t = await trip("the-classic"), base = bookedDays(t, planFromQuery(t, "adults=2")), more = bookedDays(t, planFromQuery(t, "adults=2&nd=2"));
+    const beach = more.find((x) => /by the sea/.test(x.title))!;
+    expect(beach.last - beach.first + 1).toBe(2);
+    expect(more[more.length - 1].last).toBe(base[base.length - 1].last + 2);
+  });
+
+  it("a shorter trip has fewer days", async () => {
+    const t = await trip("the-classic"), base = bookedDays(t, planFromQuery(t, "adults=2")), less = bookedDays(t, planFromQuery(t, "adults=2&nd=-1"));
+    expect(less[less.length - 1].last).toBe(base[base.length - 1].last - 1);
+  });
+
+  it("an extra the guest added shows on its day; one they didn't add does not", async () => {
+    const t = await trip("the-classic"), id = t.routes[0].days.flatMap((x) => x.addOns)[0], name = t.experiences[id].name;
+    expect(bookedDays(t, planFromQuery(t, `adults=2&adds=${id}`)).some((x) => x.things.includes(name))).toBe(true);
+    expect(bookedDays(t, planFromQuery(t, "adults=2")).some((x) => x.things.includes(name))).toBe(false);
+  });
+});
+
+describe("where the guest is today", () => {
+  const days = [{ first: 1, last: 1 }, { first: 2, last: 3 }, { first: 4, last: 4 }].map((x, i) => ({ ...x, label: "", place: "P" + i, title: "", effort: "Easy", things: [], note: null }));
+  it("before the trip: days to go", () => expect(tripMoment("2027-01-10", "2027-01-07", days)).toMatchObject({ when: "before", inDays: 3 }));
+  it("arrival day is Day 1", () => expect(tripMoment("2027-01-10", "2027-01-10", days)).toMatchObject({ when: "during", day: 1, total: 4, today: { place: "P0" } }));
+  it("a day inside a multi-day stop", () => expect(tripMoment("2027-01-10", "2027-01-12", days)).toMatchObject({ day: 3, today: { place: "P1" } }));
+  it("across a month end", () => expect(tripMoment("2027-01-30", "2027-02-02", days)).toMatchObject({ day: 4, today: { place: "P2" } }));
+  it("after the last day: ended", () => expect(tripMoment("2027-01-10", "2027-01-14", days)).toMatchObject({ when: "after" }));
+});
