@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { useTranslations } from "next-intl";
 import { Icon } from "./Icon";
 
 /**
@@ -7,7 +8,7 @@ import { Icon } from "./Icon";
  * Escape, the ✕ or a tap on the dimmed page closes it. Focus moves in, and goes back where it came from on close.
  */
 export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const t = useTranslations("UI"), ref = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
   useEffect(() => { close.current = onClose; });
   useEffect(() => {
@@ -29,7 +30,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-sand md:hidden" aria-hidden />
         <div className="mb-3 flex items-start justify-between gap-4">
           <h2 className="text-2xl font-medium tracking-tight">{title}</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="grid size-11 shrink-0 place-items-center rounded-full bg-tint"><Icon name="close" /></button>
+          <button type="button" onClick={onClose} aria-label={t("close")} className="grid size-11 shrink-0 place-items-center rounded-full bg-tint"><Icon name="close" /></button>
         </div>
         {children}
       </div>

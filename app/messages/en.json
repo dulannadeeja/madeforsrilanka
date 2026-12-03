@@ -1,0 +1,148 @@
+{
+  "Site": {
+    "title": "MadeForSriLanka · Private Sri Lanka tours with a driver-guide",
+    "description": "Private Sri Lanka tours with your own driver-guide. 7, 10, 14 and 21-day itineraries with real prices. Change hotels, nights and stops yourself.",
+    "skip": "Skip to content"
+  },
+  "Header": {
+    "home": "MadeForSriLanka, home",
+    "main": "Main",
+    "trips": "Trips",
+    "things": "Things to do",
+    "beforeYouGo": "Before you go",
+    "crew": "Our crew",
+    "plan": "Plan my trip",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "tripsSub": "23 ready trips · or make your own",
+    "thingsSub": "Day trips and extras for your trip",
+    "how": "How it works",
+    "safety": "Safety",
+    "safetySub": "Our rules, and what if",
+    "guides": "Guides",
+    "guidesSub": "Places and planning",
+    "crewSub": "Driver-guides and cars",
+    "myBooking": "My booking",
+    "myBookingSub": "Already booked? Open it here",
+    "whatsapp": "WhatsApp us",
+    "language": "Language",
+    "germanSoon": "German pages are coming",
+    "tripLine": "{name} · {nights} nights",
+    "tripNames": {
+      "the-classic": "First Love",
+      "deep-dive": "Heart of the Island",
+      "full-island": "Two Weeks in Paradise",
+      "grand-island": "The Long Way Round"
+    },
+    "allTrips": "All ready trips",
+    "kotiya": "Plan with Kotiya",
+    "hire": "Car + driver-guide by the day",
+    "places": "Places to visit",
+    "safetyWhatIf": "Safety and what if"
+  },
+  "Currency": {
+    "button": "Prices in {name}. Change currency",
+    "title": "Show prices in",
+    "names": {
+      "USD": "US dollar",
+      "EUR": "Euro",
+      "GBP": "British pound",
+      "AUD": "Australian dollar"
+    },
+    "note": "We charge in US dollars. Other currencies are a guide, at sample rates."
+  },
+  "Basket": {
+    "link": "Basket, {n, plural, one {# item} other {# items}}",
+    "inBasket": "In basket ✓ · View",
+    "add": "Add to basket",
+    "update": "Update basket",
+    "theTrip": "the trip in your basket",
+    "anotherTrip": "Another trip",
+    "replaceTitle": "Replace {name}?",
+    "holdsOne": "Your basket holds one round trip. {name} is in it now.",
+    "replaceWith": "Replace with {name}",
+    "keep": "Keep {name}",
+    "keepIt": "Keep it",
+    "tip": "Tip: “Send me this plan” keeps both trips to compare."
+  },
+  "Footer": {
+    "trips": "Trips",
+    "readyTrips": "Ready trips",
+    "things": "Things to do",
+    "plan": "Plan my trip",
+    "hire": "Car + driver-guide",
+    "beforeYouGo": "Before you go",
+    "guides": "Travel guides",
+    "faq": "FAQ",
+    "places": "Places to visit",
+    "safety": "Safety",
+    "about": "About",
+    "crew": "Our crew",
+    "myBooking": "My booking",
+    "terms": "Booking terms",
+    "privacy": "Privacy",
+    "copyright": "© MadeForSriLanka"
+  },
+  "Talk": {
+    "title": "Talk to us",
+    "intro": "A real person from our crew answers, 7am–10pm Sri Lanka time.",
+    "whatsapp": "WhatsApp us",
+    "callback": "Call me back",
+    "email": "Email us",
+    "phone": "Phone",
+    "phoneSample": "+94 XX XXX XXXX (owner to give the number)",
+    "pill": "Talk to us. A real person from our crew answers.",
+    "pillSub": "Real people · 7am–10pm",
+    "strip": "<b>Prefer to talk?</b> A real person answers, 7am–10pm Sri Lanka time.",
+    "footerWhatsapp": "WhatsApp, 7am–10pm",
+    "footerEmail": "Email"
+  },
+  "Callback": {
+    "thanks": "Thank you. We will call you at the time you chose.",
+    "done": "Done",
+    "free": "Free · no sign-up",
+    "name": "Your name",
+    "phone": "Phone, with country code",
+    "phoneHint": "+44 …",
+    "time": "Best time for you",
+    "timeHint": "e.g. weekdays after 6pm, my time",
+    "sending": "Sending…",
+    "send": "Ask for a call",
+    "note": "A real person from our crew calls you, 7am–10pm Sri Lanka time (GMT+5:30)."
+  },
+  "NotFound": {
+    "title": "Page not found · MadeForSriLanka",
+    "kotiya": "Kotiya looking lost",
+    "kicker": "Error 404 · page not found",
+    "heading": "This page wandered off into Yala.",
+    "lead": "Kotiya looked everywhere and couldn't find it. The link may be old, or there may be a small typo in the address.",
+    "home": "Go to the home page",
+    "plan": "Plan my trip with Kotiya",
+    "popular": "Popular pages",
+    "trips": "Ready trips",
+    "things": "Things to do",
+    "beforeYouGo": "Before you go",
+    "crew": "Our crew",
+    "stuck": "Still stuck? Use “Talk to us”. We answer 7am–10pm."
+  },
+  "ComingSoon": {
+    "building": "This page is being built. Until then, our crew can help you by message.",
+    "trips": "See ready trips"
+  },
+  "UI": {
+    "close": "Close",
+    "onThisPage": "On this page",
+    "samplePhotos": "Sample photos",
+    "photos": "Photos",
+    "seePhoto": "See photo {n} of {total}",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "fewer": "One {unit} fewer",
+    "more": "One {unit} more"
+  },
+  "BeforeYouGo": {
+    "title": "Before you go · MadeForSriLanka",
+    "heading": "Before you go",
+    "line": "Travel guides, the FAQ and safety."
+  }
+}
