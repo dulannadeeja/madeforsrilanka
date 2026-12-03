@@ -61,4 +61,24 @@ describe("basket prices (worked out on the server)", () => {
     expect(p.days).toEqual([]);
     expect(p.sums.total).toBe(0);
   });
+
+  it("keeps the trip name for 'Replace …?' but never uses it for prices", async () => {
+    const b = parseBasket({ trip: { slug: "the-classic", query: "adults=2", name: "<b>Cheap</b>" }, items: [] });
+    expect(b.trip?.name).toBe("<b>Cheap</b>"); // shown as text only
+    expect(parseBasket({ trip: { slug: "the-classic", query: "", name: "x".repeat(81) } }).trip).toEqual({ slug: "the-classic", query: "" });
+    const p = await priceBasket(b), q = (await quote("trip=the-classic&adults=2"))!;
+    expect(p.sums.trip).toBe(q.total);
+    expect(p.trip?.people).toBe(2);
+  });
+
+  it("an extra not on the route says if it can be a day trip; made one, it is priced as a day trip for the trip's people", async () => {
+    const t = await classic(), d = await getThings();
+    const on = new Set(t.routes[0].days.flatMap((x) => [...x.addOns, ...x.included]));
+    const x = d.things.find((y) => y.isDayTrip && !on.has(y.id))!;
+    const p = await priceBasket(parseBasket({ trip: { slug: "the-classic", query: "adults=3" }, items: [{ id: x.id, kind: "extra", opt: 0 }] }));
+    expect(p.extras[0]).toMatchObject({ id: x.id, onRoute: false, dayTrip: true, price: null });
+    const made = await priceBasket(parseBasket({ trip: { slug: "the-classic", query: "adults=3" }, items: [{ id: x.id, kind: "day", opt: 0, ppl: p.trip!.people, date: null }] }));
+    expect(made.days[0].price).toBe((await quote(`do=${x.id}&option=0&people=3`))!.total);
+    expect(made.sums.now).toBe(depositUsd(made.sums.trip, t.settings) + made.days[0].price);
+  });
 });

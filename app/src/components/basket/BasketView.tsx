@@ -23,6 +23,8 @@ export function BasketView({ names }: { names: Record<string, string> }) {
   const saved = useSavedList(SAVED_KEY).list.filter((id) => names[id] && !B.has(id));
   const [P, setP] = useState<{ key: string; p: PricedBasket } | null>(null);
   useEffect(() => { let live = true; priceBasketAction(JSON.parse(key)).then((p) => { if (live) setP({ key, p }); }); return () => { live = false; }; }, [key]);
+  // Phone bar: lift "Talk to us" above it while the basket has something in it.
+  useEffect(() => { if (!n) return; document.body.dataset.bar = ""; return () => { delete document.body.dataset.bar; }; }, [n]);
   const p = P?.key === key ? P.p : P?.p ?? null;
 
   if (!n) return (
@@ -52,7 +54,9 @@ export function BasketView({ names }: { names: Record<string, string> }) {
           {ext.length > 0 && <><p className="mt-2 text-small font-semibold text-mute">{p?.trip ? "Added to your days" : "Waiting for a trip"}</p>
             <ul className="grid">{ext.map((e) => <Row key={e.id} id={e.id} name={e.name} image={e.image} off={!e.onRoute} price={e.price} onRemove={() => B.remove(e.id)}
               line={e.included ? `${e.dayLabel} · ticket already included` : e.onRoute ? e.dayLabel ?? "On your route" : ""}
-              note={e.onRoute ? null : p?.trip ? `Not on the route of ${p.trip.name}.` : "Pick a round trip to add this to its days."} />)}</ul></>}
+              note={e.onRoute ? null : p?.trip ? `Not on the route of ${p.trip.name}.` : "Pick a round trip to add this to its days."}
+              extra={!e.onRoute && e.dayTrip ? <button type="button" onClick={() => B.update(e.id, { kind: "day", date: null, ppl: p?.trip?.people ?? 2, zone: null })}
+                className="inline-flex min-h-[44px] items-center font-medium text-ink underline">Make it a day trip</button> : null} />)}</ul></>}
           {p?.trip && !ext.length && <p className="text-mute">Add things to do on your route. <Link href="/things-to-do" className="underline">Browse</Link></p>}
         </section>
 
@@ -82,6 +86,12 @@ export function BasketView({ names }: { names: Record<string, string> }) {
           <p className="flex gap-2 text-small"><Icon name="tick" size={16} className="mt-0.5 shrink-0" />{s.trip ? "Full refund if you cancel 30+ days before, minus payment fees" : "Free cancellation until 24 h before"}</p>
         </> : <p className="text-mute">Working out the price…</p>}
       </aside>
+      {/* Phone checkout bar (mockup .cbar) */}
+      <div className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 rounded-t-[20px] bg-[#14140F] px-4 pb-[calc(10px+env(safe-area-inset-bottom,0px))] pt-2.5 lg:hidden">
+        <span className="text-[14px] text-[#C9C9BC] tabular-nums">Pay now <b className="ml-1.5 text-[20px] font-medium text-lime">{s ? formatMoney(s.now) : "…"}</b></span>
+        {s && s.now > 0 ? <Link href="/basket/checkout" className="inline-flex min-h-[44px] shrink-0 items-center rounded-full bg-lime px-5 font-semibold text-ink">Checkout</Link>
+          : <span aria-disabled="true" className="inline-flex min-h-[44px] shrink-0 items-center rounded-full bg-lime px-5 font-semibold text-ink opacity-45">Checkout</span>}
+      </div>
     </div>
   );
 }
@@ -94,7 +104,7 @@ function Row({ id, name, image, line, note, off, price, onRemove, extra }: { id:
   return (
     <li className={`grid grid-cols-[64px_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 border-t border-line py-3 ${off ? "text-mute" : ""}`}>
       <Link href={`/things-to-do/${id}`} className="relative aspect-square overflow-hidden rounded-[12px] bg-tint" aria-hidden tabIndex={-1}>{image && <Image src={`/img/${image}.jpg`} alt="" fill sizes="64px" className="object-cover" />}</Link>
-      <span className="grid gap-1"><Link href={`/things-to-do/${id}`} className="font-semibold">{name}</Link>{line && <small className="text-small text-mute">{line}</small>}{note && <small className="text-small">{note}</small>}</span>
+      <span className="grid gap-1"><Link href={`/things-to-do/${id}`} className="-my-2.5 flex min-h-[44px] items-center font-semibold">{name}</Link>{line && <small className="text-small text-mute">{line}</small>}{note && <small className="text-small">{note}</small>}</span>
       <span className="grid justify-items-end"><b className="whitespace-nowrap font-semibold tabular-nums">{price == null ? "–" : price === 0 ? "Included" : formatMoney(price)}</b>
         <button type="button" onClick={onRemove} aria-label={`Remove ${name}`} className="min-h-[44px] text-small underline">Remove</button></span>
       {extra && <div className="col-span-3 sm:col-span-2 sm:col-start-2">{extra}</div>}

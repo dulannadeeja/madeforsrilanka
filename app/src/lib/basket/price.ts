@@ -6,10 +6,10 @@ import { derive, planFromQuery, planToQuery } from "@/lib/trips/plan";
 import { experiencePrice } from "@/lib/pricing";
 import type { Basket } from "./types";
 
-export type PricedExtra = { id: string; name: string; image: string | null; onRoute: boolean; included: boolean; dayLabel: string | null; price: number | null };
+export type PricedExtra = { id: string; name: string; image: string | null; /** it is also sold as a day trip with pickup */ dayTrip: boolean; onRoute: boolean; included: boolean; dayLabel: string | null; price: number | null };
 export type PricedDay = { id: string; name: string; image: string | null; option: string; date: string | null; ppl: number; zone: string | null; price: number; query: string };
 export type PricedBasket = {
-  trip: { slug: string; name: string; image: string | null; title: string; summary: string[]; price: number; href: string; /** the trip with its added extras, for checkout */ query: string; own: boolean } | null;
+  trip: { slug: string; name: string; image: string | null; title: string; summary: string[]; price: number; href: string; /** the trip with its added extras, for checkout */ query: string; own: boolean; people: number } | null;
   extras: PricedExtra[]; days: PricedDay[];
   /** trip = the round trip alone; extras = things added to its days; days = day trips. now = deposit on trip + extras, plus day trips in full. */
   sums: { trip: number; extras: number; days: number; total: number; now: number; rest: number };
@@ -29,18 +29,18 @@ export async function priceBasket(b: Basket): Promise<PricedBasket> {
     const base = await quote(`trip=${t.slug}&${planToQuery(plan)}`);
     const full = await quote(`trip=${t.slug}&${planToQuery({ ...plan, adds: [...new Set([...plan.adds, ...added])] })}`);
     if (base && full) {
-      out.trip = { slug: t.slug, name: t.name, image: t.image, title: base.title, summary: base.summary, price: base.total, href: `/trips/${t.slug}?${planToQuery(plan)}`, query: full.query, own: full.own };
+      out.trip = { slug: t.slug, name: t.name, image: t.image, title: base.title, summary: base.summary, price: base.total, href: `/trips/${t.slug}?${planToQuery(plan)}`, query: full.query, own: full.own, people: v.heads };
       out.sums.trip = base.total;
       out.sums.extras = full.total - base.total;
       out.sums.now += full.dueNow;
     }
     for (const id of extraIds) {
       const x = thing(id)!, inc = dayOf(id, "included"), add = added.includes(id) ? dayOf(id, "addOns") : null;
-      out.extras.push({ id, name: x.name, image: x.image, onRoute: !!(inc || add), included: !!inc, dayLabel: inc ?? add,
+      out.extras.push({ id, name: x.name, image: x.image, dayTrip: x.isDayTrip, onRoute: !!(inc || add), included: !!inc, dayLabel: inc ?? add,
         price: add && t.prices[id] ? experiencePrice(t.prices[id], v.heads) : inc ? 0 : null });
     }
   } else {
-    for (const id of extraIds) { const x = thing(id)!; out.extras.push({ id, name: x.name, image: x.image, onRoute: false, included: false, dayLabel: null, price: null }); }
+    for (const id of extraIds) { const x = thing(id)!; out.extras.push({ id, name: x.name, image: x.image, dayTrip: x.isDayTrip, onRoute: false, included: false, dayLabel: null, price: null }); }
   }
 
   for (const i of b.items.filter((y) => y.kind === "day")) {

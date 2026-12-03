@@ -1,5 +1,5 @@
 /** The basket, as kept in this browser (decisions.md 2026-11-29: "Basket", bag icon). Prices are never kept here: the server works them out. */
-export type BasketTrip = { slug: string; query: string };
+export type BasketTrip = { slug: string; query: string; /** shown in "Replace …?"; never used for prices */ name?: string };
 export type BasketItem = { id: string; kind: "day" | "extra"; opt: number; date?: string | null; ppl?: number; zone?: string | null };
 export type Basket = { trip: BasketTrip | null; items: BasketItem[] };
 
@@ -10,7 +10,7 @@ export const BASKET_KEY = "mfsl-basket";
 export function parseBasket(raw: unknown): Basket {
   if (!raw || typeof raw !== "object") return EMPTY;
   const r = raw as Record<string, unknown>, tr = r.trip as Record<string, unknown> | null;
-  const trip = tr && typeof tr.slug === "string" && typeof tr.query === "string" && /^[a-z0-9-]{1,60}$/.test(tr.slug) && tr.query.length < 2000 ? { slug: tr.slug, query: tr.query } : null;
+  const trip = tr && typeof tr.slug === "string" && typeof tr.query === "string" && /^[a-z0-9-]{1,60}$/.test(tr.slug) && tr.query.length < 2000 ? { slug: tr.slug, query: tr.query, ...(typeof tr.name === "string" && tr.name.length <= 80 ? { name: tr.name } : {}) } : null;
   const items: BasketItem[] = [];
   for (const x of Array.isArray(r.items) ? r.items.slice(0, 20) : []) {
     if (!x || typeof x !== "object") continue;
