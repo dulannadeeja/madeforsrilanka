@@ -66,7 +66,8 @@ export function ThingsBrowser({ things, children }: { things: Thing[]; children?
 
       {mine.length > 0 && <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-line bg-card px-4 pb-[calc(10px+env(safe-area-inset-bottom,0px))] pt-2.5">
         <span className="min-w-0"><b className="block">Saved ({mine.length})</b><small className="block truncate text-small text-mute">{mine.slice(0, 2).map((x) => x.name).join(" · ")}{mine.length > 2 ? " …" : ""}</small></span>
-        <ButtonLink href={`/plan?want=${mine.map((x) => x.id).join(",")}`} chevron className="shrink-0">Add to a trip</ButtonLink>
+        <span className="flex shrink-0 gap-2">{mine.some((x) => x.isDayTrip) && <span className="hidden min-[480px]:block">{/* no room on small phones */}<ButtonLink href={`/things-to-do/${mine.find((x) => x.isDayTrip)!.id}#book`} variant="outline">Book day trips</ButtonLink></span>}
+          <ButtonLink href={`/plan?want=${mine.map((x) => x.id).join(",")}`} chevron>Add to a trip</ButtonLink></span>
       </div>}
       <p className="mt-10 text-small text-mute">Best months are a guide. Day trips pick you up from your hotel on the south coast. <Link href="/places" className="tap underline">Places to visit</Link></p>
     </>

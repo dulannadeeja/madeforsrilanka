@@ -1,14 +1,14 @@
 "use client";
 import Link from "next/link";
-import { startTransition, useActionState, useState, useSyncExternalStore } from "react";
+import { useActionState, useState, useSyncExternalStore } from "react";
 import { createBooking, type FormState } from "@/lib/booking/actions";
 import { formatMoney } from "@/lib/pricing";
 import { GUIDE_WISH_KEY } from "@/components/crew/FleetCards";
 import { Icon } from "@/components/ui/Icon";
+import { keep } from "@/components/ui/keep";
 
 export const noSub = () => () => {};
-/** Send the form without React clearing it, so a guest who gets an error keeps what they typed. */
-export const keep = (act: (f: FormData) => void) => (e: React.FormEvent<HTMLFormElement>) => { e.preventDefault(); const f = new FormData(e.currentTarget); startTransition(() => act(f)); };
+export { keep };
 export const readWish = () => { try { return localStorage.getItem(GUIDE_WISH_KEY) ?? ""; } catch { return ""; } };
 export const input = "min-h-[48px] w-full rounded-[14px] bg-tint px-4 outline-none focus:shadow-[inset_0_0_0_2px_var(--color-ink)] aria-[invalid=true]:shadow-[inset_0_0_0_2px_#C2410C]";
 

@@ -12,6 +12,7 @@ import { SAVED_KEY } from "@/components/things/ThingCard";
 import { ButtonLink } from "@/components/ui/Button";
 import { Stepper } from "@/components/ui/Stepper";
 import { Icon } from "@/components/ui/Icon";
+import { SendPlan } from "@/components/booking/SendPlan";
 
 const day = (d: string) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" });
 const H2 = ({ children }: { children: React.ReactNode }) => <h2 className="text-[24px] font-medium tracking-tight">{children}</h2>;
@@ -83,6 +84,7 @@ export function BasketView({ names }: { names: Record<string, string> }) {
           <p className="flex items-baseline justify-between rounded-[16px] bg-lime px-4 py-3"><span className="font-semibold">Pay now</span><b className="text-[24px] font-medium tabular-nums">{formatMoney(s.now)}</b></p>
           <p className="text-small text-mute">{s.trip ? `${p?.trip ? "A deposit for the round trip" : ""}${s.days ? ", day trips in full" : ""}. The rest, ${formatMoney(s.rest)}, when you arrive.` : "Day trips are paid in full."}</p>
           {s.now > 0 && <ButtonLink href="/basket/checkout" large full chevron>Continue to checkout</ButtonLink>}
+          {p?.trip && <SendPlan path={`/trips/${p.trip.slug}?${p.trip.query.replace(/^trip=[^&]*&?/, "")}`} q={p.trip.query} title={p.trip.name} />}
           <p className="flex gap-2 text-small"><Icon name="tick" size={16} className="mt-0.5 shrink-0" />{s.trip ? "Full refund if you cancel 30+ days before, minus payment fees" : "Free cancellation until 24 h before"}</p>
         </> : <p className="text-mute">Working out the price…</p>}
       </aside>

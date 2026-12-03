@@ -295,6 +295,21 @@ export const planRequests = pgTable("plan_requests", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/**
+ * "Call me back" (mockup callback sheet): a guest asks a crew member to phone them. No sign-up.
+ * The crew is told by email; the row is the record if the email can't be sent.
+ */
+export const callbackRequests = pgTable("callback_requests", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  phone: text("phone").notNull(), // with country code, as typed
+  bestTime: text("best_time"), // in the guest's own words, e.g. "weekdays after 6pm, my time"
+  ipHash: text("ip_hash"), // to limit asking from one place; not the address itself
+  emailed: boolean("emailed").notNull().default(false),
+  handled: boolean("handled").notNull().default(false),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 /* ---------- Relations ---------- */
 
 export const tripsRelations = relations(trips, ({ many }) => ({ days: many(tripDays), routes: many(tripRoutes) }));

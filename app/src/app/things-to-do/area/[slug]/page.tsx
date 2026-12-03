@@ -47,6 +47,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <div className="mt-3 grid grid-cols-2 gap-x-2.5 gap-y-[18px] sm:grid-cols-3 sm:gap-x-3.5 sm:gap-y-[22px] lg:grid-cols-4">{L.map((x) => <ThingCard key={x.id} x={x} />)}</div>
       {T.length > 0 && <><h2 className="mb-2.5 mt-[34px] text-[19px] font-medium leading-tight tracking-[-0.015em] sm:text-[22px]">Stay here on these trips</h2>
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{T.map(({ trip: t }) => <Link key={t.slug} href={`/trips/${t.slug}`} className="grid rounded-[16px] bg-card p-4"><b className="font-semibold">{t.name}</b><span className="text-small text-mute">{t.nights} nights · from {formatMoney(t.totalFor2.Simple)} for 2</span></Link>)}</div></>}
+      {d.areas.length > 1 && <><h2 className="mb-2.5 mt-[34px] text-[19px] font-medium leading-tight tracking-[-0.015em] sm:text-[22px]">Other areas</h2>
+        <div className="flex flex-wrap gap-2">{d.areas.filter((z) => z.slug !== a.slug).map((z) => <Link key={z.slug} href={`/things-to-do/area/${z.slug}`}
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-card px-4 font-medium shadow-[inset_0_0_0_1px_var(--color-line)]">{z.name} <span className="text-mute tabular-nums">{d.inArea(z).length}</span></Link>)}</div></>}
       <p className="mt-6 text-small text-mute">Best months are a guide.</p>
     </div>
   );

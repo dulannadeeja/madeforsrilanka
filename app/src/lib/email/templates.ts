@@ -96,3 +96,13 @@ export function planEmail(m: PlanMail): Mail {
     p("We send this email once. No spam."),
   ]);
 }
+
+export type CallbackMail = { to: string; name: string; phone: string; bestTime: string | null; id: number };
+/** To our crew: a guest asked to be phoned ("Call me back"). */
+export function callbackEmail(m: CallbackMail): Mail {
+  return mail(m.to, `Call back: ${m.name} · ${m.phone}`, [
+    [`<h1 style="margin:0 0 12px;font-size:24px">Please call ${esc(m.name)}</h1>`, `Please call ${m.name}`],
+    list([`Phone: ${m.phone}`, `Best time: ${m.bestTime || "any time, 7am–10pm Sri Lanka time"}`]),
+    p(`Request number ${m.id}. Call within our hours, 7am–10pm Sri Lanka time.`),
+  ]);
+}
