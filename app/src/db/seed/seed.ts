@@ -9,6 +9,7 @@ import { PRICE_SETTINGS } from "../price-keys";
 import data from "./mockup-data.json";
 import xll from "./xll.json"; // approximate map pins for things to do (the mockup's XLL), samples
 import xsea from "./xsea.json"; // months each thing runs, and why not (the mockup's XSEA, XWHY)
+import PLAIN from "./plain-names.json"; // plain, search-friendly trip names shown first (Dulan, 2026-12-03)
 const XLL: Record<string, number[]> = xll;
 const XSEA: Record<string, number[]> = xsea.months, XWHY: Record<string, string> = xsea.why;
 
@@ -80,7 +81,7 @@ export async function seed(db: Db) {
     // Trips
     const themesOf = (slug: string) => Object.entries<string[]>(D.TTHEME).filter(([, l]) => l.includes(slug)).map(([k]) => k);
     await tx.insert(t.trips).values(D.TRIPS.map((x: any) => ({
-      slug: x.slug, name: D.TNAME[x.slug]?.[0] ?? x.name, plainLine: D.TNAME[x.slug]?.[1] ?? x.sub ?? null, oldName: x.name,
+      slug: x.slug, name: D.TNAME[x.slug]?.[0] ?? x.name, plainName: (PLAIN as Record<string, string>)[x.slug] ?? null, plainLine: D.TNAME[x.slug]?.[1] ?? x.sub ?? null, oldName: x.name,
       nights: x.n, image: x.img, pickThisIf: D.TWHY[x.slug] ?? null, lead: x.lead ?? null, bestFor: x.best ?? null,
       seasonType: D.TFT[x.slug] ?? null, bestMonthsText: D.TBEST[x.slug] ?? null, startStops: x.stops ?? [],
       whoFor: D.TG[x.slug] ?? [], themes: themesOf(x.slug), isPick: !!x.pick, isHidden: !!x.hide, redirectTo: x.to ?? null,

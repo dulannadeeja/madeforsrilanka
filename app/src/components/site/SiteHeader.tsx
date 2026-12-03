@@ -15,8 +15,8 @@ import { ButtonLink } from "../ui/Button";
 import { BasketLink } from "@/components/basket/BasketButtons";
 import { AskButton } from "./AskButton";
 
-/** Ready trips in the phone menu: [slug, nights]. The names are in messages (Header.tripNames). */
-const MENU_TRIPS = [["the-classic", 7], ["deep-dive", 10], ["full-island", 14], ["grand-island", 21]] as const;
+/** Ready trips in the phone menu. Their plain names are in messages (Header.tripNames), the same as the database (Dulan, 2026-12-03). */
+const MENU_TRIPS = ["the-classic", "deep-dive", "full-island", "grand-island"] as const;
 
 function Row({ label, sub, items, open, onToggle }: { label: string; sub: string; items: [string, string][]; open: boolean; onToggle: () => void }) {
   return (
@@ -33,7 +33,7 @@ function Row({ label, sub, items, open, onToggle }: { label: string; sub: string
 export function SiteHeader() {
   const t = useTranslations("Header");
   const TRIPS: [string, string][] = [
-    ...MENU_TRIPS.map(([slug, nights]): [string, string] => [t("tripLine", { name: t(`tripNames.${slug}`), nights }), `/trips/${slug}`]),
+    ...MENU_TRIPS.map((slug): [string, string] => [t(`tripNames.${slug}`), `/trips/${slug}`]),
     [t("allTrips"), "/trips"], [t("kotiya"), "/plan"], [t("hire"), "/car-hire"],
   ];
   const TODO: [string, string][] = [[t("things"), "/things-to-do"], [t("places"), "/places"]];

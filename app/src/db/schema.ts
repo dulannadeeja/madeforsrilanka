@@ -119,6 +119,7 @@ export const monthNotes = pgTable("month_notes", {
 export const trips = pgTable("trips", {
   slug: text("slug").primaryKey(),
   name: text("name").notNull(), // feeling name, e.g. "First Love"
+  plainName: text("plain_name"), // search-friendly name shown first, e.g. "1-Week Sri Lanka Tour with Driver-Guide" (Dulan, 2026-12-03)
   plainLine: text("plain_line"), // e.g. "Sigiriya, Kandy, the Ella train, Yala, Galle"
   oldName: text("old_name"),
   nights: smallint("nights").notNull(),

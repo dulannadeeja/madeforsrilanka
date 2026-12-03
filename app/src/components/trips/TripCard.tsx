@@ -23,8 +23,9 @@ export function TripCard({ trip, level = "Simple", month, monthFit, monthNote }:
         <span className="absolute bottom-2.5 right-3"><CompareButton trip={trip} /></span>
       </div>
       <div className="flex flex-1 flex-col gap-1.5 px-3 pb-2.5 pt-4">
-        <h3 className="text-[21px] font-medium leading-tight tracking-[-0.02em] sm:text-[24px]">{trip.name}</h3>
-        <p className="text-[14px] font-medium text-mute">{trip.nights} nights · {trip.nights + 1} days{trip.plainLine ? ` · ${trip.plainLine}` : ""}</p>
+        {/* Plain, search-friendly name first; the feeling name on the line under it (Dulan, 2026-12-03) */}
+        <h3 className="text-[21px] font-medium leading-tight tracking-[-0.02em] sm:text-[24px]">{trip.plainName ?? trip.name}</h3>
+        <p className="text-[14px] font-medium text-mute">{trip.plainName ? <b className="font-semibold text-ink">{trip.name} · </b> : null}{trip.nights} nights · {trip.nights + 1} days{trip.plainLine ? ` · ${trip.plainLine}` : ""}</p>
         {trip.pickThisIf && <p className="text-[14.5px] leading-[1.4]"><b className="font-semibold">Pick this if</b> {trip.pickThisIf}</p>}
         {trip.startStops.length > 0 && <p className="text-[14px] leading-[1.4] text-mute"><span className="mr-1 text-[14px] font-semibold text-forest">Starts with</span>{trip.startStops.join(" · ")}</p>}
         {month != null && monthFit ? (

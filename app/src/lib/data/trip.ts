@@ -13,7 +13,7 @@ export type ExpInfo = { id: string; name: string; timeText: string | null; effor
   easierChoice: string | null; placeId: string | null; placeLabel: string };
 export type TripRoute = { variant: string; label: string | null; placeIds: string[]; days: Day[] };
 export type TripDetail = {
-  slug: string; name: string; plainLine: string | null; nights: number; image: string | null; lead: string | null; bestFor: string | null;
+  slug: string; name: string; plainName: string | null; plainLine: string | null; nights: number; image: string | null; lead: string | null; bestFor: string | null;
   pickThisIf: string | null; bestMonthsText: string | null; seasonType: string | null; isMostLoved: boolean;
   treatment: { label: string; perPersonUsd: number } | null;
   routes: TripRoute[];
@@ -69,7 +69,7 @@ export const getTripDetail = cache(async (slug: string): Promise<TripDetail | { 
 
   const gentle = trips.find((x) => x.slug === "slow-gentle");
   return {
-    slug, name: trip.name, plainLine: trip.plainLine, nights: trip.nights, image: trip.image, lead: trip.lead, bestFor: trip.bestFor,
+    slug, name: trip.name, plainName: trip.plainName, plainLine: trip.plainLine, nights: trip.nights, image: trip.image, lead: trip.lead, bestFor: trip.bestFor,
     pickThisIf: trip.pickThisIf, bestMonthsText: trip.bestMonthsText, seasonType: trip.seasonType, isMostLoved: !!loved?.tripSlugs.includes(slug),
     treatment: trip.treatmentLabel ? { label: trip.treatmentLabel, perPersonUsd: trip.treatmentPerPersonUsd ?? 0 } : null,
     routes: R, places: P, coords, legs: L, hotels: H, experiences: X, similar, gentle: gentle ? { slug: gentle.slug, name: gentle.name } : null, settings: catalog.settings, prices: catalog.experiences,

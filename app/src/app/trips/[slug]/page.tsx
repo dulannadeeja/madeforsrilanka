@@ -13,8 +13,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const t = await getTripDetail((await params).slug);
   if (!t || "redirect" in t) return {};
   return {
-    title: `Sri Lanka ${weeks(t.nights)} itinerary with a private driver · ${t.name} · MadeForSriLanka`,
-    description: `${t.name}: ${t.nights} nights, ${t.plainLine ?? ""}. Your own driver-guide, every price shown, change any day.`.replace(", .", "."),
+    // Google title: the plain name (Dulan, 2026-12-03); older trips without one keep the long title.
+    title: t.plainName ? `${t.plainName} | MadeForSriLanka` : `Sri Lanka ${weeks(t.nights)} itinerary with a private driver · ${t.name} · MadeForSriLanka`,
+    description: `${t.plainName ? `${t.plainName} (${t.name})` : t.name}: ${t.nights} nights, ${t.plainLine ?? ""}. Your own driver-guide, every price shown, change any day.`.replace(", .", "."),
   };
 }
 

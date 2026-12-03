@@ -48,8 +48,9 @@ export function TripView({ t }: { t: TripDetail }) {
   return (
     <Ctx.Provider value={ctx}>
       <section id="top" className="mx-auto max-w-[1280px] scroll-mt-40 px-4 pt-6">
-        <h1 className="text-[clamp(42px,5.6vw,80px)] font-medium leading-[.95] tracking-[-0.04em]">{t.name}</h1>
-        <p className="mt-2 text-lead text-mute">{nights} nights · {nights + 1} days{t.plainLine ? ` · ${t.plainLine}` : ""}</p>
+        {/* Plain, search-friendly name first; the feeling name on the line under it (Dulan, 2026-12-03) */}
+        <h1 className="text-[clamp(36px,5vw,72px)] font-medium leading-[.98] tracking-[-0.035em]">{t.plainName ?? t.name}</h1>
+        <p className="mt-2 text-lead text-mute">{t.plainName ? <b className="font-semibold text-ink">{t.name} · </b> : null}{nights} nights · {nights + 1} days{t.plainLine ? ` · ${t.plainLine}` : ""}</p>
         <div className="relative mt-4">
           <PhotoGallery photos={photos.map((p) => ({ src: `/img/${p}.jpg` }))} />
           {t.isMostLoved && <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-lime px-3 py-1 text-small font-semibold">Most loved</span>}
