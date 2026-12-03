@@ -8,6 +8,7 @@ import { bookingOpen } from "@/lib/booking/open";
 import { payHereConfig } from "@/lib/booking/payhere";
 import { AskButton } from "@/components/site/AskButton";
 import { Icon } from "@/components/ui/Icon";
+import { bookingRules } from "@/lib/booking/rules";
 
 export const metadata: Metadata = { title: "Book · MadeForSriLanka", robots: { index: false } };
 
@@ -26,11 +27,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
       </div>
     </div>);
   const dep = get(settings, "booking.deposit_percent");
-  const rules = Q.payInFull
-    ? ["Paid in full now.", "Free cancellation until 24 hours before.", "We confirm within 24 hours on WhatsApp."]
-    : [`${dep}% deposit now; the rest when you arrive.`, "Full refund if you cancel 30 or more days before, minus payment fees.", "15–29 days before: half the deposit is kept. Under 15 days, or not showing up: the deposit is kept.",
-      "Move your dates once, free: until 30 days before, to a date within 12 months (price differences apply).", ...(Q.kind === "trip" && !Q.own ? ["We confirm every hotel within 24 hours. If one is full: one of the same level, or a full refund."] : []),
-      ...(Q.own ? ["You book your hotels. Add them in My booking up to 14 days before you arrive."] : []), "Travel insurance is needed for every guest."];
+  const rules = bookingRules({ payInFull: Q.payInFull, trip: Q.kind === "trip", own: Q.own, dep });
   return (
     <div className="mx-auto grid max-w-[1080px] grid-cols-[minmax(0,1fr)] gap-6 px-4 pb-24 pt-4 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start">
       <div>
