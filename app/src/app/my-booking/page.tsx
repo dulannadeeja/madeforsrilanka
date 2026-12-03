@@ -16,7 +16,7 @@ export default function Page() {
       <p className="mt-4 text-mute">No booking yet? <Link href="/trips" className="tap underline">See ready trips</Link></p>
 
       {/* decisions.md 2026-11-29: below the form, an example of the trip page a guest sees during the trip, labelled "Example".
-          A picture of what is coming: the in-trip page is not built yet, so nothing here can be tapped. */}
+          A picture of what is coming. The real trip page (/my-booking/<code>/trip) opens from a booking; the Visited ticks and counter shown here come with the driver app. */}
       <section aria-label="Example of your trip page" className="mt-8">
         <p className="flex items-center gap-2.5 text-[14px] text-mute"><span className="rounded-full bg-ink px-2.5 py-1 font-semibold text-white">Example</span>This is how your trip page looks during your trip.</p>
         <p className="mt-6 text-[14.5px] text-mute">Example · Day 4 · 9 of 23 places visited</p>
