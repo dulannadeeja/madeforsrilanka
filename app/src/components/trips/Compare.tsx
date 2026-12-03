@@ -1,7 +1,8 @@
 "use client";
+import { useMoney } from "@/lib/pricing/useMoney";
 import { useState, useSyncExternalStore } from "react";
 import type { TripSummary } from "@/lib/data/catalog";
-import { formatMoney } from "@/lib/pricing/currency";
+
 import { Sheet } from "@/components/ui/Sheet";
 import { ButtonLink } from "@/components/ui/Button";
 
@@ -31,6 +32,7 @@ export function CompareButton({ trip }: { trip: TripPick }) {
 
 /** The dark bar at the bottom while trips are picked, and the comparison sheet. */
 export function CompareBar() {
+  const formatMoney = useMoney(); // prices in the visitor's currency
   const list = useCompare(), [open, setOpen] = useState(false);
   if (!list.length) return null;
   const rows: [string, (t: TripPick) => React.ReactNode][] = [

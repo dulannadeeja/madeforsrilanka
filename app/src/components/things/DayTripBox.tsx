@@ -1,6 +1,7 @@
 "use client";
+import { useMoney } from "@/lib/pricing/useMoney";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { experiencePrice, formatMoney } from "@/lib/pricing";
+import { experiencePrice, } from "@/lib/pricing";
 import type { Thing } from "@/lib/data/things";
 import { Stepper } from "@/components/ui/Stepper";
 import { ButtonLink } from "@/components/ui/Button";
@@ -30,6 +31,7 @@ const people = (n: number) => `${n} ${n === 1 ? "person" : "people"}`;
  * On phones a dark price bar stays at the bottom and scrolls back to this box.
  */
 export function DayTripBox({ x }: { x: Thing }) {
+  const formatMoney = useMoney(); // prices in the visitor's currency
   const [opt, setOpt] = useState(0), [ppl, setPpl] = useState(2), [zone, setZone] = useState<string | null>(null), [pick, setPick] = useState<string | null>(null);
   const today = useSyncExternalStore(noop, lkToday, () => null);
   const days = today ? nextDays(today, x.months) : [];

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getCatalog } from "@/lib/data/catalog";
-import { formatMoney } from "@/lib/pricing/currency";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { TripCard } from "@/components/trips/TripCard";
@@ -20,6 +19,7 @@ import { getThings } from "@/lib/data/things";
 import { get } from "@/lib/pricing";
 import { GuideCard, CarCard } from "@/components/crew/FleetCards";
 import { AskButton, AskLink } from "@/components/site/AskButton";
+import { Money } from "@/components/ui/Money";
 
 export const revalidate = 300;
 export const metadata: Metadata = { title: "MadeForSriLanka · Private Sri Lanka tours with a driver-guide" };
@@ -59,7 +59,7 @@ export default async function Home() {
         <p className="mt-3 text-small text-mute">Book only when you love it</p>
         <p className="mt-1"><Link href="/things-to-do" className="inline-flex min-h-[44px] items-center gap-1 font-medium">Already in Sri Lanka? Day trips from your hotel <Icon name="chev" size={16} /></Link></p>
         <div className="relative"><HeroVideo />
-          {lead && <div className="absolute bottom-4 right-4 hidden rounded-[20px] bg-lime p-4 text-left md:block"><div className="text-small font-semibold">{lead.name} · {lead.nights} nights · for 2</div><div className="text-[28px] font-medium tabular-nums">{formatMoney(lead.totalFor2.Simple)}</div><small className="text-small">Car, driver-guide, hotels and tickets.</small></div>}
+          {lead && <div className="absolute bottom-4 right-4 hidden rounded-[20px] bg-lime p-4 text-left md:block"><div className="text-small font-semibold">{lead.name} · {lead.nights} nights · for 2</div><div className="text-[28px] font-medium tabular-nums"><Money usd={lead.totalFor2.Simple} /></div><small className="text-small">Car, driver-guide, hotels and tickets.</small></div>}
         </div>
       </section>
 
@@ -181,8 +181,8 @@ export default async function Home() {
       <Sec id="dream" white><H2 center>How do you want to feel?</H2><p className="mx-auto mt-2 max-w-[62ch] text-center text-mute">Save the ones that call you.</p><DreamBoard dream={homeData.dream} /></Sec>
 
       <Raptor ways={[
-        ...(falls ? [{ kind: "One day", title: falls.name, meta: `${falls.timeText} · hotel pickup`, price: <>{formatMoney(falls.fromPriceUsd)} <small className="text-[14px] font-normal tracking-normal text-[#A9A99C]">for 1–2</small></>, cta: "Book", href: "/things-to-do/falls" }] : []),
-        { kind: "Your whole trip", title: "Make any round trip a 4×4 trip", meta: "Every day, added to your trip price", price: <><small className="text-[14px] font-normal tracking-normal text-[#A9A99C]">from</small> {formatMoney(get(settings, "car.upgrade_4x4"))}</>, cta: "See it on a trip", href: `/trips/${lead?.slug ?? "the-classic"}` },
+        ...(falls ? [{ kind: "One day", title: falls.name, meta: `${falls.timeText} · hotel pickup`, price: <><Money usd={falls.fromPriceUsd} /> <small className="text-[14px] font-normal tracking-normal text-[#A9A99C]">for 1–2</small></>, cta: "Book", href: "/things-to-do/falls" }] : []),
+        { kind: "Your whole trip", title: "Make any round trip a 4×4 trip", meta: "Every day, added to your trip price", price: <><small className="text-[14px] font-normal tracking-normal text-[#A9A99C]">from</small> <Money usd={get(settings, "car.upgrade_4x4")} /></>, cta: "See it on a trip", href: `/trips/${lead?.slug ?? "the-classic"}` },
       ]} />
 
       <Sec id="dollar"><DollarCalc settings={settings} trip={lead?.name ?? "First Love"} tripHref={`/trips/${lead?.slug ?? "the-classic"}`} /></Sec>

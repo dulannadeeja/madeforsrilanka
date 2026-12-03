@@ -1,8 +1,9 @@
 "use client";
+import { useMoney } from "@/lib/pricing/useMoney";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { experiencePrice, formatMoney, get } from "@/lib/pricing";
+import { experiencePrice, get } from "@/lib/pricing";
 import { chooseTrip, childAges, FEELS, HOLIDAYS, isOff, MONTHS, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
   type Answers, type Feel, type Step } from "@/lib/planner";
 import { useKotiya } from "@/lib/useKotiya";
@@ -43,6 +44,7 @@ function say(s: Step, a: Answers): [string, string] {
 
 /** Kotiya, the trip planner (website/kotiya-plan.md; mockup #plan): one question at a time, then one ready trip with every price. No sign-up. */
 export function Planner({ data, preset }: { data: PlannerData; preset: { who?: string; feel?: string; trip?: string; want?: string } }) {
+  const formatMoney = useMoney(); // prices in the visitor's currency
   const { answers: saved, save } = useKotiya();
   const [sel, setSel] = useState<Feel[] | null>(null), [dsel, setDsel] = useState<string[] | null>(null), [talk, setTalk] = useState(false);
   const top = useRef<HTMLDivElement>(null), done = useRef(false);

@@ -1,12 +1,14 @@
 "use client";
+import { useMoney } from "@/lib/pricing/useMoney";
 import { useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { formatMoney } from "@/lib/pricing/currency";
+
 
 type Who = { key: string; title: string; sub: string; say: string; cta: string; trip: string; moments: { title: string; place: string }[] };
 /** "Who's coming?" (mockup whoUI): five picture tiles; the panel shows Kotiya's words, three moments and Kotiya's pick. */
 export function WhoComing({ who, picks }: { who: Who[]; picks: Record<string, { name: string; nights: number; totalFor2: number }> }) {
+  const formatMoney = useMoney(); // prices in the visitor's currency
   const [k, setK] = useState(who[0].key);
   const w = who.find((x) => x.key === k)!, p = picks[w.trip];
   // Group pictures of Kotiya, drawn by the mockup (public/img/kotiya-<key>.svg). Decorative.

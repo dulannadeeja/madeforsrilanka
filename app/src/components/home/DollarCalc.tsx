@@ -1,7 +1,8 @@
 "use client";
+import { useMoney } from "@/lib/pricing/useMoney";
 import { useState } from "react";
 import { get, priceTrip, type HotelLevel, type PriceSettings } from "@/lib/pricing";
-import { formatMoney } from "@/lib/pricing/currency";
+
 import { lineText } from "@/lib/trips/lines";
 import { ButtonLink } from "@/components/ui/Button";
 
@@ -16,6 +17,7 @@ const Chips = <T extends string>({ label, value, set, opts }: { label: string; v
 
 /** "Where every dollar goes" (mockup #dollar): the lead trip, live from the price engine. Controls left, the ruled price panel right. */
 export function DollarCalc({ settings, trip, tripHref }: { settings: PriceSettings; trip: string; tripHref: string }) {
+  const formatMoney = useMoney(); // prices in the visitor's currency
   const [people, setPeople] = useState("2");
   const [level, setLevel] = useState<HotelLevel>("Simple");
   const p = priceTrip({ adults: Number(people), level }, 7, settings);
@@ -38,7 +40,7 @@ export function DollarCalc({ settings, trip, tripHref }: { settings: PriceSettin
         </div>
         <table className="w-full border-collapse text-[15px] tabular-nums sm:text-base">
           <tbody>
-            {p.lines.map((l, i) => { const [t, sub] = lineText(l, o); return (
+            {p.lines.map((l, i) => { const [t, sub] = lineText(l, o, formatMoney); return (
               <tr key={l.key}><td className="relative border-b border-line py-3.5 pl-[19px] align-baseline"><i className={`absolute left-0 top-[21px] size-2.5 rounded-full ${C[i]}`} />{t}<small className="mt-0.5 block text-[14px] text-mute">{sub} · {Math.round((l.amount / sum) * 100)}%</small></td><td className="whitespace-nowrap border-b border-line py-3.5 text-right align-baseline">{formatMoney(l.amount)}</td></tr>); })}
             <tr className="font-medium text-forest"><td className="relative border-b border-line py-3.5 pl-[19px] align-baseline"><i className="absolute left-0 top-[21px] size-2.5 rounded-full shadow-[inset_0_0_0_2px_var(--color-lime)]" />Shop commissions<small className="mt-0.5 block text-[14px] font-normal text-mute">We never stop at shops for a cut</small></td><td className="border-b border-line py-3.5 text-right align-baseline">{formatMoney(0)}</td></tr>
             <tr className="text-[22px] font-medium leading-none tracking-[-0.02em] sm:text-[24px]"><td className="rounded-l-2xl bg-lime px-4 py-[18px]">Total</td><td className="whitespace-nowrap rounded-r-2xl bg-lime px-4 py-[18px] text-right">{formatMoney(p.total)}</td></tr>

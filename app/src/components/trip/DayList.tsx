@@ -1,7 +1,8 @@
 "use client";
+import { useMoney } from "@/lib/pricing/useMoney";
 import Link from "next/link";
 import { useState } from "react";
-import { formatMoney } from "@/lib/pricing";
+
 import { dayLength, driveTime, leg } from "@/lib/trips/days";
 import { FoldingDay } from "@/components/ui/FoldingDay";
 import { Icon } from "@/components/ui/Icon";
@@ -25,6 +26,7 @@ export const placeHref = (T: Pick<TripCtx, "t">, s: { id?: string; place?: strin
 const duration = (T: Pick<TripCtx, "t">, id: string) => { const x = T.t.experiences[id], p = x?.placeId ? T.t.places[x.placeId] : null; return (p?.parentId ? p.howLong : x?.timeText) ?? ""; };
 
 export function AddButton({ id }: { id: string }) {
+  const formatMoney = useMoney(); // prices in the visitor's currency
   const T = useTrip(), on = T.plan.adds.includes(id), x = T.t.experiences[id];
   if (!x || !T.t.prices[id]) return null;
   return (
@@ -45,6 +47,7 @@ const nightText = (T: TripCtx, place: string) => {
 };
 
 function DayRow({ r }: { r: Row }) {
+  const formatMoney = useMoney(); // prices in the visitor's currency
   const T = useTrip(), { t, plan } = T;
   const L = r.from !== r.to ? leg(r.from, r.to, t.legs, t.coords) : null, n = dayLength(r.dayLabel) || 1;
   const hard = r.effort === "Hard", easier = plan.mob && hard;

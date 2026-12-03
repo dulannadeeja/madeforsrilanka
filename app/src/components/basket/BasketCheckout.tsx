@@ -7,6 +7,7 @@ import type { PricedBasket } from "@/lib/basket/price";
 import { bookingRules } from "@/lib/booking/rules";
 import { formatMoney } from "@/lib/pricing/currency";
 import { GuestFields, input, keep, noSub, readWish } from "@/components/booking/BookForm";
+import { ChargedInUsd } from "@/components/booking/ChargedInUsd";
 import { AskButton } from "@/components/site/AskButton";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -66,6 +67,7 @@ export function BasketCheckout({ open, card, dep, minArrival, minDay }: { open: 
               {d.date && d.date >= minDay && <small className="text-small text-mute">{day(d.date)}, as you picked</small>}</label>)}
             {p.days.length > 0 && <label className="grid gap-1"><b className="font-semibold">Hotel for pickups</b>
               <input name="hotel" autoComplete="off" placeholder="Hotel name, or the town" aria-invalid={bad("hotel")} className={input} /></label>}
+            <ChargedInUsd />
             <GuestFields bad={bad} card={card} rules={rules} wish={T ? wish : ""} />
             {state?.error && <p role="alert" className="flex gap-2 rounded-[14px] bg-[#FFF1E0] p-3 font-medium"><Icon name="close" className="mt-0.5 shrink-0" />{state.error}</p>}
             <button type="submit" disabled={busy} className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full bg-lime px-6 text-[17px] font-medium tabular-nums disabled:opacity-60">

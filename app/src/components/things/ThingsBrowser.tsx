@@ -1,8 +1,9 @@
 "use client";
+import { useMoney } from "@/lib/pricing/useMoney";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { formatMoney } from "@/lib/pricing";
+
 import { useSavedList } from "@/lib/useSavedList";
 import type { Thing } from "@/lib/data/things";
 import { Sheet } from "@/components/ui/Sheet";
@@ -20,6 +21,7 @@ const Opt = ({ on, onClick, children }: { on: boolean; onClick: () => void; chil
 
 /** Things to do (mockup thingsUI, Dulan 2026-11-29): themed rows, then all of them with filters and a map. */
 export function ThingsBrowser({ things, children }: { things: Thing[]; children?: React.ReactNode }) {
+  const formatMoney = useMoney(); // prices in the visitor's currency
   const [f, setF] = useState<F>(NONE), [sheet, setSheet] = useState(false), [map, setMap] = useState(false);
   const saved = useSavedList(SAVED_KEY), mine = things.filter((x) => saved.has(x.id));
   const L = things.filter((x) => match(x, f));

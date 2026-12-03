@@ -1,16 +1,17 @@
 "use client";
+import { useMoney } from "@/lib/pricing/useMoney";
 import Image from "next/image";
 import Link from "next/link";
-import { formatMoney } from "@/lib/pricing";
+
 import { useSavedList } from "@/lib/useSavedList";
 import type { Thing } from "@/lib/data/things";
 
 export const SAVED_KEY = "mfsl-saved-things";
 export const badgeOf = (x: Thing, pick?: boolean) => (pick ? "Kotiya's pick" : x.effort === "Easy" && x.older ? "Easy" : x.kids ? "Kids OK" : "");
-export const priceText = (x: Thing) => `${x.options.length > 1 ? "From " : ""}${formatMoney(x.fromPriceUsd)} for 1–2`;
 
 /** A thing-to-do card: photo, badge, name, place and time, price for 1–2, and a heart to save it. */
 export function ThingCard({ x, pick, className = "" }: { x: Thing; pick?: boolean; className?: string }) {
+  const formatMoney = useMoney(); // prices in the visitor's currency
   const { has, toggle } = useSavedList(SAVED_KEY), on = has(x.id), b = badgeOf(x, pick);
   const from = x.options.length > 1;
   return (

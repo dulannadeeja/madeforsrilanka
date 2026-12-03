@@ -30,6 +30,7 @@ Next.js (App Router) + TypeScript + Tailwind CSS. Live at https://www.madeforsri
 - Design tokens live in `src/app/globals.css` (`@theme`). Change `../website/DESIGN.md` first, then the tokens.
 - Sizes: reading text 16 px, never under 14 px, tap targets at least 44 px.
 - Money: whole USD. Totals are rounded up to USD 5 inside a service line (`src/lib/money.ts`). Every money rule gets a test.
+- Showing prices: the visitor picks USD, EUR, GBP or AUD (header and phone menu; `mfsl-currency`; sample rates in `lib/pricing/currency.ts`). In client components use `useMoney()`; on server pages use `<Money usd={…} />`. Book, checkout, payment, My booking and emails stay in USD, the money we charge (decisions.md 2026-11-30, 8).
 - Never type prices into page text: they come from `price_settings` and the other tables in the database.
 - Change `src/db/schema.ts`, then run `npm run db:generate`, and commit the new migration with it. The live database was filled once and is not re-seeded: when a migration adds sample content, it also fills it for existing rows (see `0001_places_areas.sql`), and the seed fills it for a new database.
 - Samples stay labelled "sample" until real data replaces them.

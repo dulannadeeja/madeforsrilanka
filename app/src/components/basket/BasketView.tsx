@@ -1,4 +1,5 @@
 "use client";
+import { useMoney } from "@/lib/pricing/useMoney";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,7 +7,7 @@ import { useBasket } from "@/lib/basket/useBasket";
 import { basketCount } from "@/lib/basket/types";
 import { priceBasketAction } from "@/lib/basket/actions";
 import type { PricedBasket } from "@/lib/basket/price";
-import { formatMoney } from "@/lib/pricing/currency";
+
 import { useSavedList } from "@/lib/useSavedList";
 import { SAVED_KEY } from "@/components/things/ThingCard";
 import { ButtonLink } from "@/components/ui/Button";
@@ -20,6 +21,7 @@ const link = "inline-flex min-h-[44px] items-center font-medium underline";
 
 /** The basket page (mockup cartUI): one round trip, things added to its days, day trips and saved ideas, with a summary. */
 export function BasketView({ names }: { names: Record<string, string> }) {
+  const formatMoney = useMoney(); // prices in the visitor's currency
   const B = useBasket(), b = B.basket, key = JSON.stringify(b), n = basketCount(b);
   const saved = useSavedList(SAVED_KEY).list.filter((id) => names[id] && !B.has(id));
   const [P, setP] = useState<{ key: string; p: PricedBasket } | null>(null);
@@ -99,10 +101,12 @@ export function BasketView({ names }: { names: Record<string, string> }) {
 }
 
 function Line({ k, v }: { k: string; v: number }) {
+  const formatMoney = useMoney(); // prices in the visitor's currency
   return <div className="flex justify-between gap-3 border-b border-line py-2"><dt>{k}</dt><dd>{formatMoney(v)}</dd></div>;
 }
 
 function Row({ id, name, image, line, note, off, price, onRemove, extra }: { id: string; name: string; image: string | null; line: string; note?: string | null; off?: boolean; price: number | null; onRemove: () => void; extra?: React.ReactNode }) {
+  const formatMoney = useMoney(); // prices in the visitor's currency
   return (
     <li className={`grid grid-cols-[64px_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 border-t border-line py-3 ${off ? "text-mute" : ""}`}>
       <Link href={`/things-to-do/${id}`} className="relative aspect-square overflow-hidden rounded-[12px] bg-tint" aria-hidden tabIndex={-1}>{image && <Image src={`/img/${image}.jpg`} alt="" fill sizes="64px" className="object-cover" />}</Link>

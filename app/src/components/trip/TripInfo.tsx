@@ -1,6 +1,7 @@
 "use client";
+import { useMoney } from "@/lib/pricing/useMoney";
 import Link from "next/link";
-import { formatMoney, get } from "@/lib/pricing";
+import { get } from "@/lib/pricing";
 import { driveTime, tripFacts } from "@/lib/trips/days";
 import { Icon } from "@/components/ui/Icon";
 import { useTrip, placeName } from "./context";
@@ -53,6 +54,7 @@ export function GuideBox() {
 }
 
 export function GoodToKnow() {
+  const formatMoney = useMoney(); // prices in the visitor's currency
   const { t } = useTrip(), s = t.settings;
   const Q: [string, string][] = [
     ["Is the trip private?", "Yes. Only your group and your driver-guide. No other guests join."],

@@ -2,11 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import type { TripSummary } from "@/lib/data/catalog";
 import type { HotelLevel } from "@/lib/pricing";
-import { formatMoney } from "@/lib/pricing/currency";
 import { FIT_WORD, MONTHS, type Fit } from "@/lib/seasons";
 import { cx } from "@/components/ui/cx";
 import { Icon } from "@/components/ui/Icon";
 import { CompareButton } from "./Compare";
+import { Money } from "@/components/ui/Money";
 
 /**
  * Trip card (easy-plan, Dulan 2026-12-01): photo with nights, feeling name, "N nights · N+1 days · plain line",
@@ -36,9 +36,9 @@ export function TripCard({ trip, level = "Simple", month, monthFit, monthNote }:
         ) : trip.bestMonthsText ? <p className="mt-1.5 text-[14px] font-semibold text-forest">Best: {trip.bestMonthsText}</p> : null}
       </div>
         <div className="mx-3 mt-auto border-t border-line pb-2 pt-3.5">
-          <p className="tabular-nums"><span className="text-small text-mute">From </span><b className="text-[22px] font-medium">{formatMoney(trip.from[level])}</b><span className="text-small text-mute"> per person</span></p>
-          <p className="text-small text-mute tabular-nums">{formatMoney(trip.totalFor2[level])} for 2 · {level} hotels</p>
-          <p className="text-small text-mute tabular-nums">or without hotels: from {formatMoney(trip.from.own)} per person</p>
+          <p className="tabular-nums"><span className="text-small text-mute">From </span><b className="text-[22px] font-medium"><Money usd={trip.from[level]} /></b><span className="text-small text-mute"> per person</span></p>
+          <p className="text-small text-mute tabular-nums"><Money usd={trip.totalFor2[level]} /> for 2 · {level} hotels</p>
+          <p className="text-small text-mute tabular-nums">or without hotels: from <Money usd={trip.from.own} /> per person</p>
         </div>
         <div className="mt-2.5 grid grid-cols-2 gap-2 px-1 pb-1 min-[900px]:grid-cols-1">
           <Link href={`/trips/${trip.slug}`} className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-lime px-2.5 text-center text-[14.5px] font-medium sm:min-h-[46px] sm:text-[17px]">See this trip <Icon name="chev" size={16} /></Link>
