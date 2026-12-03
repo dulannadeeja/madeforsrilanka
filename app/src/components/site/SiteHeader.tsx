@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { cx } from "../ui/cx";
 import { Icon } from "../ui/Icon";
 import { ButtonLink } from "../ui/Button";
+import { AskButton } from "./AskButton";
 
 const TRIPS: [string, string][] = [
   ["First Love · 7 nights", "/trips/the-classic"], ["Heart of the Island · 10 nights", "/trips/deep-dive"],
@@ -22,8 +23,8 @@ const GUIDES: [string, string][] = [["Before you go", "/before-you-go"], ["Safet
 function Row({ label, sub, items, open, onToggle }: { label: string; sub: string; items: [string, string][]; open: boolean; onToggle: () => void }) {
   return (
     <li>
-      <button type="button" aria-expanded={open} onClick={onToggle} className="flex min-h-[52px] w-full items-center justify-between text-left">
-        <span className="grid"><b className="font-semibold">{label}</b><small className="text-small text-mute">{sub}</small></span>
+      <button type="button" aria-expanded={open} onClick={onToggle} className="flex min-h-[52px] w-full items-center justify-between py-3.5 text-left">
+        <span className="grid gap-1"><b className="text-[17px] font-normal">{label}</b><small className="text-[14px] text-mute">{sub}</small></span>
         <Icon name="chev" className={cx("transition", open && "rotate-90")} />
       </button>
       {open && <ul className="grid pb-2 pl-3">{items.map(([t, h]) => <li key={h + t}><Link href={h} className="flex min-h-[44px] items-center">{t}</Link></li>)}</ul>}
@@ -76,15 +77,22 @@ export function SiteHeader() {
               <ul className="divide-y divide-line">
                 <Row label="Trips" sub="23 ready trips · or make your own" items={TRIPS} open={sub === "t"} onToggle={() => setSub(sub === "t" ? null : "t")} />
                 <Row label="Things to do" sub="Day trips and extras for your trip" items={TODO} open={sub === "d"} onToggle={() => setSub(sub === "d" ? null : "d")} />
-                <li><Link href="/#how" className="flex min-h-[52px] items-center font-semibold">How it works</Link></li>
-                <li><Link href="/safety" className="grid min-h-[52px] content-center"><b className="font-semibold">Safety</b><small className="text-small text-mute">Our rules, and what if</small></Link></li>
+                <li><Link href="/#how" className="flex min-h-[60px] items-center text-[17px]">How it works</Link></li>
+                <li><Link href="/safety" className="grid min-h-[52px] content-center gap-1 py-3.5"><b className="text-[17px] font-normal">Safety</b><small className="text-[14px] text-mute">Our rules, and what if</small></Link></li>
                 <Row label="Guides" sub="Places and planning" items={GUIDES} open={sub === "g"} onToggle={() => setSub(sub === "g" ? null : "g")} />
-                <li><Link href="/crew" className="grid min-h-[52px] content-center"><b className="font-semibold">Our crew</b><small className="text-small text-mute">Driver-guides and cars</small></Link></li>
-                <li><Link href="/my-booking" className="grid min-h-[52px] content-center"><b className="font-semibold">My booking</b><small className="text-small text-mute">Already booked? Open it here</small></Link></li>
+                <li><Link href="/crew" className="grid min-h-[52px] content-center gap-1 py-3.5"><b className="text-[17px] font-normal">Our crew</b><small className="text-[14px] text-mute">Driver-guides and cars</small></Link></li>
+                <li><Link href="/my-booking" className="grid min-h-[52px] content-center gap-1 py-3.5"><b className="text-[17px] font-normal">My booking</b><small className="text-[14px] text-mute">Already booked? Open it here</small></Link></li>
               </ul>
               <div className="mt-3 grid gap-2">
                 <ButtonLink href="/plan" large full chevron>Plan my trip</ButtonLink>
-                <div className="flex justify-between text-small"><span>EN · <span className="text-mute">DE soon</span></span><span>USD</span></div>
+                <AskButton large className="w-full">WhatsApp us</AskButton>
+                <div className="mt-1 flex items-center justify-between">
+                  <span role="group" aria-label="Language" className="inline-flex rounded-full bg-tint p-1 text-[15px] font-medium">
+                    <span className="grid min-h-[36px] place-items-center rounded-full bg-ink px-3.5 text-white">EN</span>
+                    <span className="grid min-h-[36px] place-items-center px-3.5 text-mute" title="German pages are coming">DE</span>
+                  </span>
+                  <span className="text-[15px] text-mute">USD</span>
+                </div>
               </div>
             </div>
           </>
