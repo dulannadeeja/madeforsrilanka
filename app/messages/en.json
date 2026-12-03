@@ -594,5 +594,88 @@
       "reviews": "Guest reviews",
       "reviewsNote": "Only real reviews go here, each with its source (Google or TripAdvisor) and a link. We have none to show yet."
     }
+  },
+  "Trips": {
+    "metaTitle": "Private Sri Lanka tours: 7, 10, 14 and 21-day itineraries with a driver-guide · MadeForSriLanka",
+    "metaDescription": "All ready private trips in Sri Lanka, with your own driver-guide. Real prices, best months, and every trip can be changed.",
+    "title": "All ready trips",
+    "lead": "Book one as it is, or change any stop, day or hotel. Or <link>hire a car and driver-guide by the day</link>.",
+    "when": "When do you travel?",
+    "monthGroup": "Travel month",
+    "anyMonth": "Any month",
+    "moreFilters": "More filters: who, theme, length, hotels",
+    "who": {
+      "label": "Who is it for",
+      "all": "All",
+      "couples": "Couples",
+      "families": "Families",
+      "slow": "Slow & easy",
+      "friends": "Friends",
+      "solo": "Solo"
+    },
+    "theme": {
+      "label": "Theme",
+      "any": "Any theme",
+      "wild": "Wildlife",
+      "green": "Jun–Sep trips",
+      "faith": "Culture & faith",
+      "well": "Wellness"
+    },
+    "len": {
+      "label": "Length",
+      "any": "Any length",
+      "short": "3–5 nights",
+      "week": "6–9 nights",
+      "long": "10+ nights"
+    },
+    "hotels": "Hotels",
+    "sort": {
+      "label": "Sort",
+      "rec": "Our picks first",
+      "price": "Lowest price",
+      "short": "Shortest first"
+    },
+    "count": "{n, plural, one {# trip} other {# trips}}",
+    "seeAll": "See all {n} {what}",
+    "none": "No trip matches. Try another month or length, or plan it with Kotiya."
+  },
+  "KotiyaBox": {
+    "title": "Not sure which trip?",
+    "text": "Kotiya asks a few simple questions and shows the trips that fit you.",
+    "button": "Plan with Kotiya"
+  },
+  "Compare": {
+    "max": "You can compare up to 3 trips.",
+    "comparing": "✓ Comparing",
+    "add": "+ Compare",
+    "rows": {
+      "nights": "Nights",
+      "best": "Best months",
+      "pickIf": "Pick this if",
+      "route": "Route",
+      "beach": "Beach days",
+      "hard": "Hard days",
+      "from": "From, per person",
+      "total": "Total, 2 people · Simple"
+    },
+    "pickOne": "Pick one more to compare",
+    "compareN": "Compare {n} trips",
+    "clear": "Clear",
+    "title": "Compare trips",
+    "seeTrip": "See trip",
+    "swipe": "Swipe sideways on a phone."
+  },
+  "TripCard": {
+    "nights": "{n, plural, one {# night} other {# nights}}",
+    "pick": "Our pick for a first visit",
+    "length": "{nights, plural, one {# night} other {# nights}} · {days} days",
+    "pickIf": "Pick this if",
+    "startsWith": "Starts with",
+    "best": "Best: {months}",
+    "from": "From ",
+    "perPerson": " per person",
+    "for2": "<money></money> for 2 · {level} hotels",
+    "noHotels": "or without hotels: from <money></money> per person",
+    "see": "See this trip"
   }
 }

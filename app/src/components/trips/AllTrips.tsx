@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import type { TripSummary } from "@/lib/data/catalog";
 import type { HotelLevel } from "@/lib/pricing";
 import { fit, MONTHS_SHORT, type SeasonType } from "@/lib/seasons";
@@ -7,14 +8,20 @@ import { ChipGroup } from "@/components/ui/Chip";
 import { TripCard } from "./TripCard";
 
 type Group = { name: string; tripSlugs: string[]; isMostLoved: boolean };
-type Who = "all" | "couples" | "families" | "slow" | "friends" | "solo";
-type Theme = "any" | "wild" | "green" | "faith" | "well";
-type Len = "any" | "short" | "week" | "long";
-type Sort = "rec" | "price" | "short";
+const WHO = ["all", "couples", "families", "slow", "friends", "solo"] as const;
+const THEMES = ["any", "wild", "green", "faith", "well"] as const;
+const LENS = ["any", "short", "week", "long"] as const;
+const LEVELS = ["Simple", "Boutique", "Luxury"] as const;
+const SORTS = ["rec", "price", "short"] as const;
+type Who = (typeof WHO)[number];
+type Theme = (typeof THEMES)[number];
+type Len = (typeof LENS)[number];
+type Sort = (typeof SORTS)[number];
 
 const order = { great: 0, ok: 1, bad: 2 } as const;
 
 export function AllTrips({ trips, groups, seasonTypes, monthNotes }: { trips: TripSummary[]; groups: Group[]; seasonTypes: Record<string, SeasonType>; monthNotes: Record<number, string> }) {
+  const t = useTranslations("Trips"), tl = useTranslations("Levels");
   const [month, setMonth] = useState<number | null>(null);
   const [who, setWho] = useState<Who>("all");
   const [theme, setTheme] = useState<Theme>("any");
@@ -40,31 +47,31 @@ export function AllTrips({ trips, groups, seasonTypes, monthNotes }: { trips: Tr
   return (
     <div>
       <div className="grid gap-2">
-        <span className="text-small font-semibold">When do you travel?</span>
-        <div role="group" aria-label="Travel month" className="flex gap-2 overflow-x-auto p-0.5 [scrollbar-width:none]">
+        <span className="text-small font-semibold">{t("when")}</span>
+        <div role="group" aria-label={t("monthGroup")} className="flex gap-2 overflow-x-auto p-0.5 [scrollbar-width:none]">
           {[null, ...MONTHS_SHORT.map((_, i) => i)].map((m) => (
             <button key={String(m)} type="button" aria-pressed={month === m} onClick={() => setMonth(m)}
               className={`min-h-[44px] shrink-0 rounded-full px-4 text-[15px] font-medium ${month === m ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>
-              {m === null ? "Any month" : MONTHS_SHORT[m]}
+              {m === null ? t("anyMonth") : MONTHS_SHORT[m]}
             </button>
           ))}
         </div>
       </div>
       <details className="my-3" open={!grouped || undefined}>
-        <summary className="inline-flex min-h-[44px] cursor-pointer list-none items-center rounded-full px-4 font-semibold shadow-[inset_0_0_0_1.5px_var(--color-ink)] [&::-webkit-details-marker]:hidden">More filters: who, theme, length, hotels</summary>
+        <summary className="inline-flex min-h-[44px] cursor-pointer list-none items-center rounded-full px-4 font-semibold shadow-[inset_0_0_0_1.5px_var(--color-ink)] [&::-webkit-details-marker]:hidden">{t("moreFilters")}</summary>
         <div className="mt-3 grid gap-3">
-          <ChipGroup label="Who is it for" value={who} onChange={setWho} options={[{ value: "all", label: "All" }, { value: "couples", label: "Couples" }, { value: "families", label: "Families" }, { value: "slow", label: "Slow & easy" }, { value: "friends", label: "Friends" }, { value: "solo", label: "Solo" }]} />
-          <ChipGroup label="Theme" value={theme} onChange={setTheme} options={[{ value: "any", label: "Any theme" }, { value: "wild", label: "Wildlife" }, { value: "green", label: "Jun–Sep trips" }, { value: "faith", label: "Culture & faith" }, { value: "well", label: "Wellness" }]} />
-          <ChipGroup label="Length" value={len} onChange={setLen} options={[{ value: "any", label: "Any length" }, { value: "short", label: "3–5 nights" }, { value: "week", label: "6–9 nights" }, { value: "long", label: "10+ nights" }]} />
-          <ChipGroup label="Hotels" value={level} onChange={setLevel} options={[{ value: "Simple", label: "Simple" }, { value: "Boutique", label: "Boutique" }, { value: "Luxury", label: "Luxury" }]} />
-          <label className="flex items-center gap-2">Sort
+          <ChipGroup label={t("who.label")} value={who} onChange={setWho} options={WHO.map((v) => ({ value: v, label: t(`who.${v}`) }))} />
+          <ChipGroup label={t("theme.label")} value={theme} onChange={setTheme} options={THEMES.map((v) => ({ value: v, label: t(`theme.${v}`) }))} />
+          <ChipGroup label={t("len.label")} value={len} onChange={setLen} options={LENS.map((v) => ({ value: v, label: t(`len.${v}`) }))} />
+          <ChipGroup label={t("hotels")} value={level} onChange={setLevel} options={LEVELS.map((v) => ({ value: v, label: tl(v) }))} />
+          <label className="flex items-center gap-2">{t("sort.label")}
             <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="min-h-[44px] rounded-xl bg-card px-3 shadow-[inset_0_0_0_1px_var(--color-sand)]">
-              <option value="rec">Our picks first</option><option value="price">Lowest price</option><option value="short">Shortest first</option>
+              {SORTS.map((v) => <option key={v} value={v}>{t(`sort.${v}`)}</option>)}
             </select>
           </label>
         </div>
       </details>
-      <p className="mb-2 text-small text-mute tabular-nums" aria-live="polite">{list.length} {list.length === 1 ? "trip" : "trips"}</p>
+      <p className="mb-2 text-small text-mute tabular-nums" aria-live="polite">{t("count", { n: list.length })}</p>
       {grouped ? groups.map((g) => {
         const T = g.tripSlugs.map((s) => bySlug[s]).filter(Boolean);
         const n = g.isMostLoved ? 5 : 3, open = openGroups[g.name];
@@ -72,10 +79,10 @@ export function AllTrips({ trips, groups, seasonTypes, monthNotes }: { trips: Tr
           <section key={g.name} className="mb-6">
             <h2 className="mb-3 mt-6 text-[26px] font-medium tracking-tight">{g.name}</h2>
             <div className={grid}>{(open ? T : T.slice(0, n)).map(card)}</div>
-            {T.length > n && !open && <button type="button" onClick={() => setOpenGroups({ ...openGroups, [g.name]: true })} className="mt-3 min-h-[54px] w-full rounded-full text-[17px] font-medium shadow-[inset_0_0_0_1.5px_var(--color-ink)]">See all {T.length} {g.name.replace(/ ·.*/, "").toLowerCase()}</button>}
+            {T.length > n && !open && <button type="button" onClick={() => setOpenGroups({ ...openGroups, [g.name]: true })} className="mt-3 min-h-[54px] w-full rounded-full text-[17px] font-medium shadow-[inset_0_0_0_1.5px_var(--color-ink)]">{t("seeAll", { n: T.length, what: g.name.replace(/ ·.*/, "").toLowerCase() })}</button>}
           </section>
         );
-      }) : list.length ? <div className={grid}>{list.map(card)}</div> : <p className="rounded-2xl bg-card p-5">No trip matches. Try another month or length, or plan it with Kotiya.</p>}
+      }) : list.length ? <div className={grid}>{list.map(card)}</div> : <p className="rounded-2xl bg-card p-5">{t("none")}</p>}
     </div>
   );
 }
