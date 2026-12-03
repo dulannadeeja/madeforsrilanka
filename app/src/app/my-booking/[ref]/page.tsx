@@ -47,6 +47,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         <dl className="mt-3">{lines.map((l) => <div key={l.label} className="flex justify-between gap-3 border-b border-line py-2"><dt>{l.label}</dt><dd className="tabular-nums">{formatMoney(l.amount)}</dd></div>)}
           <div className="flex justify-between gap-3 py-2 font-semibold"><dt>Total</dt><dd className="tabular-nums">{formatMoney(b.totalUsd)}</dd></div></dl>
         {b.driverGuideWish && <p className="text-small text-mute">Driver-guide wish: {b.driverGuideWish} · we confirm within 24 hours.</p>}
+        {b.kind === "trip" && b.arrivalDate && b.status !== "cancelled" && <Link href={`/my-booking/${b.ref}/trip?t=${encodeURIComponent(sp.t!)}`}
+          className="mt-3 inline-flex min-h-[54px] items-center gap-2 rounded-full bg-ink px-6 text-[17px] font-medium text-white">Your trip, day by day <Icon name="chev" size={16} /></Link>}
       </section>
       {due && due.method === "payhere" && <section className="grid gap-2 rounded-[24px] bg-card p-5">
         {sp.paid ? <><h2 className="text-[24px] font-medium tracking-tight">We&apos;re confirming your card payment</h2>

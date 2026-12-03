@@ -1,0 +1,44 @@
+import type { TripDetail } from "@/lib/data/trip";
+import { derive, type Plan } from "./plan";
+
+/** One line of the guest's trip: a day, or a few days at one place ("Day 4–5"). */
+export type TripDayLine = { first: number; last: number; label: string; place: string; title: string; effort: string; things: string[]; note: string | null };
+
+const span = (label: string): [number, number] | null => {
+  const m = label.match(/(\d+)(?:–(\d+))?/);
+  return m ? [+m[1], m[2] ? +m[2] : +m[1]] : null;
+};
+
+/**
+ * The booked trip, day by day, built from the same plan the guest booked (shorter trips, extra beach nights,
+ * the flight home). Like the trip page, the last day is the drive to the airport. Things listed are the tickets included plus the extras the guest added.
+ */
+export function bookedDays(t: TripDetail, plan: Plan): TripDayLine[] {
+  const v = derive(t, plan), name = (id: string) => t.places[id]?.name ?? id, exp = (id: string) => t.experiences[id]?.name ?? id;
+  const L: TripDayLine[] = [];
+  for (const r of v.rows) {
+    const s = span(r.dayLabel);
+    if (!s) continue;
+    const things = [...r.included, ...r.addOns.filter((id) => plan.adds.includes(id))].map(exp);
+    L.push({ first: s[0], last: s[1], label: r.dayLabel, place: name(r.to), title: r.title, effort: r.effort, things, note: r.note ?? null });
+  }
+  if (v.beach > 0) {
+    const first = v.nights - v.beach + 1;
+    L.push({ first, last: v.nights, label: `Day ${first}${v.beach > 1 ? "–" + v.nights : ""}`, place: v.east ? "The east coast" : "The south coast",
+      title: `${v.beach} extra ${v.beach > 1 ? "nights" : "night"} by the sea`, effort: "Easy", things: [], note: null });
+  }
+  // The last day is always the drive to the airport (as on the trip page).
+  const fly = v.nights + 1;
+  L.push({ first: fly, last: fly, label: `Day ${fly}`, place: "The airport", title: plan.fly ? "Short drive to the airport for your onward flight" : v.departure?.title ?? "Drive to the airport for your flight",
+    effort: "Easy", things: [], note: null });
+  return L;
+}
+
+/** Where the guest is in the trip on a given Sri Lanka date (YYYY-MM-DD). Day 1 is the arrival date. */
+export function tripMoment(arrival: string, today: string, days: TripDayLine[]) {
+  const day = Math.round((Date.parse(today + "T00:00:00Z") - Date.parse(arrival + "T00:00:00Z")) / 86400_000) + 1;
+  const total = days.reduce((m, d) => Math.max(m, d.last), 0);
+  if (day < 1) return { when: "before" as const, inDays: 1 - day, day: 0, total, today: null };
+  if (day > total) return { when: "after" as const, inDays: 0, day, total, today: null };
+  return { when: "during" as const, inDays: 0, day, total, today: days.find((d) => d.first <= day && day <= d.last) ?? null };
+}
