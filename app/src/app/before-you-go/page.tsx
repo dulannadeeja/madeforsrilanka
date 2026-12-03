@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { ComingSoon } from "@/components/site/ComingSoon";
 
-export const metadata: Metadata = { title: "Before you go · MadeForSriLanka", robots: { index: false } };
-export default function Page() {
-  return <ComingSoon title="Before you go" line="Travel guides, the FAQ and safety." />;
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("BeforeYouGo"))("title"), robots: { index: false } };
+}
+export default async function Page() {
+  const t = await getTranslations("BeforeYouGo");
+  return <ComingSoon title={t("heading")} line={t("line")} />;
 }
