@@ -21,7 +21,7 @@ Private Sri Lanka trips run by a small local crew from the south coast (Galle an
 
 | Product | Status | Notes |
 | --- | --- | --- |
-| **Ready round trips** (23) | Live in the mockup | Feeling names + a plain line, e.g. "First Love · 7 nights · 8 days". 5 "Most loved". Groups: Dec–Apr round trips, Jun–Sep east coast, By interest, Short and special |
+| **Ready round trips** (23) | Live in the mockup | A plain, search-friendly name first, then the feeling name + a plain line, e.g. "1-Week Sri Lanka Tour with Driver-Guide" / "First Love · 7 nights · 8 days" (Dulan, 2026-12-03). 5 "Most loved". Groups: Dec–Apr round trips, Jun–Sep east coast, By interest, Short and special |
 | **Change any trip** | Live | Nights, people and children with ages, rooms, hotel per stop (Simple / Boutique / Luxury), **"I'll book my own hotels"**, add-ons per day, Flying on, easy walking |
 | **Things to do / day trips** | Live | Priced activities; can be booked as a day trip or added to a trip |
 | **Car + driver-guide by the day** | Live (`#car-hire`) | Day rate with 150 km a day included, tolls included, own hotels, a route of night stops, fair daily limits |

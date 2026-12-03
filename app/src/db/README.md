@@ -8,7 +8,7 @@ PostgreSQL, through Drizzle. Tables are in `schema.ts`. The SQL that creates the
 | `road_legs` | For each pair of places: km, minutes, towns you pass, expressway toll |
 | `experiences`, `experience_options` | Things to do, and their price options (price for 2 + each extra person) |
 | `season_types`, `month_notes` | Great / OK months for each season type; holiday notes by month |
-| `trips`, `trip_routes`, `trip_days`, `trip_groups` | Ready trips (feeling name + plain line), their routes (some trips have 2), day plans, groups such as "Most loved" |
+| `trips`, `trip_routes`, `trip_days`, `trip_groups` | Ready trips (plain name shown first, feeling name, plain line), their routes (some trips have 2), day plans, groups such as "Most loved" |
 | `hotels` | 3 example hotels per stop (Simple, Boutique, Luxury) |
 | `price_settings` | Every price the site uses, by key (see `price-keys.ts`) |
 | `vehicles`, `driver_guides` | For car hire and the crew page (never car model names; guides only with their written OK) |

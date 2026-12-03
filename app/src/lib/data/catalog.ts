@@ -8,7 +8,7 @@ import type { SeasonType } from "@/lib/seasons";
 import { beachDays, hardDays } from "@/lib/trips/days";
 
 export type TripSummary = {
-  slug: string; name: string; plainLine: string | null; nights: number; image: string | null; pickThisIf: string | null;
+  slug: string; name: string; plainName: string | null; plainLine: string | null; nights: number; image: string | null; pickThisIf: string | null;
   bestMonthsText: string | null; startStops: string[]; whoFor: string[]; themes: string[]; isPick: boolean;
   listOnlyUnderTheme: string | null; seasonType: string | null;
   /** price per person for 2 adults, per hotel level, and with own hotels */
@@ -42,7 +42,7 @@ export const getCatalog = cache(async () => {
   const listed: TripSummary[] = trips.filter((x) => !x.isHidden).map((x) => {
     const p = { Simple: price(x, "Simple"), Boutique: price(x, "Boutique"), Luxury: price(x, "Luxury") };
     return {
-      slug: x.slug, name: x.name, plainLine: x.plainLine, nights: x.nights, image: x.image, pickThisIf: x.pickThisIf,
+      slug: x.slug, name: x.name, plainName: x.plainName, plainLine: x.plainLine, nights: x.nights, image: x.image, pickThisIf: x.pickThisIf,
       bestMonthsText: x.bestMonthsText, startStops: x.startStops, whoFor: x.whoFor, themes: x.themes, isPick: x.isPick,
       listOnlyUnderTheme: x.listOnlyUnderTheme, seasonType: x.seasonType,
       from: { Simple: p.Simple.perPerson, Boutique: p.Boutique.perPerson, Luxury: p.Luxury.perPerson, own: price(x, "Simple", true).perPerson },
