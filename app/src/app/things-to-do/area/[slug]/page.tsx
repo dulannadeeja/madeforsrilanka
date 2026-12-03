@@ -3,11 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getThings, tripsWith } from "@/lib/data/things";
-import { formatMoney } from "@/lib/pricing";
 import { ThingCard, ThingRow } from "@/components/things/ThingCard";
 import { pinsOf } from "@/lib/things-pins";
 import { PinMap } from "@/components/ui/PinMap";
 import { Icon } from "@/components/ui/Icon";
+import { Money } from "@/components/ui/Money";
 
 export const revalidate = 300;
 export async function generateStaticParams() { return (await getThings()).areas.map((a) => ({ slug: a.slug })); }
@@ -46,7 +46,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <h2 className="mt-10 text-[20px] font-medium leading-tight tracking-[-0.02em] sm:text-[24px]">All {L.length} in {a.name}</h2>
       <div className="mt-3 grid grid-cols-2 gap-x-2.5 gap-y-[18px] sm:grid-cols-3 sm:gap-x-3.5 sm:gap-y-[22px] lg:grid-cols-4">{L.map((x) => <ThingCard key={x.id} x={x} />)}</div>
       {T.length > 0 && <><h2 className="mb-2.5 mt-[34px] text-[19px] font-medium leading-tight tracking-[-0.015em] sm:text-[22px]">Stay here on these trips</h2>
-        <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{T.map(({ trip: t }) => <Link key={t.slug} href={`/trips/${t.slug}`} className="grid rounded-[16px] bg-card p-4"><b className="font-semibold">{t.name}</b><span className="text-small text-mute">{t.nights} nights · from {formatMoney(t.totalFor2.Simple)} for 2</span></Link>)}</div></>}
+        <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{T.map(({ trip: t }) => <Link key={t.slug} href={`/trips/${t.slug}`} className="grid rounded-[16px] bg-card p-4"><b className="font-semibold">{t.name}</b><span className="text-small text-mute">{t.nights} nights · from <Money usd={t.totalFor2.Simple} /> for 2</span></Link>)}</div></>}
       {d.areas.length > 1 && <><h2 className="mb-2.5 mt-[34px] text-[19px] font-medium leading-tight tracking-[-0.015em] sm:text-[22px]">Other areas</h2>
         <div className="flex flex-wrap gap-2">{d.areas.filter((z) => z.slug !== a.slug).map((z) => <Link key={z.slug} href={`/things-to-do/area/${z.slug}`}
           className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-card px-4 font-medium shadow-[inset_0_0_0_1px_var(--color-line)]">{z.name} <span className="text-mute tabular-nums">{d.inArea(z).length}</span></Link>)}</div></>}

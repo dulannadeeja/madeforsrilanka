@@ -1,8 +1,9 @@
 "use client";
+import { useMoney } from "@/lib/pricing/useMoney";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { formatMoney } from "@/lib/pricing";
+
 import type { TripDetail } from "@/lib/data/trip";
 import { PhotoGallery } from "@/components/ui/PhotoGallery";
 import { JumpTabs } from "@/components/ui/JumpTabs";
@@ -22,6 +23,7 @@ import { FullMap } from "./FullMap";
 
 /** The trip page (website/fresh-short.html, "Trip page, 9 parts", Dulan 2026-12-01). Everything follows one plan; the price is the price engine's. */
 export function TripView({ t }: { t: TripDetail }) {
+  const formatMoney = useMoney(); // prices in the visitor's currency
   const plan = usePlan(t);
   const [stop, setStop] = useState<string | null>(null), [map, setMap] = useState<number | null>(null), [sheet, setSheet] = useState(false);
   const ctx = { ...plan, t, openStop: setStop, openMap: (d = 0) => setMap(d) };

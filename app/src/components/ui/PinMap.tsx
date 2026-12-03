@@ -1,17 +1,20 @@
 "use client";
 /** Our Sri Lanka map with one price pin per place (Things to do). Tapping a pin opens its page. Pin positions are approximate samples. */
 import { useEffect, useRef } from "react";
+import { useMoney } from "@/lib/pricing/useMoney";
 import { useRouter } from "next/navigation";
 import type { Map as MLMap, Marker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { init, style } from "./RouteMap";
 
-export type Pin = { id: string; lat: number; lng: number; label: string; name: string; href: string };
+/** `usd` is shown in the visitor's currency. */
+export type Pin = { id: string; lat: number; lng: number; usd: number; name: string; href: string };
 
 export function PinMap({ pins, className, ariaLabel }: { pins: Pin[]; className?: string; ariaLabel: string }) {
   const el = useRef<HTMLDivElement>(null), map = useRef<MLMap | null>(null), marks = useRef<Marker[]>([]);
   const router = useRouter();
-  const key = pins.map((p) => p.id).join("|");
+  const money = useMoney(), cur = money(1);
+  const key = pins.map((p) => p.id).join("|") + cur; // redraw the pins when the currency changes
   useEffect(() => {
     let off = false;
     (async () => {
@@ -26,11 +29,11 @@ export function PinMap({ pins, className, ariaLabel }: { pins: Pin[]; className?
       marks.current.forEach((m) => m.remove());
       marks.current = pins.map((p) => {
         const a = document.createElement("a");
-        a.href = p.href; a.setAttribute("aria-label", `${p.name}, ${p.label}`);
+        a.href = p.href; a.setAttribute("aria-label", `${p.name}, ${money(p.usd)}`);
         // mockup .xpin: a dark price pill with a little point, lime on hover; the link stays 44 px tall to tap
         a.className = "group grid min-h-[44px] min-w-[44px] place-items-center";
         const pill = document.createElement("span");
-        pill.textContent = p.label;
+        pill.textContent = money(p.usd);
         pill.className = "relative whitespace-nowrap rounded-full bg-ink px-[9px] py-[5px] text-[14px] font-semibold tabular-nums text-white shadow-[0_4px_12px_rgba(0,0,0,.25)] transition-transform after:absolute after:-bottom-[5px] after:left-1/2 after:size-[9px] after:-translate-x-1/2 after:rotate-45 after:rounded-[1px] after:bg-ink group-hover:scale-[1.08] group-hover:bg-lime group-hover:text-ink group-hover:after:bg-lime group-focus-visible:bg-lime group-focus-visible:text-ink";
         a.appendChild(pill);
         a.addEventListener("click", (e) => { e.preventDefault(); router.push(p.href); });

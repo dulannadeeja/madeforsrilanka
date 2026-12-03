@@ -4,12 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getThings, type TripUse } from "@/lib/data/things";
 import { driveTime } from "@/lib/trips/days";
-import { formatMoney } from "@/lib/pricing";
 import { PhotoGallery } from "@/components/ui/PhotoGallery";
 import { Icon } from "@/components/ui/Icon";
 import { ThingCard } from "@/components/things/ThingCard";
 import { PlaceTiles } from "@/components/things/PlaceTiles";
 import { SeeAllTrips } from "@/components/things/SeeAllTrips";
+import { Money } from "@/components/ui/Money";
 
 export const revalidate = 300;
 export async function generateStaticParams() { return (await getThings()).pages.map((p) => ({ id: p.id })); }
@@ -55,7 +55,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <SeeAllTrips count={trips.length}>{trips.map(({ trip: t, how }) => (
           <Link key={t.slug} href={`/trips/${t.slug}`} className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-3 border-b border-line pb-2.5">
             <span className="relative h-20 w-24 overflow-hidden rounded-[12px] bg-tint">{t.image && <Image src={`/img/${t.image}.jpg`} alt="" fill sizes="80px" className="object-cover" />}</span>
-            <span className="grid min-w-0 gap-[3px]"><b className="font-semibold">{t.name}</b><small className="text-[14px] text-mute">{t.nights} nights · {t.nights + 1} days · <em className="font-semibold not-italic text-ink">{how}</em></small><span className="tabular-nums">from {formatMoney(t.from.Simple)} per person</span></span>
+            <span className="grid min-w-0 gap-[3px]"><b className="font-semibold">{t.name}</b><small className="text-[14px] text-mute">{t.nights} nights · {t.nights + 1} days · <em className="font-semibold not-italic text-ink">{how}</em></small><span className="tabular-nums">from <Money usd={t.from.Simple} /> per person</span></span>
           </Link>))}</SeeAllTrips>
         <p className="mt-2 text-small text-mute">Prices for 2 people with Simple hotels.</p>
       </>}

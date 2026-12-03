@@ -8,6 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { cx } from "../ui/cx";
+import { CurrencyPicker } from "./CurrencyPicker";
 import { Icon } from "../ui/Icon";
 import { ButtonLink } from "../ui/Button";
 import { BasketLink } from "@/components/basket/BasketButtons";
@@ -63,7 +64,7 @@ export function SiteHeader() {
             <Link href="/crew" className={link}>Our crew</Link>
           </nav>
           <div className="flex items-center gap-2">
-            <span className="hidden px-2 lg:inline">USD</span>
+            <span className="hidden lg:block"><CurrencyPicker /></span>
             <BasketLink />
             {/* Computers: always. Phones: only after scrolling, and never while the menu is open (locked rule). */}
             <span className="hidden lg:block"><ButtonLink href="/plan" chevron>Plan my trip</ButtonLink></span>
@@ -93,7 +94,7 @@ export function SiteHeader() {
                     <span className="grid min-h-[36px] place-items-center rounded-full bg-ink px-3.5 text-white">EN</span>
                     <span className="grid min-h-[36px] place-items-center px-3.5 text-mute" title="German pages are coming">DE</span>
                   </span>
-                  <span className="text-[15px] text-mute">USD</span>
+                  <CurrencyPicker className="bg-tint" />
                 </div>
               </div>
             </div>

@@ -1,8 +1,9 @@
 "use client";
+import { useMoney } from "@/lib/pricing/useMoney";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { depositUsd, experiencePrice, formatMoney, get, leg, MAX_DRIVE_MINUTES, priceHire, vehicleFor, type HirePlan, type HireRow, type LegTable } from "@/lib/pricing";
+import { depositUsd, experiencePrice, get, leg, MAX_DRIVE_MINUTES, priceHire, vehicleFor, type HirePlan, type HireRow, type LegTable } from "@/lib/pricing";
 import { driveTime } from "@/lib/trips/days";
 import type { HireData } from "@/lib/data/fleet";
 import { Stepper } from "@/components/ui/Stepper";
@@ -20,6 +21,7 @@ const MAX_GUESTS = 10;
 
 /** Car and driver-guide by the day (hire-fleet-plan.md, decisions.md 2026-12-01). The price is the price engine's priceHire. */
 export function HirePlanner({ data }: { data: HireData }) {
+  const formatMoney = useMoney(); // prices in the visitor's currency
   const [h, setH] = useState<H>(FIRST), [sheet, setSheet] = useState(false), [talk, setTalk] = useState(false);
   // Lift the "Talk to us" button above the price bar on phones.
   useEffect(() => { document.body.dataset.bar = ""; return () => { delete document.body.dataset.bar; }; }, []);

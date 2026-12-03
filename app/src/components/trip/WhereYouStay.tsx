@@ -1,7 +1,8 @@
 "use client";
+import { useMoney } from "@/lib/pricing/useMoney";
 import Image from "next/image";
 import Link from "next/link";
-import { formatMoney, get } from "@/lib/pricing";
+import { get } from "@/lib/pricing";
 import { ChipGroup } from "@/components/ui/Chip";
 import { Icon } from "@/components/ui/Icon";
 import { useTrip, placeName } from "./context";
@@ -11,6 +12,7 @@ const gmap = (hotel: string, place: string) => "https://www.google.com/maps/sear
 
 /** Where you stay: whole-trip hotel level with prices, then each stop's hotel, or "I'll book my own" (Dulan, 2026-12-01). */
 export function WhereYouStay() {
+  const formatMoney = useMoney(); // prices in the visitor's currency
   const T = useTrip(), { plan: P, set, t, stay, rooms, nights, levelPrice, rate } = T;
   const stops = Object.keys(stay), changed = Object.keys(P.hs).length;
   const n = Object.values(stay).reduce((a, b) => a + b, 0), stayRate = get(t.settings, "driver.stay_per_night");

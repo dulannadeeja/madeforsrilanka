@@ -7,6 +7,7 @@ import { formatMoney } from "@/lib/pricing";
 import { DayTripBox } from "@/components/things/DayTripBox";
 import { AskButton } from "@/components/site/AskButton";
 import { Icon } from "@/components/ui/Icon";
+import { Money } from "@/components/ui/Money";
 
 export const revalidate = 300;
 export async function generateStaticParams() { return (await getThings()).things.map((x) => ({ id: x.id })); }
@@ -59,7 +60,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <div className="mt-3 flex items-center gap-3 rounded-[16px] bg-card p-4"><span className="grid size-14 shrink-0 place-items-center rounded-full bg-tint text-small text-mute">Photo</span><span><b className="block">Your driver-guide · name here</b>From our crew in Elpitiya. Knows this place well.</span></div>
           <div className="mt-5"><AskButton>Ask us about this on WhatsApp</AskButton></div>
           {on.length > 0 && <><H2>On these trips</H2>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2">{on.map(({ trip: t, how }) => <Link key={t.slug} href={`/trips/${t.slug}`} className="grid rounded-[16px] bg-card p-4"><b className="font-semibold">{t.name}</b><span className="text-small text-mute">{t.nights} nights · {how === "Included" ? "ticket included" : "you can add it"} · from {formatMoney(t.totalFor2.Simple)} for 2</span></Link>)}</div></>}
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">{on.map(({ trip: t, how }) => <Link key={t.slug} href={`/trips/${t.slug}`} className="grid rounded-[16px] bg-card p-4"><b className="font-semibold">{t.name}</b><span className="text-small text-mute">{t.nights} nights · {how === "Included" ? "ticket included" : "you can add it"} · from <Money usd={t.totalFor2.Simple} /> for 2</span></Link>)}</div></>}
           <p className="mt-6 text-small text-mute">Times can change with the weather. Our crew confirms them.</p>
         </div>
         <aside className="lg:sticky lg:top-24"><DayTripBox x={x} /></aside>

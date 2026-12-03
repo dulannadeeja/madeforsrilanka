@@ -6,6 +6,7 @@ import { formatMoney } from "@/lib/pricing";
 import { GUIDE_WISH_KEY } from "@/components/crew/FleetCards";
 import { Icon } from "@/components/ui/Icon";
 import { keep } from "@/components/ui/keep";
+import { ChargedInUsd } from "./ChargedInUsd";
 
 export const noSub = () => () => {};
 export { keep };
@@ -23,6 +24,7 @@ export function BookForm({ q, dateLabel, minDate, date, dueNow, payInFull, rules
       <input type="hidden" name="wish" value={wish} />
       <label className="grid gap-1"><b className="font-semibold">{dateLabel}</b>
         <input type="date" name="date" required min={minDate} defaultValue={date ?? ""} aria-invalid={bad("date")} className={input} /></label>
+      <ChargedInUsd />
       <GuestFields bad={bad} card={card} rules={rules} wish={wish} />
       {state?.error && <p role="alert" className="flex gap-2 rounded-[14px] bg-[#FFF1E0] p-3 font-medium"><Icon name="close" className="mt-0.5 shrink-0" />{state.error}</p>}
       <button type="submit" disabled={busy} className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full bg-lime px-6 text-[17px] font-medium disabled:opacity-60">

@@ -1,8 +1,9 @@
 "use client";
+import { useMoney } from "@/lib/pricing/useMoney";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { depositUsd, formatMoney, get } from "@/lib/pricing";
+import { depositUsd, get } from "@/lib/pricing";
 import { Stepper } from "@/components/ui/Stepper";
 import { ChipGroup } from "@/components/ui/Chip";
 import { Button, ButtonLink } from "@/components/ui/Button";
@@ -16,12 +17,13 @@ import { lineText, vehicleText } from "@/lib/trips/lines";
 
 const LEVEL_NOTE = { Simple: "Clean 3-star hotels, a pool where possible.", Boutique: "Small hotels with character, most with a pool.", Luxury: "The best hotel at each stop." };
 export function PriceLines() {
+  const formatMoney = useMoney(); // prices in the visitor's currency
   const { price, heads, plan, t } = useTrip();
   const o = { heads, up: plan.up, level: plan.level, changed: Object.keys(plan.hs).length, kids: plan.kids.length, stayRate: get(t.settings, "driver.stay_per_night") };
   return (
     <div>
       <dl className="grid">
-        {price.lines.map((l) => { const [a, b] = lineText(l, o); return (
+        {price.lines.map((l) => { const [a, b] = lineText(l, o, formatMoney); return (
           <div key={l.key} className="flex items-start justify-between gap-3 border-b border-line py-3"><dt><span className="block">{a}</span><small className="text-small text-mute">{b}</small></dt><dd className="shrink-0 tabular-nums">{formatMoney(l.amount)}</dd></div>
         ); })}
       </dl>
@@ -40,6 +42,7 @@ function Check({ checked, onChange, disabled, children }: { checked: boolean; on
 
 /** "Make it yours": who's coming, hotels, nights, extras, the price and the buttons. */
 export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
+  const formatMoney = useMoney(); // prices in the visitor's currency
   const T = useTrip(), { plan: P, set, t, price, heads, rooms, nights, maxShort, changes, beachExtra, east } = T;
   const [talk, setTalk] = useState(false);
   const setStyle = (s: Style) => set(s === "Solo" ? { style: s, adults: 1, kids: [], rooms: null } : s === "Couple" || s === "Honeymoon" ? { style: s, adults: Math.max(2, P.adults) } : { style: s });
