@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { cx } from "../ui/cx";
 import { Icon } from "../ui/Icon";
 import { ButtonLink } from "../ui/Button";
+import { BasketLink } from "@/components/basket/BasketButtons";
 import { AskButton } from "./AskButton";
 
 const TRIPS: [string, string][] = [
@@ -63,6 +64,7 @@ export function SiteHeader() {
           </nav>
           <div className="flex items-center gap-2">
             <span className="hidden px-2 lg:inline">USD</span>
+            <BasketLink />
             {/* Computers: always. Phones: only after scrolling, and never while the menu is open (locked rule). */}
             <span className="hidden lg:block"><ButtonLink href="/plan" chevron>Plan my trip</ButtonLink></span>
             {floating && !menu && <span className="lg:hidden"><ButtonLink href="/plan" chevron className="min-h-[44px] px-4 text-[14px]">Plan my trip</ButtonLink></span>}

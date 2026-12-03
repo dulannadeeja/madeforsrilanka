@@ -6,6 +6,7 @@ import { Stepper } from "@/components/ui/Stepper";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import data from "@/content/things-data.json";
+import { AddThingButton } from "@/components/basket/BasketButtons";
 
 const DAYS = 14;
 /** Today in Sri Lanka (UTC+5:30) as YYYY-MM-DD, read only in the browser so a cached page never shows old dates. */
@@ -72,6 +73,7 @@ export function DayTripBox({ x }: { x: Thing }) {
         <p className="-mt-3 text-small text-mute">{extra}</p>
         <p className="flex gap-2 text-small"><Icon name="tick" size={16} className="mt-0.5 shrink-0" />We confirm within 24 h · free cancellation until 24 h before</p>
         <ButtonLink href={`/book?${q}`} large full chevron>Book {formatMoney(total)}</ButtonLink>
+        <AddThingButton item={{ id: x.id, kind: "day", opt, ppl, date, zone }} />
         <p className="text-center text-small text-mute">You can change the date on the next step.</p>
         <div className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 rounded-t-[20px] bg-[#14140F] px-4 pb-[calc(10px+env(safe-area-inset-bottom,0px))] pt-2.5 lg:hidden">
           <span className="text-[14px] text-[#C9C9BC] tabular-nums"><b className="mr-1.5 text-[20px] font-medium text-lime">{formatMoney(total)}</b>for {people(ppl)}</span>
@@ -83,6 +85,7 @@ export function DayTripBox({ x }: { x: Thing }) {
         <p className="-mt-3 text-small text-mute">{extra}</p>
         <p>Done on the way, as part of a round trip.</p>
         <ButtonLink href={`/plan?want=${x.id}`} large full chevron>Plan a trip with this</ButtonLink>
+        <AddThingButton item={{ id: x.id, kind: "extra", opt }} />
       </>}
     </div>
   );

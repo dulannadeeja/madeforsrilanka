@@ -1,6 +1,7 @@
 /** Line icons from the mockup (24 px grid, 2 px stroke). Decorative unless a label is given. */
 const P: Record<string, string> = {
   chev: "M9 6l6 6-6 6",
+  bag: "M6 8h12l-1 12H7zM9 8V6a3 3 0 016 0v2",
   back: "M15 6l-6 6 6 6",
   down: "M6 9l6 6 6-6",
   tick: "M5 12.5l4.5 4.5L19 7.5",
