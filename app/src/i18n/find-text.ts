@@ -7,7 +7,7 @@ import ts from "typescript";
  */
 const TEXT_ATTRS = new Set(["aria-label", "placeholder", "title", "alt", "label", "sub", "line", "heading", "hint", "subtitle", "effort"]);
 const ALLOWED = new Set(["MadeForSriLanka", "EN", "DE"]);
-const looksLikeText = (s: string) => /^[A-Z][a-z’']*(?:[ ,][^\n]*[A-Za-z]|[…?!.:])/.test(s.trim()) || /^[A-Z][a-z]+ /.test(s.trim());
+const looksLikeText = (s: string) => /^[A-Z][a-z’']*(?:[ ,][^\n]*[A-Za-z]|[…?!.:]$)/.test(s.trim()) || /^[A-Z][a-z]+ /.test(s.trim());
 
 export function findText(src: string, file = "x.tsx"): { line: number; text: string }[] {
   const sf = ts.createSourceFile(file, src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX), lines = src.split("\n"), out: { line: number; text: string }[] = [];

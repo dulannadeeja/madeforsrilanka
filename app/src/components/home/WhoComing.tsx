@@ -1,6 +1,7 @@
 "use client";
 import { useMoney } from "@/lib/pricing/useMoney";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 
@@ -9,14 +10,14 @@ type Who = { key: string; title: string; sub: string; say: string; cta: string; 
 /** "Who's coming?" (mockup whoUI): five picture tiles; the panel shows Kotiya's words, three moments and Kotiya's pick. */
 export function WhoComing({ who, picks }: { who: Who[]; picks: Record<string, { name: string; nights: number; totalFor2: number }> }) {
   const formatMoney = useMoney(); // prices in the visitor's currency
-  const [k, setK] = useState(who[0].key);
+  const t = useTranslations("WhoComing"), [k, setK] = useState(who[0].key);
   const w = who.find((x) => x.key === k)!, p = picks[w.trip];
   // Group pictures of Kotiya, drawn by the mockup (public/img/kotiya-<key>.svg). Decorative.
   // eslint-disable-next-line @next/next/no-img-element
   const pic = (key: string, cls: string) => <img src={`/img/kotiya-${key}.svg`} alt="" className={cls} />;
   return (
     <div className="text-left">
-      <div role="tablist" aria-label="Who's coming" className="grid grid-cols-5 gap-1.5 sm:gap-2.5">
+      <div role="tablist" aria-label={t("tabs")} className="grid grid-cols-5 gap-1.5 sm:gap-2.5">
         {who.map((x) => (
           <button key={x.key} role="tab" aria-selected={x.key === k} aria-controls="wpanel" onClick={() => setK(x.key)}
             className={`grid min-w-0 content-start justify-items-center gap-1 rounded-[14px] p-1 pb-2 text-center sm:rounded-[22px] sm:p-3.5 ${x.key === k ? "bg-[color-mix(in_srgb,var(--color-lime)_22%,#fff)] shadow-[inset_0_0_0_2px_var(--color-ink)]" : "bg-card shadow-[inset_0_0_0_1px_var(--color-line)]"}`}>
@@ -38,12 +39,12 @@ export function WhoComing({ who, picks }: { who: Who[]; picks: Record<string, { 
               <small className="flex items-center gap-1 text-[14px] text-mute"><Icon name="pin" size={14} />{m.place}</small>
             </li>))}</ul>
           {p && <div className="grid gap-1 rounded-[22px] bg-page p-3.5 sm:px-[18px] sm:py-4">
-            <span className="text-[14px] font-medium text-mute">Kotiya&apos;s pick</span>
-            <b className="text-[18px] font-medium leading-tight tracking-[-0.015em] sm:text-[20px]">{p.name} · {p.nights} nights</b>
-            <span className="text-[14.5px] text-mute tabular-nums">from {formatMoney(p.totalFor2)} for 2</span>
+            <span className="text-[14px] font-medium text-mute">{t("pick")}</span>
+            <b className="text-[18px] font-medium leading-tight tracking-[-0.015em] sm:text-[20px]">{t("trip", { name: p.name, nights: p.nights })}</b>
+            <span className="text-[14.5px] text-mute tabular-nums">{t("from", { price: formatMoney(p.totalFor2) })}</span>
             <div className="mt-2.5 grid gap-2">
-              <ButtonLink href={`/plan?who=${w.key}`} full chevron>{w.cta} with Kotiya</ButtonLink>
-              <ButtonLink href={`/trips/${w.trip}`} variant="outline" full>See {p.name}</ButtonLink>
+              <ButtonLink href={`/plan?who=${w.key}`} full chevron>{t("withKotiya", { cta: w.cta })}</ButtonLink>
+              <ButtonLink href={`/trips/${w.trip}`} variant="outline" full>{t("see", { name: p.name })}</ButtonLink>
             </div>
           </div>}
         </div>
