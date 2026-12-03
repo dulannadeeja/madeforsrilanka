@@ -109,7 +109,7 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
       <div className="mt-3 grid gap-2">
         <ButtonLink href={`/book?trip=${t.slug}&${planToQuery(P)}`} large full chevron>Book with a {get(t.settings, "booking.deposit_percent")}% deposit</ButtonLink>
         <small className="text-center text-small text-mute">Deposit today: {formatMoney(depositUsd(price.total, t.settings))}. The rest when you arrive.</small>
-        <AddTripButton slug={t.slug} query={planToQuery(P).toString()} />
+        <AddTripButton slug={t.slug} name={t.name} query={planToQuery(P).toString()} />
         <SendPlan variant="ink" path={`/trips/${t.slug}?${planToQuery(P)}`} q={`trip=${t.slug}&${planToQuery(P)}`} title={t.name} />
         <Button variant="outline" large full onClick={() => window.print()}>Download as PDF</Button>
         <Button variant="outline" large full onClick={() => setTalk(true)}>Ask us on WhatsApp</Button>
