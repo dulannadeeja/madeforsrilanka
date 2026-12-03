@@ -35,16 +35,22 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     <div className="mx-auto grid max-w-[1080px] grid-cols-[minmax(0,1fr)] gap-6 px-4 pb-24 pt-4 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start">
       <div>
         <Link href={Q.backHref} className="inline-flex min-h-[44px] items-center gap-1 font-medium"><Icon name="back" size={18} /> Back</Link>
-        <p className="mt-2 text-small font-semibold uppercase tracking-wide text-mute">Last step · Book</p>
+        <p className="mt-2 text-small text-mute">Last step · Book</p>
         <h1 className="text-[clamp(30px,4vw,46px)] font-medium leading-tight tracking-tight">{Q.title}</h1>
-        <ul className="mt-3 grid gap-1">{Q.summary.map((s) => <li key={s} className="flex gap-2"><Icon name="tick" className="mt-0.5 shrink-0" />{s}</li>)}</ul>
-        {Q.childSeat && <p className="mt-2 text-mute">Child seats for ages 7 and under: included, free.</p>}
-        <dl className="mt-5 rounded-[20px] bg-card p-5">
-          {Q.lines.map((l) => <div key={l.label} className="flex items-start justify-between gap-3 border-b border-line py-3"><dt><span className="block">{l.label}</span><small className="text-small text-mute">{l.sub}</small></dt><dd className="shrink-0 tabular-nums">{formatMoney(l.amount)}</dd></div>)}
-          <div className="flex justify-between gap-3 py-3 text-[20px] font-medium"><dt>Total</dt><dd className="tabular-nums">{formatMoney(Q.total)}</dd></div>
-          <div className="flex justify-between gap-3 rounded-[14px] bg-lime px-4 py-3 text-[20px] font-medium"><dt>{Q.payInFull ? "To pay now" : `Deposit now (${dep}%)`}</dt><dd className="tabular-nums">{formatMoney(Q.dueNow)}</dd></div>
-          {!Q.payInFull && <p className="mt-2 text-small text-mute">The rest, {formatMoney(Q.total - Q.dueNow)}, when you arrive.</p>}
-        </dl>
+        {/* mockup payStep: one summary box; every price line folds out */}
+        <div className="mt-3 grid gap-1 rounded-[16px] bg-tint p-4 text-[15px] tabular-nums">
+          <span>{Q.summary.join(" · ")}</span>
+          {Q.childSeat && <span className="text-mute">Child seats for ages 7 and under: included, free</span>}
+          <span>{Q.payInFull ? "Total" : "Trip total"} <b className="font-semibold">{formatMoney(Q.total)}</b></span>
+          {!Q.payInFull && <span>Deposit now ({dep}%) <b className="font-semibold">{formatMoney(Q.dueNow)}</b> · rest on arrival</span>}
+        </div>
+        <details className="mt-2 rounded-[16px] bg-card px-4">
+          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between font-medium [&::-webkit-details-marker]:hidden">See every price line <Icon name="down" size={16} /></summary>
+          <dl className="pb-3">
+            {Q.lines.map((l) => <div key={l.label} className="flex items-start justify-between gap-3 border-b border-line py-2.5"><dt><span className="block">{l.label}</span><small className="text-small text-mute">{l.sub}</small></dt><dd className="shrink-0 tabular-nums">{formatMoney(l.amount)}</dd></div>)}
+            <div className="flex justify-between gap-3 py-2.5 font-semibold"><dt>Total</dt><dd className="tabular-nums">{formatMoney(Q.total)}</dd></div>
+          </dl>
+        </details>
       </div>
       <section aria-label="Your details" className="rounded-[28px] bg-card p-5 lg:sticky lg:top-24">
         {bookingOpen() ? <BookForm q={Q.query} dateLabel={Q.dateLabel} minDate={Q.minDate} date={Q.date} dueNow={Q.dueNow} payInFull={Q.payInFull} rules={rules} card={!!payHereConfig()} />
