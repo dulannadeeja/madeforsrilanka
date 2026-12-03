@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useSyncExternalStore } from "react";
+import { useTranslations } from "next-intl";
 import { ButtonLink } from "@/components/ui/Button";
 
 const KEY = "mfsl-dream";
@@ -11,6 +12,7 @@ function parse(r: string): string[] { try { const v = JSON.parse(r); return Arra
 type Dream = { key: string; title: string; line: string; image: string };
 /** "How do you want to feel?" Save the ones that call you (kept in this browser only). */
 export function DreamBoard({ dream }: { dream: Dream[] }) {
+  const t = useTranslations("DreamBoard");
   const raw = useSyncExternalStore(subscribe, read, () => "[]");
   const saved: string[] = parse(raw);
   const toggle = (k: string) => { const n = saved.includes(k) ? saved.filter((x) => x !== k) : [...saved, k]; try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* private mode */ } listeners.forEach((l) => l()); };
@@ -26,23 +28,23 @@ export function DreamBoard({ dream }: { dream: Dream[] }) {
             <span className="absolute inset-x-0 bottom-0 top-[45%] bg-gradient-to-b from-transparent to-[rgba(20,20,15,.82)]" />
             <span aria-hidden className={`absolute right-2 top-2 grid size-[34px] place-items-center rounded-full text-[17px] leading-none backdrop-blur-md sm:right-2.5 sm:top-2.5 sm:size-10 sm:text-[20px] ${on ? "bg-lime text-[#E0463B]" : "bg-[rgba(20,20,15,.45)] text-white"}`}>{on ? "♥" : "♡"}</span>
             <span className="absolute bottom-2.5 left-2.5 right-3 z-[1] grid gap-0.5 sm:bottom-[13px] sm:left-3.5"><b className="text-[17px] font-medium leading-[1.1] tracking-[-0.02em] sm:text-[21px]">{d.title}</b><small className="text-[14px] text-[#E8E8DE] sm:max-[899px]:hidden">{d.line}</small></span>
-            <span className="sr-only">{on ? "Saved" : "Save"}</span>
+            <span className="sr-only">{on ? t("saved") : t("save")}</span>
           </button>); })}
       </div>
       <div aria-live="polite" className={`mt-3.5 flex min-h-[76px] flex-wrap items-center gap-2.5 rounded-[20px] px-3 py-2.5 sm:flex-nowrap sm:gap-3.5 sm:rounded-[24px] sm:px-3.5 sm:py-3 ${saved.length ? "bg-lime" : "bg-page"}`}>
         {saved.length ? <>
-          <div className="grid min-w-0 flex-1 gap-0.5"><b className="text-[16px] font-semibold">Your dream: {titles.join(" · ")}</b><span className="text-[14px] text-[#3A3A32]">Kotiya plans a trip around it.</span></div>
-          <ButtonLink href={href} variant="ink" chevron className="max-sm:w-full">Plan my dream with Kotiya</ButtonLink>
-        </> : <span className="mx-auto text-[15px] text-mute">Tap a photo to save it. Kotiya plans the rest.</span>}
+          <div className="grid min-w-0 flex-1 gap-0.5"><b className="text-[16px] font-semibold">{t("yourDream", { list: titles.join(" · ") })}</b><span className="text-[14px] text-[#3A3A32]">{t("plans")}</span></div>
+          <ButtonLink href={href} variant="ink" chevron className="max-sm:w-full">{t("planDream")}</ButtonLink>
+        </> : <span className="mx-auto text-[15px] text-mute">{t("tap")}</span>}
       </div>
       {/* "Not sure where to start?" (mockup #kotiya .kt-solo) */}
       <div className="mx-auto mt-5 max-w-[760px] rounded-[24px] bg-lime p-3.5 sm:rounded-[28px] sm:p-[22px]">
         <div className="flex items-end gap-2.5 sm:items-center sm:gap-3.5">
           <span className="w-16 shrink-0 rounded-[14px] bg-page p-[5px] sm:w-[120px] sm:rounded-[24px] sm:p-2.5"><Image src="/img/kotiya-head.svg" alt="" width={110} height={110} className="h-auto w-full" /></span>
           <div className="min-w-0 rounded-[24px_24px_24px_6px] bg-white px-3.5 py-3 sm:px-5 sm:py-[18px]">
-            <h2 className="text-[19px] font-medium leading-tight tracking-[-0.02em] sm:text-[clamp(24px,2.6vw,36px)]">Not sure where to start?</h2>
-            <p className="mt-1 text-[14px] leading-[1.45] text-[#3A3A32] sm:mt-2.5 sm:text-[16.5px]">A few quick taps. Your trip and price. No sign-up.</p>
-            <ButtonLink href={href} variant="ink" large chevron className="mt-3.5">Plan with Kotiya</ButtonLink>
+            <h2 className="text-[19px] font-medium leading-tight tracking-[-0.02em] sm:text-[clamp(24px,2.6vw,36px)]">{t("notSure")}</h2>
+            <p className="mt-1 text-[14px] leading-[1.45] text-[#3A3A32] sm:mt-2.5 sm:text-[16.5px]">{t("quick")}</p>
+            <ButtonLink href={href} variant="ink" large chevron className="mt-3.5">{t("plan")}</ButtonLink>
           </div>
         </div>
       </div>

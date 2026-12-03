@@ -1,6 +1,7 @@
 "use client";
 import { useMoney } from "@/lib/pricing/useMoney";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { get, priceTrip, type HotelLevel, type PriceSettings } from "@/lib/pricing";
 
 import { lineText } from "@/lib/trips/lines";
@@ -18,6 +19,7 @@ const Chips = <T extends string>({ label, value, set, opts }: { label: string; v
 /** "Where every dollar goes" (mockup #dollar): the lead trip, live from the price engine. Controls left, the ruled price panel right. */
 export function DollarCalc({ settings, trip, tripHref }: { settings: PriceSettings; trip: string; tripHref: string }) {
   const formatMoney = useMoney(); // prices in the visitor's currency
+  const t = useTranslations("DollarCalc"), tl = useTranslations("Levels");
   const [people, setPeople] = useState("2");
   const [level, setLevel] = useState<HotelLevel>("Simple");
   const p = priceTrip({ adults: Number(people), level }, 7, settings);
@@ -26,13 +28,13 @@ export function DollarCalc({ settings, trip, tripHref }: { settings: PriceSettin
   return (
     <div className="grid items-center gap-[30px] md:grid-cols-2">
       <div>
-        <h2 className="text-[clamp(30px,4.2vw,48px)] font-medium leading-[1.05] tracking-[-0.03em]">Where every dollar goes</h2>
-        <p className="mt-2 text-[15px] leading-normal text-mute sm:text-lead">{trip}, 7 nights. Change the group or the hotels and watch every line move. No hidden lines.</p>
+        <h2 className="text-[clamp(30px,4.2vw,48px)] font-medium leading-[1.05] tracking-[-0.03em]">{t("title")}</h2>
+        <p className="mt-2 text-[15px] leading-normal text-mute sm:text-lead">{t("lead", { trip })}</p>
         <div className="mt-4 grid gap-2.5">
-          <Chips label="How many people" value={people} set={setPeople} opts={[["1", "Just me"], ["2", "2"], ["3", "3"], ["4", "4"]]} />
-          <Chips label="Hotels" value={level} set={setLevel} opts={[["Simple", "Simple"], ["Boutique", "Boutique"], ["Luxury", "Luxury"]]} />
+          <Chips label={t("people")} value={people} set={setPeople} opts={[["1", t("justMe")], ["2", "2"], ["3", "3"], ["4", "4"]]} />
+          <Chips label={t("hotels")} value={level} set={setLevel} opts={(["Simple", "Boutique", "Luxury"] as const).map((v): [HotelLevel, string] => [v, tl(v)])} />
         </div>
-        <div className="mt-5 hidden md:block"><ButtonLink href={tripHref} large chevron>Try it: change a day</ButtonLink></div>
+        <div className="mt-5 hidden md:block"><ButtonLink href={tripHref} large chevron>{t("try")}</ButtonLink></div>
       </div>
       <div aria-live="polite" className="rounded-[22px] bg-card p-4 sm:rounded-[28px] sm:p-7">
         <div className="mb-2 flex h-3.5 gap-[3px] overflow-hidden rounded-full" role="img" aria-label={p.lines.map((l) => `${lineText(l, o)[0]} ${Math.round((l.amount / sum) * 100)}%`).join(", ")}>
@@ -40,15 +42,15 @@ export function DollarCalc({ settings, trip, tripHref }: { settings: PriceSettin
         </div>
         <table className="w-full border-collapse text-[15px] tabular-nums sm:text-base">
           <tbody>
-            {p.lines.map((l, i) => { const [t, sub] = lineText(l, o, formatMoney); return (
-              <tr key={l.key}><td className="relative border-b border-line py-3.5 pl-[19px] align-baseline"><i className={`absolute left-0 top-[21px] size-2.5 rounded-full ${C[i]}`} />{t}<small className="mt-0.5 block text-[14px] text-mute">{sub} · {Math.round((l.amount / sum) * 100)}%</small></td><td className="whitespace-nowrap border-b border-line py-3.5 text-right align-baseline">{formatMoney(l.amount)}</td></tr>); })}
-            <tr className="font-medium text-forest"><td className="relative border-b border-line py-3.5 pl-[19px] align-baseline"><i className="absolute left-0 top-[21px] size-2.5 rounded-full shadow-[inset_0_0_0_2px_var(--color-lime)]" />Shop commissions<small className="mt-0.5 block text-[14px] font-normal text-mute">We never stop at shops for a cut</small></td><td className="border-b border-line py-3.5 text-right align-baseline">{formatMoney(0)}</td></tr>
-            <tr className="text-[22px] font-medium leading-none tracking-[-0.02em] sm:text-[24px]"><td className="rounded-l-2xl bg-lime px-4 py-[18px]">Total</td><td className="whitespace-nowrap rounded-r-2xl bg-lime px-4 py-[18px] text-right">{formatMoney(p.total)}</td></tr>
+            {p.lines.map((l, i) => { const [name, sub] = lineText(l, o, formatMoney); return (
+              <tr key={l.key}><td className="relative border-b border-line py-3.5 pl-[19px] align-baseline"><i className={`absolute left-0 top-[21px] size-2.5 rounded-full ${C[i]}`} />{name}<small className="mt-0.5 block text-[14px] text-mute">{sub} · {Math.round((l.amount / sum) * 100)}%</small></td><td className="whitespace-nowrap border-b border-line py-3.5 text-right align-baseline">{formatMoney(l.amount)}</td></tr>); })}
+            <tr className="font-medium text-forest"><td className="relative border-b border-line py-3.5 pl-[19px] align-baseline"><i className="absolute left-0 top-[21px] size-2.5 rounded-full shadow-[inset_0_0_0_2px_var(--color-lime)]" />{t("commissions")}<small className="mt-0.5 block text-[14px] font-normal text-mute">{t("never")}</small></td><td className="border-b border-line py-3.5 text-right align-baseline">{formatMoney(0)}</td></tr>
+            <tr className="text-[22px] font-medium leading-none tracking-[-0.02em] sm:text-[24px]"><td className="rounded-l-2xl bg-lime px-4 py-[18px]">{t("total")}</td><td className="whitespace-nowrap rounded-r-2xl bg-lime px-4 py-[18px] text-right">{formatMoney(p.total)}</td></tr>
           </tbody>
         </table>
-        <p className="mt-2.5 text-[14px] text-mute">about {formatMoney(p.perPerson)} per person</p>
+        <p className="mt-2.5 text-[14px] text-mute">{t("perPerson", { price: formatMoney(p.perPerson) })}</p>
       </div>
-      <div className="md:hidden"><ButtonLink href={tripHref} large chevron>Try it: change a day</ButtonLink></div>
+      <div className="md:hidden"><ButtonLink href={tripHref} large chevron>{t("try")}</ButtonLink></div>
     </div>
   );
 }

@@ -144,5 +144,456 @@
     "title": "Before you go · MadeForSriLanka",
     "heading": "Before you go",
     "line": "Travel guides, the FAQ and safety."
+  },
+  "Home": {
+    "kotiya": {
+      "title": "Plan my trip with Kotiya",
+      "sub": "2 minutes · a few simple questions"
+    },
+    "hero": {
+      "title": "Sri Lanka without the tourist traps.",
+      "lead": "Private trips with your own driver-guide, planned by our local crew, not a call centre. Every price shown before you book.",
+      "ticks": {
+        "noShops": "No commission stops",
+        "sameGuide": "Same driver-guide all trip",
+        "change": "Change the plan as you go"
+      },
+      "seeTrips": "See trips",
+      "bookWhen": "Book only when you love it",
+      "inSriLanka": "Already in Sri Lanka? Day trips from your hotel",
+      "leadTrip": "{name} · {nights} nights · for 2",
+      "leadIncludes": "Car, driver-guide, hotels and tickets."
+    },
+    "ready": {
+      "title": "Ready trips",
+      "perks": {
+        "pickup": "Airport pickup",
+        "sameGuide": "Same driver-guide all trip",
+        "moveDates": "Move dates once, free",
+        "lunch": "Book here: free village cooking lunch"
+      },
+      "loved": "Most loved",
+      "lovedSub": "Five trips most first-time visitors look for. Change any of them.",
+      "findYours": "Or find yours",
+      "seeAll": "See all ready trips"
+    },
+    "who": {
+      "title": "Who's coming?",
+      "sub": "Pick one. Kotiya shows your kind of trip."
+    },
+    "why": {
+      "title": "0 shop stops.<br></br>Not one, ever.",
+      "lead": "Most Sri Lanka tours run the same fixed route for every guest, stop where the commission is, and drive past everything else. We plan it the way we travel our own island.",
+      "stopsTitle": "The kind of stops we make instead",
+      "stopsSub": "Places most tourists never find, time with the people who live there, and simple fun along the way.",
+      "stops": {
+        "lunch": {
+          "title": "Lunch and stories with a local family",
+          "text": "Rice and curry on banana leaves, tea after, and maybe a street cricket game with the neighbours."
+        },
+        "falls": {
+          "title": "A waterfall most tourists never find",
+          "text": "The coach drives past. We take the track, walk ten minutes, and jump in."
+        },
+        "river": {
+          "title": "Floating down a quiet river on a tube",
+          "text": "Warm water, jungle on both banks, life jacket on, and nothing to do but drift."
+        }
+      },
+      "placeholder": "Placeholder photo",
+      "examples": "Just three examples. Every trip gets its own stops, picked around what you love."
+    },
+    "how": {
+      "title": "How it works",
+      "steps": {
+        "tell": {
+          "title": "Tell us what you like",
+          "text": "Five quick questions with Kotiya, about two minutes. No sign-up."
+        },
+        "see": {
+          "title": "See your trip and price",
+          "text": "A day-by-day route on a real map, with every cost shown. Change anything; the price follows."
+        },
+        "book": {
+          "title": "Book when you love it",
+          "text": "A 30% deposit, the rest on arrival. Then change any day, even on the road."
+        },
+        "met": {
+          "title": "Met at the airport",
+          "text": "Your driver-guide waits at arrivals and stays with you all trip. Real people from our crew answer WhatsApp within an hour, 7am–10pm. 24/7 once your trip starts."
+        }
+      }
+    },
+    "crew": {
+      "title": "Three island insiders. We plan, we drive, we answer.",
+      "lead": "We're locals who still explore our own island. The best places we find go straight into your trip, so no two of our trips are the same.",
+      "talk": "<b>Rather talk to a person?</b> Our crew answers on WhatsApp, 7am–10pm.",
+      "whatsapp": "WhatsApp our crew",
+      "roles": {
+        "route": {
+          "role": "Plans your route",
+          "text": "Builds your days and answers your messages before the trip"
+        },
+        "road": {
+          "role": "Looks after you on the road",
+          "text": "Drives, guides and changes the plan with you"
+        },
+        "planner": {
+          "role": "Built the trip planner",
+          "text": "Keeps prices honest and the trip page up to date"
+        }
+      },
+      "photo": "Real photo here",
+      "name": "Partner name"
+    },
+    "fleet": {
+      "title": "Meet your driver-guides and cars",
+      "lead": "Real people, comfortable cars. Sample cards until real photos arrive.",
+      "own": "Your own route?",
+      "ownSub": "Hire a car and driver-guide by the day.",
+      "hire": "Hire by the day",
+      "crew": "Meet our crew"
+    },
+    "basics": {
+      "title": "Before you fly",
+      "lead": "The four things guests ask us most. Short answers here, full guides written by us.",
+      "else": "Something else?",
+      "ask": "Ask us on WhatsApp",
+      "qs": {
+        "visa": {
+          "q": "Do I need a visa?",
+          "a": "Most visitors apply online for an ETA before they fly. Check the official government site for your country."
+        },
+        "around": {
+          "q": "How do we get around?",
+          "a": "Distances look short, but roads are slow. Your driver-guide plans days with real drive times, so you are never rushed."
+        },
+        "when": {
+          "q": "When is the best time to go?",
+          "a": "Two monsoons hit different coasts. The south and west are best from December to April, the east coast from May to September."
+        },
+        "money": {
+          "q": "What about money?",
+          "a": "The currency is the Sri Lankan rupee. Cards work in most hotels. Carry some cash for small shops and tips."
+        }
+      },
+      "guide": "Read the full guide"
+    },
+    "dream": {
+      "title": "How do you want to feel?",
+      "sub": "Save the ones that call you."
+    },
+    "raptor": {
+      "oneDay": "One day",
+      "pickup": "{time} · hotel pickup",
+      "forTwo": "for 1–2",
+      "book": "Book",
+      "wholeTrip": "Your whole trip",
+      "fourByFour": "Make any round trip a 4×4 trip",
+      "everyDay": "Every day, added to your trip price",
+      "from": "from",
+      "seeOnTrip": "See it on a trip"
+    },
+    "real": {
+      "title": "Real trips",
+      "sub": "Photos and clips from our guests and our crew. Tap any one to watch, then swipe for more."
+    }
+  },
+  "Levels": {
+    "Simple": "Simple",
+    "Boutique": "Boutique",
+    "Luxury": "Luxury"
+  },
+  "CompareDay": {
+    "typical": {
+      "gems": "Gem shop stop, 45 min",
+      "temple": "Kandy temple, 20 min, with 60 others",
+      "spice": "\"Free\" spice garden tour",
+      "buffet": "Lunch at the tour buffet",
+      "hotel": "Hotel by 4 pm"
+    },
+    "ours": {
+      "falls": "Swim at Ravana Falls",
+      "temple": "Kandy temple at opening, before the buses",
+      "tea": "Tea at Lipton's Seat viewpoint",
+      "lunch": "Rice and curry at a roadside home",
+      "sunset": "Sunset at Nine Arches Bridge"
+    },
+    "rows": {
+      "route": {
+        "topic": "The route",
+        "them": "Same fixed route for everyone",
+        "us": "Built around what you love",
+        "note": "From places we grew up with"
+      },
+      "road": {
+        "topic": "On the road",
+        "them": "Drives past the waterfall",
+        "us": "Stops when it's worth it",
+        "note": "Free within about 15% more driving. New hotels or tickets at cost."
+      },
+      "shopping": {
+        "topic": "Shopping",
+        "them": "Gem shops, spice gardens, a “cousin's restaurant”",
+        "us": "No shop stops, ever",
+        "note": "We earn from your trip, not your shopping"
+      },
+      "guide": {
+        "topic": "Your guide",
+        "them": "A long script at every stop",
+        "us": "A local crew, like friends",
+        "note": "They show you their own island"
+      },
+      "changes": {
+        "topic": "Changes",
+        "them": "Cost extra, or not possible",
+        "us": "Any day, even mid-trip",
+        "note": "Time, km and cost shown first"
+      },
+      "price": {
+        "topic": "The price",
+        "them": "Low price, extras added later",
+        "us": "Every cost shown first",
+        "note": "Before you pay anything"
+      },
+      "group": {
+        "topic": "The group",
+        "them": "Often a bus of strangers",
+        "us": "Only you",
+        "note": "Your own car and driver-guide"
+      }
+    },
+    "withUsDay": "With us, day 3",
+    "typicalDay": "A typical tour, day 3",
+    "withUs": "With us",
+    "typicalTour": "A typical tour",
+    "daySample": "Day 3 · sample",
+    "commission": "Commission stop: ",
+    "title": "One day, two ways",
+    "choose": "Choose a plan to see",
+    "typicalShort": "Typical tour",
+    "note": "A sample day, Kandy to Ella. Crossed out: stops where someone earns a commission.",
+    "all": "And on every other day: see all 7 differences",
+    "table": "A typical tour compared with us",
+    "topic": "Topic"
+  },
+  "DollarCalc": {
+    "title": "Where every dollar goes",
+    "lead": "{trip}, 7 nights. Change the group or the hotels and watch every line move. No hidden lines.",
+    "people": "How many people",
+    "justMe": "Just me",
+    "hotels": "Hotels",
+    "try": "Try it: change a day",
+    "commissions": "Shop commissions",
+    "never": "We never stop at shops for a cut",
+    "total": "Total",
+    "perPerson": "about {price} per person"
+  },
+  "DreamBoard": {
+    "saved": "Saved",
+    "save": "Save",
+    "yourDream": "Your dream: {list}",
+    "plans": "Kotiya plans a trip around it.",
+    "planDream": "Plan my dream with Kotiya",
+    "tap": "Tap a photo to save it. Kotiya plans the rest.",
+    "notSure": "Not sure where to start?",
+    "quick": "A few quick taps. Your trip and price. No sign-up.",
+    "plan": "Plan with Kotiya"
+  },
+  "HeroVideo": {
+    "film": "Short film: hill country, tea estates, river rafting, a jeep safari and a leopard",
+    "pause": "Pause video",
+    "play": "Play video",
+    "sample": "Sample film"
+  },
+  "WhoComing": {
+    "tabs": "Who's coming",
+    "pick": "Kotiya's pick",
+    "trip": "{name} · {nights} nights",
+    "from": "from {price} for 2",
+    "withKotiya": "{cta} with Kotiya",
+    "see": "See {name}"
+  },
+  "Raptor": {
+    "chapters": {
+      "coast": "The coast road",
+      "elephants": "Elephants on the road",
+      "inside": "Inside your 4×4",
+      "convoy": "Back roads in convoy",
+      "arugam": "Arugam Bay"
+    },
+    "modes": {
+      "adv": {
+        "name": "Adventure",
+        "items": {
+          "tar": {
+            "b": "Off the tar road",
+            "s": "Tracks a normal car or coach can't take."
+          },
+          "falls": {
+            "b": "Waterfalls and wild corners",
+            "s": "The places at the end of the mud."
+          },
+          "wheel": {
+            "b": "Your driver-guide at the wheel",
+            "s": "Local roads, driven by someone who knows them."
+          }
+        }
+      },
+      "com": {
+        "name": "Comfort",
+        "items": {
+          "private": {
+            "b": "A private 4×4, just for you",
+            "s": "No shared seats, no strangers."
+          },
+          "high": {
+            "b": "Sit high, see more",
+            "s": "Big windows over tea hills and paddy fields."
+          },
+          "long": {
+            "b": "Long days made easy",
+            "s": "Room for your bags, stops whenever you like."
+          }
+        }
+      }
+    },
+    "title": "Some roads need a 4×4.",
+    "lead": "A private 4×4 for your group, with your driver-guide at the wheel. Off the tar road by day, then back to your hotel in comfort.",
+    "film": "Our 4×4s on the road to Arugam Bay: wild elephants, back roads, the beach",
+    "sample": "Sample video",
+    "pause": "Pause video",
+    "play": "Play video",
+    "inFilm": "In this film",
+    "days": "4×4 days",
+    "limited": "4×4s are limited, so we confirm yours when you book."
+  },
+  "RealTrips": {
+    "filters": {
+      "all": "All",
+      "wildlife": "Wildlife",
+      "beach": "Beach",
+      "tea": "Tea hills",
+      "culture": "Culture",
+      "adventure": "Adventure",
+      "videos": "Videos"
+    },
+    "who": {
+      "crew": "Our crew",
+      "guest": "Guest name"
+    },
+    "from": {
+      "elpitiya": "Elpitiya",
+      "uk": "UK",
+      "germany": "Germany",
+      "australia": "Australia",
+      "usa": "USA",
+      "netherlands": "Netherlands",
+      "india": "India",
+      "france": "France",
+      "canada": "Canada",
+      "japan": "Japan"
+    },
+    "posts": {
+      "falls1": {
+        "when": "Day trip · 4×4",
+        "caption": "The last muddy kilometre to the falls",
+        "seen": "Hidden waterfalls by 4×4"
+      },
+      "ella": {
+        "when": "Day 4 · Ella",
+        "caption": "Train through the tea hills",
+        "seen": "The Classic"
+      },
+      "yala": {
+        "when": "Day 6 · Yala",
+        "caption": "A leopard on the rock at sunrise",
+        "seen": "The Classic"
+      },
+      "galle": {
+        "when": "Day 7 · Galle",
+        "caption": "Sunset on the fort walls",
+        "seen": "The Classic"
+      },
+      "sigiriya": {
+        "when": "Day 2 · Sigiriya",
+        "caption": "Top of the rock before the heat",
+        "seen": "The Classic"
+      },
+      "coast": {
+        "when": "On the road · south coast",
+        "caption": "Windows down, coast road",
+        "seen": "The Full Island"
+      },
+      "mirissa": {
+        "when": "Day 12 · Mirissa",
+        "caption": "Blue whales at dawn",
+        "seen": "The Full Island"
+      },
+      "train": {
+        "when": "Day 5 · Ella",
+        "caption": "The open train door",
+        "seen": "Deep Dive"
+      },
+      "kandy": {
+        "when": "Day 3 · Kandy",
+        "caption": "Drums at the temple",
+        "seen": "Deep Dive"
+      },
+      "beach": {
+        "when": "Day 9 · south coast",
+        "caption": "A quiet beach, nobody else",
+        "seen": "The Full Island"
+      },
+      "falls2": {
+        "when": "Day trip · 4×4",
+        "caption": "Off the tar road",
+        "seen": "Hidden waterfalls by 4×4"
+      },
+      "tea": {
+        "when": "Day 3 · tea country",
+        "caption": "Tea with a local family",
+        "seen": "Quick Taste"
+      }
+    },
+    "postLabel": "{when}: {caption}",
+    "video": "{label} (video)",
+    "filter": "Filter real trips",
+    "none": "No posts here yet.",
+    "note": "Placeholder photos and captions. Real guest photos go here, shared with each guest's permission.",
+    "title": "Real trips",
+    "placeholder": "Placeholder",
+    "seenOn": "Seen on",
+    "road": {
+      "title": "From the road",
+      "sub": "Short clips filmed by our guests, plus our own films. Tap one to see the trip it comes from.",
+      "guestClip": "Guest clip",
+      "ourFilm": "Our film",
+      "see": "{title}: see {seen}",
+      "clips": {
+        "whales": {
+          "title": "Mirissa, at sea",
+          "sub": "Country · trip length · placeholder",
+          "seen": "Meet a blue whale at dawn"
+        },
+        "falls": {
+          "title": "4×4, jungle track",
+          "sub": "Our own footage",
+          "seen": "Hidden waterfalls by 4×4"
+        },
+        "yala": {
+          "title": "Yala, at sunrise",
+          "sub": "Country · trip length · placeholder",
+          "seen": "Spot a leopard at sunrise"
+        },
+        "train": {
+          "title": "Kandy to Ella by train",
+          "sub": "Drone and phone footage",
+          "seen": "The Classic"
+        }
+      },
+      "reviews": "Guest reviews",
+      "reviewsNote": "Only real reviews go here, each with its source (Google or TripAdvisor) and a link. We have none to show yet."
+    }
   }
 }
