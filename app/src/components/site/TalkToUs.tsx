@@ -50,3 +50,19 @@ export function TalkStrip() {
     </div>
   );
 }
+
+/** Footer "Talk to us" column (mockup footer): WhatsApp and Call me back open the Talk sheet; Email opens the mail app. */
+export function FooterTalk() {
+  const [open, setOpen] = useState(false);
+  const row = "flex min-h-[44px] items-center text-left text-[15px]";
+  return (
+    <div><h3 className="mb-1.5 text-[15px] font-medium">Talk to us</h3>
+      <ul className="grid">
+        <li><button type="button" onClick={() => setOpen(true)} className={row}>WhatsApp, 7am–10pm</button></li>
+        <li><a href={`mailto:${CONTACT.email}`} className={row}>Email</a></li>
+        <li><button type="button" onClick={() => setOpen(true)} className={row}>Call me back</button></li>
+      </ul>
+      <TalkSheet open={open} onClose={() => setOpen(false)} />
+    </div>
+  );
+}

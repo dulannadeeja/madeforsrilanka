@@ -1,20 +1,28 @@
 import Link from "next/link";
-import { TalkStrip } from "./TalkToUs";
+import { FooterTalk, TalkStrip } from "./TalkToUs";
 
-/** Lime footer with rounded top (DESIGN.md), after the "Prefer to talk?" strip. Licence and company numbers only once they are real. */
+/**
+ * Lime footer with rounded top (mockup footer.f): four link columns, the big wordmark, then the copyright line.
+ * Licence and company numbers only once they are real. No Privacy or homestay page yet, so no links to them.
+ */
 export function SiteFooter() {
   const col = (title: string, links: [string, string][]) => (
-    <div><h3 className="mb-2 font-semibold">{title}</h3><ul className="grid">{links.map(([t, h]) => <li key={h}><Link href={h} className="flex min-h-[44px] items-center">{t}</Link></li>)}</ul></div>
+    <div><h3 className="mb-1.5 text-[15px] font-medium">{title}</h3><ul className="grid">{links.map(([t, h]) => <li key={t}><Link href={h} className="flex min-h-[44px] items-center text-[15px]">{t}</Link></li>)}</ul></div>
   );
   return (
     <>
       <TalkStrip />
-      <footer className="mt-0 rounded-t-[28px] bg-lime pb-[calc(28px+env(safe-area-inset-bottom,0px))] pt-14">
-        <div className="mx-auto grid max-w-[1280px] grid-cols-2 gap-8 px-4 md:grid-cols-4">
-          {col("Trips", [["All ready trips", "/trips"], ["Plan with Kotiya", "/plan"], ["Car + driver-guide by the day", "/car-hire"]])}
-          {col("Explore", [["Things to do", "/things-to-do"], ["Places to visit", "/places"], ["Before you go", "/before-you-go"]])}
-          {col("About", [["Our crew", "/crew"], ["Safety and what if", "/safety"], ["My booking", "/my-booking"], ["Booking terms", "/terms"]])}
-          <div><p className="font-semibold">MadeForSriLanka</p><p className="mt-2 text-small">Private Sri Lanka trips with a local driver-guide. Based near Galle and Elpitiya.</p></div>
+      <footer className="overflow-hidden rounded-t-[28px] bg-lime pb-[calc(28px+env(safe-area-inset-bottom,0px))] pt-14">
+        <div className="mx-auto max-w-[1280px] px-4">
+          <div className="grid grid-cols-2 gap-7 md:grid-cols-4">
+            {col("Trips", [["Ready trips", "/trips"], ["Things to do", "/things-to-do"], ["Plan my trip", "/plan"], ["Car + driver-guide", "/car-hire"]])}
+            {col("Before you go", [["Travel guides", "/before-you-go"], ["Places to visit", "/places"], ["Safety", "/safety"]])}
+            {col("About", [["Our crew", "/crew"], ["My booking", "/my-booking"], ["Booking terms", "/terms"]])}
+            <FooterTalk />
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/img/wordmark-big.svg" alt="MadeForSriLanka" className="mb-[26px] mt-16 block h-auto w-full" />
+          <p className="border-t border-ink/15 pt-3.5 text-[14px]">© MadeForSriLanka</p>
         </div>
       </footer>
     </>
