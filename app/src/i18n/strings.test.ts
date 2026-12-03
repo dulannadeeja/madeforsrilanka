@@ -21,14 +21,9 @@ const NOT_MOVED_YET = new Set([
   "src/app/my-booking/[ref]/trip/page.tsx",
   "src/app/my-booking/page.tsx",
   "src/app/pay/[ref]/page.tsx",
-  "src/app/places/[id]/page.tsx",
-  "src/app/places/page.tsx",
   "src/app/privacy/page.tsx",
   "src/app/safety/page.tsx",
   "src/app/terms/page.tsx",
-  "src/app/things-to-do/[id]/page.tsx",
-  "src/app/things-to-do/area/[slug]/page.tsx",
-  "src/app/things-to-do/page.tsx",
   "src/components/basket/BasketCheckout.tsx",
   "src/components/basket/BasketView.tsx",
   "src/components/booking/BookForm.tsx",
@@ -37,10 +32,6 @@ const NOT_MOVED_YET = new Set([
   "src/components/booking/SendPlan.tsx",
   "src/components/crew/FleetCards.tsx",
   "src/components/hire/HirePlanner.tsx",
-  "src/components/things/DayTripBox.tsx",
-  "src/components/things/SeeAllTrips.tsx",
-  "src/components/things/ThingCard.tsx",
-  "src/components/things/ThingsBrowser.tsx",
 ]);
 
 const files = execSync("git ls-files -co --exclude-standard 'src/**/*.tsx'", { encoding: "utf8" }).trim().split("\n").filter(Boolean);
