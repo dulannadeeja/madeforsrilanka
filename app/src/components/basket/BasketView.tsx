@@ -78,7 +78,7 @@ export function BasketView({ names }: { names: Record<string, string> }) {
           </dl>
           <p className="flex items-baseline justify-between rounded-[16px] bg-lime px-4 py-3"><span className="font-semibold">Pay now</span><b className="text-[24px] font-medium tabular-nums">{formatMoney(s.now)}</b></p>
           <p className="text-small text-mute">{s.trip ? `${p?.trip ? "A deposit for the round trip" : ""}${s.days ? ", day trips in full" : ""}. The rest, ${formatMoney(s.rest)}, when you arrive.` : "Day trips are paid in full."}</p>
-          <p className="rounded-[16px] bg-tint p-3 text-small">One checkout for the whole basket comes next. Until then, book each part on its own page.</p>
+          {s.now > 0 && <ButtonLink href="/basket/checkout" large full chevron>Continue to checkout</ButtonLink>}
           <p className="flex gap-2 text-small"><Icon name="tick" size={16} className="mt-0.5 shrink-0" />{s.trip ? "Full refund if you cancel 30+ days before, minus payment fees" : "Free cancellation until 24 h before"}</p>
         </> : <p className="text-mute">Working out the price…</p>}
       </aside>

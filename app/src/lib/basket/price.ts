@@ -7,9 +7,9 @@ import { experiencePrice } from "@/lib/pricing";
 import type { Basket } from "./types";
 
 export type PricedExtra = { id: string; name: string; image: string | null; onRoute: boolean; included: boolean; dayLabel: string | null; price: number | null };
-export type PricedDay = { id: string; name: string; image: string | null; option: string; date: string | null; ppl: number; zone: string | null; price: number };
+export type PricedDay = { id: string; name: string; image: string | null; option: string; date: string | null; ppl: number; zone: string | null; price: number; query: string };
 export type PricedBasket = {
-  trip: { slug: string; name: string; image: string | null; title: string; summary: string[]; price: number; href: string } | null;
+  trip: { slug: string; name: string; image: string | null; title: string; summary: string[]; price: number; href: string; /** the trip with its added extras, for checkout */ query: string; own: boolean } | null;
   extras: PricedExtra[]; days: PricedDay[];
   /** trip = the round trip alone; extras = things added to its days; days = day trips. now = deposit on trip + extras, plus day trips in full. */
   sums: { trip: number; extras: number; days: number; total: number; now: number; rest: number };
@@ -29,7 +29,7 @@ export async function priceBasket(b: Basket): Promise<PricedBasket> {
     const base = await quote(`trip=${t.slug}&${planToQuery(plan)}`);
     const full = await quote(`trip=${t.slug}&${planToQuery({ ...plan, adds: [...new Set([...plan.adds, ...added])] })}`);
     if (base && full) {
-      out.trip = { slug: t.slug, name: t.name, image: t.image, title: base.title, summary: base.summary, price: base.total, href: `/trips/${t.slug}?${planToQuery(plan)}` };
+      out.trip = { slug: t.slug, name: t.name, image: t.image, title: base.title, summary: base.summary, price: base.total, href: `/trips/${t.slug}?${planToQuery(plan)}`, query: full.query, own: full.own };
       out.sums.trip = base.total;
       out.sums.extras = full.total - base.total;
       out.sums.now += full.dueNow;
@@ -48,7 +48,7 @@ export async function priceBasket(b: Basket): Promise<PricedBasket> {
     if (!x?.isDayTrip) continue;
     const ppl = i.ppl ?? 2, q = await quote(new URLSearchParams({ do: i.id, option: String(i.opt), people: String(ppl), ...(i.zone ? { pickup: i.zone } : {}) }).toString());
     if (!q) continue;
-    out.days.push({ id: i.id, name: x.name, image: x.image, option: (x.options[i.opt] ?? x.options[0])?.name ?? "", date: i.date ?? null, ppl, zone: i.zone ?? null, price: q.total });
+    out.days.push({ id: i.id, name: x.name, image: x.image, option: (x.options[i.opt] ?? x.options[0])?.name ?? "", date: i.date ?? null, ppl, zone: i.zone ?? null, price: q.total, query: q.query });
     out.sums.days += q.total;
   }
   out.sums.now += out.sums.days;
