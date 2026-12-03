@@ -3,6 +3,7 @@ import { useMoney } from "@/lib/pricing/useMoney";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { depositUsd, get } from "@/lib/pricing";
 import { Stepper } from "@/components/ui/Stepper";
 import { ChipGroup } from "@/components/ui/Chip";
@@ -15,10 +16,9 @@ import { LEVELS, planToQuery, type Style } from "./usePlan";
 import { AddTripButton } from "@/components/basket/BasketButtons";
 import { lineText, vehicleText } from "@/lib/trips/lines";
 
-const LEVEL_NOTE = { Simple: "Clean 3-star hotels, a pool where possible.", Boutique: "Small hotels with character, most with a pool.", Luxury: "The best hotel at each stop." };
 export function PriceLines() {
   const formatMoney = useMoney(); // prices in the visitor's currency
-  const { price, heads, plan, t } = useTrip();
+  const { price, heads, plan, t } = useTrip(), tk = useTranslations("Trip.Make");
   const o = { heads, up: plan.up, level: plan.level, changed: Object.keys(plan.hs).length, kids: plan.kids.length, stayRate: get(t.settings, "driver.stay_per_night") };
   return (
     <div>
@@ -27,8 +27,8 @@ export function PriceLines() {
           <div key={l.key} className="flex items-start justify-between gap-3 border-b border-line py-3"><dt><span className="block">{a}</span><small className="text-small text-mute">{b}</small></dt><dd className="shrink-0 tabular-nums">{formatMoney(l.amount)}</dd></div>
         ); })}
       </dl>
-      <div className="mt-3 flex items-center justify-between rounded-[16px] bg-lime px-4 py-3 text-[22px] font-medium"><span>Total</span><span className="tabular-nums" data-total>{formatMoney(price.total)}</span></div>
-      <p className="mt-2 text-small text-mute">about {formatMoney(price.perPerson)} per person</p>
+      <div className="mt-3 flex items-center justify-between rounded-[16px] bg-lime px-4 py-3 text-[22px] font-medium"><span>{tk("total")}</span><span className="tabular-nums" data-total>{formatMoney(price.total)}</span></div>
+      <p className="mt-2 text-small text-mute">{tk("aboutPP", { price: formatMoney(price.perPerson) })}</p>
     </div>
   );
 }
@@ -45,79 +45,80 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
   const formatMoney = useMoney(); // prices in the visitor's currency
   const T = useTrip(), { plan: P, set, t, price, heads, rooms, nights, maxShort, changes, beachExtra, east } = T;
   const [talk, setTalk] = useState(false);
+  const tr = useTranslations("Trip"), tk = useTranslations("Trip.Make"), tl = useTranslations("Levels");
   const setStyle = (s: Style) => set(s === "Solo" ? { style: s, adults: 1, kids: [], rooms: null } : s === "Couple" || s === "Honeymoon" ? { style: s, adults: Math.max(2, P.adults) } : { style: s });
   const setNd = (nd: number) => set({ nd: Math.max(-maxShort, Math.min(14, nd)) });
   const ayu = get(t.settings, "extra.ayurveda_per_person_day") * 3 * P.adults;
   return (
     <div>
-      {!inSheet && <h2 className="text-[26px] font-medium tracking-tight">Make it yours</h2>}
+      {!inSheet && <h2 className="text-[26px] font-medium tracking-tight">{tr("makeItYours")}</h2>}
       <Fld>
-        <Lb>Who&apos;s coming</Lb>
-        <Stepper label="Adults" unit="adult" value={P.adults} min={1} max={12} onChange={(v) => set({ adults: v, style: v === 1 ? "Solo" : P.style === "Solo" ? "Couple" : v > 2 && P.style === "Couple" ? "Family" : P.style })} />
-        <Stepper label="Children" hint="0–17" unit="child" value={P.kids.length} min={0} max={8} onChange={(v) => set({ kids: v > P.kids.length ? [...P.kids, ...Array(v - P.kids.length).fill(8)] : P.kids.slice(0, v) })} />
+        <Lb>{tk("who")}</Lb>
+        <Stepper label={tk("adults")} unit={tk("adultUnit")} value={P.adults} min={1} max={12} onChange={(v) => set({ adults: v, style: v === 1 ? "Solo" : P.style === "Solo" ? "Couple" : v > 2 && P.style === "Couple" ? "Family" : P.style })} />
+        <Stepper label={tk("children")} hint="0–17" unit={tk("childUnit")} value={P.kids.length} min={0} max={8} onChange={(v) => set({ kids: v > P.kids.length ? [...P.kids, ...Array(v - P.kids.length).fill(8)] : P.kids.slice(0, v) })} />
         {P.kids.map((a, i) => (
-          <label key={i} className="flex min-h-[44px] items-center justify-between gap-3">Child {i + 1}, age
-            <select value={a} onChange={(e) => set({ kids: P.kids.map((x, j) => (j === i ? +e.target.value : x)) })} className="min-h-[44px] rounded-full bg-tint px-4" aria-label={`Age of child ${i + 1}`}>
+          <label key={i} className="flex min-h-[44px] items-center justify-between gap-3">{tk("childAge", { n: i + 1 })}
+            <select value={a} onChange={(e) => set({ kids: P.kids.map((x, j) => (j === i ? +e.target.value : x)) })} className="min-h-[44px] rounded-full bg-tint px-4" aria-label={tk("ageOf", { n: i + 1 })}>
               {Array.from({ length: 18 }, (_, y) => <option key={y} value={y}>{y}</option>)}
             </select>
           </label>
         ))}
-        <Stepper label="Rooms" unit="room" value={rooms} min={Math.ceil(P.adults / 2)} max={heads} onChange={(v) => set({ rooms: v })} />
-        <Note><Icon name="car" size={16} className="inline align-[-3px]" /> {vehicleText(heads)}. <Link href="/crew" className="tap underline">See our cars</Link>{P.kids.length ? " Children pay only their hotel share and tickets. Child seats are free for ages 7 and under." : ""}</Note>
+        <Stepper label={tk("rooms")} unit={tk("roomUnit")} value={rooms} min={Math.ceil(P.adults / 2)} max={heads} onChange={(v) => set({ rooms: v })} />
+        <Note><Icon name="car" size={16} className="inline align-[-3px]" /> {vehicleText(heads)}. <Link href="/crew" className="tap underline">{tk("seeCars")}</Link>{P.kids.length ? <>{" "}{tk("kidsNote")}</> : ""}</Note>
       </Fld>
       <Fld>
-        <ChipGroup<Style> label="Who is it for" value={P.style} onChange={setStyle} options={(["Couple", "Family", "Honeymoon", "Friends", "Solo"] as Style[]).map((v) => ({ value: v, label: v }))} />
-        <Note>{P.style === "Honeymoon" ? `Adds cake and flowers in your room, ${formatMoney(get(t.settings, "extra.honeymoon_surprise"))}.` : P.style === "Solo" ? "Sets the trip for 1 person. The price above is just for you." : "Tells your driver-guide who is coming. Only the number of people changes the price."}</Note>
+        <ChipGroup<Style> label={tk("whoFor")} value={P.style} onChange={setStyle} options={(["Couple", "Family", "Honeymoon", "Friends", "Solo"] as const).map((v) => ({ value: v, label: tk(`styles.${v}`) }))} />
+        <Note>{P.style === "Honeymoon" ? tk("honeymoon", { price: formatMoney(get(t.settings, "extra.honeymoon_surprise")) }) : P.style === "Solo" ? tk("solo") : tk("others")}</Note>
       </Fld>
       <Fld>
-        <ChipGroup label="Hotels" value={P.own ? "own" : "we"} onChange={(v) => set({ own: v === "own" })} options={[{ value: "we", label: "We book them" }, { value: "own", label: "I'll book my own" }]} />
-        {P.own ? <Note>You book the hotels. We add the driver-guide&apos;s stay: {formatMoney(get(t.settings, "driver.stay_per_night"))} a night.</Note> : <>
-          <ChipGroup label="Hotel level" value={P.level} onChange={(v) => set({ level: v, hs: {} })} options={LEVELS.map((v) => ({ value: v, label: v }))} />
-          <Note>{LEVEL_NOTE[P.level]}</Note></>}
+        <ChipGroup label={tr("hotels")} value={P.own ? "own" : "we"} onChange={(v) => set({ own: v === "own" })} options={[{ value: "we", label: tr("weBook") }, { value: "own", label: tr("ownBook") }]} />
+        {P.own ? <Note>{tk("ownNote", { price: formatMoney(get(t.settings, "driver.stay_per_night")) })}</Note> : <>
+          <ChipGroup label={tk("level")} value={P.level} onChange={(v) => set({ level: v, hs: {} })} options={LEVELS.map((v) => ({ value: v, label: tl(v) }))} />
+          <Note>{tk(`levelNote.${P.level}`)}</Note></>}
       </Fld>
       <Fld>
-        <Stepper label="Nights" unit="night" hint={P.nd < 0 ? `(${-P.nd} fewer)` : P.nd > 0 ? `(+${P.nd} by the sea)` : undefined} value={nights} min={t.nights - maxShort} max={t.nights + 14} onChange={(v) => setNd(v - t.nights)} />
-        {changes.length > 0 && <Note>Shorter: {changes.map((c) => `${c.place} ${c.from} → ${c.to} nights`).join(", ")}. The key sights stay.</Note>}
-        <Check checked={P.nd > 0} onChange={(v) => setNd(v ? 2 : 0)}>Add beach nights at the end, + {formatMoney(beachExtra)} for 2 nights</Check>
-        <div role="group" aria-label="How many beach nights" className="flex flex-wrap gap-2">
-          {[2, 4, 7].map((n) => <button key={n} type="button" aria-pressed={P.nd === n} onClick={() => setNd(n)} className={`min-h-[44px] rounded-full px-4 ${P.nd === n ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>{n} nights</button>)}
+        <Stepper label={tk("nights")} unit={tk("nightUnit")} hint={P.nd < 0 ? tk("fewer", { n: -P.nd }) : P.nd > 0 ? tk("bySea", { n: P.nd }) : undefined} value={nights} min={t.nights - maxShort} max={t.nights + 14} onChange={(v) => setNd(v - t.nights)} />
+        {changes.length > 0 && <Note>{tk("shorter", { list: changes.map((c) => tk("change", { place: c.place, from: c.from, to: c.to })).join(", ") })}</Note>}
+        <Check checked={P.nd > 0} onChange={(v) => setNd(v ? 2 : 0)}>{tk("beach", { price: formatMoney(beachExtra) })}</Check>
+        <div role="group" aria-label={tk("beachGroup")} className="flex flex-wrap gap-2">
+          {[2, 4, 7].map((n) => <button key={n} type="button" aria-pressed={P.nd === n} onClick={() => setNd(n)} className={`min-h-[44px] rounded-full px-4 ${P.nd === n ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>{tr("nights", { n })}</button>)}
         </div>
-        <Note>{east ? "On the east coast, dry from June to September." : "In the south, near Mirissa or Galle."}</Note>
+        <Note>{east ? tk("east") : tk("south")}</Note>
       </Fld>
       <Fld>
-        <Check checked={P.mob} onChange={(v) => set({ mob: v })}>Easy walking only: no climbs or long stairs</Check>
-        {P.mob && <Note>Hard days now show an easier choice. Tell us about any other needs when you book.</Note>}
+        <Check checked={P.mob} onChange={(v) => set({ mob: v })}>{tk("easy")}</Check>
+        {P.mob && <Note>{tk("easyNote")}</Note>}
       </Fld>
       <Fld>
-        <Check checked={P.fly} onChange={(v) => set({ fly: v })}>Flying on to another country? We end near the airport.</Check>
-        <Note>{P.fly ? "Your last night is in Negombo, 15 minutes from the airport. Same price." : "Your last night moves to a hotel by the airport, so you catch your flight easily."}</Note>
+        <Check checked={P.fly} onChange={(v) => set({ fly: v })}>{tk("fly")}</Check>
+        <Note>{P.fly ? tk("flyOn") : tk("flyOff")}</Note>
       </Fld>
       <Fld>
-        <Check checked={P.ayx || !!t.treatment} disabled={!!t.treatment} onChange={(v) => set({ ayx: v })}>{t.treatment ? "Ayurveda treatments are part of this trip" : `Add 3 Ayurveda days, + ${formatMoney(ayu)}`}</Check>
-        {P.ayx && !t.treatment && <Note>Three treatment mornings with an Ayurveda doctor, fitted into your trip. Partner to confirm.</Note>}
+        <Check checked={P.ayx || !!t.treatment} disabled={!!t.treatment} onChange={(v) => set({ ayx: v })}>{t.treatment ? tk("ayuIn") : tk("ayuAdd", { price: formatMoney(ayu) })}</Check>
+        {P.ayx && !t.treatment && <Note>{tk("ayuNote")}</Note>}
       </Fld>
       <Fld>
-        <ChipGroup label="Your driver-guide speaks" value={P.lang} onChange={(v) => set({ lang: v })} options={[{ value: "English", label: "English" }, { value: "German", label: "German" }]} />
-        <Note>{P.lang === "German" ? "German-speaking driver-guides are few. We confirm one before you pay." : "Every driver-guide speaks good English."}</Note>
+        <ChipGroup label={tk("speaks")} value={P.lang} onChange={(v) => set({ lang: v })} options={(["English", "German"] as const).map((v) => ({ value: v, label: tk(`langs.${v}`) }))} />
+        <Note>{P.lang === "German" ? tk("german") : tk("english")}</Note>
       </Fld>
       {heads <= 2 && <Fld>
-        <Lb>Upgrade your ride</Lb>
+        <Lb>{tk("upgrade")}</Lb>
         <button type="button" aria-pressed={P.up} onClick={() => set({ up: !P.up })} className={`grid w-[150px] gap-1 rounded-[16px] p-2 text-left ${P.up ? "shadow-[inset_0_0_0_2px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>
           <span className="relative block aspect-[4/3] overflow-hidden rounded-[12px]"><Image src="/img/suv.jpg" alt="" fill sizes="150px" className="object-cover" /></span>
-          <b className="font-semibold">Luxury 4×4</b><small className="text-small text-mute">+ {formatMoney(get(t.settings, "car.upgrade_4x4"))}{P.up ? " · added" : ""}</small>
+          <b className="font-semibold">{tk("luxury4x4")}</b><small className="text-small text-mute">{tk(P.up ? "added" : "upPrice", { price: formatMoney(get(t.settings, "car.upgrade_4x4")) })}</small>
         </button>
       </Fld>}
       <div className="pt-2"><PriceLines /></div>
-      <p className="mt-3 flex gap-2 text-small"><Icon name="tick" size={16} className="mt-0.5 shrink-0" /><span><b>Booking here?</b> A village cooking lunch is free. Same price as other sites.</span></p>
+      <p className="mt-3 flex gap-2 text-small"><Icon name="tick" size={16} className="mt-0.5 shrink-0" /><span>{tk.rich("bookingHere", { b: (x) => <b>{x}</b> })}</span></p>
       <div className="mt-3 grid gap-2">
-        <ButtonLink href={`/book?trip=${t.slug}&${planToQuery(P)}`} large full chevron>Book with a {get(t.settings, "booking.deposit_percent")}% deposit</ButtonLink>
-        <small className="text-center text-small text-mute">Deposit today: {formatMoney(depositUsd(price.total, t.settings))}. The rest when you arrive.</small>
+        <ButtonLink href={`/book?trip=${t.slug}&${planToQuery(P)}`} large full chevron>{tk("bookDeposit", { n: get(t.settings, "booking.deposit_percent") })}</ButtonLink>
+        <small className="text-center text-small text-mute">{tk("depositToday", { price: formatMoney(depositUsd(price.total, t.settings)) })}</small>
         <AddTripButton slug={t.slug} name={t.name} query={planToQuery(P).toString()} />
         <SendPlan variant="ink" path={`/trips/${t.slug}?${planToQuery(P)}`} q={`trip=${t.slug}&${planToQuery(P)}`} title={t.name} />
-        <Button variant="outline" large full onClick={() => window.print()}>Download as PDF</Button>
-        <Button variant="outline" large full onClick={() => setTalk(true)}>Ask us on WhatsApp</Button>
+        <Button variant="outline" large full onClick={() => window.print()}>{tk("pdf")}</Button>
+        <Button variant="outline" large full onClick={() => setTalk(true)}>{tr("whatsapp")}</Button>
       </div>
-      <p className="mt-3 flex items-center justify-center gap-1 text-small"><Icon name="tick" size={16} /><Link href="/safety" className="inline-flex min-h-[44px] items-center underline">Safety and what if: our rules</Link></p>
+      <p className="mt-3 flex items-center justify-center gap-1 text-small"><Icon name="tick" size={16} /><Link href="/safety" className="inline-flex min-h-[44px] items-center underline">{tr("safety")}</Link></p>
       <TalkSheet open={talk} onClose={() => setTalk(false)} />
     </div>
   );

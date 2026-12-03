@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { getTripDetail } from "@/lib/data/trip";
 import { getCatalog } from "@/lib/data/catalog";
 import { TripView } from "@/components/trip/TripView";
@@ -7,15 +8,18 @@ import { TripView } from "@/components/trip/TripView";
 export const revalidate = 300;
 export async function generateStaticParams() { return (await getCatalog()).trips.map((t) => ({ slug: t.slug })); }
 
-const weeks = (n: number) => { const d = n + 1; return d >= 14 && d <= 15 ? "2-week" : d >= 21 && d <= 22 ? "3-week" : d >= 28 && d <= 29 ? "4-week" : `${d}-day`; };
+/** Trip length for the long title: 2, 3 or 4 weeks, else the days. */
+const weeks = (n: number): { key: "weeks" | "days"; n: number } => { const d = n + 1; const w = d >= 14 && d <= 15 ? 2 : d >= 21 && d <= 22 ? 3 : d >= 28 && d <= 29 ? 4 : 0; return w ? { key: "weeks", n: w } : { key: "days", n: d }; };
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const t = await getTripDetail((await params).slug);
   if (!t || "redirect" in t) return {};
+  const m = await getTranslations("Trip.meta"), w = weeks(t.nights);
+  const name = t.plainName ? m("nameBoth", { plain: t.plainName, name: t.name }) : t.name;
   return {
     // Google title: the plain name (Dulan, 2026-12-03); older trips without one keep the long title.
-    title: t.plainName ? `${t.plainName} | MadeForSriLanka` : `Sri Lanka ${weeks(t.nights)} itinerary with a private driver · ${t.name} · MadeForSriLanka`,
-    description: `${t.plainName ? `${t.plainName} (${t.name})` : t.name}: ${t.nights} nights, ${t.plainLine ?? ""}. Your own driver-guide, every price shown, change any day.`.replace(", .", "."),
+    title: t.plainName ? m("title", { plain: t.plainName }) : m("titleLong", { length: m(w.key, { n: w.n }), name: t.name }),
+    description: t.plainLine ? m("description", { name, nights: t.nights, line: t.plainLine }) : m("descriptionNoLine", { name, nights: t.nights }),
   };
 }
 
