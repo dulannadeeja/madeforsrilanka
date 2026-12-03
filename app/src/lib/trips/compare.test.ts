@@ -1,0 +1,25 @@
+import { describe, expect, it } from "vitest";
+import golden from "./compare.test-data.json";
+import data from "@/db/seed/mockup-data.json";
+import { beachDays, hardDays, type Day } from "./days";
+
+// [beach days, hard days] per trip, read from the mockup's compare sheet (website/fresh-short.html) in a browser.
+// One change: the mockup counts Surf & chill from an older day list (9 beach days). The site counts the route
+// the trip page shows (winter: Mirissa 4 nights + Galle 1 night = 5), so the compare sheet matches the trip page.
+const G = { ...(golden as unknown as Record<string, [number, number]>), "surf-chill": [5, 0] as [number, number] };
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const D = data as any;
+// The main route's days, built the same way as the seed.
+ 
+const daysOf = (slug: string): Pick<Day, "dayLabel" | "placeText" | "effort">[] => {
+  if (slug === "the-classic") return D.STOPS.map((s: any) => ({ dayLabel: s.d, placeText: s.n, effort: s.e })); // eslint-disable-line @typescript-eslint/no-explicit-any
+  const x = D.TRIPS.find((t: { slug: string }) => t.slug === slug);
+  const list = x?.alt ? (Object.values(x.alt)[0] as { d: unknown[] }).d : D.TDAYS[slug];
+  return (list ?? []).map((d: [string, string, string, Day["effort"]]) => ({ dayLabel: d[0], placeText: d[1], effort: d[3] }));
+};
+
+describe("compare: beach days and hard days", () => {
+  for (const [slug, [beach, hard]] of Object.entries(G)) {
+    it(slug, () => { const d = daysOf(slug); expect([beachDays(d), hardDays(d)]).toEqual([beach, hard]); });
+  }
+});

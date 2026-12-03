@@ -6,7 +6,7 @@ import { Sheet } from "@/components/ui/Sheet";
 import { ButtonLink } from "@/components/ui/Button";
 
 /** Compare up to 3 trips (mockup cmpBar / cmpSheet). The picks live in this browser tab only. */
-type TripPick = Pick<TripSummary, "slug" | "name" | "nights" | "bestMonthsText" | "pickThisIf" | "startStops" | "from" | "totalFor2">;
+type TripPick = Pick<TripSummary, "slug" | "name" | "nights" | "bestMonthsText" | "pickThisIf" | "startStops" | "from" | "totalFor2" | "beachDays" | "hardDays">;
 let picks: TripPick[] = [];
 const subs = new Set<() => void>();
 const emit = () => subs.forEach((l) => l());
@@ -35,7 +35,7 @@ export function CompareBar() {
   if (!list.length) return null;
   const rows: [string, (t: TripPick) => React.ReactNode][] = [
     ["Nights", (t) => t.nights], ["Best months", (t) => t.bestMonthsText ?? ""], ["Pick this if", (t) => t.pickThisIf ?? ""],
-    ["Route", (t) => t.startStops.join(" · ")], ["From, per person", (t) => formatMoney(t.from.Simple)], ["Total, 2 people · Simple", (t) => formatMoney(t.totalFor2.Simple)],
+    ["Route", (t) => t.startStops.join(" · ")], ["Beach days", (t) => t.beachDays ?? "–"], ["Hard days", (t) => t.hardDays ?? "–"], ["From, per person", (t) => formatMoney(t.from.Simple)], ["Total, 2 people · Simple", (t) => formatMoney(t.totalFor2.Simple)],
   ];
   return (
     <>

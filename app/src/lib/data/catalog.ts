@@ -5,6 +5,7 @@ import * as t from "@/db/schema";
 import { getDb } from "./db";
 import { priceTrip, settingsFromRows, type HotelLevel, type ExperiencePrice } from "@/lib/pricing";
 import type { SeasonType } from "@/lib/seasons";
+import { beachDays, hardDays } from "@/lib/trips/days";
 
 export type TripSummary = {
   slug: string; name: string; plainLine: string | null; nights: number; image: string | null; pickThisIf: string | null;
@@ -13,16 +14,23 @@ export type TripSummary = {
   /** price per person for 2 adults, per hotel level, and with own hotels */
   from: Record<HotelLevel, number> & { own: number };
   totalFor2: Record<HotelLevel, number>;
+  /** On the first route the trip page shows (main, else winter, else summer): nights at a beach stop and days marked Hard. Null when the trip has no day plan. */
+  beachDays: number | null; hardDays: number | null;
 };
 
 /** Everything the trip lists need, read once per request. */
 export const getCatalog = cache(async () => {
   const db = await getDb();
-  const [trips, groups, seasons, notes, settingsRows, exps, opts] = await Promise.all([
+  const [trips, groups, seasons, notes, settingsRows, exps, opts, dayRows] = await Promise.all([
     db.select().from(t.trips), db.select().from(t.tripGroups).orderBy(asc(t.tripGroups.position)),
     db.select().from(t.seasonTypes), db.select().from(t.monthNotes), db.select().from(t.priceSettings),
     db.select().from(t.experiences), db.select().from(t.experienceOptions),
+    db.select({ tripSlug: t.tripDays.tripSlug, variant: t.tripDays.variant, dayLabel: t.tripDays.dayLabel, placeText: t.tripDays.placeText, effort: t.tripDays.effort }).from(t.tripDays),
   ]);
+  const firstRoute = (slug: string) => {
+    const mine = dayRows.filter((d) => d.tripSlug === slug), v = ["main", "w", "s"].find((x) => mine.some((d) => d.variant === x));
+    return v ? mine.filter((d) => d.variant === v) : [];
+  };
   const settings = settingsFromRows(settingsRows);
   const experiences: Record<string, ExperiencePrice> = {};
   for (const x of exps) {
@@ -39,6 +47,7 @@ export const getCatalog = cache(async () => {
       listOnlyUnderTheme: x.listOnlyUnderTheme, seasonType: x.seasonType,
       from: { Simple: p.Simple.perPerson, Boutique: p.Boutique.perPerson, Luxury: p.Luxury.perPerson, own: price(x, "Simple", true).perPerson },
       totalFor2: { Simple: p.Simple.total, Boutique: p.Boutique.total, Luxury: p.Luxury.total },
+      ...(() => { const d = firstRoute(x.slug); return d.length ? { beachDays: beachDays(d), hardDays: hardDays(d) } : { beachDays: null, hardDays: null }; })(),
     };
   });
   const redirects = Object.fromEntries(trips.filter((x) => x.redirectTo).map((x) => [x.slug, x.redirectTo!]));

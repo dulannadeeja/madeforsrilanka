@@ -24,6 +24,12 @@ export function dayLength(label: string) {
   const m = label.match(/Day (\d+)(?:–(\d+))?/);
   return m ? (m[2] ? +m[2] - +m[1] + 1 : 1) : 0;
 }
+/** Nights at a beach stop (mockup cmpBeach): the length of each day that ends at a beach place. */
+export function beachDays(days: Pick<Day, "dayLabel" | "placeText">[]) {
+  return days.reduce((a, d) => { const p = d.placeText.split(" to "), at = word(p[p.length - 1]); return a + (at && BEACH.includes(at) ? dayLength(d.dayLabel) : 0); }, 0);
+}
+/** Days marked Hard (mockup cmpSheet "Hard days"). */
+export const hardDays = (days: Pick<Day, "effort">[]) => days.filter((d) => d.effort === "Hard").length;
 export const isDeparture = (d: Pick<Day, "placeText">) => /to the airport/i.test(d.placeText);
 
 /** [from, to] place for each day. Days with no known place stay where you were. */
