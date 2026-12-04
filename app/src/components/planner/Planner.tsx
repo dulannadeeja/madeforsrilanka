@@ -57,7 +57,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const { answers: saved, save } = useKotiya();
   const [sel, setSel] = useState<Feel[] | null>(null), [dsel, setDsel] = useState<string[] | null>(null), [talk, setTalk] = useState(false);
   const top = useRef<HTMLDivElement>(null), done = useRef(false);
-  // Presets from links: Who's coming (home), a feeling (dream board), a trip's nights (trip page), saved things to do.
+  // Presets from links: group and feelings (home "Plan your kind of trip"), a trip's nights (trip page), saved things to do.
   // the dark price bar on phones: lift the "Talk to us" button above it
   const planning = !!nextStep(saved);
   useEffect(() => { if (!planning) return; document.body.dataset.bar = ""; return () => { delete document.body.dataset.bar; }; }, [planning]);
@@ -71,9 +71,10 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const a = saved, nx = nextStep(a);
-  // Dream board feelings → Kotiya feelings (beach and nights out are "Social", history is "Real local").
-  const feelPre = preset.feel ? ({ wild: "wild", calm: "calm", rom: "rom", adv: "adv", beach: "soc", night: "soc", nights: "soc", soc: "soc", hist: "loc", loc: "loc" } as Record<string, Feel>)[preset.feel] : undefined;
-  const curSel = sel ?? a.feel ?? (feelPre ? [feelPre] : []);
+  // Home "Plan your kind of trip" feelings → Kotiya feelings, 1 or 2 (old links: beach and nights out are "Social", history is "Real local").
+  const FEEL_KEY: Record<string, Feel> = { wild: "wild", calm: "calm", rom: "rom", adv: "adv", beach: "soc", night: "soc", nights: "soc", soc: "soc", hist: "loc", loc: "loc" };
+  const feelPre = [...new Set((preset.feel ?? "").split(",").map((f) => FEEL_KEY[f]).filter(Boolean))].slice(0, 2);
+  const curSel = sel ?? a.feel ?? feelPre;
   const set = (p: Partial<Answers>) => { save({ ...a, ...p }); setSel(null); setDsel(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
   const edit = (s: Step) => { const st = steps(a), i = st.indexOf(s === "hol" ? "len" : s); if (i < 0) return; const n = { ...a }; st.slice(i).forEach((x) => delete n[x]); if (s === "len" || s === "hol") delete n.hol; save(n); setSel(null); setDsel(null); };
   const reset = () => { save({}); setSel(null); setDsel(null); };

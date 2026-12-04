@@ -242,9 +242,9 @@
       "findYours": "Or find yours",
       "seeAll": "See all ready trips"
     },
-    "who": {
-      "title": "Who's coming?",
-      "sub": "Pick one. Kotiya shows your kind of trip."
+    "kind": {
+      "title": "Plan your kind of trip",
+      "sub": "Two quick taps. Kotiya shows a trip that fits."
     },
     "why": {
       "title": "0 shop stops.<br></br>Not one, ever.",
@@ -343,10 +343,6 @@
         }
       },
       "guide": "Read the full guide"
-    },
-    "dream": {
-      "title": "How do you want to feel?",
-      "sub": "Save the ones that call you."
     },
     "raptor": {
       "oneDay": "One day",
@@ -454,29 +450,21 @@
     "total": "Total",
     "perPerson": "about {price} per person"
   },
-  "DreamBoard": {
-    "saved": "Saved",
-    "save": "Save",
-    "yourDream": "Your dream: {list}",
-    "plans": "Kotiya plans a trip around it.",
-    "planDream": "Plan my dream with Kotiya",
-    "tap": "Tap a photo to save it. Kotiya plans the rest.",
-    "notSure": "Not sure where to start?",
-    "quick": "A few quick taps. Your trip and price. No sign-up.",
-    "plan": "Plan with Kotiya"
-  },
   "HeroVideo": {
     "film": "Short film: hill country, tea estates, river rafting, a jeep safari and a leopard",
     "pause": "Pause video",
     "play": "Play video",
     "sample": "Sample film"
   },
-  "WhoComing": {
-    "tabs": "Who's coming",
+  "PlanKind": {
+    "step1": "Who's coming?",
+    "step2": "How do you want to feel?",
+    "step2Hint": "Pick 1 or 2. Or skip.",
+    "empty": "Tap your group. I'll show you a trip that fits.",
     "pick": "Kotiya's pick",
     "trip": "{name} · {nights} nights",
     "from": "from {price} for 2",
-    "withKotiya": "{cta} with Kotiya",
+    "plan": "Plan my trip with Kotiya",
     "see": "See {name}"
   },
   "Raptor": {

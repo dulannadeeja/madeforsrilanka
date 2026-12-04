@@ -3,9 +3,9 @@ const {chromium}=require('playwright');const U=(process.env.MFSL_URL||'http://lo
 for(const w of [390,768,1280]){console.log('=== '+w);const p=await b.newPage({viewport:{width:w,height:844}});const errs=[];p.on('pageerror',x=>errs.push(x.message));
  const ev=f=>p.evaluate(f);const tap=async s=>{await p.evaluate(s=>document.querySelector(s).click(),s);await p.waitForTimeout(120)};
  await p.goto(U+'#home');await p.waitForTimeout(500);
- ok(await ev(()=>/Not sure where to start/.test(document.querySelector('#kotiya').textContent)),'home Kotiya card unchanged');
- await tap('#kotiya [data-go="plan"]');await p.waitForTimeout(300);
- ok(await ev(()=>location.hash==='#plan'&&/Who's coming/.test(document.querySelector('.kspk h1').textContent)),'home card button opens planner');
+ ok(await ev(()=>/Plan your kind of trip/.test(document.querySelector('#vibes').textContent)&&!document.querySelector('#vibes .wtrip')),'home Plan your kind of trip: no pick before a group');
+ await tap('#vibes [data-kdgo]');await p.waitForTimeout(300);
+ ok(await ev(()=>location.hash==='#plan'&&/Who's coming/.test(document.querySelector('.kspk h1').textContent)),'home button with no picks opens planner at the start');
  await tap('[data-kans="who"][data-v="couple"]');
  ok(await ev(()=>/A couple/.test(document.getElementById('ksum').textContent)),'summary shows who');
  await tap('[data-kans="hm"][data-v="1"]');ok(await ev(()=>/Congratulations/.test(document.querySelector('.kspk-b').textContent)),'Kotiya reacts');
