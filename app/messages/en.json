@@ -738,8 +738,7 @@
     "best": "Best: {months}",
     "from": "From ",
     "perPerson": " per person",
-    "for2": "<money></money> for 2 · {level} hotels",
-    "see": "See this trip"
+    "for2": "<money></money> for 2 · {level} hotels"
   },
   "Trip": {
     "meta": {
