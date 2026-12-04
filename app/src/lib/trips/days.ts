@@ -2,6 +2,7 @@
  * Day plan helpers for the trip page, ported from website/fresh-short.html (tDayPlaces, tStops, tStayNights, tShort, tFacts).
  * A day is stored as text ("Day 4–5", "Kandy to Ella"); these turn it into place ids, nights and drive facts.
  */
+import type { SayDrive } from "@/i18n/say";
 export type Day = { dayLabel: string; placeText: string; title: string; effort: "Easy" | "Moderate" | "Hard"; included: string[]; addOns: string[]; note?: string | null };
 export type Leg = { km: number; minutes: number; passBy?: string | null };
 export type LatLng = [number, number];
@@ -108,10 +109,10 @@ export function leg(a: string, b: string, legs: Record<string, Leg>, coords: Rec
   return { km, minutes: Math.round((km / 45) * 60) };
 }
 
-/** "3 h", "2 h 50", "40 min" (rounded to 10 minutes). */
-export function driveTime(minutes: number) {
-  const m = Math.round(minutes / 10) * 10, h = Math.floor(m / 60), mm = m % 60;
-  return h ? `${h} h${mm ? " " + mm : ""}` : `${mm} min`;
+/** "3 h", "2 h 50", "40 min" (rounded to 10 minutes). The words come from messages ("Drive"). */
+export function driveTime(minutes: number, say: SayDrive) {
+  const m = Math.round(minutes / 10) * 10;
+  return say("time", { h: Math.floor(m / 60), m: m % 60 });
 }
 
 /** "Is this trip right for you?": hard days, the longest drive, total km. */

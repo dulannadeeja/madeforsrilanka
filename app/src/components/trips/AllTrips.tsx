@@ -3,7 +3,8 @@ import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { TripSummary } from "@/lib/data/catalog";
 import type { HotelLevel } from "@/lib/pricing";
-import { fit, MONTHS_SHORT, type SeasonType } from "@/lib/seasons";
+import { fit, type SeasonType } from "@/lib/seasons";
+import { MONTH_IDS, useMonths } from "@/i18n/months";
 import { ChipGroup } from "@/components/ui/Chip";
 import { TripCard } from "./TripCard";
 
@@ -21,7 +22,7 @@ type Sort = (typeof SORTS)[number];
 const order = { great: 0, ok: 1, bad: 2 } as const;
 
 export function AllTrips({ trips, groups, seasonTypes, monthNotes }: { trips: TripSummary[]; groups: Group[]; seasonTypes: Record<string, SeasonType>; monthNotes: Record<number, string> }) {
-  const t = useTranslations("Trips"), tl = useTranslations("Levels");
+  const t = useTranslations("Trips"), tl = useTranslations("Levels"), months = useMonths();
   const [month, setMonth] = useState<number | null>(null);
   const [who, setWho] = useState<Who>("all");
   const [theme, setTheme] = useState<Theme>("any");
@@ -49,10 +50,10 @@ export function AllTrips({ trips, groups, seasonTypes, monthNotes }: { trips: Tr
       <div className="grid gap-2">
         <span className="text-small font-semibold">{t("when")}</span>
         <div role="group" aria-label={t("monthGroup")} className="flex gap-2 overflow-x-auto p-0.5 [scrollbar-width:none]">
-          {[null, ...MONTHS_SHORT.map((_, i) => i)].map((m) => (
+          {[null, ...MONTH_IDS.map((_, i) => i)].map((m) => (
             <button key={String(m)} type="button" aria-pressed={month === m} onClick={() => setMonth(m)}
               className={`min-h-[44px] shrink-0 rounded-full px-4 text-[15px] font-medium ${month === m ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>
-              {m === null ? t("anyMonth") : MONTHS_SHORT[m]}
+              {m === null ? t("anyMonth") : months.short(m)}
             </button>
           ))}
         </div>

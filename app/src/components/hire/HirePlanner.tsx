@@ -22,7 +22,7 @@ const MAX_GUESTS = 10;
 
 /** Car and driver-guide by the day (hire-fleet-plan.md, decisions.md 2026-12-01). The price is the price engine's priceHire. */
 export function HirePlanner({ data }: { data: HireData }) {
-  const t = useTranslations("Hire");
+  const t = useTranslations("Hire"), tdr = useTranslations("Drive");
   const formatMoney = useMoney(); // prices in the visitor's currency
   const [h, setH] = useState<H>(FIRST), [sheet, setSheet] = useState(false), [talk, setTalk] = useState(false);
   // Lift the "Talk to us" button above the price bar on phones.
@@ -112,7 +112,7 @@ export function HirePlanner({ data }: { data: HireData }) {
                 {r.last ? <label className="grid gap-1 sm:flex sm:items-center sm:gap-3"><b className="font-semibold">{t("endAt", { n: r.index + 1 })}</b>{sel(h.end, (x) => set({ end: x }), t("endLabel"))}</label> : <>
                   <label className="grid gap-1 sm:flex sm:items-center sm:gap-3"><b className="font-semibold">{t("sleepIn", { n: r.index + 1 })}</b>{sel(day.out ? r.from : day.p, (x) => setDay(r.index, { p: x }), t("sleepLabel", { n: r.index + 1 }), day.out)}</label>
                   <label className="flex min-h-[44px] items-center gap-3"><input type="checkbox" className="size-5 accent-ink" checked={!!day.out} onChange={(e) => setDay(r.index, { out: e.target.checked, p: e.target.checked ? r.from : day.p })} />{t("dayOut")}</label></>}
-                <p className="flex gap-2"><Icon name="car" className="mt-0.5 shrink-0" /><span>{r.dayOut ? t("dayOutLine", { place: name(r.from), km: get(s, "hire.day_out_km") }) : t("legLine", { from: name(r.from), to: name(r.to), time: driveTime(r.minutes), km: r.km })}{r.tollUsd ? t("tollLine", { price: formatMoney(r.tollUsd) }) : ""}</span></p>
+                <p className="flex gap-2"><Icon name="car" className="mt-0.5 shrink-0" /><span>{r.dayOut ? t("dayOutLine", { place: name(r.from), km: get(s, "hire.day_out_km") }) : t("legLine", { from: name(r.from), to: name(r.to), time: driveTime(r.minutes, tdr), km: r.km })}{r.tollUsd ? t("tollLine", { price: formatMoney(r.tollUsd) }) : ""}</span></p>
                 {pb && <p className="text-small text-mute">{t("passBy", { place: pb })}</p>}
                 {warn && <p className="font-medium">{t("tooLong", { h: MAX_DRIVE_MINUTES / 60 })} <button type="button" onClick={() => split(r)} className="inline-flex min-h-[44px] items-center underline">{t("split")}</button></p>}
                 {r.last && h.end === "airport" && <p className="text-mute">{t("dropoff")}</p>}

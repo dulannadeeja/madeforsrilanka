@@ -2,33 +2,36 @@ import { describe, expect, it } from "vitest";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
 import { planFromQuery } from "./plan";
 import { bookedDays, tripMoment } from "./in-trip";
+import { sayEn } from "@/i18n/say";
+
+const say = sayEn("InTrip");
 
 const trip = async (slug: string) => (await getTripDetail(slug)) as TripDetail;
 
 describe("the guest's trip, day by day", () => {
   it("The Classic as booked: every day once, in order, ending at the airport", async () => {
-    const t = await trip("the-classic"), d = bookedDays(t, planFromQuery(t, "adults=2"));
+    const t = await trip("the-classic"), d = bookedDays(t, planFromQuery(t, "adults=2"), say);
     expect(d[0].first).toBe(1);
     for (let i = 1; i < d.length; i++) expect(d[i].first).toBe(d[i - 1].last + 1);
     expect(d[d.length - 1].place).toBe("The airport");
   }, 60_000);
 
   it("extra beach nights come before the flight home, and the trip gets longer", async () => {
-    const t = await trip("the-classic"), base = bookedDays(t, planFromQuery(t, "adults=2")), more = bookedDays(t, planFromQuery(t, "adults=2&nd=2"));
+    const t = await trip("the-classic"), base = bookedDays(t, planFromQuery(t, "adults=2"), say), more = bookedDays(t, planFromQuery(t, "adults=2&nd=2"), say);
     const beach = more.find((x) => /by the sea/.test(x.title))!;
     expect(beach.last - beach.first + 1).toBe(2);
     expect(more[more.length - 1].last).toBe(base[base.length - 1].last + 2);
   });
 
   it("a shorter trip has fewer days", async () => {
-    const t = await trip("the-classic"), base = bookedDays(t, planFromQuery(t, "adults=2")), less = bookedDays(t, planFromQuery(t, "adults=2&nd=-1"));
+    const t = await trip("the-classic"), base = bookedDays(t, planFromQuery(t, "adults=2"), say), less = bookedDays(t, planFromQuery(t, "adults=2&nd=-1"), say);
     expect(less[less.length - 1].last).toBe(base[base.length - 1].last - 1);
   });
 
   it("an extra the guest added shows on its day; one they didn't add does not", async () => {
     const t = await trip("the-classic"), id = t.routes[0].days.flatMap((x) => x.addOns)[0], name = t.experiences[id].name;
-    expect(bookedDays(t, planFromQuery(t, `adults=2&adds=${id}`)).some((x) => x.things.includes(name))).toBe(true);
-    expect(bookedDays(t, planFromQuery(t, "adults=2")).some((x) => x.things.includes(name))).toBe(false);
+    expect(bookedDays(t, planFromQuery(t, `adults=2&adds=${id}`), say).some((x) => x.things.includes(name))).toBe(true);
+    expect(bookedDays(t, planFromQuery(t, "adults=2"), say).some((x) => x.things.includes(name))).toBe(false);
   });
 });
 

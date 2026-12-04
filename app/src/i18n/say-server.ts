@@ -1,11 +1,17 @@
 import "server-only";
 import { getTranslations } from "next-intl/server";
-import type { SayError } from "./say";
+import type { SayError, SayMail } from "./say";
 import { render, type Render } from "./phrase";
 
 /** Form errors in the visitor's language, for server actions. */
 export async function sayErrors(): Promise<SayError> {
   const t = await getTranslations("Errors");
+  return (k, v) => t(k, v);
+}
+
+/** Email words in the visitor's language, for an email sent while the page answers ("Send me this plan"). */
+export async function sayMail(): Promise<SayMail> {
+  const t = await getTranslations("Mail");
   return (k, v) => t(k, v);
 }
 

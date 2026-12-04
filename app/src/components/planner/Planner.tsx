@@ -4,8 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { MONTH_IDS, useMonths } from "@/i18n/months";
 import { experiencePrice, get } from "@/lib/pricing";
-import { chooseTrip, childAges, FEELS, HOLIDAYS, isOff, MONTHS, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
+import { chooseTrip, childAges, FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
   type Answers, type Feel, type Step } from "@/lib/planner";
 import { useKotiya } from "@/lib/useKotiya";
 import type { PlannerData } from "@/lib/data/planner";
@@ -29,28 +30,28 @@ const rowsOf = (tp: PlanT): Partial<Record<Step, Opt[]>> => ({
   ssize: [[2, tp("opt.twoOfUs")], [3, tp("opt.people", { n: 3 })], [4, tp("opt.people", { n: 4 })], [6, tp("opt.fivePlus")]],
   mob: [[0, tp("opt.mob0")], [1, tp("opt.mob1")]],
   len: [...[5, 7, 10, 12, 14].map((n) => [n, tp("opt.nights", { n })] as Opt), [21, tp("opt.weeks", { n: 3 })], [28, tp("opt.weeks", { n: 4 })], ["help", tp("opt.help")]],
-  hol: HOLIDAYS.map((h, i) => [i, h[0]] as Opt),
+  hol: HOLIDAYS.map((_, i) => [i, tp(`holiday.h${i as 0 | 1 | 2 | 3 | 4}`)] as Opt),
 });
-const feelLabel = (f: Feel[]) => f.map((x) => FEELS.find((z) => z[0] === x)?.[1]).join(" + ");
+const feelLabel = (tp: PlanT, f: Feel[]) => f.map((x) => tp(`feel.${x}.name`)).join(" + ");
 const Q_STEPS = ["who", "mon", "hm", "kids", "ages", "size", "ssize", "mob", "len", "hol", "feel", "do", "level"] as const;
 const question = (tp: PlanT, s: Step) => ((Q_STEPS as readonly string[]).includes(s) ? tp(`q.${s as (typeof Q_STEPS)[number]}`) : "");
 
 /** What Kotiya says before each question (the mockup's kSay). */
-function say(tp: PlanT, s: Step, a: Answers): [string, string] {
+function say(tp: PlanT, s: Step, a: Answers, month: (m: number) => string): [string, string] {
   if (s === "who") return [question(tp, s), tp("say.who")];
-  if (s === "mob") { const w = say(tp, "mon", a)[1]; return [question(tp, s), `${w ? w + " " : ""}${tp("say.mob")}`]; }
+  if (s === "mob") { const w = say(tp, "mon", a, month)[1]; return [question(tp, s), `${w ? w + " " : ""}${tp("say.mob")}`]; }
   if (s === "mon") return [question(tp, s), a.mob === 1 ? tp("say.mon.easy") : a.who === "couple" ? (a.hm ? tp("say.mon.honeymoon") : tp("say.mon.couple")) : a.who === "solo" ? tp("say.mon.solo") : a.who === "family" ? tp("say.mon.family") : a.who === "slow" ? tp("say.mon.slow") : tp("say.mon.friends")];
   const pre: Partial<Record<Step, string>> = { hm: tp("say.hm"), kids: tp("say.kids"), ages: tp("say.ages"), size: tp("say.size"), ssize: tp("say.ssize"),
-    len: a.mon === "none" ? tp("say.lenNone") : typeof a.mon === "number" ? tp("say.lenMonth", { month: MONTHS[a.mon] }) : "", hol: tp("say.hol"),
+    len: a.mon === "none" ? tp("say.lenNone") : typeof a.mon === "number" ? tp("say.lenMonth", { month: month(a.mon) }) : "", hol: tp("say.hol"),
     feel: a.len === "help" ? tp("say.feelHelp", { n: String(nights(a)) }) : tp("say.feel", { n: String(nights(a)) }),
-    do: a.feel ? tp(a.feel.length > 1 ? "say.doMix" : "say.doOne", { feels: feelLabel(a.feel) }) : "",
+    do: a.feel ? tp(a.feel.length > 1 ? "say.doMix" : "say.doOne", { feels: feelLabel(tp, a.feel) }) : "",
     level: a.do?.length ? tp("say.levelPicks") : tp("say.levelNone") };
   return [question(tp, s), pre[s] ?? ""];
 }
 
 /** Kotiya, the trip planner (website/kotiya-plan.md; mockup #plan): one question at a time, then one ready trip with every price. No sign-up. */
 export function Planner({ data, preset }: { data: PlannerData; preset: { who?: string; feel?: string; trip?: string; want?: string } }) {
-  const tp = useTranslations("Plan"), tl = useTranslations("Levels");
+  const tp = useTranslations("Plan"), tl = useTranslations("Levels"), months = useMonths();
   const ROWS = rowsOf(tp);
   const formatMoney = useMoney(); // prices in the visitor's currency
   const { answers: saved, save } = useKotiya();
@@ -82,7 +83,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const xp = (id: string) => (data.prices[id] ? experiencePrice(data.prices[id], Math.min(8, heads)) : 0);
   const back = steps(a).filter((s) => a[s] !== undefined).pop();
   const [num, of] = stepNumber(a);
-  const [q, pre] = nx ? say(tp, nx, a) : [tp("q.done"), tp("say.done")];
+  const [q, pre] = nx ? say(tp, nx, a, months.long) : [tp("q.done"), tp("say.done")];
   const things = thingsFor(a, t, data.things);
   const wantPre = preset.want ? preset.want.split(",").filter((id) => things.list.some((x) => x.id === id)) : [];
   const curDo = dsel ?? a.do ?? wantPre;
@@ -104,22 +105,22 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
       </button>))}</div>);
   else if (nx === "mon") body = (
     <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-      {MONTHS.map((m, i) => <button key={m} type="button" onClick={() => set({ mon: i })} className="min-h-12 rounded-[14px] bg-card font-semibold shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint">{m.slice(0, 3)}</button>)}
+      {MONTH_IDS.map((m, i) => <button key={m} type="button" onClick={() => set({ mon: i })} className="min-h-12 rounded-[14px] bg-card font-semibold shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint">{months.short(i)}</button>)}
       <button type="button" onClick={() => set({ mon: "none" })} className="col-span-3 min-h-12 rounded-[14px] bg-card font-semibold shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint sm:col-span-4">{tp("opt.notSure")}</button>
     </div>);
   else if (nx === "feel") body = (
     <div className="grid gap-3">
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{FEELS.map(([k, l, s, img]) => { const on = curSel.includes(k); return (
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{FEELS.map(([k, img]) => { const on = curSel.includes(k); return (
         <button key={k} type="button" aria-pressed={on} onClick={() => setSel(on ? curSel.filter((x) => x !== k) : [...curSel, k].slice(-2))}
           className={`relative grid min-h-[120px] items-end overflow-hidden rounded-[18px] p-3 text-left text-white ${on ? "ring-4 ring-ink" : ""}`}>
           <Image src={`/img/${img}.jpg`} alt="" fill sizes="(min-width: 640px) 200px, 45vw" className="object-cover" />
           <span className="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent" />
           {on && <span className="absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-lime text-ink" aria-hidden>✓</span>}
-          <span className="relative grid"><b className="font-semibold">{l}</b><small className="text-small">{s}</small></span>
+          <span className="relative grid"><b className="font-semibold">{tp(`feel.${k}.name`)}</b><small className="text-small">{tp(`feel.${k}.sub`)}</small></span>
         </button>); })}</div>
       <button type="button" aria-pressed={!!a.ayur} onClick={() => save({ ...a, ayur: !a.ayur })} className={`inline-flex min-h-[46px] w-fit items-center gap-2 rounded-full px-4 ${a.ayur ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>
         <span aria-hidden>{a.ayur ? "✓" : "+"}</span>{tp("ayur")}</button>
-      <Button variant="ink" large disabled={!curSel.length} onClick={() => set({ feel: curSel })} className="disabled:opacity-50">{curSel.length ? tp("continueWith", { feels: feelLabel(curSel) }) : tp("pickOne")} <Icon name="chev" /></Button>
+      <Button variant="ink" large disabled={!curSel.length} onClick={() => set({ feel: curSel })} className="disabled:opacity-50">{curSel.length ? tp("continueWith", { feels: feelLabel(tp, curSel) }) : tp("pickOne")} <Icon name="chev" /></Button>
     </div>);
   else if (nx === "do") { const sum = things.list.filter((x) => curDo.includes(x.id)).reduce((s, x) => s + xp(x.id), 0); body = (
     <div className="grid gap-3">
@@ -141,8 +142,8 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
 
   const whoText = a.who === undefined ? "" : a.who === "couple" ? tp(a.hm === 1 ? "who.coupleHm" : "who.couple") : a.who === "family" ? (a.kids ? tp("opt.kids", { a: ad, c: ch }) : tp("who.family"))
     : a.who === "friends" ? (a.size ? tp("who.friendsN", { n: a.size }) : tp("who.friends")) : a.who === "slow" ? (a.ssize ? (a.ssize === 2 ? tp("who.slowTwo") : tp("who.slowN", { n: ad })) : tp("who.slow")) : tp("who.solo");
-  const rows: [Step, string, string][] = [["who", tp("row.who"), whoText], ["mon", tp("row.mon"), a.mon === undefined ? "" : a.mon === "none" ? tp("opt.notSure") : MONTHS[a.mon]], ["len", tp("row.len"), n0 ? tp("opt.nights", { n: n0 }) : ""],
-    ["feel", tp("row.feel"), a.feel ? (a.ayur ? tp("feelAyur", { feels: feelLabel(a.feel) }) : feelLabel(a.feel)) : ""], ["do", tp("row.do"), a.do === undefined ? "" : a.do.length ? tp("picked", { n: a.do.length }) : tp("nothingExtra")], ["level", tp("row.level"), a.level ? tl(a.level) : ""]];
+  const rows: [Step, string, string][] = [["who", tp("row.who"), whoText], ["mon", tp("row.mon"), a.mon === undefined ? "" : a.mon === "none" ? tp("opt.notSure") : months.long(a.mon)], ["len", tp("row.len"), n0 ? tp("opt.nights", { n: n0 }) : ""],
+    ["feel", tp("row.feel"), a.feel ? (a.ayur ? tp("feelAyur", { feels: feelLabel(tp, a.feel) }) : feelLabel(tp, a.feel)) : ""], ["do", tp("row.do"), a.do === undefined ? "" : a.do.length ? tp("picked", { n: a.do.length }) : tp("nothingExtra")], ["level", tp("row.level"), a.level ? tl(a.level) : ""]];
   const priceLine = <><span className="text-[14px] text-white/70">{priced ? (a.level ? tp("total") : tp("withBoutique")) : tp("priceLater")}</span><b className="text-[22px] font-medium tabular-nums text-lime">{priced ? formatMoney(priced.total) : "–"}</b></>;
   // mockup: a dark panel beside the questions on computers; on phones only a dark price bar at the bottom
   const summary = (<>
@@ -169,10 +170,10 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
           {n0 && t.nights !== n0 && <p className="text-mute">{nn === n0 ? tp("setTo", { n: n0, how: nd > 0 ? tp("extraSea", { n: nd }) : tp("fewerRest", { n: -nd }) }) : tp("closest", { n: nn })}</p>}
           <p>{T.stops}</p>
           {hard.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("oneHard", { list: hard.join(", ") })}</p>}
-          <p className="text-mute">{tp("line", { feels: feelLabel(a.feel ?? []), level: a.level ? tl(a.level) : "", people: tp("opt.people", { n: heads }) })}{ch ? tp("kidsIn", { n: ch }) : ""}{typeof a.mon === "number" ? tp("arriving", { month: MONTHS[a.mon] }) : ""}{a.hm === 1 ? tp("hmCake") : ""}</p>
+          <p className="text-mute">{tp("line", { feels: feelLabel(tp, a.feel ?? []), level: a.level ? tl(a.level) : "", people: tp("opt.people", { n: heads }) })}{ch ? tp("kidsIn", { n: ch }) : ""}{typeof a.mon === "number" ? tp("arriving", { month: months.long(a.mon) }) : ""}{a.hm === 1 ? tp("hmCake") : ""}</p>
           <p className="text-[34px] font-medium tabular-nums">{formatMoney(priced.total)} <small className="text-base font-normal text-mute">{tp("totalEach", { price: formatMoney(priced.perPerson) })}</small></p>
           <p className="flex gap-2"><Icon name="tick" className="mt-0.5 shrink-0" />{a.do?.length ? tp("includesPicked") : tp("includes")}</p>
-          {offIds.length > 0 && typeof a.mon === "number" && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("notRunning", { month: MONTHS[a.mon], list: offIds.map((id) => data.things[id].name).join(", ") })}</p>}
+          {offIds.length > 0 && typeof a.mon === "number" && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("notRunning", { month: months.long(a.mon), list: offIds.map((id) => data.things[id].name).join(", ") })}</p>}
           {((a.do?.length ?? 0) > 0 || sug.length > 0) && <div className="grid gap-2 rounded-[18px] bg-tint p-3">
             <p className="flex items-center gap-2 font-semibold"><Image src="/img/kotiya-head.svg" alt="" width={28} height={28} />{a.do?.length ? tp("youPicked") : tp("wouldAdd")}</p>
             <div className="flex flex-wrap gap-2">{[...(a.do ?? []), ...sug].map((id) => { const on = (a.do ?? []).includes(id); return (

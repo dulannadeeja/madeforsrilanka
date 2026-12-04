@@ -1,5 +1,6 @@
 import type { TripDetail } from "@/lib/data/trip";
 import { derive, type Plan } from "./plan";
+import type { SayInTrip } from "@/i18n/say";
 
 /** One line of the guest's trip: a day, or a few days at one place ("Day 4–5"). */
 export type TripDayLine = { first: number; last: number; label: string; place: string; title: string; effort: string; things: string[]; note: string | null };
@@ -12,8 +13,9 @@ const span = (label: string): [number, number] | null => {
 /**
  * The booked trip, day by day, built from the same plan the guest booked (shorter trips, extra beach nights,
  * the flight home). Like the trip page, the last day is the drive to the airport. Things listed are the tickets included plus the extras the guest added.
+ * Words made here (the extra beach nights, the airport day) come from messages ("InTrip"); day titles and places come from the content.
  */
-export function bookedDays(t: TripDetail, plan: Plan): TripDayLine[] {
+export function bookedDays(t: TripDetail, plan: Plan, say: SayInTrip): TripDayLine[] {
   const v = derive(t, plan), name = (id: string) => t.places[id]?.name ?? id, exp = (id: string) => t.experiences[id]?.name ?? id;
   const L: TripDayLine[] = [];
   for (const r of v.rows) {
@@ -24,12 +26,12 @@ export function bookedDays(t: TripDetail, plan: Plan): TripDayLine[] {
   }
   if (v.beach > 0) {
     const first = v.nights - v.beach + 1;
-    L.push({ first, last: v.nights, label: `Day ${first}${v.beach > 1 ? "–" + v.nights : ""}`, place: v.east ? "The east coast" : "The south coast",
-      title: `${v.beach} extra ${v.beach > 1 ? "nights" : "night"} by the sea`, effort: "Easy", things: [], note: null });
+    L.push({ first, last: v.nights, label: v.beach > 1 ? say("days", { first, last: v.nights }) : say("day", { n: first }), place: say(v.east ? "eastCoast" : "southCoast"),
+      title: say("seaNights", { n: v.beach }), effort: "Easy", things: [], note: null });
   }
   // The last day is always the drive to the airport (as on the trip page).
   const fly = v.nights + 1;
-  L.push({ first: fly, last: fly, label: `Day ${fly}`, place: "The airport", title: plan.fly ? "Short drive to the airport for your onward flight" : v.departure?.title ?? "Drive to the airport for your flight",
+  L.push({ first: fly, last: fly, label: say("day", { n: fly }), place: say("airport"), title: plan.fly ? say("flyOn") : v.departure?.title ?? say("flyHome"),
     effort: "Easy", things: [], note: null });
   return L;
 }

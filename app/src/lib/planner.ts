@@ -14,11 +14,13 @@ export type Step = "who" | "hm" | "kids" | "ages" | "size" | "ssize" | "mob" | "
 export type PlannerTrip = { slug: string; name: string; nights: number; maxShort: number; stops: string; included: string[]; adds: string[]; hard: string[]; treatment: { label: string; perPersonUsd: number } | null };
 export type PlannerThing = { id: string; name: string; kids: boolean; effort: string | null; feelings: string[]; months: number[] | null; offNote: string | null; image: string | null; timeText: string | null };
 
-export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-/** "Help me choose": the whole holiday with flights → nights in Sri Lanka (1–2 days kept for flights). */
-export const HOLIDAYS: [string, number][] = [["About 1 week", 5], ["About 10 days", 7], ["About 2 weeks", 10], ["About 3 weeks", 19], ["4 weeks or more", 28]];
-export const FEELS: [Feel, string, string, string][] = [["wild", "Wild", "Leopards, elephants", "yala-main"], ["calm", "Calm", "Tea hills, quiet sand", "hero_tea_estate"],
-  ["rom", "Romantic", "Sunsets for two", "galle-main"], ["soc", "Social", "Beach nights, cooking", "mirissa-main"], ["adv", "Adventurous", "4×4, waterfalls", "suv"], ["loc", "Real local", "Villages, homestays", "kandy-main"]];
+/**
+ * "Help me choose": the whole holiday with flights → nights in Sri Lanka (1–2 days kept for flights).
+ * The words ("About 1 week" …) are Plan.holiday.h0 … h4 in messages.
+ */
+export const HOLIDAYS = [5, 7, 10, 19, 28] as const;
+/** Feelings and their photos, in order. The words are Plan.feel.<id>.name and .sub in messages. */
+export const FEELS: [Feel, string][] = [["wild", "yala-main"], ["calm", "hero_tea_estate"], ["rom", "galle-main"], ["soc", "mirissa-main"], ["adv", "suv"], ["loc", "kandy-main"]];
 /** Feelings → the tags on things to do. */
 const FEEL_TAGS: Record<Feel, string[]> = { wild: ["wild"], calm: ["calm"], rom: ["rom"], soc: ["beach"], adv: ["adv"], loc: ["loc", "hist"] };
 export const MAIN_STEPS: Step[] = ["who", "mon", "len", "feel", "do", "level"];
@@ -36,7 +38,7 @@ export function steps(a: Answers): Step[] {
 }
 export const nextStep = (a: Answers) => steps(a).find((s) => a[s] === undefined) ?? null;
 export const stepNumber = (a: Answers): [number, number] => { const st = steps(a); return [Math.min(st.filter((s) => a[s] !== undefined).length + 1, st.length), st.length]; };
-export const nights = (a: Answers): number | null => (a.len === "help" ? (a.hol !== undefined ? HOLIDAYS[a.hol][1] : null) : a.len ?? null);
+export const nights = (a: Answers): number | null => (a.len === "help" ? (a.hol !== undefined ? HOLIDAYS[a.hol] : null) : a.len ?? null);
 
 export function people(a: Answers): [number, number] {
   if (a.who === "solo") return [1, 0];

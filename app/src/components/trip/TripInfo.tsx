@@ -14,14 +14,14 @@ const UL = ({ items }: { items: React.ReactNode[] }) => <ul className="grid list
 
 /** "Is this trip right for you?" */
 export function FitBox() {
-  const { t, rows, plan } = useTrip(), ti = useTranslations("Trip.Info");
+  const { t, rows, plan } = useTrip(), ti = useTranslations("Trip.Info"), tdr = useTranslations("Drive");
   const f = tripFacts(rows, t.legs, t.coords), hardT = rows.filter((d) => d.effort === "Hard").map((d) => d.title);
   return (
     <Card>
       <h2 className="text-[24px] font-medium tracking-tight">{ti("fitTitle")}</h2>
       <div className="mt-3 grid grid-cols-3 gap-3 tabular-nums">
         <div><b className="text-[26px] font-medium">{f.hard}</b><span className="block text-small text-mute">{ti("hardDays", { n: f.hard })}</span></div>
-        <div><b className="text-[26px] font-medium">{f.longest ? driveTime(f.longest.leg.minutes) : "–"}</b><span className="block text-small text-mute">{f.longest ? ti("longestFrom", { from: placeName(t, f.longest.from), to: placeName(t, f.longest.to) }) : ti("longest")}</span></div>
+        <div><b className="text-[26px] font-medium">{f.longest ? driveTime(f.longest.leg.minutes, tdr) : "–"}</b><span className="block text-small text-mute">{f.longest ? ti("longestFrom", { from: placeName(t, f.longest.from), to: placeName(t, f.longest.to) }) : ti("longest")}</span></div>
         <div><b className="text-[26px] font-medium">{ti("km", { km: f.km.toLocaleString("en") })}</b><span className="block text-small text-mute">{ti("byRoad")}</span></div>
       </div>
       <ul className="mt-3 grid list-disc gap-1 pl-5">

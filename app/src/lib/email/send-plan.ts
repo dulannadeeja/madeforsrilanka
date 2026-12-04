@@ -8,7 +8,7 @@ import { quote } from "@/lib/booking/quote";
 import { baseUrl } from "./booking-mails";
 import { planEmail } from "./templates";
 import { sendMail } from "./send";
-import { getRender, sayErrors } from "@/i18n/say-server";
+import { getRender, sayErrors, sayMail } from "@/i18n/say-server";
 
 export type PlanState = { ok?: true; to?: string; error?: string } | null;
 /** Limits, so the form can't be used to flood someone's inbox. */
@@ -35,7 +35,7 @@ export async function sendPlan(_: PlanState, f: FormData): Promise<PlanState> {
   const [row] = await db.insert(t.planRequests).values({ email, tripSlug: Q.tripSlug, query: Q.query, followUp: f.get("followUp") === "on", ipHash }).returning({ id: t.planRequests.id });
   const [sample] = await db.select({ k: t.priceSettings.key }).from(t.priceSettings).where(eq(t.priceSettings.isSample, true)).limit(1);
   const base = await baseUrl();
-  const r = await getRender(), sent = await sendMail(planEmail({ to: email, title: r(Q.title), summary: Q.summary.map(r), lines: Q.lines.map((l) => ({ label: r(l.label), sub: r(l.sub), amount: l.amount })), total: Q.total, planLink: base + Q.backHref, bookLink: `${base}/book?${Q.query}`, sample: !!sample }));
+  const r = await getRender(), sent = await sendMail(planEmail({ to: email, title: r(Q.title), summary: Q.summary.map(r), lines: Q.lines.map((l) => ({ label: r(l.label), sub: r(l.sub), amount: l.amount })), total: Q.total, planLink: base + Q.backHref, bookLink: `${base}/book?${Q.query}`, sample: !!sample }, await sayMail()));
   if (!sent.sent) return { error: sent.reason === "not set up" ? say("planSoon") : say("planFailed") };
   await db.update(t.planRequests).set({ sent: true }).where(eq(t.planRequests.id, row.id));
   return { ok: true, to: email };

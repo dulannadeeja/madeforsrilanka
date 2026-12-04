@@ -64,7 +64,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <div className="mt-3 flex items-center gap-3 rounded-[16px] bg-card p-4"><span className="grid size-14 shrink-0 place-items-center rounded-full bg-tint text-small text-mute">{t("photo")}</span><span><b className="block">{t("guideName")}</b>{t("guideLine")}</span></div>
           <div className="mt-5"><AskButton>{t("ask")}</AskButton></div>
           {on.length > 0 && <><H2>{t("onTrips")}</H2>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2">{on.map(({ trip: r, how }) => <Link key={r.slug} href={`/trips/${r.slug}`} className="grid rounded-[16px] bg-card p-4"><b className="font-semibold">{r.name}</b><span className="text-small text-mute">{t.rich("tripLine", { nights: r.nights, how: how === "Included" ? t("ticketInc") : t("canAdd"), money: () => <Money usd={r.totalFor2.Simple} /> })}</span></Link>)}</div></>}
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">{on.map(({ trip: r, how }) => <Link key={r.slug} href={`/trips/${r.slug}`} className="grid rounded-[16px] bg-card p-4"><b className="font-semibold">{r.name}</b><span className="text-small text-mute">{t.rich("tripLine", { nights: r.nights, how: how === "inc" ? t("ticketInc") : t("canAdd"), money: () => <Money usd={r.totalFor2.Simple} /> })}</span></Link>)}</div></>}
           <p className="mt-6 text-small text-mute">{t("foot")}</p>
         </div>
         <aside className="lg:sticky lg:top-24"><DayTripBox x={x} /></aside>
