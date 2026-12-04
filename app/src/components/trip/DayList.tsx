@@ -39,6 +39,22 @@ export function AddButton({ id }: { id: string }) {
   );
 }
 
+/** "✓ Ticket included" + Remove, or "Removed · USD 85 less" + Put back (Dulan, 2026-12-04; mockup tDropUI). Only activities with a ticket price can be removed. */
+export function RemoveButton({ id, sheet = false }: { id: string; sheet?: boolean }) {
+  const formatMoney = useMoney(), td = useTranslations("Trip.Days"), ts = useTranslations("Trip.Stop");
+  const T = useTrip(), on = T.plan.drop.includes(id), x = T.t.experiences[id], can = !!T.t.tickets[id];
+  const price = formatMoney(T.dropPrice(id)), name = x?.name ?? id;
+  const btn = can && (
+    <button type="button" aria-pressed={on} aria-label={on ? td("putBackLabel", { name }) : td("removeLabel", { name, price })}
+      onClick={() => T.set({ drop: on ? T.plan.drop.filter((a) => a !== id) : [...T.plan.drop, id] })}
+      className="ml-1 inline-flex min-h-[44px] items-center px-1 text-[14px] font-medium text-ink underline underline-offset-[3px]">
+      {on ? td("putBack") : td("remove")}
+    </button>
+  );
+  if (sheet) return <p className="mt-3 flex flex-wrap items-center gap-1 font-medium">{on ? ts("removedSheet", { price }) : <><Icon name="tick" /> {ts("ticketInc")}</>}{btn}</p>;
+  return <span className="inline">{on ? td.rich("removed", { price, b: (c) => <b className="whitespace-nowrap font-medium tabular-nums">{c}</b> }) : td("ticketInc")}{btn}</span>;
+}
+
 function Li({ dot, children }: { dot: React.ReactNode; children: React.ReactNode }) {
   return <li className="grid grid-cols-[28px_1fr] gap-3"><span className="grid size-7 place-items-center rounded-full bg-tint text-small font-semibold tabular-nums">{dot}</span><div className="grid gap-0.5">{children}</div></li>;
 }
@@ -65,7 +81,7 @@ function DayRow({ r }: { r: Row }) {
           {stopsOf(T, r, td).map((s) => { const href = placeHref(T, s); return (
             <Li key={s.key} dot={k++}>
               <b className="font-semibold">{href ? <Link href={href} className="tap underline underline-offset-4">{s.name}</Link> : s.name}</b>
-              <small className="text-small text-mute">{s.id && duration(T, s.id) ? duration(T, s.id) + " · " : ""}{s.inc ? td("ticketInc") : s.add ? td("notInc", { price: formatMoney(T.addPrice(s.id!)) }) : td("guidePlans")}</small>
+              <small className="text-small text-mute">{s.id && duration(T, s.id) ? duration(T, s.id) + " · " : ""}{s.inc ? <RemoveButton id={s.id!} /> : s.add ? td("notInc", { price: formatMoney(T.addPrice(s.id!)) }) : td("guidePlans")}</small>
               {s.add && <AddButton id={s.id!} />}
               <button type="button" onClick={() => T.openStop(s.key)} className="inline-flex min-h-[44px] w-fit items-center gap-1 font-medium underline underline-offset-4">{tr("seeDetails")} <Icon name="chev" size={16} /></button>
             </Li>

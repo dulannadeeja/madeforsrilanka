@@ -3,7 +3,7 @@ import { cache } from "react";
 import { asc } from "drizzle-orm";
 import * as t from "@/db/schema";
 import { getDb } from "./db";
-import { priceTrip, settingsFromRows, type HotelLevel, type ExperiencePrice } from "@/lib/pricing";
+import { priceTrip, settingsFromRows, type HotelLevel, type ExperiencePrice, type TicketPrice } from "@/lib/pricing";
 import type { SeasonType } from "@/lib/seasons";
 import { beachDays, hardDays } from "@/lib/trips/days";
 
@@ -37,6 +37,12 @@ export const getCatalog = cache(async () => {
     const o = opts.filter((y) => y.experienceId === x.id).sort((a, b) => a.position - b.position)[0];
     if (o) experiences[x.id] = { id: x.id, name: x.name, priceFor2Usd: o.priceFor2Usd, extraPersonUsd: o.extraPersonUsd };
   }
+  // Ticket cost of included activities that cost something (Dulan, 2026-12-04): these get a "Remove" button on the trip page.
+  const tickets: Record<string, TicketPrice> = {};
+  for (const x of exps) {
+    const k = { id: x.id, name: x.name, adultUsd: x.ticketAdultUsd ?? 0, childUsd: x.ticketChildUsd ?? 0, groupUsd: x.ticketGroupUsd ?? 0 };
+    if (k.adultUsd + k.childUsd + k.groupUsd > 0) tickets[x.id] = k;
+  }
   const price = (tr: typeof trips[number], level: HotelLevel, own = false) =>
     priceTrip({ adults: 2, level, ownHotels: own, treatment: tr.treatmentLabel ? { label: tr.treatmentLabel, perPersonUsd: tr.treatmentPerPersonUsd ?? 0 } : null }, tr.nights, settings);
   const listed: TripSummary[] = trips.filter((x) => !x.isHidden).map((x) => {
@@ -53,5 +59,5 @@ export const getCatalog = cache(async () => {
   const redirects = Object.fromEntries(trips.filter((x) => x.redirectTo).map((x) => [x.slug, x.redirectTo!]));
   const seasonTypes: Record<string, SeasonType> = Object.fromEntries(seasons.map((s) => [s.code, s]));
   const monthNotes: Record<number, string> = Object.fromEntries(notes.map((n) => [n.month, n.note]));
-  return { trips: listed, groups, seasonTypes, monthNotes, settings, experiences, redirects };
+  return { trips: listed, groups, seasonTypes, monthNotes, settings, experiences, tickets, redirects };
 });

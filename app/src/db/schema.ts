@@ -72,6 +72,12 @@ export const experiences = pgTable("experiences", {
   isDayTrip: boolean("is_day_trip").notNull().default(false),
   easierChoice: text("easier_choice"), // shown on a hard day when "Easy walking" is ticked
   details: jsonb("details"), // highlights, included, not included, timeline, bring, access, age, tip…
+  // Ticket cost when it is included in a trip (USD, our cost; Dulan, 2026-12-04). Removing it takes this off the trip's tickets line.
+  // null = nothing to take off (no Remove button). Under 6 free; 12+ pay the adult price.
+  ticketAdultUsd: integer("ticket_adult_usd"),
+  ticketChildUsd: integer("ticket_child_usd"), // ages 6–11
+  ticketGroupUsd: integer("ticket_group_usd"), // jeep, boat or site guide, once per group
+  ticketIsSample: boolean("ticket_is_sample").notNull().default(true),
   isSample: boolean("is_sample").notNull().default(true),
 });
 

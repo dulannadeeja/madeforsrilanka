@@ -33,6 +33,11 @@ describe("the guest's trip, day by day", () => {
     expect(bookedDays(t, planFromQuery(t, `adults=2&adds=${id}`), say).some((x) => x.things.includes(name))).toBe(true);
     expect(bookedDays(t, planFromQuery(t, "adults=2"), say).some((x) => x.things.includes(name))).toBe(false);
   });
+  it("an included activity the guest removed is not listed (Dulan, 2026-12-04)", async () => {
+    const t = await trip("the-classic"), name = t.experiences.sigiriya.name;
+    expect(bookedDays(t, planFromQuery(t, "adults=2"), say).some((x) => x.things.includes(name))).toBe(true);
+    expect(bookedDays(t, planFromQuery(t, "adults=2&drop=sigiriya"), say).some((x) => x.things.includes(name))).toBe(false);
+  });
 });
 
 describe("where the guest is today", () => {
