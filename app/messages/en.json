@@ -458,7 +458,7 @@
   },
   "PlanKind": {
     "step1": "Who's coming?",
-    "step2": "How do you want to feel?",
+    "step2": "What calls you?",
     "step2Hint": "Pick 1 or 2. Or skip.",
     "empty": "Tap your group. I'll show you a trip that fits.",
     "pick": "Kotiya's pick",
@@ -1077,7 +1077,7 @@
       "mob": "Any trouble with walking or stairs?",
       "len": "How many nights in Sri Lanka?",
       "hol": "How long is your whole holiday, with flights?",
-      "feel": "How should your days feel?",
+      "feel": "What calls you?",
       "do": "Anything you'd love to do?",
       "level": "Which hotels?",
       "done": "Here's your trip!"
@@ -1211,28 +1211,28 @@
     },
     "feel": {
       "wild": {
-        "name": "Wild",
-        "sub": "Leopards, elephants"
+        "name": "Wildlife",
+        "sub": "Leopards and elephants"
       },
-      "calm": {
-        "name": "Calm",
-        "sub": "Tea hills, quiet sand"
+      "beach": {
+        "name": "Beaches",
+        "sub": "Warm sea, whales, surf"
       },
-      "rom": {
-        "name": "Romantic",
-        "sub": "Sunsets for two"
+      "hist": {
+        "name": "Temples and kings",
+        "sub": "Sigiriya, Kandy, old cities"
       },
-      "soc": {
-        "name": "Social",
-        "sub": "Beach nights, cooking"
+      "tea": {
+        "name": "Tea hills",
+        "sub": "Trains and cool mornings"
       },
       "adv": {
-        "name": "Adventurous",
-        "sub": "4×4, waterfalls"
+        "name": "Adventure",
+        "sub": "4×4, waterfalls, hikes"
       },
       "loc": {
-        "name": "Real local",
-        "sub": "Villages, homestays"
+        "name": "Local life",
+        "sub": "Village food and homestays"
       }
     }
   },

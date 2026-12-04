@@ -5,18 +5,18 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useMoney } from "@/lib/pricing/useMoney";
 import { ButtonLink } from "@/components/ui/Button";
+import { FEELS } from "@/lib/planner";
 
 type Who = { key: string; title: string; sub: string; say: string; trip: string };
-type Feel = { key: string; title: string; line: string; image: string };
 type Pick = { name: string; nights: number; totalFor2: number };
 
 /**
  * "Plan your kind of trip" (Dulan, 2026-12-04; mockup kindUI): replaces "Who's coming?" and "How do you want to feel?".
- * Step 1: tap your group. Step 2: tap 1 or 2 feelings (optional). Then Kotiya's line, Kotiya's pick (from the group)
+ * Step 1: tap your group. Step 2: tap 1 or 2 of the planner's "what calls you" tiles (optional). Then Kotiya's line, Kotiya's pick (from the group)
  * and one button that opens /plan with both answers filled in.
  */
-export function PlanKind({ who, feel, picks }: { who: Who[]; feel: Feel[]; picks: Record<string, Pick> }) {
-  const t = useTranslations("PlanKind"), formatMoney = useMoney(); // prices in the visitor's currency
+export function PlanKind({ who, picks }: { who: Who[]; picks: Record<string, Pick> }) {
+  const t = useTranslations("PlanKind"), tp = useTranslations("Plan"), formatMoney = useMoney(); // prices in the visitor's currency
   const [k, setK] = useState<string | null>(null), [fs, setFs] = useState<string[]>([]);
   const w = who.find((x) => x.key === k), p = w && picks[w.trip];
   // 1 or 2 feelings: a third tap drops the oldest.
@@ -49,15 +49,15 @@ export function PlanKind({ who, feel, picks }: { who: Who[]; feel: Feel[]; picks
         <div className="grid gap-2.5">
           {step(2, t("step2"), t("step2Hint"))}
           <div role="group" aria-label={t("step2")} className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-1.5 sm:gap-2.5">
-            {feel.map((f) => { const on = fs.includes(f.key); return (
-              <button key={f.key} type="button" aria-pressed={on} onClick={() => toggle(f.key)}
+            {FEELS.map(([key, image]) => { const on = fs.includes(key); return (
+              <button key={key} type="button" aria-pressed={on} onClick={() => toggle(key)}
                 className={`relative aspect-[4/3] overflow-hidden rounded-[14px] bg-[#26261F] text-left text-white sm:rounded-[18px] ${on ? "shadow-[0_0_0_3px_var(--color-lime)]" : ""}`}>
-                <Image src={`/img/${f.image}.jpg`} alt="" fill sizes="(min-width: 1024px) 18vw, 33vw" className="object-cover" />
+                <Image src={`/img/${image}.jpg`} alt="" fill sizes="(min-width: 1024px) 18vw, 33vw" className="object-cover" />
                 <span className="absolute inset-x-0 bottom-0 top-[35%] bg-gradient-to-b from-transparent to-[rgba(20,20,15,.85)]" />
                 {on && <span aria-hidden className="absolute right-1.5 top-1.5 grid size-6 place-items-center rounded-full bg-lime text-[14px] font-semibold text-ink sm:size-7">✓</span>}
                 <span className="absolute bottom-1.5 left-2 right-1.5 z-[1] grid sm:bottom-2.5 sm:left-3">
-                  <b className="text-[15px] font-medium leading-[1.1] tracking-[-0.01em] sm:text-[19px]">{f.title}</b>
-                  <small className="hidden text-[14px] leading-tight text-[#E8E8DE] sm:block">{f.line}</small>
+                  <b className="text-[15px] font-medium leading-[1.1] tracking-[-0.01em] sm:text-[19px]">{tp(`feel.${key}.name`)}</b>
+                  <small className="hidden text-[14px] leading-tight text-[#E8E8DE] sm:block">{tp(`feel.${key}.sub`)}</small>
                 </span>
               </button>); })}
           </div>

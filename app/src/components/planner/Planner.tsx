@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { MONTH_IDS, useMonths } from "@/i18n/months";
 import { experiencePrice, get } from "@/lib/pricing";
 import { chooseTrip, childAges, FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
-  type Answers, type Feel, type Step } from "@/lib/planner";
+  toFeel, type Answers, type Feel, type Step } from "@/lib/planner";
 import { useKotiya } from "@/lib/useKotiya";
 import type { PlannerData } from "@/lib/data/planner";
 import { Icon } from "@/components/ui/Icon";
@@ -71,9 +71,8 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const a = saved, nx = nextStep(a);
-  // Home "Plan your kind of trip" feelings → Kotiya feelings, 1 or 2 (old links: beach and nights out are "Social", history is "Real local").
-  const FEEL_KEY: Record<string, Feel> = { wild: "wild", calm: "calm", rom: "rom", adv: "adv", beach: "soc", night: "soc", nights: "soc", soc: "soc", hist: "loc", loc: "loc" };
-  const feelPre = [...new Set((preset.feel ?? "").split(",").map((f) => FEEL_KEY[f]).filter(Boolean))].slice(0, 2);
+  // Home "Plan your kind of trip" feelings, 1 or 2 (older keys in old links are moved to the new tiles).
+  const feelPre = [...new Set((preset.feel ?? "").split(",").map(toFeel).filter((f): f is Feel => !!f))].slice(0, 2);
   const curSel = sel ?? a.feel ?? feelPre;
   const set = (p: Partial<Answers>) => { save({ ...a, ...p }); setSel(null); setDsel(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
   const edit = (s: Step) => { const st = steps(a), i = st.indexOf(s === "hol" ? "len" : s); if (i < 0) return; const n = { ...a }; st.slice(i).forEach((x) => delete n[x]); if (s === "len" || s === "hol") delete n.hol; save(n); setSel(null); setDsel(null); };

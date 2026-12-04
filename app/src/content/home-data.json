@@ -35,43 +35,5 @@
       "say": "Solo? Yes! Your own pace, a local at the wheel.",
       "trip": "the-classic"
     }
-  ],
-  "feel": [
-    {
-      "key": "wild",
-      "title": "Wild",
-      "line": "Leopards at sunrise",
-      "image": "yala-main"
-    },
-    {
-      "key": "calm",
-      "title": "Calm",
-      "line": "Tea hills and quiet",
-      "image": "hero_tea_estate"
-    },
-    {
-      "key": "rom",
-      "title": "Romantic",
-      "line": "Sunsets for two",
-      "image": "galle-main"
-    },
-    {
-      "key": "adv",
-      "title": "Adventurous",
-      "line": "Mud, falls, 4×4",
-      "image": "suv"
-    },
-    {
-      "key": "loc",
-      "title": "Real local",
-      "line": "Lunch with a family",
-      "image": "kandy-main"
-    },
-    {
-      "key": "soc",
-      "title": "Nights out",
-      "line": "Beach parties, safe rides",
-      "image": "mirissa-main"
-    }
   ]
 }

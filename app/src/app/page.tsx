@@ -83,7 +83,7 @@ export default async function Home() {
       </Sec>
 
       {/* 3 Plan your kind of trip (was Who's coming + How do you want to feel) */}
-      <Sec id="vibes"><H2 center>{t("kind.title")}</H2><p className="mx-auto mt-2 max-w-[62ch] text-center text-mute">{t("kind.sub")}</p><PlanKind who={homeData.who} feel={homeData.feel} picks={picks} /></Sec>
+      <Sec id="vibes"><H2 center>{t("kind.title")}</H2><p className="mx-auto mt-2 max-w-[62ch] text-center text-mute">{t("kind.sub")}</p><PlanKind who={homeData.who} picks={picks} /></Sec>
 
       {/* 4 Why us */}
       <Sec id="why" white>
