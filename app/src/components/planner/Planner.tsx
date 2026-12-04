@@ -130,7 +130,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
         <button key={x.id} type="button" aria-pressed={on} onClick={() => setDsel(on ? curDo.filter((y) => y !== x.id) : [...curDo, x.id])}
           className={`flex min-h-16 items-center gap-3 rounded-[18px] bg-card p-2 text-left ${on ? "shadow-[inset_0_0_0_2px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_var(--color-line)]"}`}>
           <span className="relative size-16 shrink-0 overflow-hidden rounded-[12px] bg-tint">{x.image && <Image src={`/img/${x.image}.jpg`} alt="" fill sizes="64px" className="object-cover" />}</span>
-          <span className="grid min-w-0 flex-1"><b className="font-semibold leading-snug">{x.name}</b><small className="text-small text-mute tabular-nums">+{formatMoney(xp(x.id))}{x.timeText ? ` · ${x.timeText}` : ""}</small>
+          <span className="grid min-w-0 flex-1"><b className="font-semibold leading-snug">{x.name}</b><small className="text-small text-mute tabular-nums">{tp("forGroup", { price: formatMoney(xp(x.id)), n: heads })}{x.timeText ? ` · ${x.timeText}` : ""}</small>
             {things.good.includes(x.id) && <small className="w-fit rounded-full bg-lime px-2 text-small font-semibold">{tp("kotiyaPick")}</small>}</span>
           <span className="grid size-9 shrink-0 place-items-center rounded-full bg-tint" aria-hidden>{on ? "✓" : "+"}</span>
         </button>); })}</div>

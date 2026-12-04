@@ -1139,6 +1139,7 @@
     "slowNothing": "The gentle highlights are already in your trip. Nothing extra to add.",
     "nothing": "Nothing extra fits this trip and month. Your trip already has the best of it.",
     "kotiyaPick": "Kotiya's pick",
+    "forGroup": "+{price} for {n}",
     "addN": "Add {n} · +{price}",
     "skip": "Skip, maybe later",
     "continue": "Continue",
