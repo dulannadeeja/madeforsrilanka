@@ -52,7 +52,7 @@ From the owner interview (2026-11-22):
 
 ## Step 7 in detail: admin and connected prices (Dulan, 2026-12-04)
 
-Goal: admins change trips, days, things to do, tickets, hotels, guide pay and vehicle rates while the business runs, and every price stays right. Rules: `../decisions.md` 2026-12-04 ("Cost + margin" line). One pull request per row; each with tests for every money rule.
+Goal: admins change trips, days, things to do, tickets, hotels, guide pay and vehicle rates while the business runs, and every price stays right. **No admin pages for now** (Dulan, 2026-12-04): build the website ready for them. Order now: 7.1 (a Vercel setting), 7.3, 7.6, 7.5 (only "pages refresh when data changes"), 7.7 (only "save cost and profit"); later: 7.2, 7.4, the preview in 7.5, the list in 7.7. Rules: `../decisions.md` 2026-12-04 ("Cost + margin" line). One pull request per row; each with tests for every money rule.
 
 | # | Step | Done when |
 | --- | --- | --- |
