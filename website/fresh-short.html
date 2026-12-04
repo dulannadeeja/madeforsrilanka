@@ -208,7 +208,7 @@ p{text-wrap:pretty}
 
 /* short flow (Dulan, 2026-11-27): hero link for coast guests, folding comparison table, proof block under the crew */
 .hdt{margin-top:6px;font-size:14.5px;color:var(--mute)}
-.hdt a{color:var(--ink);font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:3px;min-height:44px}
+.hdt a{color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;gap:3px;min-height:44px}
 .hdt a svg{width:14px;height:14px}
 .vtd{max-width:980px;margin:44px auto 0}
 .vtd summary{list-style:none;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:12px;min-height:56px;padding:10px 20px;border-radius:999px;background:var(--page);font:500 16.5px var(--f);text-align:center}
@@ -2933,7 +2933,7 @@ function home(){steps(0);const pc=price(S.pk),mq=PLACES.map(p=>`<b>${p[0]}${p[2]
   <p class="lead hsub">Your group, your own <span class="nw">driver-guide</span>, our local crew.</p>
   <div class="checks"><span>${I.tick}Your pace, your places, your hotels</span><span>${I.tick}Watch the price as you plan</span><span>${I.tick}Change your mind on the road</span></div>
   <div class="cta-row" style="justify-content:center"><button class="btn b-lime b-xl kmain" data-go="plan"><span class="km-av" aria-hidden="true">${leo({head:true,eyes:"happy",mouth:"open"})}</span><span class="km-t"><b>Plan my trip with Kotiya</b><small>2 minutes · a few simple questions</small></span>${I.chev}</button><button class="btn b-ol b-lg" data-scroll="trips">See trips ${I.down}</button></div>
-  <p class="hdt">Already in Sri Lanka? <a href="#things-to-do">Day trips from your hotel ${I.chev}</a></p>
+  <p class="hdt"><a href="#things-to-do">In Sri Lanka now? Day trips</a></p>
   <div class="stage">
    <div class="photo"><video id="hv" muted loop playsinline preload="none" poster="vid/hero-poster.jpg" aria-label="Short film: hill country, tea estates, river rafting, a jeep safari and a leopard"></video><button class="vp" data-vp aria-label="Pause video">${I.pause}</button></div>
    <div class="lcard"><div class="t">${leadTrip().name} · ${leadTrip().n} nights · for 2</div><div class="p num">${usd(price({...PK0},leadTrip().n).total)}</div><small>Car, driver-guide, hotels and tickets. Sample price.</small></div>
