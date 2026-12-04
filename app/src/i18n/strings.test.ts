@@ -12,13 +12,9 @@ import { findText } from "./find-text";
 const NOT_MOVED_YET = new Set([
   "src/app/components/Showcase.tsx",
   "src/app/components/page.tsx",
-  "src/app/my-booking/[ref]/page.tsx",
-  "src/app/my-booking/[ref]/trip/page.tsx",
-  "src/app/my-booking/page.tsx",
   "src/app/privacy/page.tsx",
   "src/app/safety/page.tsx",
   "src/app/terms/page.tsx",
-  "src/components/booking/MyBookingForms.tsx",
 ]);
 
 const files = execSync("git ls-files -co --exclude-standard 'src/**/*.tsx'", { encoding: "utf8" }).trim().split("\n").filter(Boolean);
