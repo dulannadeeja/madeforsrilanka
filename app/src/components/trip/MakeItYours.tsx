@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { useRender } from "@/i18n/useRender";
 import { depositUsd, get } from "@/lib/pricing";
 import { Stepper } from "@/components/ui/Stepper";
 import { ChipGroup } from "@/components/ui/Chip";
@@ -18,12 +19,12 @@ import { lineText, vehicleText } from "@/lib/trips/lines";
 
 export function PriceLines() {
   const formatMoney = useMoney(); // prices in the visitor's currency
-  const { price, heads, plan, t } = useTrip(), tk = useTranslations("Trip.Make");
+  const { price, heads, plan, t } = useTrip(), tk = useTranslations("Trip.Make"), r = useRender(formatMoney);
   const o = { heads, up: plan.up, level: plan.level, changed: Object.keys(plan.hs).length, kids: plan.kids.length, stayRate: get(t.settings, "driver.stay_per_night") };
   return (
     <div>
       <dl className="grid">
-        {price.lines.map((l) => { const [a, b] = lineText(l, o, formatMoney); return (
+        {price.lines.map((l) => { const [a, b] = lineText(l, o).map(r); return (
           <div key={l.key} className="flex items-start justify-between gap-3 border-b border-line py-3"><dt><span className="block">{a}</span><small className="text-small text-mute">{b}</small></dt><dd className="shrink-0 tabular-nums">{formatMoney(l.amount)}</dd></div>
         ); })}
       </dl>
@@ -44,7 +45,7 @@ function Check({ checked, onChange, disabled, children }: { checked: boolean; on
 export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
   const formatMoney = useMoney(); // prices in the visitor's currency
   const T = useTrip(), { plan: P, set, t, price, heads, rooms, nights, maxShort, changes, beachExtra, east } = T;
-  const [talk, setTalk] = useState(false);
+  const [talk, setTalk] = useState(false), r = useRender(formatMoney);
   const tr = useTranslations("Trip"), tk = useTranslations("Trip.Make"), tl = useTranslations("Levels");
   const setStyle = (s: Style) => set(s === "Solo" ? { style: s, adults: 1, kids: [], rooms: null } : s === "Couple" || s === "Honeymoon" ? { style: s, adults: Math.max(2, P.adults) } : { style: s });
   const setNd = (nd: number) => set({ nd: Math.max(-maxShort, Math.min(14, nd)) });
@@ -64,7 +65,7 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
           </label>
         ))}
         <Stepper label={tk("rooms")} unit={tk("roomUnit")} value={rooms} min={Math.ceil(P.adults / 2)} max={heads} onChange={(v) => set({ rooms: v })} />
-        <Note><Icon name="car" size={16} className="inline align-[-3px]" /> {vehicleText(heads)}. <Link href="/crew" className="tap underline">{tk("seeCars")}</Link>{P.kids.length ? <>{" "}{tk("kidsNote")}</> : ""}</Note>
+        <Note><Icon name="car" size={16} className="inline align-[-3px]" /> {r(vehicleText(heads))}. <Link href="/crew" className="tap underline">{tk("seeCars")}</Link>{P.kids.length ? <>{" "}{tk("kidsNote")}</> : ""}</Note>
       </Fld>
       <Fld>
         <ChipGroup<Style> label={tk("whoFor")} value={P.style} onChange={setStyle} options={(["Couple", "Family", "Honeymoon", "Friends", "Solo"] as const).map((v) => ({ value: v, label: tk(`styles.${v}`) }))} />

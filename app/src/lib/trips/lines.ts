@@ -1,19 +1,21 @@
-import { formatMoney, type TripLine } from "@/lib/pricing";
+import type { TripLine } from "@/lib/pricing";
+import { P, type Phrase, type Text } from "@/i18n/phrase";
 
-export const vehicleText = (h: number) => h <= 2 ? "Car with air conditioning · up to 3 guests and 2 big bags" : h <= 6 ? "Van · 6 seats and room for your bags" : "Large van · 10 seats and room for your bags";
+/** The car for this many guests, as a phrase. */
+export const vehicleText = (h: number): Phrase => P(h <= 2 ? "Quote.vehicleCar" : h <= 6 ? "Quote.vehicleVan" : "Quote.vehicleBig");
 
-/** One line of the price, in plain words (the mockup's price() labels). */
-/** `money` formats the amounts in the text (the visitor's currency on the trip page; USD on Book and in emails). */
-export function lineText(l: TripLine, o: { heads: number; up: boolean; level: string; changed: number; kids: number; stayRate: number }, money: (usd: number) => string = formatMoney): [string, string] {
+const level = (l: string): Phrase => P(`Levels.${l as "Simple" | "Boutique" | "Luxury"}`);
+
+/** One line of the price, as phrases (the mockup's price() labels). Dollar amounts are formatted when shown. */
+export function lineText(l: TripLine, o: { heads: number; up: boolean; level: string; changed: number; kids: number; stayRate: number }): [Text, Text] {
   switch (l.key) {
-    case "car": return ["Car, driver-guide and every km", o.heads <= 2 ? (o.up ? "4×4 upgrade" : o.heads === 1 ? "Car, just for you" : "Car, picked for 2") : vehicleText(o.heads)];
-    case "hotels": return ["Hotels", `${o.level}${o.changed ? ` + ${o.changed} changed` : ""} · ${l.nights} nights · ${l.rooms} room${l.rooms === 1 ? "" : "s"}`];
-    case "driverStay": return ["Driver-guide's stay", `${l.nights} nights · ${money(o.stayRate)} a night`];
-    case "tickets": return ["Tickets and site guides", o.kids ? "under 2 free · ages 2–11 half price · 12+ adult price" : "for the places marked included"];
-    case "ayurveda": return ["Ayurveda, 3 days", "partner to confirm"];
-    case "treatment": return [l.label ?? "Treatments", "partner to confirm"];
-    case "honeymoon": return ["Honeymoon surprise", "cake and room flowers"];
-    case "addOns": return ["Things to do on your days", (l.names ?? []).join(", ")];
+    case "car": return [P("Lines.car"), o.heads <= 2 ? P(o.up ? "Lines.carUp" : o.heads === 1 ? "Lines.carJust" : "Lines.carFor2") : vehicleText(o.heads)];
+    case "hotels": return [P("Lines.hotels"), P("Lines.hotelsSub", { level: level(o.level), changed: o.changed, nights: l.nights ?? 0, rooms: l.rooms ?? 0 })];
+    case "driverStay": return [P("Lines.stay"), P("Lines.staySub", { nights: l.nights ?? 0, rate: { usd: o.stayRate } })];
+    case "tickets": return [P("Lines.tickets"), P(o.kids ? "Lines.ticketsKids" : "Lines.ticketsPlain")];
+    case "ayurveda": return [P("Lines.ayurveda"), P("Lines.partner")];
+    case "treatment": return [l.label ?? P("Lines.treatments"), P("Lines.partner")];
+    case "honeymoon": return [P("Lines.honeymoon"), P("Lines.honeymoonSub")];
+    case "addOns": return [P("Lines.addOns"), (l.names ?? []).join(", ")];
   }
 }
-

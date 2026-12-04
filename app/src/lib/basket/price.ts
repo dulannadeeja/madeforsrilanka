@@ -1,4 +1,5 @@
 import "server-only";
+import type { Text } from "@/i18n/phrase";
 import { quote } from "@/lib/booking/quote";
 import { getTripDetail } from "@/lib/data/trip";
 import { getThings } from "@/lib/data/things";
@@ -9,7 +10,7 @@ import type { Basket } from "./types";
 export type PricedExtra = { id: string; name: string; image: string | null; /** it is also sold as a day trip with pickup */ dayTrip: boolean; onRoute: boolean; included: boolean; dayLabel: string | null; price: number | null };
 export type PricedDay = { id: string; name: string; image: string | null; option: string; date: string | null; ppl: number; zone: string | null; price: number; query: string };
 export type PricedBasket = {
-  trip: { slug: string; name: string; image: string | null; title: string; summary: string[]; price: number; href: string; /** the trip with its added extras, for checkout */ query: string; own: boolean; people: number } | null;
+  trip: { slug: string; name: string; image: string | null; title: Text; summary: Text[]; price: number; href: string; /** the trip with its added extras, for checkout */ query: string; own: boolean; people: number } | null;
   extras: PricedExtra[]; days: PricedDay[];
   /** trip = the round trip alone; extras = things added to its days; days = day trips. now = deposit on trip + extras, plus day trips in full. */
   sums: { trip: number; extras: number; days: number; total: number; now: number; rest: number };

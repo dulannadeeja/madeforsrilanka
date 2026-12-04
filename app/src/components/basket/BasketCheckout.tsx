@@ -2,6 +2,7 @@
 import { useActionState, useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { useRender } from "@/i18n/useRender";
 import { useBasket } from "@/lib/basket/useBasket";
 import { checkoutBasket, priceBasketAction, type CheckoutState } from "@/lib/basket/actions";
 import type { PricedBasket } from "@/lib/basket/price";
@@ -17,7 +18,7 @@ const day = (d: string) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB"
 
 /** One checkout for the whole basket (mockup cCheckout): what you pay now, the dates, you, how to pay. Priced again on the server. */
 export function BasketCheckout({ open, card, dep, minArrival, minDay }: { open: boolean; card: boolean; dep: number; minArrival: string; minDay: string }) {
-  const B = useBasket(), key = JSON.stringify(B.basket), t = useTranslations("Basket.Checkout"), tb = useTranslations("Book"), tk = useTranslations("Basket"), tr = useTranslations("Rules");
+  const B = useBasket(), key = JSON.stringify(B.basket), t = useTranslations("Basket.Checkout"), tb = useTranslations("Book"), tk = useTranslations("Basket"), tr = useTranslations("Rules"), r = useRender();
   const [P, setP] = useState<{ key: string; p: PricedBasket } | null>(null);
   useEffect(() => { let live = true; priceBasketAction(JSON.parse(key)).then((p) => { if (live) setP({ key, p }); }); return () => { live = false; }; }, [key]);
   const [state, act, busy] = useActionState<CheckoutState, FormData>(checkoutBasket, null);
@@ -47,7 +48,7 @@ export function BasketCheckout({ open, card, dep, minArrival, minDay }: { open: 
         <p className="mt-2 text-small text-mute">{t("checkout")}</p>
         <h1 className="text-[clamp(30px,4vw,46px)] font-medium leading-tight tracking-tight">{t("payNow", { money: formatMoney(s.now) })}</h1>
         <div className="mt-3 grid gap-1 rounded-[16px] bg-tint p-4 text-[15px] tabular-nums">
-          {T && <span>{T.title} · {T.summary[0]}</span>}
+          {T && <span>{r(T.title)} · {r(T.summary[0])}</span>}
           {p.extras.filter((e) => e.onRoute && e.price).map((e) => <span key={e.id}>{e.name} · {e.dayLabel} · <span className="whitespace-nowrap">{formatMoney(e.price!)}</span></span>)}
           {p.days.map((d) => <span key={d.id}>{d.name} · {t("people", { n: d.ppl })} · <span className="whitespace-nowrap">{formatMoney(d.price)}</span></span>)}
           <span>{t.rich("total", { money: formatMoney(s.total), b: (x) => <b className="font-semibold">{x}</b> })}{s.rest ? <> · {t("restOnArrival", { money: formatMoney(s.rest) })}</> : null}</span>
