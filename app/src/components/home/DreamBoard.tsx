@@ -21,7 +21,7 @@ export function DreamBoard({ dream }: { dream: Dream[] }) {
   return (
     <div className="mt-4 sm:mt-6">
       {/* mockup dreamUI: a swipe row on phones (42% cards), 4 across from 600 px */}
-      <div className="-mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-2.5 sm:overflow-visible sm:px-0">
+      <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-2.5 sm:overflow-visible sm:px-0">
         {dream.map((d) => { const on = saved.includes(d.key); return (
           <button key={d.key} type="button" aria-pressed={on} onClick={() => toggle(d.key)} className={`relative aspect-[3/4] shrink-0 basis-[42%] snap-start overflow-hidden rounded-[18px] bg-[#26261F] text-left text-white sm:basis-auto sm:rounded-[22px] ${on ? "shadow-[0_0_0_3px_var(--color-lime)]" : ""}`}>
             <Image src={`/img/${d.image}.jpg`} alt="" fill sizes="(min-width: 600px) 25vw, 42vw" className="object-cover" />

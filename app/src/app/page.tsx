@@ -70,17 +70,17 @@ export default async function Home() {
       {/* 2 Most loved trips (mockup favRow: a swipe row on phones, a grid from 600 px) */}
       <Sec id="trips" white>
         <H2 center>{t("ready.title")}</H2>
-        <p className="mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[14px] text-mute">
-          {([["car", "pickup"], ["user", "sameGuide"], ["undo", "moveDates"], ["tick", "lunch"]] as const).map(([ic, k], i) => (
-            <span key={k} className="inline-flex items-center gap-1">{i > 0 && <i className="mr-1.5 size-1 rounded-full bg-sand" aria-hidden />}<Icon name={ic} size={14} />{t(`ready.perks.${k}`)}</span>))}
-        </p>
-        <h3 className="mt-5 text-[19px] font-medium leading-tight tracking-[-0.015em] sm:text-[22px]">{t("ready.loved")}</h3>
-        <p className="mt-1 text-[14.5px] text-mute">{t("ready.lovedSub")}</p>
-        <div className="-mx-4 mt-3 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-4 pb-1.5 pt-0.5 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-3 sm:overflow-visible sm:p-0 lg:grid-cols-3 xl:grid-cols-5">
+        <ul className="mt-4 flex flex-col items-center gap-2.5 text-[15px] sm:mt-5 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-6">
+          {(["included", "sameGuide", "deposit"] as const).map((k) => (
+            <li key={k} className="inline-flex items-center gap-2"><span className="grid size-[22px] shrink-0 place-items-center rounded-full bg-lime"><Icon name="tick" size={13} className="[stroke-width:3]" /></span>{t(`ready.perks.${k}`)}</li>))}
+        </ul>
+        <h3 className="mt-10 text-[19px] font-medium leading-tight tracking-[-0.015em] sm:mt-14 sm:text-[22px]">{t("ready.loved")}</h3>
+        <p className="mt-1.5 text-[14.5px] text-mute">{t("ready.lovedSub")}</p>
+        <div className="-mx-4 mt-5 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1.5 pt-0.5 [scrollbar-width:none] sm:mx-0 sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:p-0 lg:grid-cols-3 xl:grid-cols-5">
           {loved.map((t) => <div key={t.slug} className="flex shrink-0 basis-[84%] snap-start sm:basis-auto [&>article]:w-full"><TripCard trip={t} /></div>)}
         </div>
-        <h3 className="mt-7 text-[20px] font-medium leading-tight">{t("ready.findYours")}</h3>
-        <div className="mt-4 text-center"><ButtonLink href="/trips" variant="ink" large chevron>{t("ready.seeAll")}</ButtonLink></div>
+        <h3 className="mt-12 text-[20px] font-medium leading-tight sm:mt-14">{t("ready.findYours")}</h3>
+        <div className="mt-5 text-center"><ButtonLink href="/trips" variant="ink" large chevron>{t("ready.seeAll")}</ButtonLink></div>
       </Sec>
 
       {/* 3 Who's coming */}
@@ -92,7 +92,7 @@ export default async function Home() {
         <CompareDay />
         <h3 className="mb-[18px] mt-14 text-center text-[clamp(22px,2.4vw,28px)] font-medium leading-[1.15] tracking-[-0.025em]">{t("why.stopsTitle")}</h3>
         <p className="mx-auto -mt-2 mb-[18px] max-w-[52ch] text-center text-mute">{t("why.stopsSub")}</p>
-        <div className="-mx-4 mt-3 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 pb-1.5 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-3 md:overflow-visible md:p-0">
+        <div className="-mx-4 mt-3 flex snap-x snap-mandatory scroll-px-4 gap-2 overflow-x-auto px-4 pb-1.5 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-3 md:overflow-visible md:p-0">
           {([["lunch", "kandy-main"], ["falls", "hero_tea_estate"], ["river", "beach-sunset"]] as const).map(([k, img]) => (
             <figure key={k} className="m-0 grid shrink-0 basis-[68%] snap-start content-start gap-1.5 rounded-[20px] bg-page p-1.5 md:basis-auto md:gap-2.5 md:rounded-[26px] md:p-2"><div className="relative aspect-[16/10] overflow-hidden rounded-[15px] md:aspect-[4/3] md:rounded-[20px]"><Image src={`/img/${img}.jpg`} alt="" fill sizes="(min-width: 768px) 33vw, 70vw" className="object-cover" /><span className="absolute left-2 top-2 rounded-full bg-ink/65 px-2 py-1 text-[14px] text-white md:left-2.5 md:top-2.5">{t("why.placeholder")}</span></div><figcaption className="grid gap-0.5 px-2 pb-2 pt-0.5 md:gap-1 md:px-2.5 md:pb-2.5"><b className="text-[16px] font-medium leading-tight tracking-[-0.02em] md:text-[19px]">{t(`why.stops.${k}.title`)}</b><span className="line-clamp-3 text-[14px] leading-[1.4] text-mute md:text-[15px]">{t(`why.stops.${k}.text`)}</span></figcaption></figure>
           ))}

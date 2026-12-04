@@ -43,7 +43,7 @@ export function ThingRow({ title, list, onAll, pick }: { title: React.ReactNode;
     <section className="mt-6 sm:mt-[30px]">
       <div className="flex items-baseline justify-between gap-3"><h2 className="flex items-center gap-2.5 text-[19px] font-medium leading-tight tracking-[-0.015em] sm:text-[22px]">{title}</h2>
         {onAll && <button type="button" onClick={onAll} className="inline-flex min-h-[44px] items-center text-[15px] font-medium underline underline-offset-4">{t("seeAll")}</button>}</div>
-      <div className="-mx-4 mt-3 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-4 pb-1.5 pt-0.5 [scrollbar-width:none] sm:gap-3.5">
+      <div className="-mx-4 mt-3 flex snap-x snap-mandatory scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-1.5 pt-0.5 [scrollbar-width:none] sm:gap-3.5">
         {list.map((x) => <ThingCard key={x.id} x={x} pick={pick} className="shrink-0 basis-[46%] snap-start sm:basis-[min(260px,62%)]" />)}
       </div>
     </section>

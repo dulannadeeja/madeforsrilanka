@@ -72,7 +72,7 @@ export function FromTheRoad() {
     <div>
       <h3 className="mb-1.5 mt-8 text-center text-[clamp(22px,2.4vw,28px)] font-medium leading-[1.15] tracking-[-0.025em] sm:mb-[18px] sm:mt-14">{t("title")}</h3>
       <p className="mx-auto max-w-[52ch] text-center text-[14px] text-mute sm:text-base">{t("sub")}</p>
-      <div className="-mx-4 mt-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-1.5 [scrollbar-width:none] sm:mx-0 sm:mt-[50px] sm:px-0">
+      <div className="-mx-4 mt-4 flex snap-x snap-mandatory scroll-px-4 gap-3.5 overflow-x-auto px-4 pb-1.5 [scrollbar-width:none] sm:mx-0 sm:mt-[50px] sm:px-0">
         {V.map(([id, img, k, href]) => (
           <article key={id} className="grid shrink-0 basis-[min(72%,290px)] snap-start gap-2.5 rounded-[26px] bg-card p-2">
             <Link href={href} className="relative block aspect-[9/14] overflow-hidden rounded-[20px] bg-ink" aria-label={t("see", { title: t(`clips.${id}.title`), seen: t(`clips.${id}.seen`) })}>

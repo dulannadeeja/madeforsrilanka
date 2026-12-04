@@ -233,10 +233,9 @@
     "ready": {
       "title": "Ready trips",
       "perks": {
-        "pickup": "Airport pickup",
+        "included": "Car, hotels and tickets included",
         "sameGuide": "Same driver-guide all trip",
-        "moveDates": "Move dates once, free",
-        "lunch": "Book here: free village cooking lunch"
+        "deposit": "Pay 30% now, the rest on arrival"
       },
       "loved": "Most loved",
       "lovedSub": "Five trips most first-time visitors look for. Change any of them.",
@@ -737,12 +736,10 @@
     "pick": "Our pick for a first visit",
     "length": "{nights, plural, one {# night} other {# nights}} · {days} days",
     "pickIf": "Pick this if",
-    "startsWith": "Starts with",
     "best": "Best: {months}",
     "from": "From ",
     "perPerson": " per person",
     "for2": "<money></money> for 2 · {level} hotels",
-    "noHotels": "or without hotels: from <money></money> per person",
     "see": "See this trip"
   },
   "Trip": {
