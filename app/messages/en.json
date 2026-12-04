@@ -1219,7 +1219,40 @@
     "kotiyaAlt": "Kotiya, our leopard guide",
     "ends": "Ends with your trip and every price. No sign-up.",
     "continuePlanning": "Continue planning · {num} of {of}",
-    "ready": "Your trip is ready"
+    "ready": "Your trip is ready",
+    "holiday": {
+      "h0": "About 1 week",
+      "h1": "About 10 days",
+      "h2": "About 2 weeks",
+      "h3": "About 3 weeks",
+      "h4": "4 weeks or more"
+    },
+    "feel": {
+      "wild": {
+        "name": "Wild",
+        "sub": "Leopards, elephants"
+      },
+      "calm": {
+        "name": "Calm",
+        "sub": "Tea hills, quiet sand"
+      },
+      "rom": {
+        "name": "Romantic",
+        "sub": "Sunsets for two"
+      },
+      "soc": {
+        "name": "Social",
+        "sub": "Beach nights, cooking"
+      },
+      "adv": {
+        "name": "Adventurous",
+        "sub": "4×4, waterfalls"
+      },
+      "loc": {
+        "name": "Real local",
+        "sub": "Villages, homestays"
+      }
+    }
   },
   "Things": {
     "metaTitle": "Things to do in Sri Lanka: day trips with hotel pickup · MadeForSriLanka",
@@ -1928,5 +1961,102 @@
     "honeymoon": "Honeymoon surprise",
     "honeymoonSub": "cake and room flowers",
     "addOns": "Things to do on your days"
+  },
+  "Months": {
+    "long": {
+      "jan": "January",
+      "feb": "February",
+      "mar": "March",
+      "apr": "April",
+      "may": "May",
+      "jun": "June",
+      "jul": "July",
+      "aug": "August",
+      "sep": "September",
+      "oct": "October",
+      "nov": "November",
+      "dec": "December"
+    },
+    "short": {
+      "jan": "Jan",
+      "feb": "Feb",
+      "mar": "Mar",
+      "apr": "Apr",
+      "may": "May",
+      "jun": "Jun",
+      "jul": "Jul",
+      "aug": "Aug",
+      "sep": "Sep",
+      "oct": "Oct",
+      "nov": "Nov",
+      "dec": "Dec"
+    }
+  },
+  "Fit": {
+    "great": "Great in {month}",
+    "ok": "OK in {month}",
+    "bad": "Not ideal in {month}",
+    "okNote": "Some rain is possible",
+    "badNote": "Not the best month"
+  },
+  "Drive": {
+    "time": "{h, plural, =0 {{m} min} other {{h} h{m, plural, =0 {} other { {m}}}}}"
+  },
+  "InTrip": {
+    "day": "Day {n}",
+    "days": "Day {first}–{last}",
+    "eastCoast": "The east coast",
+    "southCoast": "The south coast",
+    "seaNights": "{n, plural, one {# extra night} other {# extra nights}} by the sea",
+    "airport": "The airport",
+    "flyOn": "Short drive to the airport for your onward flight",
+    "flyHome": "Drive to the airport for your flight"
+  },
+  "Mail": {
+    "foot": "MadeForSriLanka · private Sri Lanka trips with your own driver-guide",
+    "footAsk": "Questions? Just reply to this email.",
+    "there": "there",
+    "price": "Price",
+    "total": "Total",
+    "bookingSubject": "Your booking {ref} · {title}",
+    "bookingHi": "Thank you, {name}! Your code is {ref}",
+    "titleDate": "{title} · {kind, select, trip {Arriving} day_trip {Day} other {First day}}: {date}",
+    "payCard": "Pay by card",
+    "payBank": "Pay by bank transfer",
+    "payFull": "Pay now: {due}.",
+    "payDeposit": "Pay now: {due} (deposit). The rest, {rest}, when you arrive.",
+    "cardRetry": "If your card payment did not finish, you can pay from this link.",
+    "payButton": "Pay {due} by card",
+    "payRef": "Write {ref} as the payment reference.",
+    "bankSample": "Sample bank details.",
+    "hotels": "Your hotels",
+    "hotelsText": "You book the hotels yourself. Add each one in My booking, up to 14 days before you arrive.",
+    "myBooking": "My booking",
+    "myBookingText": "Everything about your trip is on this page. Keep this email: the link opens it.",
+    "openBooking": "Open my booking",
+    "openWithCode": "You can also open it with your code {ref} and your WhatsApp number or email.",
+    "crewWhatsApp": "Your crew messages you on WhatsApp within 24 hours.",
+    "receiptSubject": "Payment received · {ref}",
+    "receiptHi": "Paid. Thank you, {name}!",
+    "receiptFor": "We received your card payment for {title}.",
+    "bookingCode": "Booking code",
+    "paidCard": "Paid by card",
+    "leftToPay": "Left to pay when you arrive",
+    "cardNumber": "Card payment number (PayHere)",
+    "restLater": "Your trip is booked. You pay the rest when you arrive.",
+    "paidFull": "Your trip is booked and paid in full.",
+    "planSubject": "Your Sri Lanka trip plan: {title}",
+    "planHi": "Your trip plan: {title}",
+    "planSample": "These are sample prices for now.",
+    "planLink": "The link opens this exact plan. Change anything you like, or share it with the people you travel with.",
+    "openPlan": "Open my plan",
+    "bookTrip": "Book this trip",
+    "planOnce": "We send this email once. No spam.",
+    "callSubject": "Call back: {name} · {phone}",
+    "callHi": "Please call {name}",
+    "callPhone": "Phone: {phone}",
+    "callBest": "Best time: {time}",
+    "callAnyTime": "any time, 7am–10pm Sri Lanka time",
+    "callRequest": "Request number {id}. Call within our hours, 7am–10pm Sri Lanka time."
   }
 }

@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { sendMail } from "./send";
 import { bookingEmail, planEmail, receiptEmail, type BookingMail } from "./templates";
+import { sayEn } from "@/i18n/say";
+
+const say = sayEn("Mail");
 
 const B: BookingMail = {
   to: "guest@example.com", name: "Anna <b>Müller</b>", ref: "MFSL-TABCDE", title: "First Love, 7 nights", summary: ["2 adults", "Boutique hotels · 1 room"],
@@ -36,7 +39,7 @@ describe("sendMail (Resend)", () => {
 
 describe("booking email", () => {
   it("bank transfer: code, price, deposit, rest, bank details (labelled sample), reference and My booking link", () => {
-    const m = bookingEmail(B);
+    const m = bookingEmail(B, say);
     expect(m.subject).toBe("Your booking MFSL-TABCDE · First Love, 7 nights");
     expect(m.key).toBe("booking-MFSL-TABCDE");
     for (const s of ["Thank you, Anna", "Arriving: Wednesday, 3 February 2027", "Total: USD 1,490", "Pay now: USD 450 (deposit). The rest, USD 1,040, when you arrive.",
@@ -45,14 +48,14 @@ describe("booking email", () => {
     expect(m.text).not.toContain("Pay USD 450 by card");
   });
   it("escapes the guest's own words in the HTML", () => {
-    const m = bookingEmail({ ...B, name: "<script>x</script>", summary: ["Wish: <img src=x>"] });
+    const m = bookingEmail({ ...B, name: "<script>x</script>", summary: ["Wish: <img src=x>"] }, say);
     expect(m.html).toContain("&lt;script&gt;");
     expect(m.html).toContain("Wish: &lt;img src=x&gt;");
     expect(m.html).not.toContain("<script>");
     expect(m.html).not.toContain("<img");
   });
   it("card: a link to pay again, no bank details; paid in full says no rest", () => {
-    const m = bookingEmail({ ...B, method: "payhere", payInFull: true, due: 120, total: 120, lines: [{ label: "Day trip", amount: 120 }], kind: "day_trip", ownHotels: false });
+    const m = bookingEmail({ ...B, method: "payhere", payInFull: true, due: 120, total: 120, lines: [{ label: "Day trip", amount: 120 }], kind: "day_trip", ownHotels: false }, say);
     expect(m.text).toContain("Pay now: USD 120.");
     expect(m.text).toContain("Pay USD 120 by card: https://x.test/pay/MFSL-TABCDE?t=sec");
     expect(m.text).toContain("Day: ");
@@ -63,12 +66,12 @@ describe("booking email", () => {
 
 describe("receipt", () => {
   it("shows what was paid and what is left, once per PayHere payment", () => {
-    const m = receiptEmail({ to: "g@x.test", name: "Anna", ref: "MFSL-TABCDE", title: "First Love, 7 nights", paid: 450, total: 1490, providerRef: "320027150501", myBooking: "https://x.test/m" });
+    const m = receiptEmail({ to: "g@x.test", name: "Anna", ref: "MFSL-TABCDE", title: "First Love, 7 nights", paid: 450, total: 1490, providerRef: "320027150501", myBooking: "https://x.test/m" }, say);
     expect(m.subject).toBe("Payment received · MFSL-TABCDE");
     expect(m.key).toBe("receipt-MFSL-TABCDE-320027150501");
     expect(m.text).toContain("Paid by card: USD 450");
     expect(m.text).toContain("Left to pay when you arrive: USD 1,040");
-    const full = receiptEmail({ to: "g@x.test", name: "Anna", ref: "MFSL-D1", title: "Day trip", paid: 120, total: 120, providerRef: "1", myBooking: "https://x.test/m" });
+    const full = receiptEmail({ to: "g@x.test", name: "Anna", ref: "MFSL-D1", title: "Day trip", paid: 120, total: 120, providerRef: "1", myBooking: "https://x.test/m" }, say);
     expect(full.text).toContain("paid in full");
     expect(full.text).not.toContain("Left to pay");
   });
@@ -76,11 +79,11 @@ describe("receipt", () => {
 
 describe("plan email", () => {
   it("has the plan, every price, both links, and says sample prices while they are samples", () => {
-    const m = planEmail({ to: "g@x.test", title: "First Love, 7 nights", summary: ["2 adults"], lines: B.lines, total: 1490, planLink: "https://x.test/trips/first-love?adults=2", bookLink: "https://x.test/book?trip=first-love&adults=2", sample: true });
+    const m = planEmail({ to: "g@x.test", title: "First Love, 7 nights", summary: ["2 adults"], lines: B.lines, total: 1490, planLink: "https://x.test/trips/first-love?adults=2", bookLink: "https://x.test/book?trip=first-love&adults=2", sample: true }, say);
     expect(m.subject).toBe("Your Sri Lanka trip plan: First Love, 7 nights");
     for (const s of ["Car and driver-guide (7 nights): USD 840", "Total: USD 1,490", "These are sample prices for now.", "Open my plan: https://x.test/trips/first-love?adults=2", "Book this trip: https://x.test/book?trip=first-love&adults=2", "once. No spam"])
       expect(m.text).toContain(s);
-    expect(planEmail({ ...{ to: "g", title: "t", summary: [], lines: [], total: 0, planLink: "l", bookLink: "b" }, sample: false }).text).not.toContain("sample");
+    expect(planEmail({ ...{ to: "g", title: "t", summary: [], lines: [], total: 0, planLink: "l", bookLink: "b" }, sample: false }, say).text).not.toContain("sample");
     expect(m.html).toContain('href="https://x.test/book?trip=first-love&amp;adults=2"');
   });
 });

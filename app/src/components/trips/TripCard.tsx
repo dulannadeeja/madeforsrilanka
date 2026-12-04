@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { TripSummary } from "@/lib/data/catalog";
 import type { HotelLevel } from "@/lib/pricing";
-import { FIT_WORD, MONTHS, type Fit } from "@/lib/seasons";
+import type { Fit } from "@/lib/seasons";
+import { useMonths } from "@/i18n/months";
 import { cx } from "@/components/ui/cx";
 import { Icon } from "@/components/ui/Icon";
 import { CompareButton } from "./Compare";
@@ -13,8 +14,9 @@ import { Money } from "@/components/ui/Money";
  * Trip card (easy-plan, Dulan 2026-12-01): photo with nights, feeling name, "N nights · N+1 days · plain line",
  * "Pick this if", month fit (or best months), price per person, one button "See this trip". Options live on the trip page.
  */
-export function TripCard({ trip, level = "Simple", month, monthFit, monthNote }: { trip: TripSummary; level?: HotelLevel; month?: number | null; monthFit?: { fit: Fit; note: string }; monthNote?: string }) {
-  const t = useTranslations("TripCard"), tl = useTranslations("Levels");
+export function TripCard({ trip, level = "Simple", month, monthFit, monthNote }: { trip: TripSummary; level?: HotelLevel; month?: number | null; monthFit?: { fit: Fit; note: string | null }; monthNote?: string }) {
+  const t = useTranslations("TripCard"), tl = useTranslations("Levels"), tf = useTranslations("Fit"), months = useMonths();
+  const fitNote = monthFit ? monthFit.note ?? tf(monthFit.fit === "bad" ? "badNote" : "okNote") : "";
   const fitColor: Record<Fit, string> = { great: "bg-lime/60", ok: "bg-[#F6E7C1]", bad: "bg-[#F3D9CF]" };
   return (
     <article className={`flex min-w-0 flex-col rounded-[26px] p-2 ${trip.isPick ? "bg-[color-mix(in_srgb,var(--color-lime)_22%,#fff)] shadow-[inset_0_0_0_2px_var(--color-lime)]" : "bg-page"}`}>
@@ -32,8 +34,8 @@ export function TripCard({ trip, level = "Simple", month, monthFit, monthNote }:
         {trip.startStops.length > 0 && <p className="text-[14px] leading-[1.4] text-mute"><span className="mr-1 text-[14px] font-semibold text-forest">{t("startsWith")}</span>{trip.startStops.join(" · ")}</p>}
         {month != null && monthFit ? (
           <p className={cx("rounded-2xl px-3 py-2 text-small", fitColor[monthFit.fit])}>
-            <b className="font-semibold">{FIT_WORD[monthFit.fit]} {MONTHS[month]}</b>
-            {monthFit.note && <span className="block">{monthFit.note}</span>}
+            <b className="font-semibold">{tf(monthFit.fit, { month: months.long(month) })}</b>
+            {fitNote && <span className="block">{fitNote}</span>}
             {monthNote && <span className="block">{monthNote}</span>}
           </p>
         ) : trip.bestMonthsText ? <p className="mt-1.5 text-[14px] font-semibold text-forest">{t("best", { months: trip.bestMonthsText })}</p> : null}

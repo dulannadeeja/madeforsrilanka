@@ -27,7 +27,7 @@ const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => <h2 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params, d = await getThings(), P = d.places[id];
   if (!P?.isPage) notFound();
-  const t = await getTranslations("Places.place");
+  const t = await getTranslations("Places.place"), tdr = await getTranslations("Drive");
   const homeId = P.parentId ?? id, home = d.places[homeId];
   // Trips: tickets included > can add it > a night here (the mockup's plTrips). `how` is the order key, then the text.
   const RANK = { inc: 0, add: 1, in: 2, here: 2 } as const;
@@ -65,7 +65,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       </>}
       {X.length > 0 && <><H2 id="do">{t("doHere")}</H2><div className="mt-3 grid grid-cols-2 gap-x-2.5 gap-y-[18px] sm:grid-cols-3 sm:gap-x-3.5 sm:gap-y-[22px] lg:grid-cols-4">{X.map((x) => <ThingCard key={x.id} x={x} />)}</div></>}
       {sib.length > 0 && <><H2 id="also">{t("alsoIn", { name: home.name })}</H2><PlaceTiles list={sib.map(d.card)} /></>}
-      {near.length > 0 && <><H2 id="near">{t("near")}</H2><PlaceTiles list={near.map((r) => d.card(r.id))} line={(p) => t("byRoad", { time: driveTime(near.find((r) => r.id === p.id)!.L!.minutes) })} /></>}
+      {near.length > 0 && <><H2 id="near">{t("near")}</H2><PlaceTiles list={near.map((r) => d.card(r.id))} line={(p) => t("byRoad", { time: driveTime(near.find((r) => r.id === p.id)!.L!.minutes, tdr) })} /></>}
       <p className="mt-8 text-small text-mute">{t("foot")}</p>
     </div>
   );

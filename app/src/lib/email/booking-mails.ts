@@ -1,5 +1,6 @@
 import "server-only";
 import { P, renderEn, type Text } from "@/i18n/phrase";
+import { sayEn } from "@/i18n/say";
 import { eq } from "drizzle-orm";
 import { headers } from "next/headers";
 import * as t from "@/db/schema";
@@ -31,7 +32,7 @@ export async function sendBookingEmail(ref: string, base: string) {
     to: x.email, name: g.name, ref: b.ref, title: r(plan.title ?? P("Quote.yourBooking")), summary: (plan.summary ?? []).map(r), lines: (b.priceLines as { label: Text; sub: Text; amount: number }[]).map((l) => ({ label: r(l.label), sub: r(l.sub), amount: l.amount })),
     total: b.totalUsd, due: b.dueNowUsd, payInFull: b.dueNowUsd >= b.totalUsd, kind: b.kind, date: b.arrivalDate, method: pay?.method ?? "bank_transfer", ownHotels: b.ownHotels,
     myBooking: `${base}/my-booking/${b.ref}?t=${x.token}`, payLink: `${base}/pay/${b.ref}?t=${x.token}`, bank,
-  }));
+  }, sayEn("Mail")));
 }
 
 /** The receipt, once a card payment is confirmed. */
@@ -42,5 +43,5 @@ export async function sendReceipt(ref: string, paymentId: number, base: string) 
   await sendMail(receiptEmail({
     to: x.email, name: x.g.name, ref: x.b.ref, title: r(plan.title ?? P("Quote.yourBookingLower")), paid: p.amountUsd, total: x.b.totalUsd,
     providerRef: p.providerRef ?? String(p.id), myBooking: `${base}/my-booking/${x.b.ref}?t=${x.token}`,
-  }));
+  }, sayEn("Mail")));
 }

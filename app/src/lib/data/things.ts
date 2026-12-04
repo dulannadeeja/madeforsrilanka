@@ -62,9 +62,9 @@ export const getThings = cache(async () => {
     leg: (a: string, b: string) => leg(a, b, L, coords) };
 });
 
-/** Trips that use an activity (tickets included first, then "you can add it"), shortest first. */
+/** Trips that use an activity, shortest first: tickets included ("inc") first, then "you can add it" ("add"). The page picks the words. */
 export function tripsWith(d: Awaited<ReturnType<typeof getThings>>, ids: string[]) {
-  return d.trips.map((tr) => { const u = d.use[tr.slug]; const how = ids.some((i) => u.included.has(i)) ? "Included" : ids.some((i) => u.adds.has(i)) ? "You can add it" : "";
-    return { trip: tr, how }; }).filter((r) => r.how).sort((a, b) => (a.how === b.how ? 0 : a.how === "Included" ? -1 : 1) || a.trip.nights - b.trip.nights);
+  return d.trips.map((tr) => { const u = d.use[tr.slug]; const how = ids.some((i) => u.included.has(i)) ? "inc" as const : ids.some((i) => u.adds.has(i)) ? "add" as const : null;
+    return { trip: tr, how }; }).filter((r): r is { trip: TripSummary; how: "inc" | "add" } => !!r.how).sort((a, b) => (a.how === b.how ? 0 : a.how === "inc" ? -1 : 1) || a.trip.nights - b.trip.nights);
 }
 export type TripUse = { trip: TripSummary; how: string };

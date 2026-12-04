@@ -24,7 +24,7 @@ const dateOf = (arrival: string, day: number) => new Date(Date.parse(arrival + "
  * Opened from My booking with the same secret link. No "Visited" ticks, place counter or driver name yet: those come with the driver app.
  */
 export default async function Page({ params, searchParams }: { params: Promise<{ ref: string }>; searchParams: Promise<{ t?: string }> }) {
-  const [{ ref }, sp, tt, tb] = await Promise.all([params, searchParams, getTranslations("MyBooking.Trip"), getTranslations("MyBooking")]);
+  const [{ ref }, sp, tt, tb, ti] = await Promise.all([params, searchParams, getTranslations("MyBooking.Trip"), getTranslations("MyBooking"), getTranslations("InTrip")]);
   const got = await bookingFor(ref, sp.t);
   const back = <Link href={sp.t ? `/my-booking/${ref}?t=${encodeURIComponent(sp.t)}` : "/my-booking"} className="inline-flex min-h-[44px] items-center gap-1 font-medium"><Icon name="back" size={18} /> {tb("title")}</Link>;
   const t = got?.b.kind === "trip" && got.b.tripSlug && got.b.arrivalDate && got.b.status !== "cancelled" ? await getTripDetail(got.b.tripSlug) : null;
@@ -34,7 +34,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       <p className="mt-2 text-lead text-mute">{got ? tt("notTrip") : tt("noLink")}</p>
     </div>);
   const { b } = got, arrival = b.arrivalDate!, query = (b.plan as { query?: string }).query ?? "";
-  const days = bookedDays(t, planFromQuery(t, query)), now = tripMoment(arrival, lkDate(), days), today = now.today;
+  const days = bookedDays(t, planFromQuery(t, query), (k, v) => ti(k, v)), now = tripMoment(arrival, lkDate(), days), today = now.today;
   return (
     <div className="mx-auto grid max-w-[880px] gap-5 px-4 pb-24 pt-4">
       <div>{back}

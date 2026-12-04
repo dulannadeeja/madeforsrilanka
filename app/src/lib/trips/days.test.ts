@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import golden from "./golden.test-data.json";
 import data from "@/db/seed/mockup-data.json";
 import { dayLength, dayPlaces, driveTime, maxShorter, shorten, stayNights, stopNumbers, tripFacts, type Day, type Leg, type LatLng } from "./days";
+import { sayEn } from "@/i18n/say";
 
 // Golden results from the mockup's own functions (website/fresh-short.html), made by loading it in a browser.
 type G = { days: [string, string, string, Day["effort"], string[], string[]][]; places: [string, string][]; stops: number[] | null; route: string[]; max: number;
@@ -48,5 +49,5 @@ describe("trip days match the mockup", () => {
 
 describe("day helpers", () => {
   it("day length", () => { expect(dayLength("Day 4–5")).toBe(2); expect(dayLength("Day 3")).toBe(1); expect(dayLength("Night 7")).toBe(0); });
-  it("drive time", () => { expect(driveTime(178)).toBe("3 h"); expect(driveTime(163)).toBe("2 h 40"); expect(driveTime(37)).toBe("40 min"); });
+  it("drive time", () => { const s = sayEn("Drive"); expect(driveTime(178, s)).toBe("3 h"); expect(driveTime(163, s)).toBe("2 h 40"); expect(driveTime(37, s)).toBe("40 min"); expect(driveTime(60, s)).toBe("1 h"); });
 });
