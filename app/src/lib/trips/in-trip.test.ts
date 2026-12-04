@@ -33,10 +33,12 @@ describe("the guest's trip, day by day", () => {
     expect(bookedDays(t, planFromQuery(t, `adults=2&adds=${id}`), say).some((x) => x.things.includes(name))).toBe(true);
     expect(bookedDays(t, planFromQuery(t, "adults=2"), say).some((x) => x.things.includes(name))).toBe(false);
   });
-  it("an included activity the guest removed is not listed (Dulan, 2026-12-04)", async () => {
-    const t = await trip("the-classic"), name = t.experiences.sigiriya.name;
+  it("an included activity the guest removed is not listed; parks and rocks cannot be removed (Dulan, 2026-12-04)", async () => {
+    const t = await trip("the-classic"), name = t.experiences.tooth.name;
     expect(bookedDays(t, planFromQuery(t, "adults=2"), say).some((x) => x.things.includes(name))).toBe(true);
-    expect(bookedDays(t, planFromQuery(t, "adults=2&drop=sigiriya"), say).some((x) => x.things.includes(name))).toBe(false);
+    expect(bookedDays(t, planFromQuery(t, "adults=2&drop=tooth"), say).some((x) => x.things.includes(name))).toBe(false);
+    expect(t.tickets.sigiriya).toBeUndefined(); // locked: the stop exists only for it
+    expect(planFromQuery(t, "adults=2&drop=sigiriya").drop).toEqual([]);
   });
 });
 

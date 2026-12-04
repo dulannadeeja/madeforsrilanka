@@ -78,6 +78,7 @@ export const experiences = pgTable("experiences", {
   ticketChildUsd: integer("ticket_child_usd"), // ages 6–11
   ticketGroupUsd: integer("ticket_group_usd"), // jeep, boat or site guide, once per group
   ticketIsSample: boolean("ticket_is_sample").notNull().default(true),
+  ticketLocked: boolean("ticket_locked").notNull().default(false), // the stop exists only for it (parks, rocks): no Remove button (Dulan, 2026-12-04)
   isSample: boolean("is_sample").notNull().default(true),
 });
 

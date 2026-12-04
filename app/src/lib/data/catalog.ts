@@ -37,11 +37,12 @@ export const getCatalog = cache(async () => {
     const o = opts.filter((y) => y.experienceId === x.id).sort((a, b) => a.position - b.position)[0];
     if (o) experiences[x.id] = { id: x.id, name: x.name, priceFor2Usd: o.priceFor2Usd, extraPersonUsd: o.extraPersonUsd };
   }
-  // Ticket cost of included activities that cost something (Dulan, 2026-12-04): these get a "Remove" button on the trip page.
+  // Ticket cost of included activities that cost something and are not locked (Dulan, 2026-12-04): these get a "Remove" button on the trip page.
+  // Locked: the stop exists only for them (parks, rocks), so removing them would leave a night with no reason.
   const tickets: Record<string, TicketPrice> = {};
   for (const x of exps) {
     const k = { id: x.id, name: x.name, adultUsd: x.ticketAdultUsd ?? 0, childUsd: x.ticketChildUsd ?? 0, groupUsd: x.ticketGroupUsd ?? 0 };
-    if (k.adultUsd + k.childUsd + k.groupUsd > 0) tickets[x.id] = k;
+    if (k.adultUsd + k.childUsd + k.groupUsd > 0 && !x.ticketLocked) tickets[x.id] = k;
   }
   const price = (tr: typeof trips[number], level: HotelLevel, own = false) =>
     priceTrip({ adults: 2, level, ownHotels: own, treatment: tr.treatmentLabel ? { label: tr.treatmentLabel, perPersonUsd: tr.treatmentPerPersonUsd ?? 0 } : null }, tr.nights, settings);
