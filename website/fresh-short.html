@@ -2729,7 +2729,7 @@ const MKT=(()=>{try{const q=new URLSearchParams(location.search).get("mkt");if(q
 const LEAD14=["uk","de","nl"].includes(MKT);
 function favList(){const fam=S.mon!==null&&S.mon>=4&&S.mon<=8?"summer-family":"family-island";const a=LEAD14?["full-island","the-classic","deep-dive",fam,"grand-island"]:["the-classic","full-island","deep-dive",fam,"grand-island"];return a.map(tBy).filter(Boolean)}
 const leadTrip=()=>tBy(LEAD14?"full-island":"the-classic");
-function favRow(){return `<div class="favs"><div class="favs-h"><h3>Most loved</h3><p>Five trips most first-time visitors look for. Change any of them.</p></div><div class="cards tcards2 tfav">${favList().map(tCard).join("")}</div></div><h3 class="favs-or">Or find yours</h3>`}
+function favRow(){return `<div class="favs"><div class="favs-h"><h3>Most loved</h3><p>Five ready trips to start from. Change any stop, day or hotel as you wish.</p></div><div class="cards tcards2 tfav">${favList().map(tCard).join("")}</div></div><h3 class="favs-or">Or find yours</h3>`}
 function tCardPpl(){return S.tg==="solo"?1:S.gp||2}
 const tCardKids=()=>S.tg==="solo"?[]:S.gkids||[];
 function tStyleFor(sl){return HM({slug:sl})?"Honeymoon":S.tg==="families"?"Family":S.tg==="friends"?"Friends":S.tg==="solo"?"Solo":"Couple"}
