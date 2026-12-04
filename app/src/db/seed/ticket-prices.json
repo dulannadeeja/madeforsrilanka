@@ -1,5 +1,5 @@
 {
-  "_note": "SAMPLE ticket prices per included activity (Dulan, 2026-12-04: 'use these prices and build the remove tick'). Claude's researched estimates, Dulan to check. USD, our cost: [adult and 12+, child 6-11, per group (jeep, boat or site guide)]. Under 6 free. Same list as migration 0009 and the mockup's TKT. _locked: the stop exists only for these (parks and rocks), so they can't be removed (Dulan, 2026-12-04).",
+  "_note": "SAMPLE ticket prices per included activity (Dulan, 2026-12-04: 'use these prices and build the remove tick'). Claude's researched estimates, Dulan to check. USD, our cost: [adult and 12+, child 6-11, per group (jeep, boat or site guide)]. Under 6 free. Same list as migrations 0009 (prices) and 0010 (_locked), and the mockup's TKT. _locked: the stop exists only for these (parks and rocks), so they can't be removed (Dulan, 2026-12-04).",
   "_locked": ["yala", "udawalawe", "minneriya", "sigiriya", "polonnaruwa"],
   "tooth": [10, 5, 10],
   "train": [6, 3, 0],

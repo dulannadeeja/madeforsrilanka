@@ -18,10 +18,10 @@ describe("ticket prices of included activities", () => {
     for (const id of locked) expect(TICKETS, id).toHaveProperty(id);
   });
   it("the migration fills the live database with the same prices", () => {
-    const sql = readFileSync(new URL("../migrations/0009_ticket_prices.sql", import.meta.url), "utf8");
+    const sql = readFileSync(new URL("../migrations/0009_ticket_prices.sql", import.meta.url), "utf8"), lockSql = readFileSync(new URL("../migrations/0010_ticket_locked.sql", import.meta.url), "utf8");
     for (const [id, [a, c, g]] of list)
       expect(sql).toContain(`SET "ticket_adult_usd" = ${a}, "ticket_child_usd" = ${c}, "ticket_group_usd" = ${g} WHERE "id" = '${id}'`);
-    expect(sql).toContain(`SET "ticket_locked" = true WHERE "id" IN (${locked.map((x) => `'${x}'`).join(", ")})`);
+    expect(lockSql).toContain(`SET "ticket_locked" = true WHERE "id" IN (${locked.map((x) => `'${x}'`).join(", ")})`);
   });
   it("the mockup uses the same prices", () => {
     const html = readFileSync(new URL("../../../../website/fresh-short.html", import.meta.url), "utf8");

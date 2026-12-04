@@ -1,5 +1,5 @@
 {
-  "id": "e53b794c-bfdf-4f14-bee0-3f92c9c24b5f",
+  "id": "6d035d08-c94d-4143-80ed-43bdd8982a4f",
   "prevId": "f69a4834-1d0d-4d2e-93a7-664e5f0cd99e",
   "version": "7",
   "dialect": "postgresql",
@@ -646,13 +646,6 @@
           "primaryKey": false,
           "notNull": true,
           "default": true
-        },
-        "ticket_locked": {
-          "name": "ticket_locked",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
         },
         "is_sample": {
           "name": "is_sample",
