@@ -62,7 +62,7 @@ Goal: admins change trips, days, things to do, tickets, hotels, guide pay and ve
 | 7.4 | **Admin editing:** prices, costs and margins (owner); trips, routes and days, places, things to do and their options, hotels, vehicles, guides, photos (staff) | An admin changes each building block and the site uses it |
 | 7.5 | **Preview, then publish:** changes wait as a draft; the admin shows how every trip price moves; Publish updates the site within a minute (pages refreshed on publish, not every 5 minutes) | A wrong price never goes live without the preview |
 | 7.6 | **Quotes hold 7 days:** a sent or crew-made plan saves its price and keeps it for 7 days; Book shows "The price changed from X to Y" otherwise | A price change does not change a 3-day-old quote |
-| 7.7 | **Bookings and payments list,** with the cost and profit saved with each booking | The owner sees the profit before depreciation per booking |
+| 7.7 | **Bookings and payments list,** with the cost and profit saved with each booking | The owner sees the profit on each booking |
 | 7.8 | **Switch on:** the owner enters real costs and margins, checks the preview, and turns the cost model on | The owner signs off |
 
 ## Rules for building
