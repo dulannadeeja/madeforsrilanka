@@ -728,8 +728,7 @@
     "compareN": "Compare {n} trips",
     "clear": "Clear",
     "title": "Compare trips",
-    "seeTrip": "See trip",
-    "swipe": "Swipe sideways on a phone."
+    "seeTrip": "See trip"
   },
   "TripCard": {
     "nights": "{n, plural, one {# night} other {# nights}}",
