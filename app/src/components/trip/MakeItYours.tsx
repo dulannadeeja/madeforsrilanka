@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRender } from "@/i18n/useRender";
-import { depositUsd, get } from "@/lib/pricing";
+import { depositUsd, driverStayRate, get } from "@/lib/pricing";
 import { Stepper } from "@/components/ui/Stepper";
 import { ChipGroup } from "@/components/ui/Chip";
 import { Button, ButtonLink } from "@/components/ui/Button";
@@ -20,7 +20,7 @@ import { lineText, vehicleText } from "@/lib/trips/lines";
 export function PriceLines() {
   const formatMoney = useMoney(); // prices in the visitor's currency
   const { price, heads, plan, t } = useTrip(), tk = useTranslations("Trip.Make"), r = useRender(formatMoney);
-  const o = { heads, up: plan.up, level: plan.level, changed: Object.keys(plan.hs).length, kids: plan.kids.length, stayRate: get(t.settings, "driver.stay_per_night") };
+  const o = { heads, up: plan.up, level: plan.level, changed: Object.keys(plan.hs).length, kids: plan.kids.length, stayRate: driverStayRate(t.settings) };
   return (
     <div>
       <dl className="grid">
@@ -73,7 +73,7 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
       </Fld>
       <Fld>
         <ChipGroup label={tr("hotels")} value={P.own ? "own" : "we"} onChange={(v) => set({ own: v === "own" })} options={[{ value: "we", label: tr("weBook") }, { value: "own", label: tr("ownBook") }]} />
-        {P.own ? <Note>{tk("ownNote", { price: formatMoney(get(t.settings, "driver.stay_per_night")) })}</Note> : <>
+        {P.own ? <Note>{tk("ownNote", { price: formatMoney(driverStayRate(t.settings)) })}</Note> : <>
           <ChipGroup label={tk("level")} value={P.level} onChange={(v) => set({ level: v, hs: {} })} options={LEVELS.map((v) => ({ value: v, label: tl(v) }))} />
           <Note>{tk(`levelNote.${P.level}`)}</Note></>}
       </Fld>

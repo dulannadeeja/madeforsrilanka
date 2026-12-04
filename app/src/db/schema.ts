@@ -78,6 +78,10 @@ export const experiences = pgTable("experiences", {
   ticketChildUsd: integer("ticket_child_usd"), // ages 6–11
   ticketGroupUsd: integer("ticket_group_usd"), // jeep, boat or site guide, once per group
   ticketIsSample: boolean("ticket_is_sample").notNull().default(true),
+  // Road km from the stop's hotel to it and back (Google Maps, looked up again within 30 days; decisions.md 2026-12-04).
+  // null = not looked up yet: estimated from the map points.
+  kmFromStay: integer("km_from_stay"),
+  kmCheckedAt: timestamp("km_checked_at", { withTimezone: true }),
   ticketLocked: boolean("ticket_locked").notNull().default(false), // the stop exists only for it (parks, rocks): no Remove button (Dulan, 2026-12-04)
   isSample: boolean("is_sample").notNull().default(true),
 });
@@ -102,6 +106,9 @@ export const experienceOptions = pgTable("experience_options", {
   detail: text("detail"),
   priceFor2Usd: integer("price_for_2_usd").notNull(),
   extraPersonUsd: integer("extra_person_usd").notNull(),
+  // Our cost (cost + margin; null = not known yet, the price above is used)
+  costFor2Usd: integer("cost_for_2_usd"),
+  costExtraPersonUsd: integer("cost_extra_person_usd"),
   isSample: boolean("is_sample").notNull().default(true),
 });
 
@@ -212,6 +219,9 @@ export const vehicles = pgTable("vehicles", {
   image: text("image"),
   dayRateUsd: integer("day_rate_usd"),
   extraKmUsd: doublePrecision("extra_km_usd"),
+  // Our cost (cost + margin, decisions.md 2026-12-04; sample until the owner's numbers): per day and per km (fuel and wear).
+  costDayUsd: doublePrecision("cost_day_usd"),
+  costPerKmUsd: doublePrecision("cost_per_km_usd"),
   line: text("line"),
   onRequest: boolean("on_request").notNull().default(false),
   isSample: boolean("is_sample").notNull().default(true),

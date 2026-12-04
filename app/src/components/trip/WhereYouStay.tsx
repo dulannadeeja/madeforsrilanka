@@ -3,7 +3,7 @@ import { useMoney } from "@/lib/pricing/useMoney";
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { get } from "@/lib/pricing";
+import { driverStayRate, get } from "@/lib/pricing";
 import { ChipGroup } from "@/components/ui/Chip";
 import { Icon } from "@/components/ui/Icon";
 import { useTrip, placeName } from "./context";
@@ -17,7 +17,7 @@ export function WhereYouStay() {
   const tr = useTranslations("Trip"), ts = useTranslations("Trip.Stay"), tl = useTranslations("Levels");
   const T = useTrip(), { plan: P, set, t, stay, rooms, nights, levelPrice, rate } = T;
   const stops = Object.keys(stay), changed = Object.keys(P.hs).length;
-  const n = Object.values(stay).reduce((a, b) => a + b, 0), stayRate = get(t.settings, "driver.stay_per_night");
+  const n = Object.values(stay).reduce((a, b) => a + b, 0), stayRate = driverStayRate(t.settings);
   const nameLink = (p: string) => t.places[p]?.isPage ? <Link href={`/places/${p}`} className="tap underline underline-offset-4">{placeName(t, p)}</Link> : placeName(t, p);
   return (
     <section id="hstay" className="scroll-mt-40">

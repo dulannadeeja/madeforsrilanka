@@ -7,8 +7,9 @@ import { roundIntoLine } from "@/lib/money";
 import { experiencePrice, type ExperiencePrice } from "./experiences";
 import { leg, toll, type LatLng, type LegTable } from "./geo";
 import { get, type PriceSettings } from "./settings";
+import { costModelOn, driverStayRate, paidKm, withMargin, type VehicleCost } from "./cost";
 
-export type Vehicle = { id: string; dayRateUsd: number; extraKmUsd: number; seats: number };
+export type Vehicle = { id: string; dayRateUsd: number; extraKmUsd: number; seats: number; cost?: VehicleCost };
 export type HireDay = { sleepAt: string; dayOut?: boolean };
 export type HirePlan = { adults: number; children: number; start: string; end: string; days: HireDay[]; addOns?: Record<number, string[]> };
 export type HireRow = { index: number; from: string; to: string; dayOut: boolean; last: boolean; km: number; minutes: number; tollUsd: number; tooLong: boolean };
@@ -22,6 +23,9 @@ export function vehicleFor(guests: number, vehicles: Vehicle[]): Vehicle {
   if (!ok.length) throw new Error(`No vehicle for ${guests} guests`);
   return ok[0];
 }
+
+/** The day rate a guest sees: the fixed one, or (cost model on) driver-guide + vehicle per day + the transport margin. */
+export const hireDayRate = (v: Vehicle, s: PriceSettings) => (costModelOn(s) && v.cost ? withMargin(get(s, "cost.guide.per_day") + v.cost.dayUsd, s, "transport") : v.dayRateUsd);
 
 export function hireRows(p: HirePlan, s: PriceSettings, legs: LegTable, coords: Record<string, LatLng>): HireRow[] {
   const rows: HireRow[] = [];
@@ -46,9 +50,18 @@ export function priceHire(p: HirePlan, s: PriceSettings, vehicles: Vehicle[], le
   const rows = hireRows(p, s, legs, coords);
   const days = rows.length;
   const km = rows.reduce((a, r) => a + r.km, 0);
-  const extraKm = Math.max(0, km - get(s, "hire.km_included_per_day") * days);
   const adds = Object.values(p.addOns ?? {}).flat().map((id) => experiences[id]).filter(Boolean);
-  const lines: { key: HireLineKey; amount: number }[] = [
+  // Cost model (decisions.md 2026-12-04; car hire uses the same engine): driver-guide + vehicle per day, every km + the safety % at the
+  // vehicle's km rate, the guide's stay; each + the transport margin. No km included. Tolls at cost.
+  const cost = costModelOn(s) ? v.cost : undefined;
+  if (costModelOn(s) && !cost) throw new Error(`No cost for vehicle ${v.id}`);
+  const extraKm = cost ? Math.round(paidKm(km, s)) : Math.max(0, km - get(s, "hire.km_included_per_day") * days);
+  const lines: { key: HireLineKey; amount: number }[] = cost ? [
+    { key: "dayRate", amount: withMargin((get(s, "cost.guide.per_day") + cost.dayUsd) * days, s, "transport") },
+    { key: "extraKm", amount: withMargin(cost.perKmUsd * paidKm(km, s), s, "transport") },
+    { key: "tolls", amount: rows.reduce((a, r) => a + r.tollUsd, 0) },
+    { key: "driverStay", amount: (days - 1) * driverStayRate(s) },
+  ] : [
     { key: "dayRate", amount: v.dayRateUsd * days },
     { key: "extraKm", amount: Math.round(extraKm * v.extraKmUsd) },
     { key: "tolls", amount: rows.reduce((a, r) => a + r.tollUsd, 0) },

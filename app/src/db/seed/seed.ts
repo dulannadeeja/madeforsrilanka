@@ -4,8 +4,9 @@
  * Safe to run again: it clears the content tables first (never guests, bookings or payments).
  */
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
+import { eq, inArray } from "drizzle-orm";
 import * as t from "../schema";
-import { PRICE_SETTINGS } from "../price-keys";
+import { COST_SETTINGS, PRICE_SETTINGS, VEHICLE_COSTS } from "../price-keys";
 import data from "./mockup-data.json";
 import xll from "./xll.json"; // approximate map pins for things to do (the mockup's XLL), samples
 import xsea from "./xsea.json"; // months each thing runs, and why not (the mockup's XSEA, XWHY)
@@ -121,6 +122,7 @@ export async function seed(db: Db) {
 
     // Prices, vehicles, driver-guides
     await tx.insert(t.priceSettings).values(PRICE_SETTINGS);
+    await tx.insert(t.priceSettings).values(COST_SETTINGS); // samples, cost model off
     await tx.insert(t.vehicles).values([
       ...Object.entries<any>(D.HV).map(([id, v]) => ({ id, name: v.n, seats: v.seats, bigBags: v.bags, image: v.img, dayRateUsd: v.rate, extraKmUsd: v.km, line: v.line })),
       ...D.CARS.filter((c: string[]) => !D.HV[c[0]]).map((c: string[]) => ({ id: c[0], name: c[1], seats: +c[2], bigBags: +c[3], image: c[4], onRequest: true })),
@@ -129,5 +131,8 @@ export async function seed(db: Db) {
       firstName: g[0], languages: g[1], yearsWithGuests: +g[2], homeArea: g[3], line: g[4] })));
     // Prices are real (owner, 2026-12-02: "sell at the sample prices"). Hotel names, photos and driver-guides stay samples.
     for (const table of [t.priceSettings, t.vehicles, t.experienceOptions]) await tx.update(table).set({ isSample: false });
+    // Cost + margin values stay samples until the owner gives real ones (decisions.md 2026-12-04).
+    await tx.update(t.priceSettings).set({ isSample: true }).where(inArray(t.priceSettings.key, COST_SETTINGS.map((c) => c.key)));
+    for (const [id, c] of Object.entries(VEHICLE_COSTS)) await tx.update(t.vehicles).set({ costDayUsd: c.dayUsd, costPerKmUsd: c.perKmUsd }).where(eq(t.vehicles.id, id));
   });
 }
