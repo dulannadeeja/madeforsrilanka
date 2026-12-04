@@ -16,9 +16,9 @@ for(const f of ['fresh-short'])for(const w of [390,1280]){
  for(const [i,slug,name,n] of HC){
   await p.goto(B+f+'.html#home');await p.waitForTimeout(300);
   const cardPrice=await p.evaluate(i=>{const t=document.querySelector('#trip-'+i);return (t.querySelector('.price small').textContent.match(/USD [\d,]+/)||[''])[0]},i);
-  await p.evaluate(i=>{document.querySelector('#trip-'+i+' .tc-b [data-go]').click()},i);await p.waitForTimeout(400);
+  await p.evaluate(i=>{document.querySelector('#trip-'+i+' h3').click()},i);await p.waitForTimeout(400);
   const r=await p.evaluate(()=>[document.querySelector('.pkhead h1').textContent,document.querySelector('.stats b').textContent,document.getElementById('tot').textContent,location.hash]);
-  ok(r[0]===name&&+r[1]===n&&r[3]==='#'+slug,`1 arrow opens ${name} (${r.join(' | ')})`);
+  ok(r[0]===name&&+r[1]===n&&r[3]==='#'+slug,`1 card tap opens ${name} (${r.join(' | ')})`);
   ok(r[2]===cardPrice,`1 ${name} card price ${cardPrice} = trip page ${r[2]}`);
  }
  await p.goto(B+f+'.html#home');await p.waitForTimeout(300);
