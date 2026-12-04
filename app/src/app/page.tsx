@@ -61,7 +61,7 @@ export default async function Home() {
           {kotiya}
           <ButtonLink href="#trips" variant="outline" large>{t("hero.seeTrips")} <Icon name="down" size={16} /></ButtonLink>
         </div>
-        <p className="mt-3"><Link href="/things-to-do" className="inline-flex min-h-[44px] items-center gap-1 font-medium">{t("hero.inSriLanka")} <Icon name="chev" size={16} /></Link></p>
+        <p className="mt-3"><Link href="/things-to-do" className="inline-flex min-h-[44px] items-center font-medium underline underline-offset-4">{t("hero.inSriLanka")}</Link></p>
         <div className="relative"><HeroVideo />
           {lead && <div className="absolute bottom-4 right-4 hidden rounded-[20px] bg-lime p-4 text-left md:block"><div className="text-small font-semibold">{t("hero.leadTrip", { name: lead.name, nights: lead.nights })}</div><div className="text-[28px] font-medium tabular-nums"><Money usd={lead.totalFor2.Simple} /></div><small className="text-small">{t("hero.leadIncludes")}</small></div>}
         </div>
