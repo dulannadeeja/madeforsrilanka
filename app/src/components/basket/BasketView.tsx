@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { useRender } from "@/i18n/useRender";
 import { useBasket } from "@/lib/basket/useBasket";
 import { basketCount } from "@/lib/basket/types";
 import { priceBasketAction } from "@/lib/basket/actions";
@@ -22,7 +23,7 @@ const link = "inline-flex min-h-[44px] items-center font-medium underline";
 
 /** The basket page (mockup cartUI): one round trip, things added to its days, day trips and saved ideas, with a summary. */
 export function BasketView({ names }: { names: Record<string, string> }) {
-  const formatMoney = useMoney(), t = useTranslations("Basket.View"); // prices in the visitor's currency
+  const formatMoney = useMoney(), t = useTranslations("Basket.View"), r = useRender(formatMoney); // prices in the visitor's currency
   const B = useBasket(), b = B.basket, key = JSON.stringify(b), n = basketCount(b);
   const saved = useSavedList(SAVED_KEY).list.filter((id) => names[id] && !B.has(id));
   const [P, setP] = useState<{ key: string; p: PricedBasket } | null>(null);
@@ -50,7 +51,7 @@ export function BasketView({ names }: { names: Record<string, string> }) {
           <H2>{t("roundTrip")}</H2>
           {p?.trip ? <div className="grid grid-cols-[88px_1fr] gap-3 sm:grid-cols-[120px_1fr_auto]">
             <span className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-tint">{p.trip.image && <Image src={`/img/${p.trip.image}.jpg`} alt="" fill sizes="120px" className="object-cover" />}</span>
-            <span className="grid content-start gap-0.5"><b className="font-semibold">{p.trip.title}</b>{p.trip.summary.slice(0, 2).map((x) => <small key={x} className="text-small text-mute">{x}</small>)}
+            <span className="grid content-start gap-0.5"><b className="font-semibold">{r(p.trip.title)}</b>{p.trip.summary.slice(0, 2).map((x, i) => <small key={i} className="text-small text-mute">{r(x)}</small>)}
               <span className="flex gap-4"><Link href={p.trip.href} className={link}>{t("change")}</Link><button type="button" onClick={() => B.setTrip(null)} className={link}>{t("remove")}</button></span></span>
             <b className="col-start-2 font-semibold tabular-nums sm:col-start-3">{formatMoney(p.trip.price)}</b>
           </div> : b.trip ? <p className="text-mute">{t("working")}</p>

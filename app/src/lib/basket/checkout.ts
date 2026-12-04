@@ -5,10 +5,9 @@ import { getThings } from "@/lib/data/things";
 import { priceBasket } from "./price";
 import { parseBasket } from "./types";
 import type { SayError } from "@/i18n/say";
+import { P } from "@/i18n/phrase";
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
-const short = (d: string) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" });
-const ppl = (n: number) => `${n} ${n === 1 ? "person" : "people"}`;
 
 /**
  * The basket checkout (decisions.md 2026-12-03, step 2): the whole basket becomes ONE booking with ONE payment due.
@@ -43,10 +42,10 @@ export async function basketBooking(raw: string, f: FormData, say: SayError): Pr
     days.push({ d, q, date: dates[d.id] });
   }
 
-  const n = days.length, dayWord = `${n} day trip${n > 1 ? "s" : ""}`;
-  const title = T ? `${T.title}${n ? ` + ${dayWord}` : ""}` : n === 1 ? days[0].d.name : dayWord;
-  const summary = [...(T?.summary ?? []), ...days.map(({ d, date }) => `${d.name} · ${short(date)} · ${ppl(d.ppl)}`), ...(n ? [`Pickup hotel: ${hotel}`] : [])];
-  const lines = [...(T?.lines ?? []), ...days.flatMap(({ q, date }) => q.lines.map((l) => ({ ...l, label: `${l.label} · ${short(date)}` })))];
+  const n = days.length;
+  const title = T ? (n ? P("Quote.basketTitle", { trip: T.title, n }) : T.title) : n === 1 ? days[0].d.name : P("Quote.dayTrips", { n });
+  const summary = [...(T?.summary ?? []), ...days.map(({ d, date }) => P("Quote.dayLine", { name: d.name, date: { date }, people: d.ppl })), ...(n ? [P("Quote.pickupHotel", { hotel })] : [])];
+  const lines = [...(T?.lines ?? []), ...days.flatMap(({ q, date }) => q.lines.map((l) => ({ ...l, label: P("Quote.withDate", { label: l.label, date: { date } }) })))];
   const total = (T?.total ?? 0) + days.reduce((a, x) => a + x.q.total, 0), dueNow = (T?.dueNow ?? 0) + days.reduce((a, x) => a + x.q.total, 0);
   // The two ways of adding up must agree; if not, something changed while the guest was paying.
   if (total !== p.sums.total || dueNow !== p.sums.now) return { error: say("priceChanged") };

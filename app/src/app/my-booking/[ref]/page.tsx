@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { getRender } from "@/i18n/say-server";
+import type { Text } from "@/i18n/phrase";
 import { asc } from "drizzle-orm";
 import * as t from "@/db/schema";
 import { getDb } from "@/lib/data/db";
@@ -30,7 +32,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       <p className="mt-2 text-lead text-mute">{tm("notOpen")}</p>
       <div className="mt-6 rounded-[24px] bg-card p-5"><OpenBookingForm /></div>
     </div>);
-  const { b, g, pays, own } = got, plan = b.plan as { title?: string; summary?: string[] }, lines = b.priceLines as { label: string; sub: string; amount: number }[];
+  const { b, g, pays, own } = got, plan = b.plan as { title?: Text; summary?: Text[] }, lines = b.priceLines as { label: Text; sub: Text; amount: number }[], r = await getRender();
   const due = pays.find((p) => p.status === "pending"), paid = pays.filter((p) => p.status === "paid").reduce((a, p) => a + p.amountUsd, 0);
   const db = await getDb(), places = await db.select().from(t.places).orderBy(asc(t.places.name));
   const name = (id: string) => places.find((p) => p.id === id)?.name ?? id;
@@ -46,10 +48,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       {sp.saved && <p role="status" className="rounded-[14px] bg-tint p-3 font-medium">{tm("saved")}</p>}
       <section className="rounded-[24px] bg-card p-5">
         <p className="text-small font-semibold text-mute">{tm("bookingLine", { ref: b.ref, status: (STATUS as readonly string[]).includes(b.status) ? tm(`status.${b.status as (typeof STATUS)[number]}`) : "" })}</p>
-        <h2 className="mt-1 text-[26px] font-medium tracking-tight">{plan.title}</h2>
+        <h2 className="mt-1 text-[26px] font-medium tracking-tight">{plan.title ? r(plan.title) : null}</h2>
         <p className="mt-1">{fmtDate(b.arrivalDate)} · {g.name}</p>
-        {plan.summary && <ul className="mt-2 grid gap-1 text-mute">{plan.summary.map((s) => <li key={s}>{s}</li>)}</ul>}
-        <dl className="mt-3">{lines.map((l) => <div key={l.label} className="flex justify-between gap-3 border-b border-line py-2"><dt>{l.label}</dt><dd className="tabular-nums">{formatMoney(l.amount)}</dd></div>)}
+        {plan.summary && <ul className="mt-2 grid gap-1 text-mute">{plan.summary.map((s, i) => <li key={i}>{r(s)}</li>)}</ul>}
+        <dl className="mt-3">{lines.map((l, i) => <div key={i} className="flex justify-between gap-3 border-b border-line py-2"><dt>{r(l.label)}</dt><dd className="tabular-nums">{formatMoney(l.amount)}</dd></div>)}
           <div className="flex justify-between gap-3 py-2 font-semibold"><dt>{tm("total")}</dt><dd className="tabular-nums">{formatMoney(b.totalUsd)}</dd></div></dl>
         {b.driverGuideWish && <p className="text-small text-mute">{tg("wish", { wish: b.driverGuideWish })}</p>}
         {b.kind === "trip" && b.arrivalDate && b.status !== "cancelled" && <Link href={`/my-booking/${b.ref}/trip?t=${encodeURIComponent(sp.t!)}`}

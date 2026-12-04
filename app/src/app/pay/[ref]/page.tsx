@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { getRender } from "@/i18n/say-server";
+import { P, type Text } from "@/i18n/phrase";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { bookingFor } from "@/lib/booking/read";
@@ -31,10 +33,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   if (process.env.VERCEL_ENV === "production" && host !== new URL(SITE_URL).host) redirect(`${SITE_URL}/pay/${ref}?t=${t}`);
   const base = `${h.get("x-forwarded-proto") ?? "https"}://${host}`;
   const back = `${base}/my-booking/${ref}?t=${t}`, orderId = `${ref}-${pay.id}`, amount = payHereAmount(pay.amountUsd), currency = "USD";
-  const [first, ...rest] = got.g.name.split(/\s+/), plan = got.b.plan as { title?: string };
+  const [first, ...rest] = got.g.name.split(/\s+/), plan = got.b.plan as { title?: Text }, r = await getRender();
   const fields = {
     merchant_id: c.merchantId, return_url: `${back}&paid=1`, cancel_url: `${back}&cancelled=1`, notify_url: `${base}/api/payhere/notify`,
-    order_id: orderId, items: `${plan.title ?? "Booking"} (${ref})`.slice(0, 100), currency, amount,
+    order_id: orderId, items: `${r(plan.title ?? P("Quote.booking"))} (${ref})`.slice(0, 100), currency, amount,
     first_name: first || got.g.name, last_name: rest.join(" ") || "-", email: got.g.email ?? "", phone: got.g.whatsapp ?? "",
     address: "Not given", city: "Not given", country: got.g.country ?? "Not given", // i18n-ignore: sent to PayHere, not shown
     hash: checkoutHash(c, orderId, amount, currency),

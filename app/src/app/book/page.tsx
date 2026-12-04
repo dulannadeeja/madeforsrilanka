@@ -10,6 +10,7 @@ import { payHereConfig } from "@/lib/booking/payhere";
 import { AskButton } from "@/components/site/AskButton";
 import { Icon } from "@/components/ui/Icon";
 import { bookingRules } from "@/lib/booking/rules";
+import { getRender } from "@/i18n/say-server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Book");
@@ -19,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /** Book (step 6 part 1): what you book, priced on the server, and the form. */
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams, search = new URLSearchParams(Object.entries(sp).flatMap(([k, v]) => (v === undefined ? [] : [[k, Array.isArray(v) ? v[0] : v]]))).toString();
-  const [Q, { settings }, t, tr] = await Promise.all([quote(search), getCatalog(), getTranslations("Book"), getTranslations("Rules")]);
+  const [Q, { settings }, t, tr] = await Promise.all([quote(search), getCatalog(), getTranslations("Book"), getTranslations("Rules")]), r = await getRender();
   if (!Q) return (
     <div className="mx-auto max-w-[640px] px-4 py-16 text-center">
       <h1 className="text-[40px] font-medium tracking-tight">{t("whatBook")}</h1>
@@ -37,10 +38,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
       <div>
         <Link href={Q.backHref} className="inline-flex min-h-[44px] items-center gap-1 font-medium"><Icon name="back" size={18} /> {t("back")}</Link>
         <p className="mt-2 text-small text-mute">{t("lastStep")}</p>
-        <h1 className="text-[clamp(30px,4vw,46px)] font-medium leading-tight tracking-tight">{Q.title}</h1>
+        <h1 className="text-[clamp(30px,4vw,46px)] font-medium leading-tight tracking-tight">{r(Q.title)}</h1>
         {/* mockup payStep: one summary box; every price line folds out */}
         <div className="mt-3 grid gap-1 rounded-[16px] bg-tint p-4 text-[15px] tabular-nums">
-          <span>{Q.summary.join(" · ")}</span>
+          <span>{Q.summary.map(r).join(" · ")}</span>
           {Q.childSeat && <span className="text-mute">{t("childSeats")}</span>}
           <span>{Q.payInFull ? t("total") : t("tripTotal")} <b className="font-semibold">{formatMoney(Q.total)}</b></span>
           {!Q.payInFull && <span>{t.rich("depositNow", { dep, money: formatMoney(Q.dueNow), b: (x) => <b className="font-semibold">{x}</b> })}</span>}
@@ -48,13 +49,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         <details className="mt-2 rounded-[16px] bg-card px-4">
           <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between font-medium [&::-webkit-details-marker]:hidden">{t("everyLine")} <Icon name="down" size={16} /></summary>
           <dl className="pb-3">
-            {Q.lines.map((l) => <div key={l.label} className="flex items-start justify-between gap-3 border-b border-line py-2.5"><dt><span className="block">{l.label}</span><small className="text-small text-mute">{l.sub}</small></dt><dd className="shrink-0 tabular-nums">{formatMoney(l.amount)}</dd></div>)}
+            {Q.lines.map((l, i) => <div key={i} className="flex items-start justify-between gap-3 border-b border-line py-2.5"><dt><span className="block">{r(l.label)}</span><small className="text-small text-mute">{r(l.sub)}</small></dt><dd className="shrink-0 tabular-nums">{formatMoney(l.amount)}</dd></div>)}
             <div className="flex justify-between gap-3 py-2.5 font-semibold"><dt>{t("total")}</dt><dd className="tabular-nums">{formatMoney(Q.total)}</dd></div>
           </dl>
         </details>
       </div>
       <section aria-label={t("yourDetails")} className="rounded-[28px] bg-card p-5 lg:sticky lg:top-24">
-        {bookingOpen() ? <BookForm q={Q.query} dateLabel={Q.dateLabel} minDate={Q.minDate} date={Q.date} dueNow={Q.dueNow} payInFull={Q.payInFull} rules={rules} card={!!payHereConfig()} />
+        {bookingOpen() ? <BookForm q={Q.query} dateLabel={r(Q.dateLabel)} minDate={Q.minDate} date={Q.date} dueNow={Q.dueNow} payInFull={Q.payInFull} rules={rules} card={!!payHereConfig()} />
           : <div className="grid gap-3"><h2 className="text-[24px] font-medium tracking-tight">{t("soonTitle")}</h2><p>{t("soonLine")}</p><AskButton>{t("soonButton")}</AskButton></div>}
       </section>
     </div>

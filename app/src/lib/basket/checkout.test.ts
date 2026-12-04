@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { sayEn } from "@/i18n/say";
+import { renderEn, type Text } from "@/i18n/phrase";
 import { eq } from "drizzle-orm";
 import * as t from "@/db/schema";
 import { getDb } from "@/lib/data/db";
@@ -27,7 +28,7 @@ describe("basket checkout: one booking, one payment (decisions.md 2026-12-03)", 
     expect(b.total).toBe(p.sums.total);
     expect(b.dueNow).toBe(p.sums.now);
     expect(b.lines.reduce((a, l) => a + l.amount, 0)).toBe(b.total);
-    expect(b.plan.summary as string[]).toContain("Pickup hotel: Sample hotel, Galle");
+    expect((b.plan.summary as Text[]).map(renderEn())).toContain("Pickup hotel: Sample hotel, Galle");
     expect((b.plan.basket as { days: { id: string; date: string }[] }).days).toEqual([expect.objectContaining({ id: x.id, date: d })]);
   }, 60_000);
 
