@@ -10,24 +10,15 @@ import { findText } from "./find-text";
  * A new .tsx file must use useTranslations / getTranslations from the start.
  */
 const NOT_MOVED_YET = new Set([
-  "src/app/basket/checkout/page.tsx",
-  "src/app/basket/page.tsx",
-  "src/app/book/page.tsx",
   "src/app/components/Showcase.tsx",
   "src/app/components/page.tsx",
   "src/app/my-booking/[ref]/page.tsx",
   "src/app/my-booking/[ref]/trip/page.tsx",
   "src/app/my-booking/page.tsx",
-  "src/app/pay/[ref]/page.tsx",
   "src/app/privacy/page.tsx",
   "src/app/safety/page.tsx",
   "src/app/terms/page.tsx",
-  "src/components/basket/BasketCheckout.tsx",
-  "src/components/basket/BasketView.tsx",
-  "src/components/booking/BookForm.tsx",
-  "src/components/booking/ChargedInUsd.tsx",
   "src/components/booking/MyBookingForms.tsx",
-  "src/components/booking/SendPlan.tsx",
 ]);
 
 const files = execSync("git ls-files -co --exclude-standard 'src/**/*.tsx'", { encoding: "utf8" }).trim().split("\n").filter(Boolean);

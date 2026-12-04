@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { lkDate } from "@/lib/booking/quote";
 import { bookingOpen } from "@/lib/booking/open";
 import { payHereConfig } from "@/lib/booking/payhere";
@@ -6,7 +7,10 @@ import { getCatalog } from "@/lib/data/catalog";
 import { get } from "@/lib/pricing";
 import { BasketCheckout } from "@/components/basket/BasketCheckout";
 
-export const metadata: Metadata = { title: "Checkout · MadeForSriLanka", robots: { index: false } };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Basket.Checkout");
+  return { title: t("metaTitle"), robots: { index: false } };
+}
 export const dynamic = "force-dynamic";
 
 /** Basket checkout (decisions.md 2026-12-03, step 2 of 3; mockup cCheckout): the whole basket as one booking and one payment. */
