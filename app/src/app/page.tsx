@@ -55,8 +55,8 @@ export default async function Home() {
       {/* 1 Hero */}
       <section className="mx-auto max-w-[1280px] px-4 pt-2 text-center">
         <h1 className="mx-auto max-w-[15ch] text-[clamp(42px,5.6vw,80px)] font-medium leading-[.95] tracking-[-0.04em]">{t("hero.title")}</h1>
-        <p className="mx-auto mt-4 max-w-[52ch] text-lead text-mute">{t("hero.lead")}</p>
-        <ul className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1.5">{(["pace", "price", "road"] as const).map((c) => <li key={c} className="flex items-center gap-1.5"><Icon name="tick" />{t(`hero.ticks.${c}`)}</li>)}</ul>
+        <p className="mx-auto mt-4 max-w-[52ch] text-lead text-mute">{t.rich("hero.lead", { nw: (c) => <span className="whitespace-nowrap">{c}</span> })}</p>
+        <ul className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1.5">{(["pace", "price", "road"] as const).map((c) => <li key={c} className="flex items-start gap-1.5 text-left"><Icon name="tick" className="mt-[0.2em] shrink-0" />{t(`hero.ticks.${c}`)}</li>)}</ul>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           {kotiya}
           <ButtonLink href="#trips" variant="outline" large>{t("hero.seeTrips")} <Icon name="down" size={16} /></ButtonLink>
