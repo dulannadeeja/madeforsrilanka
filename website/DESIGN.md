@@ -5,6 +5,7 @@ Not chosen: Spice (index.html), Luxe (luxe.html), Collage (collage.html). Kept o
 
 ## Latest changes (2026-11-30 to 2026-12-01; these replace older lines below where they differ)
 - **Sizes (easy for 30–65; Dulan, 2026-12-01):** reading text 16 px, no text under 14 px (except the map's © credit), every button and link at least 44 px tall. Trip cards are compact on phones (photo 170 px, no "Starts with" line).
+- **Compare trips on phones (Dulan, 2026-12-04):** each row shows its label on its own line, then one column per trip, so 2 or 3 trips fit without sideways scrolling. The compare bar's lime button may wrap to two lines; it and "Clear" always stay inside the dark bar.
 - **Main button:** "Plan my trip with Kotiya · 2 minutes · a few simple questions" (Kotiya head in a white circle on the lime pill). The same Kotiya box sits at the top of All trips.
 - **Help button:** the floating button is a "Talk to us" pill (Kotiya head + text). It opens a sheet: WhatsApp us · Call me back · Email us · Phone (number from the owner). A "Prefer to talk?" strip sits above every footer.
 - **Trip cards:** feeling name, "N nights · N+1 days · plain line", "Pick this if", month fit, price per person, one lime button "See this trip". No option chips on cards.

@@ -44,23 +44,23 @@ export function CompareBar() {
   ];
   return (
     <>
-      {!open && <div className="fixed bottom-[86px] left-1/2 z-[60] flex max-w-[calc(100%-24px)] -translate-x-1/2 items-center gap-2.5 rounded-full bg-ink py-1.5 pl-3 pr-2 text-white shadow-[0_10px_30px_rgba(0,0,0,.25)] sm:bottom-4 sm:py-2 sm:pl-4 sm:pr-2.5">
+      {!open && <div className="fixed bottom-[86px] left-1/2 z-[60] flex w-max max-w-[calc(100%-24px)] -translate-x-1/2 items-center gap-1.5 sm:gap-2.5 rounded-full bg-ink py-1.5 pl-3 pr-2 text-white shadow-[0_10px_30px_rgba(0,0,0,.25)] sm:bottom-4 sm:py-2 sm:pl-4 sm:pr-2.5">
         <span className="hidden truncate sm:block">{list.map((x) => x.name).join(" · ")}</span>
-        <button type="button" disabled={list.length < 2} onClick={() => setOpen(true)} className="min-h-[44px] shrink-0 rounded-full bg-lime px-4 font-medium text-ink disabled:opacity-70">{list.length < 2 ? t("pickOne") : t("compareN", { n: list.length })}</button>
+        <button type="button" disabled={list.length < 2} onClick={() => setOpen(true)} className="min-h-[44px] min-w-0 rounded-full bg-lime px-4 py-1.5 text-center font-medium leading-tight text-ink disabled:opacity-70">{list.length < 2 ? t("pickOne") : t("compareN", { n: list.length })}</button>
         <button type="button" onClick={() => { picks = []; note = false; emit(); }} className="min-h-[44px] shrink-0 px-2 font-medium underline">{t("clear")}</button>
       </div>}
       {note && <span className="sr-only" role="status">{t("max")}</span>}
       <Sheet open={open} onClose={() => setOpen(false)} title={t("title")}>
-        <div className="-mx-5 overflow-x-auto px-5">
-          <table className="min-w-[520px] border-collapse text-left text-[15px]">
-            <thead><tr><th className="w-[120px]" />{list.map((x) => <th key={x.slug} className="px-2 pb-2 align-bottom text-[17px] font-medium">{x.name}</th>)}</tr></thead>
-            <tbody>
-              {rows.map(([k, f]) => <tr key={k} className="border-t border-line"><th className="py-2.5 pr-2 align-top text-[14px] font-medium text-mute">{k}</th>{list.map((x) => <td key={x.slug} className="px-2 py-2.5 align-top tabular-nums">{f(x)}</td>)}</tr>)}
-              <tr><th />{list.map((x) => <td key={x.slug} className="px-2 pt-2"><ButtonLink href={`/trips/${x.slug}`} variant="outline">{t("seeTrip")}</ButtonLink></td>)}</tr>
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-3 text-[14px] text-mute">{t("swipe")}</p>
+        {/* Each row: the label on its own line, then one column per trip, so 2 or 3 trips fit a phone without sideways scrolling (Dulan, 2026-12-04) */}
+        <table className="w-full table-fixed border-collapse text-left text-[15px] [overflow-wrap:anywhere]">
+          <thead><tr>{list.map((x) => <th key={x.slug} className="px-1.5 pb-2 align-bottom text-[17px] font-medium leading-tight first:pl-0">{x.name}</th>)}</tr></thead>
+          {rows.map(([k, f]) => (
+            <tbody key={k} className="border-t border-line">
+              <tr><th colSpan={list.length} className="pt-2.5 text-[14px] font-medium text-mute">{k}</th></tr>
+              <tr>{list.map((x) => <td key={x.slug} className="px-1.5 pb-2.5 pt-0.5 align-top tabular-nums first:pl-0">{f(x)}</td>)}</tr>
+            </tbody>))}
+          <tbody><tr>{list.map((x) => <td key={x.slug} className="px-1.5 pt-2 first:pl-0"><ButtonLink href={`/trips/${x.slug}`} variant="outline">{t("seeTrip")}</ButtonLink></td>)}</tr></tbody>
+        </table>
       </Sheet>
     </>
   );
