@@ -6,6 +6,7 @@ import { basketBooking } from "./checkout";
 import { bookingOpen } from "@/lib/booking/open";
 import { clean, nextPage, readGuest, saveBooking } from "@/lib/booking/guest";
 import { baseUrl, sendBookingEmail } from "@/lib/email/booking-mails";
+import { sayErrors } from "@/i18n/say-server";
 
 /** Price the visitor's basket. The input comes from the browser, so it is checked again here. */
 export async function priceBasketAction(raw: unknown): Promise<PricedBasket> {
@@ -19,10 +20,11 @@ export type CheckoutState = { error?: string; field?: string; go?: string } | nu
  * so the browser can empty the basket first, only once the booking is saved.
  */
 export async function checkoutBasket(_: CheckoutState, f: FormData): Promise<CheckoutState> {
-  if (!bookingOpen()) return { error: "Online booking opens soon. Please talk to us on WhatsApp to book." };
-  const r = await basketBooking(clean(f.get("basket"), 8000), f);
+  const say = await sayErrors();
+  if (!bookingOpen()) return { error: say("bookingSoon") };
+  const r = await basketBooking(clean(f.get("basket"), 8000), f, say);
   if ("error" in r) return r;
-  const g = readGuest(f);
+  const g = readGuest(f, say);
   if ("error" in g) return g;
   const { ref, token } = await saveBooking(g, r.booking);
   const base = await baseUrl();

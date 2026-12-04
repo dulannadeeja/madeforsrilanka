@@ -17,7 +17,7 @@ const day = (d: string) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB"
 
 /** One checkout for the whole basket (mockup cCheckout): what you pay now, the dates, you, how to pay. Priced again on the server. */
 export function BasketCheckout({ open, card, dep, minArrival, minDay }: { open: boolean; card: boolean; dep: number; minArrival: string; minDay: string }) {
-  const B = useBasket(), key = JSON.stringify(B.basket), t = useTranslations("Basket.Checkout"), tb = useTranslations("Book"), tk = useTranslations("Basket");
+  const B = useBasket(), key = JSON.stringify(B.basket), t = useTranslations("Basket.Checkout"), tb = useTranslations("Book"), tk = useTranslations("Basket"), tr = useTranslations("Rules");
   const [P, setP] = useState<{ key: string; p: PricedBasket } | null>(null);
   useEffect(() => { let live = true; priceBasketAction(JSON.parse(key)).then((p) => { if (live) setP({ key, p }); }); return () => { live = false; }; }, [key]);
   const [state, act, busy] = useActionState<CheckoutState, FormData>(checkoutBasket, null);
@@ -37,9 +37,9 @@ export function BasketCheckout({ open, card, dep, minArrival, minDay }: { open: 
       <p className="text-mute">{t("nothingLine")}</p>
       <div className="flex flex-wrap gap-2"><ButtonLink href="/trips">{tk("View.seeTrips")}</ButtonLink><ButtonLink href="/things-to-do" variant="outline">{tk("View.things")}</ButtonLink></div>
     </div>);
-  const payInFull = s.rest === 0;
-  const rules = T ? [...bookingRules({ payInFull: false, trip: true, own: T.own, dep }), ...(p.days.length ? [t("daysRule")] : [])]
-    : bookingRules({ payInFull: true, trip: false, own: false, dep });
+  const payInFull = s.rest === 0, say = (k: Parameters<typeof tr>[0], v?: Record<string, string | number>) => tr(k, v);
+  const rules = T ? [...bookingRules({ payInFull: false, trip: true, own: T.own, dep }, say), ...(p.days.length ? [t("daysRule")] : [])]
+    : bookingRules({ payInFull: true, trip: false, own: false, dep }, say);
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_440px] lg:items-start">

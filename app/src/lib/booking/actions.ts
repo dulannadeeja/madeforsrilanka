@@ -11,17 +11,19 @@ import { bookingFor } from "./read";
 import { bookingOpen } from "./open";
 import { clean, digits, nextPage, readGuest, saveBooking } from "./guest";
 import { baseUrl, sendBookingEmail } from "@/lib/email/booking-mails";
+import { sayErrors } from "@/i18n/say-server";
 
 export type FormState = { error?: string; field?: string } | null;
 
 /** Book: price again on the server, check the form, save the guest, the booking and the payment due, then open My booking. */
 export async function createBooking(_: FormState, f: FormData): Promise<FormState> {
-  if (!bookingOpen()) return { error: "Online booking opens soon. Please talk to us on WhatsApp to book." };
+  const say = await sayErrors();
+  if (!bookingOpen()) return { error: say("bookingSoon") };
   const Q = await quote(clean(f.get("q"), 2000));
-  if (!Q) return { error: "This trip could not be found. Please go back and try again." };
+  if (!Q) return { error: say("tripNotFound") };
   const date = clean(f.get("date"), 10);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < Q.minDate) return { error: Q.kind === "trip" ? "Please pick an arrival date at least 14 days from today." : "Please pick a date from tomorrow on.", field: "date" };
-  const g = readGuest(f);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < Q.minDate) return { error: Q.kind === "trip" ? say("arrival14") : say("fromTomorrow"), field: "date" };
+  const g = readGuest(f, say);
   if ("error" in g) return g;
   const { ref, token } = await saveBooking(g, { kind: Q.kind, tripSlug: Q.tripSlug, arrivalDate: date, plan: { query: Q.query, summary: Q.summary, title: Q.title },
     lines: Q.lines, total: Q.total, dueNow: Q.dueNow, own: Q.own, ownStays: Q.ownStays });
@@ -33,7 +35,7 @@ export async function createBooking(_: FormState, f: FormData): Promise<FormStat
 /** "Open my booking": the code plus the WhatsApp number or email used to book. The same answer for every miss, so codes can't be guessed one by one. */
 export async function openBooking(_: FormState, f: FormData): Promise<FormState> {
   const ref = clean(f.get("ref"), 20).toUpperCase().replace(/\s/g, ""), who = clean(f.get("contact"), 200).toLowerCase();
-  const miss = { error: "We couldn't find that booking. Check the code and the WhatsApp number or email you booked with." };
+  const miss = { error: (await sayErrors())("bookingMiss") };
   if (!ref || !who) return miss;
   const db = await getDb(), [b] = await db.select().from(t.bookings).where(eq(t.bookings.ref, ref));
   if (!b?.accessToken) return miss;
@@ -46,7 +48,7 @@ export async function openBooking(_: FormState, f: FormData): Promise<FormState>
 /** My booking → "Your hotels": the guest adds each hotel; we check the distance from the stop (own-hotels rule). */
 export async function saveOwnHotels(_: FormState, f: FormData): Promise<FormState> {
   const ref = clean(f.get("ref"), 20), token = clean(f.get("t"), 60), got = await bookingFor(ref, token);
-  if (!got) return { error: "Please open your booking again from its link." };
+  if (!got) return { error: (await sayErrors())("openAgain") };
   const db = await getDb(), { settings } = await getCatalog();
   const places = await db.select().from(t.places);
   const coords: Record<string, LatLng> = Object.fromEntries(places.filter((p) => p.lat != null && p.lng != null).map((p) => [p.id, [p.lat!, p.lng!] as LatLng]));
