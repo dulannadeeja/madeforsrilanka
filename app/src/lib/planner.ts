@@ -26,8 +26,8 @@ export const OLD_FEEL: Record<string, Feel> = { calm: "tea", rom: "beach", soc: 
 const ALL_FEELS = new Set<string>(FEELS.map(([f]) => f));
 /** Any feeling key → a current one, or undefined. */
 export const toFeel = (k: string): Feel | undefined => (ALL_FEELS.has(k) ? (k as Feel) : OLD_FEEL[k]);
-/** Feelings → the tags on things to do. */
-const FEEL_TAGS: Record<Feel, string[]> = { wild: ["wild"], beach: ["beach"], hist: ["hist"], tea: ["calm"], adv: ["adv"], loc: ["loc"] };
+/** Tiles → the tags on things to do (also the Things to do filter). */
+export const FEEL_TAGS: Record<Feel, string[]> = { wild: ["wild"], beach: ["beach"], hist: ["hist"], tea: ["calm"], adv: ["adv"], loc: ["loc"] };
 export const MAIN_STEPS: Step[] = ["who", "mon", "len", "feel", "do", "level"];
 
 export function steps(a: Answers): Step[] {

@@ -2277,7 +2277,8 @@ const EXP=[
  {id:"homestay",n:"A night in a village homestay",pl:"Elpitiya",rg:"south",t:"1 night",p:90,mo:"All year",e:"Easy",k:1,o:1,f:["loc","calm"],img:"hero_tea_estate"},
  {id:"falls",n:"Hidden waterfalls by 4×4",pl:"Around Elpitiya",rg:"south",t:"7 h",p:160,mo:"All year",e:"Moderate",k:1,o:0,f:["adv"],img:"suv",day:1},
  {id:"rafting",n:"White-water rafting",pl:"Kitulgala",rg:"west",t:"3 h",p:90,mo:"May–Dec",e:"Hard",k:0,o:0,f:["adv"],img:"hero_coast"}];
-const EXF=[["all","All"],["wild","Wild"],["calm","Calm"],["rom","Romantic"],["adv","Adventure"],["beach","Beach"],["hist","History"],["loc","Local"]];
+/* Things to do filter: the planner's 6 "what calls you" tiles (Dulan, 2026-12-04); each tile matches the things' tags through KFT */
+const EXF=[["all","All"],["wild","Wildlife"],["beach","Beaches"],["hist","Temples and kings"],["tea","Tea hills"],["adv","Adventure"],["loc","Local life"]];
 S.tf=S.tf||"all";S.tk=S.tk||0;S.te=S.te||0;S.want=S.want||[];
 const expBy=id=>EXP.find(x=>x.id===id);
 function expList(){return EXP.filter(x=>(S.tf==="all"||x.f.includes(S.tf))&&(!S.tk||x.k)&&(!S.te||x.e==="Easy"))}
@@ -2365,7 +2366,7 @@ const XREG={south:{n:"South coast",x:120,y:322},kandy:{n:"Kandy",x:138,y:170},hi
 const XNEAR={south:["south","yala"],kandy:["kandy","hills","cultural"],hills:["hills","kandy","yala"],cultural:["cultural","kandy"]};
 const XPOS={yala:[212,276],minneriya:[160,96],udawalawe:[180,288],whales:[136,336],snorkel:[104,318],tube:[118,300],sigiriya:[146,104],dambulla:[138,120],tooth:[138,170],polonnaruwa:[180,96],galle:[100,326],train:[160,196],adams:[184,226],tea:[166,214],cook:[114,306],homestay:[122,296],falls:[128,292],rafting:[110,214]};
 S.xr=S.xr||"south";S.xf=S.xf||{feel:"all",kids:0,easy:0,max:0,day:0};S.heart=S.heart||[];S.xmap=S.xmap||0;
-function xFilt(){const F=S.xf;return EXP.filter(x=>(F.feel==="all"||x.f.includes(F.feel))&&(!F.kids||x.k)&&(!F.easy||x.e==="Easy")&&(!F.max||x.p<=F.max)&&(!F.day||x.day))}
+function xFilt(){const F=S.xf;return EXP.filter(x=>(F.feel==="all"||(KFT[F.feel]||[]).some(t=>x.f.includes(t)))&&(!F.kids||x.k)&&(!F.easy||x.e==="Easy")&&(!F.max||x.p<=F.max)&&(!F.day||x.day))}
 function xBadge(x,pick){return pick?"Kotiya's pick":x.e==="Easy"&&x.o?"Easy":x.k?"Kids OK":""}
 function xCard(x,pick){const h=S.heart.includes(x.id),b=xBadge(x,pick);
  return `<article class="yc"><a class="yc-a" href="#do/${x.id}"><span class="yc-i"><img src="img/${x.img}.jpg" alt="" loading="lazy" decoding="async">${b?`<span class="yc-b ${pick?"k":""}">${b}</span>`:""}</span>
@@ -2396,7 +2397,7 @@ function thingsUI(){L=xFilt(),F=S.xf,act=[];
   ${S.xmap?`<div class="ya-map ymapbox"><div class="ymap-el" id="xmapel2"></div></div>`:`<div class="ya-g">${L.map(x=>xCard(x)).join("")||'<p class="xempty">Nothing matches. Try fewer filters.</p>'}</div>`}</div>`}
 function xSheet(){const F=S.xf;
  sheet(`<h3>Filters</h3>
-  <div class="fld"><span class="lb">Feeling</span><div class="opts">${EXF.map(c=>`<button class="opt" data-xff="${c[0]}" aria-pressed="${F.feel===c[0]}">${c[1]}</button>`).join("")}</div></div>
+  <div class="fld"><span class="lb">What calls you</span><div class="opts">${EXF.map(c=>`<button class="opt" data-xff="${c[0]}" aria-pressed="${F.feel===c[0]}">${c[1]}</button>`).join("")}</div></div>
   <div class="fld"><span class="lb">Who and how</span><div class="opts"><button class="opt" data-xft="kids" aria-pressed="${!!F.kids}">Kids OK</button><button class="opt" data-xft="easy" aria-pressed="${!!F.easy}">Easy only</button><button class="opt" data-xft="day" aria-pressed="${!!F.day}">Day trips with pickup</button></div></div>
   <div class="fld"><span class="lb">Price for 1–2</span><div class="opts">${[[0,"Any"],[50,"Up to USD 50"],[100,"Up to USD 100"],[160,"Up to USD 160"]].map(p=>`<button class="opt" data-xfp="${p[0]}" aria-pressed="${F.max===p[0]}">${p[1]}</button>`).join("")}</div></div>
   <button class="btn b-lime b-lg" style="width:100%" data-xshow>Show ${xFilt().length} things</button>

@@ -1,38 +1,4 @@
 {
-  "feelings": [
-    [
-      "all",
-      "All"
-    ],
-    [
-      "wild",
-      "Wild"
-    ],
-    [
-      "calm",
-      "Calm"
-    ],
-    [
-      "rom",
-      "Romantic"
-    ],
-    [
-      "adv",
-      "Adventure"
-    ],
-    [
-      "beach",
-      "Beach"
-    ],
-    [
-      "hist",
-      "History"
-    ],
-    [
-      "loc",
-      "Local"
-    ]
-  ],
   "placesToVisit": [
     "sigiriya-rock",
     "tooth",
