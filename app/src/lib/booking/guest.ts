@@ -6,6 +6,7 @@ import { getDb } from "@/lib/data/db";
 import { payHereConfig } from "./payhere";
 import { TERMS_VERSION } from "./terms";
 import type { QuoteLine } from "./quote";
+import type { SayError } from "@/i18n/say";
 
 const CODE = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O, 1/I: easy to read out on the phone
 const newRef = (kind: string) => `MFSL-${kind === "trip" ? "T" : kind === "day_trip" ? "D" : "H"}${Array.from(randomBytes(5), (b) => CODE[b % CODE.length]).join("")}`;
@@ -15,15 +16,15 @@ export const clean = (v: FormDataEntryValue | null, max = 200) => String(v ?? ""
 export type Guest = { name: string; wa: string; email: string; method: "payhere" | "bank_transfer"; country: string; wish: string | null };
 
 /** The "You", "How to pay" and "Booking rules" parts of a booking form, checked. The same for Book and the basket checkout. */
-export function readGuest(f: FormData): Guest | { error: string; field: string } {
+export function readGuest(f: FormData, say: SayError): Guest | { error: string; field: string } {
   const name = clean(f.get("name"), 120), wa = clean(f.get("whatsapp"), 40), email = clean(f.get("email"), 200).toLowerCase();
   const method = f.get("method") === "payhere" ? "payhere" : "bank_transfer", country = clean(f.get("country"), 60);
-  if (name.length < 2) return { error: "Please write your name.", field: "name" };
-  if (digits(wa).length < 7 || !/^\+?[\d\s()-]+$/.test(wa)) return { error: "Please check your WhatsApp number. Start with your country code, like +44.", field: "whatsapp" };
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: "Please check your email address.", field: "email" };
-  if (f.get("agree") !== "on") return { error: "Please tick that you agree to the booking rules.", field: "agree" };
-  if (method === "payhere" && !payHereConfig()) return { error: "Card payment opens soon. Please choose bank transfer for now.", field: "method" };
-  if (method === "payhere" && country.length < 2) return { error: "Please write the country you live in (the card page needs it).", field: "country" };
+  if (name.length < 2) return { error: say("name"), field: "name" };
+  if (digits(wa).length < 7 || !/^\+?[\d\s()-]+$/.test(wa)) return { error: say("whatsapp"), field: "whatsapp" };
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: say("email"), field: "email" };
+  if (f.get("agree") !== "on") return { error: say("agree"), field: "agree" };
+  if (method === "payhere" && !payHereConfig()) return { error: say("cardSoon"), field: "method" };
+  if (method === "payhere" && country.length < 2) return { error: say("country"), field: "country" };
   return { name, wa, email, method, country, wish: clean(f.get("wish"), 60) || null };
 }
 

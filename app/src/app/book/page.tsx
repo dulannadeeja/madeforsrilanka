@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /** Book (step 6 part 1): what you book, priced on the server, and the form. */
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams, search = new URLSearchParams(Object.entries(sp).flatMap(([k, v]) => (v === undefined ? [] : [[k, Array.isArray(v) ? v[0] : v]]))).toString();
-  const [Q, { settings }, t] = await Promise.all([quote(search), getCatalog(), getTranslations("Book")]);
+  const [Q, { settings }, t, tr] = await Promise.all([quote(search), getCatalog(), getTranslations("Book"), getTranslations("Rules")]);
   if (!Q) return (
     <div className="mx-auto max-w-[640px] px-4 py-16 text-center">
       <h1 className="text-[40px] font-medium tracking-tight">{t("whatBook")}</h1>
@@ -31,7 +31,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
       </div>
     </div>);
   const dep = get(settings, "booking.deposit_percent");
-  const rules = bookingRules({ payInFull: Q.payInFull, trip: Q.kind === "trip", own: Q.own, dep });
+  const rules = bookingRules({ payInFull: Q.payInFull, trip: Q.kind === "trip", own: Q.own, dep }, (k, v) => tr(k, v));
   return (
     <div className="mx-auto grid max-w-[1080px] grid-cols-[minmax(0,1fr)] gap-6 px-4 pb-24 pt-4 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start">
       <div>
