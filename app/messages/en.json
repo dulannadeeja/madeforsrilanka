@@ -461,6 +461,7 @@
     "step2": "What calls you?",
     "step2Hint": "Pick 1 or 2. Or skip.",
     "empty": "Tap your group. I'll show you a trip that fits.",
+    "sayTile": "{tile}? Lovely. Here's the trip I'd start with.",
     "pick": "Kotiya's pick",
     "trip": "{name} · {nights} nights",
     "from": "from {price} for 2",

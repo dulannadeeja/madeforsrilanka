@@ -47,7 +47,8 @@ export default async function Home() {
   const loved = (groups.find((g) => g.isMostLoved)?.tripSlugs ?? []).map((s) => by[s]).filter(Boolean);
   const lead = by["the-classic"];
   const kotiya = <KotiyaButton title={t("kotiya.title")} sub={t("kotiya.sub")} />;
-  const picks = Object.fromEntries(homeData.who.map((w) => [w.trip, by[w.trip] && { name: by[w.trip].name, nights: by[w.trip].nights, totalFor2: by[w.trip].totalFor2.Simple }]).filter(([, v]) => v));
+  const pickSlugs = [...new Set(homeData.who.flatMap((w) => [w.trip, ...Object.values(w.byFeel as Partial<Record<string, string>>).filter((s): s is string => !!s)]))];
+  const picks = Object.fromEntries(pickSlugs.map((s) => [s, by[s] && { name: by[s].name, nights: by[s].nights, totalFor2: by[s].totalFor2.Simple }]).filter(([, v]) => v));
 
   return (
     <main>

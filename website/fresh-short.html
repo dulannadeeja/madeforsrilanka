@@ -2236,11 +2236,13 @@ const DREAM=[
  ["soc","Nights out","Beach parties, safe rides","beach-sunset","soc",{eyes:"wide",mouth:"open",prop:"phones"},["Dance at a beach party","Unawatuna"]]];
 /* Plan your kind of trip (Dulan, 2026-12-04): replaces Who's coming + the dream board. Step 1 group, step 2 one or two feelings, then Kotiya's pick */
 S.kw=S.kw||"";S.kf=S.kf||[];
-function kindUI(){const w=WHO.find(x=>x.k===S.kw),T=w&&TRIPS[w.trip],D=VIBES;
+/* Kotiya's pick: the group's trip, or the trip for the first tile tapped (Dulan, 2026-12-04; families keep their trip) */
+const KPICK={"friends":{"wild":"wildlife-whales","beach":"surf-chill","hist":"culture-calm","tea":"tea-hills-trains","adv":"surf-chill"},"couples":{"wild":"wildlife-whales","beach":"beach-romance","hist":"culture-calm","tea":"tea-hills-trains","adv":"surf-chill"},"families":{},"slow":{"wild":"wildlife-birds","beach":"ayurveda-retreat","hist":"culture-calm","tea":"culture-calm","adv":"slow-gentle"},"solo":{"wild":"wildlife-whales","beach":"surf-chill","hist":"culture-calm","tea":"tea-hills-trains","adv":"surf-chill"}};
+function kindUI(){const w=WHO.find(x=>x.k===S.kw),bt=w&&S.kf[0]&&KPICK[w.k][S.kf[0]],T=w&&(bt?tBy(bt):TRIPS[w.trip]),D=VIBES;
  const st=(n,t,h)=>`<h3 class="kd-st"><i>${n}</i>${t}${h?` <small>${h}</small>`:""}</h3>`;
  return `<div class="kd-l"><div>${st(1,"Who's coming?")}<div class="wtiles kd-who" role="group" aria-label="Who's coming?">${WHO.map(x=>`<button class="wtile" data-kw="${x.k}" aria-pressed="${x.k===S.kw}"><span class="wt-leo kanim" aria-hidden="true">${leoGroup(x.k)}</span><span class="wt-tx"><b>${x.t}</b></span></button>`).join("")}</div></div>
  <div>${st(2,"What calls you?","Pick 1 or 2. Or skip.")}<div class="kd-feel" role="group" aria-label="What calls you?">${D.map(d=>`<button class="kd-f" data-kf="${d[0]}" aria-pressed="${S.kf.includes(d[0])}"><img src="img/${d[3]}.jpg" alt="" loading="lazy" decoding="async">${S.kf.includes(d[0])?`<span class="kd-ok" aria-hidden="true">✓</span>`:""}<span class="kd-t"><b>${d[1]}</b><small>${d[2]}</small></span></button>`).join("")}</div></div></div>
- <div class="kd-r" aria-live="polite"><div class="wsay"><span class="wleo wleo-g kanim">${leoGroup(w?w.k:"solo")}</span><p>${w?w.say:"Tap your group. I'll show you a trip that fits."}</p></div>
+ <div class="kd-r" aria-live="polite"><div class="wsay"><span class="wleo wleo-g kanim">${leoGroup(w?w.k:"solo")}</span><p>${w?(bt?VIBES.find(v=>v[0]===S.kf[0])[1]+"? Lovely. Here's the trip I'd start with.":w.say):"Tap your group. I'll show you a trip that fits."}</p></div>
   ${T?`<div class="wtrip"><span class="wt-k">Kotiya's pick</span><b>${T.name} · ${T.n} nights</b><span class="num">from ${usd(tripFrom(T))} for 2 · sample</span></div>`:""}
   <button class="btn b-lime" data-kdgo>Plan my trip with Kotiya ${I.chev}</button>${T?`<a class="kd-see" data-go="${T.slug}">See ${T.name}</a>`:""}</div>`}
 /* Kotiya group figures for Who's coming (Dulan, 2026-11-29): one scene per group, built from Kotiya */

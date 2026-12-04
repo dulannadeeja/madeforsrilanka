@@ -5,20 +5,24 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useMoney } from "@/lib/pricing/useMoney";
 import { ButtonLink } from "@/components/ui/Button";
-import { FEELS } from "@/lib/planner";
+import { FEELS, type Feel } from "@/lib/planner";
 
-type Who = { key: string; title: string; sub: string; say: string; trip: string };
+type Who = { key: string; title: string; sub: string; say: string; trip: string; byFeel: Partial<Record<string, string>> };
 type Pick = { name: string; nights: number; totalFor2: number };
 
 /**
  * "Plan your kind of trip" (Dulan, 2026-12-04; mockup kindUI): replaces "Who's coming?" and "How do you want to feel?".
- * Step 1: tap your group. Step 2: tap 1 or 2 of the planner's "what calls you" tiles (optional). Then Kotiya's line, Kotiya's pick (from the group)
+ * Step 1: tap your group. Step 2: tap 1 or 2 of the planner's "what calls you" tiles (optional). Then Kotiya's line and Kotiya's pick: the group's trip, or the trip for the first tile tapped
+ * (home-data who[].byFeel; Dulan, 2026-12-04; families always keep a family trip)
  * and one button that opens /plan with both answers filled in.
  */
 export function PlanKind({ who, picks }: { who: Who[]; picks: Record<string, Pick> }) {
   const t = useTranslations("PlanKind"), tp = useTranslations("Plan"), formatMoney = useMoney(); // prices in the visitor's currency
   const [k, setK] = useState<string | null>(null), [fs, setFs] = useState<string[]>([]);
-  const w = who.find((x) => x.key === k), p = w && picks[w.trip];
+  const w = who.find((x) => x.key === k);
+  // The first tile tapped decides, when it has a trip for this group; otherwise the group's own trip.
+  const byTile = w && fs[0] ? w.byFeel[fs[0]] : undefined, slug = byTile && picks[byTile] ? byTile : w?.trip, p = slug ? picks[slug] : undefined;
+  const say = w && (slug !== w.trip ? t("sayTile", { tile: tp(`feel.${fs[0] as Feel}.name`) }) : w.say);
   // 1 or 2 feelings: a third tap drops the oldest.
   const toggle = (f: string) => setFs((s) => (s.includes(f) ? s.filter((x) => x !== f) : [...s, f].slice(-2)));
   const q = [k && `who=${k}`, fs.length && `feel=${fs.join(",")}`].filter(Boolean).join("&");
@@ -66,7 +70,7 @@ export function PlanKind({ who, picks }: { who: Who[]; picks: Record<string, Pic
       <div aria-live="polite" className="grid gap-3 rounded-[22px] bg-card p-3.5 sm:gap-4 sm:rounded-[28px] sm:p-5 lg:sticky lg:top-24">
         <div className="flex items-end gap-2.5 sm:gap-3">
           <span className="w-[72px] shrink-0 rounded-[14px] bg-lime p-[3px] sm:w-[96px] sm:rounded-[18px] sm:p-1">{pic(w?.key ?? "solo", "block h-auto w-full")}</span>
-          <p key={w?.key ?? "none"} className="flex-1 rounded-[20px_20px_20px_6px] bg-page px-3.5 py-3 text-[15px] leading-normal sm:text-[16px]">{w ? w.say : t("empty")}</p>
+          <p key={`${w?.key ?? "none"}-${slug}`} className="flex-1 rounded-[20px_20px_20px_6px] bg-page px-3.5 py-3 text-[15px] leading-normal sm:text-[16px]">{say || t("empty")}</p>
         </div>
         {w && p && <div className="grid gap-0.5 rounded-[18px] bg-page px-3.5 py-3">
           <span className="text-[14px] font-medium text-forest">{t("pick")}</span>
@@ -74,7 +78,7 @@ export function PlanKind({ who, picks }: { who: Who[]; picks: Record<string, Pic
           <span className="text-[14.5px] text-mute tabular-nums">{t("from", { price: formatMoney(p.totalFor2) })}</span>
         </div>}
         <ButtonLink href={`/plan${q ? `?${q}` : ""}`} full chevron>{t("plan")}</ButtonLink>
-        {w && p && <Link href={`/trips/${w.trip}`} className="-my-1.5 inline-flex min-h-[44px] items-center justify-center text-[15px] font-medium underline underline-offset-[3px]">{t("see", { name: p.name })}</Link>}
+        {w && p && <Link href={`/trips/${slug}`} className="-my-1.5 inline-flex min-h-[44px] items-center justify-center text-[15px] font-medium underline underline-offset-[3px]">{t("see", { name: p.name })}</Link>}
       </div>
     </div>
   );
