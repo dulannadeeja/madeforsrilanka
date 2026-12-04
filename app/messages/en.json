@@ -219,14 +219,13 @@
     },
     "hero": {
       "title": "Sri Lanka without the tourist traps.",
-      "lead": "Private trips with your own driver-guide, planned by our local crew, not a call centre. Every price shown before you book.",
+      "lead": "Your group, your own <nw>driver-guide</nw>, our local crew.",
       "ticks": {
         "pace": "Your pace, your places, your hotels",
         "price": "Watch the price as you plan",
         "road": "Change your mind on the road"
       },
       "seeTrips": "See trips",
-      "bookWhen": "Book only when you love it",
       "inSriLanka": "Already in Sri Lanka? Day trips from your hotel",
       "leadTrip": "{name} · {nights} nights · for 2",
       "leadIncludes": "Car, driver-guide, hotels and tickets."
