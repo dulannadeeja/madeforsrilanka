@@ -385,9 +385,11 @@ p{text-wrap:pretty}
 @media(max-width:370px){.dcards .tc{grid-template-columns:80px minmax(0,1fr);column-gap:10px}}
 /* Pick your length after Mobbin (Stoic, Flo, WHOOP plan pickers; Dulan, 2026-11-27):
    shared facts said once; phones pick a length first and see one card; one lime "our pick"; per-night price */
-.tfacts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;color:var(--mute);font-size:14.5px;margin:18px 0 0}
-.tfacts svg{width:16px;height:16px;margin-right:-4px}
-.tfacts i{width:4px;height:4px;border-radius:50%;background:var(--sand)}
+.tfacts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 24px;color:var(--ink);font-size:15px;margin:20px 0 0;padding:0;list-style:none}
+.tfacts li{display:inline-flex;align-items:center;gap:8px}
+.tfacts b{width:22px;height:22px;border-radius:50%;background:var(--lime);display:grid;place-items:center;flex:none}
+.tfacts b svg{width:13px;height:13px;stroke-width:3}
+@media(max-width:599px){.tfacts{flex-direction:column}}
 .lenpick{display:none}
 .tc .best{font-size:15px;line-height:1.4}
 .tc .best b{font-weight:500}
@@ -1264,8 +1266,7 @@ html.rtopen,html.rtopen body{overflow:hidden}
  #trips .tk-b{padding:10px 12px;gap:2px}
  #trips .tk-b p{font-size:14px;line-height:1.45}
  #trips .tk-b .linkb{min-height:32px;font-size:14px}
- #trips .tfacts{font-size:14px;gap:4px 10px;margin-top:12px}
- #trips .tfacts svg{width:14px;height:14px}
+ #trips .tfacts{margin-top:16px}
  #trips .lenpick{margin-top:12px;border-radius:16px;padding:4px}
  #trips .lenpick button{min-height:46px;border-radius:12px;font-size:14px}
  #trips .lenpick button b{font-size:19px}
@@ -1655,9 +1656,9 @@ html.rtopen,html.rtopen body{overflow:hidden}
 /* Ready trips: 10 packages */
 .tgc{margin-top:18px;justify-content:flex-start}
 .tgc button[aria-pressed=true]{background:var(--ink);color:#fff}
-.tcards2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.tcards2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
 .tcards2 .tc{display:grid;grid-template-rows:auto 1fr auto auto}
-.tall{display:flex;justify-content:center;margin-top:18px}
+.tall{display:flex;justify-content:center;margin-top:48px}
 .tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tfl{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
 .tso{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}.tso select{min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:0 12px;font:500 14px var(--f);color:var(--ink)}
@@ -1670,7 +1671,7 @@ html.rtopen,html.rtopen body{overflow:hidden}
 .dadd-b[aria-pressed=true]{border-style:solid;border-color:var(--ink);background:var(--card)}.dadd-b[aria-pressed=true]>span{background:var(--lime);color:#14140F}
 .tmap-f{margin:0;padding:20px;text-align:center;font-weight:500}
 @media(max-width:1099px){.tcards2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:599px){.tcards2:not(.tgrid){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none;scroll-padding-inline:16px}
+@media(max-width:599px){.tcards2:not(.tgrid){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;gap:12px;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none;scroll-padding-inline:16px}
  .tcards2:not(.tgrid)::-webkit-scrollbar{display:none}.tcards2:not(.tgrid) .tc{flex:0 0 84%;scroll-snap-align:start}
  .tgrid{grid-template-columns:minmax(0,1fr)}.tgc{margin-inline:-16px;padding-inline:16px}.tfl .chipsx{margin-inline:-16px;padding-inline:16px;width:calc(100% + 32px)}
  .dadd-b,.dinc{font-size:14px}}
@@ -1782,12 +1783,12 @@ body:has(#layer .sheet) .cmpbar{display:none}
 .tc .tcmp{position:absolute;right:12px;top:-50px;float:none;margin:0;z-index:2;background:rgba(255,255,255,.94);box-shadow:0 2px 8px rgba(0,0,0,.15)}.tc .tcmp[aria-pressed=true]{background:#14140F}
 .tc .foot{display:block}.tc .foot .tcv{padding-top:2px}.tc .foot .price{margin-top:4px}
 /* favourites row */
-.favs{margin-top:18px}.favs-h h3{font:500 22px/1.2 var(--f);letter-spacing:-.015em;margin:0}.favs-h p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
+.favs{margin-top:56px}.favs-h h3{font:500 22px/1.2 var(--f);letter-spacing:-.015em;margin:0}.favs-h p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
 .tfav{grid-template-columns:repeat(5,minmax(0,1fr))}
 .favs-or{font:500 20px/1.2 var(--f);margin:30px 0 0}
 @media(max-width:1199px){.tfav{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:899px){.tfav{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:599px){.tfav{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}.tfav .tc{flex:0 0 84%;scroll-snap-align:start}.favs-h h3{font-size:19px}}
+@media(max-width:599px){.tfav{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;gap:12px;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}.tfav .tc{flex:0 0 84%;scroll-snap-align:start}.favs-h h3{font-size:19px}.favs{margin-top:40px}.tall{margin-top:40px}}
 /* change hotels per stop */
 .hs-lead{margin:-4px 0 10px;font-size:14px}
 .hstay2{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
@@ -2733,8 +2734,8 @@ function tCardPpl(){return S.tg==="solo"?1:S.gp||2}
 const tCardKids=()=>S.tg==="solo"?[]:S.gkids||[];
 function tStyleFor(sl){return HM({slug:sl})?"Honeymoon":S.tg==="families"?"Family":S.tg==="friends"?"Friends":S.tg==="solo"?"Solo":"Couple"}
 function tCard(t){const i=TRIPS.indexOf(t);return `<article class="tc${t.pick?" pick":""}" id="trip-${i}" data-trip="${t.slug}"><div class="img"><img src="img/${t.img}.jpg" alt="" loading="lazy" decoding="async"><span class="badge num">${t.n+cvOf(t).nd} nights</span>${t.pick?'<span class="pickb">Our pick for a first visit</span>':""}</div>
-   <div class="in"><button class="tcmp" data-cmp="${t.slug}" aria-pressed="${(S.cmp||[]).includes(t.slug)}">${(S.cmp||[]).includes(t.slug)?"✓ Comparing":"+ Compare"}</button><h3>${t.name}</h3><p class="tsub">${t.n+cvOf(t).nd} nights · ${tDays(t.n+cvOf(t).nd)} days · ${t.sub||t.best}</p><p class="best why"><b>Pick this if</b> ${TWHY[t.slug]||t.best}</p><p class="stops"><span class="st-k">Starts with</span> ${t.stops.join(" · ")}</p>${S.mon!==null?(()=>{const F=tFit(t,S.mon);return `<p class="tfit ${F[0]}">${FITW[F[0]]} ${TMON[S.mon]}${F[1]?`<small>${F[1]}</small>`:""}${HOLI[S.mon]?`<small class="tholi">${HOLI[S.mon]}</small>`:""}</p>`})():TBEST[t.slug]?`<p class="tbest">Best: ${TBEST[t.slug]}</p>`:""}</div>
-   <div class="foot">${(()=>{const np=tCardPpl(),kk=tCardKids(),c=cvOf(t),Q={...PK0,level:c.lv,people:np,kids:kk,tx:t.tx,style:HM(t)?"Honeymoon":"Couple",beach:c.nd>0,bn:c.nd>0?c.nd:2,sh:c.nd<0?-c.nd:0},P=price(Q,t.n),PO=price({...Q,own:true},t.n);return `<div class="price num"><span class="pfrom">${c.nd||S.cv[t.slug]?"":"From"}</span> ${usd(P.per)}<span class="ppp"> per person</span><small>${np===1&&!kk.length?"travelling alone":usd(P.total)+" for "+(kk.length?grp({people:np,kids:kk}):np)} · ${c.lv} hotels · sample</small><small class="own-c">or without hotels: from ${usd(PO.per)} per person</small></div>`})()}</div><div class="tc-b"><button class="btn b-lime b-lg" data-go="${t.slug}">See this trip ${I.chev}</button></div></article>`}
+   <div class="in"><button class="tcmp" data-cmp="${t.slug}" aria-pressed="${(S.cmp||[]).includes(t.slug)}">${(S.cmp||[]).includes(t.slug)?"✓ Comparing":"+ Compare"}</button><h3>${t.name}</h3><p class="tsub">${t.sub||t.best}</p><p class="best why"><b>Pick this if</b> ${TWHY[t.slug]||t.best}</p>${S.mon!==null?(()=>{const F=tFit(t,S.mon);return `<p class="tfit ${F[0]}">${FITW[F[0]]} ${TMON[S.mon]}${F[1]?`<small>${F[1]}</small>`:""}${HOLI[S.mon]?`<small class="tholi">${HOLI[S.mon]}</small>`:""}</p>`})():TBEST[t.slug]?`<p class="tbest">Best: ${TBEST[t.slug]}</p>`:""}</div>
+   <div class="foot">${(()=>{const np=tCardPpl(),kk=tCardKids(),c=cvOf(t),Q={...PK0,level:c.lv,people:np,kids:kk,tx:t.tx,style:HM(t)?"Honeymoon":"Couple",beach:c.nd>0,bn:c.nd>0?c.nd:2,sh:c.nd<0?-c.nd:0},P=price(Q,t.n);return `<div class="price num"><span class="pfrom">${c.nd||S.cv[t.slug]?"":"From"}</span> ${usd(P.per)}<span class="ppp"> per person</span><small>${np===1&&!kk.length?"travelling alone":usd(P.total)+" for "+(kk.length?grp({people:np,kids:kk}):np)} · ${c.lv} hotels · sample</small></div>`})()}</div><div class="tc-b"><button class="btn b-lime b-lg" data-go="${t.slug}">See this trip ${I.chev}</button></div></article>`}
 function tChips(){return `<div class="chipsx tgc" role="group" aria-label="Who is it for">${TGL.map(c=>`<button data-tg="${c[0]}" aria-pressed="${S.tg===c[0]}">${c[1]}</button>`).join("")}</div>`}
 /* Wording (Dulan, 2026-11-30): months, not "summer/winter", for visitors from both halves of the world. */
 Object.assign(tBy("summer-island"),{name:"East Coast & Culture",best:"June to September, when the east coast is dry",lead:"From June to September the east coast is dry and calm: rock palaces, the great elephant gathering, four beach days, then Kandy and the train."});
@@ -2943,7 +2944,7 @@ function home(){steps(0);const pc=price(S.pk),mq=PLACES.map(p=>`<b>${p[0]}${p[2]
  <section class="sec white" id="trips"><div class="wrap">
   <div class="center"><h2 class="h2">Ready trips</h2></div>
   <div class="tk"><span class="tk-leo kanim" aria-hidden="true">${leo({eyes:"happy",mouth:"open",label:"Kotiya"})}</span><div class="tk-b"><p><b>Book one as it is,</b> or change any stop, day or hotel.</p></div></div>
-  <p class="tfacts">${I.car}Airport pickup <i></i>${I.user}Same driver-guide all trip <i></i>${I.undo}Move dates once, free <i></i>${I.tick}Book here: free village cooking lunch</p>
+  <ul class="tfacts"><li><b>${I.tick}</b>Car, hotels and tickets included</li><li><b>${I.tick}</b>Same driver-guide all trip</li><li><b>${I.tick}</b>Pay 30% now, the rest on arrival</li></ul>
   <div id="thome">${tHome()}</div>
  </div></section>
  <section class="sec white" id="why"><div class="wrap">
