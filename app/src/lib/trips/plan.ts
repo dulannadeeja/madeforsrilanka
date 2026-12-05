@@ -1,5 +1,6 @@
 /** A trip plan (the guest's choices) → days, stays and the price. Used by the trip page in the browser and by booking on the server. */
-import { experiencePrice, ticketCost, get, hotelAdjustment, priceTrip, rooms as roomCount, heads as headCount, type HotelLevel, type TripPlan } from "@/lib/pricing";
+import { costModelOn, withMargin, experiencePrice, ticketCost, get, hotelAdjustment, priceTrip, rooms as roomCount, heads as headCount, type HotelLevel, type TripPlan } from "@/lib/pricing";
+import { tripCost } from "./cost-info";
 import { dayPlaces, isDeparture, maxShorter, shorten, stayNights, stopNumbers, type Day } from "@/lib/trips/days";
 import type { TripDetail } from "@/lib/data/trip";
 
@@ -65,12 +66,14 @@ export function planToQuery(p: Plan) {
   return q;
 }
 
-export function toTripPlan(t: TripDetail, p: Plan, stay: Record<string, number>): TripPlan {
+export function toTripPlan(t: TripDetail, p: Plan, stay: Record<string, number>, days?: Day[], east = false): TripPlan {
   const base: TripPlan = { adults: p.adults, childAges: p.kids, rooms: p.rooms ?? undefined, level: p.level };
   const r = roomCount(base);
   return { ...base, beachNights: Math.max(0, p.nd), shorterBy: Math.max(0, -p.nd), upgrade4x4: p.up, honeymoon: p.style === "Honeymoon",
     ayurvedaAddon: p.ayx, treatment: t.treatment, ownHotels: p.own, addOnIds: p.adds,
-    removed: p.drop.map((id) => t.tickets?.[id]).filter((k) => k !== undefined), hotelAdjustmentUsd: p.own ? 0 : hotelAdjustment(stay, p.hs, p.level, r, t.settings) };
+    removed: p.drop.map((id) => t.tickets?.[id]).filter((k) => k !== undefined), hotelAdjustmentUsd: p.own ? 0 : hotelAdjustment(stay, p.hs, p.level, r, t.settings),
+    // Cost model (decisions.md 2026-12-04): this plan's km and kept tickets
+    ...(costModelOn(t.settings) && days ? { cost: tripCost(days, { data: t.costData, adds: p.adds, drop: p.drop, beachNights: Math.max(0, p.nd), east, stay, perStop: p.own ? {} : p.hs }) } : {}) };
 }
 
 export function derive(t: TripDetail, p: Plan) {
@@ -86,17 +89,21 @@ export function derive(t: TripDetail, p: Plan) {
   const east = t.seasonType === "S" || p.variant === "s";
   const beach = Math.max(0, p.nd);
   const stay = stayNights(days, { beachNights: beach, east, flyOn: p.fly });
-  const tp = toTripPlan(t, p, stay);
+  const tp = toTripPlan(t, p, stay, days, east);
   const price = priceTrip(tp, t.nights, t.settings, t.prices);
   const h = headCount(tp), r = roomCount(tp);
   const nights = t.nights + p.nd;
   /** Per-person price for a whole-trip hotel level (hotels changed one by one are left out). */
-  const levelPrice = (level: HotelLevel) => priceTrip(toTripPlan(t, { ...p, level, hs: {} }, stay), t.nights, t.settings, t.prices).perPerson;
-  const beachExtra = priceTrip(toTripPlan(t, { ...p, nd: 2 }, stayNights(route.days, { beachNights: 2, east, flyOn: p.fly })), t.nights, t.settings, t.prices).total
-    - priceTrip(toTripPlan(t, { ...p, nd: 0 }, stayNights(route.days, { east, flyOn: p.fly })), t.nights, t.settings, t.prices).total;
+  const levelPrice = (level: HotelLevel) => priceTrip(toTripPlan(t, { ...p, level, hs: {} }, stay, days, east), t.nights, t.settings, t.prices).perPerson;
+  const beachExtra = priceTrip(toTripPlan(t, { ...p, nd: 2 }, stayNights(route.days, { beachNights: 2, east, flyOn: p.fly }), route.days, east), t.nights, t.settings, t.prices).total
+    - priceTrip(toTripPlan(t, { ...p, nd: 0 }, stayNights(route.days, { east, flyOn: p.fly }), route.days, east), t.nights, t.settings, t.prices).total;
   const addPrice = (id: string) => (t.prices[id] ? experiencePrice(t.prices[id], h) : 0);
   /** What removing an included activity takes off (0 when it has no ticket price). */
-  const dropPrice = (id: string) => (t.tickets?.[id] ? ticketCost(t.tickets[id], p.adults, p.kids) : 0);
+  const dropPrice = (id: string) => {
+    if (!t.tickets?.[id]) return 0;
+    const c = ticketCost(t.tickets[id], p.adults, p.kids);
+    return costModelOn(t.settings) ? withMargin(c, t.settings, "tickets") : c; // with the cost model, the ticket's price includes the tickets margin
+  };
   const rate = (l: HotelLevel) => get(t.settings, `hotel.${l}.per_room_night`);
   return { route, rows, departure: dep ? days[days.length - 1] : null, changes: sh.changes, maxShort, east, beach, stay, price, heads: h, rooms: r, nights,
     levelPrice, beachExtra, addPrice, dropPrice, drop: p.drop, rate, dep };

@@ -5,28 +5,33 @@ import { and, eq } from "drizzle-orm";
 import * as t from "@/db/schema";
 import { getDb } from "@/lib/data/db";
 import { getCatalog } from "@/lib/data/catalog";
-import { checkOwnHotel, type LatLng } from "@/lib/pricing";
-import { quote } from "./quote";
+import { checkOwnHotel, formatMoney, type LatLng } from "@/lib/pricing";
+import { bookQuote } from "./quote";
+import { changedWhileBooking } from "./hold";
 import { bookingFor } from "./read";
 import { bookingOpen } from "./open";
 import { clean, digits, nextPage, readGuest, saveBooking } from "./guest";
 import { baseUrl, sendBookingEmail } from "@/lib/email/booking-mails";
 import { sayErrors } from "@/i18n/say-server";
 
-export type FormState = { error?: string; field?: string } | null;
+/** `price`: the price now, when it changed while the guest was booking (decisions.md 2026-12-05). */
+export type FormState = { error?: string; field?: string; price?: { total: number; dueNow: number } } | null;
 
 /** Book: price again on the server, check the form, save the guest, the booking and the payment due, then open My booking. */
 export async function createBooking(_: FormState, f: FormData): Promise<FormState> {
   const say = await sayErrors();
   if (!bookingOpen()) return { error: say("bookingSoon") };
-  const Q = await quote(clean(f.get("q"), 2000));
+  const code = clean(f.get("quote"), 40), Q = await bookQuote(clean(f.get("q"), 2000) + (code ? `&quote=${encodeURIComponent(code)}` : ""));
   if (!Q) return { error: say("tripNotFound") };
+  // The price changed since Book was opened (a saved price ended, or our prices changed): stop and show it; pressing Book again books at the new price.
+  const seen = f.get("seen") == null ? null : Number(f.get("seen"));
+  if (changedWhileBooking(seen, Q.total)) return { error: say("bookPriceChanged", { from: formatMoney(seen!), to: formatMoney(Q.total) }), price: { total: Q.total, dueNow: Q.dueNow } };
   const date = clean(f.get("date"), 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < Q.minDate) return { error: Q.kind === "trip" ? say("arrival14") : say("fromTomorrow"), field: "date" };
   const g = readGuest(f, say);
   if ("error" in g) return g;
-  const { ref, token } = await saveBooking(g, { kind: Q.kind, tripSlug: Q.tripSlug, arrivalDate: date, plan: { query: Q.query, summary: Q.summary, title: Q.title },
-    lines: Q.lines, total: Q.total, dueNow: Q.dueNow, own: Q.own, ownStays: Q.ownStays });
+  const { ref, token } = await saveBooking(g, { kind: Q.kind, tripSlug: Q.tripSlug, arrivalDate: date, plan: { query: Q.query, summary: Q.summary, title: Q.title, ...(Q.holdCode ? { quote: Q.holdCode } : {}) },
+    lines: Q.lines, total: Q.total, dueNow: Q.dueNow, own: Q.own, ownStays: Q.ownStays, cost: Q.cost, costLines: Q.costLines });
   const base = await baseUrl();
   after(() => sendBookingEmail(ref, base)); // after the guest is on their way: a slow email never holds up the booking
   redirect(nextPage(g, ref, token));
