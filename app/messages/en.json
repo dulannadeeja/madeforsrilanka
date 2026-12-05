@@ -242,9 +242,9 @@
       "findYours": "Or find yours",
       "seeAll": "See all ready trips"
     },
-    "who": {
-      "title": "Who's coming?",
-      "sub": "Pick one. Kotiya shows your kind of trip."
+    "kind": {
+      "title": "Plan your kind of trip",
+      "sub": "Two quick taps. Kotiya shows a trip that fits."
     },
     "why": {
       "title": "0 shop stops.<br></br>Not one, ever.",
@@ -343,10 +343,6 @@
         }
       },
       "guide": "Read the full guide"
-    },
-    "dream": {
-      "title": "How do you want to feel?",
-      "sub": "Save the ones that call you."
     },
     "raptor": {
       "oneDay": "One day",
@@ -454,29 +450,22 @@
     "total": "Total",
     "perPerson": "about {price} per person"
   },
-  "DreamBoard": {
-    "saved": "Saved",
-    "save": "Save",
-    "yourDream": "Your dream: {list}",
-    "plans": "Kotiya plans a trip around it.",
-    "planDream": "Plan my dream with Kotiya",
-    "tap": "Tap a photo to save it. Kotiya plans the rest.",
-    "notSure": "Not sure where to start?",
-    "quick": "A few quick taps. Your trip and price. No sign-up.",
-    "plan": "Plan with Kotiya"
-  },
   "HeroVideo": {
     "film": "Short film: hill country, tea estates, river rafting, a jeep safari and a leopard",
     "pause": "Pause video",
     "play": "Play video",
     "sample": "Sample film"
   },
-  "WhoComing": {
-    "tabs": "Who's coming",
+  "PlanKind": {
+    "step1": "Who's coming?",
+    "step2": "What calls you?",
+    "step2Hint": "Pick 1 or 2. Or skip.",
+    "empty": "Tap your group. I'll show you a trip that fits.",
+    "sayTile": "{tile}? Lovely. Here's the trip I'd start with.",
     "pick": "Kotiya's pick",
     "trip": "{name} · {nights} nights",
     "from": "from {price} for 2",
-    "withKotiya": "{cta} with Kotiya",
+    "plan": "Plan my trip with Kotiya",
     "see": "See {name}"
   },
   "Raptor": {
@@ -1089,7 +1078,7 @@
       "mob": "Any trouble with walking or stairs?",
       "len": "How many nights in Sri Lanka?",
       "hol": "How long is your whole holiday, with flights?",
-      "feel": "How should your days feel?",
+      "feel": "What calls you?",
       "do": "Anything you'd love to do?",
       "level": "Which hotels?",
       "done": "Here's your trip!"
@@ -1150,6 +1139,7 @@
     "slowNothing": "The gentle highlights are already in your trip. Nothing extra to add.",
     "nothing": "Nothing extra fits this trip and month. Your trip already has the best of it.",
     "kotiyaPick": "Kotiya's pick",
+    "forGroup": "+{price} for {n}",
     "addN": "Add {n} · +{price}",
     "skip": "Skip, maybe later",
     "continue": "Continue",
@@ -1223,28 +1213,28 @@
     },
     "feel": {
       "wild": {
-        "name": "Wild",
-        "sub": "Leopards, elephants"
+        "name": "Wildlife",
+        "sub": "Leopards and elephants"
       },
-      "calm": {
-        "name": "Calm",
-        "sub": "Tea hills, quiet sand"
+      "beach": {
+        "name": "Beaches",
+        "sub": "Warm sea, whales, surf"
       },
-      "rom": {
-        "name": "Romantic",
-        "sub": "Sunsets for two"
+      "hist": {
+        "name": "Temples and kings",
+        "sub": "Sigiriya, Kandy, old cities"
       },
-      "soc": {
-        "name": "Social",
-        "sub": "Beach nights, cooking"
+      "tea": {
+        "name": "Tea hills",
+        "sub": "Trains and cool mornings"
       },
       "adv": {
-        "name": "Adventurous",
-        "sub": "4×4, waterfalls"
+        "name": "Adventure",
+        "sub": "4×4, waterfalls, hikes"
       },
       "loc": {
-        "name": "Real local",
-        "sub": "Villages, homestays"
+        "name": "Local life",
+        "sub": "Village food and homestays"
       }
     }
   },
@@ -1293,7 +1283,8 @@
       "shown": "{n, plural, one {# thing} other {# things}}",
       "mapShown": "Map of the things to do",
       "none": "Nothing matches. Try fewer filters.",
-      "feeling": "Feeling",
+      "feeling": "What calls you",
+      "allFeel": "All",
       "whoHow": "Who and how",
       "dayPickup": "Day trips with pickup",
       "price": "Price for 1–2",

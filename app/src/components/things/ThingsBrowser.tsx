@@ -13,22 +13,25 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { ThingCard, ThingRow, SAVED_KEY } from "./ThingCard";
 import { pinsOf } from "@/lib/things-pins";
 import data from "@/content/things-data.json";
+import { FEELS, FEEL_TAGS, type Feel } from "@/lib/planner";
 
 type F = { feel: string; kids: boolean; easy: boolean; day: boolean; max: number };
 const NONE: F = { feel: "all", kids: false, easy: false, day: false, max: 0 };
-const match = (x: Thing, f: F) => (f.feel === "all" || x.feelings.includes(f.feel)) && (!f.kids || x.kids) && (!f.easy || x.effort === "Easy") && (!f.max || x.fromPriceUsd <= f.max) && (!f.day || x.isDayTrip);
+const match = (x: Thing, f: F) => (f.feel === "all" || (FEEL_TAGS[f.feel as Feel] ?? []).some((g) => x.feelings.includes(g))) && (!f.kids || x.kids) && (!f.easy || x.effort === "Easy") && (!f.max || x.fromPriceUsd <= f.max) && (!f.day || x.isDayTrip);
 const Opt = ({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) =>
   <button type="button" aria-pressed={on} onClick={onClick} className={`min-h-[44px] rounded-full px-4 font-medium ${on ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>{children}</button>;
 
 /** Things to do (mockup thingsUI, Dulan 2026-11-29): themed rows, then all of them with filters and a map. */
 export function ThingsBrowser({ things, children }: { things: Thing[]; children?: React.ReactNode }) {
-  const t = useTranslations("Things.browser"), tt = useTranslations("Things");
+  const t = useTranslations("Things.browser"), tt = useTranslations("Things"), tp = useTranslations("Plan");
+  // The filter uses the planner's 6 "what calls you" tiles (Dulan, 2026-12-04).
+  const feelings: [string, string][] = [["all", t("allFeel")], ...FEELS.map(([k]): [string, string] => [k, tp(`feel.${k}.name`)])];
   const formatMoney = useMoney(); // prices in the visitor's currency
   const [f, setF] = useState<F>(NONE), [sheet, setSheet] = useState(false), [map, setMap] = useState(false);
   const saved = useSavedList(SAVED_KEY), mine = things.filter((x) => saved.has(x.id));
   const L = things.filter((x) => match(x, f));
   const active: [keyof F, string][] = [];
-  if (f.feel !== "all") active.push(["feel", data.feelings.find((c) => c[0] === f.feel)?.[1] ?? f.feel]);
+  if (f.feel !== "all") active.push(["feel", feelings.find((c) => c[0] === f.feel)?.[1] ?? f.feel]);
   if (f.kids) active.push(["kids", t("kids")]); if (f.easy) active.push(["easy", t("easy")]);
   if (f.max) active.push(["max", t("upTo", { price: formatMoney(f.max) })]); if (f.day) active.push(["day", t("dayOnly")]);
   const seeAll = (p: Partial<F>) => { setF({ ...NONE, ...p }); setMap(false); document.getElementById("all")?.scrollIntoView({ behavior: "smooth" }); };
@@ -59,7 +62,7 @@ export function ThingsBrowser({ things, children }: { things: Thing[]; children?
 
       <Sheet open={sheet} onClose={() => setSheet(false)} title={t("filters")}>
         <div className="grid gap-5">
-          <div><b className="text-small text-mute">{t("feeling")}</b><div className="mt-2 flex flex-wrap gap-2">{data.feelings.map(([k, l]) => <Opt key={k} on={f.feel === k} onClick={() => setF({ ...f, feel: k })}>{l}</Opt>)}</div></div>
+          <div><b className="text-small text-mute">{t("feeling")}</b><div className="mt-2 flex flex-wrap gap-2">{feelings.map(([k, l]) => <Opt key={k} on={f.feel === k} onClick={() => setF({ ...f, feel: k })}>{l}</Opt>)}</div></div>
           <div><b className="text-small text-mute">{t("whoHow")}</b><div className="mt-2 flex flex-wrap gap-2">
             <Opt on={f.kids} onClick={() => setF({ ...f, kids: !f.kids })}>{t("kids")}</Opt><Opt on={f.easy} onClick={() => setF({ ...f, easy: !f.easy })}>{t("easy")}</Opt><Opt on={f.day} onClick={() => setF({ ...f, day: !f.day })}>{t("dayPickup")}</Opt></div></div>
           <div><b className="text-small text-mute">{t("price")}</b><div className="mt-2 flex flex-wrap gap-2">{data.priceCaps.map((p) => <Opt key={p} on={f.max === p} onClick={() => setF({ ...f, max: p })}>{p ? t("upTo", { price: formatMoney(p) }) : t("any")}</Opt>)}</div></div>

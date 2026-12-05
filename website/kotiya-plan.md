@@ -10,7 +10,7 @@ Idea: Kotiya guides every visitor to a trip, instead of leaving them to explore.
    1. Who's coming? Just me / Couple / Family / Friends. Couple asks "Is it a honeymoon?". Family asks "How old are the kids?".
    2. When do you arrive? Jan to Dec, or "Not sure yet".
    3. How many nights? 5 / 7 / 10 / 14, or "Help me choose".
-   4. How should your days feel? Pick 1 or 2: Wild / Calm / Romantic / Social / Adventurous / Real local, with the Six ways photos.
+   4. What calls you? Pick 1 or 2: Wildlife / Beaches / Temples and kings / Tea hills / Adventure / Local life (Dulan, 2026-12-04; replaced Wild / Calm / Romantic / Social / Adventurous / Real local).
    5. Which hotels? Comfort / Boutique / Luxury.
 4. Overlaps:
    - The Six ways section is removed; its 6 feelings and photos become step 4.

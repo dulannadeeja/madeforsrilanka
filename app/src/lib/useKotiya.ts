@@ -1,13 +1,21 @@
 "use client";
 import { useSyncExternalStore } from "react";
-import type { Answers } from "./planner";
+import { toFeel, type Answers, type Feel } from "./planner";
 
 /** Kotiya's answers, kept in this browser only, so a guest can continue later ("Continue planning · 3 of 8"). */
 export const KOTIYA_KEY = "mfsl-kotiya";
 const subs = new Set<() => void>();
 const subscribe = (l: () => void) => { subs.add(l); window.addEventListener("storage", l); return () => { subs.delete(l); window.removeEventListener("storage", l); }; };
 const read = () => { try { return localStorage.getItem(KOTIYA_KEY) ?? "{}"; } catch { return "{}"; } };
-export const parseAnswers = (raw: string): Answers => { try { const v = JSON.parse(raw); return v && typeof v === "object" ? v : {}; } catch { return {}; } };
+export const parseAnswers = (raw: string): Answers => {
+  try {
+    const v = JSON.parse(raw);
+    if (!v || typeof v !== "object") return {};
+    // Answers saved before 2026-12-04 use the old feelings (calm, rom, soc): move them to the new tiles.
+    if (Array.isArray(v.feel)) v.feel = [...new Set((v.feel as string[]).map(toFeel).filter((f): f is Feel => !!f))];
+    return v;
+  } catch { return {}; }
+};
 
 export function useKotiya() {
   const raw = useSyncExternalStore(subscribe, read, () => "{}");
