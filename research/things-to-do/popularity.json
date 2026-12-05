@@ -1,0 +1,2889 @@
+{
+ "_about": "Popularity of each thing to do (Dulan, 2026-12-05): 3 signals, each 0-100: how many of the travel-guide top lists name it, 12-month English Wikipedia views of its own article (log scale), review count (Tripadvisor or Google, via Wanderlog; log scale). Score = average of the signals found. Seen 2026-12-05. Made by the popularity script in the session scratchpad.",
+ "lists": [
+  {
+   "name": "Rough Guides",
+   "url": "https://www.roughguides.com/sri-lanka/things-to-do/",
+   "title": "19 best things to do in Sri Lanka",
+   "seen": "2026-12-05",
+   "ids": [
+    "adams-peak",
+    "anuradhapura",
+    "arugam-bay-surf",
+    "ayurveda",
+    "bentota-watersports",
+    "bundala",
+    "dambulla",
+    "galle",
+    "kandy-dance-show",
+    "kataragama",
+    "kumana-safari",
+    "peradeniya-gardens",
+    "polonnaruwa",
+    "sigiriya",
+    "sinharaja",
+    "tooth",
+    "trinco-whales",
+    "whales",
+    "yala"
+   ]
+  },
+  {
+   "name": "Time Out",
+   "url": "https://timeout.com/sri-lanka/things-to-do/27-exciting-ways-to-enjoy-the-best-of-sri-lanka",
+   "title": "27 best things to do in Sri Lanka",
+   "seen": "2026-12-05",
+   "ids": [
+    "adams-peak",
+    "anuradhapura",
+    "arugam-bay-surf",
+    "colombo-street-food-tour",
+    "dambulla",
+    "delft-nainativu-islands",
+    "ella-rock",
+    "galle",
+    "horton-plains",
+    "jaffna-city-temples",
+    "kalpitiya-dolphins",
+    "kalpitiya-kitesurfing",
+    "kaudulla",
+    "knuckles-trek",
+    "kumana-safari",
+    "little-adams-peak",
+    "minneriya",
+    "nine-arches",
+    "pidurangala",
+    "pinnawala",
+    "polonnaruwa",
+    "ravana-falls",
+    "sigiriya",
+    "sinharaja",
+    "tea",
+    "trinco-whales",
+    "udawalawe",
+    "village",
+    "whales",
+    "wilpattu-leopard-safari",
+    "yala"
+   ]
+  },
+  {
+   "name": "Wanderlust",
+   "url": "https://wanderlustmagazine.com/inspiration/9-best-things-to-do-in-sri-lanka/",
+   "title": "15 of the best things to do in Sri Lanka",
+   "seen": "2026-12-05",
+   "ids": [
+    "anuradhapura",
+    "arugam-bay-surf",
+    "delft-nainativu-islands",
+    "esala-perahera",
+    "gal-oya-boat-safari",
+    "galle",
+    "gangaramaya-temple",
+    "jaffna-city-temples",
+    "kaudulla",
+    "koneswaram-temple",
+    "lipton-seat",
+    "minneriya",
+    "nine-arches",
+    "sigiriya",
+    "stilt-fishermen",
+    "tea",
+    "tooth",
+    "train",
+    "udawalawe",
+    "whales",
+    "wilpattu-leopard-safari",
+    "yala"
+   ]
+  },
+  {
+   "name": "Kuoni",
+   "url": "https://www.kuoni.co.uk/inspiration/leopards-to-locals-top-things-to-do-in-sri-lanka/",
+   "title": "Leopards to Locals: top things to do in Sri Lanka",
+   "seen": "2026-12-05",
+   "ids": [
+    "adams-peak",
+    "balloon",
+    "ella-zipline",
+    "galle",
+    "kandy-dance-show",
+    "lunuganga",
+    "minneriya",
+    "nine-arches",
+    "tea-plucking",
+    "tooth",
+    "weligama-surf",
+    "wilpattu-leopard-safari",
+    "yala"
+   ]
+  },
+  {
+   "name": "Hostelworld",
+   "url": "https://www.hostelworld.com/blog/?p=118337",
+   "title": "TOP 20 things to do in Sri Lanka you cannot miss",
+   "seen": "2026-12-05",
+   "ids": [
+    "ayurveda",
+    "colombo-tuk-tuk-tour",
+    "cook",
+    "ella-rock",
+    "galle",
+    "kandy-dance-show",
+    "peradeniya-gardens",
+    "ravana-falls",
+    "tea",
+    "tooth",
+    "train",
+    "udawalawe"
+   ]
+  },
+  {
+   "name": "Yahoo Life UK",
+   "url": "https://uk.style.yahoo.com/32-must-visit-places-sri-210149901.html",
+   "title": "32 must-visit places in Sri Lanka for the trip of a lifetime",
+   "seen": "2026-12-05",
+   "ids": [
+    "arugam-bay-surf",
+    "dambulla",
+    "galle",
+    "hiriketiya",
+    "jaffna-city-temples",
+    "kandy-dance-show",
+    "knuckles-trek",
+    "nine-arches",
+    "pidurangala",
+    "polonnaruwa",
+    "sigiriya",
+    "stilt-fishermen",
+    "tooth",
+    "udawalawe",
+    "weligama-surf",
+    "yala"
+   ]
+  },
+  {
+   "name": "The Planet D",
+   "url": "http://theplanetd.com/best-things-to-do-in-sri-lanka/",
+   "title": "31 Best Things to Do in Sri Lanka in 2024",
+   "seen": "2026-12-05",
+   "ids": [
+    "adams-peak",
+    "anuradhapura",
+    "arugam-bay-surf",
+    "bentota-watersports",
+    "colombo-national-museum",
+    "cook",
+    "dambulla",
+    "elephant-transit-home",
+    "ella-rock",
+    "galle",
+    "gangaramaya-temple",
+    "hurulu",
+    "kalpitiya-dolphins",
+    "kaudulla",
+    "kosgoda-turtles",
+    "little-adams-peak",
+    "madu-river",
+    "minneriya",
+    "nine-arches",
+    "pidurangala",
+    "polonnaruwa",
+    "sigiriya",
+    "stilt-fishermen",
+    "tea",
+    "tooth",
+    "train",
+    "trinco-whales",
+    "udawalawe",
+    "unawatuna-nights",
+    "whales",
+    "wilpattu-leopard-safari",
+    "yala"
+   ]
+  },
+  {
+   "name": "Trip.com (UK guide)",
+   "url": "https://uk.trip.com/guide/things-to-do/things-to-do-in-sri-lanka.html",
+   "title": "Top Things to do in Sri Lanka: Best Activities & Must-Sees",
+   "seen": "2026-12-05",
+   "ids": [
+    "anuradhapura",
+    "colombo-national-museum",
+    "colombo-tuk-tuk-tour",
+    "cook",
+    "dambulla",
+    "galle",
+    "gangaramaya-temple",
+    "little-adams-peak",
+    "minneriya",
+    "peradeniya-gardens",
+    "pinnawala",
+    "sigiriya",
+    "tea",
+    "tooth",
+    "whales",
+    "yala"
+   ]
+  },
+  {
+   "name": "Wikivoyage",
+   "url": "https://en.wikivoyage.org/wiki/Sri_Lanka",
+   "title": "Sri Lanka (See and Do sections)",
+   "seen": "2026-12-05",
+   "ids": [
+    "adams-peak",
+    "anuradhapura",
+    "arugam-bay-surf",
+    "bundala",
+    "ella-rock",
+    "esala-perahera",
+    "hikkaduwa-snorkel",
+    "horton-plains",
+    "kalpitiya-kitesurfing",
+    "knuckles-trek",
+    "kumana-safari",
+    "pinnawala",
+    "polonnaruwa",
+    "rafting",
+    "sinharaja",
+    "tooth",
+    "weligama-surf",
+    "whales"
+   ]
+  }
+ ],
+ "scores": {
+  "sigiriya": {
+   "score": 89,
+   "guides": {
+    "score": 67,
+    "count": 6,
+    "of": 9,
+    "lists": [
+     "Rough Guides",
+     "Time Out",
+     "Wanderlust",
+     "Yahoo Life UK",
+     "The Planet D",
+     "Trip.com (UK guide)"
+    ]
+   },
+   "wikipedia": {
+    "score": 100,
+    "title": "Sigiriya",
+    "views12m": 256909,
+    "url": "https://en.wikipedia.org/wiki/Sigiriya"
+   },
+   "reviews": {
+    "score": 99,
+    "reviews": 11937,
+    "site": "tripadvisor",
+    "listing": "Sigiriya (Rock Fortress)",
+    "url": "https://wanderlog.com/place/details/1899085",
+    "snippet": "Wanderlog page 'Sigiriya (Rock Fortress)': Tripadvisor 11937 reviews; Google 24388 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 11937,
+    "google": 24388
+   }
+  },
+  "pidurangala": {
+   "score": 49,
+   "guides": {
+    "score": 33,
+    "count": 3,
+    "of": 9,
+    "lists": [
+     "Time Out",
+     "Yahoo Life UK",
+     "The Planet D"
+    ]
+   },
+   "wikipedia": {
+    "score": 40,
+    "title": "Pidurangala Rock",
+    "views12m": 6297,
+    "url": "https://en.wikipedia.org/wiki/Pidurangala_Rock"
+   },
+   "reviews": {
+    "score": 74,
+    "reviews": 2604,
+    "site": "tripadvisor",
+    "listing": "Pidurangala Rock",
+    "url": "https://wanderlog.com/place/details/32007",
+    "snippet": "Wanderlog page 'Pidurangala Rock': Tripadvisor 2604 reviews; Google 11525 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 2604,
+    "google": 11525
+   }
+  },
+  "dambulla": {
+   "score": 72,
+   "guides": {
+    "score": 56,
+    "count": 5,
+    "of": 9,
+    "lists": [
+     "Rough Guides",
+     "Time Out",
+     "Yahoo Life UK",
+     "The Planet D",
+     "Trip.com (UK guide)"
+    ]
+   },
+   "wikipedia": {
+    "score": 74,
+    "title": "Dambulla cave temple",
+    "views12m": 51749,
+    "url": "https://en.wikipedia.org/wiki/Dambulla_cave_temple"
+   },
+   "reviews": {
+    "score": 87,
+    "reviews": 5889,
+    "site": "tripadvisor",
+    "listing": "Dambulla Cave Temple",
+    "url": "https://wanderlog.com/place/details/31984",
+    "snippet": "Wanderlog page 'Dambulla Cave Temple': Tripadvisor 5889 reviews; Google 17111 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 5889,
+    "google": 17111
+   }
+  },
+  "polonnaruwa": {
+   "score": 63,
+   "guides": {
+    "score": 56,
+    "count": 5,
+    "of": 9,
+    "lists": [
+     "Rough Guides",
+     "Time Out",
+     "Yahoo Life UK",
+     "The Planet D",
+     "Wikivoyage"
+    ]
+   },
+   "wikipedia": {
+    "score": 69,
+    "title": "Polonnaruwa",
+    "views12m": 37047,
+    "url": "https://en.wikipedia.org/wiki/Polonnaruwa"
+   },
+   "reviews": {
+    "score": 65,
+    "reviews": 1424,
+    "site": "google",
+    "listing": "Polonnaruwa Ancient City",
+    "url": "https://wanderlog.com/place/details/1131327",
+    "snippet": "Wanderlog page 'Polonnaruwa Ancient City': Google 1424 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": null,
+    "google": 1424,
+    "note": "Wanderlog shows Tripadvisor 1 review (data glitch), so Google used"
+   }
+  },
+  "minneriya": {
+   "score": 56,
+   "guides": {
+    "score": 56,
+    "count": 5,
+    "of": 9,
+    "lists": [
+     "Time Out",
+     "Wanderlust",
+     "Kuoni",
+     "The Planet D",
+     "Trip.com (UK guide)"
+    ]
+   },
+   "wikipedia": {
+    "score": 43,
+    "title": "Minneriya National Park",
+    "views12m": 7470,
+    "url": "https://en.wikipedia.org/wiki/Minneriya_National_Park"
+   },
+   "reviews": {
+    "score": 68,
+    "reviews": 1744,
+    "site": "tripadvisor",
+    "listing": "Minneriya National Park",
+    "url": "https://wanderlog.com/place/details/78829",
+    "snippet": "Wanderlog page 'Minneriya National Park': Tripadvisor 1744 reviews; Google 2062 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 1744,
+    "google": 2062
+   }
+  },
+  "kaudulla": {
+   "score": 39,
+   "guides": {
+    "score": 33,
+    "count": 3,
+    "of": 9,
+    "lists": [
+     "Time Out",
+     "Wanderlust",
+     "The Planet D"
+    ]
+   },
+   "wikipedia": {
+    "score": 25,
+    "title": "Kaudulla National Park",
+    "views12m": 2381,
+    "url": "https://en.wikipedia.org/wiki/Kaudulla_National_Park"
+   },
+   "reviews": {
+    "score": 60,
+    "reviews": 1067,
+    "site": "tripadvisor",
+    "listing": "Kaudulla National Park",
+    "url": "https://wanderlog.com/place/details/14357434",
+    "snippet": "Wanderlog page 'Kaudulla National Park': Tripadvisor 1067 reviews; Google 21 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 1067,
+    "google": 21
+   }
+  },
+  "hurulu": {
+   "score": 23,
+   "guides": {
+    "score": 11,
+    "count": 1,
+    "of": 9,
+    "lists": [
+     "The Planet D"
+    ]
+   },
+   "wikipedia": {
+    "score": 20,
+    "title": "Hurulu Forest Reserve",
+    "views12m": 1723,
+    "url": "https://en.wikipedia.org/wiki/Hurulu_Forest_Reserve"
+   },
+   "reviews": {
+    "score": 39,
+    "reviews": 290,
+    "site": "google",
+    "listing": "Hurulu Eco Park",
+    "url": "https://wanderlog.com/place/details/6933734",
+    "snippet": "Wanderlog page 'Hurulu Eco Park': Google 290 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": null,
+    "google": 290
+   }
+  },
+  "anuradhapura": {
+   "score": 66,
+   "guides": {
+    "score": 67,
+    "count": 6,
+    "of": 9,
+    "lists": [
+     "Rough Guides",
+     "Time Out",
+     "Wanderlust",
+     "The Planet D",
+     "Trip.com (UK guide)",
+     "Wikivoyage"
+    ]
+   },
+   "wikipedia": {
+    "score": 79,
+    "title": "Anuradhapura",
+    "views12m": 71263,
+    "url": "https://en.wikipedia.org/wiki/Anuradhapura"
+   },
+   "reviews": {
+    "score": 52,
+    "reviews": 656,
+    "site": "tripadvisor",
+    "listing": "Jaya Sri Maha Bodhi (main Anuradhapura sacred site)",
+    "url": "https://wanderlog.com/place/details/31983",
+    "snippet": "Wanderlog page 'Jaya Sri Maha Bodhi (main Anuradhapura sacred site)': Tripadvisor 656 reviews; Google 15140 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 656,
+    "google": 15140,
+    "note": "single site inside the sacred city, not the whole city"
+   }
+  },
+  "mihintale": {
+   "score": 40,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": 55,
+    "title": "Mihintale",
+    "views12m": 15292,
+    "url": "https://en.wikipedia.org/wiki/Mihintale"
+   },
+   "reviews": {
+    "score": 65,
+    "reviews": 1431,
+    "site": "tripadvisor",
+    "listing": "Mihintale",
+    "url": "https://wanderlog.com/place/details/261162",
+    "snippet": "Wanderlog page 'Mihintale': Tripadvisor 1431 reviews; Google 419 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 1431,
+    "google": 419
+   }
+  },
+  "ritigala": {
+   "score": 29,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": 45,
+    "title": "Ritigala",
+    "views12m": 8299,
+    "url": "https://en.wikipedia.org/wiki/Ritigala"
+   },
+   "reviews": {
+    "score": 41,
+    "reviews": 325,
+    "site": "tripadvisor",
+    "listing": "Ritigala Archaeological Site & Strict Natural Reserve",
+    "url": "https://wanderlog.com/place/details/582394",
+    "snippet": "Wanderlog page 'Ritigala Archaeological Site & Strict Natural Reserve': Tripadvisor 325 reviews; Google 412 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 325,
+    "google": 412
+   }
+  },
+  "aukana": {
+   "score": 41,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": 51,
+    "title": "Avukana Buddha statue",
+    "views12m": 12318,
+    "url": "https://en.wikipedia.org/wiki/Avukana_Buddha_statue"
+   },
+   "reviews": {
+    "score": 72,
+    "reviews": 2193,
+    "site": "google",
+    "listing": "Avukana Buddha Statue",
+    "url": "https://wanderlog.com/place/details/261173",
+    "snippet": "Wanderlog page 'Avukana Buddha Statue': Tripadvisor 97 reviews; Google 2193 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 97,
+    "google": 2193
+   }
+  },
+  "balloon": {
+   "score": 11,
+   "guides": {
+    "score": 11,
+    "count": 1,
+    "of": 9,
+    "lists": [
+     "Kuoni"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "village": {
+   "score": 16,
+   "guides": {
+    "score": 11,
+    "count": 1,
+    "of": 9,
+    "lists": [
+     "Time Out"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": 20,
+    "reviews": 86,
+    "site": "google",
+    "listing": "Hiriwadunna Walknow Tours Village & Lake Adventure",
+    "url": "https://wanderlog.com/place/details/9110021",
+    "snippet": "Wanderlog page 'Hiriwadunna Walknow Tours Village & Lake Adventure': Google 86 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": null,
+    "google": 86,
+    "note": "operator listing; same kind of village tour"
+   }
+  },
+  "ayurveda": {
+   "score": 22,
+   "guides": {
+    "score": 22,
+    "count": 2,
+    "of": 9,
+    "lists": [
+     "Rough Guides",
+     "Hostelworld"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "wasgamuwa": {
+   "score": 29,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": 28,
+    "title": "Wasgamuwa National Park",
+    "views12m": 2919,
+    "url": "https://en.wikipedia.org/wiki/Wasgamuwa_National_Park"
+   },
+   "reviews": {
+    "score": 60,
+    "reviews": 1099,
+    "site": "google",
+    "listing": "Wasgamuwa National Park",
+    "url": "https://wanderlog.com/place/details/261189",
+    "snippet": "Wanderlog page 'Wasgamuwa National Park': Tripadvisor 82 reviews; Google 1099 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 82,
+    "google": 1099
+   }
+  },
+  "namal-uyana": {
+   "score": 30,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": 59,
+    "reviews": 971,
+    "site": "google",
+    "listing": "Jathika Namal Uyana",
+    "url": "https://wanderlog.com/place/details/1704019",
+    "snippet": "Wanderlog page 'Jathika Namal Uyana': Tripadvisor 53 reviews; Google 971 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 53,
+    "google": 971
+   }
+  },
+  "elephant-ride": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "tooth": {
+   "score": 89,
+   "guides": {
+    "score": 89,
+    "count": 8,
+    "of": 9,
+    "lists": [
+     "Rough Guides",
+     "Wanderlust",
+     "Kuoni",
+     "Hostelworld",
+     "Yahoo Life UK",
+     "The Planet D",
+     "Trip.com (UK guide)",
+     "Wikivoyage"
+    ]
+   },
+   "wikipedia": {
+    "score": 79,
+    "title": "Temple of the Tooth",
+    "views12m": 69820,
+    "url": "https://en.wikipedia.org/wiki/Temple_of_the_Tooth"
+   },
+   "reviews": {
+    "score": 99,
+    "reviews": 12271,
+    "site": "tripadvisor",
+    "listing": "Sri Dalada Maligawa (Temple of the Sacred Tooth Relic)",
+    "url": "https://wanderlog.com/place/details/5627",
+    "snippet": "Wanderlog page 'Sri Dalada Maligawa (Temple of the Sacred Tooth Relic)': Tripadvisor 12271 reviews; Google 33846 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 12271,
+    "google": 33846
+   }
+  },
+  "peradeniya-gardens": {
+   "score": 55,
+   "guides": {
+    "score": 33,
+    "count": 3,
+    "of": 9,
+    "lists": [
+     "Rough Guides",
+     "Hostelworld",
+     "Trip.com (UK guide)"
+    ]
+   },
+   "wikipedia": {
+    "score": 50,
+    "title": "Royal Botanic Gardens, Peradeniya",
+    "views12m": 11650,
+    "url": "https://en.wikipedia.org/wiki/Royal_Botanic_Gardens%2C_Peradeniya"
+   },
+   "reviews": {
+    "score": 81,
+    "reviews": 3896,
+    "site": "tripadvisor",
+    "listing": "Royal Botanic Gardens, Peradeniya",
+    "url": "https://wanderlog.com/place/details/31987",
+    "snippet": "Wanderlog page 'Royal Botanic Gardens, Peradeniya': Tripadvisor 3896 reviews; Google 24530 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 3896,
+    "google": 24530
+   }
+  },
+  "kandy-dance-show": {
+   "score": 56,
+   "guides": {
+    "score": 44,
+    "count": 4,
+    "of": 9,
+    "lists": [
+     "Rough Guides",
+     "Kuoni",
+     "Hostelworld",
+     "Yahoo Life UK"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": 67,
+    "reviews": 1694,
+    "site": "google",
+    "listing": "Kandyan Cultural Centre",
+    "url": "https://wanderlog.com/place/details/2331046",
+    "snippet": "Wanderlog page 'Kandyan Cultural Centre': Google 1694 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": null,
+    "google": 1694,
+    "note": "main dance-show venue in Kandy"
+   }
+  },
+  "udawattakele": {
+   "score": 26,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": 33,
+    "title": "Udawattakele Forest Reserve",
+    "views12m": 3979,
+    "url": "https://en.wikipedia.org/wiki/Udawattakele_Forest_Reserve"
+   },
+   "reviews": {
+    "score": 46,
+    "reviews": 452,
+    "site": "tripadvisor",
+    "listing": "Udawatta Kele Sanctuary",
+    "url": "https://wanderlog.com/place/details/5630",
+    "snippet": "Wanderlog page 'Udawatta Kele Sanctuary': Tripadvisor 452 reviews; Google 3417 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 452,
+    "google": 3417
+   }
+  },
+  "spice-garden-matale": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "pinnawala": {
+   "score": 56,
+   "guides": {
+    "score": 33,
+    "count": 3,
+    "of": 9,
+    "lists": [
+     "Time Out",
+     "Trip.com (UK guide)",
+     "Wikivoyage"
+    ]
+   },
+   "wikipedia": {
+    "score": 53,
+    "title": "Pinnawala Elephant Orphanage",
+    "views12m": 13643,
+    "url": "https://en.wikipedia.org/wiki/Pinnawala_Elephant_Orphanage"
+   },
+   "reviews": {
+    "score": 82,
+    "reviews": 4237,
+    "site": "tripadvisor",
+    "listing": "Pinnawala Elephant Orphanage",
+    "url": "https://wanderlog.com/place/details/283024",
+    "snippet": "Wanderlog page 'Pinnawala Elephant Orphanage': Tripadvisor 4237 reviews; Google 3888 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 4237,
+    "google": 3888
+   }
+  },
+  "esala-perahera": {
+   "score": 42,
+   "guides": {
+    "score": 22,
+    "count": 2,
+    "of": 9,
+    "lists": [
+     "Wanderlust",
+     "Wikivoyage"
+    ]
+   },
+   "wikipedia": {
+    "score": 62,
+    "title": "Kandy Esala Perahera",
+    "views12m": 24621,
+    "url": "https://en.wikipedia.org/wiki/Kandy_Esala_Perahera"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "rafting": {
+   "score": 11,
+   "guides": {
+    "score": 11,
+    "count": 1,
+    "of": 9,
+    "lists": [
+     "Wikivoyage"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "kitulgala-canyoning": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "knuckles-trek": {
+   "score": 50,
+   "guides": {
+    "score": 33,
+    "count": 3,
+    "of": 9,
+    "lists": [
+     "Time Out",
+     "Yahoo Life UK",
+     "Wikivoyage"
+    ]
+   },
+   "wikipedia": {
+    "score": 46,
+    "title": "Knuckles Mountain Range",
+    "views12m": 9014,
+    "url": "https://en.wikipedia.org/wiki/Knuckles_Mountain_Range"
+   },
+   "reviews": {
+    "score": 72,
+    "reviews": 2238,
+    "site": "google",
+    "listing": "Knuckles Forest Reserve",
+    "url": "https://wanderlog.com/place/details/2013292",
+    "snippet": "Wanderlog page 'Knuckles Forest Reserve': Google 2238 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": null,
+    "google": 2238,
+    "note": "reserve page, not a hike operator"
+   }
+  },
+  "tea": {
+   "score": 56,
+   "guides": {
+    "score": 56,
+    "count": 5,
+    "of": 9,
+    "lists": [
+     "Time Out",
+     "Wanderlust",
+     "Hostelworld",
+     "The Planet D",
+     "Trip.com (UK guide)"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "tea-plucking": {
+   "score": 11,
+   "guides": {
+    "score": 11,
+    "count": 1,
+    "of": 9,
+    "lists": [
+     "Kuoni"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "gregory-lake": {
+   "score": 9,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": 0,
+    "title": "Gregory Lake",
+    "views12m": 505,
+    "url": "https://en.wikipedia.org/wiki/Gregory_Lake"
+   },
+   "reviews": {
+    "score": 28,
+    "reviews": 143,
+    "site": "google",
+    "listing": "Lake Gregory",
+    "url": "https://wanderlog.com/place/details/79040",
+    "snippet": "Wanderlog page 'Lake Gregory': Google 143 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": null,
+    "google": 143
+   }
+  },
+  "horton-plains": {
+   "score": 52,
+   "guides": {
+    "score": 22,
+    "count": 2,
+    "of": 9,
+    "lists": [
+     "Time Out",
+     "Wikivoyage"
+    ]
+   },
+   "wikipedia": {
+    "score": 59,
+    "title": "Horton Plains National Park",
+    "views12m": 19760,
+    "url": "https://en.wikipedia.org/wiki/Horton_Plains_National_Park"
+   },
+   "reviews": {
+    "score": 75,
+    "reviews": 2645,
+    "site": "tripadvisor",
+    "listing": "Horton Plains National Park",
+    "url": "https://wanderlog.com/place/details/6513",
+    "snippet": "Wanderlog page 'Horton Plains National Park': Tripadvisor 2645 reviews; Google 10733 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 2645,
+    "google": 10733
+   }
+  },
+  "adams-peak": {
+   "score": 68,
+   "guides": {
+    "score": 56,
+    "count": 5,
+    "of": 9,
+    "lists": [
+     "Rough Guides",
+     "Time Out",
+     "Kuoni",
+     "The Planet D",
+     "Wikivoyage"
+    ]
+   },
+   "wikipedia": {
+    "score": 81,
+    "title": "Adam's Peak",
+    "views12m": 77151,
+    "url": "https://en.wikipedia.org/wiki/Adam%27s_Peak"
+   },
+   "reviews": {
+    "score": 66,
+    "reviews": 1539,
+    "site": "tripadvisor",
+    "listing": "Sri Pada / Adam's Peak",
+    "url": "https://wanderlog.com/place/details/26161",
+    "snippet": "Wanderlog page 'Sri Pada / Adam's Peak': Tripadvisor 1539 reviews; Google 6393 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 1539,
+    "google": 6393
+   }
+  },
+  "little-adams-peak": {
+   "score": 60,
+   "guides": {
+    "score": 33,
+    "count": 3,
+    "of": 9,
+    "lists": [
+     "Time Out",
+     "The Planet D",
+     "Trip.com (UK guide)"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": 87,
+    "reviews": 5649,
+    "site": "tripadvisor",
+    "listing": "Little Adam's Peak",
+    "url": "https://wanderlog.com/place/details/494190",
+    "snippet": "Wanderlog page 'Little Adam's Peak': Tripadvisor 5649 reviews; Google 1290 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 5649,
+    "google": 1290
+   }
+  },
+  "nine-arches": {
+   "score": 49,
+   "guides": {
+    "score": 56,
+    "count": 5,
+    "of": 9,
+    "lists": [
+     "Time Out",
+     "Wanderlust",
+     "Kuoni",
+     "Yahoo Life UK",
+     "The Planet D"
+    ]
+   },
+   "wikipedia": {
+    "score": 15,
+    "title": "Nine Arches Bridge",
+    "views12m": 1320,
+    "url": "https://en.wikipedia.org/wiki/Nine_Arches_Bridge"
+   },
+   "reviews": {
+    "score": 76,
+    "reviews": 2950,
+    "site": "tripadvisor",
+    "listing": "Nine Arches Bridge Viewpoint",
+    "url": "https://wanderlog.com/place/details/2544284",
+    "snippet": "Wanderlog page 'Nine Arches Bridge Viewpoint': Tripadvisor 2950 reviews; Google 2748 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 2950,
+    "google": 2748
+   }
+  },
+  "ella-rock": {
+   "score": 58,
+   "guides": {
+    "score": 44,
+    "count": 4,
+    "of": 9,
+    "lists": [
+     "Time Out",
+     "Hostelworld",
+     "The Planet D",
+     "Wikivoyage"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": 71,
+    "reviews": 2079,
+    "site": "google",
+    "listing": "Ella Rock View Point",
+    "url": "https://wanderlog.com/place/details/844444",
+    "snippet": "Wanderlog page 'Ella Rock View Point': Google 2079 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": null,
+    "google": 2079
+   }
+  },
+  "ravana-falls": {
+   "score": 43,
+   "guides": {
+    "score": 22,
+    "count": 2,
+    "of": 9,
+    "lists": [
+     "Time Out",
+     "Hostelworld"
+    ]
+   },
+   "wikipedia": {
+    "score": 51,
+    "title": "Ravana Ella",
+    "views12m": 12051,
+    "url": "https://en.wikipedia.org/wiki/Ravana_Ella"
+   },
+   "reviews": {
+    "score": 55,
+    "reviews": 774,
+    "site": "google",
+    "listing": "Kuda Ravana Ella waterfall",
+    "url": "https://wanderlog.com/place/details/2544322",
+    "snippet": "Wanderlog page 'Kuda Ravana Ella waterfall': Google 774 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": null,
+    "google": 774
+   }
+  },
+  "ella-zipline": {
+   "score": 22,
+   "guides": {
+    "score": 11,
+    "count": 1,
+    "of": 9,
+    "lists": [
+     "Kuoni"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": 33,
+    "reviews": 202,
+    "site": "tripadvisor",
+    "listing": "Flying Ravana Adventure Park",
+    "url": "https://wanderlog.com/place/details/79167",
+    "snippet": "Wanderlog page 'Flying Ravana Adventure Park': Tripadvisor 202 reviews; Google 4451 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 202,
+    "google": 4451
+   }
+  },
+  "ella-cooking": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "lipton-seat": {
+   "score": 38,
+   "guides": {
+    "score": 11,
+    "count": 1,
+    "of": 9,
+    "lists": [
+     "Wanderlust"
+    ]
+   },
+   "wikipedia": {
+    "score": 43,
+    "title": "Haputale",
+    "views12m": 7408,
+    "url": "https://en.wikipedia.org/wiki/Haputale"
+   },
+   "reviews": {
+    "score": 61,
+    "reviews": 1126,
+    "site": "tripadvisor",
+    "listing": "Lipton's Seat",
+    "url": "https://wanderlog.com/place/details/32000",
+    "snippet": "Wanderlog page 'Lipton's Seat': Tripadvisor 1126 reviews; Google 5697 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 1126,
+    "google": 5697
+   }
+  },
+  "train": {
+   "score": 34,
+   "guides": {
+    "score": 33,
+    "count": 3,
+    "of": 9,
+    "lists": [
+     "Wanderlust",
+     "Hostelworld",
+     "The Planet D"
+    ]
+   },
+   "wikipedia": {
+    "score": 35,
+    "title": "Main Line (Sri Lanka)",
+    "views12m": 4471,
+    "url": "https://en.wikipedia.org/wiki/Main_Line_%28Sri_Lanka%29"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "yala": {
+   "score": 78,
+   "guides": {
+    "score": 78,
+    "count": 7,
+    "of": 9,
+    "lists": [
+     "Rough Guides",
+     "Time Out",
+     "Wanderlust",
+     "Kuoni",
+     "Yahoo Life UK",
+     "The Planet D",
+     "Trip.com (UK guide)"
+    ]
+   },
+   "wikipedia": {
+    "score": 67,
+    "title": "Yala National Park",
+    "views12m": 32495,
+    "url": "https://en.wikipedia.org/wiki/Yala_National_Park"
+   },
+   "reviews": {
+    "score": 89,
+    "reviews": 6406,
+    "site": "google",
+    "listing": "Yala National Park",
+    "url": "https://wanderlog.com/place/details/78557",
+    "snippet": "Wanderlog page 'Yala National Park': Tripadvisor 69 reviews; Google 6406 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 69,
+    "google": 6406
+   }
+  },
+  "udawalawe": {
+   "score": 62,
+   "guides": {
+    "score": 56,
+    "count": 5,
+    "of": 9,
+    "lists": [
+     "Time Out",
+     "Wanderlust",
+     "Hostelworld",
+     "Yahoo Life UK",
+     "The Planet D"
+    ]
+   },
+   "wikipedia": {
+    "score": 50,
+    "title": "Udawalawe National Park",
+    "views12m": 11710,
+    "url": "https://en.wikipedia.org/wiki/Udawalawe_National_Park"
+   },
+   "reviews": {
+    "score": 81,
+    "reviews": 3954,
+    "site": "tripadvisor",
+    "listing": "Udawalawe National Park",
+    "url": "https://wanderlog.com/place/details/31977",
+    "snippet": "Wanderlog page 'Udawalawe National Park': Tripadvisor 3954 reviews; Google 7133 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 3954,
+    "google": 7133
+   }
+  },
+  "elephant-transit-home": {
+   "score": 34,
+   "guides": {
+    "score": 11,
+    "count": 1,
+    "of": 9,
+    "lists": [
+     "The Planet D"
+    ]
+   },
+   "wikipedia": {
+    "score": 31,
+    "title": "Udawalawe Elephant Transit Home",
+    "views12m": 3527,
+    "url": "https://en.wikipedia.org/wiki/Udawalawe_Elephant_Transit_Home"
+   },
+   "reviews": {
+    "score": 59,
+    "reviews": 976,
+    "site": "tripadvisor",
+    "listing": "Elephant Transit Home",
+    "url": "https://wanderlog.com/place/details/31989",
+    "snippet": "Wanderlog page 'Elephant Transit Home': Tripadvisor 976 reviews; Google 3297 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 976,
+    "google": 3297
+   }
+  },
+  "whales": {
+   "score": 67,
+   "guides": {
+    "score": 67,
+    "count": 6,
+    "of": 9,
+    "lists": [
+     "Rough Guides",
+     "Time Out",
+     "Wanderlust",
+     "The Planet D",
+     "Trip.com (UK guide)",
+     "Wikivoyage"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "snorkel": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "tube": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "galle": {
+   "score": 80,
+   "guides": {
+    "score": 89,
+    "count": 8,
+    "of": 9,
+    "lists": [
+     "Rough Guides",
+     "Time Out",
+     "Wanderlust",
+     "Kuoni",
+     "Hostelworld",
+     "Yahoo Life UK",
+     "The Planet D",
+     "Trip.com (UK guide)"
+    ]
+   },
+   "wikipedia": {
+    "score": 73,
+    "title": "Galle Fort",
+    "views12m": 47806,
+    "url": "https://en.wikipedia.org/wiki/Galle_Fort"
+   },
+   "reviews": {
+    "score": 79,
+    "reviews": 3522,
+    "site": "tripadvisor",
+    "listing": "Galle Dutch Fort",
+    "url": "https://wanderlog.com/place/details/78580",
+    "snippet": "Wanderlog page 'Galle Dutch Fort': Tripadvisor 3522 reviews; Google 22909 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 3522,
+    "google": 22909
+   }
+  },
+  "cook": {
+   "score": 33,
+   "guides": {
+    "score": 33,
+    "count": 3,
+    "of": 9,
+    "lists": [
+     "Hostelworld",
+     "The Planet D",
+     "Trip.com (UK guide)"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "homestay": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "falls": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "unawatuna-jungle-beach": {
+   "score": 36,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": 72,
+    "reviews": 2312,
+    "site": "google",
+    "listing": "Jungle Beach, Unawatuna",
+    "url": "https://wanderlog.com/place/details/741879",
+    "snippet": "Wanderlog page 'Jungle Beach, Unawatuna': Google 2312 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": null,
+    "google": 2312,
+    "note": "Jungle Beach only; Unawatuna Beach not counted"
+   }
+  },
+  "weligama-surf": {
+   "score": 42,
+   "guides": {
+    "score": 33,
+    "count": 3,
+    "of": 9,
+    "lists": [
+     "Kuoni",
+     "Yahoo Life UK",
+     "Wikivoyage"
+    ]
+   },
+   "wikipedia": {
+    "score": 51,
+    "title": "Weligama",
+    "views12m": 12439,
+    "url": "https://en.wikipedia.org/wiki/Weligama"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "hiriketiya": {
+   "score": 44,
+   "guides": {
+    "score": 11,
+    "count": 1,
+    "of": 9,
+    "lists": [
+     "Yahoo Life UK"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": 76,
+    "reviews": 2891,
+    "site": "google",
+    "listing": "Hiriketiya Beach",
+    "url": "https://wanderlog.com/place/details/225532",
+    "snippet": "Wanderlog page 'Hiriketiya Beach': Tripadvisor 132 reviews; Google 2891 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 132,
+    "google": 2891
+   }
+  },
+  "coconut-tree-hill": {
+   "score": 48,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": 97,
+    "reviews": 10548,
+    "site": "google",
+    "listing": "Coconut Tree Hill, Mirissa",
+    "url": "https://wanderlog.com/place/details/480659",
+    "snippet": "Wanderlog page 'Coconut Tree Hill, Mirissa': Tripadvisor 173 reviews; Google 10548 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 173,
+    "google": 10548
+   }
+  },
+  "secret-beach": {
+   "score": 34,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": 68,
+    "reviews": 1804,
+    "site": "google",
+    "listing": "Secret Beach Mirissa",
+    "url": "https://wanderlog.com/place/details/480661",
+    "snippet": "Wanderlog page 'Secret Beach Mirissa': Tripadvisor 195 reviews; Google 1804 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 195,
+    "google": 1804
+   }
+  },
+  "stilt-fishermen": {
+   "score": 46,
+   "guides": {
+    "score": 33,
+    "count": 3,
+    "of": 9,
+    "lists": [
+     "Wanderlust",
+     "Yahoo Life UK",
+     "The Planet D"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": 58,
+    "reviews": 967,
+    "site": "google",
+    "listing": "Stilt Fisherman Sri Lanka (Koggala)",
+    "url": "https://wanderlog.com/place/details/225556",
+    "snippet": "Wanderlog page 'Stilt Fisherman Sri Lanka (Koggala)': Tripadvisor 75 reviews; Google 967 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 75,
+    "google": 967
+   }
+  },
+  "koggala-kayak": {
+   "score": 12,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": 24,
+    "title": "Koggala Lagoon",
+    "views12m": 2229,
+    "url": "https://en.wikipedia.org/wiki/Koggala_Lagoon"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "madu-river": {
+   "score": 40,
+   "guides": {
+    "score": 11,
+    "count": 1,
+    "of": 9,
+    "lists": [
+     "The Planet D"
+    ]
+   },
+   "wikipedia": {
+    "score": 37,
+    "title": "Madu Ganga",
+    "views12m": 5097,
+    "url": "https://en.wikipedia.org/wiki/Madu_Ganga"
+   },
+   "reviews": {
+    "score": 71,
+    "reviews": 2116,
+    "site": "google",
+    "listing": "Madu River Safari by Buddhi",
+    "url": "https://wanderlog.com/place/details/10622726",
+    "snippet": "Wanderlog page 'Madu River Safari by Buddhi': Google 2116 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": null,
+    "google": 2116,
+    "note": "tour operator listing, best-known Madu River boat safari; not an official attraction page"
+   }
+  },
+  "kosgoda-turtles": {
+   "score": 29,
+   "guides": {
+    "score": 11,
+    "count": 1,
+    "of": 9,
+    "lists": [
+     "The Planet D"
+    ]
+   },
+   "wikipedia": {
+    "score": 22,
+    "title": "Kosgoda",
+    "views12m": 2029,
+    "url": "https://en.wikipedia.org/wiki/Kosgoda"
+   },
+   "reviews": {
+    "score": 55,
+    "reviews": 774,
+    "site": "google",
+    "listing": "Kosgoda Turtle Conservation and Research Centre",
+    "url": "https://wanderlog.com/place/details/574251",
+    "snippet": "Wanderlog page 'Kosgoda Turtle Conservation and Research Centre': Tripadvisor 59 reviews; Google 774 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 59,
+    "google": 774,
+    "note": "another Kosgoda listing (Sea Turtle Conservation Project) shows about 1,288 Google; id not found"
+   }
+  },
+  "rekawa-turtle-watch": {
+   "score": 26,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": "Rekawa",
+    "views12m": null,
+    "url": "https://en.wikipedia.org/wiki/Rekawa"
+   },
+   "reviews": {
+    "score": 51,
+    "reviews": 612,
+    "site": "tripadvisor",
+    "listing": "Turtle Watch Rekawa",
+    "url": "https://wanderlog.com/place/details/225545",
+    "snippet": "Wanderlog page 'Turtle Watch Rekawa': Tripadvisor 612 reviews; Google 980 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 612,
+    "google": 980
+   }
+  },
+  "bentota-watersports": {
+   "score": 22,
+   "guides": {
+    "score": 22,
+    "count": 2,
+    "of": 9,
+    "lists": [
+     "Rough Guides",
+     "The Planet D"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "lunuganga": {
+   "score": 32,
+   "guides": {
+    "score": 11,
+    "count": 1,
+    "of": 9,
+    "lists": [
+     "Kuoni"
+    ]
+   },
+   "wikipedia": {
+    "score": 40,
+    "title": "Lunuganga",
+    "views12m": 5986,
+    "url": "https://en.wikipedia.org/wiki/Lunuganga"
+   },
+   "reviews": {
+    "score": 46,
+    "reviews": 431,
+    "site": "tripadvisor",
+    "listing": "Lunuganga by Teardrop Hotels",
+    "url": "https://wanderlog.com/place/details/225510",
+    "snippet": "Wanderlog page 'Lunuganga by Teardrop Hotels': Tripadvisor 431 reviews; Google 1052 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 431,
+    "google": 1052
+   }
+  },
+  "hikkaduwa-snorkel": {
+   "score": 18,
+   "guides": {
+    "score": 11,
+    "count": 1,
+    "of": 9,
+    "lists": [
+     "Wikivoyage"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": 26,
+    "reviews": 126,
+    "site": "google",
+    "listing": "Hikkaduwa Coral Reef",
+    "url": "https://wanderlog.com/place/details/1022137",
+    "snippet": "Wanderlog page 'Hikkaduwa Coral Reef': Google 126 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": null,
+    "google": 126,
+    "note": "small count; Hikkaduwa Marine NP page has only 8"
+   }
+  },
+  "south-diving": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "sinharaja": {
+   "score": 46,
+   "guides": {
+    "score": 33,
+    "count": 3,
+    "of": 9,
+    "lists": [
+     "Rough Guides",
+     "Time Out",
+     "Wikivoyage"
+    ]
+   },
+   "wikipedia": {
+    "score": 57,
+    "title": "Sinharaja Forest Reserve",
+    "views12m": 17226,
+    "url": "https://en.wikipedia.org/wiki/Sinharaja_Forest_Reserve"
+   },
+   "reviews": {
+    "score": 49,
+    "reviews": 529,
+    "site": "tripadvisor",
+    "listing": "Sinharaja Forest Reserve",
+    "url": "https://wanderlog.com/place/details/118091",
+    "snippet": "Wanderlog page 'Sinharaja Forest Reserve': Tripadvisor 529 reviews; Google 2493 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 529,
+    "google": 2493
+   }
+  },
+  "bundala": {
+   "score": 28,
+   "guides": {
+    "score": 22,
+    "count": 2,
+    "of": 9,
+    "lists": [
+     "Rough Guides",
+     "Wikivoyage"
+    ]
+   },
+   "wikipedia": {
+    "score": 35,
+    "title": "Bundala National Park",
+    "views12m": 4380,
+    "url": "https://en.wikipedia.org/wiki/Bundala_National_Park"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "kataragama": {
+   "score": 36,
+   "guides": {
+    "score": 11,
+    "count": 1,
+    "of": 9,
+    "lists": [
+     "Rough Guides"
+    ]
+   },
+   "wikipedia": {
+    "score": 57,
+    "title": "Kataragama",
+    "views12m": 17716,
+    "url": "https://en.wikipedia.org/wiki/Kataragama"
+   },
+   "reviews": {
+    "score": 41,
+    "reviews": 333,
+    "site": "tripadvisor",
+    "listing": "Ruhunu Maha Kataragama Dewalaya",
+    "url": "https://wanderlog.com/place/details/32010",
+    "snippet": "Wanderlog page 'Ruhunu Maha Kataragama Dewalaya': Tripadvisor 333 reviews; Google 6496 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 333,
+    "google": 6496
+   }
+  },
+  "unawatuna-nights": {
+   "score": 11,
+   "guides": {
+    "score": 11,
+    "count": 1,
+    "of": 9,
+    "lists": [
+     "The Planet D"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "thalpe-yoga": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "pigeon-island-snorkel": {
+   "score": 20,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": 41,
+    "title": "Pigeon Island National Park",
+    "views12m": 6420,
+    "url": "https://en.wikipedia.org/wiki/Pigeon_Island_National_Park"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "trinco-whales": {
+   "score": 33,
+   "guides": {
+    "score": 33,
+    "count": 3,
+    "of": 9,
+    "lists": [
+     "Rough Guides",
+     "Time Out",
+     "The Planet D"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "koneswaram-temple": {
+   "score": 33,
+   "guides": {
+    "score": 11,
+    "count": 1,
+    "of": 9,
+    "lists": [
+     "Wanderlust"
+    ]
+   },
+   "wikipedia": {
+    "score": 31,
+    "title": "Koneswaram temple",
+    "views12m": 3453,
+    "url": "https://en.wikipedia.org/wiki/Koneswaram_temple"
+   },
+   "reviews": {
+    "score": 58,
+    "reviews": 957,
+    "site": "tripadvisor",
+    "listing": "Thirukoneswaram Kovil",
+    "url": "https://wanderlog.com/place/details/265853",
+    "snippet": "Wanderlog page 'Thirukoneswaram Kovil': Tripadvisor 957 reviews; Google 6087 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 957,
+    "google": 6087
+   }
+  },
+  "kanniya-hot-springs": {
+   "score": 28,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": 40,
+    "title": "Kanniya Hot Springs",
+    "views12m": 6103,
+    "url": "https://en.wikipedia.org/wiki/Kanniya_Hot_Springs"
+   },
+   "reviews": {
+    "score": 44,
+    "reviews": 402,
+    "site": "tripadvisor",
+    "listing": "Kanniya Hot Water Springs",
+    "url": "https://wanderlog.com/place/details/265868",
+    "snippet": "Wanderlog page 'Kanniya Hot Water Springs': Tripadvisor 402 reviews; Google 2908 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 402,
+    "google": 2908
+   }
+  },
+  "nilaveli-marble-beach": {
+   "score": 24,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": 47,
+    "reviews": 484,
+    "site": "tripadvisor",
+    "listing": "Nilaveli Beach",
+    "url": "https://wanderlog.com/place/details/32015",
+    "snippet": "Wanderlog page 'Nilaveli Beach': Tripadvisor 484 reviews; Google 1621 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 484,
+    "google": 1621,
+    "note": "Nilaveli only; Marble Beach (id 990739) has TA 408, Google 1828"
+   }
+  },
+  "pasikudah-water-sports": {
+   "score": 26,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": 51,
+    "reviews": 601,
+    "site": "tripadvisor",
+    "listing": "Pasikuda Beach",
+    "url": "https://wanderlog.com/place/details/32009",
+    "snippet": "Wanderlog page 'Pasikuda Beach': Tripadvisor 601 reviews; Google 1506 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 601,
+    "google": 1506,
+    "note": "beach listing, not water sports"
+   }
+  },
+  "batticaloa-lagoon": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": 0,
+    "reviews": 25,
+    "site": "google",
+    "listing": "Batticaloa Lagoon",
+    "url": "https://wanderlog.com/place/details/8097870",
+    "snippet": "Wanderlog page 'Batticaloa Lagoon': Google 25 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": null,
+    "google": 25,
+    "note": "very few reviews; weak"
+   }
+  },
+  "arugam-bay-surf": {
+   "score": 61,
+   "guides": {
+    "score": 67,
+    "count": 6,
+    "of": 9,
+    "lists": [
+     "Rough Guides",
+     "Time Out",
+     "Wanderlust",
+     "Yahoo Life UK",
+     "The Planet D",
+     "Wikivoyage"
+    ]
+   },
+   "wikipedia": {
+    "score": 55,
+    "title": "Arugam Bay",
+    "views12m": 15796,
+    "url": "https://en.wikipedia.org/wiki/Arugam_Bay"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "kumana-safari": {
+   "score": 39,
+   "guides": {
+    "score": 33,
+    "count": 3,
+    "of": 9,
+    "lists": [
+     "Rough Guides",
+     "Time Out",
+     "Wikivoyage"
+    ]
+   },
+   "wikipedia": {
+    "score": 32,
+    "title": "Kumana National Park",
+    "views12m": 3673,
+    "url": "https://en.wikipedia.org/wiki/Kumana_National_Park"
+   },
+   "reviews": {
+    "score": 51,
+    "reviews": 611,
+    "site": "google",
+    "listing": "Kumana National Park",
+    "url": "https://wanderlog.com/place/details/265858",
+    "snippet": "Wanderlog page 'Kumana National Park': Tripadvisor 95 reviews; Google 611 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 95,
+    "google": 611
+   }
+  },
+  "lahugala-elephants": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "elephant-rock-muhudu": {
+   "score": 31,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": 62,
+    "reviews": 1173,
+    "site": "google",
+    "listing": "Muhudu Maha Viharaya",
+    "url": "https://wanderlog.com/place/details/990776",
+    "snippet": "Wanderlog page 'Muhudu Maha Viharaya': Google 1173 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": null,
+    "google": 1173,
+    "note": "Muhudu temple only; Elephant Rock has no own page"
+   }
+  },
+  "gal-oya-boat-safari": {
+   "score": 29,
+   "guides": {
+    "score": 11,
+    "count": 1,
+    "of": 9,
+    "lists": [
+     "Wanderlust"
+    ]
+   },
+   "wikipedia": {
+    "score": 26,
+    "title": "Gal Oya National Park",
+    "views12m": 2487,
+    "url": "https://en.wikipedia.org/wiki/Gal_Oya_National_Park"
+   },
+   "reviews": {
+    "score": 51,
+    "reviews": 593,
+    "site": "google",
+    "listing": "Gal Oya Valley National Park",
+    "url": "https://wanderlog.com/place/details/1893594",
+    "snippet": "Wanderlog page 'Gal Oya Valley National Park': Google 593 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": null,
+    "google": 593
+   }
+  },
+  "jaffna-city-temples": {
+   "score": 42,
+   "guides": {
+    "score": 33,
+    "count": 3,
+    "of": 9,
+    "lists": [
+     "Time Out",
+     "Wanderlust",
+     "Yahoo Life UK"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": 51,
+    "reviews": 596,
+    "site": "tripadvisor",
+    "listing": "Nallur Kandaswamy Kovil",
+    "url": "https://wanderlog.com/place/details/31981",
+    "snippet": "Wanderlog page 'Nallur Kandaswamy Kovil': Tripadvisor 596 reviews; Google 6027 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 596,
+    "google": 6027,
+    "note": "Nallur temple only"
+   }
+  },
+  "delft-nainativu-islands": {
+   "score": 21,
+   "guides": {
+    "score": 22,
+    "count": 2,
+    "of": 9,
+    "lists": [
+     "Time Out",
+     "Wanderlust"
+    ]
+   },
+   "wikipedia": {
+    "score": 8,
+    "title": "Delft Island",
+    "views12m": 849,
+    "url": "https://en.wikipedia.org/wiki/Delft_Island"
+   },
+   "reviews": {
+    "score": 32,
+    "reviews": 190,
+    "site": "tripadvisor",
+    "listing": "Neduntheevu (Delft Island)",
+    "url": "https://wanderlog.com/place/details/284485",
+    "snippet": "Wanderlog page 'Neduntheevu (Delft Island)': Tripadvisor 190 reviews; Google 93 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 190,
+    "google": 93,
+    "note": "Delft only; Nainativu not counted"
+   }
+  },
+  "jaffna-food": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "mannar-baobab-adams-bridge": {
+   "score": 31,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": 62,
+    "reviews": 1234,
+    "site": "google",
+    "listing": "Baobab Tree Pallimunai, Mannar",
+    "url": "https://wanderlog.com/place/details/284503",
+    "snippet": "Wanderlog page 'Baobab Tree Pallimunai, Mannar': Tripadvisor 59 reviews; Google 1234 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 59,
+    "google": 1234,
+    "note": "baobab only"
+   }
+  },
+  "vankalai-flamingos": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "colombo-tuk-tuk-tour": {
+   "score": 22,
+   "guides": {
+    "score": 22,
+    "count": 2,
+    "of": 9,
+    "lists": [
+     "Hostelworld",
+     "Trip.com (UK guide)"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "colombo-street-food-tour": {
+   "score": 11,
+   "guides": {
+    "score": 11,
+    "count": 1,
+    "of": 9,
+    "lists": [
+     "Time Out"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "colombo-cooking-class": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "gangaramaya-temple": {
+   "score": 56,
+   "guides": {
+    "score": 33,
+    "count": 3,
+    "of": 9,
+    "lists": [
+     "Wanderlust",
+     "The Planet D",
+     "Trip.com (UK guide)"
+    ]
+   },
+   "wikipedia": {
+    "score": 56,
+    "title": "Gangaramaya Temple",
+    "views12m": 16797,
+    "url": "https://en.wikipedia.org/wiki/Gangaramaya_Temple"
+   },
+   "reviews": {
+    "score": 78,
+    "reviews": 3190,
+    "site": "tripadvisor",
+    "listing": "Gangaramaya Temple",
+    "url": "https://wanderlog.com/place/details/3638",
+    "snippet": "Wanderlog page 'Gangaramaya Temple': Tripadvisor 3190 reviews; Google 14068 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 3190,
+    "google": 14068
+   }
+  },
+  "colombo-national-museum": {
+   "score": 44,
+   "guides": {
+    "score": 22,
+    "count": 2,
+    "of": 9,
+    "lists": [
+     "The Planet D",
+     "Trip.com (UK guide)"
+    ]
+   },
+   "wikipedia": {
+    "score": 46,
+    "title": "Colombo National Museum",
+    "views12m": 8823,
+    "url": "https://en.wikipedia.org/wiki/Colombo_National_Museum"
+   },
+   "reviews": {
+    "score": 64,
+    "reviews": 1368,
+    "site": "tripadvisor",
+    "listing": "Colombo National Museum",
+    "url": "https://wanderlog.com/place/details/3649",
+    "snippet": "Wanderlog page 'Colombo National Museum': Tripadvisor 1368 reviews; Google 6788 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 1368,
+    "google": 6788
+   }
+  },
+  "lotus-tower": {
+   "score": 56,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": 68,
+    "title": "Lotus Tower",
+    "views12m": 34050,
+    "url": "https://en.wikipedia.org/wiki/Lotus_Tower"
+   },
+   "reviews": {
+    "score": 100,
+    "reviews": 13018,
+    "site": "google",
+    "listing": "Colombo Lotus Tower",
+    "url": "https://wanderlog.com/place/details/1912820",
+    "snippet": "Wanderlog page 'Colombo Lotus Tower': Tripadvisor 61 reviews; Google 13018 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 61,
+    "google": 13018
+   }
+  },
+  "negombo-lagoon-catamaran": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "wilpattu-leopard-safari": {
+   "score": 50,
+   "guides": {
+    "score": 44,
+    "count": 4,
+    "of": 9,
+    "lists": [
+     "Time Out",
+     "Wanderlust",
+     "Kuoni",
+     "The Planet D"
+    ]
+   },
+   "wikipedia": {
+    "score": 51,
+    "title": "Wilpattu National Park",
+    "views12m": 12301,
+    "url": "https://en.wikipedia.org/wiki/Wilpattu_National_Park"
+   },
+   "reviews": {
+    "score": 55,
+    "reviews": 769,
+    "site": "tripadvisor",
+    "listing": "Wilpattu National Park",
+    "url": "https://wanderlog.com/place/details/261174",
+    "snippet": "Wanderlog page 'Wilpattu National Park': Tripadvisor 769 reviews; Google 3719 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": 769,
+    "google": 3719
+   }
+  },
+  "kalpitiya-dolphins": {
+   "score": 22,
+   "guides": {
+    "score": 22,
+    "count": 2,
+    "of": 9,
+    "lists": [
+     "Time Out",
+     "The Planet D"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "kalpitiya-kitesurfing": {
+   "score": 22,
+   "guides": {
+    "score": 22,
+    "count": 2,
+    "of": 9,
+    "lists": [
+     "Time Out",
+     "Wikivoyage"
+    ]
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "anawilundawa-birdwatching": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": "Anawilundawa Wetland Sanctuary",
+    "views12m": 0,
+    "url": "https://en.wikipedia.org/wiki/Anawilundawa_Wetland_Sanctuary"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "coast-train-colombo-galle": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "ratnapura-gem-mining": {
+   "score": 14,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": 27,
+    "reviews": 135,
+    "site": "google",
+    "listing": "Dhanaja Gem Museum, Ratnapura",
+    "url": "https://wanderlog.com/place/details/367569",
+    "snippet": "Wanderlog page 'Dhanaja Gem Museum, Ratnapura': Google 135 reviews",
+    "seen": "2026-12-05",
+    "tripadvisor": null,
+    "google": 135,
+    "note": "gem museum only; no mine page"
+   }
+  },
+  "yoga-class-lanka": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "vesak-lantern-festival": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null
+   },
+   "reviews": {
+    "score": null
+   }
+  },
+  "cycling-colombo-countryside": {
+   "score": 0,
+   "guides": {
+    "score": 0,
+    "count": 0,
+    "of": 9,
+    "lists": []
+   },
+   "wikipedia": {
+    "score": null,
+    "title": null,
+    "views12m": null,
+    "url": null,
+    "note": "only a town or general article; not used"
+   },
+   "reviews": {
+    "score": null
+   }
+  }
+ }
+}

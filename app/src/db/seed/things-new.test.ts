@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import data from "./mockup-data.json";
 import NEW from "./things-new.json";
 import OLDPH from "./old-thing-photos.json";
+import POP from "./popularity.json";
 
 /** The 84 things to do from research/things-to-do (decisions.md 2026-12-05): one list for the seed and the live-database migration. */
 type Photo = { src: string; by: string; lic: string; url: string };
@@ -55,5 +56,10 @@ describe("84 new things to do", () => {
       for (const p of v.ph) expect(existsSync(new URL(`../../../public/img/${p.src}.jpg`, import.meta.url)), p.src).toBe(true);
       expect(sql18, id).toContain(`SET "image" = '${v.image}'`);
     }
+  });
+  it("the live database gets the same popularity as the seed (Kotiya's picks)", () => {
+    const sql = readFileSync(new URL("../migrations/0018_thing_popularity.sql", import.meta.url), "utf8");
+    for (const [id, p] of Object.entries(POP.scores)) expect(sql, id).toContain(`SET "popularity" = ${p} WHERE "id" = '${id}'`);
+    for (const x of X) expect(POP.scores, x.id).toHaveProperty(x.id);
   });
 });

@@ -77,6 +77,8 @@ export const experiences = pgTable("experiences", {
   feelings: text("feelings").array().notNull().default([]),
   image: text("image"),
   isDayTrip: boolean("is_day_trip").notNull().default(false),
+  // How popular it is with travellers, 0–100 (research/things-to-do/popularity.json): Kotiya's picks show the most popular match first (Dulan, 2026-12-05)
+  popularity: smallint("popularity").notNull().default(0),
   easierChoice: text("easier_choice"), // shown on a hard day when "Easy walking" is ticked
   details: jsonb("details"), // highlights, included, not included, timeline, bring, access, age, tip…
   // Ticket cost when it is included in a trip (USD, our cost; Dulan, 2026-12-04). Removing it takes this off the trip's tickets line.

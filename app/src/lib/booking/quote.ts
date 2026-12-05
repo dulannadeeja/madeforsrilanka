@@ -131,7 +131,7 @@ async function hiddenThing(id: string): Promise<Thing | undefined> {
   const opts = await db.select().from(t.experienceOptions).where(eq(t.experienceOptions.experienceId, id)).orderBy(asc(t.experienceOptions.position));
   const s = (await getThings()).settings;
   return { id: x.id, name: x.name, placeLabel: x.placeLabel, region: x.region, timeText: x.timeText, fromPriceUsd: x.fromPriceUsd ?? 0, bestMonths: x.bestMonths,
-    effort: x.effort, kids: x.goodWithKids, older: x.goodForOlder, feelings: x.feelings, image: x.image, isDayTrip: x.isDayTrip, lat: x.lat, lng: x.lng,
+    effort: x.effort, kids: x.goodWithKids, older: x.goodForOlder, feelings: x.feelings, image: x.image, isDayTrip: x.isDayTrip, popularity: x.popularity, lat: x.lat, lng: x.lng,
     placePage: null, months: x.months, offNote: x.offNote,
     options: opts.map((o) => optionSelling(o, s)).map((o) => ({ name: o.name, detail: o.detail, priceFor2Usd: o.priceFor2Usd, extraPersonUsd: o.extraPersonUsd })) };
 }
