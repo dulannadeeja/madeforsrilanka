@@ -7,3 +7,14 @@ Research only: advice, not decisions (see decisions.md). Made after the market t
 | `thin.txt` | Our own data: things per month, interest and group; trips that are great per season and group; things on no trip day |
 | `new-things.json` | 25 things to do the market names that we don't have, with sources (some facts from search snippets, marked) |
 | `new-trips.json` | 21 real itineraries, 6 trip gaps (Proposed or Open), pace (nights per stop), east-coast summer days |
+
+## Draft trips (2026-12-05)
+
+`draft-trips.json` holds 4 draft trips, status Proposed, for the owner to check (Dulan, 2026-12-05). They are not on the site yet. Each has its route, day rows in the site's shape (`TDAYS`), season, sources and doubts. Before one goes on the site it needs: owner OK, sample hotels for new places, map points, road legs, and a price.
+
+| Slug | Name | Nights | Great months | For |
+| --- | --- | --- | --- | --- |
+| wilpattu-ancient-northwest | Leopards & Lost Kingdoms | 7 | Jun–Sep | couples, friends, solo, slow |
+| east-bay-family | The Calm Bay & the Elephant Lake | 10 | Jun–Sep | families, couples |
+| puddles-and-elephants | Puddles & Elephants | 10 | Oct–Nov (doubtful: weather sources disagree) | families |
+| west-coast-slow-road | The Slow Coast Road | 10 | Dec–Mar | couples, friends, solo, slow |

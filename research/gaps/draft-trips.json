@@ -1,0 +1,1008 @@
+{
+ "about": "Draft of 3 new round trips for MadeForSriLanka, 2026-12-05. All are status Proposed and must stay hidden until the owner checks them. No prices (from is null; needs the price engine). Hotels are not chosen (needs). Research only: nothing here edits the repository. Drive times marked rome2rio come from that site's page for a road route and are estimates; check them.",
+ "status": "Proposed",
+ "trips": [
+  {
+   "trip": {
+    "name": "Leopards & Lost Kingdoms",
+    "slug": "wilpattu-ancient-northwest",
+    "n": 7,
+    "img": "sigiriya-main",
+    "stops": [
+     "Wilpattu",
+     "Anuradhapura",
+     "Sigiriya"
+    ],
+    "from": null,
+    "best": "couples, friends and slow travellers who like wild places and old cities",
+    "lead": "Two days of jeep safari at Wilpattu, two in the first old capital, and three at Sigiriya, with elephants at the old lake.",
+    "sub": "Jun–Sep · Wilpattu, Anuradhapura, Sigiriya",
+    "hide": 1,
+    "status": "Proposed"
+   },
+   "days": [
+    [
+     "Day 1",
+     "Airport to Wilpattu",
+     "Land, then drive to the forest edge",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 2",
+     "Wilpattu",
+     "Jeep safari among the lakes",
+     "Easy",
+     [
+      "wilpattu-leopard-safari"
+     ],
+     []
+    ],
+    [
+     "Day 3",
+     "Wilpattu to Anuradhapura",
+     "A slow drive to the first old capital",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 4",
+     "Anuradhapura",
+     "White stupas and the sacred tree",
+     "Moderate",
+     [
+      "anuradhapura"
+     ],
+     [
+      "mihintale",
+      "aukana"
+     ]
+    ],
+    [
+     "Day 5",
+     "Anuradhapura to Sigiriya",
+     "Drive to the rock country",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 6",
+     "Sigiriya",
+     "Climb the palace on a rock",
+     "Moderate",
+     [
+      "sigiriya"
+     ],
+     [
+      "pidurangala",
+      "village",
+      "ritigala"
+     ]
+    ],
+    [
+     "Day 7",
+     "Minneriya",
+     "Elephants at the old lake",
+     "Easy",
+     [
+      "minneriya"
+     ],
+     [
+      "kaudulla",
+      "dambulla"
+     ]
+    ],
+    [
+     "Day 8",
+     "Sigiriya to the airport",
+     "Slow morning, then fly",
+     "Easy",
+     [],
+     []
+    ]
+   ],
+   "season": {
+    "key": "N",
+    "ft": [
+     [
+      5,
+      6,
+      7,
+      8
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      9
+     ],
+     {
+      "ok": "Dry enough, but hot, or the first rain is near",
+      "bad": "Wilpattu roads are muddy from Oct to Dec. Try a Jun–Sep trip"
+     }
+    ]
+   },
+   "tft": "N",
+   "troute": [
+    "airport",
+    "wilpattu",
+    "anuradhapura",
+    "sigiriya"
+   ],
+   "tname": [
+    "Leopards & Lost Kingdoms",
+    "Jun–Sep · Wilpattu, old cities, a rock palace"
+   ],
+   "whoFor": [
+    "couples",
+    "friends",
+    "solo",
+    "slow"
+   ],
+   "tg": [
+    "couples",
+    "friends",
+    "solo",
+    "slow"
+   ],
+   "why": "you like wild places and old cities and want a quiet trip off the usual loop",
+   "group": "By interest",
+   "theme": [
+    "wild",
+    "faith"
+   ],
+   "tbest": "Jun–Sep",
+   "sources": [
+    "https://www.reddottours.com/itinerary/sri-lanka/sri-lankas-northern-heritage",
+    "research/gaps/new-trips.json gaps rank 1 (Red Dot, Ultimate Travel, Far & Wild, Scott Dunn)",
+    "https://en.wikipedia.org/wiki/Wilpattu_National_Park",
+    "https://www.rome2rio.com/s/Anuradhapura/Wilpattu-National-Park",
+    "https://www.rome2rio.com/s/Sigiriya/Wilpattu-National-Park",
+    "https://www.lakpura.com/products/wilpattu-and-anuradhapura-from-negombo-2-days",
+    "from our LEGS data: anuradhapura|sigiriya, airport|sigiriya"
+   ],
+   "doubts": "Wilpattu to Anuradhapura: rome2rio says 74 km and 2h47m, but Lakpura says the gate is about 30 km west of the town, so the real drive may be much shorter. Airport to Wilpattu: guides say 3 h (130 km), Lakpura listing 4 h (170 km), rome2rio 5h17m; we use 4 h. Wilpattu to Sigiriya direct is 4h06m on rome2rio and about 2 h from one seller snippet, so the route goes via Anuradhapura instead. Great months Jun–Sep come from the gap file (Wilpattu best May–Sep in things data; Wikipedia says Feb–Oct is popular); the owner decides. Minneriya gathering is Jul–Aug in the new things data and Jul–Oct in the old one. Pidurangala/ritigala/village add-ons are in Sigiriya only. Wilpattu min age 5 (thing data), so this trip is not marked for families. Bullock-cart part of 'village' is an ethics flag in things data."
+  },
+  {
+   "trip": {
+    "name": "The Calm Bay & the Elephant Lake",
+    "slug": "east-bay-family",
+    "n": 10,
+    "img": "hero_coast",
+    "stops": [
+     "Sigiriya",
+     "Pasikudah",
+     "Gal Oya",
+     "Ella"
+    ],
+    "from": null,
+    "best": "families in the Jun–Aug school holidays, with short drives and rest days",
+    "lead": "A rock palace and elephants, then three days at a calm shallow bay, a boat safari on an elephant lake and two cool days in the hills.",
+    "sub": "Jun–Sep · a calm bay, a boat safari, the hills",
+    "hide": 1,
+    "status": "Proposed"
+   },
+   "days": [
+    [
+     "Day 1",
+     "Airport to Sigiriya",
+     "Land, then a pool and a nap",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 2",
+     "Sigiriya",
+     "The palace rock early, or an easier view",
+     "Moderate",
+     [
+      "sigiriya"
+     ],
+     [
+      "pidurangala",
+      "village"
+     ]
+    ],
+    [
+     "Day 3",
+     "Minneriya",
+     "Elephants at the old lake, then a pool afternoon",
+     "Easy",
+     [
+      "minneriya"
+     ],
+     [
+      "dambulla",
+      "ritigala"
+     ]
+    ],
+    [
+     "Day 4",
+     "Sigiriya to Pasikudah",
+     "A short drive to the calm bay",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 5–6",
+     "Pasikudah",
+     "Shallow warm sea, a water day and a rest day",
+     "Easy",
+     [
+      "pasikudah-water-sports"
+     ],
+     [
+      "batticaloa-lagoon"
+     ]
+    ],
+    [
+     "Day 7",
+     "Pasikudah to Gal Oya",
+     "Drive inland to the elephant lake",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 8",
+     "Gal Oya",
+     "A boat safari on the lake",
+     "Easy",
+     [
+      "gal-oya-boat-safari"
+     ],
+     []
+    ],
+    [
+     "Day 9",
+     "Gal Oya to Ella",
+     "Up into the cool hills",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 10",
+     "Ella",
+     "Short walks, a bridge and a cooking class",
+     "Easy",
+     [
+      "nine-arches"
+     ],
+     [
+      "ravana-falls",
+      "ella-cooking",
+      "adams"
+     ]
+    ],
+    [
+     "Day 11",
+     "Ella to the airport",
+     "Slow morning, then the long drive",
+     "Easy",
+     [],
+     []
+    ]
+   ],
+   "season": {
+    "key": "S",
+    "ft": null,
+    "note": "Reuse existing key S (great Jun–Sep, ok Apr, May, Oct)."
+   },
+   "tft": "S",
+   "troute": [
+    "airport",
+    "sigiriya",
+    "pasikudah",
+    "galoya",
+    "ella"
+   ],
+   "tname": [
+    "The Calm Bay & the Elephant Lake",
+    "Jun–Sep · calm bay, boat safari, the hills"
+   ],
+   "whoFor": [
+    "families",
+    "couples"
+   ],
+   "tg": [
+    "families",
+    "couples"
+   ],
+   "why": "you travel with children between June and September and want a calm sea, a boat safari and short drives",
+   "group": "Jun–Sep trips · east coast",
+   "theme": [
+    "green"
+   ],
+   "tbest": "Jun–Sep",
+   "sources": [
+    "research/gaps/new-trips.json gaps rank 2 and eastSummer (Scott Dunn Summer, ETG, Cazenove+Loyd, Kuoni, Ultimate Travel)",
+    "https://www.rome2rio.com/s/Sigiriya/Passikudah",
+    "https://www.lakpura.com/products/sigiriya-city-to-pasikuda-city-transfer",
+    "https://www.rome2rio.com/s/Galoya/Passikudah-Bay",
+    "https://www.lakpura.com/products/ella-city-to-gal-oya-city-transfer",
+    "https://www.rome2rio.com/s/Ella/Colombo-Airport",
+    "https://en.wikipedia.org/wiki/Gal_Oya_National_Park"
+   ],
+   "doubts": "Gap file says great months [5,6,7,8] but its text says May–Aug (sellers: May–Aug and Apr–Sep). We reuse season key S (Jun–Sep great). Minneriya is Jul–Aug/Jul–Oct, so early June may miss the gathering. Gal Oya boat safari best months in things data are Mar–Jul; check it runs in Aug–Sep. Ella to the airport: rome2rio says 207 km and 3h28m, which looks short against our other long legs; check. Gal Oya to Ella: Lakpura 121 km 2h25m, rome2rio (Galoya Junction) 191 km 3h37m; we use Lakpura. No Gal Oya lodge is named, hotels are needed. Pasikudah water sports is mapped to Trincomalee in things data (nearest_stop trinco); it must be re-pointed to the new place pasikudah. Some hot July–Aug days reach the high 30s (NZ Herald in gap file); rest days are included. Add-ons 'adams' (Little Adam's Peak) is in season; Kumana is Apr–Jul and far from Gal Oya, so not used."
+  },
+  {
+   "trip": {
+    "name": "Puddles & Elephants",
+    "slug": "puddles-and-elephants",
+    "n": 10,
+    "img": "yala-main",
+    "stops": [
+     "Sigiriya",
+     "Kandy",
+     "Ella",
+     "Udawalawe",
+     "Our village"
+    ],
+    "from": null,
+    "best": "families who travel in October or November and want elephants with a plan for showers",
+    "lead": "Elephants at the lake and on the plains, a rock palace and a hill city, with indoor plans for showers and a finish in our village.",
+    "sub": "Oct–Nov · elephants, indoor plans for showers",
+    "hide": 1,
+    "status": "Proposed"
+   },
+   "days": [
+    [
+     "Day 1",
+     "Airport to Sigiriya",
+     "Land, then a pool and a nap",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 2",
+     "Sigiriya",
+     "The palace rock early, before the heat and clouds",
+     "Moderate",
+     [
+      "sigiriya"
+     ],
+     [
+      "pidurangala",
+      "village",
+      "namal-uyana"
+     ]
+    ],
+    [
+     "Day 3",
+     "Kaudulla",
+     "Elephants at the lake in the afternoon",
+     "Easy",
+     [
+      "kaudulla"
+     ],
+     [
+      "dambulla",
+      "minneriya"
+     ]
+    ],
+    [
+     "Day 4",
+     "Sigiriya to Kandy",
+     "Drive to the hill capital",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 5",
+     "Kandy",
+     "Temple drums, and indoor plans for showers",
+     "Easy",
+     [
+      "tooth"
+     ],
+     [
+      "kandy-dance-show",
+      "peradeniya-gardens",
+      "udawattakele"
+     ]
+    ],
+    [
+     "Day 6",
+     "Kandy to Ella",
+     "Up into the tea hills",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 7",
+     "Ella",
+     "Short walks, a cooking class and a bridge",
+     "Easy",
+     [
+      "nine-arches"
+     ],
+     [
+      "ravana-falls",
+      "ella-cooking",
+      "ella-zipline"
+     ]
+    ],
+    [
+     "Day 8",
+     "Ella to Udawalawe",
+     "Down to the dry plains",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 9",
+     "Udawalawe to Elpitiya",
+     "Elephant safari, then to our village",
+     "Easy",
+     [
+      "udawalawe"
+     ],
+     [
+      "elephant-transit-home"
+     ]
+    ],
+    [
+     "Day 10",
+     "Elpitiya",
+     "Lunch with a family in our village",
+     "Easy",
+     [
+      "cook"
+     ],
+     [
+      "falls",
+      "tube",
+      "homestay"
+     ]
+    ],
+    [
+     "Day 11",
+     "Elpitiya to the airport",
+     "Slow morning, then fly",
+     "Easy",
+     [],
+     []
+    ]
+   ],
+   "season": {
+    "key": "O",
+    "ft": [
+     [
+      9,
+      10
+     ],
+     [
+      8,
+      11
+     ],
+     {
+      "ok": "Showers are likely. Keep the indoor plans",
+      "bad": "The elephant gathering is Jul–Oct. Try a Dec–Apr or Jun–Sep trip"
+     }
+    ]
+   },
+   "tft": "O",
+   "troute": [
+    "airport",
+    "sigiriya",
+    "kandy",
+    "ella",
+    "udawalawe",
+    "elpitiya"
+   ],
+   "tname": [
+    "Puddles & Elephants",
+    "Oct–Nov · elephants, indoor plans for showers"
+   ],
+   "whoFor": [
+    "families"
+   ],
+   "tg": [
+    "families"
+   ],
+   "why": "you travel with children in October or November and want elephants, with a plan for the afternoon showers",
+   "group": "By interest",
+   "theme": [
+    "green",
+    "wild"
+   ],
+   "tbest": "Oct–Nov",
+   "sources": [
+    "https://www.roughguides.com/sri-lanka/when-to-go/october/",
+    "https://www.roughguides.com/sri-lanka/when-to-go/november/",
+    "https://kimkim.com/c/sri-lanka-in-november-travel-tips-weather-and-more",
+    "https://www.holidify.com/pages/sri-lanka-in-november-2621.html",
+    "https://www.climatestotravel.com/climate/sri-lanka",
+    "https://www.sundaytimes.lk/online/news-online/yala-national-park-temporarily-closed-from-september-1-october-31/2-1096395",
+    "https://www.srilankatailormade.com/jetwing-hotspots/kaudulla-national-park",
+    "https://www.timetravelturtle.com/sri-lanka/sri-lanka-elephant-safaris/",
+    "https://www.intrepidtravel.com/uk/sri-lanka/sri-lanka-family-holiday-123640 (12-day family trip: Dambulla, Sigiriya, Kandy, tea, Udawalawe jeep, Mirissa)",
+    "https://www.rome2rio.com/s/Udawalawe/Elpitiya",
+    "https://www.rome2rio.com/s/Elpitiya/Colombo-Airport",
+    "https://www.kuoni.co.uk/inspiration/family-holidays-in-sri-lanka-where-to-go-and-what-to-do/"
+   ],
+   "doubts": "WEATHER SOURCES DISAGREE. Rainfall (climatestotravel, mm Oct/Nov): Kandy 305/270, Anuradhapura 260/280, Nuwara Eliya 245/225, Galle 345/285, Colombo 395/365, Trincomalee 215/375, Hambantota 130/220. So only the south-east is dry; the cultural triangle and hills are wet-ish. KimKim says the cultural triangle is wettest Oct–Dec; Rough Guides says it is fairly dry in Nov; Holidify rates the east coast best in Nov. 'Great Oct–Nov' is therefore a Proposed claim based on: Kaudulla elephant gathering runs to Oct or early Nov (Jetwing page: Jul–Oct; Time Travel Turtle: Jul to early Nov), fewer crowds and lower prices (KimKim), Udawalawe open all year and called most reliable park in Oct (search snippet, an operator page, not opened), plus indoor rain plans. The owner may prefer ok instead of great. Yala is NOT in the route: closed Sep 1–Oct 31 in the 2019 notice, other years Sep to mid-Oct, reopening about 1 Nov; dates change each year; check Department of Wildlife Conservation. East coast avoided (Trincomalee 375 mm in Nov). Train Kandy to Ella is NOT used: things data says May and Oct are very rainy and its months are Dec–Apr. Little Adam's Peak is wettest Oct–Dec so not used. Whale watching (Mirissa, Nov–Apr) not used because the south-west rain is heavy in Oct; it could be an add-on for a late-Nov version. Ella to Udawalawe: rome2rio 111 km 1h53m, Wanderlog (snippet) 192 km 3h29m; we use rome2rio. Intrepid page also says some train lines were affected by Cyclone Ditwah; check road and rail status before selling. Sigiriya effort is Moderate in things data (about 1,200 steps)."
+  },
+  {
+   "trip": {
+    "name": "The Slow Coast Road",
+    "slug": "west-coast-slow-road",
+    "n": 10,
+    "img": "hero_coast",
+    "stops": [
+     "Colombo",
+     "Bentota",
+     "Hikkaduwa",
+     "Negombo"
+    ],
+    "from": null,
+    "best": "couples and friends who want a city, a lagoon and easy beach days, with no long drives",
+    "lead": "Three days in Colombo, three on the Bentota lagoon, two at the Hikkaduwa reef and two near the airport. Short drives all the way.",
+    "sub": "Dec–Mar · city, lagoon, reef, no long drives",
+    "hide": 1,
+    "status": "Proposed"
+   },
+   "days": [
+    [
+     "Day 1",
+     "Airport to Colombo",
+     "Land, then a short drive to the city",
+     "Easy",
+     [],
+     [
+      "gangaramaya-temple"
+     ]
+    ],
+    [
+     "Day 2",
+     "Colombo",
+     "Tuk-tuk through old streets, markets and the seafront",
+     "Easy",
+     [
+      "colombo-tuk-tuk-tour"
+     ],
+     [
+      "lotus-tower",
+      "colombo-national-museum",
+      "colombo-street-food-tour"
+     ]
+    ],
+    [
+     "Day 3",
+     "Colombo",
+     "Cook a Sri Lankan meal, or ride out of the city",
+     "Easy",
+     [
+      "colombo-cooking-class"
+     ],
+     [
+      "cycling-colombo-countryside",
+      "coast-train-colombo-galle"
+     ]
+    ],
+    [
+     "Day 4",
+     "Colombo to Bentota",
+     "Down the coast to the lagoon",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 5",
+     "Bentota",
+     "A boat on the river among the mangroves",
+     "Easy",
+     [
+      "madu-river"
+     ],
+     [
+      "lunuganga",
+      "bentota-watersports"
+     ]
+    ],
+    [
+     "Day 6",
+     "Bentota",
+     "A rest day by the lagoon and the sea",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 7",
+     "Bentota to Hikkaduwa",
+     "A short drive, with a stop for baby turtles",
+     "Easy",
+     [],
+     [
+      "kosgoda-turtles"
+     ]
+    ],
+    [
+     "Day 8",
+     "Hikkaduwa",
+     "Snorkel over the reef",
+     "Easy",
+     [
+      "hikkaduwa-snorkel"
+     ],
+     [
+      "south-diving"
+     ]
+    ],
+    [
+     "Day 9",
+     "Hikkaduwa to Negombo",
+     "Back up the coast, near the airport",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 10",
+     "Negombo",
+     "A slow catamaran on the lagoon",
+     "Easy",
+     [
+      "negombo-lagoon-catamaran"
+     ],
+     []
+    ],
+    [
+     "Day 11",
+     "Negombo to the airport",
+     "Slow morning, then fly",
+     "Easy",
+     [],
+     []
+    ]
+   ],
+   "season": {
+    "key": "D",
+    "ft": [
+     [
+      11,
+      0,
+      1,
+      2
+     ],
+     [
+      3,
+      10
+     ],
+     {
+      "ok": "Some rain is possible this month",
+      "bad": "The south-west coast is rainy from May to Sep. Try a Dec–Mar trip or an east coast trip"
+     }
+    ]
+   },
+   "tft": "D",
+   "troute": [
+    "airport",
+    "colombo",
+    "bentota",
+    "hikkaduwa",
+    "airport"
+   ],
+   "tname": [
+    "The Slow Coast Road",
+    "Dec–Mar · city, lagoon, reef, short drives"
+   ],
+   "whoFor": [
+    "couples",
+    "friends",
+    "solo",
+    "slow"
+   ],
+   "tg": [
+    "couples",
+    "friends",
+    "slow"
+   ],
+   "why": "you want an easy trip on the west coast, with a city, a lagoon and a reef, and drives under two hours",
+   "group": "By interest",
+   "theme": [
+    "well"
+   ],
+   "tbest": "Dec–Mar",
+   "sources": [
+    "https://pickyourtrail.com/itineraries/5-nights-to-galle-bentota-and-colombo (Galle 2, Bentota 2, Colombo 1; FAQ: Dec–Mar best for south and west coasts; Oct–Nov inter-monsoon)",
+    "https://designerjourneys.com/trip-gallery/7-day-best-of-sri-lanka-s-west-coast-1792011412 (Bentota 3, Galle 3; Madu River and Brief/Lunuganga optional)",
+    "https://www.kimkim.com/c/sri-lanka-south-coast-family-adventure-10-days (one south-coast base for 9 nights; families, relaxed pace)",
+    "https://www.experiencetravelgroup.com/sri_lanka/info/west-coast-beaches (Bentota water sports; Hikkaduwa)",
+    "https://lakpura.com/ar/pages/west-coast (Negombo 7 km from the airport; west coast dry about Nov–Apr; via search snippet)",
+    "https://layla.ai/itinerary/beach-hopping-in-sri-lanka-7-days/01926bcd-b00a-761f-8056-f2e2a32fb8e1 (aggregator, search snippet: Colombo, Galle, Hikkaduwa, Bentota, Negombo)",
+    "https://en.wikipedia.org/wiki/Colombo (rain by month: Jan 80, Feb 77, Mar 103 mm; Apr 249, Oct 359, Nov 346)",
+    "https://www.rome2rio.com/s/Colombo/Bentota",
+    "https://www.rome2rio.com/s/Bentota/Hikkaduwa",
+    "https://www.rome2rio.com/s/Hikkaduwa/Negombo",
+    "https://www.rome2rio.com/s/Colombo-Airport/Colombo",
+    "https://www.weather2travel.com/sri-lanka/bentota (search snippet: Nov–Dec best months)"
+   ],
+   "doubts": "No seller I opened sells exactly this route. Sellers use Colombo 1, Bentota 2–3, Galle 2–3; none puts Hikkaduwa or Negombo at the end as a stay except Layla (an aggregator, snippet only). Three Colombo nights is our choice so the 8 Colombo things fit; sellers give Colombo 1 night, so the owner may cut to 2 and drop the cooking class or cycling. Months: Dec–Mar great from Pickyourtrail and Wikipedia rain data (Jan–Mar driest); April (249 mm) and Nov (346 mm) are ok. Lakpura says Nov–Apr dry, weather2travel names Nov–Dec best, Pickyourtrail says Oct–Nov inter-monsoon. Owner decides. Popularity scores are 0 for cooking class, coast train and cycling, so they only fit as lower add-ons. The coast train is a Colombo to Bentota/Galle ride, not a day out; if taken on Day 3 the driver meets guests at the far station. Lunuganga needs a private tour booked 2 weeks ahead (things data). Kosgoda lies between Bentota and Hikkaduwa; its hatchery has an ethics flag in things data. Bentota water sports are not for under-18s per things data (kids false). Hikkaduwa has only one stay day, so south-diving is the only add-on. Negombo is the airport stay place (TPLACE maps Negombo to airport). Hikkaduwa to Negombo (141 km, 1h51m) assumes the expressway; rome2rio does not say. Rough Guides calls Hikkaduwa past its best; Experience Travel calls it a highlight."
+  }
+ ],
+ "newPlaces": [
+  {
+   "id": "wilpattu",
+   "name": "Wilpattu",
+   "area": "North-west",
+   "lat": 8.433,
+   "lng": 80.0,
+   "source": "https://en.wikipedia.org/wiki/Wilpattu_National_Park (park centre 8°26'N 80°00'E; the hotels are near the Hunuwilagama gate, which we did not source. Check the exact stay point)",
+   "plc": {
+    "n": "Wilpattu",
+    "a": "North-west",
+    "what": "Sri Lanka's biggest national park, with many small natural lakes. Jeeps drive through forest and past the lakes.",
+    "mo": "Best Jun–Sep (open all year; muddy Oct–Dec)",
+    "dur": "2 nights",
+    "eff": "Easy (bumpy jeep ride)",
+    "x": [
+     "wilpattu-leopard-safari"
+    ],
+    "s": [],
+    "status": "Proposed, text is our draft"
+   },
+   "img": "yala-main",
+   "image_note": "sample: reuse an existing image until real photos exist"
+  },
+  {
+   "id": "pasikudah",
+   "name": "Pasikudah",
+   "area": "East coast",
+   "lat": 7.929,
+   "lng": 81.561,
+   "source": "from our OWNTOWN data (passikudah, 7.929, 81.561); Kalkudah is next to it",
+   "plc": {
+    "n": "Pasikudah",
+    "a": "East coast",
+    "what": "A long calm bay where the water stays shallow far out. Good for small children.",
+    "mo": "Best Jun–Sep",
+    "dur": "3 nights",
+    "eff": "Easy",
+    "x": [
+     "pasikudah-water-sports",
+     "batticaloa-lagoon"
+    ],
+    "s": [],
+    "status": "Proposed, text is our draft"
+   },
+   "img": "hero_coast",
+   "swimNote": "gap file: shallow shelf, calm (Kuoni, Original Travel, Selective Asia)"
+  },
+  {
+   "id": "galoya",
+   "name": "Gal Oya",
+   "area": "East",
+   "lat": 7.217,
+   "lng": 81.367,
+   "source": "https://en.wikipedia.org/wiki/Gal_Oya_National_Park (7°13'N 81°22'E; boat access from Inginiyagala)",
+   "plc": {
+    "n": "Gal Oya",
+    "a": "East",
+    "what": "A national park around a big lake. Boats take you to see elephants and birds.",
+    "mo": "Best Mar–Jul in our things data",
+    "dur": "2 nights",
+    "eff": "Easy",
+    "x": [
+     "gal-oya-boat-safari"
+    ],
+    "s": [],
+    "status": "Proposed, text is our draft"
+   },
+   "img": "yala-main"
+  },
+  {
+   "id": "colombo",
+   "name": "Colombo",
+   "area": "West coast",
+   "lat": 6.934,
+   "lng": 79.843,
+   "source": "https://en.wikipedia.org/wiki/Colombo (6.93444, 79.84278)",
+   "plc": {
+    "n": "Colombo",
+    "a": "West coast",
+    "what": "Sri Lanka's biggest city, with temples, a museum, a seafront and good food.",
+    "mo": "Best Dec–Mar",
+    "dur": "2–3 nights",
+    "eff": "Easy",
+    "x": [
+     "colombo-tuk-tuk-tour",
+     "colombo-cooking-class"
+    ],
+    "s": [],
+    "status": "Proposed, text is our draft"
+   },
+   "img": "hero_coast"
+  },
+  {
+   "id": "bentota",
+   "name": "Bentota",
+   "area": "West coast",
+   "lat": 6.421,
+   "lng": 79.998,
+   "source": "from our OWNTOWN data (bentota, 6.421, 79.998)",
+   "plc": {
+    "n": "Bentota",
+    "a": "West coast",
+    "what": "A long beach with a calm river and lagoon behind it. Boats, water sports and a famous garden.",
+    "mo": "Best Dec–Mar",
+    "dur": "3 nights",
+    "eff": "Easy",
+    "x": [
+     "madu-river",
+     "lunuganga"
+    ],
+    "s": [],
+    "status": "Proposed, text is our draft"
+   },
+   "img": "hero_coast"
+  },
+  {
+   "id": "hikkaduwa",
+   "name": "Hikkaduwa",
+   "area": "South-west coast",
+   "lat": 6.14,
+   "lng": 80.103,
+   "source": "from our PLL data (hikkaduwa, 6.14, 80.103); already a place id, only the PLC text is missing",
+   "plc": {
+    "n": "Hikkaduwa",
+    "a": "South-west coast",
+    "what": "A lively beach town with a coral reef close to shore, good for snorkelling.",
+    "mo": "Best Dec–Mar",
+    "dur": "2 nights",
+    "eff": "Easy",
+    "x": [
+     "hikkaduwa-snorkel",
+     "south-diving"
+    ],
+    "s": [],
+    "status": "Proposed, text is our draft"
+   },
+   "img": "hero_coast"
+  }
+ ],
+ "newTplace": [
+  [
+   "Wilpattu",
+   "wilpattu"
+  ],
+  [
+   "Hunuwilagama",
+   "wilpattu"
+  ],
+  [
+   "Pasikudah",
+   "pasikudah"
+  ],
+  [
+   "Passikudah",
+   "pasikudah"
+  ],
+  [
+   "Kalkudah",
+   "pasikudah"
+  ],
+  [
+   "Gal Oya",
+   "galoya"
+  ],
+  [
+   "Kaudulla",
+   "sigiriya"
+  ],
+  [
+   "Colombo",
+   "colombo"
+  ],
+  [
+   "Bentota",
+   "bentota"
+  ],
+  [
+   "Kosgoda",
+   "bentota"
+  ]
+ ],
+ "newLegs": {
+  "airport|wilpattu": {
+   "km": 170,
+   "min": 240,
+   "source": "https://www.lakpura.com/products/wilpattu-and-anuradhapura-from-negombo-2-days (search snippet: 170 km, 4 h); other sources 3 h and 5h17m"
+  },
+  "wilpattu|anuradhapura": {
+   "km": 74,
+   "min": 167,
+   "source": "https://www.rome2rio.com/s/Anuradhapura/Wilpattu-National-Park (45.8 mi, 2h47m); likely too long, see doubts"
+  },
+  "sigiriya|pasikudah": {
+   "km": 125,
+   "min": 133,
+   "source": "https://www.rome2rio.com/s/Sigiriya/Passikudah (125.6 km, 2h13m); Lakpura 125 km 2h30m"
+  },
+  "pasikudah|galoya": {
+   "km": 98,
+   "min": 101,
+   "source": "https://www.rome2rio.com/s/Galoya/Passikudah-Bay (97.9 km, 1h41m, to Galoya Junction)"
+  },
+  "galoya|ella": {
+   "km": 121,
+   "min": 145,
+   "source": "https://www.lakpura.com/products/ella-city-to-gal-oya-city-transfer (121 km, 2h25m, search snippet)"
+  },
+  "ella|airport": {
+   "km": 207,
+   "min": 208,
+   "source": "https://www.rome2rio.com/s/Ella/Colombo-Airport (207 km, 3h28m); looks short, check"
+  },
+  "ella|udawalawe": {
+   "km": 111,
+   "min": 113,
+   "source": "https://www.rome2rio.com/s/Udawalawe/Ella (111 km, 1h53m); Wanderlog snippet says 192 km 3h29m"
+  },
+  "udawalawe|elpitiya": {
+   "km": 109,
+   "min": 160,
+   "source": "https://www.rome2rio.com/s/Udawalawe/Elpitiya (109 km, 2h40m)"
+  },
+  "elpitiya|airport": {
+   "km": 121,
+   "min": 83,
+   "source": "https://www.rome2rio.com/s/Elpitiya/Colombo-Airport (121 km, 1h23m)"
+  },
+  "anuradhapura|sigiriya": "already in LEGS [70,92]",
+  "sigiriya|airport": "airport|sigiriya already in LEGS [154,178]",
+  "sigiriya|kandy": "already in LEGS [89,108]",
+  "kandy|ella": "already in LEGS [135,163]",
+  "airport|colombo": {
+   "km": 33,
+   "min": 26,
+   "source": "https://www.rome2rio.com/s/Colombo-Airport/Colombo (33 km, 26 min)"
+  },
+  "colombo|bentota": {
+   "km": 64,
+   "min": 73,
+   "source": "https://www.rome2rio.com/s/Colombo/Bentota (about 64 km, 1h13m by road; train 1h08m)"
+  },
+  "bentota|hikkaduwa": {
+   "km": 37,
+   "min": 36,
+   "source": "https://www.rome2rio.com/s/Bentota/Hikkaduwa (37 km, 36 min)"
+  },
+  "hikkaduwa|airport": {
+   "km": 141,
+   "min": 111,
+   "source": "https://www.rome2rio.com/s/Hikkaduwa/Negombo (141 km, 1h51m; expressway not stated)"
+  }
+ },
+ "newSeasonKeys": {
+  "N": "Wilpattu, Jun–Sep (this file)",
+  "O": "Oct–Nov family (this file)",
+  "D": "West coast Dec–Mar (west-coast-slow-road)"
+ },
+ "needs": [
+  "Hotels for the 3 new places (Wilpattu, Pasikudah, Gal Oya): none named here; they must be marked samples.",
+  "Hotels (samples) for stays that exist already: Anuradhapura, Sigiriya, Kandy, Ella, Udawalawe, Elpitiya are in HOT.",
+  "Price engine to set `from` (null now) and the toll/leg table (HTOLL, PASS) for the new legs.",
+  "Add PLC, PNAME, PLL, PIMG, TPLACE entries for wilpattu, pasikudah, galoya.",
+  "Re-point things data: pasikudah-water-sports and batticaloa-lagoon (nearest_stop trinco) to pasikudah; gal-oya-boat-safari (nearest arugam) to galoya; wilpattu-leopard-safari (nearest anuradhapura) to wilpattu.",
+  "Owner decision: are the great months for trip C acceptable given the conflicting weather sources.",
+  "Owner check of the Yala closure dates for each year before any Oct trip adds Yala.",
+  "Images are existing samples; real photos needed.",
+  "Trip D: hotels (samples) for Colombo, Bentota (none in HOT); Hikkaduwa and the airport/Negombo already have HOT lists.",
+  "Trip D: PLC, PNAME, PLL, PIMG entries for colombo and bentota; PLC text for hikkaduwa.",
+  "Trip D: re-point things nearest_stop: colombo things to colombo, bentota things (madu-river, kosgoda-turtles, bentota-watersports, lunuganga) to bentota, negombo-lagoon-catamaran to the airport/Negombo place."
+ ]
+}
