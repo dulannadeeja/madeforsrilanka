@@ -4,11 +4,12 @@ import { getTranslations } from "next-intl/server";
 import { getThings } from "@/lib/data/things";
 import { PlaceTiles } from "@/components/things/PlaceTiles";
 import { Icon } from "@/components/ui/Icon";
+import { canonical } from "@/lib/seo/site-map";
 
 export const revalidate = 300;
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Places");
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return { title: t("metaTitle"), description: t("metaDescription"), alternates: canonical("/places") };
 }
 
 /** Places to visit (mockup places(), step 5 part 3): main stops, then famous sights. */

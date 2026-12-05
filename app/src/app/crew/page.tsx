@@ -5,11 +5,12 @@ import { getFleet } from "@/lib/data/fleet";
 import { GuideCard, CarCard } from "@/components/crew/FleetCards";
 import { ButtonLink } from "@/components/ui/Button";
 import { Money } from "@/components/ui/Money";
+import { canonical } from "@/lib/seo/site-map";
 
 export const revalidate = 300;
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Crew");
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return { title: t("metaTitle"), description: t("metaDescription"), alternates: canonical("/crew") };
 }
 
 /** Our crew (mockup crewPage; hire-fleet-plan.md, Dulan 2026-12-01). Sample cards until real photos and each driver-guide's written OK arrive. */

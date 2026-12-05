@@ -9,6 +9,7 @@ import { pinsOf } from "@/lib/things-pins";
 import { PinMap } from "@/components/ui/PinMap";
 import { Icon } from "@/components/ui/Icon";
 import { Money } from "@/components/ui/Money";
+import { canonical } from "@/lib/seo/site-map";
 
 export const revalidate = 300;
 export async function generateStaticParams() { return (await getThings()).areas.map((a) => ({ slug: a.slug })); }
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params, a = (await getThings()).areas.find((z) => z.slug === slug);
   if (!a) return {};
   const t = await getTranslations("Things.area");
-  return { title: t("metaTitle", { name: a.name }), description: t("metaDescription", { name: a.name, line: a.line ?? "" }) };
+  return { alternates: canonical(`/things-to-do/area/${a.slug}`), title: t("metaTitle", { name: a.name }), description: t("metaDescription", { name: a.name, line: a.line ?? "" }) };
 }
 
 /** Things to do in one area (mockup area(), step 5 part 3). */

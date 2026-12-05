@@ -9,6 +9,7 @@ import { DayTripBox } from "@/components/things/DayTripBox";
 import { AskButton } from "@/components/site/AskButton";
 import { Icon } from "@/components/ui/Icon";
 import { Money } from "@/components/ui/Money";
+import { canonical } from "@/lib/seo/site-map";
 
 export const revalidate = 300;
 export async function generateStaticParams() { return (await getThings()).things.map((x) => ({ id: x.id })); }
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params, d = await getThings(), x = d.things.find((y) => y.id === id);
   if (!x) return {};
   const t = await getTranslations("Thing"), v = { name: x.name, place: x.placeLabel, price: formatMoney(x.fromPriceUsd) };
-  return { title: t("metaTitle", { ...v, kind: x.isDayTrip ? t("kindDay") : t("kindThing") }),
+  return { alternates: canonical(`/things-to-do/${x.id}`), title: t("metaTitle", { ...v, kind: x.isDayTrip ? t("kindDay") : t("kindThing") }),
     description: x.timeText ? t("metaDescription", { ...v, time: x.timeText }) : t("metaDescriptionNoTime", v) };
 }
 

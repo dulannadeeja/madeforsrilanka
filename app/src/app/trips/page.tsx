@@ -5,11 +5,12 @@ import { getTranslations } from "next-intl/server";
 import { getCatalog } from "@/lib/data/catalog";
 import { AllTrips } from "@/components/trips/AllTrips";
 import { KotiyaBox } from "@/components/trips/KotiyaBox";
+import { canonical } from "@/lib/seo/site-map";
 
 export const revalidate = 300;
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Trips");
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return { title: t("metaTitle"), description: t("metaDescription"), alternates: canonical("/trips") };
 }
 
 export default async function TripsPage() {

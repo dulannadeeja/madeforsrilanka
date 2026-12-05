@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { AskButton } from "@/components/site/AskButton";
 import { ButtonLink } from "@/components/ui/Button";
+import { canonical } from "@/lib/seo/site-map";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Safety");
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return { title: t("metaTitle"), description: t("metaDescription"), alternates: canonical("/safety") };
 }
 
 const S = [["car", ["car1", "car2", "car3", "car4", "car5"]], ["children", ["children1", "children2", "children3"]], ["sites", ["sites1", "sites2", "sites3"]], ["wrong", ["wrong1", "wrong2", "wrong3", "wrong4", "wrong5"]], ["alone", ["alone1", "alone2", "alone3", "alone4"]], ["yours", ["yours1", "yours2"]]] as const;
