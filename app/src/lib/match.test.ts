@@ -1,0 +1,54 @@
+import { describe, expect, it } from "vitest";
+import golden from "./match.test-data.json";
+import data from "@/db/seed/mockup-data.json";
+import { matchTrips, SEASONS, type MatchThing, type MatchTrip, type Season } from "./match";
+import type { Feel } from "./planner";
+
+// Golden answers from the mockup's own engine (kMatch), made by loading it in a browser: every tile pair, group and season.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const D = data as any;
+const trips: MatchTrip[] = D.TRIPS.filter((t: { hide?: number; to?: string }) => !t.hide && !t.to).map((t: { slug: string; n: number; pick?: number; alt?: Record<string, { d: unknown[][] }> }) => {
+  const raw: unknown[][] = t.slug === "the-classic" ? D.STOPS.map((s: { d: string; n: string }, i: number) => [s.d, s.n, "", "", D.CINC[i], D.CADDS[i]])
+    : t.alt ? (t.alt.main ?? t.alt.w ?? t.alt.s).d : D.TDAYS[t.slug] ?? [];
+  const ft = D.FT[D.TFT[t.slug]];
+  return { slug: t.slug, nights: t.n, whoFor: D.TG[t.slug] ?? [], isPick: !!t.pick,
+    season: ft ? { great: ft[0], ok: ft[1], okNote: ft[2]?.ok ?? null } : null,
+    days: raw.map((d) => ({ dayLabel: d[0] as string, placeText: d[1] as string, included: (d[4] as string[]) ?? [], addOns: (d[5] as string[]) ?? [] })) };
+});
+const things: Record<string, MatchThing> = Object.fromEntries(D.EXP.map((x: { id: string; n: string; f: string[] }) => [x.id, { name: x.n, feelings: x.f ?? [] }]));
+type G = { f: Feel[]; w: string; s: string; o: [string, string, [string, string, number][], string][] };
+// The mockup writes the beach line as text; the app keeps it as data and words it from messages.
+const line = (y: ReturnType<typeof matchTrips>[number]["why"][number]) => "coast" in y ? (y.coast > 1 ? `${y.coast} days on the coast · ${y.place}` : `On the coast · ${y.place}`) : y.name;
+
+describe("trip match matches the mockup", () => {
+  const G = golden as unknown as G[];
+  it(`gives the same 3 trips, roles, why lines and notes (${G.length} answer sets)`, () => {
+    const bad: string[] = [];
+    for (const g of G) {
+      const got = matchTrips({ feel: g.f, who: g.w || null, when: (g.s || null) as Season | null }, trips, things)
+        .map((r) => [r.slug, r.role, r.why.map((y) => [y.day, line(y), y.add ? 1 : 0]), r.note ?? ""]);
+      if (JSON.stringify(got) !== JSON.stringify(g.o)) bad.push(JSON.stringify({ ask: [g.f, g.w, g.s], want: g.o, got }));
+    }
+    expect(bad.slice(0, 3)).toEqual([]);
+  });
+});
+
+describe("trip match rules", () => {
+  const best = (feel: Feel[], who?: string, when?: Season) => matchTrips({ feel, who, when }, trips, things)[0]?.slug;
+  it("uses both tiles: the second tile can change the result", () => {
+    const pairs = (["wild", "beach", "hist", "tea", "adv", "loc"] as Feel[]).flatMap((a) => (["wild", "beach", "hist", "tea", "adv", "loc"] as Feel[]).filter((b) => b !== a).map((b) => [a, b] as Feel[]));
+    expect(pairs.filter(([a, b]) => best([a, b]) !== best([a])).length).toBeGreaterThan(0);
+  });
+  it("never shows a trip out of season, and families only family trips", () => {
+    for (const when of Object.keys(SEASONS) as Season[]) for (const r of matchTrips({ feel: ["beach"], who: "families", when }, trips, things)) {
+      const t = trips.find((x) => x.slug === r.slug)!;
+      expect(t.whoFor).toContain("families");
+      if (t.season) expect(SEASONS[when].some((m) => t.season!.great.includes(m) || t.season!.ok.includes(m))).toBe(true);
+    }
+  });
+  it("gives a why line for each tile", () => {
+    const r = matchTrips({ feel: ["beach", "wild"] }, trips, things)[0];
+    expect(r.why.length).toBe(2);
+    expect("coast" in r.why[0]).toBe(true);
+  });
+});

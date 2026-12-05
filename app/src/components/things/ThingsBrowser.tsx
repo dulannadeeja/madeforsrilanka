@@ -1,6 +1,5 @@
 "use client";
 import { useMoney } from "@/lib/pricing/useMoney";
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -11,6 +10,7 @@ import { Sheet } from "@/components/ui/Sheet";
 import { PinMap } from "@/components/ui/PinMap";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { ThingCard, ThingRow, SAVED_KEY } from "./ThingCard";
+import { KotiyaPicks } from "./KotiyaPicks";
 import { pinsOf } from "@/lib/things-pins";
 import data from "@/content/things-data.json";
 import { FEELS, FEEL_TAGS, type Feel } from "@/lib/planner";
@@ -36,10 +36,9 @@ export function ThingsBrowser({ things, children }: { things: Thing[]; children?
   if (f.max) active.push(["max", t("upTo", { price: formatMoney(f.max) })]); if (f.day) active.push(["day", t("dayOnly")]);
   const seeAll = (p: Partial<F>) => { setF({ ...NONE, ...p }); setMap(false); document.getElementById("all")?.scrollIntoView({ behavior: "smooth" }); };
   useEffect(() => { if (!mine.length) return; document.body.dataset.barall = ""; return () => { delete document.body.dataset.barall; }; }, [mine.length]);
-  const picks = [...things].sort((a, b) => Number(b.isDayTrip) - Number(a.isDayTrip)).slice(0, 3);
   return (
     <>
-      <ThingRow title={<><span className="grid size-[30px] place-items-center rounded-full bg-lime sm:size-10"><Image src="/img/kotiya-head.svg" alt="" width={32} height={32} className="size-6 sm:size-8" /></span>{t("picks")}</>} list={picks} pick eager={2} />
+      <KotiyaPicks things={things} />
       {children}
       <ThingRow title={t("wild")} list={things.filter((x) => x.feelings.includes("wild"))} onAll={() => seeAll({ feel: "wild" })} />
       <ThingRow title={t("withKids")} list={things.filter((x) => x.kids && x.effort !== "Hard")} onAll={() => seeAll({ kids: true })} />

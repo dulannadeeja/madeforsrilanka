@@ -244,7 +244,7 @@
     },
     "kind": {
       "title": "Plan your kind of trip",
-      "sub": "Tap what calls you. Kotiya shows a trip that fits."
+      "sub": "Tap what calls you. Kotiya shows trips that fit."
     },
     "why": {
       "title": "0 shop stops.<br></br>Not one, ever.",
@@ -461,6 +461,8 @@
     "step1Hint": "Pick 1 or 2.",
     "step2": "Who's coming?",
     "step2Hint": "Optional",
+    "step3": "When?",
+    "step3Hint": "Optional",
     "dream": {
       "wild": "Spot a leopard at sunrise",
       "beach": "Meet a blue whale at dawn",
@@ -469,13 +471,29 @@
       "adv": "Find hidden waterfalls",
       "loc": "Cook rice and curry with a family"
     },
-    "empty": "Tap what calls you. I'll show you a trip that fits.",
-    "sayTile": "{tile}? Lovely. Here's the trip I'd start with.",
-    "pick": "Kotiya's pick",
+    "when": {
+      "dec-mar": "Dec–Mar",
+      "apr-may": "Apr–May",
+      "jun-sep": "Jun–Sep",
+      "oct-nov": "Oct–Nov",
+      "none": "Not sure yet"
+    },
+    "empty": "Tap what calls you. I'll show you trips that fit.",
+    "sayTiles": "{tiles}? Lovely. Here are the trips I'd start with.",
+    "and": "{a} and {b}",
+    "sayWhen": "{season}? Good choice. These trips are at their best then.",
+    "role": {
+      "best": "Best fit",
+      "shorter": "Shorter",
+      "longer": "Longer",
+      "also": "Also good"
+    },
+    "why": "{day} · {what}",
+    "addOn": "{name} (add-on)",
+    "coast": "{nights, plural, one {On the coast} other {# days on the coast}} · {place}",
     "trip": "{name} · {nights} nights",
     "from": "from {price} for 2",
-    "plan": "Plan my trip with Kotiya",
-    "see": "See {name}"
+    "plan": "Plan my trip with Kotiya"
   },
   "Raptor": {
     "chapters": {
@@ -1308,7 +1326,13 @@
       "saved": "Saved ({n})",
       "bookDay": "Book day trips",
       "addTrip": "Add to a trip",
-      "foot": "Best months are a guide. Day trips pick you up from your hotel on the south coast."
+      "foot": "Best months are a guide. Day trips pick you up from your hotel on the south coast.",
+      "pickedFor": "Picked for you: {what}.",
+      "pickedMonth": "Picked for {month}. Tell Kotiya what you like.",
+      "pickedAll": "Tell Kotiya what you like.",
+      "change": "Change",
+      "forget": "Forget",
+      "keptHere": "Kept only in this browser. Pick up to 2 feelings, a month and who is coming."
     },
     "area": {
       "metaTitle": "Things to do in {name}, Sri Lanka · MadeForSriLanka",

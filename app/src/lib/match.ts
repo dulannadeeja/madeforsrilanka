@@ -1,0 +1,79 @@
+/**
+ * Trip match (decisions.md 2026-12-05; the mockup's kMatch): scores every listed trip from its own days (things to do and their
+ * feeling tags, nights at a beach stop), the group and the season, and returns the best fit plus a shorter and a longer trip,
+ * each with 2 "why it fits" lines. Used by home "Plan your kind of trip"; the planner moves to it next.
+ * Checked against the mockup: match.test-data.json. Months are 0–11.
+ */
+import { FEEL_TAGS, type Feel } from "@/lib/planner";
+import { beachDays } from "@/lib/trips/days";
+
+/** The "When?" chips (Dulan, 2026-12-05). The planner opens on the first month. The words are PlanKind.when.<key> in messages. */
+export const SEASONS = { "dec-mar": [11, 0, 1, 2], "apr-may": [3, 4], "jun-sep": [5, 6, 7, 8], "oct-nov": [9, 10] } as const;
+export type Season = keyof typeof SEASONS;
+export const isSeason = (k: string | null | undefined): k is Season => !!k && k in SEASONS;
+
+export type MatchDay = { dayLabel: string; placeText: string; included: string[]; addOns: string[] };
+export type MatchTrip = { slug: string; nights: number; whoFor: string[]; isPick: boolean;
+  /** The trip's season type: great and OK months, and the note for an OK month. null = good all year. */
+  season: { great: number[]; ok: number[]; okNote: string | null } | null; days: MatchDay[] };
+export type MatchThing = { name: string; feelings: string[] };
+/** One "why it fits" line: a thing to do on that day, or nights at a beach stop. */
+export type Why = { day: string; add: boolean } & ({ thing: string; name: string } | { coast: number; place: string });
+export type Role = "best" | "shorter" | "longer" | "also";
+export type MatchResult = { slug: string; role: Role; why: Why[]; note: string | null };
+/** feel: 1 or 2 tiles, the first counts more. who: a home group key (friends, couples, families, slow, solo). */
+export type Ask = { feel: Feel[]; who?: string | null; when?: Season | null };
+
+const WEIGHT = [1, 0.6];
+
+export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, MatchThing>): MatchResult[] {
+  const { feel, who, when } = ask;
+  const has = (id: string, f: Feel) => !!things[id] && things[id].feelings.some((t) => FEEL_TAGS[f].includes(t));
+  const scored = trips.map((T) => {
+    const D = T.days.map((d) => ({ ...d, coast: beachDays([d]), place: d.placeText.split(" to ").pop() ?? d.placeText }));
+    const inc = new Set(D.flatMap((d) => d.included)), all = new Set([...inc, ...D.flatMap((d) => d.addOns)]);
+    let fs = 0, ws = 0;
+    feel.forEach((f, j) => {
+      let p = f === "beach" ? D.reduce((a, d) => a + d.coast, 0) : 0;
+      all.forEach((id) => { if (has(id, f)) p += inc.has(id) ? 2 : 1; });
+      fs += WEIGHT[j] * Math.min(p, 6) / 6; ws += WEIGHT[j];
+    });
+    const fit = ws ? fs / ws : 0, wf = !who ? 1 : T.whoFor.includes(who) ? 1 : who === "families" ? 0 : 0.5, ft = T.season;
+    let sf = 1;
+    if (ft) {
+      if (when) { const m: readonly number[] = SEASONS[when]; sf = m.some((x) => ft.great.includes(x)) ? 1 : m.some((x) => ft.ok.includes(x)) ? 0.7 : 0; }
+      else if (ft.great.length <= 2) sf = 0.6;
+    }
+    const lf = T.nights < 5 ? 0.8 : T.nights > 16 ? 0.85 : 1;
+    return { T, D, sf, fit, score: (0.15 + fit) * wf * sf * lf * (T.isPick ? 1.05 : 1) };
+  }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score || a.T.nights - b.T.nights || (a.T.slug < b.T.slug ? -1 : 1));
+  if (!scored.length) return [];
+  type R = (typeof scored)[number];
+  const b = scored[0], ok = (r: R) => !feel.length || r.fit >= b.fit / 2;
+  const sh = scored.find((r) => ok(r) && r.T.nights <= b.T.nights - 2), lo = scored.find((r) => ok(r) && r.T.nights >= b.T.nights + 2);
+  const pick: [R, Role][] = [[b, "best"]];
+  if (sh) pick.push([sh, "shorter"]);
+  if (lo) pick.push([lo, "longer"]);
+  for (const r of scored) { if (pick.length >= 3) break; if (ok(r) && !pick.some((p) => p[0] === r)) pick.push([r, "also"]); }
+
+  return pick.map(([r, role]) => {
+    // Why it fits: 2 lines, one for each tile tapped (a lone tile fills both); no tile: the trip's first 2 included things.
+    const lines = (f: Feel | null) => {
+      const L: (Why & { key: string })[] = [];
+      if (f === "beach") {
+        const d = r.D.filter((x) => x.coast).sort((x, y) => y.coast - x.coast)[0];
+        if (d) L.push({ key: `coast:${d.dayLabel}`, day: d.dayLabel, add: false, coast: d.coast, place: d.place });
+      }
+      for (const d of r.D) for (const [id, add] of [...d.included.map((x) => [x, false] as const), ...d.addOns.map((x) => [x, true] as const)]) {
+        if ((!f || has(id, f)) && (f || !add) && !L.some((y) => y.key === id) && things[id]) L.push({ key: id, day: d.dayLabel, add, thing: id, name: things[id].name });
+      }
+      return L;
+    };
+    const per = (feel.length ? feel : [null]).map(lines), seen = new Set<string>(), why: Why[] = [];
+    for (let k = 0; why.length < 2 && k < 6; k++) for (const L of per) {
+      const y = L.find((x) => !seen.has(x.key));
+      if (y && why.length < 2) { seen.add(y.key); const { key: _k, ...w } = y; void _k; why.push(w); }
+    }
+    return { slug: r.T.slug, role, why, note: when && r.sf < 1 ? r.T.season?.okNote ?? null : null };
+  });
+}

@@ -4,65 +4,31 @@
       "key": "friends",
       "title": "Friends",
       "sub": "Adventure and fun",
-      "say": "Friends? Yes! 4×4 waterfalls, a rock to climb, beach nights.",
-      "trip": "deep-dive",
-      "byFeel": {
-        "wild": "wildlife-whales",
-        "beach": "surf-chill",
-        "hist": "culture-calm",
-        "tea": "tea-hills-trains",
-        "adv": "surf-chill"
-      }
+      "say": "Friends? Yes! 4×4 waterfalls, a rock to climb, beach nights."
     },
     {
       "key": "couples",
       "title": "Couples",
       "sub": "Romance and sunsets",
-      "say": "In love? Yes! Sunsets, dinner on the sand, misty mornings.",
-      "trip": "the-classic",
-      "byFeel": {
-        "wild": "wildlife-whales",
-        "beach": "beach-romance",
-        "hist": "culture-calm",
-        "tea": "tea-hills-trains",
-        "adv": "surf-chill"
-      }
+      "say": "In love? Yes! Sunsets, dinner on the sand, misty mornings."
     },
     {
       "key": "families",
       "title": "Families",
       "sub": "Nature, wildlife, culture",
-      "say": "With kids? Yes! Leopards, elephants and a train through tea hills.",
-      "trip": "family-island",
-      "byFeel": {}
+      "say": "With kids? Yes! Leopards, elephants and a train through tea hills."
     },
     {
       "key": "slow",
       "title": "Slow and easy",
       "sub": "Culture at a gentle pace",
-      "say": "No rush? Yes! Temples, old cities and tea country, slowly.",
-      "trip": "tea-hills-trains",
-      "byFeel": {
-        "wild": "wildlife-birds",
-        "beach": "ayurveda-retreat",
-        "hist": "culture-calm",
-        "tea": "culture-calm",
-        "adv": "slow-gentle"
-      }
+      "say": "No rush? Yes! Temples, old cities and tea country, slowly."
     },
     {
       "key": "solo",
       "title": "Solo",
       "sub": "Your own pace",
-      "say": "Solo? Yes! Your own pace, a local at the wheel.",
-      "trip": "the-classic",
-      "byFeel": {
-        "wild": "wildlife-whales",
-        "beach": "surf-chill",
-        "hist": "culture-calm",
-        "tea": "tea-hills-trains",
-        "adv": "surf-chill"
-      }
+      "say": "Solo? Yes! Your own pace, a local at the wheel."
     }
   ]
 }
