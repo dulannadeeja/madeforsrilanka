@@ -13,10 +13,11 @@ import type { Row } from "./usePlan";
 type DaysT = ReturnType<typeof useTranslations<"Trip.Days">>;
 type Stop = { key: string; name: string; id?: string; place?: string; inc?: boolean; add?: boolean };
 /** What a day holds: tickets included, extras to add, or free time (the mockup's tStopsOf). */
-export function stopsOf(T: Pick<TripCtx, "t">, r: Row, td: DaysT): Stop[] {
+export function stopsOf(T: Pick<TripCtx, "t" | "plan">, r: Row, td: DaysT): Stop[] {
   const X = T.t.experiences, Pl = T.t.places, L: Stop[] = [];
   r.included.forEach((id) => X[id] && L.push({ key: "x:" + id, name: X[id].name, id, inc: true }));
-  r.addOns.forEach((id) => X[id] && L.push({ key: "x:" + id, name: X[id].name, id, add: true }));
+  // A hidden extra is offered only when the plan already has it (a saved link); it is never offered new.
+  r.addOns.forEach((id) => X[id] && (!X[id].hidden || T.plan.adds.includes(id)) && L.push({ key: "x:" + id, name: X[id].name, id, add: true }));
   if (!L.length && Pl[r.to]?.isPage) L.push({ key: "p:" + r.to, name: td(r.from !== r.to || r.i === 0 ? "explore" : "freeTime", { place: placeName(T.t, r.to) }), place: r.to });
   return L;
 }
@@ -30,7 +31,7 @@ const duration = (T: Pick<TripCtx, "t">, id: string) => { const x = T.t.experien
 export function AddButton({ id }: { id: string }) {
   const formatMoney = useMoney(); // prices in the visitor's currency
   const T = useTrip(), on = T.plan.adds.includes(id), x = T.t.experiences[id];
-  if (!x || !T.t.prices[id]) return null;
+  if (!x || !T.t.prices[id] || (x.hidden && !on)) return null; // a hidden thing can be taken out of a plan, never added new
   return (
     <button type="button" aria-pressed={on} onClick={() => T.set({ adds: on ? T.plan.adds.filter((a) => a !== id) : [...T.plan.adds, id] })}
       className={`mt-1 inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-left ${on ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>

@@ -17,7 +17,7 @@ export function StopSheet({ stop, onClose }: { stop: string | null; onClose: () 
   const img = P?.image ?? X?.image ?? "hero_coast";
   const parent = P?.parentId ? t.places[P.parentId] : null;
   const facts: [string, string | null | undefined][] = [[ts("howLong"), X ? (P?.parentId ? P.howLong : X.timeText) : P?.howLong], [ts("howHard"), P ? P.howHard : X?.effort], [ts("bestTime"), P?.bestTimeOfDay]];
-  const more = P?.isPage ? `/places/${P.id}` : X ? `/things-to-do/${X.id}` : null;
+  const more = P?.isPage ? `/places/${P.id}` : X && !X.hidden ? `/things-to-do/${X.id}` : null; // a hidden thing has no page
   return (
     <Sheet open={!!stop && !!name} onClose={onClose} title={name}>
       <div className="relative -mx-5 mb-4 aspect-[16/9] bg-tint"><Image src={`/img/${img}.jpg`} alt="" fill sizes="560px" className="object-cover" /><span className="absolute bottom-2 left-2 rounded-full bg-ink/65 px-2.5 py-0.5 text-small text-white">{ts("samplePhoto")}</span></div>
