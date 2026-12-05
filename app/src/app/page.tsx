@@ -21,10 +21,11 @@ import { GuideCard, CarCard } from "@/components/crew/FleetCards";
 import { AskButton, AskLink } from "@/components/site/AskButton";
 import { Money } from "@/components/ui/Money";
 import { getTranslations } from "next-intl/server";
+import { canonical } from "@/lib/seo/site-map";
 
 export const revalidate = 300;
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getTranslations("Site"))("title") };
+  return { title: (await getTranslations("Site"))("title"), alternates: canonical("/") };
 }
 
 const Sec = ({ id, white, children }: { id?: string; white?: boolean; children: React.ReactNode }) => (

@@ -4,10 +4,11 @@ import { getTranslations } from "next-intl/server";
 import { getCatalog } from "@/lib/data/catalog";
 import { get } from "@/lib/pricing";
 import { TERMS_VERSION } from "@/lib/booking/terms";
+import { canonical } from "@/lib/seo/site-map";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Terms");
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return { title: t("metaTitle"), description: t("metaDescription"), alternates: canonical("/terms") };
 }
 
 const S = [["who", ["who1", "who2"]], ["paying", ["pay1", "pay2", "pay3", "pay4", "pay5"]], ["youCancel", ["youCancel1", "youCancel2", "youCancel3", "youCancel4", "youCancel5", "youCancel6"]], ["weCancel", ["weCancel1"]], ["refunds", ["refund1"]], ["dates", ["date1", "date2"]], ["hotels", ["hotel1", "hotel2", "hotel3"]], ["during", ["during1", "during2", "during3"]], ["rises", ["rise1"]], ["insurance", ["ins1"]], ["details", ["detail1", "detail2"]]] as const;

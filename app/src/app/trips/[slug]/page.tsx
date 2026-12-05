@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { getTripDetail } from "@/lib/data/trip";
 import { getCatalog } from "@/lib/data/catalog";
 import { TripView } from "@/components/trip/TripView";
+import { canonical } from "@/lib/seo/site-map";
 
 export const revalidate = 300;
 export async function generateStaticParams() { return (await getCatalog()).trips.map((t) => ({ slug: t.slug })); }
@@ -17,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const m = await getTranslations("Trip.meta"), w = weeks(t.nights);
   const name = t.plainName ? m("nameBoth", { plain: t.plainName, name: t.name }) : t.name;
   return {
+    alternates: canonical(`/trips/${t.slug}`),
     // Google title: the plain name (Dulan, 2026-12-03); older trips without one keep the long title.
     title: t.plainName ? m("title", { plain: t.plainName }) : m("titleLong", { length: m(w.key, { n: w.n }), name: t.name }),
     description: t.plainLine ? m("description", { name, nights: t.nights, line: t.plainLine }) : m("descriptionNoLine", { name, nights: t.nights }),

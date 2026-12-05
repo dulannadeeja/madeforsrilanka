@@ -11,6 +11,7 @@ import { ThingCard } from "@/components/things/ThingCard";
 import { PlaceTiles } from "@/components/things/PlaceTiles";
 import { SeeAllTrips } from "@/components/things/SeeAllTrips";
 import { Money } from "@/components/ui/Money";
+import { canonical } from "@/lib/seo/site-map";
 
 export const revalidate = 300;
 export async function generateStaticParams() { return (await getThings()).pages.map((p) => ({ id: p.id })); }
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params, p = (await getThings()).places[id];
   if (!p?.isPage) return {};
   const t = await getTranslations("Places.place");
-  return { title: t("metaTitle", { name: p.name }), description: t("metaDescription", { name: p.name, what: p.what ?? "" }).slice(0, 155) };
+  return { alternates: canonical(`/places/${id}`), title: t("metaTitle", { name: p.name }), description: t("metaDescription", { name: p.name, what: p.what ?? "" }).slice(0, 155) };
 }
 
 const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => <h2 id={id} className="mb-2.5 mt-[34px] scroll-mt-24 text-[19px] font-medium leading-tight tracking-[-0.015em] sm:text-[22px]">{children}</h2>;

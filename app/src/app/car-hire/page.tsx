@@ -5,11 +5,12 @@ import { get } from "@/lib/pricing";
 import { HirePlanner } from "@/components/hire/HirePlanner";
 import { Icon } from "@/components/ui/Icon";
 import { Money } from "@/components/ui/Money";
+import { canonical } from "@/lib/seo/site-map";
 
 export const revalidate = 300;
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Hire");
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return { title: t("metaTitle"), description: t("metaDescription"), alternates: canonical("/car-hire") };
 }
 
 /** Hire a car and driver-guide by the day (step 5 part 4). */

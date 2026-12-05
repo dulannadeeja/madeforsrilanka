@@ -8,11 +8,12 @@ import { pinsOf } from "@/lib/things-pins";
 import { PlaceTiles } from "@/components/things/PlaceTiles";
 import { PinMap } from "@/components/ui/PinMap";
 import data from "@/content/things-data.json";
+import { canonical } from "@/lib/seo/site-map";
 
 export const revalidate = 300;
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Things");
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return { title: t("metaTitle"), description: t("metaDescription"), alternates: canonical("/things-to-do") };
 }
 
 /** Things to do (website/fresh-short.html #things-to-do; step 5 part 3). */
