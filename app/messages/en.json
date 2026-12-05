@@ -1326,7 +1326,13 @@
       "saved": "Saved ({n})",
       "bookDay": "Book day trips",
       "addTrip": "Add to a trip",
-      "foot": "Best months are a guide. Day trips pick you up from your hotel on the south coast."
+      "foot": "Best months are a guide. Day trips pick you up from your hotel on the south coast.",
+      "pickedFor": "Picked for you: {what}.",
+      "pickedMonth": "Picked for {month}. Tell Kotiya what you like.",
+      "pickedAll": "Tell Kotiya what you like.",
+      "change": "Change",
+      "forget": "Forget",
+      "keptHere": "Kept only in this browser. Pick up to 2 feelings, a month and who is coming."
     },
     "area": {
       "metaTitle": "Things to do in {name}, Sri Lanka · MadeForSriLanka",

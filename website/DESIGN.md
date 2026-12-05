@@ -208,6 +208,7 @@ Maps page (two live states, parts and sizes, map colours, behaviour, data, Googl
 - Drivers get an "Open in Google Maps" link with the stops.
 - When switching to Google: use the Maps JavaScript API with cloud map styling in our colours; road legs from Google's Routes API. Check Google's terms first: routes from Google must be shown on a Google map, and saving Google results long term is limited, so the "save each leg once" approach may need to change. Free allowance about 10,000 map loads a month for the standard map (check current prices); trip cards and PDFs can use static map images.
 - Credits always visible: © OpenStreetMap in mockups, Google's logo and terms on the live site.
+- Kotiya's picks (Things to do, Dulan 2026-12-05): 5 cards, then one muted line saying what they are based on ("Picked for you: Wildlife · December · Family."), with underlined "Change" and "Forget". Change opens a tinted panel with feeling, month and group chips (44 px) and the line "Kept only in this browser".
 - Speed (Dulan, 2026-12-05): a live map loads only when the visitor scrolls near it, so no page opens with a live map at the top. Things to do: the map block ("Everything on one map", note, counts) sits under "Kotiya's picks".
 
 ## Icons

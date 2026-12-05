@@ -2436,7 +2436,7 @@ function xMap(pins){const R=XREG[S.xr];
 function kPicks(){const pool=EXP;let score=x=>0;
  const fe=(S.k&&S.k.feel)||(S.k&&S.k.sel)||[],who=S.k&&S.k.who;
  score=x=>(fe.some(f=>x.f.includes(f))?3:0)+(who==="family"&&x.k?2:0)+(who==="slow"&&x.o?2:0)+(x.day?1:0);
- return [...pool].sort((a,b)=>score(b)-score(a)).slice(0,3)}
+ return [...pool].sort((a,b)=>score(b)-score(a)).slice(0,5)}
 function thingsUI(){L=xFilt(),F=S.xf,act=[];
  if(F.feel!=="all")act.push(["feel",(EXF.find(c=>c[0]===F.feel)||[])[1]]);if(F.kids)act.push(["kids","Kids OK"]);if(F.easy)act.push(["easy","Easy only"]);if(F.max)act.push(["max","Up to "+usd(F.max)]);if(F.day)act.push(["day","Day trips only"]);
  return `<div class="yk">${xRow(`<span class="yk-l kanim" aria-hidden="true">${leo({head:true,eyes:"happy",mouth:"open",label:""})}</span>Kotiya's picks`,kPicks(),"",1)}</div>
