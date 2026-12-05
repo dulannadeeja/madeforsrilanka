@@ -1397,7 +1397,9 @@
       "chooseDate": "Choose a date",
       "onTheWay": "Done on the way, as part of a round trip.",
       "plan": "Plan a trip with this"
-    }
+    },
+    "photosBy": "Photos:",
+    "timesWithGuide": "Your driver-guide plans the times with you."
   },
   "Places": {
     "metaTitle": "Places to visit in Sri Lanka · MadeForSriLanka",

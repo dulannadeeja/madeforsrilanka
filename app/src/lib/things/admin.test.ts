@@ -27,7 +27,7 @@ const whileHidden = async (id: string, f: () => Promise<void>) => { const db = a
 describe("things to do: the live / hidden switch", () => {
   it("every thing is live after seeding, and only live or hidden is allowed", async () => {
     const db = await getDb(), all = await db.select().from(t.experiences);
-    expect(all.length).toBe(18);
+    expect(all.length).toBe(102);
     expect(all.every((x) => x.status === "live")).toBe(true);
     expect(await fails(sql`UPDATE experiences SET status = 'gone' WHERE id = 'tooth'`)).toMatch(/experiences_status_check/);
   }, 60_000);

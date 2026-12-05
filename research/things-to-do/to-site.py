@@ -74,7 +74,7 @@ def child_usd(t):
     c = t.get("child")
     if c is None or not t.get("amount"):
         return None
-    return round(c * t["usd"] / t["amount"]) if t.get("currency") != "USD" else c
+    return math.ceil(c * t["usd"] / t["amount"] if t.get("currency") != "USD" else c)  # whole USD
 
 
 # Middle typical tour price per tile, from every researched tour price (all 102)
@@ -91,7 +91,7 @@ for pos, i in enumerate(new):
     base = g.get("base") or i.get("nearest_stop")
     town = TOWN.get(base)
     t = i.get("ticket") or {}
-    ticket = t.get("usd") if isinstance(t.get("usd"), (int, float)) and t.get("status") not in ("none", "free") else None
+    ticket = math.ceil(t["usd"]) if isinstance(t.get("usd"), (int, float)) and t.get("status") not in ("none", "free") else None
     tour = i.get("tour") or {}
     if tour.get("typical_usd"):
         per, estimated = tour["typical_usd"], False

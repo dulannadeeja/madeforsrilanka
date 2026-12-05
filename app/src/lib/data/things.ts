@@ -8,7 +8,9 @@ import { dayPlaces, leg, type Leg, type LatLng } from "@/lib/trips/days";
 import { costModelOn, optionSelling } from "@/lib/pricing";
 
 export type ExpOption = { name: string; detail: string | null; priceFor2Usd: number; extraPersonUsd: number };
-export type ExpDetails = { hl?: string[]; inc?: string[]; exc?: string[]; st?: [string, string][]; br?: string; ac?: string; age?: string; tip?: string; pk?: string; sh?: string[] };
+export type ExpDetails = { hl?: string[]; inc?: string[]; exc?: string[]; st?: [string, string][]; br?: string; ac?: string; age?: string; tip?: string; pk?: string; sh?: string[];
+  /** Real photos (Wikimedia Commons until our own exist; decisions.md 2026-12-05): photo 1 is the main photo; by + lic + url are the credit. */
+  ph?: { src: string; cap: string; by: string; lic: string; url: string }[]; sample?: boolean; estimated?: boolean };
 export type Thing = {
   id: string; name: string; placeLabel: string; region: string | null; timeText: string | null; fromPriceUsd: number; bestMonths: string | null;
   effort: "Easy" | "Moderate" | "Hard" | null; kids: boolean; older: boolean; feelings: string[]; image: string | null; isDayTrip: boolean;

@@ -1,0 +1,4606 @@
+{
+ "_about": "84 things to do from research/things-to-do (Dulan, 2026-12-05). Prices, tickets and texts are samples. Photos: Wikimedia Commons, credits in details.ph. Made by research/things-to-do/to-site.py.",
+ "experiences": [
+  {
+   "id": "pidurangala",
+   "name": "Watch sunrise facing the palace rock",
+   "placeLabel": "Pidurangala Rock",
+   "region": "cultural",
+   "timeText": "2 h",
+   "fromPriceUsd": 80,
+   "bestMonths": "All year",
+   "effort": "Moderate",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 7.9662,
+   "lng": 80.7617,
+   "feelings": [
+    "adv",
+    "hist"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You walk up a rock next to Sigiriya on forest stairs and then bare rock",
+     "At the top you see Sigiriya rock and the sun rise"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Sigiriya",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: sunrise.",
+    "pk": "Hotel pickup, Sigiriya",
+    "sample": true
+   },
+   "ticketAdultUsd": 3,
+   "ticketChildUsd": 2,
+   "ticketIsSample": true,
+   "kmFromStay": 1,
+   "isSample": true,
+   "position": 18
+  },
+  {
+   "id": "kaudulla",
+   "name": "Find elephants at a wild lake",
+   "placeLabel": "Kaudulla National Park",
+   "region": "cultural",
+   "timeText": "3 h",
+   "fromPriceUsd": 40,
+   "bestMonths": "Oct–Dec",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": [
+    9,
+    10,
+    11
+   ],
+   "offNote": null,
+   "lat": 8.1611,
+   "lng": 80.905,
+   "feelings": [
+    "wild"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "A jeep safari around a lake where elephants gather when Minneriya is dry",
+     "You often see herds, birds and sometimes sambar deer"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Sigiriya",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: afternoon.",
+    "pk": "Hotel pickup, Sigiriya",
+    "sample": true
+   },
+   "ticketAdultUsd": 25,
+   "ticketChildUsd": 15,
+   "ticketIsSample": true,
+   "kmFromStay": 28,
+   "isSample": true,
+   "position": 19
+  },
+  {
+   "id": "hurulu",
+   "name": "See wild elephants, fewer jeeps",
+   "placeLabel": "Hurulu Eco Park",
+   "region": "cultural",
+   "timeText": "3 h",
+   "fromPriceUsd": 55,
+   "bestMonths": "Feb–Jun",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "offNote": null,
+   "lat": 8.0584,
+   "lng": 80.7702,
+   "feelings": [
+    "wild"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "A jeep safari in a forest and grass park near Habarana",
+     "It has elephants, birds and other animals, and is often quiet"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Sigiriya",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: early morning.",
+    "pk": "Hotel pickup, Sigiriya",
+    "sample": true
+   },
+   "ticketAdultUsd": 10,
+   "ticketChildUsd": 5,
+   "ticketIsSample": true,
+   "kmFromStay": 11,
+   "isSample": true,
+   "position": 20
+  },
+  {
+   "id": "anuradhapura",
+   "name": "Wander a sacred ancient city",
+   "placeLabel": "Anuradhapura Sacred City",
+   "region": "cultural",
+   "timeText": "5 h",
+   "fromPriceUsd": 105,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 8.35,
+   "lng": 80.3964,
+   "feelings": [
+    "hist"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You visit giant white domes, the Sri Maha Bodhi tree and old pools in a 2,000 year old capital",
+     "You can go by bike or tuk-tuk"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Anuradhapura",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: early morning.",
+    "pk": "Hotel pickup, Anuradhapura",
+    "sample": true
+   },
+   "ticketAdultUsd": 30,
+   "ticketChildUsd": 15,
+   "ticketIsSample": true,
+   "kmFromStay": 2,
+   "isSample": true,
+   "position": 21
+  },
+  {
+   "id": "mihintale",
+   "name": "Climb steps to where Buddhism began",
+   "placeLabel": "Mihintale",
+   "region": "cultural",
+   "timeText": "4 h",
+   "fromPriceUsd": 105,
+   "bestMonths": "All year",
+   "effort": "Moderate",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 8.3506,
+   "lng": 80.5169,
+   "feelings": [
+    "hist",
+    "calm"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You climb about 1,800 white steps to temples and a big white dome on a hill",
+     "You see the plains and Anuradhapura at sunrise or sunset"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Anuradhapura",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: sunrise or sunset.",
+    "pk": "Hotel pickup, Anuradhapura",
+    "sample": true
+   },
+   "ticketAdultUsd": 3,
+   "ticketChildUsd": 3,
+   "ticketIsSample": true,
+   "kmFromStay": 12,
+   "isSample": true,
+   "position": 22
+  },
+  {
+   "id": "ritigala",
+   "name": "Hike through a hidden forest monastery",
+   "placeLabel": "Ritigala Strict Nature Reserve",
+   "region": "cultural",
+   "timeText": "2½ h",
+   "fromPriceUsd": 230,
+   "bestMonths": "All year",
+   "effort": "Moderate",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 8.1183,
+   "lng": 80.6646,
+   "feelings": [
+    "adv",
+    "hist",
+    "calm"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You walk on old stone paths through thick forest to ruins of a 1,000 year old monastery",
+     "There are birds, monkeys and few tourists"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Sigiriya",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Sigiriya",
+    "sample": true
+   },
+   "ticketAdultUsd": 6,
+   "ticketChildUsd": 3,
+   "ticketIsSample": true,
+   "kmFromStay": 21,
+   "isSample": true,
+   "position": 23
+  },
+  {
+   "id": "aukana",
+   "name": "See a giant Buddha carved in stone",
+   "placeLabel": "Aukana (Avukana)",
+   "region": "cultural",
+   "timeText": "1 h",
+   "fromPriceUsd": 300,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 8.0109,
+   "lng": 80.5128,
+   "feelings": [
+    "hist",
+    "calm"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "A 12 m tall standing Buddha carved from one rock, next to a big old tank",
+     "Best at first light"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Sigiriya",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: early morning.",
+    "pk": "Hotel pickup, Sigiriya",
+    "sample": true
+   },
+   "ticketAdultUsd": 3,
+   "ticketChildUsd": 3,
+   "ticketIsSample": true,
+   "kmFromStay": 28,
+   "isSample": true,
+   "position": 24
+  },
+  {
+   "id": "balloon",
+   "name": "Float over the jungle at sunrise",
+   "placeLabel": "Sigiriya and Habarana",
+   "region": "cultural",
+   "timeText": "3 h",
+   "fromPriceUsd": 420,
+   "bestMonths": "Nov–Apr",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": [
+    10,
+    11,
+    0,
+    1,
+    2,
+    3
+   ],
+   "offNote": "No flights about May-Oct (monsoon). Cancelled on bad weather.",
+   "lat": 7.9569,
+   "lng": 80.7597,
+   "feelings": [
+    "adv",
+    "rom"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You fly in a balloon over forest, tanks and Sigiriya rock as the sun comes up",
+     "A drink follows the landing"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Sigiriya"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: sunrise.",
+    "pk": "Hotel pickup, Sigiriya",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 0,
+   "isSample": true,
+   "position": 25
+  },
+  {
+   "id": "village",
+   "name": "Ride a bullock cart to a village lunch",
+   "placeLabel": "Hiriwadunna village",
+   "region": "cultural",
+   "timeText": "2½ h",
+   "fromPriceUsd": 60,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 8.0423,
+   "lng": 80.7565,
+   "feelings": [
+    "loc",
+    "calm"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You ride a bullock cart, then a wooden catamaran on a village tank",
+     "You see a cooking demonstration and eat a home-style lunch"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Sigiriya"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Sigiriya",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 10,
+   "isSample": true,
+   "position": 26
+  },
+  {
+   "id": "ayurveda",
+   "name": "Melt into an ayurveda massage",
+   "placeLabel": "Sigiriya and Habarana spas",
+   "region": "cultural",
+   "timeText": "1½ h",
+   "fromPriceUsd": 90,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": false,
+   "months": null,
+   "offNote": null,
+   "lat": 7.9569,
+   "lng": 80.7597,
+   "feelings": [
+    "calm",
+    "rom"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "A trained therapist gives a full body massage with herbal oil",
+     "Some places add a herbal steam bath and a herbal drink"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Sigiriya"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "age": "Adults",
+    "tip": "Best time: afternoon.",
+    "pk": "Hotel pickup, Sigiriya",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 0,
+   "isSample": true,
+   "position": 27
+  },
+  {
+   "id": "wasgamuwa",
+   "name": "Track elephants in a quiet park",
+   "placeLabel": "Wasgamuwa National Park",
+   "region": "cultural",
+   "timeText": "3 h",
+   "fromPriceUsd": 55,
+   "bestMonths": "May–Sep",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "offNote": null,
+   "lat": 7.7167,
+   "lng": 80.9333,
+   "feelings": [
+    "wild"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "A jeep safari in a big forest park with elephants, birds and sometimes sloth bear",
+     "Few other vehicles"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Polonnaruwa",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: early morning.",
+    "pk": "Hotel pickup, Polonnaruwa",
+    "sample": true
+   },
+   "ticketAdultUsd": 25,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 25,
+   "isSample": true,
+   "position": 28
+  },
+  {
+   "id": "namal-uyana",
+   "name": "Climb a mountain of pink quartz",
+   "placeLabel": "Namal Uyana, near Dambulla",
+   "region": "cultural",
+   "timeText": null,
+   "fromPriceUsd": 115,
+   "bestMonths": "All year",
+   "effort": "Moderate",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 7.8742,
+   "lng": 80.651,
+   "feelings": [
+    "adv",
+    "calm"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "A forest walk to the base of a rose quartz rock",
+     "You can climb to the top for views"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Sigiriya",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: early morning or late afternoon.",
+    "pk": "Hotel pickup, Sigiriya",
+    "sample": true
+   },
+   "ticketAdultUsd": 6,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 15,
+   "isSample": true,
+   "position": 29
+  },
+  {
+   "id": "elephant-ride",
+   "name": "Ride an elephant through a village",
+   "placeLabel": "Habarana and Sigiriya",
+   "region": "cultural",
+   "timeText": null,
+   "fromPriceUsd": 75,
+   "bestMonths": "Mar–Jul",
+   "effort": "Easy",
+   "goodWithKids": false,
+   "months": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "offNote": "Water low Aug-Nov, rainy season Dec-Feb (Palmyra page).",
+   "lat": 8.0423,
+   "lng": 80.7565,
+   "feelings": [
+    "wild"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You ride on an elephant's back for a short walk near a tank",
+     "Some places add elephant bathing"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Sigiriya"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "age": "Adults",
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Sigiriya",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 10,
+   "isSample": true,
+   "position": 30
+  },
+  {
+   "id": "peradeniya-gardens",
+   "name": "Wander among giant royal trees",
+   "placeLabel": "Peradeniya, near Kandy",
+   "region": "kandy",
+   "timeText": "2 h",
+   "fromPriceUsd": 170,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 7.2711,
+   "lng": 80.5956,
+   "feelings": [
+    "calm",
+    "rom"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Stroll 147 acres of lawns, orchid house, spice garden and giant trees",
+     "Good for a slow, shady walk"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Kandy",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning or late afternoon.",
+    "pk": "Hotel pickup, Kandy",
+    "sample": true
+   },
+   "ticketAdultUsd": 11,
+   "ticketChildUsd": 6,
+   "ticketIsSample": true,
+   "kmFromStay": 5,
+   "isSample": true,
+   "position": 31
+  },
+  {
+   "id": "kandy-dance-show",
+   "name": "Watch fire and drums in Kandy",
+   "placeLabel": "Kandy",
+   "region": "kandy",
+   "timeText": "1 h",
+   "fromPriceUsd": 170,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 7.2936,
+   "lng": 80.6414,
+   "feelings": [
+    "loc"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "One hour of Kandyan dance, drums and a fire-walking finish",
+     "Done in the evening at a theatre in town"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Kandy",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: evening (about 17:00-18:00).",
+    "pk": "Hotel pickup, Kandy",
+    "sample": true
+   },
+   "ticketAdultUsd": 6,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 1,
+   "isSample": true,
+   "position": 32
+  },
+  {
+   "id": "udawattakele",
+   "name": "Walk a royal forest above Kandy",
+   "placeLabel": "Kandy",
+   "region": "kandy",
+   "timeText": "2 h",
+   "fromPriceUsd": 80,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 7.2994,
+   "lng": 80.6389,
+   "feelings": [
+    "wild",
+    "calm"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Easy forest paths just above the Temple of the Tooth",
+     "Look for monkeys, birds and butterflies"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Kandy",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: early morning.",
+    "pk": "Hotel pickup, Kandy",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": 2,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 1,
+   "isSample": true,
+   "position": 33
+  },
+  {
+   "id": "spice-garden-matale",
+   "name": "Smell spices on the bush",
+   "placeLabel": "Matale (on the way to Sigiriya)",
+   "region": "kandy",
+   "timeText": "1 h",
+   "fromPriceUsd": 110,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 7.472,
+   "lng": 80.6234,
+   "feelings": [
+    "loc"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "A guide shows cardamom, pepper, cinnamon and herbs growing",
+     "Often ends with a shop for oils and herbal products"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Kandy"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Kandy",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 20,
+   "isSample": true,
+   "position": 34
+  },
+  {
+   "id": "pinnawala",
+   "name": "Watch elephants bathe in the river",
+   "placeLabel": "Pinnawala",
+   "region": "kandy",
+   "timeText": "2 h",
+   "fromPriceUsd": 110,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 7.3006,
+   "lng": 80.3883,
+   "feelings": [
+    "wild"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "See a large herd of rescued elephants",
+     "The herd walks to the river to bathe twice a day"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Kandy",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: 10:00 or 14:00 (bath times).",
+    "pk": "Hotel pickup, Kandy",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": 18,
+   "ticketChildUsd": 9,
+   "ticketIsSample": true,
+   "kmFromStay": 27,
+   "isSample": true,
+   "position": 35
+  },
+  {
+   "id": "esala-perahera",
+   "name": "Join Kandy's night of elephants",
+   "placeLabel": "Kandy",
+   "region": "kandy",
+   "timeText": "4 h",
+   "fromPriceUsd": 170,
+   "bestMonths": "Aug",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": [
+    7
+   ],
+   "offNote": "Only in July-August; 2026 dates were 18-28 Aug (Kumbal 18-22, Randoli 23-27, Dahawal day 28 Aug). Dates change yearly with the moon.",
+   "lat": 7.2936,
+   "lng": 80.6414,
+   "feelings": [
+    "hist",
+    "loc"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Ten nights of drummers, dancers, fire and lit-up elephants carrying the relic casket through Kandy",
+     "One of Asia's biggest festivals"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Kandy"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: evening.",
+    "pk": "Hotel pickup, Kandy",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 1,
+   "isSample": true,
+   "position": 36
+  },
+  {
+   "id": "kitulgala-canyoning",
+   "name": "Slide down jungle waterfalls",
+   "placeLabel": "Kitulgala",
+   "region": "hills",
+   "timeText": "3 h",
+   "fromPriceUsd": 50,
+   "bestMonths": "All year",
+   "effort": "Moderate",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.9972,
+   "lng": 80.4111,
+   "feelings": [
+    "adv"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Trek in the jungle to rock pools",
+     "Slide down stream chutes and jump from low ledges with a guide"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Kitulgala"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "age": "From 7",
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Kitulgala",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 0,
+   "isSample": true,
+   "position": 37
+  },
+  {
+   "id": "knuckles-trek",
+   "name": "Trek the wild Knuckles peaks",
+   "placeLabel": "Knuckles (Matale)",
+   "region": "kandy",
+   "timeText": "8 h",
+   "fromPriceUsd": 300,
+   "bestMonths": "Jan–Mar",
+   "effort": "Hard",
+   "goodWithKids": false,
+   "months": [
+    0,
+    1,
+    2
+   ],
+   "offNote": "Wet June-Sept; leeches and mist.",
+   "lat": 7.45,
+   "lng": 80.8,
+   "feelings": [
+    "adv",
+    "wild"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Walk through cloud forest and grass hills with a registered guide",
+     "Day hikes and 2-3 day treks with camping or village stays (Meemure)"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Kandy"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "age": "Adults",
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Kandy",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 25,
+   "isSample": true,
+   "position": 38
+  },
+  {
+   "id": "tea-plucking",
+   "name": "Pick tea leaves with the pickers",
+   "placeLabel": "Nuwara Eliya area",
+   "region": "hills",
+   "timeText": "3 h",
+   "fromPriceUsd": 110,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.9535,
+   "lng": 80.7733,
+   "feelings": [
+    "calm",
+    "loc"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Go out into the bushes with local pluckers and try picking the two leaves and a bud",
+     "Then see the factory and taste tea"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Nuwara Eliya"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Nuwara Eliya",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 2,
+   "isSample": true,
+   "position": 39
+  },
+  {
+   "id": "gregory-lake",
+   "name": "Paddle a swan boat on a hill lake",
+   "placeLabel": "Nuwara Eliya",
+   "region": "hills",
+   "timeText": "2 h",
+   "fromPriceUsd": 105,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.9538,
+   "lng": 80.7795,
+   "feelings": [
+    "calm",
+    "rom"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Walk or cycle around the lake in the cool air",
+     "Try a pedal boat, pony ride or lakeside cafe"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Nuwara Eliya",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning or late afternoon.",
+    "pk": "Hotel pickup, Nuwara Eliya",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": 1,
+   "ticketChildUsd": 1,
+   "ticketIsSample": true,
+   "kmFromStay": 2,
+   "isSample": true,
+   "position": 40
+  },
+  {
+   "id": "horton-plains",
+   "name": "See World's End cliff at dawn",
+   "placeLabel": "Horton Plains",
+   "region": "hills",
+   "timeText": "4 h",
+   "fromPriceUsd": 210,
+   "bestMonths": "Jan–Mar",
+   "effort": "Moderate",
+   "goodWithKids": true,
+   "months": [
+    0,
+    1,
+    2
+   ],
+   "offNote": "Cloud often covers the view by mid-morning even in best months.",
+   "lat": 6.8,
+   "lng": 80.8,
+   "feelings": [
+    "wild",
+    "calm",
+    "adv"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Walk a 9.5 km loop across misty grassland to the World's End cliff and Baker's Falls",
+     "Go early before the cloud arrives"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Nuwara Eliya",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: sunrise to mid-morning.",
+    "pk": "Hotel pickup, Nuwara Eliya",
+    "sample": true
+   },
+   "ticketAdultUsd": 25,
+   "ticketChildUsd": 15,
+   "ticketIsSample": true,
+   "kmFromStay": 19,
+   "isSample": true,
+   "position": 41
+  },
+  {
+   "id": "adams-peak",
+   "name": "Climb Sri Pada for sunrise",
+   "placeLabel": "Adam's Peak (Dalhousie / Nallathanniya)",
+   "region": "hills",
+   "timeText": "7 h",
+   "fromPriceUsd": 460,
+   "bestMonths": "Dec–May",
+   "effort": "Hard",
+   "goodWithKids": false,
+   "months": [
+    11,
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "offNote": "Pilgrim season Dec to May (Duruthu poya to Vesak poya). Outside it, teashops shut and lights are off.",
+   "lat": 6.8094,
+   "lng": 80.4997,
+   "feelings": [
+    "adv",
+    "hist"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Climb about 5,500 steps in the dark with pilgrims and reach the summit for sunrise",
+     "The top has a sacred footprint shrine; it is very cold"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Nuwara Eliya"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "age": "Adults",
+    "tip": "Best time: start 2:00 am for sunrise.",
+    "pk": "Hotel pickup, Nuwara Eliya",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 34,
+   "isSample": true,
+   "position": 42
+  },
+  {
+   "id": "nine-arches",
+   "name": "See a train cross the Nine Arches",
+   "placeLabel": "Ella",
+   "region": "hills",
+   "timeText": "1½ h",
+   "fromPriceUsd": 195,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.876,
+   "lng": 81.0616,
+   "feelings": [
+    "calm",
+    "loc"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Walk through tea and jungle to the old stone railway bridge",
+     "Wait for the train to cross"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Ella"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning or late afternoon (check train times).",
+    "pk": "Hotel pickup, Ella",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 3,
+   "isSample": true,
+   "position": 43
+  },
+  {
+   "id": "ella-rock",
+   "name": "Hike to the top of Ella Rock",
+   "placeLabel": "Ella",
+   "region": "hills",
+   "timeText": "5 h",
+   "fromPriceUsd": 120,
+   "bestMonths": "Jan–Mar",
+   "effort": "Moderate",
+   "goodWithKids": false,
+   "months": [
+    0,
+    1,
+    2
+   ],
+   "offNote": "Upper trail muddy with leeches in wet months.",
+   "lat": 6.855,
+   "lng": 81.0524,
+   "feelings": [
+    "adv"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "A steep forest climb over railway line and tea slopes to a rock summit",
+     "Best at sunrise with a guide"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Ella"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "age": "Adults",
+    "tip": "Best time: sunrise.",
+    "pk": "Hotel pickup, Ella",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 3,
+   "isSample": true,
+   "position": 44
+  },
+  {
+   "id": "ravana-falls",
+   "name": "Cool off at Ravana Falls",
+   "placeLabel": "Ella",
+   "region": "hills",
+   "timeText": "30 min",
+   "fromPriceUsd": 100,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.8408,
+   "lng": 81.0544,
+   "feelings": [
+    "calm"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Roadside waterfall a short drive from Ella",
+     "Stop for photos; do not swim near the drop"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Ella"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Ella",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 4,
+   "isSample": true,
+   "position": 45
+  },
+  {
+   "id": "ella-zipline",
+   "name": "Fly over tea hills on a zipline",
+   "placeLabel": "Ella",
+   "region": "hills",
+   "timeText": "1½ h",
+   "fromPriceUsd": 25,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.8753,
+   "lng": 81.0383,
+   "feelings": [
+    "adv"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Ride a 550 m zipline high above the valley",
+     "Mini and mega lines are also sold"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Ella"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "age": "From 8",
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Ella",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 0,
+   "isSample": true,
+   "position": 46
+  },
+  {
+   "id": "ella-cooking",
+   "name": "Cook rice and curry in Ella",
+   "placeLabel": "Ella",
+   "region": "hills",
+   "timeText": "2 h",
+   "fromPriceUsd": 30,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.8753,
+   "lng": 81.0383,
+   "feelings": [
+    "loc"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Cook hoppers, curries and sambol with a local cook",
+     "Eat the meal off banana leaves"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Ella"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: afternoon.",
+    "pk": "Hotel pickup, Ella",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 0,
+   "isSample": true,
+   "position": 47
+  },
+  {
+   "id": "lipton-seat",
+   "name": "Watch the sun rise at Lipton's Seat",
+   "placeLabel": "Haputale",
+   "region": "hills",
+   "timeText": "3 h",
+   "fromPriceUsd": 105,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": "Midday fog April-October (source). Factory does not make tea on some days; ask first.",
+   "lat": 6.7883,
+   "lng": 81.0181,
+   "feelings": [
+    "calm",
+    "adv"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Go by tuk-tuk through tea fields to the lookout used by Sir Thomas Lipton",
+     "Visit the Dambatenne tea factory on the way back"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Ella",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: sunrise.",
+    "pk": "Hotel pickup, Ella",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": 2,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 10,
+   "isSample": true,
+   "position": 48
+  },
+  {
+   "id": "elephant-transit-home",
+   "name": "Watch baby elephants at feeding time",
+   "placeLabel": "Elephant Transit Home, Udawalawe",
+   "region": "yala",
+   "timeText": "1 h",
+   "fromPriceUsd": 85,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.4269,
+   "lng": 80.8171,
+   "feelings": [
+    "wild"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You watch orphaned baby elephants come to the feeding area",
+     "They are cared for until they can return to the wild"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Udawalawe",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: feeding times (check on the day).",
+    "pk": "Hotel pickup, Udawalawe",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": 5,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 9,
+   "isSample": true,
+   "position": 49
+  },
+  {
+   "id": "unawatuna-jungle-beach",
+   "name": "Swim at a palm beach near the fort",
+   "placeLabel": "Unawatuna / Jungle Beach",
+   "region": "south",
+   "timeText": "4 h",
+   "fromPriceUsd": 70,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.0082,
+   "lng": 80.2444,
+   "feelings": [
+    "beach"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You swim, rest and eat at Unawatuna's long beach",
+     "A short walk or tuk-tuk takes you to quieter Jungle Beach for snorkelling"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Galle"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Galle",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 4,
+   "isSample": true,
+   "position": 50
+  },
+  {
+   "id": "weligama-surf",
+   "name": "Stand up on your first wave",
+   "placeLabel": "Weligama",
+   "region": "south",
+   "timeText": "2 h",
+   "fromPriceUsd": 30,
+   "bestMonths": "Oct–Mar",
+   "effort": "Moderate",
+   "goodWithKids": true,
+   "months": [
+    9,
+    10,
+    11,
+    0,
+    1,
+    2
+   ],
+   "offNote": null,
+   "lat": 5.9739,
+   "lng": 80.4294,
+   "feelings": [
+    "adv",
+    "beach"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "A coach teaches you to stand up on a big, soft board in small, easy waves",
+     "Weligama bay is known for beginner surf"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Mirissa"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Mirissa",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 5,
+   "isSample": true,
+   "position": 51
+  },
+  {
+   "id": "hiriketiya",
+   "name": "Surf and chill at a surf cove",
+   "placeLabel": "Hiriketiya, Dickwella",
+   "region": "south",
+   "timeText": "3 h",
+   "fromPriceUsd": 70,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 5.9643,
+   "lng": 80.7076,
+   "feelings": [
+    "beach"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You watch or ride waves in a small round bay",
+     "The beach has cafes, yoga and a young crowd"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Mirissa"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning or sunset.",
+    "pk": "Hotel pickup, Mirissa",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 28,
+   "isSample": true,
+   "position": 52
+  },
+  {
+   "id": "coconut-tree-hill",
+   "name": "Watch sunrise from Coconut Tree Hill",
+   "placeLabel": "Coconut Tree Hill, Mirissa",
+   "region": "south",
+   "timeText": "1 h",
+   "fromPriceUsd": 70,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 5.9393,
+   "lng": 80.4683,
+   "feelings": [
+    "beach",
+    "rom"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You walk up a small hill covered in coconut palms",
+     "The view over the bay is best at sunrise"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Mirissa"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: sunrise.",
+    "pk": "Hotel pickup, Mirissa",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 1,
+   "isSample": true,
+   "position": 53
+  },
+  {
+   "id": "secret-beach",
+   "name": "Find the hidden beach for sunset",
+   "placeLabel": "Secret Beach, Mirissa",
+   "region": "south",
+   "timeText": "3 h",
+   "fromPriceUsd": 70,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 5.9435,
+   "lng": 80.4502,
+   "feelings": [
+    "beach",
+    "rom"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Take a tuk-tuk and a 10-minute walk to a small bay with rock pools",
+     "You can rent sunbeds and snorkel kit"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Mirissa"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: late afternoon.",
+    "pk": "Hotel pickup, Mirissa",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 1,
+   "isSample": true,
+   "position": 54
+  },
+  {
+   "id": "stilt-fishermen",
+   "name": "See the stilt fishermen at sea",
+   "placeLabel": "Koggala / Ahangama",
+   "region": "south",
+   "timeText": "1 h",
+   "fromPriceUsd": 110,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 5.9898,
+   "lng": 80.3197,
+   "feelings": [
+    "loc"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You see men sitting on poles in the shallow sea along the south road",
+     "You can take photos"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Galle"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: early morning or evening.",
+    "pk": "Hotel pickup, Galle",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 12,
+   "isSample": true,
+   "position": 55
+  },
+  {
+   "id": "koggala-kayak",
+   "name": "Paddle through quiet Koggala lake",
+   "placeLabel": "Koggala Lake",
+   "region": "south",
+   "timeText": "2 h",
+   "fromPriceUsd": 60,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6,
+   "lng": 80.3333,
+   "feelings": [
+    "loc",
+    "calm"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You paddle a kayak on a calm lake with small islands",
+     "You see birds, monkeys and visit a cinnamon island"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Galle"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Galle",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 14,
+   "isSample": true,
+   "position": 56
+  },
+  {
+   "id": "madu-river",
+   "name": "Glide through mangroves by boat",
+   "placeLabel": "Madu River, Balapitiya",
+   "region": "south",
+   "timeText": "2 h",
+   "fromPriceUsd": 40,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.2736,
+   "lng": 80.0347,
+   "feelings": [
+    "wild",
+    "calm"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You ride a small boat through mangrove channels and small islands",
+     "You may see birds, monkeys and monitor lizards"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Bentota"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning or late afternoon.",
+    "pk": "Hotel pickup, Bentota",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 17,
+   "isSample": true,
+   "position": 57
+  },
+  {
+   "id": "kosgoda-turtles",
+   "name": "See baby sea turtles at a hatchery",
+   "placeLabel": "Kosgoda",
+   "region": "south",
+   "timeText": "1 h",
+   "fromPriceUsd": 85,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.3546,
+   "lng": 80.0182,
+   "feelings": [
+    "wild"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You see baby turtles in tanks and learn why they are in danger",
+     "Some places release hatchlings near sunset"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Bentota",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: late afternoon.",
+    "pk": "Hotel pickup, Bentota",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": 5,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 8,
+   "isSample": true,
+   "position": 58
+  },
+  {
+   "id": "rekawa-turtle-watch",
+   "name": "Watch a turtle lay eggs at night",
+   "placeLabel": "Rekawa beach, near Tangalle",
+   "region": "yala",
+   "timeText": "3 h",
+   "fromPriceUsd": 20,
+   "bestMonths": "Mar–Jul",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "offNote": null,
+   "lat": 6.0353,
+   "lng": 80.8034,
+   "feelings": [
+    "wild"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "A guide takes you along the beach at night",
+     "You may see a turtle come ashore and lay eggs"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Mirissa",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: night.",
+    "pk": "Hotel pickup, Mirissa",
+    "sample": true
+   },
+   "ticketAdultUsd": 5,
+   "ticketChildUsd": 2,
+   "ticketIsSample": true,
+   "kmFromStay": 39,
+   "isSample": true,
+   "position": 59
+  },
+  {
+   "id": "bentota-watersports",
+   "name": "Try jet skis on the Bentota river",
+   "placeLabel": "Bentota",
+   "region": "south",
+   "timeText": "1 h",
+   "fromPriceUsd": 90,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": false,
+   "months": null,
+   "offNote": null,
+   "lat": 6.4291,
+   "lng": 79.9943,
+   "feelings": [
+    "adv",
+    "beach"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You ride a jet ski or boat on the calm river and the sea",
+     "Bentota is the main water sports place of the south-west"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Bentota"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "age": "Adults",
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Bentota",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 1,
+   "isSample": true,
+   "position": 60
+  },
+  {
+   "id": "lunuganga",
+   "name": "Walk in a famous garden",
+   "placeLabel": "Lunuganga, Bentota",
+   "region": "south",
+   "timeText": "1½ h",
+   "fromPriceUsd": 210,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.4039,
+   "lng": 80.0217,
+   "feelings": [
+    "hist",
+    "calm"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "A guide walks you through the lakeside garden of the famous architect Geoffrey Bawa",
+     "You see terraces, statues and the house"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Bentota",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: late morning.",
+    "pk": "Hotel pickup, Bentota",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": 20,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 3,
+   "isSample": true,
+   "position": 61
+  },
+  {
+   "id": "hikkaduwa-snorkel",
+   "name": "Snorkel over the coral at Hikkaduwa",
+   "placeLabel": "Hikkaduwa National Park",
+   "region": "south",
+   "timeText": "2 h",
+   "fromPriceUsd": 40,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.145,
+   "lng": 80.0925,
+   "feelings": [
+    "beach"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You snorkel over reef and sometimes see turtles and tropical fish",
+     "Glass-bottom boats are also available"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Hikkaduwa"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Hikkaduwa",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 1,
+   "isSample": true,
+   "position": 62
+  },
+  {
+   "id": "south-diving",
+   "name": "Try scuba diving for the first time",
+   "placeLabel": "Hikkaduwa / Unawatuna",
+   "region": "south",
+   "timeText": "3 h",
+   "fromPriceUsd": 130,
+   "bestMonths": "All year",
+   "effort": "Moderate",
+   "goodWithKids": false,
+   "months": null,
+   "offNote": null,
+   "lat": 6.1408,
+   "lng": 80.1028,
+   "feelings": [
+    "adv",
+    "beach"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "An instructor teaches you the basics",
+     "Then you dive a few metres under with them"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Hikkaduwa"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "age": "Adults",
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Hikkaduwa",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 0,
+   "isSample": true,
+   "position": 63
+  },
+  {
+   "id": "sinharaja",
+   "name": "Walk in the wet rainforest",
+   "placeLabel": "Sinharaja Forest Reserve",
+   "region": "south",
+   "timeText": "4 h",
+   "fromPriceUsd": 60,
+   "bestMonths": "Dec–Apr",
+   "effort": "Moderate",
+   "goodWithKids": true,
+   "months": [
+    11,
+    0,
+    1,
+    2,
+    3
+   ],
+   "offNote": "May-Sep is wet with leeches (source). Gates can close at New Year holidays.",
+   "lat": 6.436,
+   "lng": 80.4197,
+   "feelings": [
+    "wild",
+    "adv"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "A guide walks you along forest trails",
+     "You hear birds and may see rare birds, frogs and sometimes leeches"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Elpitiya",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: early morning.",
+    "pk": "Hotel pickup, Elpitiya",
+    "sample": true
+   },
+   "ticketAdultUsd": 11,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 33,
+   "isSample": true,
+   "position": 64
+  },
+  {
+   "id": "bundala",
+   "name": "Spot flamingos and birds",
+   "placeLabel": "Bundala National Park",
+   "region": "yala",
+   "timeText": "4 h",
+   "fromPriceUsd": 30,
+   "bestMonths": "Oct–May",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": [
+    9,
+    10,
+    11,
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "offNote": null,
+   "lat": 6.2139,
+   "lng": 81.225,
+   "feelings": [
+    "wild"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You ride in a jeep past lagoons and dry forest",
+     "You see flamingos, pelicans and other birds, and sometimes elephants and crocodiles"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Yala",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: early morning.",
+    "pk": "Hotel pickup, Yala",
+    "sample": true
+   },
+   "ticketAdultUsd": 12,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 10,
+   "isSample": true,
+   "position": 65
+  },
+  {
+   "id": "kataragama",
+   "name": "Join the evening puja at Kataragama",
+   "placeLabel": "Kataragama",
+   "region": "yala",
+   "timeText": "2 h",
+   "fromPriceUsd": 170,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": "Busiest around the Esala festival in July or August.",
+   "lat": 6.4167,
+   "lng": 81.3333,
+   "feelings": [
+    "hist",
+    "loc"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You walk in the Sacred Precinct as pilgrims bring fruit and flowers",
+     "You hear bells and drums at puja time"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Yala"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: evening.",
+    "pk": "Hotel pickup, Yala",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 16,
+   "isSample": true,
+   "position": 66
+  },
+  {
+   "id": "unawatuna-nights",
+   "name": "Dance on the beach at night",
+   "placeLabel": "Unawatuna / Mirissa",
+   "region": "south",
+   "timeText": "3 h",
+   "fromPriceUsd": 70,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": false,
+   "months": null,
+   "offNote": null,
+   "lat": 6.0082,
+   "lng": 80.2444,
+   "feelings": [
+    "beach"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Beach bars play music and some hold parties",
+     "Mirissa is lively but not a full party town"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Galle"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "age": "Adults",
+    "tip": "Best time: night.",
+    "pk": "Hotel pickup, Galle",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 4,
+   "isSample": true,
+   "position": 67
+  },
+  {
+   "id": "thalpe-yoga",
+   "name": "Rest with yoga and a massage",
+   "placeLabel": "Thalpe, near Galle",
+   "region": "south",
+   "timeText": "2 h",
+   "fromPriceUsd": 200,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.0018,
+   "lng": 80.2596,
+   "feelings": [
+    "beach",
+    "calm",
+    "rom"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You do a yoga class, then a massage and a herbal drink"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Galle"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Galle",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 6,
+   "isSample": true,
+   "position": 68
+  },
+  {
+   "id": "pigeon-island-snorkel",
+   "name": "Snorkel over coral at Pigeon Island",
+   "placeLabel": "Pigeon Island, Nilaveli",
+   "region": "east",
+   "timeText": "3 h",
+   "fromPriceUsd": 115,
+   "bestMonths": "May–Sep",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "offNote": "Oct-Mar sea can be rough; Navy may stop boats (per source)",
+   "lat": 8.6935,
+   "lng": 81.1948,
+   "feelings": [
+    "beach",
+    "wild",
+    "adv"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Take a short boat ride from Nilaveli beach to a small marine park",
+     "Snorkel over coral with reef fish, and often reef sharks and turtles"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Trincomalee",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Trincomalee",
+    "sample": true
+   },
+   "ticketAdultUsd": 25,
+   "ticketChildUsd": 15,
+   "ticketIsSample": true,
+   "kmFromStay": 15,
+   "isSample": true,
+   "position": 69
+  },
+  {
+   "id": "trinco-whales",
+   "name": "Look for blue whales off Trinco",
+   "placeLabel": "Trincomalee coast",
+   "region": "east",
+   "timeText": "3 h",
+   "fromPriceUsd": 135,
+   "bestMonths": "All year",
+   "effort": null,
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 8.566,
+   "lng": 81.2324,
+   "feelings": [
+    "wild",
+    "adv"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Go out on a small boat at about 6 am to look for whales and dolphins",
+     "Some trips add snorkelling at Navy Island or Pigeon Island"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Trincomalee"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: early morning.",
+    "pk": "Hotel pickup, Trincomalee",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 0,
+   "isSample": true,
+   "position": 70
+  },
+  {
+   "id": "koneswaram-temple",
+   "name": "Pray at a temple above the sea",
+   "placeLabel": "Swami Rock, Trincomalee",
+   "region": "east",
+   "timeText": "1½ h",
+   "fromPriceUsd": 170,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 8.5825,
+   "lng": 81.2456,
+   "feelings": [
+    "hist"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Walk up to a Hindu temple of Shiva on a high cliff over Trincomalee bay",
+     "See the colourful carved towers and the sea views"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Trincomalee"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: early morning or late afternoon.",
+    "pk": "Hotel pickup, Trincomalee",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 2,
+   "isSample": true,
+   "position": 71
+  },
+  {
+   "id": "kanniya-hot-springs",
+   "name": "Dip in seven ancient hot wells",
+   "placeLabel": "Kanniya, near Trincomalee",
+   "region": "east",
+   "timeText": "1 h",
+   "fromPriceUsd": 110,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 8.6045,
+   "lng": 81.1713,
+   "feelings": [
+    "loc",
+    "hist"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Visit seven square wells of warm water linked to the Ramayana story",
+     "Pilgrims bathe here",
+     "Visitors can pour the water over themselves"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Trincomalee"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Trincomalee",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 8,
+   "isSample": true,
+   "position": 72
+  },
+  {
+   "id": "nilaveli-marble-beach",
+   "name": "Swim in calm turquoise water",
+   "placeLabel": "Nilaveli and Marble Bay, Trincomalee",
+   "region": "east",
+   "timeText": "3 h",
+   "fromPriceUsd": 70,
+   "bestMonths": "May–Oct",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "offNote": "Rough sea Oct-Mar (per source)",
+   "lat": 8.6984,
+   "lng": 81.1929,
+   "feelings": [
+    "beach",
+    "calm",
+    "rom"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Relax on a long white-sand beach (Nilaveli) or a quiet sheltered cove (Marble Beach)",
+     "The water is calm for swimming in the dry season"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Trincomalee"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Trincomalee",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 15,
+   "isSample": true,
+   "position": 73
+  },
+  {
+   "id": "pasikudah-water-sports",
+   "name": "Wade in the shallowest bay",
+   "placeLabel": "Pasikudah Bay",
+   "region": "east",
+   "timeText": "3 h",
+   "fromPriceUsd": 60,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 7.9295,
+   "lng": 81.5614,
+   "feelings": [
+    "beach",
+    "adv"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Walk far out into a very shallow, calm bay",
+     "Try a jet ski, kayak or donut ride on the beach"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Polonnaruwa"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Polonnaruwa",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 62,
+   "isSample": true,
+   "position": 74
+  },
+  {
+   "id": "batticaloa-lagoon",
+   "name": "Listen for the singing fish",
+   "placeLabel": "Batticaloa lagoon and Kallady Bridge",
+   "region": "east",
+   "timeText": "2 h",
+   "fromPriceUsd": 40,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 7.7192,
+   "lng": 81.7075,
+   "feelings": [
+    "loc",
+    "calm"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Take a small boat on the lagoon past fishing villages, the Dutch fort and lighthouse",
+     "At night near Kallady Bridge some people hear 'singing' sounds from the water"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Polonnaruwa"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: evening.",
+    "pk": "Hotel pickup, Polonnaruwa",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 82,
+   "isSample": true,
+   "position": 75
+  },
+  {
+   "id": "arugam-bay-surf",
+   "name": "Catch your first wave",
+   "placeLabel": "Arugam Bay",
+   "region": "east",
+   "timeText": "1½ h",
+   "fromPriceUsd": 70,
+   "bestMonths": "May–Sep",
+   "effort": "Moderate",
+   "goodWithKids": true,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "offNote": null,
+   "lat": 6.85,
+   "lng": 81.8333,
+   "feelings": [
+    "adv",
+    "beach"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Take a 1 to 2 hour lesson on a gentle beach break with a local instructor",
+     "Boards are included"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Arugam Bay"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Arugam Bay",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 0,
+   "isSample": true,
+   "position": 76
+  },
+  {
+   "id": "kumana-safari",
+   "name": "Spot painted storks and leopards",
+   "placeLabel": "Kumana National Park",
+   "region": "east",
+   "timeText": "5 h",
+   "fromPriceUsd": 125,
+   "bestMonths": "Apr–Jul",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "offNote": null,
+   "lat": 6.5131,
+   "lng": 81.6878,
+   "feelings": [
+    "wild"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Ride a jeep through lagoons and scrub looking for water birds, elephants and sometimes leopards",
+     "Best known for its bird colonies"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Arugam Bay",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: early morning.",
+    "pk": "Hotel pickup, Arugam Bay",
+    "sample": true
+   },
+   "ticketAdultUsd": 25,
+   "ticketChildUsd": 10,
+   "ticketIsSample": true,
+   "kmFromStay": 41,
+   "isSample": true,
+   "position": 77
+  },
+  {
+   "id": "lahugala-elephants",
+   "name": "See wild elephants by the roadside",
+   "placeLabel": "Lahugala, near Arugam Bay",
+   "region": "east",
+   "timeText": "2 h",
+   "fromPriceUsd": 100,
+   "bestMonths": "All year",
+   "effort": null,
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.8833,
+   "lng": 81.6667,
+   "feelings": [
+    "wild"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Look for wild elephants at the tank edge and on the grass in this small park",
+     "Often done on the way to or from Arugam Bay"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Arugam Bay",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: late afternoon.",
+    "pk": "Hotel pickup, Arugam Bay",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": 12,
+   "ticketChildUsd": 6,
+   "ticketIsSample": true,
+   "kmFromStay": 19,
+   "isSample": true,
+   "position": 78
+  },
+  {
+   "id": "elephant-rock-muhudu",
+   "name": "Watch sunrise at Elephant Rock",
+   "placeLabel": "Arugam Bay / Pottuvil",
+   "region": "east",
+   "timeText": "3 h",
+   "fromPriceUsd": 170,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.8775,
+   "lng": 81.8389,
+   "feelings": [
+    "hist",
+    "rom",
+    "calm"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Visit an old seaside temple at Pottuvil, then climb a small rock for views over the sea",
+     "Elephant Rock is a sunrise and sunset spot a short drive from town"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Arugam Bay"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: sunrise or sunset.",
+    "pk": "Hotel pickup, Arugam Bay",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 3,
+   "isSample": true,
+   "position": 79
+  },
+  {
+   "id": "gal-oya-boat-safari",
+   "name": "Watch elephants swim across a lake",
+   "placeLabel": "Senanayake Samudraya, Gal Oya",
+   "region": "east",
+   "timeText": "4 h",
+   "fromPriceUsd": 115,
+   "bestMonths": "Mar–Jul",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "offNote": null,
+   "lat": 7.2055,
+   "lng": 81.4736,
+   "feelings": [
+    "wild",
+    "adv"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Take a boat on a big lake",
+     "Wild elephants swim between islands and the shore",
+     "Sometimes you walk with a tracker as well"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Arugam Bay",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: early morning.",
+    "pk": "Hotel pickup, Arugam Bay",
+    "sample": true
+   },
+   "ticketAdultUsd": 12,
+   "ticketChildUsd": 6,
+   "ticketIsSample": true,
+   "kmFromStay": 56,
+   "isSample": true,
+   "position": 80
+  },
+  {
+   "id": "jaffna-city-temples",
+   "name": "Taste Tamil culture in Jaffna",
+   "placeLabel": "Jaffna",
+   "region": "north",
+   "timeText": "10 h",
+   "fromPriceUsd": 190,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 9.6745,
+   "lng": 80.0293,
+   "feelings": [
+    "hist",
+    "loc"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Visit Nallur Kandaswamy temple, the old Dutch fort, the famous library and Keerimalai springs",
+     "Stop for lunch at a local restaurant"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Jaffna"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Jaffna",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 2,
+   "isSample": true,
+   "position": 81
+  },
+  {
+   "id": "delft-nainativu-islands",
+   "name": "Sail to wild-pony islands",
+   "placeLabel": "Delft and Nainativu islands",
+   "region": "north",
+   "timeText": "9 h",
+   "fromPriceUsd": 400,
+   "bestMonths": "Oct–Apr",
+   "effort": "Moderate",
+   "goodWithKids": true,
+   "months": [
+    9,
+    10,
+    11,
+    0,
+    1,
+    2,
+    3
+   ],
+   "offNote": "Delft cruise listed Oct-Apr only; ferry can skip Nainativu in bad weather",
+   "lat": 9.5167,
+   "lng": 79.6833,
+   "feelings": [
+    "adv",
+    "hist",
+    "loc"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Take a ferry to Nainativu for its temples, then to Delft to see wild ponies, the old Dutch fort and a baobab tree",
+     "A long day"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Jaffna"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: early morning.",
+    "pk": "Hotel pickup, Jaffna",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 40,
+   "isSample": true,
+   "position": 82
+  },
+  {
+   "id": "jaffna-food",
+   "name": "Eat crab curry and palmyra sweets",
+   "placeLabel": "Jaffna",
+   "region": "north",
+   "timeText": "2 h",
+   "fromPriceUsd": 135,
+   "bestMonths": "All year",
+   "effort": null,
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 9.6671,
+   "lng": 80.0111,
+   "feelings": [
+    "loc"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Try Jaffna crab curry, palmyra sweets, dosa and local markets",
+     "Often done with a guide as part of a city day"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Jaffna"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: lunch.",
+    "pk": "Hotel pickup, Jaffna",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 1,
+   "isSample": true,
+   "position": 83
+  },
+  {
+   "id": "mannar-baobab-adams-bridge",
+   "name": "Reach the edge of Adam's Bridge",
+   "placeLabel": "Mannar Island and Talaimannar",
+   "region": "north",
+   "timeText": "6 h",
+   "fromPriceUsd": 180,
+   "bestMonths": "All year",
+   "effort": null,
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 8.9817,
+   "lng": 79.9234,
+   "feelings": [
+    "hist",
+    "wild",
+    "loc"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "See the huge old baobab tree and the Dutch fort in Mannar town",
+     "Drive to Talaimannar for views of Adam's Bridge, the line of shoals toward India"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Anuradhapura"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Anuradhapura",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 90,
+   "isSample": true,
+   "position": 84
+  },
+  {
+   "id": "vankalai-flamingos",
+   "name": "Watch flamingos on the lagoon",
+   "placeLabel": "Vankalai, Mannar",
+   "region": "north",
+   "timeText": "3 h",
+   "fromPriceUsd": 75,
+   "bestMonths": "Dec–Apr",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": [
+    11,
+    0,
+    1,
+    2,
+    3
+   ],
+   "offNote": null,
+   "lat": 8.9333,
+   "lng": 79.9167,
+   "feelings": [
+    "wild",
+    "calm"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Visit a large wetland where flamingos and other migrant birds feed",
+     "Go at first light for the best light and birds"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Anuradhapura"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: early morning.",
+    "pk": "Hotel pickup, Anuradhapura",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 86,
+   "isSample": true,
+   "position": 85
+  },
+  {
+   "id": "colombo-tuk-tuk-tour",
+   "name": "See Colombo from a tuk-tuk",
+   "placeLabel": "Colombo",
+   "region": "west",
+   "timeText": "4 h",
+   "fromPriceUsd": 60,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.9344,
+   "lng": 79.8428,
+   "feelings": [
+    "loc"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You ride a tuk-tuk with a local driver to the old market, temples, Galle Face and the fort area",
+     "You stop for snacks and photos"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Colombo"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning or late afternoon.",
+    "pk": "Hotel pickup, Colombo",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 0,
+   "isSample": true,
+   "position": 86
+  },
+  {
+   "id": "colombo-street-food-tour",
+   "name": "Taste Colombo street food",
+   "placeLabel": "Pettah and Galle Face, Colombo",
+   "region": "west",
+   "timeText": "3½ h",
+   "fromPriceUsd": 100,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.925,
+   "lng": 79.8445,
+   "feelings": [
+    "loc"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You walk with a local guide through markets and along Galle Face Green",
+     "You taste hoppers, kottu, short eats and sweets"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Colombo"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: late afternoon to evening.",
+    "pk": "Hotel pickup, Colombo",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 1,
+   "isSample": true,
+   "position": 87
+  },
+  {
+   "id": "colombo-cooking-class",
+   "name": "Cook with a local chef in Colombo",
+   "placeLabel": "Colombo",
+   "region": "west",
+   "timeText": "3 h",
+   "fromPriceUsd": 120,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.9344,
+   "lng": 79.8428,
+   "feelings": [
+    "loc"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You shop for or prepare fresh ingredients and cook several curries with a local cook",
+     "You eat what you cook"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Colombo"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Colombo",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 0,
+   "isSample": true,
+   "position": 88
+  },
+  {
+   "id": "gangaramaya-temple",
+   "name": "Visit a temple full of treasures",
+   "placeLabel": "Colombo",
+   "region": "west",
+   "timeText": "1½ h",
+   "fromPriceUsd": 175,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": "Open daily; modest dress needed",
+   "lat": 6.9164,
+   "lng": 79.8564,
+   "feelings": [
+    "hist",
+    "loc"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "A busy Buddhist temple with a museum of gifts and old items",
+     "Seema Malaka, a calm meeting hall, floats on Beira Lake nearby"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Colombo",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Colombo",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": 1,
+   "ticketChildUsd": 0,
+   "ticketIsSample": true,
+   "kmFromStay": 2,
+   "isSample": true,
+   "position": 89
+  },
+  {
+   "id": "colombo-national-museum",
+   "name": "See the old kings' throne and masks",
+   "placeLabel": "Colombo",
+   "region": "west",
+   "timeText": "1½ h",
+   "fromPriceUsd": 180,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": "Check weekly closed day before you go",
+   "lat": 6.91,
+   "lng": 79.8608,
+   "feelings": [
+    "hist"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "The biggest museum in the country",
+     "You see royal items, masks, old art and history in a cool, quiet building"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Colombo",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Colombo",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": 5,
+   "ticketChildUsd": 3,
+   "ticketIsSample": true,
+   "kmFromStay": 3,
+   "isSample": true,
+   "position": 90
+  },
+  {
+   "id": "lotus-tower",
+   "name": "See Colombo from the tallest tower",
+   "placeLabel": "Colombo",
+   "region": "west",
+   "timeText": "1½ h",
+   "fromPriceUsd": 150,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.927,
+   "lng": 79.8583,
+   "feelings": [
+    "loc",
+    "rom"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You go up the tallest tower in South Asia for a wide view of the city and sea",
+     "Sunset is a popular time"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Colombo",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: late afternoon to sunset.",
+    "pk": "Hotel pickup, Colombo",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": 20,
+   "ticketChildUsd": 10,
+   "ticketIsSample": true,
+   "kmFromStay": 2,
+   "isSample": true,
+   "position": 91
+  },
+  {
+   "id": "negombo-lagoon-catamaran",
+   "name": "Glide on the lagoon at sunrise",
+   "placeLabel": "Negombo",
+   "region": "west",
+   "timeText": "3 h",
+   "fromPriceUsd": 210,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 7.2111,
+   "lng": 79.8318,
+   "feelings": [
+    "loc",
+    "calm"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You sail in a traditional outrigger boat through the mangroves of the lagoon",
+     "You also see the fish market and the fishing village"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Negombo"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: early morning.",
+    "pk": "Hotel pickup, Negombo",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 1,
+   "isSample": true,
+   "position": 92
+  },
+  {
+   "id": "wilpattu-leopard-safari",
+   "name": "Look for leopards in quiet forest",
+   "placeLabel": "Wilpattu National Park",
+   "region": "west",
+   "timeText": "4 h",
+   "fromPriceUsd": 125,
+   "bestMonths": "May–Sep",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "offNote": "None stated; Oct to Dec is wetter with muddy roads",
+   "lat": 8.4333,
+   "lng": 80,
+   "feelings": [
+    "wild"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You ride in a jeep with a tracker through forest and small lakes called villus",
+     "You look for leopard, sloth bear, elephant and birds, and the park is much quieter than Yala"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Anuradhapura",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "age": "From 5",
+    "tip": "Best time: early morning or afternoon.",
+    "pk": "Hotel pickup, Anuradhapura",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": 25,
+   "ticketChildUsd": 15,
+   "ticketIsSample": true,
+   "kmFromStay": 46,
+   "isSample": true,
+   "position": 93
+  },
+  {
+   "id": "kalpitiya-dolphins",
+   "name": "Watch dolphins race the boat",
+   "placeLabel": "Kalpitiya",
+   "region": "west",
+   "timeText": "3 h",
+   "fromPriceUsd": 180,
+   "bestMonths": "Nov–Mar",
+   "effort": "Moderate",
+   "goodWithKids": true,
+   "months": [
+    10,
+    11,
+    0,
+    1,
+    2
+   ],
+   "offNote": "Not a good season May to Oct (rough sea)",
+   "lat": 8.1667,
+   "lng": 79.7167,
+   "feelings": [
+    "wild",
+    "adv"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You go out on a boat at sunrise to find spinner dolphins in big groups",
+     "Sometimes you also see whales and turtles"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Kalpitiya"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: sunrise.",
+    "pk": "Hotel pickup, Kalpitiya",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 0,
+   "isSample": true,
+   "position": 94
+  },
+  {
+   "id": "kalpitiya-kitesurfing",
+   "name": "Learn to kitesurf in a calm lagoon",
+   "placeLabel": "Kalpitiya lagoon",
+   "region": "west",
+   "timeText": "3 h",
+   "fromPriceUsd": 80,
+   "bestMonths": "May–Oct",
+   "effort": "Moderate",
+   "goodWithKids": false,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "offNote": "Off-season Nov to Apr has weaker wind (a second afternoon season Dec to Mar was mentioned)",
+   "lat": 8.2402,
+   "lng": 79.7412,
+   "feelings": [
+    "adv",
+    "beach"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You learn to kitesurf in a shallow lagoon where beginners can stand",
+     "The wind is steady and the water is flat"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Kalpitiya"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "age": "Adults",
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Kalpitiya",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 9,
+   "isSample": true,
+   "position": 95
+  },
+  {
+   "id": "anawilundawa-birdwatching",
+   "name": "Walk through a wetland full of birds",
+   "placeLabel": "Anawilundawa Sanctuary, near Chilaw",
+   "region": "west",
+   "timeText": "3 h",
+   "fromPriceUsd": 75,
+   "bestMonths": "Nov–Apr",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": [
+    10,
+    11,
+    0,
+    1,
+    2,
+    3
+   ],
+   "offNote": "None found",
+   "lat": 7.7109,
+   "lng": 79.8022,
+   "feelings": [
+    "wild",
+    "calm"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You walk or take a small boat around old village tanks with a guide",
+     "You can see storks, herons, kingfishers and many winter birds"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Negombo"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: early morning.",
+    "pk": "Hotel pickup, Negombo",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 56,
+   "isSample": true,
+   "position": 96
+  },
+  {
+   "id": "coast-train-colombo-galle",
+   "name": "Ride the train along the ocean",
+   "placeLabel": "Colombo to Galle",
+   "region": "west",
+   "timeText": "2½ h",
+   "fromPriceUsd": 110,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.9337,
+   "lng": 79.85,
+   "feelings": [
+    "loc",
+    "calm"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "The train runs on the edge of the sea, with fishing boats and surfers",
+     "Sit on the sea side and take a morning train"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Colombo",
+     "Entry ticket"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Colombo",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": 1,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 1,
+   "isSample": true,
+   "position": 97
+  },
+  {
+   "id": "ratnapura-gem-mining",
+   "name": "Dig for gems in a village mine",
+   "placeLabel": "Ratnapura",
+   "region": "west",
+   "timeText": "6 h",
+   "fromPriceUsd": 200,
+   "bestMonths": "All year",
+   "effort": "Moderate",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.6843,
+   "lng": 80.3996,
+   "feelings": [
+    "loc",
+    "adv"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "You visit pit mines where workers wash gravel for sapphires and other stones",
+     "A gem museum and a workshop show how the stones are cut"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Colombo"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: morning.",
+    "pk": "Hotel pickup, Colombo",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 68,
+   "isSample": true,
+   "position": 98
+  },
+  {
+   "id": "yoga-class-lanka",
+   "name": "Stretch at a quiet yoga class",
+   "placeLabel": "Colombo and the west and south coast",
+   "region": "west",
+   "timeText": "1 h",
+   "fromPriceUsd": 25,
+   "bestMonths": "All year",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": null,
+   "lng": null,
+   "feelings": [
+    "calm"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "Drop-in classes in studios, hotels and beach houses; some places offer weekend or week-long retreats"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Colombo"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: early morning.",
+    "pk": "Hotel pickup, Colombo",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": null,
+   "isSample": true,
+   "position": 99
+  },
+  {
+   "id": "vesak-lantern-festival",
+   "name": "See the lantern lights of Vesak",
+   "placeLabel": "Colombo and all towns",
+   "region": "west",
+   "timeText": "4 h",
+   "fromPriceUsd": 110,
+   "bestMonths": "May",
+   "effort": "Easy",
+   "goodWithKids": true,
+   "months": [
+    4
+   ],
+   "offNote": "Only the full-moon week of May; 2026 week was 27 May to 2 June",
+   "lat": null,
+   "lng": null,
+   "feelings": [
+    "loc",
+    "hist"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "For a week in May, towns are lit with lanterns, big picture displays and free food stalls called dansal",
+     "Colombo has many pandals, which are lit story stages"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Colombo"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: evening.",
+    "pk": "Hotel pickup, Colombo",
+    "sample": true,
+    "estimated": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": null,
+   "isSample": true,
+   "position": 100
+  },
+  {
+   "id": "cycling-colombo-countryside",
+   "name": "Cycle through villages near Colombo",
+   "placeLabel": "Colombo outskirts",
+   "region": "west",
+   "timeText": "4 h",
+   "fromPriceUsd": 210,
+   "bestMonths": "All year",
+   "effort": "Moderate",
+   "goodWithKids": true,
+   "months": null,
+   "offNote": null,
+   "lat": 6.9344,
+   "lng": 79.8428,
+   "feelings": [
+    "adv",
+    "loc"
+   ],
+   "image": null,
+   "isDayTrip": true,
+   "details": {
+    "hl": [
+     "A guide leads you on quiet roads and tracks through paddy fields and villages",
+     "A support tuk-tuk can carry bags"
+    ],
+    "inc": [
+     "Your private driver-guide",
+     "Hotel pickup and drop-off in Colombo"
+    ],
+    "exc": [
+     "Tips"
+    ],
+    "tip": "Best time: early morning.",
+    "pk": "Hotel pickup, Colombo",
+    "sample": true
+   },
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
+   "ticketIsSample": true,
+   "kmFromStay": 0,
+   "isSample": true,
+   "position": 101
+  }
+ ],
+ "options": [
+  {
+   "experienceId": "pidurangala",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "2 h",
+   "priceFor2Usd": 80,
+   "extraPersonUsd": 40,
+   "isSample": true
+  },
+  {
+   "experienceId": "kaudulla",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 40,
+   "extraPersonUsd": 20,
+   "isSample": true
+  },
+  {
+   "experienceId": "hurulu",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 55,
+   "extraPersonUsd": 30,
+   "isSample": true
+  },
+  {
+   "experienceId": "anuradhapura",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "5 h",
+   "priceFor2Usd": 105,
+   "extraPersonUsd": 55,
+   "isSample": true
+  },
+  {
+   "experienceId": "mihintale",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "4 h",
+   "priceFor2Usd": 105,
+   "extraPersonUsd": 55,
+   "isSample": true
+  },
+  {
+   "experienceId": "ritigala",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "2½ h",
+   "priceFor2Usd": 230,
+   "extraPersonUsd": 115,
+   "isSample": true
+  },
+  {
+   "experienceId": "aukana",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "1 h",
+   "priceFor2Usd": 300,
+   "extraPersonUsd": 150,
+   "isSample": true
+  },
+  {
+   "experienceId": "balloon",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 420,
+   "extraPersonUsd": 210,
+   "isSample": true
+  },
+  {
+   "experienceId": "village",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "2½ h",
+   "priceFor2Usd": 60,
+   "extraPersonUsd": 30,
+   "isSample": true
+  },
+  {
+   "experienceId": "ayurveda",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "1½ h",
+   "priceFor2Usd": 90,
+   "extraPersonUsd": 45,
+   "isSample": true
+  },
+  {
+   "experienceId": "wasgamuwa",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 55,
+   "extraPersonUsd": 30,
+   "isSample": true
+  },
+  {
+   "experienceId": "namal-uyana",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "Ask us",
+   "priceFor2Usd": 115,
+   "extraPersonUsd": 60,
+   "isSample": true
+  },
+  {
+   "experienceId": "elephant-ride",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "Ask us",
+   "priceFor2Usd": 75,
+   "extraPersonUsd": 40,
+   "isSample": true
+  },
+  {
+   "experienceId": "peradeniya-gardens",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "2 h",
+   "priceFor2Usd": 170,
+   "extraPersonUsd": 85,
+   "isSample": true
+  },
+  {
+   "experienceId": "kandy-dance-show",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "1 h",
+   "priceFor2Usd": 170,
+   "extraPersonUsd": 85,
+   "isSample": true
+  },
+  {
+   "experienceId": "udawattakele",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "2 h",
+   "priceFor2Usd": 80,
+   "extraPersonUsd": 40,
+   "isSample": true
+  },
+  {
+   "experienceId": "spice-garden-matale",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "1 h",
+   "priceFor2Usd": 110,
+   "extraPersonUsd": 55,
+   "isSample": true
+  },
+  {
+   "experienceId": "pinnawala",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "2 h",
+   "priceFor2Usd": 110,
+   "extraPersonUsd": 55,
+   "isSample": true
+  },
+  {
+   "experienceId": "esala-perahera",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "4 h",
+   "priceFor2Usd": 170,
+   "extraPersonUsd": 85,
+   "isSample": true
+  },
+  {
+   "experienceId": "kitulgala-canyoning",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 50,
+   "extraPersonUsd": 25,
+   "isSample": true
+  },
+  {
+   "experienceId": "knuckles-trek",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "8 h",
+   "priceFor2Usd": 300,
+   "extraPersonUsd": 150,
+   "isSample": true
+  },
+  {
+   "experienceId": "tea-plucking",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 110,
+   "extraPersonUsd": 55,
+   "isSample": true
+  },
+  {
+   "experienceId": "gregory-lake",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "2 h",
+   "priceFor2Usd": 105,
+   "extraPersonUsd": 55,
+   "isSample": true
+  },
+  {
+   "experienceId": "horton-plains",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "4 h",
+   "priceFor2Usd": 210,
+   "extraPersonUsd": 105,
+   "isSample": true
+  },
+  {
+   "experienceId": "adams-peak",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "7 h",
+   "priceFor2Usd": 460,
+   "extraPersonUsd": 230,
+   "isSample": true
+  },
+  {
+   "experienceId": "nine-arches",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "1½ h",
+   "priceFor2Usd": 195,
+   "extraPersonUsd": 100,
+   "isSample": true
+  },
+  {
+   "experienceId": "ella-rock",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "5 h",
+   "priceFor2Usd": 120,
+   "extraPersonUsd": 60,
+   "isSample": true
+  },
+  {
+   "experienceId": "ravana-falls",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "30 min",
+   "priceFor2Usd": 100,
+   "extraPersonUsd": 50,
+   "isSample": true
+  },
+  {
+   "experienceId": "ella-zipline",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "1½ h",
+   "priceFor2Usd": 25,
+   "extraPersonUsd": 15,
+   "isSample": true
+  },
+  {
+   "experienceId": "ella-cooking",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "2 h",
+   "priceFor2Usd": 30,
+   "extraPersonUsd": 15,
+   "isSample": true
+  },
+  {
+   "experienceId": "lipton-seat",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 105,
+   "extraPersonUsd": 55,
+   "isSample": true
+  },
+  {
+   "experienceId": "elephant-transit-home",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "1 h",
+   "priceFor2Usd": 85,
+   "extraPersonUsd": 45,
+   "isSample": true
+  },
+  {
+   "experienceId": "unawatuna-jungle-beach",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "4 h",
+   "priceFor2Usd": 70,
+   "extraPersonUsd": 35,
+   "isSample": true
+  },
+  {
+   "experienceId": "weligama-surf",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "2 h",
+   "priceFor2Usd": 30,
+   "extraPersonUsd": 15,
+   "isSample": true
+  },
+  {
+   "experienceId": "hiriketiya",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 70,
+   "extraPersonUsd": 35,
+   "isSample": true
+  },
+  {
+   "experienceId": "coconut-tree-hill",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "1 h",
+   "priceFor2Usd": 70,
+   "extraPersonUsd": 35,
+   "isSample": true
+  },
+  {
+   "experienceId": "secret-beach",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 70,
+   "extraPersonUsd": 35,
+   "isSample": true
+  },
+  {
+   "experienceId": "stilt-fishermen",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "1 h",
+   "priceFor2Usd": 110,
+   "extraPersonUsd": 55,
+   "isSample": true
+  },
+  {
+   "experienceId": "koggala-kayak",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "2 h",
+   "priceFor2Usd": 60,
+   "extraPersonUsd": 30,
+   "isSample": true
+  },
+  {
+   "experienceId": "madu-river",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "2 h",
+   "priceFor2Usd": 40,
+   "extraPersonUsd": 20,
+   "isSample": true
+  },
+  {
+   "experienceId": "kosgoda-turtles",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "1 h",
+   "priceFor2Usd": 85,
+   "extraPersonUsd": 45,
+   "isSample": true
+  },
+  {
+   "experienceId": "rekawa-turtle-watch",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 20,
+   "extraPersonUsd": 10,
+   "isSample": true
+  },
+  {
+   "experienceId": "bentota-watersports",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "1 h",
+   "priceFor2Usd": 90,
+   "extraPersonUsd": 45,
+   "isSample": true
+  },
+  {
+   "experienceId": "lunuganga",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "1½ h",
+   "priceFor2Usd": 210,
+   "extraPersonUsd": 105,
+   "isSample": true
+  },
+  {
+   "experienceId": "hikkaduwa-snorkel",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "2 h",
+   "priceFor2Usd": 40,
+   "extraPersonUsd": 20,
+   "isSample": true
+  },
+  {
+   "experienceId": "south-diving",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 130,
+   "extraPersonUsd": 65,
+   "isSample": true
+  },
+  {
+   "experienceId": "sinharaja",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "4 h",
+   "priceFor2Usd": 60,
+   "extraPersonUsd": 30,
+   "isSample": true
+  },
+  {
+   "experienceId": "bundala",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "4 h",
+   "priceFor2Usd": 30,
+   "extraPersonUsd": 15,
+   "isSample": true
+  },
+  {
+   "experienceId": "kataragama",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "2 h",
+   "priceFor2Usd": 170,
+   "extraPersonUsd": 85,
+   "isSample": true
+  },
+  {
+   "experienceId": "unawatuna-nights",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 70,
+   "extraPersonUsd": 35,
+   "isSample": true
+  },
+  {
+   "experienceId": "thalpe-yoga",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "2 h",
+   "priceFor2Usd": 200,
+   "extraPersonUsd": 100,
+   "isSample": true
+  },
+  {
+   "experienceId": "pigeon-island-snorkel",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 115,
+   "extraPersonUsd": 60,
+   "isSample": true
+  },
+  {
+   "experienceId": "trinco-whales",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 135,
+   "extraPersonUsd": 70,
+   "isSample": true
+  },
+  {
+   "experienceId": "koneswaram-temple",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "1½ h",
+   "priceFor2Usd": 170,
+   "extraPersonUsd": 85,
+   "isSample": true
+  },
+  {
+   "experienceId": "kanniya-hot-springs",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "1 h",
+   "priceFor2Usd": 110,
+   "extraPersonUsd": 55,
+   "isSample": true
+  },
+  {
+   "experienceId": "nilaveli-marble-beach",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 70,
+   "extraPersonUsd": 35,
+   "isSample": true
+  },
+  {
+   "experienceId": "pasikudah-water-sports",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 60,
+   "extraPersonUsd": 30,
+   "isSample": true
+  },
+  {
+   "experienceId": "batticaloa-lagoon",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "2 h",
+   "priceFor2Usd": 40,
+   "extraPersonUsd": 20,
+   "isSample": true
+  },
+  {
+   "experienceId": "arugam-bay-surf",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "1½ h",
+   "priceFor2Usd": 70,
+   "extraPersonUsd": 35,
+   "isSample": true
+  },
+  {
+   "experienceId": "kumana-safari",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "5 h",
+   "priceFor2Usd": 125,
+   "extraPersonUsd": 65,
+   "isSample": true
+  },
+  {
+   "experienceId": "lahugala-elephants",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "2 h",
+   "priceFor2Usd": 100,
+   "extraPersonUsd": 50,
+   "isSample": true
+  },
+  {
+   "experienceId": "elephant-rock-muhudu",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 170,
+   "extraPersonUsd": 85,
+   "isSample": true
+  },
+  {
+   "experienceId": "gal-oya-boat-safari",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "4 h",
+   "priceFor2Usd": 115,
+   "extraPersonUsd": 60,
+   "isSample": true
+  },
+  {
+   "experienceId": "jaffna-city-temples",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "10 h",
+   "priceFor2Usd": 190,
+   "extraPersonUsd": 95,
+   "isSample": true
+  },
+  {
+   "experienceId": "delft-nainativu-islands",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "9 h",
+   "priceFor2Usd": 400,
+   "extraPersonUsd": 200,
+   "isSample": true
+  },
+  {
+   "experienceId": "jaffna-food",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "2 h",
+   "priceFor2Usd": 135,
+   "extraPersonUsd": 70,
+   "isSample": true
+  },
+  {
+   "experienceId": "mannar-baobab-adams-bridge",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "6 h",
+   "priceFor2Usd": 180,
+   "extraPersonUsd": 90,
+   "isSample": true
+  },
+  {
+   "experienceId": "vankalai-flamingos",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 75,
+   "extraPersonUsd": 40,
+   "isSample": true
+  },
+  {
+   "experienceId": "colombo-tuk-tuk-tour",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "4 h",
+   "priceFor2Usd": 60,
+   "extraPersonUsd": 30,
+   "isSample": true
+  },
+  {
+   "experienceId": "colombo-street-food-tour",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3½ h",
+   "priceFor2Usd": 100,
+   "extraPersonUsd": 50,
+   "isSample": true
+  },
+  {
+   "experienceId": "colombo-cooking-class",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 120,
+   "extraPersonUsd": 60,
+   "isSample": true
+  },
+  {
+   "experienceId": "gangaramaya-temple",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "1½ h",
+   "priceFor2Usd": 175,
+   "extraPersonUsd": 90,
+   "isSample": true
+  },
+  {
+   "experienceId": "colombo-national-museum",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "1½ h",
+   "priceFor2Usd": 180,
+   "extraPersonUsd": 90,
+   "isSample": true
+  },
+  {
+   "experienceId": "lotus-tower",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "1½ h",
+   "priceFor2Usd": 150,
+   "extraPersonUsd": 75,
+   "isSample": true
+  },
+  {
+   "experienceId": "negombo-lagoon-catamaran",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 210,
+   "extraPersonUsd": 105,
+   "isSample": true
+  },
+  {
+   "experienceId": "wilpattu-leopard-safari",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "4 h",
+   "priceFor2Usd": 125,
+   "extraPersonUsd": 65,
+   "isSample": true
+  },
+  {
+   "experienceId": "kalpitiya-dolphins",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 180,
+   "extraPersonUsd": 90,
+   "isSample": true
+  },
+  {
+   "experienceId": "kalpitiya-kitesurfing",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 80,
+   "extraPersonUsd": 40,
+   "isSample": true
+  },
+  {
+   "experienceId": "anawilundawa-birdwatching",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "3 h",
+   "priceFor2Usd": 75,
+   "extraPersonUsd": 40,
+   "isSample": true
+  },
+  {
+   "experienceId": "coast-train-colombo-galle",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "2½ h",
+   "priceFor2Usd": 110,
+   "extraPersonUsd": 55,
+   "isSample": true
+  },
+  {
+   "experienceId": "ratnapura-gem-mining",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "6 h",
+   "priceFor2Usd": 200,
+   "extraPersonUsd": 100,
+   "isSample": true
+  },
+  {
+   "experienceId": "yoga-class-lanka",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "1 h",
+   "priceFor2Usd": 25,
+   "extraPersonUsd": 15,
+   "isSample": true
+  },
+  {
+   "experienceId": "vesak-lantern-festival",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "4 h",
+   "priceFor2Usd": 110,
+   "extraPersonUsd": 55,
+   "isSample": true
+  },
+  {
+   "experienceId": "cycling-colombo-countryside",
+   "position": 0,
+   "name": "Private day trip",
+   "detail": "4 h",
+   "priceFor2Usd": 210,
+   "extraPersonUsd": 105,
+   "isSample": true
+  }
+ ],
+ "areas": [
+  {
+   "slug": "east-coast",
+   "name": "The east coast",
+   "position": 4,
+   "regions": [
+    "east"
+   ],
+   "image": null,
+   "line": "Trincomalee to Arugam Bay: calm bays, whales, surf."
+  },
+  {
+   "slug": "colombo-west",
+   "name": "Colombo and the west coast",
+   "position": 5,
+   "regions": [
+    "west"
+   ],
+   "image": null,
+   "line": "City food, temples, lagoons and the dolphin coast."
+  },
+  {
+   "slug": "jaffna-north",
+   "name": "Jaffna and the north",
+   "position": 6,
+   "regions": [
+    "north"
+   ],
+   "image": null,
+   "line": "Tamil temples, islands and food far from the crowds."
+  }
+ ]
+}

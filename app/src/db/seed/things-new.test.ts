@@ -1,0 +1,46 @@
+import { existsSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import data from "./mockup-data.json";
+import NEW from "./things-new.json";
+
+/** The 84 things to do from research/things-to-do (decisions.md 2026-12-05): one list for the seed and the live-database migration. */
+type Photo = { src: string; by: string; lic: string; url: string };
+const X = NEW.experiences as unknown as { id: string; isSample: boolean; isDayTrip: boolean; fromPriceUsd: number; image: string | null; details: { sample: boolean; ph?: Photo[] } }[], O = NEW.options;
+const sql = readFileSync(new URL("../migrations/0015_things_new.sql", import.meta.url), "utf8");
+
+describe("84 new things to do", () => {
+  it("are 84 new ids, none clashing with the first 18", () => {
+    const old = new Set((data.EXP as { id: string }[]).map((x) => x.id));
+    expect(X.length).toBe(84);
+    expect(new Set(X.map((x) => x.id)).size).toBe(84);
+    for (const x of X) expect(old.has(x.id), x.id).toBe(false);
+  });
+  it("each is a sample day trip with one sample price option, whole dollars rounded up to 5", () => {
+    for (const x of X) {
+      expect([x.isSample, x.isDayTrip, x.details.sample], x.id).toEqual([true, true, true]);
+      const o = O.filter((y) => y.experienceId === x.id);
+      expect(o.length, x.id).toBe(1);
+      expect(o[0].isSample).toBe(true);
+      expect(o[0].priceFor2Usd % 5, x.id).toBe(0);
+      expect(o[0].extraPersonUsd % 5, x.id).toBe(0);
+      expect(o[0].priceFor2Usd, x.id).toBe(x.fromPriceUsd);
+    }
+  });
+  it("photos, when added, are downloaded, with an author, a free licence and a Commons link; photo 1 is the main photo with an author, a free licence and a Commons link; photo 1 is the main photo", () => {
+    for (const x of X) {
+      const ph = x.details.ph ?? [];
+      expect(x.image).toBe(ph[0]?.src ?? null);
+      for (const p of ph) {
+        expect(existsSync(new URL(`../../../public/img/${p.src}.jpg`, import.meta.url)), p.src).toBe(true);
+        expect(p.by.length, p.src).toBeGreaterThan(0);
+        expect(p.url, p.src).toMatch(/^https:\/\/commons\.wikimedia\.org\//);
+        expect(p.lic, p.src).toMatch(/^(CC0|Public domain|CC BY(-SA)? [\d.]+)/i);
+      }
+    }
+  });
+  it("the migration adds the same things, options and areas to the live database", () => {
+    for (const x of X) expect(sql, x.id).toContain(`VALUES ('${x.id}', `);
+    for (const o of O) expect(sql, o.experienceId).toContain(`SELECT '${o.experienceId}', 0, 'Private day trip', `);
+    for (const a of NEW.areas) expect(sql, a.slug).toContain(`VALUES ('${a.slug}', `);
+  });
+});
