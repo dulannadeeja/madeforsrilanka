@@ -51,4 +51,12 @@ describe("trip match rules", () => {
     expect(r.why.length).toBe(2);
     expect("coast" in r.why[0]).toBe(true);
   });
+  it("rewards focus: a trip that fits on most days beats a mixed trip with the same points (Dulan, 2026-12-05)", () => {
+    const day = (i: number, inc: string[]) => ({ dayLabel: `Day ${i}`, placeText: "Kandy", included: inc, addOns: [] });
+    const T = (slug: string, inc: string[][], isPick = false): MatchTrip => ({ slug, nights: 7, whoFor: [], isPick, season: null, days: inc.map((x, i) => day(i + 1, x)) });
+    const th = { a: { name: "A", feelings: ["wild"] }, b: { name: "B", feelings: ["wild"] }, c: { name: "C", feelings: ["wild"] }, h: { name: "H", feelings: ["hist"] } };
+    const mixed = T("mixed", [["a", "b", "c"], ["h"], ["h"], ["h"], ["h"], ["h"], ["h"]], true), focused = T("focused", [["a"], ["b"], ["c"], ["a"], ["b"], ["c"], []]);
+    expect(matchTrips({ feel: ["wild"] }, [mixed, focused], th)[0].slug).toBe("focused");
+    expect(matchTrips({ feel: [] }, [mixed, focused], th)[0].slug).toBe("mixed"); // no tile: no focus, the pick wins
+  });
 });

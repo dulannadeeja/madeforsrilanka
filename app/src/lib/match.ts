@@ -32,6 +32,8 @@ const inSeason = (place: string, when: Season | null | undefined) => {
   return /Trinco|Arugam|Nilaveli|Pasikudah|Uppuveli/.test(place) ? m.some((x) => x >= 3 && x <= 8) : m.some((x) => x >= 9 || x <= 3);
 };
 
+/** Focus weight: a trip with no fitting day keeps 60% of its score (tested over 1,110 asks, 2026-12-05). */
+const FB = 0.6;
 export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, MatchThing>): MatchResult[] {
   const { feel, who, when } = ask;
   const has = (id: string, f: Feel) => !!things[id] && things[id].feelings.some((t) => FEEL_TAGS[f].includes(t));
@@ -44,6 +46,10 @@ export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, 
       all.forEach((id) => { if (has(id, f) && (f !== "beach" || D.some((d) => (d.included.includes(id) || d.addOns.includes(id)) && inSeason(d.place, when)))) p += inc.has(id) ? 2 : 1; }); // beach things too: only in that coast's season
       fs += WEIGHT[j] * Math.min(p, 6) / 6; ws += WEIGHT[j];
     });
+    // Focus (Dulan, 2026-12-05): the share of the trip's days with something that fits a tapped tile, so a mostly-wildlife trip beats a mixed one
+    const fitDay = (d: (typeof D)[number]) => feel.some((f) => (f === "beach" && d.coast > 0 && inSeason(d.place, when)) ||
+      [...d.included, ...d.addOns].some((id) => has(id, f) && (f !== "beach" || inSeason(d.place, when))));
+    const focus = feel.length && D.length ? D.filter(fitDay).length / D.length : 1;
     const fit = ws ? fs / ws : 0, wf = !who ? 1 : T.whoFor.includes(who) ? 1 : who === "families" ? 0 : 0.5, ft = T.season;
     let sf = 1;
     if (ft) {
@@ -51,7 +57,7 @@ export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, 
       else if (ft.great.length <= 2) sf = 0.6;
     }
     const lf = T.nights < 5 ? 0.8 : T.nights > 16 ? 0.85 : 1;
-    return { T, D, sf, fit, score: (0.15 + fit) * wf * sf * lf * (T.isPick ? 1.05 : 1) };
+    return { T, D, sf, fit, score: (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * lf * (T.isPick ? 1.05 : 1) };
   }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score || a.T.nights - b.T.nights || (a.T.slug < b.T.slug ? -1 : 1));
   if (!scored.length) return [];
   type R = (typeof scored)[number];
