@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { MONTH_IDS, useMonths } from "@/i18n/months";
 import { experiencePrice, get } from "@/lib/pricing";
 import { chooseTrip, childAges, FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
-  type Answers, type Feel, type Step } from "@/lib/planner";
+  toFeel, type Answers, type Feel, type Step } from "@/lib/planner";
 import { useKotiya } from "@/lib/useKotiya";
 import type { PlannerData } from "@/lib/data/planner";
 import { Icon } from "@/components/ui/Icon";
@@ -57,7 +57,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const { answers: saved, save } = useKotiya();
   const [sel, setSel] = useState<Feel[] | null>(null), [dsel, setDsel] = useState<string[] | null>(null), [talk, setTalk] = useState(false);
   const top = useRef<HTMLDivElement>(null), done = useRef(false);
-  // Presets from links: Who's coming (home), a feeling (dream board), a trip's nights (trip page), saved things to do.
+  // Presets from links: group and feelings (home "Plan your kind of trip"), a trip's nights (trip page), saved things to do.
   // the dark price bar on phones: lift the "Talk to us" button above it
   const planning = !!nextStep(saved);
   useEffect(() => { if (!planning) return; document.body.dataset.bar = ""; return () => { delete document.body.dataset.bar; }; }, [planning]);
@@ -71,9 +71,9 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const a = saved, nx = nextStep(a);
-  // Dream board feelings → Kotiya feelings (beach and nights out are "Social", history is "Real local").
-  const feelPre = preset.feel ? ({ wild: "wild", calm: "calm", rom: "rom", adv: "adv", beach: "soc", night: "soc", nights: "soc", soc: "soc", hist: "loc", loc: "loc" } as Record<string, Feel>)[preset.feel] : undefined;
-  const curSel = sel ?? a.feel ?? (feelPre ? [feelPre] : []);
+  // Home "Plan your kind of trip" feelings, 1 or 2 (older keys in old links are moved to the new tiles).
+  const feelPre = [...new Set((preset.feel ?? "").split(",").map(toFeel).filter((f): f is Feel => !!f))].slice(0, 2);
+  const curSel = sel ?? a.feel ?? feelPre;
   const set = (p: Partial<Answers>) => { save({ ...a, ...p }); setSel(null); setDsel(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
   const edit = (s: Step) => { const st = steps(a), i = st.indexOf(s === "hol" ? "len" : s); if (i < 0) return; const n = { ...a }; st.slice(i).forEach((x) => delete n[x]); if (s === "len" || s === "hol") delete n.hol; save(n); setSel(null); setDsel(null); };
   const reset = () => { save({}); setSel(null); setDsel(null); };
@@ -130,7 +130,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
         <button key={x.id} type="button" aria-pressed={on} onClick={() => setDsel(on ? curDo.filter((y) => y !== x.id) : [...curDo, x.id])}
           className={`flex min-h-16 items-center gap-3 rounded-[18px] bg-card p-2 text-left ${on ? "shadow-[inset_0_0_0_2px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_var(--color-line)]"}`}>
           <span className="relative size-16 shrink-0 overflow-hidden rounded-[12px] bg-tint">{x.image && <Image src={`/img/${x.image}.jpg`} alt="" fill sizes="64px" className="object-cover" />}</span>
-          <span className="grid min-w-0 flex-1"><b className="font-semibold leading-snug">{x.name}</b><small className="text-small text-mute tabular-nums">+{formatMoney(xp(x.id))}{x.timeText ? ` · ${x.timeText}` : ""}</small>
+          <span className="grid min-w-0 flex-1"><b className="font-semibold leading-snug">{x.name}</b><small className="text-small text-mute tabular-nums">{tp("forGroup", { price: formatMoney(xp(x.id)), n: heads })}{x.timeText ? ` · ${x.timeText}` : ""}</small>
             {things.good.includes(x.id) && <small className="w-fit rounded-full bg-lime px-2 text-small font-semibold">{tp("kotiyaPick")}</small>}</span>
           <span className="grid size-9 shrink-0 place-items-center rounded-full bg-tint" aria-hidden>{on ? "✓" : "+"}</span>
         </button>); })}</div>

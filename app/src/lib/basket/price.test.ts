@@ -21,6 +21,15 @@ describe("basket prices (worked out on the server)", () => {
     expect(p.sums.rest).toBe(q.total - p.sums.now);
   });
 
+  it("a removed included activity comes off on the server too: Book and the basket (Dulan, 2026-12-04)", async () => {
+    const t = await classic(), q = (await quote("trip=the-classic&adults=2"))!, d = (await quote("trip=the-classic&adults=2&drop=tooth"))!;
+    const cut = t.tickets.tooth.adultUsd * 2 + t.tickets.tooth.groupUsd;
+    expect(q.total - d.total).toBeGreaterThanOrEqual(cut - 4);
+    expect(q.total - d.total).toBeLessThanOrEqual(cut + 4); // rounded up to USD 5 inside the car line
+    const p = await priceBasket(parseBasket({ trip: { slug: "the-classic", query: "adults=2&drop=tooth" }, items: [] }));
+    expect(p.sums.trip).toBe(d.total);
+  });
+
   it("an extra on the route is added to the trip and to the deposit", async () => {
     const t = await classic(), id = t.routes[0].days.flatMap((d) => d.addOns).find((x) => t.prices[x])!;
     const p = await priceBasket(parseBasket({ trip: { slug: "the-classic", query: "adults=2" }, items: [{ id, kind: "extra", opt: 0 }] }));

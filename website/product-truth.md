@@ -52,6 +52,7 @@ Private Sri Lanka trips run by a small local crew from the south coast (Galle an
 | Day trips and 1-day car hire | Paid in full; free cancellation until 24 hours before |
 | Driving | A day is up to 10 hours, with about 6 hours of driving at most. No driving after 8 pm, except to the airport |
 | Children | Under 2 free; ages 2–11 half-price tickets; 12+ adult tickets. Children pay only their hotel share and tickets |
+| Removing an included activity | On the trip page, "Remove" takes its ticket cost for the group off the tickets line (never below 0); "Put back" undoes it. Parks and rocks (Yala, Udawalawe, Minneriya, Sigiriya, Polonnaruwa) can't be removed: the stop exists for them. Ticket prices are SAMPLES until Dulan checks them (decisions.md 2026-12-04) |
 | Rounding | Totals are rounded up to the nearest USD 5, inside the car line (never a separate fee) |
 | Currency | USD, EUR, GBP, AUD shown; charged in USD |
 

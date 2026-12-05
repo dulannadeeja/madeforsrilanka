@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Sheet } from "@/components/ui/Sheet";
 import { Icon } from "@/components/ui/Icon";
 import { useTrip, placeName } from "./context";
-import { AddButton } from "./DayList";
+import { AddButton, RemoveButton } from "./DayList";
 
 /** "See details" for one stop of a day: photo, what it is, Don't miss, how long and how hard, ticket or add. */
 export function StopSheet({ stop, onClose }: { stop: string | null; onClose: () => void }) {
@@ -25,7 +25,7 @@ export function StopSheet({ stop, onClose }: { stop: string | null; onClose: () 
       {P?.what && <p className="mt-2">{P.what}</p>}
       {X?.tip && <p className="mt-3 rounded-[16px] bg-tint p-3"><b className="block">{ts("dontMiss")}</b>{X.tip}</p>}
       <dl className="mt-3 grid gap-1">{facts.filter(([, v]) => v).map(([k, v]) => <div key={k} className="flex gap-3"><dt className="w-24 shrink-0 font-semibold">{k}</dt><dd>{v}</dd></div>)}</dl>
-      {X && (inc ? <p className="mt-3 flex items-center gap-1 font-medium"><Icon name="tick" /> {ts("ticketInc")}</p> : <><p className="mt-3">{ts("addIt")}</p><AddButton id={id} /></>)}
+      {X && (inc ? <RemoveButton id={id} sheet /> : <><p className="mt-3">{ts("addIt")}</p><AddButton id={id} /></>)}
       {more && <p className="mt-3"><Link href={more} className="inline-flex min-h-[44px] items-center gap-1 font-medium underline">{P?.isPage ? ts("moreAbout", { name: P.name }) : X ? ts("moreThis") : ts("moreAbout", { name: placeName(t, id) })} <Icon name="chev" size={16} /></Link></p>}
     </Sheet>
   );
