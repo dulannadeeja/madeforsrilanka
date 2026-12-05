@@ -17,10 +17,18 @@ describe("Kotiya's picks on Things to do: match first, then most popular (Dulan,
     expect(ids(pickThings({ who: "family" }, L))).toEqual(["mod", "easy"]);
     expect(ids(pickThings({ who: "slow" }, L))).toEqual(["adult", "easy"]);
   });
-  it("first-feeling matches come first, most popular first; then the second feeling; then the most popular of the rest", () => {
+  it("with 2 feelings: things matching both first, then turns between the two, then the most popular of the rest", () => {
     const L = [T("hist90", { feelings: ["hist"], popularity: 90 }), T("beach80", { feelings: ["beach"], popularity: 80 }), T("wild20", { popularity: 20 }),
-      T("wild60", { popularity: 60 }), T("beach30", { feelings: ["beach"], popularity: 30 }), T("calm95", { feelings: ["calm"], popularity: 95 })];
-    expect(ids(pickThings({ feel: ["wild", "beach"] }, L))).toEqual(["wild60", "wild20", "beach80", "beach30", "calm95"]);
+      T("wild60", { popularity: 60 }), T("beach30", { feelings: ["beach"], popularity: 30 }), T("both10", { feelings: ["wild", "beach"], popularity: 10 })];
+    expect(ids(pickThings({ feel: ["wild", "beach"] }, L))).toEqual(["both10", "wild60", "beach80", "wild20", "beach30"]);
+  });
+  it("both feelings always show, even when the first has many more matches", () => {
+    const L = [...Array.from({ length: 6 }, (_, i) => T("w" + i, { popularity: 99 - i })), T("b", { feelings: ["beach"], popularity: 5 })];
+    expect(ids(pickThings({ feel: ["wild", "beach"] }, L))).toContain("b");
+  });
+  it("with 1 feeling its matches come first, most popular first", () => {
+    const L = [T("hist90", { feelings: ["hist"], popularity: 90 }), T("wild20", { popularity: 20 }), T("wild60", { popularity: 60 })];
+    expect(ids(pickThings({ feel: ["wild"] }, L))).toEqual(["wild60", "wild20", "hist90"]);
   });
   it("with no feeling, the most popular; a tie goes to the one with a photo", () => {
     const L = [T("low", { popularity: 10 }), T("noPhoto", { popularity: 70, image: null }), T("photo", { popularity: 70 }), T("top", { popularity: 99 })];
