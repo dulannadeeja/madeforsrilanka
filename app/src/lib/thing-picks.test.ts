@@ -43,4 +43,18 @@ describe("Kotiya's picks on Things to do: match first, then most popular (Dulan,
     expect(s.length).toBe(102);
     expect(s.every((v) => Number.isInteger(v) && v >= 0 && v <= 100)).toBe(true);
   });
+  it("things with the feeling as their main one come before those with it as an extra", () => {
+    const L = [T("ruinsAdv", { feelings: ["hist", "adv"], popularity: 90 }), T("hike", { feelings: ["adv"], popularity: 40 })];
+    expect(ids(pickThings({ feel: ["adv"] }, L))).toEqual(["hike", "ruinsAdv"]);
+  });
+  it("the region limit never lets a non-matching thing in before a match", () => {
+    const L = [T("b1", { feelings: ["beach"], region: "south", popularity: 60 }), T("b2", { feelings: ["beach"], region: "south", popularity: 50 }),
+      T("b3", { feelings: ["beach"], region: "south", popularity: 40 }), T("rock", { feelings: ["hist"], region: "cultural", popularity: 99 })];
+    expect(ids(pickThings({ feel: ["beach"] }, L))).toEqual(["b1", "b2", "b3", "rock"]);
+  });
+  it("in its best months a thing moves up a little (+10)", () => {
+    const L = [T("a", { popularity: 50 }), T("b", { popularity: 45, peakMonths: [0, 1, 2] })];
+    expect(ids(pickThings({ mon: 1 }, L))).toEqual(["b", "a"]);
+    expect(ids(pickThings({ mon: 6 }, L))).toEqual(["a", "b"]);
+  });
 });

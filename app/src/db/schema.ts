@@ -70,7 +70,8 @@ export const experiences = pgTable("experiences", {
   goodWithKids: boolean("good_with_kids").notNull().default(false),
   position: smallint("position").notNull().default(0), // order on the Things to do page
   goodForOlder: boolean("good_for_older").notNull().default(false), // "Good for older travellers"; with Easy, shown under "Easy and slow"
-  months: smallint("months").array(), // months it runs (0–11); null = all year
+  months: smallint("months").array(), // months it runs (0–11); null = all year. Only a real closed season (Dulan, 2026-12-05)
+  peakMonths: smallint("peak_months").array(), // its best months (0–11): Kotiya's picks move it up a little then; null = none known
   offNote: text("off_note"), // why it doesn't run in the other months
   lat: doublePrecision("lat"), // map pin (approximate, sample)
   lng: doublePrecision("lng"),

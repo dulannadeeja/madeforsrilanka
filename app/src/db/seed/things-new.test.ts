@@ -62,4 +62,12 @@ describe("84 new things to do", () => {
     for (const [id, p] of Object.entries(POP.scores)) expect(sql, id).toContain(`SET "popularity" = ${p} WHERE "id" = '${id}'`);
     for (const x of X) expect(POP.scores, x.id).toHaveProperty(x.id);
   });
+  it("only a real closed season leaves a thing out; the live database gets the same months (decisions.md 2026-12-05)", () => {
+    const sql = readFileSync(new URL("../migrations/0019_thing_months.sql", import.meta.url), "utf8");
+    const M = NEW.experiences as unknown as { id: string; months: number[] | null; peakMonths: number[] | null }[];
+    const arr = (l: number[] | null) => (l ? `ARRAY[${l.join(",")}]::smallint[]` : "NULL");
+    const withMonths = M.filter((x) => x.months);
+    expect(withMonths.length).toBe(11);
+    for (const x of M) if (x.peakMonths) expect(sql, x.id).toContain(`SET "months" = ${arr(x.months)}, "peak_months" = ${arr(x.peakMonths)} WHERE "id" = '${x.id}'`);
+  });
 });

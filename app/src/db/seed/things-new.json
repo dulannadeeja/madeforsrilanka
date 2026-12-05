@@ -77,7 +77,8 @@
    "ticketIsSample": true,
    "kmFromStay": 1,
    "isSample": true,
-   "position": 18
+   "position": 18,
+   "peakMonths": null
   },
   {
    "id": "kaudulla",
@@ -89,11 +90,7 @@
    "bestMonths": "Oct–Dec",
    "effort": "Easy",
    "goodWithKids": true,
-   "months": [
-    9,
-    10,
-    11
-   ],
+   "months": null,
    "offNote": null,
    "lat": 8.1611,
    "lng": 80.905,
@@ -150,7 +147,12 @@
    "ticketIsSample": true,
    "kmFromStay": 28,
    "isSample": true,
-   "position": 19
+   "position": 19,
+   "peakMonths": [
+    9,
+    10,
+    11
+   ]
   },
   {
    "id": "hurulu",
@@ -162,13 +164,7 @@
    "bestMonths": "Feb–Jun",
    "effort": "Easy",
    "goodWithKids": true,
-   "months": [
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
+   "months": null,
    "offNote": null,
    "lat": 8.0584,
    "lng": 80.7702,
@@ -233,7 +229,14 @@
    "ticketIsSample": true,
    "kmFromStay": 11,
    "isSample": true,
-   "position": 20
+   "position": 20,
+   "peakMonths": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
   },
   {
    "id": "anuradhapura",
@@ -310,7 +313,8 @@
    "ticketIsSample": true,
    "kmFromStay": 2,
    "isSample": true,
-   "position": 21
+   "position": 21,
+   "peakMonths": null
   },
   {
    "id": "mihintale",
@@ -388,7 +392,8 @@
    "ticketIsSample": true,
    "kmFromStay": 12,
    "isSample": true,
-   "position": 22
+   "position": 22,
+   "peakMonths": null
   },
   {
    "id": "ritigala",
@@ -467,7 +472,8 @@
    "ticketIsSample": true,
    "kmFromStay": 21,
    "isSample": true,
-   "position": 23
+   "position": 23,
+   "peakMonths": null
   },
   {
    "id": "aukana",
@@ -545,7 +551,8 @@
    "ticketIsSample": true,
    "kmFromStay": 28,
    "isSample": true,
-   "position": 24
+   "position": 24,
+   "peakMonths": null
   },
   {
    "id": "balloon",
@@ -595,7 +602,15 @@
    "ticketIsSample": true,
    "kmFromStay": 0,
    "isSample": true,
-   "position": 25
+   "position": 25,
+   "peakMonths": [
+    10,
+    11,
+    0,
+    1,
+    2,
+    3
+   ]
   },
   {
    "id": "village",
@@ -638,7 +653,8 @@
    "ticketIsSample": true,
    "kmFromStay": 10,
    "isSample": true,
-   "position": 26
+   "position": 26,
+   "peakMonths": null
   },
   {
    "id": "ayurveda",
@@ -682,7 +698,8 @@
    "ticketIsSample": true,
    "kmFromStay": 0,
    "isSample": true,
-   "position": 27
+   "position": 27,
+   "peakMonths": null
   },
   {
    "id": "wasgamuwa",
@@ -694,13 +711,7 @@
    "bestMonths": "May–Sep",
    "effort": "Easy",
    "goodWithKids": true,
-   "months": [
-    4,
-    5,
-    6,
-    7,
-    8
-   ],
+   "months": null,
    "offNote": null,
    "lat": 7.7167,
    "lng": 80.9333,
@@ -764,7 +775,14 @@
    "ticketIsSample": true,
    "kmFromStay": 25,
    "isSample": true,
-   "position": 28
+   "position": 28,
+   "peakMonths": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
   },
   {
    "id": "namal-uyana",
@@ -818,7 +836,8 @@
    "ticketIsSample": true,
    "kmFromStay": 15,
    "isSample": true,
-   "position": 29
+   "position": 29,
+   "peakMonths": null
   },
   {
    "id": "elephant-ride",
@@ -830,13 +849,7 @@
    "bestMonths": "Mar–Jul",
    "effort": "Easy",
    "goodWithKids": false,
-   "months": [
-    2,
-    3,
-    4,
-    5,
-    6
-   ],
+   "months": null,
    "offNote": "Water low Aug-Nov, rainy season Dec-Feb (Palmyra page).",
    "lat": 8.0423,
    "lng": 80.7565,
@@ -886,7 +899,14 @@
    "ticketIsSample": true,
    "kmFromStay": 10,
    "isSample": true,
-   "position": 30
+   "position": 30,
+   "peakMonths": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
   },
   {
    "id": "peradeniya-gardens",
@@ -964,7 +984,8 @@
    "ticketIsSample": true,
    "kmFromStay": 5,
    "isSample": true,
-   "position": 31
+   "position": 31,
+   "peakMonths": null
   },
   {
    "id": "kandy-dance-show",
@@ -1041,7 +1062,8 @@
    "ticketIsSample": true,
    "kmFromStay": 1,
    "isSample": true,
-   "position": 32
+   "position": 32,
+   "peakMonths": null
   },
   {
    "id": "udawattakele",
@@ -1104,7 +1126,8 @@
    "ticketIsSample": true,
    "kmFromStay": 1,
    "isSample": true,
-   "position": 33
+   "position": 33,
+   "peakMonths": null
   },
   {
    "id": "spice-garden-matale",
@@ -1181,7 +1204,8 @@
    "ticketIsSample": true,
    "kmFromStay": 20,
    "isSample": true,
-   "position": 34
+   "position": 34,
+   "peakMonths": null
   },
   {
    "id": "pinnawala",
@@ -1259,7 +1283,8 @@
    "ticketIsSample": true,
    "kmFromStay": 27,
    "isSample": true,
-   "position": 35
+   "position": 35,
+   "peakMonths": null
   },
   {
    "id": "esala-perahera",
@@ -1272,6 +1297,7 @@
    "effort": "Easy",
    "goodWithKids": true,
    "months": [
+    6,
     7
    ],
    "offNote": "Only in July-August; 2026 dates were 18-28 Aug (Kumbal 18-22, Randoli 23-27, Dahawal day 28 Aug). Dates change yearly with the moon.",
@@ -1338,7 +1364,10 @@
    "ticketIsSample": true,
    "kmFromStay": 1,
    "isSample": true,
-   "position": 36
+   "position": 36,
+   "peakMonths": [
+    7
+   ]
   },
   {
    "id": "kitulgala-canyoning",
@@ -1415,7 +1444,8 @@
    "ticketIsSample": true,
    "kmFromStay": 0,
    "isSample": true,
-   "position": 37
+   "position": 37,
+   "peakMonths": null
   },
   {
    "id": "knuckles-trek",
@@ -1427,11 +1457,7 @@
    "bestMonths": "Jan–Mar",
    "effort": "Hard",
    "goodWithKids": false,
-   "months": [
-    0,
-    1,
-    2
-   ],
+   "months": null,
    "offNote": "Wet June-Sept; leeches and mist.",
    "lat": 7.45,
    "lng": 80.8,
@@ -1497,7 +1523,12 @@
    "ticketIsSample": true,
    "kmFromStay": 25,
    "isSample": true,
-   "position": 38
+   "position": 38,
+   "peakMonths": [
+    0,
+    1,
+    2
+   ]
   },
   {
    "id": "tea-plucking",
@@ -1574,7 +1605,8 @@
    "ticketIsSample": true,
    "kmFromStay": 2,
    "isSample": true,
-   "position": 39
+   "position": 39,
+   "peakMonths": null
   },
   {
    "id": "gregory-lake",
@@ -1653,7 +1685,8 @@
    "ticketIsSample": true,
    "kmFromStay": 2,
    "isSample": true,
-   "position": 40
+   "position": 40,
+   "peakMonths": null
   },
   {
    "id": "horton-plains",
@@ -1665,11 +1698,7 @@
    "bestMonths": "Jan–Mar",
    "effort": "Moderate",
    "goodWithKids": true,
-   "months": [
-    0,
-    1,
-    2
-   ],
+   "months": null,
    "offNote": "Cloud often covers the view by mid-morning even in best months.",
    "lat": 6.8,
    "lng": 80.8,
@@ -1736,7 +1765,12 @@
    "ticketIsSample": true,
    "kmFromStay": 19,
    "isSample": true,
-   "position": 41
+   "position": 41,
+   "peakMonths": [
+    0,
+    1,
+    2
+   ]
   },
   {
    "id": "adams-peak",
@@ -1821,7 +1855,15 @@
    "ticketIsSample": true,
    "kmFromStay": 34,
    "isSample": true,
-   "position": 42
+   "position": 42,
+   "peakMonths": [
+    11,
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
   },
   {
    "id": "nine-arches",
@@ -1898,7 +1940,8 @@
    "ticketIsSample": true,
    "kmFromStay": 3,
    "isSample": true,
-   "position": 43
+   "position": 43,
+   "peakMonths": null
   },
   {
    "id": "ella-rock",
@@ -1910,11 +1953,7 @@
    "bestMonths": "Jan–Mar",
    "effort": "Moderate",
    "goodWithKids": false,
-   "months": [
-    0,
-    1,
-    2
-   ],
+   "months": null,
    "offNote": "Upper trail muddy with leeches in wet months.",
    "lat": 6.855,
    "lng": 81.0524,
@@ -1979,7 +2018,12 @@
    "ticketIsSample": true,
    "kmFromStay": 3,
    "isSample": true,
-   "position": 44
+   "position": 44,
+   "peakMonths": [
+    0,
+    1,
+    2
+   ]
   },
   {
    "id": "ravana-falls",
@@ -2056,7 +2100,8 @@
    "ticketIsSample": true,
    "kmFromStay": 4,
    "isSample": true,
-   "position": 45
+   "position": 45,
+   "peakMonths": null
   },
   {
    "id": "ella-zipline",
@@ -2133,7 +2178,8 @@
    "ticketIsSample": true,
    "kmFromStay": 0,
    "isSample": true,
-   "position": 46
+   "position": 46,
+   "peakMonths": null
   },
   {
    "id": "ella-cooking",
@@ -2209,7 +2255,8 @@
    "ticketIsSample": true,
    "kmFromStay": 0,
    "isSample": true,
-   "position": 47
+   "position": 47,
+   "peakMonths": null
   },
   {
    "id": "lipton-seat",
@@ -2288,7 +2335,8 @@
    "ticketIsSample": true,
    "kmFromStay": 10,
    "isSample": true,
-   "position": 48
+   "position": 48,
+   "peakMonths": null
   },
   {
    "id": "elephant-transit-home",
@@ -2366,7 +2414,8 @@
    "ticketIsSample": true,
    "kmFromStay": 9,
    "isSample": true,
-   "position": 49
+   "position": 49,
+   "peakMonths": null
   },
   {
    "id": "unawatuna-jungle-beach",
@@ -2443,7 +2492,8 @@
    "ticketIsSample": true,
    "kmFromStay": 4,
    "isSample": true,
-   "position": 50
+   "position": 50,
+   "peakMonths": null
   },
   {
    "id": "weligama-surf",
@@ -2527,7 +2577,15 @@
    "ticketIsSample": true,
    "kmFromStay": 5,
    "isSample": true,
-   "position": 51
+   "position": 51,
+   "peakMonths": [
+    9,
+    10,
+    11,
+    0,
+    1,
+    2
+   ]
   },
   {
    "id": "hiriketiya",
@@ -2604,7 +2662,8 @@
    "ticketIsSample": true,
    "kmFromStay": 28,
    "isSample": true,
-   "position": 52
+   "position": 52,
+   "peakMonths": null
   },
   {
    "id": "coconut-tree-hill",
@@ -2682,7 +2741,8 @@
    "ticketIsSample": true,
    "kmFromStay": 1,
    "isSample": true,
-   "position": 53
+   "position": 53,
+   "peakMonths": null
   },
   {
    "id": "secret-beach",
@@ -2760,7 +2820,8 @@
    "ticketIsSample": true,
    "kmFromStay": 1,
    "isSample": true,
-   "position": 54
+   "position": 54,
+   "peakMonths": null
   },
   {
    "id": "stilt-fishermen",
@@ -2837,7 +2898,8 @@
    "ticketIsSample": true,
    "kmFromStay": 12,
    "isSample": true,
-   "position": 55
+   "position": 55,
+   "peakMonths": null
   },
   {
    "id": "koggala-kayak",
@@ -2914,7 +2976,8 @@
    "ticketIsSample": true,
    "kmFromStay": 14,
    "isSample": true,
-   "position": 56
+   "position": 56,
+   "peakMonths": null
   },
   {
    "id": "madu-river",
@@ -2991,7 +3054,8 @@
    "ticketIsSample": true,
    "kmFromStay": 17,
    "isSample": true,
-   "position": 57
+   "position": 57,
+   "peakMonths": null
   },
   {
    "id": "kosgoda-turtles",
@@ -3061,7 +3125,8 @@
    "ticketIsSample": true,
    "kmFromStay": 8,
    "isSample": true,
-   "position": 58
+   "position": 58,
+   "peakMonths": null
   },
   {
    "id": "rekawa-turtle-watch",
@@ -3073,13 +3138,7 @@
    "bestMonths": "Mar–Jul",
    "effort": "Easy",
    "goodWithKids": true,
-   "months": [
-    2,
-    3,
-    4,
-    5,
-    6
-   ],
+   "months": null,
    "offNote": null,
    "lat": 6.0353,
    "lng": 80.8034,
@@ -3144,7 +3203,14 @@
    "ticketIsSample": true,
    "kmFromStay": 39,
    "isSample": true,
-   "position": 59
+   "position": 59,
+   "peakMonths": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
   },
   {
    "id": "bentota-watersports",
@@ -3222,7 +3288,8 @@
    "ticketIsSample": true,
    "kmFromStay": 1,
    "isSample": true,
-   "position": 60
+   "position": 60,
+   "peakMonths": null
   },
   {
    "id": "lunuganga",
@@ -3301,7 +3368,8 @@
    "ticketIsSample": true,
    "kmFromStay": 3,
    "isSample": true,
-   "position": 61
+   "position": 61,
+   "peakMonths": null
   },
   {
    "id": "hikkaduwa-snorkel",
@@ -3369,7 +3437,8 @@
    "ticketIsSample": true,
    "kmFromStay": 1,
    "isSample": true,
-   "position": 62
+   "position": 62,
+   "peakMonths": null
   },
   {
    "id": "south-diving",
@@ -3446,7 +3515,8 @@
    "ticketIsSample": true,
    "kmFromStay": 0,
    "isSample": true,
-   "position": 63
+   "position": 63,
+   "peakMonths": null
   },
   {
    "id": "sinharaja",
@@ -3458,13 +3528,7 @@
    "bestMonths": "Dec–Apr",
    "effort": "Moderate",
    "goodWithKids": true,
-   "months": [
-    11,
-    0,
-    1,
-    2,
-    3
-   ],
+   "months": null,
    "offNote": "May-Sep is wet with leeches (source). Gates can close at New Year holidays.",
    "lat": 6.436,
    "lng": 80.4197,
@@ -3530,7 +3594,14 @@
    "ticketIsSample": true,
    "kmFromStay": 33,
    "isSample": true,
-   "position": 64
+   "position": 64,
+   "peakMonths": [
+    11,
+    0,
+    1,
+    2,
+    3
+   ]
   },
   {
    "id": "bundala",
@@ -3542,16 +3613,7 @@
    "bestMonths": "Oct–May",
    "effort": "Easy",
    "goodWithKids": true,
-   "months": [
-    9,
-    10,
-    11,
-    0,
-    1,
-    2,
-    3,
-    4
-   ],
+   "months": null,
    "offNote": null,
    "lat": 6.2139,
    "lng": 81.225,
@@ -3616,7 +3678,17 @@
    "ticketIsSample": true,
    "kmFromStay": 10,
    "isSample": true,
-   "position": 65
+   "position": 65,
+   "peakMonths": [
+    9,
+    10,
+    11,
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
   },
   {
    "id": "kataragama",
@@ -3694,7 +3766,8 @@
    "ticketIsSample": true,
    "kmFromStay": 16,
    "isSample": true,
-   "position": 66
+   "position": 66,
+   "peakMonths": null
   },
   {
    "id": "unawatuna-nights",
@@ -3772,7 +3845,8 @@
    "ticketIsSample": true,
    "kmFromStay": 4,
    "isSample": true,
-   "position": 67
+   "position": 67,
+   "peakMonths": null
   },
   {
    "id": "thalpe-yoga",
@@ -3849,7 +3923,8 @@
    "ticketIsSample": true,
    "kmFromStay": 6,
    "isSample": true,
-   "position": 68
+   "position": 68,
+   "peakMonths": null
   },
   {
    "id": "pigeon-island-snorkel",
@@ -3934,7 +4009,14 @@
    "ticketIsSample": true,
    "kmFromStay": 15,
    "isSample": true,
-   "position": 69
+   "position": 69,
+   "peakMonths": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
   },
   {
    "id": "trinco-whales",
@@ -4003,7 +4085,8 @@
    "ticketIsSample": true,
    "kmFromStay": 0,
    "isSample": true,
-   "position": 70
+   "position": 70,
+   "peakMonths": null
   },
   {
    "id": "koneswaram-temple",
@@ -4080,7 +4163,8 @@
    "ticketIsSample": true,
    "kmFromStay": 2,
    "isSample": true,
-   "position": 71
+   "position": 71,
+   "peakMonths": null
   },
   {
    "id": "kanniya-hot-springs",
@@ -4159,7 +4243,8 @@
    "ticketIsSample": true,
    "kmFromStay": 8,
    "isSample": true,
-   "position": 72
+   "position": 72,
+   "peakMonths": null
   },
   {
    "id": "nilaveli-marble-beach",
@@ -4229,7 +4314,15 @@
    "ticketIsSample": true,
    "kmFromStay": 15,
    "isSample": true,
-   "position": 73
+   "position": 73,
+   "peakMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
   },
   {
    "id": "pasikudah-water-sports",
@@ -4306,7 +4399,8 @@
    "ticketIsSample": true,
    "kmFromStay": 62,
    "isSample": true,
-   "position": 74
+   "position": 74,
+   "peakMonths": null
   },
   {
    "id": "batticaloa-lagoon",
@@ -4383,7 +4477,8 @@
    "ticketIsSample": true,
    "kmFromStay": 82,
    "isSample": true,
-   "position": 75
+   "position": 75,
+   "peakMonths": null
   },
   {
    "id": "arugam-bay-surf",
@@ -4466,7 +4561,14 @@
    "ticketIsSample": true,
    "kmFromStay": 0,
    "isSample": true,
-   "position": 76
+   "position": 76,
+   "peakMonths": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
   },
   {
    "id": "kumana-safari",
@@ -4478,12 +4580,7 @@
    "bestMonths": "Apr–Jul",
    "effort": "Easy",
    "goodWithKids": true,
-   "months": [
-    3,
-    4,
-    5,
-    6
-   ],
+   "months": null,
    "offNote": null,
    "lat": 6.5131,
    "lng": 81.6878,
@@ -4548,7 +4645,13 @@
    "ticketIsSample": true,
    "kmFromStay": 41,
    "isSample": true,
-   "position": 77
+   "position": 77,
+   "peakMonths": [
+    3,
+    4,
+    5,
+    6
+   ]
   },
   {
    "id": "lahugala-elephants",
@@ -4626,7 +4729,8 @@
    "ticketIsSample": true,
    "kmFromStay": 19,
    "isSample": true,
-   "position": 78
+   "position": 78,
+   "peakMonths": null
   },
   {
    "id": "elephant-rock-muhudu",
@@ -4704,7 +4808,8 @@
    "ticketIsSample": true,
    "kmFromStay": 3,
    "isSample": true,
-   "position": 79
+   "position": 79,
+   "peakMonths": null
   },
   {
    "id": "gal-oya-boat-safari",
@@ -4716,13 +4821,7 @@
    "bestMonths": "Mar–Jul",
    "effort": "Easy",
    "goodWithKids": true,
-   "months": [
-    2,
-    3,
-    4,
-    5,
-    6
-   ],
+   "months": null,
    "offNote": null,
    "lat": 7.2055,
    "lng": 81.4736,
@@ -4789,7 +4888,14 @@
    "ticketIsSample": true,
    "kmFromStay": 56,
    "isSample": true,
-   "position": 80
+   "position": 80,
+   "peakMonths": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
   },
   {
    "id": "jaffna-city-temples",
@@ -4842,7 +4948,8 @@
    "ticketIsSample": true,
    "kmFromStay": 2,
    "isSample": true,
-   "position": 81
+   "position": 81,
+   "peakMonths": null
   },
   {
    "id": "delft-nainativu-islands",
@@ -4928,7 +5035,16 @@
    "ticketIsSample": true,
    "kmFromStay": 40,
    "isSample": true,
-   "position": 82
+   "position": 82,
+   "peakMonths": [
+    9,
+    10,
+    11,
+    0,
+    1,
+    2,
+    3
+   ]
   },
   {
    "id": "jaffna-food",
@@ -4970,7 +5086,8 @@
    "ticketIsSample": true,
    "kmFromStay": 1,
    "isSample": true,
-   "position": 83
+   "position": 83,
+   "peakMonths": null
   },
   {
    "id": "mannar-baobab-adams-bridge",
@@ -5048,7 +5165,8 @@
    "ticketIsSample": true,
    "kmFromStay": 90,
    "isSample": true,
-   "position": 84
+   "position": 84,
+   "peakMonths": null
   },
   {
    "id": "vankalai-flamingos",
@@ -5098,7 +5216,14 @@
    "ticketIsSample": true,
    "kmFromStay": 86,
    "isSample": true,
-   "position": 85
+   "position": 85,
+   "peakMonths": [
+    11,
+    0,
+    1,
+    2,
+    3
+   ]
   },
   {
    "id": "colombo-tuk-tuk-tour",
@@ -5158,7 +5283,8 @@
    "ticketIsSample": true,
    "kmFromStay": 0,
    "isSample": true,
-   "position": 86
+   "position": 86,
+   "peakMonths": null
   },
   {
    "id": "colombo-street-food-tour",
@@ -5200,7 +5326,8 @@
    "ticketIsSample": true,
    "kmFromStay": 1,
    "isSample": true,
-   "position": 87
+   "position": 87,
+   "peakMonths": null
   },
   {
    "id": "colombo-cooking-class",
@@ -5242,7 +5369,8 @@
    "ticketIsSample": true,
    "kmFromStay": 0,
    "isSample": true,
-   "position": 88
+   "position": 88,
+   "peakMonths": null
   },
   {
    "id": "gangaramaya-temple",
@@ -5321,7 +5449,8 @@
    "ticketIsSample": true,
    "kmFromStay": 2,
    "isSample": true,
-   "position": 89
+   "position": 89,
+   "peakMonths": null
   },
   {
    "id": "colombo-national-museum",
@@ -5399,7 +5528,8 @@
    "ticketIsSample": true,
    "kmFromStay": 3,
    "isSample": true,
-   "position": 90
+   "position": 90,
+   "peakMonths": null
   },
   {
    "id": "lotus-tower",
@@ -5454,7 +5584,8 @@
    "ticketIsSample": true,
    "kmFromStay": 2,
    "isSample": true,
-   "position": 91
+   "position": 91,
+   "peakMonths": null
   },
   {
    "id": "negombo-lagoon-catamaran",
@@ -5531,7 +5662,8 @@
    "ticketIsSample": true,
    "kmFromStay": 1,
    "isSample": true,
-   "position": 92
+   "position": 92,
+   "peakMonths": null
   },
   {
    "id": "wilpattu-leopard-safari",
@@ -5543,13 +5675,7 @@
    "bestMonths": "May–Sep",
    "effort": "Easy",
    "goodWithKids": true,
-   "months": [
-    4,
-    5,
-    6,
-    7,
-    8
-   ],
+   "months": null,
    "offNote": "None stated; Oct to Dec is wetter with muddy roads",
    "lat": 8.4333,
    "lng": 80,
@@ -5616,7 +5742,14 @@
    "ticketIsSample": true,
    "kmFromStay": 46,
    "isSample": true,
-   "position": 93
+   "position": 93,
+   "peakMonths": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
   },
   {
    "id": "kalpitiya-dolphins",
@@ -5699,7 +5832,14 @@
    "ticketIsSample": true,
    "kmFromStay": 0,
    "isSample": true,
-   "position": 94
+   "position": 94,
+   "peakMonths": [
+    10,
+    11,
+    0,
+    1,
+    2
+   ]
   },
   {
    "id": "kalpitiya-kitesurfing",
@@ -5711,14 +5851,7 @@
    "bestMonths": "May–Oct",
    "effort": "Moderate",
    "goodWithKids": false,
-   "months": [
-    4,
-    5,
-    6,
-    7,
-    8,
-    9
-   ],
+   "months": null,
    "offNote": "Off-season Nov to Apr has weaker wind (a second afternoon season Dec to Mar was mentioned)",
    "lat": 8.2402,
    "lng": 79.7412,
@@ -5768,7 +5901,15 @@
    "ticketIsSample": true,
    "kmFromStay": 9,
    "isSample": true,
-   "position": 95
+   "position": 95,
+   "peakMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
   },
   {
    "id": "anawilundawa-birdwatching",
@@ -5780,14 +5921,7 @@
    "bestMonths": "Nov–Apr",
    "effort": "Easy",
    "goodWithKids": true,
-   "months": [
-    10,
-    11,
-    0,
-    1,
-    2,
-    3
-   ],
+   "months": null,
    "offNote": "None found",
    "lat": 7.7109,
    "lng": 79.8022,
@@ -5853,7 +5987,15 @@
    "ticketIsSample": true,
    "kmFromStay": 56,
    "isSample": true,
-   "position": 96
+   "position": 96,
+   "peakMonths": [
+    10,
+    11,
+    0,
+    1,
+    2,
+    3
+   ]
   },
   {
    "id": "coast-train-colombo-galle",
@@ -5932,7 +6074,8 @@
    "ticketIsSample": true,
    "kmFromStay": 1,
    "isSample": true,
-   "position": 97
+   "position": 97,
+   "peakMonths": null
   },
   {
    "id": "ratnapura-gem-mining",
@@ -6001,7 +6144,8 @@
    "ticketIsSample": true,
    "kmFromStay": 68,
    "isSample": true,
-   "position": 98
+   "position": 98,
+   "peakMonths": null
   },
   {
    "id": "yoga-class-lanka",
@@ -6042,7 +6186,8 @@
    "ticketIsSample": true,
    "kmFromStay": null,
    "isSample": true,
-   "position": 99
+   "position": 99,
+   "peakMonths": null
   },
   {
    "id": "vesak-lantern-festival",
@@ -6088,7 +6233,10 @@
    "ticketIsSample": true,
    "kmFromStay": null,
    "isSample": true,
-   "position": 100
+   "position": 100,
+   "peakMonths": [
+    4
+   ]
   },
   {
    "id": "cycling-colombo-countryside",
@@ -6131,7 +6279,8 @@
    "ticketIsSample": true,
    "kmFromStay": 0,
    "isSample": true,
-   "position": 101
+   "position": 101,
+   "peakMonths": null
   }
  ],
  "options": [
