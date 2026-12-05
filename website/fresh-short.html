@@ -1454,6 +1454,7 @@ html.rtopen,html.rtopen body{overflow:hidden}
 /* Activity pages */
 .act{padding:18px 0 120px}
 .act-back{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--ink);font-weight:500}
+.gal-cr{margin:8px 0 0;font-size:14px;color:var(--mute,#6b6b60)}.gal-cr a{color:inherit}
 .gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:min(46vw,420px);margin-top:8px}
 .gal button{border:0;padding:0;border-radius:18px;overflow:hidden;position:relative;cursor:zoom-in}
 .gal-b{grid-row:1/3}.gal-b img{width:100%;height:100%;object-fit:cover;display:block}
@@ -2354,7 +2355,8 @@ function aBox(x){const a=S.ab,O=xOpts(x);if(a.id!==x.id){a.id=x.id;a.opt=0;a.dat
 function activity(id){const x=expBy(id);if(!x)return lost();const D=EXD[id]||{},sh=D.sh||[],on=TRIPS.filter(t=>(TREG[t.slug]||[]).includes(x.rg));
  app.innerHTML=`<section class="act"><div class="wrap">
   <a class="act-back" href="#things-to-do">${I.back} Things to do</a>
-  <div class="gal" role="list">${[`<button class="gal-b" data-gal="0" role="listitem"><img src="img/${x.img}.jpg" alt="${x.n}"><span class="ph" style="left:12px;bottom:12px">Placeholder photo</span></button>`,...sh.slice(0,4).map((s2,i)=>`<button class="gal-s" data-gal="${i+1}" role="listitem"><span>Real photo here: ${s2}</span>${i===3?`<b class="gal-more">See all ${sh.length+1}</b>`:""}</button>`)].join("")}</div>
+  <div class="gal" role="list">${D.ph?D.ph.slice(0,4).map((p,i)=>`<button class="${i?"gal-s":"gal-b"}" data-gal="${i}" role="listitem"><img src="${p.src}" alt="${p.cap}"></button>`).join(""):[`<button class="gal-b" data-gal="0" role="listitem"><img src="img/${x.img}.jpg" alt="${x.n}"><span class="ph" style="left:12px;bottom:12px">Placeholder photo</span></button>`,...sh.slice(0,4).map((s2,i)=>`<button class="gal-s" data-gal="${i+1}" role="listitem"><span>Real photo here: ${s2}</span>${i===3?`<b class="gal-more">See all ${sh.length+1}</b>`:""}</button>`)].join("")}</div>
+  ${D.ph?`<p class="gal-cr">Photos: ${D.ph.slice(0,4).map(p=>`<a href="${p.url}" rel="noopener">${p.by}</a> · ${p.lic}`).join("; ")} · Wikimedia Commons</p>`:""}
   <div class="act-g"><div class="act-m">
    <p class="act-tags"><span>${x.day?"Day trip":"On your trip"}</span><span class="${x.e==="Hard"?"hard":""}">${x.e}</span>${x.k?"<span>Kids OK</span>":""}${x.o?"<span>Good for older travellers</span>":""}</p>
    <h1>${x.n}</h1><p class="act-pl">${I.pin}${PLX[x.id]?`<a href="#place/${PLX[x.id]}">${x.pl}</a>`:x.pl}${aOf(x)?` · <a href="#area/${aOf(x).slug}">${aOf(x).n}</a>`:""}</p>
@@ -2362,7 +2364,7 @@ function activity(id){const x=expBy(id);if(!x)return lost();const D=EXD[id]||{},
    <div class="act-f"><div><small>Time</small><b>${(S.ab.id===x.id?xOpts(x)[S.ab.opt||0]:xOpts(x)[0])[1]}</b></div><div><small>Pickup</small><b>${D.pk||"Ask us"}</b></div><div><small>Effort</small><b>${x.e}</b></div><div><small>Age</small><b>${D.age||"All ages"}</b></div><div><small>Best months</small><b>${x.mo}</b></div></div>
    ${D.tip?`<div class="act-k"><span class="act-kl kanim">${leo({eyes:"happy",mouth:"open",prop:D.pr||"",label:""})}</span><p><b>Kotiya's tip</b>${D.tip}</p></div>`:""}
    <h2>What's included</h2><div class="act-inc"><ul>${(D.inc||[]).map(i=>`<li>${I.tick}${i}</li>`).join("")}</ul><ul class="no">${(D.exc||[]).map(i=>`<li>${I.no}${i}</li>`).join("")}</ul></div>
-   <h2>How the day goes</h2><ol class="act-st">${(D.st||[]).map(s2=>`<li><b class="num">${s2[0]}</b><span>${s2[1]}</span></li>`).join("")}</ol>
+   <h2>How the day goes</h2>${D.st?`<ol class="act-st">${D.st.map(s2=>`<li><b class="num">${s2[0]}</b><span>${s2[1]}</span></li>`).join("")}</ol>`:`<p>Your driver-guide plans the times with you.</p>`}
    <h2>Good to know</h2><div class="act-gk"><div><b>Bring</b><span>${D.br||"Water and a hat"}</span></div><div><b>Access</b><span>${D.ac||"Ask us"}</span></div><div><b>Cancellation</b><span>Free until 24 h before</span></div></div>
    <h2>Where we meet</h2><div class="act-map"><span class="act-pin">${I.pin}</span><b>${D.pk||x.pl}</b><small>${x.pl} · map opens here</small></div>
    <h2>Who takes you</h2><div class="act-who"><span class="act-wp">Photo</span><div><b>Your driver-guide · name here</b><span>From our crew in Elpitiya. Knows this place well.</span></div></div>
