@@ -30,6 +30,7 @@ This is Dulan's private Sri Lanka tour website: private round trips with one dri
 
 ## Agents
 
+- **Work as the supervisor** (`.claude/skills/supervisor/`, Dulan, 2026-12-05): for any request with more than a couple of steps, ask every open decision first, then give each task to the cheapest doer that does it well (a script, Haiku, Sonnet), keep decisions and the final check for the top model, and report in simple English. Copy the folder to use it in another project.
 - `seo-specialist` (`.claude/agents/`): search words, page titles, Google descriptions and new page ideas in English, German and Dutch.
   - It does research and drafts text. It never edits the website.
   - It uses the Ahrefs, Supermetrics and Similarweb connectors once they are connected.
