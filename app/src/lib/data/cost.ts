@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { asc } from "drizzle-orm";
 import * as t from "@/db/schema";
 import { getDb } from "./db";
 import type { CostData } from "@/lib/trips/cost-info";
@@ -17,4 +18,15 @@ export const getCostData = cache(async (): Promise<CostData> => {
     .map((x) => [x.id, { id: x.id, name: x.name, adultUsd: x.ticketAdultUsd ?? 0, childUsd: x.ticketChildUsd ?? 0, groupUsd: x.ticketGroupUsd ?? 0 }]));
   const vehicles = Object.fromEntries(cars.filter((c) => c.costDayUsd != null).map((c) => [c.id, { dayUsd: c.costDayUsd!, perKmUsd: c.costPerKmUsd ?? 0 }]));
   return { legs: L, coords, acts, tickets, vehicles };
+});
+
+/**
+ * Our cost of each thing-to-do option, by activity, in option order (step 7.7). Server only: it never goes to the browser,
+ * so pages don't show our costs. Used when a booking is priced, to save its cost.
+ */
+export const getOptionCosts = cache(async () => {
+  const db = await getDb(), opts = await db.select().from(t.experienceOptions).orderBy(asc(t.experienceOptions.position));
+  const m: Record<string, { costFor2Usd: number | null; costExtraPersonUsd: number | null }[]> = {};
+  for (const o of opts) (m[o.experienceId] ??= []).push({ costFor2Usd: o.costFor2Usd, costExtraPersonUsd: o.costExtraPersonUsd });
+  return m;
 });

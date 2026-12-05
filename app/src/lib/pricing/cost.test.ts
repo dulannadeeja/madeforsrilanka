@@ -46,12 +46,15 @@ describe("cost model: a round trip", () => {
     expect(amounts(r)).toEqual({ car: 948, hotels: 462, tickets: 60 });
     expect(r.total).toBe(1470);
     expect(r.perPerson).toBe(735);
+    // what each line costs us, saved with a booking (step 7.7): profit = 1470 − (757 + 420 + 60)
+    expect(r.lines.map((l) => l.cost)).toEqual([757, 420, 60]);
   });
   it("own hotels: the guide's stay is its own line, at the rate shown", () => {
     const r = priceTrip({ adults: 2, level: "Simple", ownHotels: true, cost: cost(1000, tickets) }, 7, on);
     expect(driverStayRate(on)).toBe(19); // 15 × 1.25 = 18.75 → 19
     // car (65 × 8 + 132) × 1.25 = 815; stay 19 × 7 = 133; tickets 60 → 1008, rounded to 1010
     expect(amounts(r)).toEqual({ car: 817, driverStay: 133, tickets: 60 });
+    expect(r.lines.map((l) => l.cost)).toEqual([652, 105, 60]); // the guide's stay costs 15 × 7
   });
   it("children: under 6 free, 6–11 at the child price; 3–6 guests go by van", () => {
     const r = priceTrip({ adults: 2, childAges: [4, 8], level: "Simple", cost: cost(0, tickets) }, 7, on);
@@ -127,6 +130,8 @@ describe("cost model: planner, things to do and car hire", () => {
     expect(L.dayRate - day).toBeGreaterThanOrEqual(0);
     expect(L.dayRate - day).toBeLessThan(5);
     expect(r.total % 5).toBe(0);
+    expect(r.lines.find((l) => l.key === "dayRate")!.cost).toBe(65 * days);
+    expect(r.lines.find((l) => l.key === "tolls")!.cost).toBe(L.tolls);
     expect(() => priceHire(plan, on, vehicles, legs, coords, experiences)).toThrow(); // no cost entered for the vehicle
   });
 });
