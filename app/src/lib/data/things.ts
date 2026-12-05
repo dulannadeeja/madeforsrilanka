@@ -8,7 +8,9 @@ import { dayPlaces, leg, type Leg, type LatLng } from "@/lib/trips/days";
 import { costModelOn, optionSelling } from "@/lib/pricing";
 
 export type ExpOption = { name: string; detail: string | null; priceFor2Usd: number; extraPersonUsd: number };
-export type ExpDetails = { hl?: string[]; inc?: string[]; exc?: string[]; st?: [string, string][]; br?: string; ac?: string; age?: string; tip?: string; pk?: string; sh?: string[] };
+export type ExpDetails = { hl?: string[]; inc?: string[]; exc?: string[]; st?: [string, string][]; br?: string; ac?: string; age?: string; tip?: string; pk?: string; sh?: string[];
+  /** Real photos (Wikimedia Commons until our own exist; decisions.md 2026-12-05): photo 1 is the main photo; by + lic + url are the credit. */
+  ph?: { src: string; cap: string; by: string; lic: string; url: string }[]; sample?: boolean; estimated?: boolean };
 export type Thing = {
   id: string; name: string; placeLabel: string; region: string | null; timeText: string | null; fromPriceUsd: number; bestMonths: string | null;
   effort: "Easy" | "Moderate" | "Hard" | null; kids: boolean; older: boolean; feelings: string[]; image: string | null; isDayTrip: boolean;
@@ -32,7 +34,9 @@ export const getThings = cache(async () => {
   for (const p of places) if (p.isPage && p.thingsToDo.length === 1) placeOf[p.thingsToDo[0]] = p.id;
   const costOn = costModelOn(catalog.settings);
   const optsOf = (id: string) => opts.filter((o) => o.experienceId === id).map((o) => optionSelling(o, catalog.settings)); // cost + margin when the cost model is on
-  const things: Thing[] = exps.map((x) => ({
+  // Hidden things (experiences.status) are left out of every list, area, map, sitemap and new sale; `names` still knows them,
+  // so a trip or a saved plan that has one shows its name (Dulan, 2026-12-05).
+  const things: Thing[] = exps.filter((x) => x.status === "live").map((x) => ({
     id: x.id, name: x.name, placeLabel: x.placeLabel, region: x.region, timeText: x.timeText, fromPriceUsd: costOn && optsOf(x.id).length ? Math.min(...optsOf(x.id).map((o) => o.priceFor2Usd)) : x.fromPriceUsd ?? 0, bestMonths: x.bestMonths,
     effort: x.effort, kids: x.goodWithKids, older: x.goodForOlder, feelings: x.feelings, image: x.image, isDayTrip: x.isDayTrip, lat: x.lat, lng: x.lng, months: x.months, offNote: x.offNote,
     placePage: placeOf[x.id] ?? null,
@@ -61,7 +65,8 @@ export const getThings = cache(async () => {
   for (const l of legs) if (l.km != null && l.minutes != null) L[l.a + "|" + l.b] = { km: l.km, minutes: l.minutes, passBy: l.passBy };
   const card = (id: string): PlaceCard => { const p = P[id]; return { id, name: p.name, sub: p.parentId ? P[p.parentId]?.name ?? "" : p.area ?? "", image: p.images[0] ?? null }; };
   const pages = places.filter((p) => p.isPage);
-  return { things, details, areas, inArea, use, places: P, pages, coords, legs: L, card, trips: catalog.trips.filter((x) => !x.listOnlyUnderTheme), settings: catalog.settings,
+  const names: Record<string, string> = Object.fromEntries(exps.map((x) => [x.id, x.name]));
+  return { things, names, details, areas, inArea, use, places: P, pages, coords, legs: L, card, trips: catalog.trips.filter((x) => !x.listOnlyUnderTheme), settings: catalog.settings,
     leg: (a: string, b: string) => leg(a, b, L, coords) };
 });
 

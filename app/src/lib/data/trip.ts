@@ -11,7 +11,9 @@ import type { ExperiencePrice, HotelLevel, PriceSettings, TicketPrice } from "@/
 export type PlaceInfo = { id: string; name: string; area: string | null; what: string | null; howLong: string | null; howHard: string | null;
   bestTimeOfDay: string | null; image: string | null; isPage: boolean; parentId: string | null };
 export type ExpInfo = { id: string; name: string; timeText: string | null; effort: string | null; image: string | null; tip: string | null;
-  easierChoice: string | null; placeId: string | null; placeLabel: string };
+  easierChoice: string | null; placeId: string | null; placeLabel: string;
+  /** Hidden (experiences.status): still shown and priced on a day that has it, but no new "Add" and no link to its own page. */
+  hidden: boolean };
 export type TripRoute = { variant: string; label: string | null; placeIds: string[]; days: Day[] };
 export type TripDetail = {
   slug: string; name: string; plainName: string | null; plainLine: string | null; nights: number; image: string | null; lead: string | null; bestFor: string | null;
@@ -59,7 +61,7 @@ export const getTripDetail = cache(async (slug: string): Promise<TripDetail | { 
   for (const x of exps) {
     const det = (x.details ?? {}) as { tip?: string };
     X[x.id] = { id: x.id, name: x.name, timeText: x.timeText, effort: x.effort, image: x.image, tip: det.tip ?? null, easierChoice: x.easierChoice,
-      placeId: x.placeId, placeLabel: x.placeLabel };
+      placeId: x.placeId, placeLabel: x.placeLabel, hidden: x.status !== "live" };
   }
 
   // Similar trips: same group, then same theme, then Most loved (as in the mockup).

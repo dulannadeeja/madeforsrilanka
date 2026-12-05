@@ -1,13 +1,13 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import * as t from "@/db/schema";
 import { getDb } from "@/lib/data/db";
 import { applyHold, holdUntil, type Held, type HoldNotice } from "./hold";
-import { costModelOn, depositUsd, driverStayRate, experienceCost, experiencePrice, get, priceHire, vehicleFor, type ExperiencePrice, type HirePlan, type LegTable } from "@/lib/pricing";
+import { costModelOn, optionSelling, depositUsd, driverStayRate, experienceCost, experiencePrice, get, priceHire, vehicleFor, type ExperiencePrice, type HirePlan, type LegTable } from "@/lib/pricing";
 import { getOptionCosts } from "@/lib/data/cost";
 import { getTripDetail } from "@/lib/data/trip";
-import { getThings } from "@/lib/data/things";
+import { getThings, type Thing } from "@/lib/data/things";
 import { getHireData } from "@/lib/data/fleet";
 import { derive, planFromQuery, planToQuery } from "@/lib/trips/plan";
 import { lineText, vehicleText } from "@/lib/trips/lines";
@@ -48,10 +48,10 @@ const isoDate = (s: string) => (/^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(D
  * What is being booked, priced again on the server from the link (never from a price sent by the browser).
  * Returns null when the link does not describe something we sell.
  */
-export async function quote(search: string): Promise<Quote | null> {
+export async function quote(search: string, o: { hidden?: boolean } = {}): Promise<Quote | null> {
   const q = new URLSearchParams(search);
   if (q.get("trip")) return tripQuote(q);
-  if (q.get("do")) return dayTripQuote(q);
+  if (q.get("do")) return dayTripQuote(q, !!o.hidden);
   if (q.get("hire")) return hireQuote(q);
   return null;
 }
@@ -76,8 +76,9 @@ async function tripQuote(q: URLSearchParams): Promise<Quote | null> {
   };
 }
 
-async function dayTripQuote(q: URLSearchParams): Promise<Quote | null> {
-  const d = await getThings(), x = d.things.find((y) => y.id === one(q, "do"));
+/** A day trip. A hidden thing (experiences.status) is never sold new; `hidden` lets Book price one only to check a held price for it. */
+async function dayTripQuote(q: URLSearchParams, hidden = false): Promise<Quote | null> {
+  const d = await getThings(), x = d.things.find((y) => y.id === one(q, "do")) ?? (hidden ? await hiddenThing(one(q, "do")) : undefined);
   if (!x) return null;
   const i = Number(one(q, "option")) || 0, o = x.options[i] ?? x.options[0];
   if (!o) return null;
@@ -123,6 +124,18 @@ async function hireQuote(q: URLSearchParams): Promise<Quote | null> {
   };
 }
 
+/** A hidden thing to do with its options, as Thing (only for a held price). */
+async function hiddenThing(id: string): Promise<Thing | undefined> {
+  const db = await getDb(), [x] = await db.select().from(t.experiences).where(and(eq(t.experiences.id, id), eq(t.experiences.status, "hidden")));
+  if (!x) return undefined;
+  const opts = await db.select().from(t.experienceOptions).where(eq(t.experienceOptions.experienceId, id)).orderBy(asc(t.experienceOptions.position));
+  const s = (await getThings()).settings;
+  return { id: x.id, name: x.name, placeLabel: x.placeLabel, region: x.region, timeText: x.timeText, fromPriceUsd: x.fromPriceUsd ?? 0, bestMonths: x.bestMonths,
+    effort: x.effort, kids: x.goodWithKids, older: x.goodForOlder, feelings: x.feelings, image: x.image, isDayTrip: x.isDayTrip, lat: x.lat, lng: x.lng,
+    placePage: null, months: x.months, offNote: x.offNote,
+    options: opts.map((o) => optionSelling(o, s)).map((o) => ({ name: o.name, detail: o.detail, priceFor2Usd: o.priceFor2Usd, extraPersonUsd: o.extraPersonUsd })) };
+}
+
 /**
  * Book's price: today's quote, or the saved price of a sent plan while it holds (decisions.md 2026-12-05).
  * `quote=<code>` in the link names the saved quote; it is never part of the plan itself.
@@ -130,14 +143,16 @@ async function hireQuote(q: URLSearchParams): Promise<Quote | null> {
 export async function bookQuote(search: string): Promise<(Quote & { hold: HoldNotice | null; holdCode: string | null }) | null> {
   const q = new URLSearchParams(search), code = (q.get("quote") ?? "").slice(0, 40);
   q.delete("quote");
-  const fresh = await quote(q.toString());
-  if (!fresh) return null;
   let held: Held | null = null;
   if (code) {
     const db = await getDb(), [row] = await db.select().from(t.quotes).where(eq(t.quotes.code, code));
     if (row) held = { code: row.code, query: row.query, lines: row.lines as QuoteLine[], total: row.total, dueNow: row.dueNow, expiresAt: row.expiresAt };
   }
+  // A held price still books a thing that was hidden since (Dulan, 2026-12-05); without a hold that applies, a hidden day trip is not sold.
+  const live = await quote(q.toString()), fresh = live ?? (held ? await quote(q.toString(), { hidden: true }) : null);
+  if (!fresh) return null;
   const r = applyHold(fresh, held);
+  if (!live && r.notice?.kind !== "held") return null; // the hold did not apply (another plan, or it ended)
   return { ...r.quote, hold: r.notice, holdCode: r.code };
 }
 

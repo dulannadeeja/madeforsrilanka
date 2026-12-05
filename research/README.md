@@ -14,4 +14,5 @@ Some files mention things that changed later, for example a Sri Lanka + Maldives
 | `package-plan.md`, `pk-finder.md`, `pk-finder2.md` | 2026-11-29/30 | Trip catalogue and finder plans |
 | `expert-audit-prompt.md`, `expert-audit-report.md` | 2026-11-29 | Expert audit (marketing, UX, inbound travel) |
 | `ux-tester.md`, `uxtest-report.md`, `uxtest-round3.md`, `visitor-test-round2.md`, `r2-notes.md` | 2026-11-29/30 | Simulated visitor tests |
+| `things-to-do/` | 2026-12-05 | 102 things to do in Sri Lanka: feeling tags, entry tickets, tour prices, reference photo links. For the owner to check |
 | `archive/source-of-truth-2026-11-22.md` | 2026-11-22 | The owner interview (copy of the claude.ai Doc). Where it differs from `decisions.md`, `decisions.md` wins |

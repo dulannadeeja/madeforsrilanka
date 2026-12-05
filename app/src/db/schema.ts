@@ -4,9 +4,9 @@
  * - Money is whole US dollars (integer columns ending in `_usd`).
  * - `is_sample = true` marks data that is a sample until the owner gives real values.
  */
-import { relations } from "drizzle-orm";
+import { relations, sql } from "drizzle-orm";
 import {
-  boolean, doublePrecision, integer, jsonb, pgEnum, pgTable, primaryKey, serial, smallint, text, timestamp, uniqueIndex,
+  boolean, check, doublePrecision, integer, jsonb, pgEnum, pgTable, primaryKey, serial, smallint, text, timestamp, uniqueIndex,
 } from "drizzle-orm/pg-core";
 
 export const effortEnum = pgEnum("effort", ["Easy", "Moderate", "Hard"]);
@@ -50,8 +50,15 @@ export const roadLegs = pgTable("road_legs", {
 
 /* ---------- Things to do ---------- */
 
+/**
+ * Things to do. The id is the page address (/things-to-do/<id>) and trips, places, bookings and held prices use it,
+ * so it never changes (a database trigger stops it) and a used thing is hidden, never deleted (`lib/things/admin.ts`; Dulan, 2026-12-05).
+ * Database triggers (migration 0014) also stop a trip day or place from pointing to a thing that does not exist.
+ */
 export const experiences = pgTable("experiences", {
-  id: text("id").primaryKey(),
+  id: text("id").primaryKey(), // lowercase words joined by "-", e.g. "nine-arches"
+  // "live" = shown everywhere; "hidden" = not listed and not sold new, but still shown and priced where a trip or a saved plan already has it
+  status: text("status").notNull().default("live"),
   name: text("name").notNull(),
   placeLabel: text("place_label").notNull(),
   placeId: text("place_id"),
@@ -84,7 +91,10 @@ export const experiences = pgTable("experiences", {
   kmCheckedAt: timestamp("km_checked_at", { withTimezone: true }),
   ticketLocked: boolean("ticket_locked").notNull().default(false), // the stop exists only for it (parks, rocks): no Remove button (Dulan, 2026-12-04)
   isSample: boolean("is_sample").notNull().default(true),
-});
+}, (t) => [
+  check("experiences_status_check", sql`${t.status} in ('live', 'hidden')`),
+  check("experiences_id_check", sql`${t.id} ~ '^[a-z0-9]+(-[a-z0-9]+)*$'`),
+]);
 
 /** Areas on the Things to do page (South coast, Cultural triangle…): the experience regions they cover. Shown when they have 4+ things to do. */
 export const areas = pgTable("areas", {

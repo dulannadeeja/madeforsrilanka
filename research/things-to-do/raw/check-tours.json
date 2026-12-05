@@ -1,0 +1,1922 @@
+{
+ "sigiriya": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://hikelanka.com/sigiriya-pidurangala-sunrise/",
+    "seller": "Hike Lanka",
+    "price": 140,
+    "currency": "USD",
+    "per": "person (two sharing; solo 220)",
+    "group_size": 2,
+    "includes": "Pidurangala sunrise, Sigiriya climb with ticket, guide, private transport",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.travelersuniverse.com/sigiriya-rock-and-dambulla-temples-day-trip/",
+    "seller": "Travelers Universe",
+    "price": 140,
+    "currency": "USD",
+    "per": "person (from; private; $ not named)",
+    "group_size": null,
+    "includes": "guide, hotel pickup, AC vehicle; entrance fees listed as excluded but page also says price includes entry (contradiction)",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "pidurangala": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.travelersuniverse.com/sunrise-or-sunset-tour-pidurangala-rock-and-sigiriya-rock/",
+    "seller": "Travelers Universe",
+    "price": 40,
+    "currency": "USD",
+    "per": "person",
+    "group_size": null,
+    "includes": "private tuk-tuk, pickup, guided experience; entrance fees not specified (page also says around 37)",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.asiabylocals.com/de/sri-lanka/sigiriya/pidurangala-rock-guided-sunrise-tour",
+    "seller": "Asia by Locals",
+    "price": 25,
+    "currency": "USD",
+    "per": "person",
+    "group_size": null,
+    "includes": "tuk-tuk pickup/return in Sigiriya, local guide support, photos; Pidurangala ticket not clearly stated",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://hikelanka.com/sigiriya-pidurangala-sunrise/",
+    "seller": "Hike Lanka",
+    "price": 140,
+    "currency": "USD",
+    "per": "person (two sharing; solo 220)",
+    "group_size": 2,
+    "includes": "Pidurangala sunrise + Sigiriya climb with Sigiriya ticket, guide, private transport",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "3 page(s) opened."
+ },
+ "dambulla": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://travel-buddies.com/dambulla-tuktuk-cave-temple-tour-2hr-budget-tour/",
+    "seller": "Travel Buddies",
+    "price": 22,
+    "currency": "USD",
+    "per": "person",
+    "group_size": 3,
+    "includes": "tuk-tuk pickup within 5km, water, Dambulla Cave Temple ticket, breakfast or lunch",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://theabroadguide.com/dambulla-cave-temple-and-village-all-inclusive-tour/",
+    "seller": "The Abroad Guide",
+    "price": 65,
+    "currency": "USD",
+    "per": "person",
+    "group_size": null,
+    "includes": "guide, hotel transfers, cave temple fee, bullock cart, catamaran, cooking demo, lunch, taxes",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "polonnaruwa": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.travelersuniverse.com/polonnaruwa-all-inclusive-ancient-city-guided-cycling-tour/",
+    "seller": "Travelers Universe",
+    "price": 85,
+    "currency": "USD",
+    "per": "person",
+    "group_size": 10,
+    "includes": "tuk-tuk transfers, entrance fee, taxes, bike, English guide",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://travel-buddies.com/from-polonnaruwa-ancient-city-of-polonnaruwa-by-bike/",
+    "seller": "Travel Buddies",
+    "price": 95,
+    "currency": "USD",
+    "per": "person (overview shows EUR 85.70)",
+    "group_size": null,
+    "includes": "tuk-tuk transfers, bike, Polonnaruwa entrance, driver, taxes, water and snacks",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "minneriya": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://pigeonislandtours.com/hurulu-eco-park-safari/",
+    "seller": "Pigeon Island Tours",
+    "price": 48,
+    "currency": "EUR",
+    "per": "person (Hurulu AM + Minneriya PM combo, 8h)",
+    "group_size": 6,
+    "includes": "jeep, driver-tracker, pickup within 5km; park tickets extra",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.srilanka-spirit.com/guides/minneriya-vs-kaudulla-vs-hurulu-decision/",
+    "seller": "Sri Lanka Spirit",
+    "price": 6000,
+    "currency": "LKR",
+    "per": "jeep, 3h (range 6,000-10,000; page unclear)",
+    "group_size": null,
+    "includes": "jeep hire; park entry about 4,000 LKR extra",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.travelersuniverse.com/habarana-habarana-eco-park-elephant-safari-adventure/",
+    "seller": "Travelers Universe (Habarana eco park safari)",
+    "price": 28,
+    "currency": "USD",
+    "per": "person (widget from 27)",
+    "group_size": null,
+    "includes": "driver-guide, GPS tracking; park tickets, pickup extra",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "3 page(s) opened."
+ },
+ "kaudulla": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.srilanka-spirit.com/guides/minneriya-vs-kaudulla-vs-hurulu-decision/",
+    "seller": "Sri Lanka Spirit",
+    "price": 6000,
+    "currency": "LKR",
+    "per": "jeep, 3h (range 6,000-10,000; page unclear if per jeep); park entry about 4,000 LKR per foreign adult extra",
+    "group_size": null,
+    "includes": "jeep hire; inclusions not listed",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "hurulu": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://pigeonislandtours.com/hurulu-eco-park-safari/",
+    "seller": "Pigeon Island Tours",
+    "price": 25,
+    "currency": "EUR",
+    "per": "person (shared jeep, up to 6)",
+    "group_size": 6,
+    "includes": "3h jeep, driver-tracker, hotel pickup within 5km of Habarana; park ticket EUR 30 adult extra; private jeep from EUR 60",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://travel-buddies.com/habarana-hurulu-eco-park-elephant-jeep-safari/",
+    "seller": "Travel Buddies",
+    "price": 25,
+    "currency": "USD",
+    "per": "person (widget from 23; private jeep ~3.5h; $ not named)",
+    "group_size": null,
+    "includes": "hotel pickup, English-speaking driver, private jeep; park entry extra",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "anuradhapura": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.goalmawilpattusafari.com/anuradhapura-tours/anuradhapura-ancient-city-tour",
+    "seller": "Goalma Wilpattu Safari",
+    "price": 25,
+    "currency": "USD",
+    "per": "tuk-tuk (up to 3 people)",
+    "group_size": 3,
+    "includes": "hotel pickup/drop, parking; tickets extra; guide +25 USD",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.pelago.com/en-US/activity/poiyslw4g-all-inclusive--tuktuk-expedition-to-visit-mihintale-anuradhapura/",
+    "seller": "Pelago",
+    "price": 52.05,
+    "currency": "USD",
+    "per": "traveller (page says 'from'; per not stated)",
+    "group_size": null,
+    "includes": "tuk-tuk, guide, entrance fees, drinks, taxes (Mihintale + Anuradhapura)",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "mihintale": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.pelago.com/en-US/activity/poiyslw4g-all-inclusive--tuktuk-expedition-to-visit-mihintale-anuradhapura/",
+    "seller": "Pelago",
+    "price": 52.05,
+    "currency": "USD",
+    "per": "traveller (from-price; per not stated)",
+    "group_size": null,
+    "includes": "tuk-tuk, guide, entrance fees, drinks, taxes",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "ritigala": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://minneriyasafari.com/product/ritigala-ruins-hiriwadunna-village-and-safari/",
+    "seller": "Minneriya Safari (combo: Ritigala + village + evening safari)",
+    "price": 115,
+    "currency": "USD",
+    "per": "person (range 115-540 by options; per not stated outright; 1-6 adults)",
+    "group_size": 6,
+    "includes": "private vehicle, Ritigala entry, village tour with lunch, evening jeep safari with park fees, driver, pickup; Ritigala English guide +15",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.pelago.com/en/activity/p2sh10jzh-ritigala-kala-wewa-and-namal-uyana-from-habarana-anuradhapura/",
+    "seller": "Pelago (Ritigala, Kala Wewa, Namal Uyana)",
+    "price": 56.21,
+    "currency": "USD",
+    "per": "from-price, per not stated",
+    "group_size": null,
+    "includes": "1L water, private AC transport, chauffeur guide, hotel pickup; entrance, food, tips not included",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "aukana": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.peek.com/avukana-north-central-province-sri-lanka/r034nzz/aukana-anuradhapura-sri-lankas-heritage/a0nybbe",
+    "seller": "Peek",
+    "price": 55,
+    "currency": "USD",
+    "per": "unclear (from-price; currency not labelled)",
+    "group_size": 15,
+    "includes": "private transport, wifi, water, AC; Aukana and Anuradhapura tickets not included",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.tourslanka.com/excursions/avukana-buddha-statue-srilanka/",
+    "seller": "Tourslanka",
+    "price": 150,
+    "currency": "USD",
+    "per": "person (from; quote on request)",
+    "group_size": null,
+    "includes": "inclusions not listed",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "balloon": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://tlc.lk/activity/hot-air-ballooning-over-sigiriya/",
+    "seller": "TLC Sri Lanka",
+    "price": 250,
+    "currency": "USD",
+    "per": "person (min booking 2; child under 12 -20%)",
+    "group_size": 2,
+    "includes": "~1h flight, pilots, hotel transfers, champagne toast, water; 3h total",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.myceylonadventures.com/en/tours/hot-air-ballooning-in-sigiriya-sri-lanka",
+    "seller": "My Ceylon Adventures",
+    "price": 165,
+    "currency": "USD",
+    "per": "person (also 190 shown; page does not explain; max 16 pax per balloon)",
+    "group_size": 16,
+    "includes": "balloon flight, refreshments, hotel pickup/drop-off, drinks after landing",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "village": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://powertraveller.com/all-inclusive-sigiriya-village-tour-with-traditional-lunch/",
+    "seller": "Power Traveller",
+    "price": 30,
+    "currency": "USD",
+    "per": "person (page also shows GBP 27.39)",
+    "group_size": null,
+    "includes": "tuk-tuk pickup, guide, Sigiriya fortress exploration, bullock cart, catamaran, cooking demo, lunch, taxes",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://sigiriyavillagetour.com/product/sigiriya-village-tour-lunch/",
+    "seller": "Sigiriya Village Tour",
+    "price": 30,
+    "currency": "USD",
+    "per": "from-price (range 30-315; per not stated; adults/child selectors)",
+    "group_size": null,
+    "includes": "bullock cart, catamaran, village house visit, cooking demo, lunch, entrance fees; hotel pickup extra 4-25",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "ayurveda": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://isiwaraayurveda.com/sigiriya/",
+    "seller": "Isiwara Ayurveda Sigiriya",
+    "price": 38,
+    "currency": "USD",
+    "per": "person (80 min oil massage + 20 min herbal steam; discounted from 46)",
+    "group_size": 1,
+    "includes": "oil body massage, 20 min herbal steam; other options 54 USD",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.travelersuniverse.com/habarana-sigiriya-ayurvedic-full-body-massage/",
+    "seller": "Travelers Universe",
+    "price": 49,
+    "currency": "USD",
+    "per": "person (widget says from 47)",
+    "group_size": null,
+    "includes": "about 1h: full-body oil massage, head massage, herbal drink, tuk-tuk pickup Habarana-Sigiriya",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "wasgamuwa": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.travelersuniverse.com/wasgamuwa-national-park-safari-private-jeep/",
+    "seller": "Travelers Universe",
+    "price": 26,
+    "currency": "USD",
+    "per": "person (widget from 25; up to 6 in private jeep)",
+    "group_size": 6,
+    "includes": "3h private jeep, driver-guide, hotel pickup, snacks; park ticket NOT included",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.safaribookingyala.com/safari-guides/wasgamuwa-safari-jeep-booking",
+    "seller": "Safari Booking Yala",
+    "price": 25,
+    "currency": "USD",
+    "per": "jeep or person unclear (half-day private jeep 25-60; full day 50-110; page does not say unit)",
+    "group_size": null,
+    "includes": "hotel pickup in Tissamaharama area, 4x4, driver, tracker, entrance handling; ticket inclusion unclear",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "namal-uyana": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.pelago.com/en/activity/p2sh10jzh-ritigala-kala-wewa-and-namal-uyana-from-habarana-anuradhapura/",
+    "seller": "Pelago (Ritigala, Kala Wewa, Namal Uyana combo)",
+    "price": 56.21,
+    "currency": "USD",
+    "per": "from-price, per not stated",
+    "group_size": null,
+    "includes": "water, private AC transport, chauffeur guide, hotel pickup; entrance not included",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "elephant-ride": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.antilogvacations.com/activity_Detail?Id=ISHC100715112319879_1",
+    "seller": "Antilog Vacations",
+    "price": 3770,
+    "currency": "INR",
+    "per": "person (starts from)",
+    "group_size": null,
+    "includes": "English guide, hotel pickup/drop, AC vehicle, parking, fuel, taxes",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "tooth": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://theabroadguide.com/temple-of-the-sacred-tooth-relic-entrance-ticket-with-guide/",
+    "seller": "The Abroad Guide",
+    "price": 30,
+    "currency": "USD",
+    "per": "person (approx)",
+    "group_size": 10,
+    "includes": "temple ticket, English guide, about 1h",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://theabroadguide.com/private-kandy-city-tuk-tuk-tour-and-cultural-dance-show/",
+    "seller": "The Abroad Guide",
+    "price": 85,
+    "currency": "USD",
+    "per": "person (1-10 people, same price)",
+    "group_size": 10,
+    "includes": "7h Kandy tuk-tuk tour: Tooth Temple, Bahirawakanda, Botanic Gardens entry, Kandyan lunch, dance show",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "peradeniya-gardens": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://theabroadguide.com/private-kandy-city-tuk-tuk-tour-and-cultural-dance-show/",
+    "seller": "The Abroad Guide",
+    "price": 85,
+    "currency": "USD",
+    "per": "person (full-day tour incl. botanic gardens entry)",
+    "group_size": 10,
+    "includes": "see tooth listing; gardens ticket part of 7h tour",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "kandy-dance-show": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://theabroadguide.com/private-kandy-city-tuk-tuk-tour-and-cultural-dance-show/",
+    "seller": "The Abroad Guide",
+    "price": 85,
+    "currency": "USD",
+    "per": "person (full-day Kandy tuk-tuk tour incl. dance show)",
+    "group_size": 10,
+    "includes": "see tooth listing; dance show is part of 7h tour",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "udawattakele": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Forest reserve you enter with a small ticket; not sold as a tour here."
+ },
+ "spice-garden-matale": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Search page said most Matale spice gardens have free entry plus a shop; I did not open an operator page."
+ },
+ "pinnawala": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Entry ticket attraction; not checked as a tour. (Ethics flag in main data.)"
+ },
+ "esala-perahera": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Festival; seats are sold, not a tour product checked here."
+ },
+ "rafting": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.kitulgalarafting.com/white-water-rafting",
+    "seller": "Kitulgala Rafting",
+    "price": 32,
+    "currency": "USD",
+    "per": "person, 1 hour, 1 person (2 ppl 25 each; 3 ppl 20 each; 2 hours: 85/60/50)",
+    "group_size": null,
+    "includes": "rafting, changing rooms, safety talk, equipment, boat, taxes",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://ouratravel.com/white-water-rafting-in-sri-lanka/",
+    "seller": "Oura Travel (page compares 5 operators)",
+    "price": 30,
+    "currency": "USD",
+    "per": "person (Go Kitulgala from 30; 40 with lunch; Lakpura 5km 1h private 30.19 for 1-2 guests)",
+    "group_size": null,
+    "includes": "rafting; transport from Colombo/Kandy not included in any",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://forestedgeadventure.com/",
+    "seller": "Forest Edge Adventure",
+    "price": 20,
+    "currency": "USD",
+    "per": "person (min 3 people; 4th+ person 15)",
+    "group_size": 3,
+    "includes": "7 km, about 1.5h on river, free return transport from Forest Edge Hotel",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "3 page(s) opened."
+ },
+ "kitulgala-canyoning": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.kitulgalarafting.com/canyoning",
+    "seller": "Kitulgala Rafting",
+    "price": 28,
+    "currency": "USD",
+    "per": "person (1 person 28; 2 people 25 each; 3+ 20 each)",
+    "group_size": null,
+    "includes": "canyoning, changing rooms, safety talk, equipment, helmets, life jackets, taxes",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://forestedgeadventure.com/",
+    "seller": "Forest Edge Adventure",
+    "price": 20,
+    "currency": "USD",
+    "per": "person (min 3 people; 4th+ person 15)",
+    "group_size": 3,
+    "includes": "confidence jump, stream sliding, trek, pool swim, free return transport from Forest Edge Hotel",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "knuckles-trek": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.visitknuckles.com/three-day-hike-knuckles-mountain-range",
+    "seller": "Visit Knuckles",
+    "price": 150,
+    "currency": "USD",
+    "per": "person for 4+ (1 person 220; 2 people 190 each; 3 people 170 each); 3-day camping trek",
+    "group_size": null,
+    "includes": "entrance tickets, helper fee, water, transport from Kandy, guide, meals lunch day 1 to lunch last day, campsite, taxes",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "tea": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://happytovisit.com/tea-plucking-tea-factory-tour-from-nuwara-eliya/",
+    "seller": "Happy to Visit",
+    "price": 53,
+    "currency": "USD",
+    "per": "person (from; private group)",
+    "group_size": null,
+    "includes": "pickup, tea plucking, factory visit, tastings; factory entry extra",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://girlonazebra.com/nuwara-eliya-tea-plantation/",
+    "seller": "Girl on a Zebra (blog)",
+    "price": 40,
+    "currency": "USD",
+    "per": "person (private tuk-tuk tour, 5h, two factories + two waterfalls; $ not named)",
+    "group_size": null,
+    "includes": "tastings at Damro and Blue Field; most estate tours free",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "tea-plucking": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://happytovisit.com/tea-plucking-tea-factory-tour-from-nuwara-eliya/",
+    "seller": "Happy to Visit",
+    "price": 53,
+    "currency": "USD",
+    "per": "person (from; private group)",
+    "group_size": null,
+    "includes": "pickup Nuwara Eliya, AC transport, guided tea plucking, factory visit, tastings; factory entry fee NOT included",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "gregory-lake": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Lake side visit; free or small gate fee."
+ },
+ "horton-plains": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://happytovisit.com/visit-horton-plains-scenic-train-ride-from-ella/",
+    "seller": "Happy to Visit",
+    "price": 65,
+    "currency": "USD",
+    "per": "person (from)",
+    "group_size": null,
+    "includes": "pickup/drop Ella or Bandarawela, English guide, train Ohiya-Ella; park ticket NOT included",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://hikelanka.com/horton-plains-sunrise-trek/",
+    "seller": "Hike Lanka",
+    "price": 140,
+    "currency": "USD",
+    "per": "person (two sharing, private; solo 225)",
+    "group_size": 2,
+    "includes": "guide, private transport, national park ticket",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "adams-peak": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://hikelanka.com/adams-peak-night-climb/",
+    "seller": "Hike Lanka",
+    "price": 230,
+    "currency": "USD",
+    "per": "person (two sharing, private; solo 360)",
+    "group_size": 2,
+    "includes": "guide, private transport, night in guesthouse near trailhead",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "little-adams-peak": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://hikelanka.com/ella-day-hikes/",
+    "seller": "Hike Lanka",
+    "price": 60,
+    "currency": "USD",
+    "per": "person (two sharing; all three Ella walks in one day; solo 95)",
+    "group_size": 2,
+    "includes": "guide, tuk-tuk transfers in Ella; no separate price for Little Adam's Peak",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://theabroadguide.com/trek-to-little-adams-peak-and-nine-arches-bridge-in-ella/",
+    "seller": "The Abroad Guide",
+    "price": 96,
+    "currency": "USD",
+    "per": "person (private, max 8)",
+    "group_size": 8,
+    "includes": "hotel pickup in Ella, guide, vehicle, drinks and cookies; lunch unclear",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "nine-arches": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://theabroadguide.com/trek-to-little-adams-peak-and-nine-arches-bridge-in-ella/",
+    "seller": "The Abroad Guide",
+    "price": 96,
+    "currency": "USD",
+    "per": "person (private, max 8; trek incl. Little Adam's Peak + Nine Arches)",
+    "group_size": 8,
+    "includes": "hotel pickup in Ella, guide, vehicle, drinks and cookies",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "ella-rock": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://hikelanka.com/ella-day-hikes/",
+    "seller": "Hike Lanka",
+    "price": 60,
+    "currency": "USD",
+    "per": "person (two sharing; all three Ella walks in one day incl. Ella Rock; solo 95)",
+    "group_size": 2,
+    "includes": "guide, tuk-tuk transfers in Ella",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "ravana-falls": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Roadside waterfall; free viewpoint."
+ },
+ "ella-zipline": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.srilanka-spirit.com/guides/ella-flying-ravana-zipline-review/",
+    "seller": "Sri Lanka Spirit (guide page, not operator)",
+    "price": 3500,
+    "currency": "LKR",
+    "per": "person (range 3,500-4,500, standard 550 m; mini 1,500; mega 6,000-7,000)",
+    "group_size": null,
+    "includes": "photo service usually included; transport not",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "ella-cooking": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://travelerstourguide.com/activities/ella-traditional-sri-lankan-cooking-class",
+    "seller": "Travelers Tour Guide",
+    "price": 13,
+    "currency": "USD",
+    "per": "person",
+    "group_size": null,
+    "includes": "2h class, hoppers/rice and curry/string hoppers/honey roti, meal, digital recipes",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "lipton-seat": {
+  "status": "not_found",
+  "listings": [],
+  "note": "Only guide pages (tuk-tuk about LKR 2,000-3,000 return) seen in search summary; no operator page opened."
+ },
+ "train": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Train ticket, not a tour; ticket price not checked here."
+ },
+ "yala": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://us.trip.com/things-to-do/experiences/bentota/",
+    "seller": "Trip.com listing (Yala Safari Day Trip from Bentota/Hikkaduwa)",
+    "price": 125,
+    "currency": "USD",
+    "per": "from-price, per not stated (day trip with transfer)",
+    "group_size": null,
+    "includes": "not stated",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://exclusiveyalasafari.com/yala-safari-price-cost-guide-2026-full-breakdown-for-locals-foreign-tourists/",
+    "seller": "Exclusive Yala Safari",
+    "price": 57,
+    "currency": "USD",
+    "per": "person, half-day private jeep, price assumes 6 sharing (full-day from 72). Official jeep hire LKR 21,450 half-day / 31,350 full-day per jeep (up to 6), tickets extra",
+    "group_size": 6,
+    "includes": "park permit and taxes, water, hotel pickup Tissa-Kirinda-Palatupana, lunch on full-day",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://yalawild.com/yalasafari",
+    "seller": "Yala Wild",
+    "price": 15,
+    "currency": "USD",
+    "per": "person, half-day 5h (full day 46; 50% season discount shown; max 7 per jeep)",
+    "group_size": 7,
+    "includes": "open 4x4 jeep, tracker-guide, hotel pickup; park entrance about 43 USD adult extra",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.safaribookingyala.com/safari-guides/yala-safari-jeep-rates",
+    "seller": "Safari Booking Yala",
+    "price": 25,
+    "currency": "USD",
+    "per": "jeep or person unclear (half-day 25-60; full day 50-110)",
+    "group_size": null,
+    "includes": "fuel, driver, hotel pickup, 4x4; park fee about 42-45 USD adult extra",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "4 page(s) opened. Trip.com listing pages show only from-prices with no unit; weak."
+ },
+ "udawalawe": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://us.trip.com/things-to-do/experiences/hikkaduwa/",
+    "seller": "Trip.com listing (Udawalawe Safari Tour with hotel pickup)",
+    "price": 200,
+    "currency": "USD",
+    "per": "from-price, per not stated",
+    "group_size": null,
+    "includes": "hotel pickup and transfers",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://udawild.com/services/safari-pricing/",
+    "seller": "Udawild",
+    "price": 105,
+    "currency": "USD",
+    "per": "private jeep, 4h, 1 guest (2 guests 135; 4 guests 215; 6 guests 295; jeep seats 6)",
+    "group_size": 6,
+    "includes": "4x4 jeep, driver, park entry and permits, taxes, tracker, refreshments, pickup in Udawalawe area; naturalist guide extra 16",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.udawalawa.com/udawalawe-safari-price/",
+    "seller": "Udawalawa.com",
+    "price": 55,
+    "currency": "USD",
+    "per": "person (all-inclusive half-day from 55; range 55-80; day trip from south coast 100-150)",
+    "group_size": 6,
+    "includes": "pickup, private 6-seater 4WD, park tickets, guide, tax, water",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "3 page(s) opened. Trip.com listing pages show only from-prices with no unit; weak."
+ },
+ "elephant-transit-home": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Ticketed feeding visit; not sold as a tour here."
+ },
+ "whales": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://pickyourtrail.com/blog/whale-watching-mirissa",
+    "seller": "Pickyourtrail (blog, price guide)",
+    "price": 8000,
+    "currency": "LKR",
+    "per": "person, shared boat (range 8,000-15,000; harbour ticket 7,000-8,000; private boat from 200,000 per boat)",
+    "group_size": null,
+    "includes": "shared boat; some include hotel pickup and breakfast",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://us.trip.com/things-to-do/experiences/mirissa/",
+    "seller": "Trip.com listing",
+    "price": 60,
+    "currency": "USD",
+    "per": "from-price, per not stated ('Whales and Dolphins Watching - Luxury Super Grade Cruiser, hotel pickup offered'; other listing from 80.05)",
+    "group_size": null,
+    "includes": "not stated",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://jktravelssrilanka.com/trip/mirissa-whale-watching-tour/",
+    "seller": "JK Travels Sri Lanka",
+    "price": 50,
+    "currency": "USD",
+    "per": "adult (child 3-9 30; under 3 free)",
+    "group_size": null,
+    "includes": "seat on large shared boat, breakfast on board, water, government tax; no lunch/transfers",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "3 page(s) opened. Trip.com listing pages show only from-prices with no unit; weak."
+ },
+ "snorkel": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://us.trip.com/things-to-do/experiences/mirissa/",
+    "seller": "Trip.com listing",
+    "price": 15.01,
+    "currency": "USD",
+    "per": "from-price, per not stated (Mirissa turtle snorkelling with boat ride)",
+    "group_size": null,
+    "includes": "not stated",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://us.trip.com/things-to-do/experiences/hikkaduwa/",
+    "seller": "Trip.com listing",
+    "price": 30.44,
+    "currency": "USD",
+    "per": "from-price, per not stated (Hikkaduwa 2h snorkelling)",
+    "group_size": null,
+    "includes": "not stated",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://happytovisit.com/glass-bottom-boat-tour-and-snorkeling-hikkaduwa/",
+    "seller": "Happy to Visit (Hikkaduwa)",
+    "price": 18,
+    "currency": "USD",
+    "per": "person (widget from 19)",
+    "group_size": null,
+    "includes": "snorkel equipment, instructor first hour",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "3 page(s) opened. Trip.com listing pages show only from-prices with no unit; weak."
+ },
+ "tube": {
+  "status": "not_found",
+  "listings": [],
+  "note": "No river tubing tour near Elpitiya found; only unrelated results."
+ },
+ "galle": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://us.trip.com/things-to-do/experiences/galle/",
+    "seller": "Trip.com listing",
+    "price": 35.05,
+    "currency": "USD",
+    "per": "from-price, per not stated (Galle Fort walk)",
+    "group_size": null,
+    "includes": "not stated",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.freetour.com/galle/galle-fort-guided-walking-tour",
+    "seller": "Lakpura LLC via Freetour.com",
+    "price": 45,
+    "currency": "EUR",
+    "per": "person (from)",
+    "group_size": null,
+    "includes": "Galle Fort visit, heritage guide, taxes; not hotel pickup/food/tips",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://theabroadguide.com/galle-fort-walking-tour/",
+    "seller": "The Abroad Guide",
+    "price": 15,
+    "currency": "USD",
+    "per": "person (max 10; $ not named)",
+    "group_size": 10,
+    "includes": "entrance fees, refreshments, local guide",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://powertraveller.com/galle-fort-leisure-relaxing-walk/",
+    "seller": "Power Traveller",
+    "price": 113.38,
+    "currency": "EUR",
+    "per": "person (widget from USD 120; private)",
+    "group_size": null,
+    "includes": "hotel pickup Galle/Unawatuna, guide, entrance fees, water, food tasting, taxes",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "4 page(s) opened. Trip.com listing pages show only from-prices with no unit; weak."
+ },
+ "cook": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://ouratravel.com/cooking-classes-galle-sri-lanka/",
+    "seller": "Oura Travel (page compares Traveling Spoon, byFood, airKitchen)",
+    "price": 59,
+    "currency": "USD",
+    "per": "person (Kodi and Meena via Traveling Spoon: 69 for 1 guest, 59 each for 2+, plus 4% fee)",
+    "group_size": null,
+    "includes": "market tour, class, meal",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://ouratravel.com/cooking-classes-galle-sri-lanka/",
+    "seller": "byFood via Oura Travel page (Nautilus Cooking Class Galle)",
+    "price": 37.77,
+    "currency": "EUR",
+    "per": "per not stated",
+    "group_size": null,
+    "includes": "3h class, shopping in Galle",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://us.trip.com/things-to-do/experiences/galle/",
+    "seller": "Trip.com listing (Galle Unawatuna Cooking Class)",
+    "price": 40,
+    "currency": "USD",
+    "per": "from-price, per not stated",
+    "group_size": null,
+    "includes": "not stated",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "3 page(s) opened. Trip.com listing pages show only from-prices with no unit; weak."
+ },
+ "homestay": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Accommodation, not an activity."
+ },
+ "falls": {
+  "status": "not_found",
+  "listings": [],
+  "note": "Waterfall tour page (Hikkaduwa/Elpitiya waterfall) opened but showed no price."
+ },
+ "unawatuna-jungle-beach": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Beaches; free."
+ },
+ "weligama-surf": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://us.trip.com/things-to-do/experiences/galle/",
+    "seller": "Trip.com listing (Ride a Wave Surf School Weligama)",
+    "price": 22,
+    "currency": "USD",
+    "per": "from-price, per not stated",
+    "group_size": null,
+    "includes": "not stated",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://liza.surf/en/courses/",
+    "seller": "Liza Surf School",
+    "price": 5000,
+    "currency": "LKR",
+    "per": "person, 1 hour in water",
+    "group_size": null,
+    "includes": "personal coaching, board, rash guard, photos",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.rideawavelanka.com/service-page/group-surf-lesson",
+    "seller": "Ride a Wave Lanka",
+    "price": 5000,
+    "currency": "LKR",
+    "per": "not stated, 1 hour group lesson",
+    "group_size": null,
+    "includes": "rash vest and board rental",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "3 page(s) opened. Trip.com listing pages show only from-prices with no unit; weak."
+ },
+ "hiriketiya": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Beach and cafes; free."
+ },
+ "coconut-tree-hill": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Viewpoint; free."
+ },
+ "secret-beach": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Beach; free."
+ },
+ "stilt-fishermen": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Roadside sight; photo fees are informal."
+ },
+ "koggala-kayak": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://us.trip.com/things-to-do/experiences/galle/",
+    "seller": "Trip.com listing (Hikkaduwa Guided Mangrove Kayaking)",
+    "price": 31.02,
+    "currency": "USD",
+    "per": "from-price, per not stated (Hikkaduwa, not Koggala)",
+    "group_size": null,
+    "includes": "not stated",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://lally.tours/koggala-bay-boat-tour/",
+    "seller": "Lally Tours (boat tour, not kayak)",
+    "price": 30,
+    "currency": "USD",
+    "per": "person",
+    "group_size": null,
+    "includes": "boat, cinnamon tea on Cinnamon Island, lunch, water, life jacket",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://explorekoggala.com/",
+    "seller": "Explore Koggala (boat safari, not kayak)",
+    "price": 30,
+    "currency": "USD",
+    "per": "group up to 6 (about LKR 9,971)",
+    "group_size": 6,
+    "includes": "Cinnamon Island visit, birdwatching, monkey feeding; 2h",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.jtgtravel.com/koggala-lake-boat-tour/",
+    "seller": "JTG Travel (boat tour, not kayak)",
+    "price": 75,
+    "currency": "USD",
+    "per": "unclear: FAQ says per group, booking says per person",
+    "group_size": null,
+    "includes": "private boat, hotel transfers from Galle, water, guide",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "4 page(s) opened. Trip.com listing pages show only from-prices with no unit; weak."
+ },
+ "madu-river": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://us.trip.com/things-to-do/experiences/galle/",
+    "seller": "Trip.com listing (Madu River Sunset Boat Safari with Guide)",
+    "price": 40.03,
+    "currency": "USD",
+    "per": "from-price, per not stated",
+    "group_size": null,
+    "includes": "not stated",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://maduriversafari.lk/",
+    "seller": "Madu River Safari",
+    "price": 20,
+    "currency": "USD",
+    "per": "adult, standard 90 min (private 2h 25; birdwatching 35); min 2 full-fare guests, boat private",
+    "group_size": null,
+    "includes": "mangrove channels, cinnamon island demo",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://jaliyaboatsafari.lk/madu-river-boat-safari-price-in-sri-lanka/",
+    "seller": "Jaliya Boat Safari",
+    "price": 6199,
+    "currency": "LKR",
+    "per": "international adult, Quick Safari (Classic 7,899; Sunrise 9,499; about 18 USD)",
+    "group_size": null,
+    "includes": "boat safari, bottled water, briefing; stops like fish spa extra",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "3 page(s) opened. Trip.com listing pages show only from-prices with no unit; weak."
+ },
+ "kosgoda-turtles": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://ceylonempiretravels.com/kosgoda-sea-turtle-conservation-project/",
+    "seller": "Ceylon Empire Travels (blog page)",
+    "price": 1000,
+    "currency": "LKR",
+    "per": "entry ticket for foreign nationals (locals 500; per person not confirmed; turtle release +1,500)",
+    "group_size": null,
+    "includes": "entry ticket",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "rekawa-turtle-watch": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.rokmitours.com/booking/turtle-watching-sri-lanka/",
+    "seller": "Rokmi Tours",
+    "price": 10,
+    "currency": "USD",
+    "per": "person (up to 15; $ not named)",
+    "group_size": 15,
+    "includes": "Rekawa beach entrance, red torches, refreshments and water, conservation guide",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.slride.com/activities/rekawa-turtle-watch",
+    "seller": "SL Ride",
+    "price": 10,
+    "currency": "USD",
+    "per": "from-price, per not stated, 3h",
+    "group_size": null,
+    "includes": "not listed",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "bentota-watersports": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://us.trip.com/things-to-do/experiences/bentota/",
+    "seller": "Trip.com listing (Jet Ski Bentota)",
+    "price": 43.48,
+    "currency": "USD",
+    "per": "from-price, per not stated (15-min jet ski river 60.09)",
+    "group_size": null,
+    "includes": "not stated",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Trip.com listing pages show only from-prices with no unit; weak. Fewer than 2 sources found."
+ },
+ "lunuganga": {
+  "status": "not_found",
+  "listings": [],
+  "note": "No price page found."
+ },
+ "hikkaduwa-snorkel": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://us.trip.com/things-to-do/experiences/hikkaduwa/",
+    "seller": "Trip.com listing",
+    "price": 30.44,
+    "currency": "USD",
+    "per": "from-price, per not stated (2h snorkelling Hikkaduwa)",
+    "group_size": null,
+    "includes": "not stated",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://happytovisit.com/glass-bottom-boat-tour-and-snorkeling-hikkaduwa/",
+    "seller": "Happy to Visit",
+    "price": 18,
+    "currency": "USD",
+    "per": "person (widget from 19; private small group)",
+    "group_size": null,
+    "includes": "snorkel equipment, instructor for first hour; food/transport not; glass-bottom boat unclear",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.pelago.com/en/activity/pfhl9dko3-glass-bottom-boat-tour-and-snorkeling-hikkaduwa--bentota/",
+    "seller": "Pelago",
+    "price": 102,
+    "currency": "USD",
+    "per": "from-price, per not stated (glass boat 1h + snorkelling 2h; snorkelling-only 19.78)",
+    "group_size": null,
+    "includes": "instructor 1h, equipment 2h; no food/transport",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "3 page(s) opened. Trip.com listing pages show only from-prices with no unit; weak."
+ },
+ "south-diving": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://us.trip.com/things-to-do/experiences/hikkaduwa/",
+    "seller": "Trip.com listing (Scuba Diving in Hikkaduwa, 3h)",
+    "price": 86.96,
+    "currency": "USD",
+    "per": "from-price, per not stated",
+    "group_size": null,
+    "includes": "not stated",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://us.trip.com/things-to-do/experiences/unawatuna/",
+    "seller": "Trip.com listing (Unawatuna Discover Scuba Diving for Beginners)",
+    "price": 70.03,
+    "currency": "USD",
+    "per": "from-price, per not stated",
+    "group_size": null,
+    "includes": "not stated",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://happytovisit.com/discover-4-great-scuba-diving-experiences-in-galle/",
+    "seller": "Happy to Visit (listing page of 4 dives)",
+    "price": 63.4,
+    "currency": "USD",
+    "per": "person (Discover Scuba Unawatuna; others 65, 70, Mirissa 75)",
+    "group_size": null,
+    "includes": "equipment and supervision",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "3 page(s) opened. Trip.com listing pages show only from-prices with no unit; weak."
+ },
+ "sinharaja": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://us.trip.com/things-to-do/experiences/bentota/",
+    "seller": "Trip.com listing (Sinharaja Rain Forest Tour with Transport)",
+    "price": 98,
+    "currency": "USD",
+    "per": "from-price, per not stated",
+    "group_size": null,
+    "includes": "transport",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://happytovisit.com/sinharaja-rain-forest-guided-day-tour/",
+    "seller": "Happy to Visit",
+    "price": 29.9,
+    "currency": "USD",
+    "per": "person (widget from 30; $ not named)",
+    "group_size": null,
+    "includes": "fees and taxes, snacks, rice and curry lunch, water; hotel pickup not in standard",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened. Trip.com listing pages show only from-prices with no unit; weak."
+ },
+ "bundala": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.ceylonexpeditions.com/bundala-national-park-safari",
+    "seller": "Ceylon Expeditions",
+    "price": 40,
+    "currency": "USD",
+    "per": "jeep (appears per jeep; half-day 40-45, full-day 85-90; May 2022 rates)",
+    "group_size": null,
+    "includes": "jeep, free Wildlife Dept tracker, water/snacks/soft drinks; park ticket LKR 7,500 per foreign adult extra",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.yalawild.com/safari-packages/bundala-safari/",
+    "seller": "Yala Wild (page shows Yala safari rates)",
+    "price": 15,
+    "currency": "USD",
+    "per": "person, half-day (7h 21; full day 46; max 7 per jeep); page content is Yala, not Bundala - low confidence",
+    "group_size": 7,
+    "includes": "AC transfer, open jeep, driver-guide, tracker; park ticket extra",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "kataragama": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Temple puja; free."
+ },
+ "unawatuna-nights": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Beach nights; not sold as activity."
+ },
+ "thalpe-yoga": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://us.trip.com/things-to-do/experiences/unawatuna/",
+    "seller": "Trip.com listing (Thalpe Premium Yoga, Massage, Herbal Drink)",
+    "price": 98.05,
+    "currency": "USD",
+    "per": "from-price, per not stated",
+    "group_size": null,
+    "includes": "yoga, massage, herbal drink",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Trip.com listing pages show only from-prices with no unit; weak. Fewer than 2 sources found."
+ },
+ "pigeon-island-snorkel": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://pigeonislandtours.com/pigeonislandbooking/",
+    "seller": "Pigeon Island Tours",
+    "price": 48,
+    "currency": "EUR",
+    "per": "adult, shared boat (private boat per boat: 1 person 85, 2 persons 115, up to 7 persons 340)",
+    "group_size": 7,
+    "includes": "park ticket, permits, boat, return boat transfer, mask/snorkel/fins, life jacket, water, about 3h on reef; guide/lifeguard LKR 1,000 extra",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://nilaveliislands.com/pigeon-island-snorkeling-tour/",
+    "seller": "Nilaveli Islands",
+    "price": 19500,
+    "currency": "LKR",
+    "per": "person, shared boat (5-7 group 18,500; private boat 23,500 per person for 2)",
+    "group_size": null,
+    "includes": "park entry, boat, snorkel gear, guided support",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "trinco-whales": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://minneriyasafari.com/product/whale-watching-trincomalee/",
+    "seller": "Minneriya Safari",
+    "price": 40,
+    "currency": "USD",
+    "per": "person, shared boat (private 110 per person; 6-10 per shared boat; child 6-11 half)",
+    "group_size": 10,
+    "includes": "seat, life jackets, tuk-tuk pickup Trincomalee city hotels; Nilaveli/Uppuveli pickup 10 USD per booking",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://travel-buddies.com/trincomalee-whales-dolphin-watching-tours/",
+    "seller": "Travel Buddies",
+    "price": 85.04,
+    "currency": "EUR",
+    "per": "person (booking box shows from USD 95)",
+    "group_size": null,
+    "includes": "boat fees, life jackets, pickup within 5km, food and drinks selection",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "koneswaram-temple": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Temple you walk into; free or donation."
+ },
+ "kanniya-hot-springs": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Small gate fee site; not a tour."
+ },
+ "nilaveli-marble-beach": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Beaches; free."
+ },
+ "pasikudah-water-sports": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://lsrtravel.com/diving-watersports/water-sports",
+    "seller": "LSR Travel",
+    "price": 30,
+    "currency": "USD",
+    "per": "jet ski 15 min low speed (50 high speed; per not stated); banana boat 10 per person min 5; May-Oct rates",
+    "group_size": null,
+    "includes": "not stated",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "batticaloa-lagoon": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.riviera-online.com/attractions/singing-fish/",
+    "seller": "Riviera Resort Batticaloa",
+    "price": 6000,
+    "currency": "LKR",
+    "per": "person (min 2; family package 14,000; boat holds max 8)",
+    "group_size": 8,
+    "includes": "life vest; inclusions not listed",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "arugam-bay-surf": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://arugambaysurfcenter.com/surf-lessons-2/",
+    "seller": "Arugam Bay Surf Center",
+    "price": 35,
+    "currency": "USD",
+    "per": "person, 90 min beginner (intermediate 40; guiding 50)",
+    "group_size": null,
+    "includes": "ISA coach, transport from accommodation, board, leash, wax, rash guard",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "kumana-safari": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.arugambayagenda.com/wildlifetours/kumana-safari-half-day/",
+    "seller": "Arugam Bay Agenda",
+    "price": 62.4,
+    "currency": "USD",
+    "per": "person (private, 6h; $ not named)",
+    "group_size": null,
+    "includes": "pickup around Arugam Bay, private vehicle, all entry tickets and taxes, binoculars, guide, drinks",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "lahugala-elephants": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Park visit; no separate tour price found."
+ },
+ "elephant-rock-muhudu": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.travelersuniverse.com/arugam-bay-elephant-rock-sunrise-or-sunset-tour-with-meals/",
+    "seller": "Travelers Universe",
+    "price": 85,
+    "currency": "USD",
+    "per": "person (from; $ not named)",
+    "group_size": null,
+    "includes": "hotel pickup within ~10 miles, transport to Elephant Rock, breakfast or BBQ dinner, two beers, beach time",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "gal-oya-boat-safari": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.arugambayagenda.com/wildlifetours/gal-oya-national-park-safari/",
+    "seller": "Arugam Bay Agenda",
+    "price": 55.8,
+    "currency": "USD",
+    "per": "person (2.5h boat; $ not named)",
+    "group_size": null,
+    "includes": "boat, park entry and taxes, life jackets, licensed guide, refreshments; pickup only Gal Oya area",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.cctsrilanka.com/product/gal-oya-national-park-swimming-elephants-boat-safari/",
+    "seller": "CCT Sri Lanka",
+    "price": 40,
+    "currency": "USD",
+    "per": "from-price, per not stated",
+    "group_size": null,
+    "includes": "boat safari, entrance tickets, taxes; transport extra",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "jaffna-city-temples": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://happytovisit.com/jaffna-city-tour/",
+    "seller": "Happy to Visit",
+    "price": 94,
+    "currency": "USD",
+    "per": "person (from; up to 6)",
+    "group_size": 6,
+    "includes": "English guide, bottled water; site admission and food not included",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "delft-nainativu-islands": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://veronikasadventure.com/delft-and-nagadeepa-islands-private-day-trip-from-jaffna/",
+    "seller": "Veronika's Adventure",
+    "price": 200,
+    "currency": "USD",
+    "per": "person for 1 person (2-4 people 150 each; 5+ 120 each; widget says from 100)",
+    "group_size": null,
+    "includes": "private AC vehicle and driver-guide, fuel, boat fees, taxes, water, hotel pickup; meals not",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "jaffna-food": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://veronikasadventure.com/jaffna-city-tour/",
+    "seller": "Veronika's Adventure (Jaffna city tour with food, not a market walk)",
+    "price": 94,
+    "currency": "USD",
+    "per": "person (from; max 6)",
+    "group_size": 6,
+    "includes": "food and drinks along the way; no market visit stated",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://lanterntrails.travel/culinary-heritage-in-jaffna/",
+    "seller": "Lantern Trails (Jaffna culinary heritage, not a market walk)",
+    "price": 40,
+    "currency": "USD",
+    "per": "person (2-6 pax 40; 7-12 35; 13+ 30; kids 25)",
+    "group_size": null,
+    "includes": "sesame oil demo, pottery session, Jaffna lunch, water",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.peek.com/jaffna-northern-province-sri-lanka/r0n7789/jaffna-suburbs-local-cuisine-tour-experience-and-learn-traditional-cooking-techniques/a0dp7xr7",
+    "seller": "Peek (Jaffna suburbs cuisine and cooking)",
+    "price": 46,
+    "currency": "USD",
+    "per": "from-price, likely per adult (not confirmed; up to 8)",
+    "group_size": 8,
+    "includes": "guide, home-cooked meal, one cooking session; no hotel pickup",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "3 page(s) opened."
+ },
+ "mannar-baobab-adams-bridge": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.cctsrilanka.com/product/visit-mannar-and-talaimannar/",
+    "seller": "CCT Sri Lanka",
+    "price": 89,
+    "currency": "USD",
+    "per": "from-price, per not stated (adults selector; vehicle upgrades extra)",
+    "group_size": null,
+    "includes": "transport, expert guide, government taxes",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "vankalai-flamingos": {
+  "status": "not_found",
+  "listings": [],
+  "note": "No operator price page found."
+ },
+ "colombo-tuk-tuk-tour": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://tuktuktourssrilanka.com/",
+    "seller": "Tuk Tuk Tours Sri Lanka",
+    "price": 33,
+    "currency": "USD",
+    "per": "person (Essentials, private)",
+    "group_size": null,
+    "includes": "coconut water, hotel pickup; all-inclusive version 44 USD includes entry fees and street food (per not stated)",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://discovercolombo.com/tuk-tuk-city-tour-colombo-sl/",
+    "seller": "Discover Colombo",
+    "price": 24.99,
+    "currency": "USD",
+    "per": "person (from; private)",
+    "group_size": null,
+    "includes": "private tuk-tuk, driver, pickup, Gangaramaya entry; other site tickets not included",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "colombo-street-food-tour": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://colombonow.com/colombo-all-inclusive-street-food-tour/",
+    "seller": "Colombo Now",
+    "price": 50,
+    "currency": "USD",
+    "per": "person (from; 3.5h)",
+    "group_size": null,
+    "includes": "food samples (hoppers, samosas, falooda...), drinks, English guide, taxes/fees; tips not included",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "colombo-cooking-class": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://discovercolombo.com/market-tour-and-hands-on-cooking-class-colombo/",
+    "seller": "Discover Colombo",
+    "price": 80,
+    "currency": "USD",
+    "per": "person (from; up to 8)",
+    "group_size": 8,
+    "includes": "guide, 5-course meal, water, welcome drink, recipes, certificate, market tour, taxes; airport pickup 38 USD extra",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://discovercolombo.com/colombo-cooking-experiance-with-explore-market/",
+    "seller": "Discover Colombo",
+    "price": 35,
+    "currency": "USD",
+    "per": "person (from)",
+    "group_size": null,
+    "includes": "hotel pickup in Colombo, market visit, hands-on cooking, meal with beer or juice, dessert, recipe book; pickup over 8 km extra",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "gangaramaya-temple": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Temple with small entry fee; not a tour."
+ },
+ "colombo-national-museum": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Museum entry ticket; not a tour."
+ },
+ "lotus-tower": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Observation deck ticket; not a tour."
+ },
+ "negombo-lagoon-catamaran": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://happytovisit.com/negombo-city-highlights-with-traditional-catamaran-ride/",
+    "seller": "Happy to Visit",
+    "price": 104,
+    "currency": "USD",
+    "per": "person (widget from 101; private group, 6-8h)",
+    "group_size": null,
+    "includes": "tuk-tuk pickup Colombo/Negombo, entry tickets, guide, seafood lunch, water, one beer, snacks, king coconut",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "1 page(s) opened. Fewer than 2 sources found."
+ },
+ "wilpattu-leopard-safari": {
+  "status": "not_found",
+  "listings": [],
+  "note": "Pelago page showed a placeholder \"From USD 0\"; park ticket LKR 11,500 adult. No usable tour price opened."
+ },
+ "kalpitiya-dolphins": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://kalpitiyadiving.com/tours/dolphin-watching/",
+    "seller": "Kalpitiya Diving Center",
+    "price": 90,
+    "currency": "USD",
+    "per": "boat (max 6 persons); wildlife ticket 10 USD per foreign person (unclear if included)",
+    "group_size": 6,
+    "includes": "buffet lunch, photos/videos, water or soft drink, boat ride, life jackets",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.kitesurfinglanka.com/activities-excursions/dolphins-whales/",
+    "seller": "Kitesurfing Lanka",
+    "price": 80,
+    "currency": "EUR",
+    "per": "private boat tour from (per boat likely; not stated)",
+    "group_size": null,
+    "includes": "inclusions not listed; Marine Sanctuary ticket not included",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.dunetowers.com/activities/kalpitiya-dolphin-watching/",
+    "seller": "Dune Towers",
+    "price": 120,
+    "currency": "USD",
+    "per": "base price for 2 foreign adults (wildlife ticket 8.80 per passenger)",
+    "group_size": 2,
+    "includes": "boat with boatman and guide, water, wildlife ticket",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.visitkalpitiya.com/dolphin-watching.html",
+    "seller": "Visit Kalpitiya",
+    "price": 26000,
+    "currency": "LKR",
+    "per": "boat (private, up to 6; 7-10 people 32,000; shared boat 7,500 per person)",
+    "group_size": 6,
+    "includes": "boat operator, crew, life jackets; wildlife ticket 10 USD adult extra",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "4 page(s) opened."
+ },
+ "kalpitiya-kitesurfing": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://www.valampuriresort.com/kitesurfing-lessons/",
+    "seller": "Valampuri Resort kite school",
+    "price": 50,
+    "currency": "EUR",
+    "per": "hour, private (semi-private 35 per person per hour; 9h IKO course 390)",
+    "group_size": null,
+    "includes": "instructor, equipment, radio helmet, insurance",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://kitesurfing.lk/cost-of-kitesurfing-in-kalpitiya/",
+    "seller": "kitesurfing.lk (indicative ranges)",
+    "price": 40,
+    "currency": "USD",
+    "per": "person per 3h group session (range 40-90; private 55-90; 3-day beginner course 250-450); $ not named",
+    "group_size": null,
+    "includes": "not specified; course 'with equipment included'",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "anawilundawa-birdwatching": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Sanctuary with entry fee; not a tour here."
+ },
+ "coast-train-colombo-galle": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Train ticket, not a tour."
+ },
+ "ratnapura-gem-mining": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://sapphiretrails.lk/",
+    "seller": "Sapphire Trails",
+    "price": 140,
+    "currency": "USD",
+    "per": "person, 4h (8h package 215); $ not named",
+    "group_size": null,
+    "includes": "private AC transport, licensed gemologist, pit descent, entry permits",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://bestsritaxis.com/ratnapura-gem-mine-and-museum/",
+    "seller": "Best Sri Lanka Taxi",
+    "price": 60,
+    "currency": "USD",
+    "per": "person (estimated 60-80; $ not named)",
+    "group_size": null,
+    "includes": "hotel pickup Colombo/Ratnapura, AC vehicle, guide, entrance fees, demo, water, taxes; no lunch",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "yoga-class-lanka": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://basecamp.lk/",
+    "seller": "Basecamp Weligama",
+    "price": 3000,
+    "currency": "LKR",
+    "per": "class, drop-in (pass 2,500 per class)",
+    "group_size": null,
+    "includes": "yoga class; breakfast 2,500 extra",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://www.lotussurfandwellness.com/yoga-2",
+    "seller": "Lotus Surf & Wellness, Ahangama",
+    "price": 3500,
+    "currency": "LKR",
+    "per": "person per class (or 12 USD), 75 min",
+    "group_size": null,
+    "includes": "morning class 8:30",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ },
+ "vesak-lantern-festival": {
+  "status": "not_sold",
+  "listings": [],
+  "note": "Free public festival."
+ },
+ "cycling-colombo-countryside": {
+  "status": "checked",
+  "listings": [
+   {
+    "url": "https://travel-buddies.com/colombo-rural-bike-adventure/",
+    "seller": "Travel Buddies",
+    "price": 120,
+    "currency": "USD",
+    "per": "person (from; $ not named)",
+    "group_size": null,
+    "includes": "tuk-tuk pickup, mountain bikes, helmets, guide, first aid, backup vehicle, water, taxes",
+    "seen": "2026-12-05"
+   },
+   {
+    "url": "https://theabroadguide.com/colombo-private-guided-night-cycling-tour/",
+    "seller": "The Abroad Guide (night cycling, not countryside)",
+    "price": 87,
+    "currency": "USD",
+    "per": "person (starting; $ not named)",
+    "group_size": null,
+    "includes": "guide, bikes, helmets, safety gear, backup vehicle, taxes",
+    "seen": "2026-12-05"
+   }
+  ],
+  "note": "2 page(s) opened."
+ }
+}

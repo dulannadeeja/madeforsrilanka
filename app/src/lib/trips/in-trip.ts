@@ -16,7 +16,7 @@ const span = (label: string): [number, number] | null => {
  * Words made here (the extra beach nights, the airport day) come from messages ("InTrip"); day titles and places come from the content.
  */
 export function bookedDays(t: TripDetail, plan: Plan, say: SayInTrip): TripDayLine[] {
-  const v = derive(t, plan), name = (id: string) => t.places[id]?.name ?? id, exp = (id: string) => t.experiences[id]?.name ?? id;
+  const v = derive(t, plan), name = (id: string) => t.places[id]?.name ?? id, exp = (id: string) => t.experiences[id]?.name ?? say("activity"); // hidden things keep their name; never a raw id
   const L: TripDayLine[] = [];
   for (const r of v.rows) {
     const s = span(r.dayLabel);
