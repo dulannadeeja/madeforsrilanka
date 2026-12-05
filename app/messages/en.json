@@ -2018,7 +2018,8 @@
     "seaNights": "{n, plural, one {# extra night} other {# extra nights}} by the sea",
     "airport": "The airport",
     "flyOn": "Short drive to the airport for your onward flight",
-    "flyHome": "Drive to the airport for your flight"
+    "flyHome": "Drive to the airport for your flight",
+    "activity": "An activity"
   },
   "Mail": {
     "foot": "MadeForSriLanka · private Sri Lanka trips with your own driver-guide",

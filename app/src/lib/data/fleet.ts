@@ -39,7 +39,7 @@ export const getHireData = cache(async (): Promise<HireData> => {
     const s = new Set<string>(P[id]?.thingsToDo ?? []);
     places.filter((p) => p.parentId === id).forEach((p) => p.thingsToDo.forEach((x) => s.add(x)));
     exps.filter((x) => P[id] && x.placeLabel.includes(P[id].name)).forEach((x) => s.add(x.id));
-    return exps.map((x) => x.id).filter((x) => s.has(x) && catalog.experiences[x]);
+    return exps.filter((x) => x.status === "live").map((x) => x.id).filter((x) => s.has(x) && catalog.experiences[x]); // hidden things are not offered
   };
   const stops = [...ids].filter((id) => P[id]?.lat != null).map((id) => ({ id, name: P[id].name, near: near(id) }))
     .sort((a, b) => (a.id === "airport" ? -1 : b.id === "airport" ? 1 : a.name.localeCompare(b.name)));

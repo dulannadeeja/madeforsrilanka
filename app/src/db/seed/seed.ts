@@ -23,10 +23,20 @@ const MOST_LOVED = ["the-classic", "full-island", "deep-dive", "family-island", 
 
 export async function seed(db: Db) {
   await db.transaction(async (tx) => {
-    for (const table of [t.tripDays, t.tripRoutes, t.tripGroups, t.trips, t.experienceOptions, t.experiences, t.hotels,
-      t.roadLegs, t.places, t.areas, t.seasonTypes, t.monthNotes, t.priceSettings, t.vehicles, t.driverGuides]) {
+    // Trip days and places go before things to do: the database stops a thing from being deleted while they use it (migration 0014).
+    for (const table of [t.tripDays, t.tripRoutes, t.tripGroups, t.trips, t.places, t.experienceOptions, t.experiences, t.hotels,
+      t.roadLegs, t.areas, t.seasonTypes, t.monthNotes, t.priceSettings, t.vehicles, t.driverGuides]) {
       await tx.delete(table);
     }
+
+    // Things to do first: trip days and places may only point to things that exist (migration 0014).
+    await tx.insert(t.experiences).values(D.EXP.map((x: any, i: number) => ({ position: i,
+      id: x.id, name: x.n, placeLabel: x.pl, region: x.rg, timeText: x.t, fromPriceUsd: x.p, bestMonths: x.mo,
+      effort: x.e, goodWithKids: !!x.k, goodForOlder: !!x.o, months: XSEA[x.id] ?? null, offNote: XWHY[x.id] ?? null, lat: XLL[x.id]?.[0] ?? null, lng: XLL[x.id]?.[1] ?? null, feelings: x.f ?? [], image: x.img, isDayTrip: !!x.day,
+      easierChoice: D.TALT[x.id] ?? null, details: D.EXD[x.id] ?? null,
+      ...(() => { const k = (TICKETS as Record<string, unknown>)[x.id]; return Array.isArray(k) ? { ticketAdultUsd: k[0], ticketChildUsd: k[1], ticketGroupUsd: k[2], ticketLocked: TICKETS._locked.includes(x.id) } : {}; })(),
+      placeId: Object.entries<any>(D.PLC).find(([, p]) => p.p && p.x?.length === 1 && p.x[0] === x.id)?.[0] ?? null,
+    })));
 
     // Places: place pages (PLC), route stops (PNAME + PLL) and towns for the own-hotel check (OWNTOWN)
     const coords = (id: string): [number, number] | null => D.PLL[id] ?? D.PLLX[id] ?? null;
@@ -62,14 +72,6 @@ export async function seed(db: Db) {
     for (const [a, b, usd] of D.HTOLL as [string, string, number][]) leg(a, b).tollUsd = usd;
     await tx.insert(t.roadLegs).values([...legs.values()]);
 
-    // Things to do
-    await tx.insert(t.experiences).values(D.EXP.map((x: any, i: number) => ({ position: i,
-      id: x.id, name: x.n, placeLabel: x.pl, region: x.rg, timeText: x.t, fromPriceUsd: x.p, bestMonths: x.mo,
-      effort: x.e, goodWithKids: !!x.k, goodForOlder: !!x.o, months: XSEA[x.id] ?? null, offNote: XWHY[x.id] ?? null, lat: XLL[x.id]?.[0] ?? null, lng: XLL[x.id]?.[1] ?? null, feelings: x.f ?? [], image: x.img, isDayTrip: !!x.day,
-      easierChoice: D.TALT[x.id] ?? null, details: D.EXD[x.id] ?? null,
-      ...(() => { const k = (TICKETS as Record<string, unknown>)[x.id]; return Array.isArray(k) ? { ticketAdultUsd: k[0], ticketChildUsd: k[1], ticketGroupUsd: k[2], ticketLocked: TICKETS._locked.includes(x.id) } : {}; })(),
-      placeId: Object.entries<any>(D.PLC).find(([, p]) => p.p && p.x?.length === 1 && p.x[0] === x.id)?.[0] ?? null,
-    })));
     await tx.insert(t.areas).values(D.AREAS.map((a: any, i: number) => ({ slug: a.slug, name: a.n, position: i, regions: a.regs, image: a.img, line: a.line, tip: a.tip })));
     const opts: (typeof t.experienceOptions.$inferInsert)[] = [];
     for (const [id, list] of Object.entries<any>(D.XOPT)) (list as any[]).forEach((o, i) =>
