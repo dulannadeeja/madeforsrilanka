@@ -15,13 +15,17 @@ export const readWish = () => { try { return localStorage.getItem(GUIDE_WISH_KEY
 export const input = "min-h-[48px] w-full rounded-[14px] bg-tint px-4 outline-none focus:shadow-[inset_0_0_0_2px_var(--color-ink)] aria-[invalid=true]:shadow-[inset_0_0_0_2px_#C2410C]";
 
 /** The booking form: date, name, WhatsApp, email, how to pay, and the booking rules. The price is worked out again on the server. */
-export function BookForm({ q, dateLabel, minDate, date, dueNow, payInFull, rules, card }: { q: string; dateLabel: string; minDate: string; date: string | null; dueNow: number; payInFull: boolean; rules: string[]; card: boolean }) {
+export function BookForm({ q, holdCode, total, dateLabel, minDate, date, dueNow: shown, payInFull, rules, card }: { q: string; holdCode: string | null; total: number; dateLabel: string; minDate: string; date: string | null; dueNow: number; payInFull: boolean; rules: string[]; card: boolean }) {
   const [state, act, busy] = useActionState<FormState, FormData>(createBooking, null), t = useTranslations("Book");
   const wish = useSyncExternalStore(noSub, readWish, () => "");
   const bad = (f: string) => (state?.field === f ? true : undefined);
+  // The price the guest has seen; after "The price changed …" it is the new one, so pressing Book again books at it.
+  const seen = state?.price?.total ?? total, dueNow = state?.price?.dueNow ?? shown;
   return (
     <form onSubmit={keep(act)} className="grid gap-4" noValidate>
       <input type="hidden" name="q" value={q} />
+      <input type="hidden" name="seen" value={seen} />
+      {holdCode && <input type="hidden" name="quote" value={holdCode} />}
       <input type="hidden" name="wish" value={wish} />
       <label className="grid gap-1"><b className="font-semibold">{dateLabel}</b>
         <input type="date" name="date" required min={minDate} defaultValue={date ?? ""} aria-invalid={bad("date")} className={input} /></label>

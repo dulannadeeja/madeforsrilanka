@@ -5,6 +5,7 @@ import { migrate } from "drizzle-orm/pglite/migrator";
 import { eq } from "drizzle-orm";
 import * as t from "./schema";
 import { seed } from "./seed/seed";
+import { COST_SETTINGS, VEHICLE_COSTS } from "./price-keys";
 
 const db = drizzle(new PGlite(), { schema: t });
 
@@ -48,11 +49,16 @@ describe("database + sample data", () => {
     expect((await db.select().from(t.experiences)).length).toBe(18);
     const ps = await db.select().from(t.priceSettings);
     expect(ps.find((p) => p.key === "driver.stay_per_night")!.valueUsd).toBe(25);
-    expect(ps.every((p) => !p.isSample)).toBe(true);
+    const cost = new Set(COST_SETTINGS.map((c) => c.key)); // cost model numbers are samples until the owner sends real ones (decisions.md 2026-12-04)
+    expect(ps.filter((p) => !cost.has(p.key)).every((p) => !p.isSample)).toBe(true);
+    expect(ps.filter((p) => cost.has(p.key)).map((p) => p.key).sort()).toEqual([...cost].sort());
+    expect(ps.filter((p) => cost.has(p.key)).every((p) => p.isSample)).toBe(true);
+    expect(ps.find((p) => p.key === "pricing.cost_model")!.valueUsd).toBe(0); // off until then
     expect(h.every((x) => x.isSample)).toBe(true);
     const v = await db.select().from(t.vehicles);
     expect(v.map((x) => x.id).sort()).toEqual(["car", "large", "van", "x4"]);
     expect(v.every((x) => !x.isSample)).toBe(true);
+    expect(Object.fromEntries(v.map((x) => [x.id, { dayUsd: x.costDayUsd, perKmUsd: x.costPerKmUsd }]))).toEqual(VEHICLE_COSTS);
     expect(v.every((x) => !/prius|kdh|ranger|raptor/i.test(x.name))).toBe(true); // never name car models
   });
 

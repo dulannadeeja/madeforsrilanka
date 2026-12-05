@@ -5,6 +5,7 @@ import * as t from "@/db/schema";
 import { getDb } from "./db";
 import { getCatalog, type TripSummary } from "./catalog";
 import { dayPlaces, leg, type Leg, type LatLng } from "@/lib/trips/days";
+import { costModelOn, optionSelling } from "@/lib/pricing";
 
 export type ExpOption = { name: string; detail: string | null; priceFor2Usd: number; extraPersonUsd: number };
 export type ExpDetails = { hl?: string[]; inc?: string[]; exc?: string[]; st?: [string, string][]; br?: string; ac?: string; age?: string; tip?: string; pk?: string; sh?: string[] };
@@ -29,11 +30,13 @@ export const getThings = cache(async () => {
   // An activity's place page: the place that lists it as its only thing to do (as in the mockup).
   const placeOf: Record<string, string> = {};
   for (const p of places) if (p.isPage && p.thingsToDo.length === 1) placeOf[p.thingsToDo[0]] = p.id;
+  const costOn = costModelOn(catalog.settings);
+  const optsOf = (id: string) => opts.filter((o) => o.experienceId === id).map((o) => optionSelling(o, catalog.settings)); // cost + margin when the cost model is on
   const things: Thing[] = exps.map((x) => ({
-    id: x.id, name: x.name, placeLabel: x.placeLabel, region: x.region, timeText: x.timeText, fromPriceUsd: x.fromPriceUsd ?? 0, bestMonths: x.bestMonths,
+    id: x.id, name: x.name, placeLabel: x.placeLabel, region: x.region, timeText: x.timeText, fromPriceUsd: costOn && optsOf(x.id).length ? Math.min(...optsOf(x.id).map((o) => o.priceFor2Usd)) : x.fromPriceUsd ?? 0, bestMonths: x.bestMonths,
     effort: x.effort, kids: x.goodWithKids, older: x.goodForOlder, feelings: x.feelings, image: x.image, isDayTrip: x.isDayTrip, lat: x.lat, lng: x.lng, months: x.months, offNote: x.offNote,
     placePage: placeOf[x.id] ?? null,
-    options: opts.filter((o) => o.experienceId === x.id).map((o) => ({ name: o.name, detail: o.detail, priceFor2Usd: o.priceFor2Usd, extraPersonUsd: o.extraPersonUsd })),
+    options: optsOf(x.id).map((o) => ({ name: o.name, detail: o.detail, priceFor2Usd: o.priceFor2Usd, extraPersonUsd: o.extraPersonUsd })),
   }));
   const details: Record<string, ExpDetails> = Object.fromEntries(exps.map((x) => [x.id, (x.details ?? {}) as ExpDetails]));
   const inArea = (a: Area) => things.filter((x) => x.region && a.regions.includes(x.region));

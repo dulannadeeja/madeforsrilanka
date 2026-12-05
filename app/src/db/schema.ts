@@ -78,6 +78,10 @@ export const experiences = pgTable("experiences", {
   ticketChildUsd: integer("ticket_child_usd"), // ages 6–11
   ticketGroupUsd: integer("ticket_group_usd"), // jeep, boat or site guide, once per group
   ticketIsSample: boolean("ticket_is_sample").notNull().default(true),
+  // Road km from the stop's hotel to it and back (Google Maps, looked up again within 30 days; decisions.md 2026-12-04).
+  // null = not looked up yet: estimated from the map points.
+  kmFromStay: integer("km_from_stay"),
+  kmCheckedAt: timestamp("km_checked_at", { withTimezone: true }),
   ticketLocked: boolean("ticket_locked").notNull().default(false), // the stop exists only for it (parks, rocks): no Remove button (Dulan, 2026-12-04)
   isSample: boolean("is_sample").notNull().default(true),
 });
@@ -102,6 +106,9 @@ export const experienceOptions = pgTable("experience_options", {
   detail: text("detail"),
   priceFor2Usd: integer("price_for_2_usd").notNull(),
   extraPersonUsd: integer("extra_person_usd").notNull(),
+  // Our cost (cost + margin; null = not known yet, the price above is used)
+  costFor2Usd: integer("cost_for_2_usd"),
+  costExtraPersonUsd: integer("cost_extra_person_usd"),
   isSample: boolean("is_sample").notNull().default(true),
 });
 
@@ -212,6 +219,9 @@ export const vehicles = pgTable("vehicles", {
   image: text("image"),
   dayRateUsd: integer("day_rate_usd"),
   extraKmUsd: doublePrecision("extra_km_usd"),
+  // Our cost (cost + margin, decisions.md 2026-12-04; sample until the owner's numbers): per day and per km (fuel and wear).
+  costDayUsd: doublePrecision("cost_day_usd"),
+  costPerKmUsd: doublePrecision("cost_per_km_usd"),
   line: text("line"),
   onRequest: boolean("on_request").notNull().default(false),
   isSample: boolean("is_sample").notNull().default(true),
@@ -258,6 +268,9 @@ export const bookings = pgTable("bookings", {
   priceLines: jsonb("price_lines").notNull(), // the lines shown at booking, as agreed
   totalUsd: integer("total_usd").notNull(),
   dueNowUsd: integer("due_now_usd").notNull(),
+  // What it costs us at booking time (step 7.7): profit = total − cost. Null when not known (the cost model is off: costs are samples).
+  costUsd: integer("cost_usd"),
+  costLines: jsonb("cost_lines"), // [{ label, cost }], one per price line
   ownHotels: boolean("own_hotels").notNull().default(false),
   driverGuideWish: text("driver_guide_wish"),
   termsVersion: text("terms_version"),
@@ -301,6 +314,25 @@ export const planRequests = pgTable("plan_requests", {
   ipHash: text("ip_hash"), // to limit sending from one place; not the address itself
   sent: boolean("sent").notNull().default(false),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/**
+ * A saved price (decisions.md 2026-12-05): a plan sent by "Send me this plan" (later: made by our crew) keeps these lines and total
+ * until `expires_at`. Booking the same plan before then pays this price, even if today's price is higher or lower.
+ */
+export const quotes = pgTable("quotes", {
+  id: serial("id").primaryKey(),
+  code: text("code").notNull().unique(), // random; in the Book link
+  source: text("source").notNull(), // "plan_email" (later "crew")
+  kind: text("kind").notNull(),
+  tripSlug: text("trip_slug"),
+  query: text("query").notNull(), // the exact plan; a different plan is not held
+  lines: jsonb("lines").notNull(), // [{ label, sub, amount }], words as phrases
+  total: integer("total_usd").notNull(),
+  dueNow: integer("due_now_usd").notNull(),
+  planRequestId: integer("plan_request_id").references(() => planRequests.id),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
 });
 
 /**

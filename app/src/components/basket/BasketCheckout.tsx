@@ -20,8 +20,9 @@ const day = (d: string) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB"
 export function BasketCheckout({ open, card, dep, minArrival, minDay }: { open: boolean; card: boolean; dep: number; minArrival: string; minDay: string }) {
   const B = useBasket(), key = JSON.stringify(B.basket), t = useTranslations("Basket.Checkout"), tb = useTranslations("Book"), tk = useTranslations("Basket"), tr = useTranslations("Rules"), r = useRender();
   const [P, setP] = useState<{ key: string; p: PricedBasket } | null>(null);
-  useEffect(() => { let live = true; priceBasketAction(JSON.parse(key)).then((p) => { if (live) setP({ key, p }); }); return () => { live = false; }; }, [key]);
   const [state, act, busy] = useActionState<CheckoutState, FormData>(checkoutBasket, null);
+  // Priced on the server; again after "The price changed …", so the page shows the new price.
+  useEffect(() => { let live = true; priceBasketAction(JSON.parse(key)).then((p) => { if (live) setP({ key, p }); }); return () => { live = false; }; }, [key, state?.price]);
   const wish = useSyncExternalStore(noSub, readWish, () => "");
   // Booked: empty the basket only now, then go to the card page or My booking.
   useEffect(() => { if (state?.go) { B.clear(); window.location.assign(state.go); } }, [state?.go]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -60,6 +61,7 @@ export function BasketCheckout({ open, card, dep, minArrival, minDay }: { open: 
         {!open ? <div className="grid gap-3"><h2 className="text-[24px] font-medium tracking-tight">{tb("soonTitle")}</h2><p>{tb("soonLine")}</p><AskButton>{tb("soonButton")}</AskButton></div>
           : <form onSubmit={keep(act)} className="grid gap-4" noValidate>
             <input type="hidden" name="basket" value={key} />
+            <input type="hidden" name="seen" value={s.total} />
             <input type="hidden" name="wish" value={T ? wish : ""} />
             {T && <label className="grid gap-1"><b className="font-semibold">{t("arrive")}</b>
               <input type="date" name="date" required min={minArrival} aria-invalid={bad("date")} className={input} /></label>}

@@ -13,7 +13,8 @@ export async function priceBasketAction(raw: unknown): Promise<PricedBasket> {
   return priceBasket(parseBasket(raw));
 }
 
-export type CheckoutState = { error?: string; field?: string; go?: string } | null;
+/** `price`: the new total when the price changed while the guest was paying; the page prices the basket again. */
+export type CheckoutState = { error?: string; field?: string; go?: string; price?: number } | null;
 
 /**
  * Basket checkout: one booking, one payment. Returns where to go next (not a redirect),

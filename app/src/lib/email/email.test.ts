@@ -79,11 +79,11 @@ describe("receipt", () => {
 
 describe("plan email", () => {
   it("has the plan, every price, both links, and says sample prices while they are samples", () => {
-    const m = planEmail({ to: "g@x.test", title: "First Love, 7 nights", summary: ["2 adults"], lines: B.lines, total: 1490, planLink: "https://x.test/trips/first-love?adults=2", bookLink: "https://x.test/book?trip=first-love&adults=2", sample: true }, say);
+    const m = planEmail({ to: "g@x.test", title: "First Love, 7 nights", summary: ["2 adults"], lines: B.lines, total: 1490, planLink: "https://x.test/trips/first-love?adults=2", bookLink: "https://x.test/book?trip=first-love&adults=2&quote=abc", heldUntil: "12 Dec 2026", sample: true }, say);
     expect(m.subject).toBe("Your Sri Lanka trip plan: First Love, 7 nights");
-    for (const s of ["Car and driver-guide (7 nights): USD 840", "Total: USD 1,490", "These are sample prices for now.", "Open my plan: https://x.test/trips/first-love?adults=2", "Book this trip: https://x.test/book?trip=first-love&adults=2", "once. No spam"])
+    for (const s of ["Car and driver-guide (7 nights): USD 840", "Total: USD 1,490", "These are sample prices for now.", "Open my plan: https://x.test/trips/first-love?adults=2", "Book this trip: https://x.test/book?trip=first-love&adults=2&quote=abc", "held for you until 12 Dec 2026", "once. No spam"])
       expect(m.text).toContain(s);
-    expect(planEmail({ ...{ to: "g", title: "t", summary: [], lines: [], total: 0, planLink: "l", bookLink: "b" }, sample: false }, say).text).not.toContain("sample");
-    expect(m.html).toContain('href="https://x.test/book?trip=first-love&amp;adults=2"');
+    expect(planEmail({ ...{ to: "g", title: "t", summary: [], lines: [], total: 0, planLink: "l", bookLink: "b", heldUntil: "1 Jan" }, sample: false }, say).text).not.toContain("sample");
+    expect(m.html).toContain('href="https://x.test/book?trip=first-love&amp;adults=2&amp;quote=abc"');
   });
 });

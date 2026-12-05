@@ -1,5 +1,11 @@
 import "server-only";
-import { depositUsd, experiencePrice, get, priceHire, vehicleFor, type HirePlan, type LegTable } from "@/lib/pricing";
+import { randomBytes } from "node:crypto";
+import { eq } from "drizzle-orm";
+import * as t from "@/db/schema";
+import { getDb } from "@/lib/data/db";
+import { applyHold, holdUntil, type Held, type HoldNotice } from "./hold";
+import { costModelOn, depositUsd, driverStayRate, experienceCost, experiencePrice, get, priceHire, vehicleFor, type ExperiencePrice, type HirePlan, type LegTable } from "@/lib/pricing";
+import { getOptionCosts } from "@/lib/data/cost";
 import { getTripDetail } from "@/lib/data/trip";
 import { getThings } from "@/lib/data/things";
 import { getHireData } from "@/lib/data/fleet";
@@ -15,7 +21,20 @@ export type Quote = {
   dateLabel: Text; minDate: string; date: string | null; tripSlug: string | null;
   /** the exact choices, as a link query: stored with the booking and used to price it again */
   query: string; own: boolean; ownStays: [string, number][]; people: number; childSeat: boolean; backHref: string;
+  /** What it costs us (step 7.7): each line's cost and their sum. Null when a cost is not known (the cost model is off). Never shown to guests. */
+  cost: number | null; costLines: { label: Text; cost: number }[] | null;
 };
+
+/** The cost of a quote's lines: known only when every line has one. */
+function costOf(lines: { cost?: number | null }[], labels: Text[]): Pick<Quote, "cost" | "costLines"> {
+  if (!lines.length || lines.some((l) => l.cost == null)) return { cost: null, costLines: null };
+  return { cost: lines.reduce((a, l) => a + l.cost!, 0), costLines: lines.map((l, i) => ({ label: labels[i], cost: l.cost! })) };
+}
+/** Trip and car-hire prices with our things-to-do costs added (server only), so the add-ons line has a cost. */
+async function withCosts(prices: Record<string, ExperiencePrice>) {
+  const c = await getOptionCosts();
+  return Object.fromEntries(Object.entries(prices).map(([id, x]) => [id, { ...x, ...(c[id]?.[0] ?? {}) }]));
+}
 
 /** Today in Sri Lanka (UTC+5:30), plus some days, as YYYY-MM-DD. */
 export function lkDate(plusDays = 0, now = new Date()) {
@@ -40,8 +59,8 @@ export async function quote(search: string): Promise<Quote | null> {
 async function tripQuote(q: URLSearchParams): Promise<Quote | null> {
   const t = await getTripDetail(one(q, "trip"));
   if (!t || "redirect" in t) return null;
-  const plan = planFromQuery(t, q.toString()), v = derive(t, plan), s = t.settings;
-  const o = { heads: v.heads, up: plan.up, level: plan.level, changed: Object.keys(plan.hs).length, kids: plan.kids.length, stayRate: get(s, "driver.stay_per_night") };
+  const plan = planFromQuery(t, q.toString()), s = t.settings, v = derive(costModelOn(s) ? { ...t, prices: await withCosts(t.prices) } : t, plan);
+  const o = { heads: v.heads, up: plan.up, level: plan.level, changed: Object.keys(plan.hs).length, kids: plan.kids.length, stayRate: driverStayRate(s) };
   const lines = v.price.lines.map((l) => { const [label, sub] = lineText(l, o); return { label, sub, amount: l.amount }; });
   const kids = plan.kids.length;
   return {
@@ -53,6 +72,7 @@ async function tripQuote(q: URLSearchParams): Promise<Quote | null> {
     dateLabel: P("Quote.arrive"), minDate: lkDate(14), date: isoDate(one(q, "from")), tripSlug: t.slug,
     query: `trip=${t.slug}&${planToQuery(plan)}`, own: plan.own, ownStays: plan.own ? Object.entries(v.stay) : [], people: v.heads,
     childSeat: plan.kids.some((a) => a <= 7), backHref: `/trips/${t.slug}?${planToQuery(plan)}`,
+    ...costOf(v.price.lines, lines.map((l) => l.label)),
   };
 }
 
@@ -64,12 +84,14 @@ async function dayTripQuote(q: URLSearchParams): Promise<Quote | null> {
   const people = Math.min(12, Math.max(1, Number(one(q, "people")) || 2));
   const pickup = data.pickupZones.includes(one(q, "pickup")) ? one(q, "pickup") : null;
   const total = experiencePrice({ id: x.id, name: x.name, priceFor2Usd: o.priceFor2Usd, extraPersonUsd: o.extraPersonUsd }, people);
+  const oc = d.settings && costModelOn(d.settings) ? (await getOptionCosts())[x.id]?.[x.options.indexOf(o)] : undefined, c = oc ? experienceCost(oc, people) : null;
   return {
     kind: "day_trip", title: x.name, lines: [{ label: P("Quote.dayLabel", { name: x.name, option: o.name }), sub: P("Quote.daySub", { people, price: { usd: o.priceFor2Usd }, hasExtra: o.extraPersonUsd ? "yes" : "no", extra: { usd: o.extraPersonUsd ?? 0 } }), amount: total }],
     total, dueNow: total, payInFull: true, summary: [P("Quote.personN", { n: people }), pickup ? P("Quote.pickup", { zone: pickup }) : P("Quote.pickupTell"), ...(o.detail ? [o.detail] : [])],
     dateLabel: P("Quote.which"), minDate: lkDate(1), date: isoDate(one(q, "from")), tripSlug: null,
     query: new URLSearchParams({ do: x.id, option: String(x.options.indexOf(o)), people: String(people), ...(pickup ? { pickup } : {}) }).toString(),
     own: false, ownStays: [], people, childSeat: false, backHref: `/things-to-do/${x.id}`,
+    cost: c, costLines: c == null ? null : [{ label: P("Quote.dayLabel", { name: x.name, option: o.name }), cost: c }],
   };
 }
 
@@ -81,7 +103,7 @@ async function hireQuote(q: URLSearchParams): Promise<Quote | null> {
   const adults = Math.min(10, Math.max(1, Number(one(q, "adults")) || 2)), kids = Math.min(10 - adults, Math.max(0, Number(one(q, "kids")) || 0));
   const legs: LegTable = new Map(h.legs);
   const plan: HirePlan = { adults, children: kids, start, end, days };
-  const p = priceHire(plan, h.settings, h.vehicles, legs, h.coords, h.prices), v = vehicleFor(adults + kids, h.vehicles), car = h.cars.find((c) => c.id === v.id);
+  const p = priceHire(plan, h.settings, h.vehicles, legs, h.coords, costModelOn(h.settings) ? await withCosts(h.prices) : h.prices), v = vehicleFor(adults + kids, h.vehicles), car = h.cars.find((c) => c.id === v.id);
   const name = (id: string) => h.stops.find((s) => s.id === id)?.name ?? id;
   const carName: Text = car?.name ?? P("Quote.car");
   const L: Record<string, Text> = { dayRate: P("Quote.dayRate", { car: carName, n: p.dayCount }), extraKm: P("Quote.extraKm"), tolls: P("Quote.tolls"), driverStay: P("Quote.driverStay"), addOns: P("Quote.addOns") };
@@ -97,5 +119,31 @@ async function hireQuote(q: URLSearchParams): Promise<Quote | null> {
     dateLabel: P("Quote.first"), minDate: lkDate(1), date: isoDate(one(q, "from")), tripSlug: null,
     query: new URLSearchParams({ hire: one(q, "hire"), start, end, adults: String(adults), kids: String(kids), ...(q.get("x4") === "1" ? { x4: "1" } : {}) }).toString(),
     own: true, ownStays: Object.entries(stays), people: adults + kids, childSeat: kids > 0, backHref: "/car-hire",
+    ...costOf(p.lines, p.lines.map((l) => L[l.key])),
   };
+}
+
+/**
+ * Book's price: today's quote, or the saved price of a sent plan while it holds (decisions.md 2026-12-05).
+ * `quote=<code>` in the link names the saved quote; it is never part of the plan itself.
+ */
+export async function bookQuote(search: string): Promise<(Quote & { hold: HoldNotice | null; holdCode: string | null }) | null> {
+  const q = new URLSearchParams(search), code = (q.get("quote") ?? "").slice(0, 40);
+  q.delete("quote");
+  const fresh = await quote(q.toString());
+  if (!fresh) return null;
+  let held: Held | null = null;
+  if (code) {
+    const db = await getDb(), [row] = await db.select().from(t.quotes).where(eq(t.quotes.code, code));
+    if (row) held = { code: row.code, query: row.query, lines: row.lines as QuoteLine[], total: row.total, dueNow: row.dueNow, expiresAt: row.expiresAt };
+  }
+  const r = applyHold(fresh, held);
+  return { ...r.quote, hold: r.notice, holdCode: r.code };
+}
+
+/** Save a quote's price for `days` days (a sent plan; later, crew quotes). Returns its code for the Book link. */
+export async function saveQuote(Q: Quote, source: "plan_email" | "crew", days: number, planRequestId: number | null = null) {
+  const db = await getDb(), code = randomBytes(12).toString("base64url"), expiresAt = holdUntil(new Date(), days);
+  await db.insert(t.quotes).values({ code, source, kind: Q.kind, tripSlug: Q.tripSlug, query: Q.query, lines: Q.lines, total: Q.total, dueNow: Q.dueNow, planRequestId, expiresAt });
+  return { code, expiresAt };
 }

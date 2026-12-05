@@ -2,7 +2,7 @@
  * Kotiya, the trip planner (website/kotiya-plan.md; the mockup's kSteps, kTrip, kND, kDoAll, kPrice; Dulan 2026-11-28 to 2026-12-01).
  * A few taps → one ready trip, set to the guest's nights, with things to add and the exact price.
  */
-import { priceTrip, type HotelLevel, type PriceSettings, type ExperiencePrice } from "@/lib/pricing";
+import { priceTrip, type HotelLevel, type PriceSettings, type ExperiencePrice, type TicketPrice, type VehicleCost } from "@/lib/pricing";
 
 export type Who = "friends" | "couple" | "family" | "slow" | "solo";
 export type Feel = "wild" | "beach" | "hist" | "tea" | "adv" | "loc";
@@ -11,7 +11,9 @@ export type Answers = {
   mon?: number | "none"; len?: number | "help"; hol?: number; feel?: Feel[]; ayur?: boolean; do?: string[]; level?: HotelLevel;
 };
 export type Step = "who" | "hm" | "kids" | "ages" | "size" | "ssize" | "mob" | "mon" | "len" | "hol" | "feel" | "do" | "level";
-export type PlannerTrip = { slug: string; name: string; nights: number; maxShort: number; stops: string; included: string[]; adds: string[]; hard: string[]; treatment: { label: string; perPersonUsd: number } | null };
+export type PlannerTrip = { slug: string; name: string; nights: number; maxShort: number; stops: string; included: string[]; adds: string[]; hard: string[]; treatment: { label: string; perPersonUsd: number } | null;
+  /** Only with the cost model on (decisions.md 2026-12-04): km and kept tickets of the trip, and the km each extra and the beach nights add. */
+  cost?: { km: number; tickets: TicketPrice[]; beachKm: number; addKm: Record<string, number> } };
 export type PlannerThing = { id: string; name: string; kids: boolean; effort: string | null; feelings: string[]; months: number[] | null; offNote: string | null; image: string | null; timeText: string | null };
 
 /**
@@ -102,9 +104,10 @@ export function thingsFor(a: Answers, t: PlannerTrip, things: Record<string, Pla
 }
 
 /** The price of the chosen trip with every answer applied (the price engine's priceTrip). */
-export function planPrice(a: Answers, t: PlannerTrip, s: PriceSettings, prices: Record<string, ExperiencePrice>) {
-  const [ad] = people(a), nd = nightsDelta(a, t);
-  return priceTrip({ adults: ad, childAges: childAges(a), level: a.level ?? "Boutique", beachNights: Math.max(0, nd), shorterBy: Math.max(0, -nd),
+export function planPrice(a: Answers, t: PlannerTrip, s: PriceSettings, prices: Record<string, ExperiencePrice>, vehicles: Record<string, VehicleCost> = {}) {
+  const [ad] = people(a), nd = nightsDelta(a, t), c = t.cost;
+  const cost = c && { km: c.km + (nd > 0 ? c.beachKm : 0) + (a.do ?? []).reduce((x, id) => x + (c.addKm[id] ?? 0), 0), tickets: c.tickets, vehicles };
+  return priceTrip({ ...(cost ? { cost } : {}), adults: ad, childAges: childAges(a), level: a.level ?? "Boutique", beachNights: Math.max(0, nd), shorterBy: Math.max(0, -nd),
     honeymoon: a.hm === 1, ayurvedaAddon: !!a.ayur && !t.treatment, treatment: t.treatment, addOnIds: a.do ?? [] }, t.nights, s, prices);
 }
 

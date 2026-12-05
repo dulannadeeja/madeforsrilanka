@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { quote } from "@/lib/booking/quote";
+import { bookQuote } from "@/lib/booking/quote";
 import { formatMoney, get } from "@/lib/pricing";
 import { getCatalog } from "@/lib/data/catalog";
 import { BookForm } from "@/components/booking/BookForm";
@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /** Book (step 6 part 1): what you book, priced on the server, and the form. */
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams, search = new URLSearchParams(Object.entries(sp).flatMap(([k, v]) => (v === undefined ? [] : [[k, Array.isArray(v) ? v[0] : v]]))).toString();
-  const [Q, { settings }, t, tr] = await Promise.all([quote(search), getCatalog(), getTranslations("Book"), getTranslations("Rules")]), r = await getRender();
+  const [Q, { settings }, t, tr] = await Promise.all([bookQuote(search), getCatalog(), getTranslations("Book"), getTranslations("Rules")]), r = await getRender();
   if (!Q) return (
     <div className="mx-auto max-w-[640px] px-4 py-16 text-center">
       <h1 className="text-[40px] font-medium tracking-tight">{t("whatBook")}</h1>
@@ -39,6 +39,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         <Link href={Q.backHref} className="inline-flex min-h-[44px] items-center gap-1 font-medium"><Icon name="back" size={18} /> {t("back")}</Link>
         <p className="mt-2 text-small text-mute">{t("lastStep")}</p>
         <h1 className="text-[clamp(30px,4vw,46px)] font-medium leading-tight tracking-tight">{r(Q.title)}</h1>
+        {/* A sent plan's held price, or a price that changed since (decisions.md 2026-12-05; DESIGN.md) */}
+        {Q.hold?.kind === "held" && <p className="mt-3 flex gap-2 rounded-[14px] bg-tint p-3 text-[15px]"><Icon name="tick" className="mt-0.5 shrink-0" />{t("held", { date: Q.hold.until.toLocaleDateString("en-GB", { timeZone: "Asia/Colombo", day: "numeric", month: "short" }) })}</p>}
+        {Q.hold?.kind === "changed" && <p role="status" className="mt-3 flex gap-2 rounded-[14px] bg-[#FFF1E0] p-3 text-[15px] font-medium">{t("changed", { from: formatMoney(Q.hold.from), to: formatMoney(Q.hold.to) })}</p>}
         {/* mockup payStep: one summary box; every price line folds out */}
         <div className="mt-3 grid gap-1 rounded-[16px] bg-tint p-4 text-[15px] tabular-nums">
           <span>{Q.summary.map(r).join(" · ")}</span>
@@ -55,7 +58,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         </details>
       </div>
       <section aria-label={t("yourDetails")} className="rounded-[28px] bg-card p-5 lg:sticky lg:top-24">
-        {bookingOpen() ? <BookForm q={Q.query} dateLabel={r(Q.dateLabel)} minDate={Q.minDate} date={Q.date} dueNow={Q.dueNow} payInFull={Q.payInFull} rules={rules} card={!!payHereConfig()} />
+        {bookingOpen() ? <BookForm q={Q.query} holdCode={Q.holdCode} total={Q.total} dateLabel={r(Q.dateLabel)} minDate={Q.minDate} date={Q.date} dueNow={Q.dueNow} payInFull={Q.payInFull} rules={rules} card={!!payHereConfig()} />
           : <div className="grid gap-3"><h2 className="text-[24px] font-medium tracking-tight">{t("soonTitle")}</h2><p>{t("soonLine")}</p><AskButton>{t("soonButton")}</AskButton></div>}
       </section>
     </div>
