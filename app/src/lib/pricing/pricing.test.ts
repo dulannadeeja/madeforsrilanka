@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import golden from "./golden.test-data.json";
-import { checkOwnHotel, depositUsd, experiencePrice, formatMoney, hotelAdjustment, leg, priceHire, priceTrip, roadKm, ticketsUsd, type TripPlan } from "./index";
+import { checkOwnHotel, depositUsd, experiencePrice, formatMoney, hotelAdjustment, leg, priceHire, priceTrip, roadKm, ticketCost, ticketsUsd, type TicketPrice, type TripPlan } from "./index";
 import { coords, experiences, legs, settings, vehicles } from "./test-context";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -83,5 +83,32 @@ describe("money rules (decisions.md)", () => {
   it("shows prices in the chosen currency, charged in USD", () => {
     expect(formatMoney(2760)).toBe("USD 2,760");
     expect(formatMoney(2760, "GBP")).toBe("£2,180");
+  });
+});
+
+describe("removing an included activity (decisions.md 2026-12-04)", () => {
+  // Sample ticket prices (seed/ticket-prices.json).
+  const sigiriya: TicketPrice = { id: "sigiriya", name: "Sigiriya", adultUsd: 35, childUsd: 20, groupUsd: 15 };
+  const yala: TicketPrice = { id: "yala", name: "Yala", adultUsd: 42, childUsd: 20, groupUsd: 55 };
+  it("one activity's cost: adults and 12+ pay the adult price, 6–11 the child price, under 6 free, plus the group cost once", () => {
+    expect(ticketCost(sigiriya, 2)).toBe(85);
+    expect(ticketCost(sigiriya, 2, [4, 8, 12])).toBe(35 * 2 + 0 + 20 + 35 + 15);
+  });
+  it("the tickets line drops by the removed activities' cost", () => {
+    const p: TripPlan = { adults: 2, level: "Simple" };
+    expect(ticketsUsd({ ...p, removed: [sigiriya] }, settings)).toBe(ticketsUsd(p, settings) - 85);
+    const p3: TripPlan = { adults: 3, level: "Simple" };
+    expect(ticketsUsd({ ...p3, removed: [sigiriya, yala] }, settings)).toBe(ticketsUsd(p3, settings) - 120 - 181);
+  });
+  it("never goes below 0", () => {
+    const big: TicketPrice = { id: "x", name: "X", adultUsd: 500, childUsd: 0, groupUsd: 0 };
+    expect(ticketsUsd({ adults: 1, level: "Simple", removed: [big] }, settings)).toBe(0);
+  });
+  it("the trip total drops too, and the tickets line names what was removed", () => {
+    const p: TripPlan = { adults: 2, level: "Simple" }, a = priceTrip(p, 7, settings), b = priceTrip({ ...p, removed: [sigiriya] }, 7, settings);
+    expect(a.total - b.total).toBeGreaterThanOrEqual(80);
+    expect(a.total - b.total).toBeLessThanOrEqual(90); // 85, then rounded up to USD 5 inside the car line
+    expect(b.lines.find((l) => l.key === "tickets")?.names).toEqual(["Sigiriya"]);
+    expect(a.lines.find((l) => l.key === "tickets")?.names).toBeUndefined();
   });
 });

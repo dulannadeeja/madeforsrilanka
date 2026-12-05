@@ -12,7 +12,8 @@ export function lineText(l: TripLine, o: { heads: number; up: boolean; level: st
     case "car": return [P("Lines.car"), o.heads <= 2 ? P(o.up ? "Lines.carUp" : o.heads === 1 ? "Lines.carJust" : "Lines.carFor2") : vehicleText(o.heads)];
     case "hotels": return [P("Lines.hotels"), P("Lines.hotelsSub", { level: level(o.level), changed: o.changed, nights: l.nights ?? 0, rooms: l.rooms ?? 0 })];
     case "driverStay": return [P("Lines.stay"), P("Lines.staySub", { nights: l.nights ?? 0, rate: { usd: o.stayRate } })];
-    case "tickets": return [P("Lines.tickets"), P(o.kids ? "Lines.ticketsKids" : "Lines.ticketsPlain")];
+    case "tickets": { const rest = P(o.kids ? "Lines.ticketsKids" : "Lines.ticketsPlain");
+      return [P("Lines.tickets"), l.names?.length ? P("Lines.ticketsWithout", { names: l.names.join(", "), rest }) : rest]; }
     case "ayurveda": return [P("Lines.ayurveda"), P("Lines.partner")];
     case "treatment": return [l.label ?? P("Lines.treatments"), P("Lines.partner")];
     case "honeymoon": return [P("Lines.honeymoon"), P("Lines.honeymoonSub")];

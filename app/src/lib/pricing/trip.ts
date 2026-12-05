@@ -3,10 +3,11 @@
  * - Children pay only their hotel share and tickets: under 2 free, 2–11 child tickets, 12+ adult tickets.
  * - Car + driver-guide is priced per group by size (up to 2, 3–6, 7+), pro rata per night.
  * - "I'll book my own hotels": no hotel line; the driver-guide's stay per night instead.
+ * - Removed included activities: their ticket cost comes off the tickets line, never below 0.
  * - The total is rounded up to USD 5 inside the car line.
  */
 import { roundIntoLine } from "@/lib/money";
-import { experiencePrice, type ExperiencePrice } from "./experiences";
+import { experiencePrice, ticketCost, type ExperiencePrice, type TicketPrice } from "./experiences";
 import { get, type PriceSettings } from "./settings";
 
 export type HotelLevel = "Simple" | "Boutique" | "Luxury";
@@ -23,6 +24,7 @@ export type TripPlan = {
   treatment?: { label: string; perPersonUsd: number } | null;
   ownHotels?: boolean;
   addOnIds?: string[];
+  removed?: TicketPrice[]; // included activities the guest removed (Dulan, 2026-12-04): their cost comes off the tickets line
   hotelAdjustmentUsd?: number; // from hotels changed per stop (see hotelAdjustment)
 };
 export type LineKey = "car" | "hotels" | "driverStay" | "tickets" | "ayurveda" | "treatment" | "honeymoon" | "addOns";
@@ -42,7 +44,8 @@ export function carRatePer7(s: PriceSettings, h: number) {
 
 export function ticketsUsd(p: TripPlan, s: PriceSettings) {
   const adult = get(s, "tickets.adult_per_trip"), child = get(s, "tickets.child_2_11_per_trip");
-  return adult * p.adults + (p.childAges ?? []).reduce((a, age) => a + (age < 2 ? 0 : age < 12 ? child : adult), 0);
+  const flat = adult * p.adults + (p.childAges ?? []).reduce((a, age) => a + (age < 2 ? 0 : age < 12 ? child : adult), 0);
+  return Math.max(0, flat - (p.removed ?? []).reduce((a, k) => a + ticketCost(k, p.adults, p.childAges), 0));
 }
 
 /** Extra cost when single stops use another hotel level: (level rate − trip level rate) × nights at that stop × rooms. */
@@ -57,7 +60,7 @@ export function priceTrip(p: TripPlan, baseNights: number, s: PriceSettings, exp
   const lines: TripLine[] = [{ key: "car", amount: car }];
   if (p.ownHotels) lines.push({ key: "driverStay", amount: get(s, "driver.stay_per_night") * nights, nights });
   else lines.push({ key: "hotels", amount: r * get(s, `hotel.${p.level}.per_room_night`) * nights + (p.hotelAdjustmentUsd ?? 0), nights, rooms: r });
-  lines.push({ key: "tickets", amount: ticketsUsd(p, s) });
+  lines.push({ key: "tickets", amount: ticketsUsd(p, s), ...(p.removed?.length ? { names: p.removed.map((k) => k.name) } : {}) });
   if (p.ayurvedaAddon && !p.treatment) lines.push({ key: "ayurveda", amount: get(s, "extra.ayurveda_per_person_day") * 3 * p.adults });
   if (p.treatment) lines.push({ key: "treatment", amount: p.treatment.perPersonUsd * p.adults, label: p.treatment.label });
   if (p.honeymoon) lines.push({ key: "honeymoon", amount: get(s, "extra.honeymoon_surprise") });
