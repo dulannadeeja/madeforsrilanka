@@ -136,7 +136,7 @@ for pos, i in enumerate(new):
 
 AREAS = [
     {"slug": "east-coast", "name": "The east coast", "regions": ["east"], "line": "Trincomalee to Arugam Bay: calm bays, whales, surf.", "first": "trinco-whales"},
-    {"slug": "colombo-west", "name": "Colombo and the west coast", "regions": ["west"], "line": "City food, temples, lagoons and the dolphin coast.", "first": "colombo-street-food-tour"},
+    {"slug": "colombo-west", "name": "Colombo and the west coast", "regions": ["west"], "line": "City food, temples, lagoons and the dolphin coast.", "first": "gangaramaya-temple"},
     {"slug": "jaffna-north", "name": "Jaffna and the north", "regions": ["north"], "line": "Tamil temples, islands and food far from the crowds.", "first": "jaffna-city-temples"},
 ]
 img = {r["id"]: r["image"] for r in rows}

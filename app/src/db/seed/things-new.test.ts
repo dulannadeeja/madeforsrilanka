@@ -7,6 +7,7 @@ import NEW from "./things-new.json";
 type Photo = { src: string; by: string; lic: string; url: string };
 const X = NEW.experiences as unknown as { id: string; isSample: boolean; isDayTrip: boolean; fromPriceUsd: number; image: string | null; details: { sample: boolean; ph?: Photo[] } }[], O = NEW.options;
 const sql = readFileSync(new URL("../migrations/0015_things_new.sql", import.meta.url), "utf8");
+const photoSql = readFileSync(new URL("../migrations/0016_thing_photos.sql", import.meta.url), "utf8");
 
 describe("84 new things to do", () => {
   it("are 84 new ids, none clashing with the first 18", () => {
@@ -42,5 +43,8 @@ describe("84 new things to do", () => {
     for (const x of X) expect(sql, x.id).toContain(`VALUES ('${x.id}', `);
     for (const o of O) expect(sql, o.experienceId).toContain(`SELECT '${o.experienceId}', 0, 'Private day trip', `);
     for (const a of NEW.areas) expect(sql, a.slug).toContain(`VALUES ('${a.slug}', `);
+  });
+  it("the photo migration gives the live database the same example photos", () => {
+    for (const x of X) if (x.image) expect(photoSql, x.id).toContain(`SET "image" = '${x.image}'`);
   });
 });
