@@ -14,6 +14,7 @@
     "db:migrate": "tsx src/db/scripts.ts migrate",
     "db:seed": "tsx src/db/scripts.ts seed",
     "db:setup": "tsx src/db/scripts.ts setup",
+    "refresh": "tsx src/db/refresh.ts",
     "vercel-build": "npm run db:setup && next build",
     "postinstall": "node -e \"require('fs').copyFileSync('node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs','public/maplibre-gl-worker.mjs')\""
   },

@@ -1,0 +1,20 @@
+import "server-only";
+import { createHash, timingSafeEqual } from "node:crypto";
+import { revalidatePath } from "next/cache";
+
+/**
+ * Pages refresh as soon as data changes (step 7.5, decisions.md 2026-12-04). Pages also rebuild every 5 minutes as a safety net.
+ * `refreshSite()` rebuilds every page on its next visit: call it after changing prices, trips or things to do
+ * (today: `npm run refresh`; later: the admin's "Publish"). Booking, payment and My booking pages always read fresh data.
+ */
+export function refreshSite() {
+  revalidatePath("/", "layout");
+  return { refreshedAt: new Date().toISOString() };
+}
+
+/** The refresh address is on only when REFRESH_SECRET is set (Vercel); the caller sends it as "Authorization: Bearer <secret>". */
+export function refreshAllowed(header: string | null, secret = process.env.REFRESH_SECRET) {
+  if (!secret || secret.length < 24 || !header?.startsWith("Bearer ")) return false;
+  const h = (s: string) => createHash("sha256").update(s).digest(); // same length, so the compare takes the same time
+  return timingSafeEqual(h(header.slice(7)), h(secret));
+}
