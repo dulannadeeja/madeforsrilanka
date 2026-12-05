@@ -1,0 +1,909 @@
+[
+ {
+  "id": "colombo-tuk-tuk-tour",
+  "existing_id": null,
+  "name_feel": "See Colombo from a tuk-tuk",
+  "name_plain": "Colombo city tour by tuk-tuk",
+  "place": "Colombo",
+  "region": "west-colombo",
+  "nearest_stop": "colombo",
+  "drive_from_stop": "0 min (starts in city)",
+  "tags": [
+   "loc",
+   "soc"
+  ],
+  "tile": "loc",
+  "what": "You ride a tuk-tuk with a local driver to the old market, temples, Galle Face and the fort area. You stop for snacks and photos.",
+  "duration_hours": 4,
+  "best_time_of_day": "morning or late afternoon",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 10,
+   "high": 44,
+   "typical": 27,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "tuk-tuk, driver-guide; some include entry fees, food or hotel pickup",
+   "sources": [
+    "https://www.expedia.com/things-to-do/colombo-sightseeing-personal-city-tour-by-tuk-tuk.a48282653.activity-details",
+    "https://www.booking.com/attractions/lk/prnzpm1lfsvq-tuk-trip-is-very-cheap-in-colombo.html?aid=346934",
+    "https://www.aaa.com/tripcanvas/thing-to-do/colombo-by-tuk-tuk-sightseeing-entry-fees-included-5569542P2"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "A fun, cheap way to see the capital; a city with many sights close together.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://commons.wikimedia.org/wiki/Category:Colombo",
+   "https://commons.wikimedia.org/wiki/Category:Pettah,_Colombo"
+  ],
+  "notes": "Prices come from search-result summaries of reseller pages (many resellers block direct fetch). Resale prices, not official. Many different listings; USD 10 to 44. Entry fees (temple, tower) often extra. Not an official rate.",
+  "confidence": "medium"
+ },
+ {
+  "id": "colombo-street-food-tour",
+  "existing_id": null,
+  "name_feel": "Taste Colombo street food",
+  "name_plain": "Colombo street food and market walking tour",
+  "place": "Pettah and Galle Face, Colombo",
+  "region": "west-colombo",
+  "nearest_stop": "colombo",
+  "drive_from_stop": "0 min",
+  "tags": [
+   "loc",
+   "soc"
+  ],
+  "tile": "loc",
+  "what": "You walk with a local guide through markets and along Galle Face Green. You taste hoppers, kottu, short eats and sweets.",
+  "duration_hours": 3.5,
+  "best_time_of_day": "late afternoon to evening",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 34,
+   "high": 156,
+   "typical": 50,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "guide, tastings, water; some include tuk-tuk or hotel pickup",
+   "sources": [
+    "https://colombonow.com/colombo-all-inclusive-street-food-tour/",
+    "https://www.byfood.com/experiences/most-amazing-colombo-walking-and-street-food-tour-am-and-pm-6332",
+    "https://www.freetour.com/colombo/all-inclusive-street-food-tour-colombo",
+    "https://www.expedia.com/things-to-do/colombo-all-inclusive-street-food-tour.a48165606.activity-details"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "Real local food with a guide who explains it.",
+  "ethics_flag": "Check for meat or spicy food if guests are sensitive.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/wiki/Category:Galle_Face_Green",
+   "https://commons.wikimedia.org/wiki/Category:Pettah,_Colombo"
+  ],
+  "notes": "ColomboNow page opened: from USD 50, 3.5 h, tastings, water, guide (seen 2026-12-05). Other prices from search summaries: USD 34 to 156, one EUR 60 listing. Typical 50 is the opened page.",
+  "confidence": "medium"
+ },
+ {
+  "id": "colombo-cooking-class",
+  "existing_id": null,
+  "name_feel": "Cook with a local chef in Colombo",
+  "name_plain": "Sri Lankan cooking class in Colombo",
+  "place": "Colombo",
+  "region": "west-colombo",
+  "nearest_stop": "colombo",
+  "drive_from_stop": "0 min",
+  "tags": [
+   "loc"
+  ],
+  "tile": "loc",
+  "what": "You shop for or prepare fresh ingredients and cook several curries with a local cook. You eat what you cook.",
+  "duration_hours": 3,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 15,
+   "high": 160,
+   "typical": 50,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "guide, class, meal; some include market visit or tuk-tuk pickup",
+   "sources": [
+    "https://www.byfood.com/experiences/sri-lankan-cooking-class-from-colombo-27839",
+    "https://www.expedia.com/zh/things-to-do/colombo-sri-lankan-cooking-class-with-a-chef.a44517073.activity-details",
+    "https://www.travelocity.com/things-to-do/market-tour-hands-on-colombo-cooking-class.a2143676.activity-details"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "Hands-on and gives you a skill to take home.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://commons.wikimedia.org/wiki/Category:Sri_Lankan_cuisine"
+  ],
+  "notes": "ByFood page opened (a fetch of this page said: from USD 50, 3 h, guide, entry fees, water, tuk-tuk pickup). Range 15 to 160 USD is from search summaries. Overlaps with the existing 'cook' near Elpitiya, but this is the Colombo version.",
+  "confidence": "medium"
+ },
+ {
+  "id": "gangaramaya-temple",
+  "existing_id": null,
+  "name_feel": "Visit a temple full of treasures",
+  "name_plain": "Gangaramaya Temple and Seema Malaka",
+  "place": "Colombo",
+  "region": "west-colombo",
+  "nearest_stop": "colombo",
+  "drive_from_stop": "10 min",
+  "tags": [
+   "hist",
+   "loc"
+  ],
+  "tile": "hist",
+  "what": "A busy Buddhist temple with a museum of gifts and old items. Seema Malaka, a calm meeting hall, floats on Beira Lake nearby.",
+  "duration_hours": 1.5,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": "Open daily; modest dress needed",
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 400,
+   "currency": "LKR",
+   "per": "foreign adult",
+   "child": null,
+   "source": "https://mysltravel.com/?p=14740",
+   "seen": "2026-12-05",
+   "notes": "Page titled 2025-2026 but no date. Other sources say LKR 200 to 500, so check at the gate."
+  },
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "Colourful, easy to reach, and a good first look at Sri Lankan Buddhism.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://commons.wikimedia.org/wiki/Category:Gangaramaya_Temple"
+  ],
+  "notes": "Price conflicts between sources (200, 300, 400, 500 LKR). Seen via mysltravel only.",
+  "confidence": "low"
+ },
+ {
+  "id": "colombo-national-museum",
+  "existing_id": null,
+  "name_feel": "See the old kings' throne and masks",
+  "name_plain": "Colombo National Museum",
+  "place": "Colombo",
+  "region": "west-colombo",
+  "nearest_stop": "colombo",
+  "drive_from_stop": "10 min",
+  "tags": [
+   "hist"
+  ],
+  "tile": "hist",
+  "what": "The biggest museum in the country. You see royal items, masks, old art and history in a cool, quiet building.",
+  "duration_hours": 1.5,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": "Check weekly closed day before you go",
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 1500,
+   "currency": "LKR",
+   "per": "non-SAARC adult",
+   "child": 750,
+   "source": "https://mysltravel.com/?p=14740",
+   "seen": "2026-12-05",
+   "notes": "Page titled 2025-2026 but no date. Child about LKR 750 per a traveltriangle summary."
+  },
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "A cool, dry rest from the heat, and a good way to understand the history before a round trip.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://commons.wikimedia.org/wiki/Category:Colombo_National_Museum"
+  ],
+  "notes": "One undated source for the price.",
+  "confidence": "low"
+ },
+ {
+  "id": "lotus-tower",
+  "existing_id": null,
+  "name_feel": "See Colombo from the tallest tower",
+  "name_plain": "Lotus Tower observation deck, Colombo",
+  "place": "Colombo",
+  "region": "west-colombo",
+  "nearest_stop": "colombo",
+  "drive_from_stop": "5 min",
+  "tags": [
+   "soc",
+   "rom"
+  ],
+  "tile": "loc",
+  "what": "You go up the tallest tower in South Asia for a wide view of the city and sea. Sunset is a popular time.",
+  "duration_hours": 1.5,
+  "best_time_of_day": "late afternoon to sunset",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 20,
+   "currency": "USD",
+   "per": "foreign adult",
+   "child": null,
+   "source": "https://mysltravel.com/?p=14740",
+   "seen": "2026-12-05",
+   "notes": "Page titled 2025-2026 but no date. Official site gave no prices when opened. Buffet package seen at LKR 3000 in another summary."
+  },
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "A city view that is easy to fit into a few hours.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://commons.wikimedia.org/wiki/Category:Lotus_Tower"
+  ],
+  "notes": "Price not confirmed on the official site (colombolotustower.lk did not show prices). Treat as unverified.",
+  "confidence": "low"
+ },
+ {
+  "id": "negombo-lagoon-catamaran",
+  "existing_id": null,
+  "name_feel": "Glide on the lagoon at sunrise",
+  "name_plain": "Negombo lagoon catamaran and fish market",
+  "place": "Negombo",
+  "region": "west-colombo",
+  "nearest_stop": "negombo",
+  "drive_from_stop": "5 min",
+  "tags": [
+   "loc",
+   "calm"
+  ],
+  "tile": "loc",
+  "what": "You sail in a traditional outrigger boat through the mangroves of the lagoon. You also see the fish market and the fishing village.",
+  "duration_hours": 3,
+  "best_time_of_day": "early morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 73,
+   "high": 120,
+   "typical": 100,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "boat, guide, drinks; some include tuk-tuk city highlights",
+   "sources": [
+    "https://happytovisit.com/negombo-city-highlights-with-traditional-catamaran-ride/",
+    "https://powertraveller.com/negombo-city-highlights-with-traditional-catamaran-ride/",
+    "https://www.travelocity.com/things-to-do/traditional-catamaran-ride-with-negombo-city-highlights.a48377253.activity-details",
+    "https://www.expedia.com.sg/things-to-do/negombo-lagoon-fishing-tour-from-colombo-harbour.a47687269.activity-details"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "Close to the airport, so easy on arrival or last day.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://commons.wikimedia.org/wiki/Category:Negombo_Lagoon",
+   "https://commons.wikimedia.org/wiki/Category:Negombo"
+  ],
+  "notes": "Prices come from search-result summaries of reseller pages (many resellers block direct fetch). Resale prices, not official. A fishing tour listing at EUR 242 is a premium outlier and left out of the range.",
+  "confidence": "medium"
+ },
+ {
+  "id": "wilpattu-leopard-safari",
+  "existing_id": null,
+  "name_feel": "Look for leopards in quiet forest",
+  "name_plain": "Wilpattu National Park jeep safari",
+  "place": "Wilpattu National Park",
+  "region": "north-west",
+  "nearest_stop": "anuradhapura",
+  "drive_from_stop": "about 1 h 15 min (not from a source; check on a map)",
+  "tags": [
+   "wild"
+  ],
+  "tile": "wild",
+  "what": "You ride in a jeep with a tracker through forest and small lakes called villus. You look for leopard, sloth bear, elephant and birds, and the park is much quieter than Yala.",
+  "duration_hours": 4,
+  "best_time_of_day": "early morning or afternoon",
+  "best_months": [
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "months_source": "https://pickyourtrail.com/attractions/sri-lanka/wilpattu-national-park",
+  "closed_or_off": "None stated; Oct to Dec is wetter with muddy roads",
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": 5,
+  "ticket": {
+   "amount": 11500,
+   "currency": "LKR",
+   "per": "adult",
+   "child": 6500,
+   "source": "https://www.pelago.com/en/activity/pd41ravgb-wilpattu-national-park-safari--anuradhapura",
+   "seen": "2026-12-05",
+   "notes": "Pelago page opened: LKR 11,500 adult, LKR 6,500 child, paid at the meeting point, jeep extra. Other site says LKR 11,000 to 14,000."
+  },
+  "tour": {
+   "low": 73,
+   "high": 145,
+   "typical": 130,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "jeep, tracker, park entry (varies); some include pickup",
+   "sources": [
+    "https://www.expedia.com/things-to-do/wilpattu-national-park-entrance-ticket-with-private-safari.a2169037.activity-details",
+    "https://www.expedia.com.au/things-to-do/wilpattu-national-park-with-safari-jeep-entrance-ticket.a48360713.activity-details",
+    "https://www.klook.com/activity/234580-colombo-wilpattu-national-park-private-safari/",
+    "https://www.pelago.com/en/activity/pd41ravgb-wilpattu-national-park-safari--anuradhapura"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "The biggest park in the country, with a leopard chance and few jeeps.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://commons.wikimedia.org/wiki/Category:Wilpattu_National_Park"
+  ],
+  "notes": "Search summary: Expedia 3 h private with entry USD 145, entry alone USD 73, 4 h shared jeep package USD 130. Klook: jeep USD 55 per group plus USD 35 per person entry (not opened). Months: pickyourtrail says May to Sep best, open all year. Drive time not sourced.",
+  "confidence": "medium"
+ },
+ {
+  "id": "kalpitiya-dolphins",
+  "existing_id": null,
+  "name_feel": "Watch dolphins race the boat",
+  "name_plain": "Kalpitiya dolphin watching boat trip",
+  "place": "Kalpitiya",
+  "region": "north-west",
+  "nearest_stop": "negombo",
+  "drive_from_stop": "about 2.5 to 3 h (not from a source; check on a map)",
+  "tags": [
+   "wild",
+   "adv"
+  ],
+  "tile": "wild",
+  "what": "You go out on a boat at sunrise to find spinner dolphins in big groups. Sometimes you also see whales and turtles.",
+  "duration_hours": 3,
+  "best_time_of_day": "sunrise",
+  "best_months": [
+   10,
+   11,
+   0,
+   1,
+   2
+  ],
+  "months_source": "https://lakpura.com/products/dolphin-watching-boat-tour-from-kalpitiya",
+  "closed_or_off": "Not a good season May to Oct (rough sea)",
+  "effort": "Moderate",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 88,
+   "high": 250,
+   "typical": 150,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "boat, guide, life jackets; some include snorkelling or pickup",
+   "sources": [
+    "https://theabroadguide.com/?p=836512",
+    "https://www.expedia.com/things-to-do/dolphin-watching-in-kalpitiya.a46988818.activity-details",
+    "https://www.travelocity.com/es/things-to-do/observacion-de-delfines-en-kalpitiya.a47785804.detalles-actividades",
+    "https://lakpura.com/products/dolphin-watching-boat-tour-from-kalpitiya"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "A big pod of dolphins is a bigger moment than most people expect.",
+  "ethics_flag": "Boats can crowd the dolphins. Ask the owner to pick operators with slow, distant approaches.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/wiki/Category:Kalpitiya"
+  ],
+  "notes": "Prices come from search-result summaries of reseller pages (many resellers block direct fetch). Resale prices, not official. Season: one source mid-Oct to end Apr, Lakpura Nov to Mar; used the overlap. The closed note is my inference from the season, not a source.",
+  "confidence": "medium"
+ },
+ {
+  "id": "kalpitiya-kitesurfing",
+  "existing_id": null,
+  "name_feel": "Learn to kitesurf in a calm lagoon",
+  "name_plain": "Kitesurfing lesson in Kalpitiya",
+  "place": "Kalpitiya lagoon",
+  "region": "north-west",
+  "nearest_stop": "negombo",
+  "drive_from_stop": "about 2.5 to 3 h (not from a source; check on a map)",
+  "tags": [
+   "adv",
+   "beach"
+  ],
+  "tile": "adv",
+  "what": "You learn to kitesurf in a shallow lagoon where beginners can stand. The wind is steady and the water is flat.",
+  "duration_hours": 3,
+  "best_time_of_day": "morning",
+  "best_months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "months_source": "https://www.timeout.com/sri-lanka/things-to-do/kitesurfing-in-kalpitiya",
+  "closed_or_off": "Off-season Nov to Apr has weaker wind (a second afternoon season Dec to Mar was mentioned)",
+  "effort": "Moderate",
+  "kids_ok": false,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 136,
+   "high": 640,
+   "typical": 168,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "lesson, gear, instructor; 3 h discovery course to 9 h beginner course",
+   "sources": [
+    "https://lakpura.com/products/discovery-kitesurfing-course-from-kalpitiya",
+    "https://lakpura.com/products/beginner-kitesurfing-course-from-kalpitiya",
+    "https://www.expedia.com/zh/things-to-do/discovery-kitesurfing-course-in-kalpitiya.a3464784.activity-details",
+    "https://www.cctsrilanka.com/product/kitesurfing-lessons-level-1/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "A real sport you can try, in a safe, flat place.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://commons.wikimedia.org/wiki/Category:Kalpitiya"
+  ],
+  "notes": "Prices come from search-result summaries of reseller pages (many resellers block direct fetch). Resale prices, not official. Prices: 3 h discovery USD 136 to 168; 9 h beginner USD 640 (and CAD 823 listing). Typical 168 is the Expedia 3 h price. Min age not sourced.",
+  "confidence": "medium"
+ },
+ {
+  "id": "anawilundawa-birdwatching",
+  "existing_id": null,
+  "name_feel": "Walk through a wetland full of birds",
+  "name_plain": "Anawilundawa bird sanctuary",
+  "place": "Anawilundawa Sanctuary, near Chilaw",
+  "region": "north-west",
+  "nearest_stop": "negombo",
+  "drive_from_stop": "about 1.5 h (not from a source; check on a map)",
+  "tags": [
+   "wild",
+   "calm"
+  ],
+  "tile": "wild",
+  "what": "You walk or take a small boat around old village tanks with a guide. You can see storks, herons, kingfishers and many winter birds.",
+  "duration_hours": 3,
+  "best_time_of_day": "early morning",
+  "best_months": [
+   10,
+   11,
+   0,
+   1,
+   2,
+   3
+  ],
+  "months_source": "https://www.lakpura.com/pages/anawilundawa",
+  "closed_or_off": "None found",
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "A quiet, easy place for bird lovers near the west coast.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://commons.wikimedia.org/wiki/Category:Anawilundawa_Sanctuary"
+  ],
+  "notes": "No public entry fee found; operators bundle it. One Lakpura listing shows 'From USD 48' but what it covers was not clear. Distance from Colombo sources differ (70 to 115 km). Best time Nov to Apr from a summary of Lakpura pages.",
+  "confidence": "low"
+ },
+ {
+  "id": "lunuganga-bawa-garden",
+  "existing_id": null,
+  "name_feel": "Walk the garden of a famous architect",
+  "name_plain": "Geoffrey Bawa's Lunuganga estate garden tour",
+  "place": "Lunuganga, Bentota",
+  "region": "west-colombo",
+  "nearest_stop": "bentota",
+  "drive_from_stop": "15 min",
+  "tags": [
+   "hist",
+   "calm"
+  ],
+  "tile": "hist",
+  "what": "A guide takes you through the country home and terraced gardens of Sri Lanka's best-known architect. You see lake views, statues and relaxed tropical design.",
+  "duration_hours": 1.5,
+  "best_time_of_day": "11:00, 14:00 or 15:00 (tour times)",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": "Tour times only; closed days not stated",
+  "effort": "Moderate",
+  "kids_ok": true,
+  "min_age": 7,
+  "ticket": {
+   "amount": 20,
+   "currency": "USD",
+   "per": "foreign adult",
+   "child": null,
+   "source": "https://geoffreybawa.com/lunuganga",
+   "seen": "2026-12-05",
+   "notes": "Official page opened. Local rate LKR 3,500. Children under 7 free. Steps and steep slopes."
+  },
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "Beautiful, quiet design and gardens for couples and slow travellers.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://commons.wikimedia.org/wiki/Category:Lunuganga"
+  ],
+  "notes": "Official page opened (seen 2026-12-05). Private guided tour USD 50 per person (up to 10, two weeks notice); curatorial tour USD 325 for up to 4. Third-party tours not allowed. Min age 7 is where the ticket stops being free, not a rule.",
+  "confidence": "high"
+ },
+ {
+  "id": "madu-river-boat-safari",
+  "existing_id": null,
+  "name_feel": "Drift through mangrove islands",
+  "name_plain": "Madu River boat safari and turtle hatchery",
+  "place": "Madu River, Balapitiya",
+  "region": "west-colombo",
+  "nearest_stop": "bentota",
+  "drive_from_stop": "20 min",
+  "tags": [
+   "loc",
+   "calm",
+   "wild"
+  ],
+  "tile": "loc",
+  "what": "You cruise a river full of mangrove islands in a small boat. You may stop at Cinnamon Island, a temple island and a turtle hatchery.",
+  "duration_hours": 3,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 35,
+   "high": 110,
+   "typical": 82,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "boat, stops, hatchery entry on some packages",
+   "sources": [
+    "https://www.travelocity.com/things-to-do/from-bentota-madu-river-safari-turtle-hatchery-visit.a48095589.activity-details",
+    "https://www.expedia.com.au/things-to-do/from-bentota-madu-river-safari-turtle-hatchery-visit.a48095589.activity-details",
+    "https://www.lakpura.com/pages/madu-river-safari"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "An easy, relaxed boat ride with several short stops.",
+  "ethics_flag": "Turtle hatcheries are mixed in quality; some keep turtles too long. Ask the owner to choose carefully.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/wiki/Category:Madu_Ganga"
+  ],
+  "notes": "Prices come from search-result summaries of reseller pages (many resellers block direct fetch). Resale prices, not official. River-only 1 h trip USD 35; package with hatchery USD 110 (Travelocity), GBP 82.56 (Expedia UK). Typical 82 is a mid-point, not a source. A 2024 Lakpura guide says boat hire is LKR 3,000 to 8,000 per boat.",
+  "confidence": "medium"
+ },
+ {
+  "id": "coast-train-colombo-galle",
+  "existing_id": null,
+  "name_feel": "Ride the train along the ocean",
+  "name_plain": "Colombo to Galle coastal train",
+  "place": "Colombo to Galle",
+  "region": "west-colombo",
+  "nearest_stop": "colombo",
+  "drive_from_stop": "0 min (Fort station)",
+  "tags": [
+   "calm",
+   "loc"
+  ],
+  "tile": "loc",
+  "what": "The train runs on the edge of the sea, with fishing boats and surfers. Sit on the sea side and take a morning train.",
+  "duration_hours": 2.5,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 240,
+   "currency": "LKR",
+   "per": "adult, 3rd class (lowest fare, not foreigner-specific)",
+   "child": null,
+   "source": "https://pickyourtrail.com/blog/sri-lanka-train-travel",
+   "seen": "2026-12-05",
+   "notes": "Page opened, dated 2026 (updated 11 Sep 2026). Reserved 2nd class listed generally as LKR 1,000 to 2,000 on all routes."
+  },
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "A cheap, local way to see the coast.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://commons.wikimedia.org/wiki/Category:Coastal_Line_(Sri_Lanka)",
+   "https://commons.wikimedia.org/wiki/Category:Railway_in_Sri_Lanka"
+  ],
+  "notes": "Not sold as a tour. The 3rd class fare is crowded; guide advice is reserved 2nd class. Time is a rough figure, not sourced.",
+  "confidence": "medium"
+ },
+ {
+  "id": "ratnapura-gem-mining",
+  "existing_id": null,
+  "name_feel": "Dig for gems in a village mine",
+  "name_plain": "Ratnapura gem mine visit and gem museum",
+  "place": "Ratnapura",
+  "region": "island-wide",
+  "nearest_stop": "colombo",
+  "drive_from_stop": "about 2.5 to 3 h (not from a source; check on a map)",
+  "tags": [
+   "loc",
+   "adv"
+  ],
+  "tile": "loc",
+  "what": "You visit pit mines where workers wash gravel for sapphires and other stones. A gem museum and a workshop show how the stones are cut.",
+  "duration_hours": 6,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Moderate",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 21,
+   "high": 225,
+   "typical": 140,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "guide, lunch, vehicle; some include gem cutting",
+   "sources": [
+    "https://www.expedia.com/things-to-do/a.a52276473.activity-details",
+    "https://www.expedia.com/things-to-do/sri-lanka-private-ratnapura-gem-tour-with-gem-and-jewelry-expert.a5143293.activity-details",
+    "https://www.aaa.com/tripcanvas/thing-to-do/explore-gem-mines-in-rathnapura-from-panadura-16052P1662"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "A rare look at a real local trade.",
+  "ethics_flag": "Buying gems from pushy dealers is a known risk. Tell guests to buy only from guided, certified shops.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/wiki/Category:Ratnapura"
+  ],
+  "notes": "Prices come from search-result summaries of reseller pages (many resellers block direct fetch). Resale prices, not official. USD 140 Sapphire Trails 8 h; USD 225 private 12 h; USD 21 AAA starting price. Typical 140 is one listing. Rainy months make some mines muddy (not sourced).",
+  "confidence": "medium"
+ },
+ {
+  "id": "ayurveda-treatment",
+  "existing_id": null,
+  "name_feel": "Rest with an ayurveda treatment",
+  "name_plain": "Ayurveda massage and wellness retreat",
+  "place": "West and south-west coast",
+  "region": "island-wide",
+  "nearest_stop": "bentota",
+  "drive_from_stop": "varies",
+  "tags": [
+   "rom",
+   "calm"
+  ],
+  "tile": "tea",
+  "what": "A doctor looks at your body type and you receive oil massage, steam and herbal care. Many stay for 3 to 21 days at a resort or retreat house.",
+  "duration_hours": 3,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": false,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "Calming, and linked to a local tradition.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://commons.wikimedia.org/wiki/Category:Ayurveda"
+  ],
+  "notes": "No clear per-person price. Seen in search summaries: Anantara Tangalle 7-night retreat about USD 6,828 (single room); a BookRetreats 21-day listing USD 2,925; Responsible Travel GBP 675 to 1125 per night. Day-spa massage prices not found. Owner may want a day option.",
+  "confidence": "low"
+ },
+ {
+  "id": "yoga-class-lanka",
+  "existing_id": null,
+  "name_feel": "Stretch at a quiet yoga class",
+  "name_plain": "Yoga class or retreat in Sri Lanka",
+  "place": "Colombo and the west and south coast",
+  "region": "island-wide",
+  "nearest_stop": "colombo",
+  "drive_from_stop": "varies",
+  "tags": [
+   "calm"
+  ],
+  "tile": "tea",
+  "what": "Drop-in classes in studios, hotels and beach houses; some places offer weekend or week-long retreats.",
+  "duration_hours": 1.25,
+  "best_time_of_day": "early morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 900,
+   "high": 3000,
+   "typical": 2500,
+   "currency": "LKR",
+   "per": "adult",
+   "what_it_includes": "one drop-in class; Ella studio listing USD 25",
+   "sources": [
+    "https://www.yamu.lk/kamu/the-om-space/",
+    "https://girlonazebra.com/yoga-in-ahangama/",
+    "https://girlonazebra.com/yoga-in-weligama/",
+    "https://www.pelago.com/en/activity/pg3yax7hd-yoga-class-sri-lanka--restorative-yin-galle/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "A way to slow down; many guests ask for it.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://commons.wikimedia.org/wiki/Category:Yoga"
+  ],
+  "notes": "Prices come from search-result summaries of reseller pages (many resellers block direct fetch). Resale prices, not official. Colombo studio LKR 900 drop-in; Ahangama from LKR 3,000; Weligama hostel LKR 2,500. Local studio prices may be lower than tourist listings.",
+  "confidence": "low"
+ },
+ {
+  "id": "spice-garden-visit",
+  "existing_id": null,
+  "name_feel": "Smell a garden of spices",
+  "name_plain": "Spice garden visit with cooking or massage",
+  "place": "Matale area and other gardens",
+  "region": "island-wide",
+  "nearest_stop": "kandy",
+  "drive_from_stop": "about 1 h (not from a source)",
+  "tags": [
+   "loc"
+  ],
+  "tile": "loc",
+  "what": "You walk with a guide through pepper, cinnamon, cardamom and herbs. You taste, learn their uses, and some gardens add a cooking class or oil massage.",
+  "duration_hours": 1.5,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "Easy to add to the road between the old cities and Kandy.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://commons.wikimedia.org/wiki/Category:Spice_garden_(Sri_Lanka)",
+   "https://commons.wikimedia.org/wiki/Category:Matale"
+  ],
+  "notes": "Many gardens are free to enter and sell products; class and lunch cost extra. No clean price. Included in other regions' tour packages; the Matale area belongs more to kandy-hills, so another expert may also list it.",
+  "confidence": "low"
+ },
+ {
+  "id": "vesak-lantern-festival",
+  "existing_id": null,
+  "name_feel": "See the lantern lights of Vesak",
+  "name_plain": "Vesak festival lanterns and dansal",
+  "place": "Colombo and all towns",
+  "region": "island-wide",
+  "nearest_stop": "colombo",
+  "drive_from_stop": "0 min",
+  "tags": [
+   "loc",
+   "hist"
+  ],
+  "tile": "loc",
+  "what": "For a week in May, towns are lit with lanterns, big picture displays and free food stalls called dansal. Colombo has many pandals, which are lit story stages.",
+  "duration_hours": 4,
+  "best_time_of_day": "evening",
+  "best_months": [
+   4
+  ],
+  "months_source": "https://www.adaderana.lk/news/121549/state-vesak-celebrations-2026-set-for-may-27june-2",
+  "closed_or_off": "Only the full-moon week of May; 2026 week was 27 May to 2 June",
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "A glowing local festival most travellers never see.",
+  "ethics_flag": "Busy, with big crowds. Alcohol and meat are not sold on the Poya day.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/wiki/Category:Vesak_(Sri_Lanka)",
+   "https://commons.wikimedia.org/wiki/Category:Vesak_lanterns"
+  ],
+  "notes": "2026 Vesak Poya was 30 May (Newsfirst, Ada Derana). 2027 date not checked. Hiru News: nearly 20 pandals in Colombo, over 15,000 dansal islandwide. Free to enjoy. Poson and Avurudu not researched yet.",
+  "confidence": "medium"
+ },
+ {
+  "id": "cycling-colombo-countryside",
+  "existing_id": null,
+  "name_feel": "Cycle through villages near Colombo",
+  "name_plain": "Guided bike ride from Colombo",
+  "place": "Colombo outskirts",
+  "region": "west-colombo",
+  "nearest_stop": "colombo",
+  "drive_from_stop": "0 min",
+  "tags": [
+   "adv",
+   "loc"
+  ],
+  "tile": "adv",
+  "what": "A guide leads you on quiet roads and tracks through paddy fields and villages. A support tuk-tuk can carry bags.",
+  "duration_hours": 4,
+  "best_time_of_day": "early morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Moderate",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 115,
+   "high": 115,
+   "typical": 115,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "4 h private ride, bikes, tuk-tuk pickup",
+   "sources": [
+    "https://www.travelocity.com/es/things-to-do/null.a715337.detalles-actividades",
+    "https://www.intrepidtravel.com/en/sri-lanka/cycle-sri-lanka-167055",
+    "https://www.tourradar.com/t/92884"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "Active and gentle, and it feels local.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://commons.wikimedia.org/wiki/Category:Cycling_in_Sri_Lanka"
+  ],
+  "notes": "Only one single-day price found (USD 115, a Travelocity listing from 2025 per summary). Multi-day tours from USD 1,492 to 3,926 per person (TourRadar, Intrepid). The tour block mixes one day price with three multi-day links; treat as thin.",
+  "confidence": "low"
+ }
+]

@@ -1,0 +1,772 @@
+[
+ {
+  "existing_id": null,
+  "tags": [
+   "beach",
+   "wild",
+   "adv"
+  ],
+  "best_months": [
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "months_source": "https://amazinglanka.com/wp/pigeon-island-national-park/",
+  "closed_or_off": "Oct-Mar sea can be rough; Navy may stop boats (per source)",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 25,
+   "currency": "USD",
+   "per": "foreign adult",
+   "child": 15,
+   "source": "https://amazinglanka.com/wp/pigeon-island-national-park/",
+   "seen": "2026-12-05",
+   "notes": "plus 18% tax on total per this page. SAARC adult USD 20. An older page (timeout.com, dated 2015) shows Rs2,765. Some tour listings say about LKR 13,000 pp, so the fee is uncertain"
+  },
+  "tour": {
+   "low": 44,
+   "high": 124,
+   "typical": 49,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "boat transfer, snorkel gear, guide; most listings do NOT include the park ticket",
+   "sources": [
+    "https://www.getyourguide.com/en-gb/trincomalee-l2669/pigeon-island-snorkeling-tour-from-uppuveli-beach-t220110/",
+    "https://www.getyourguide.com/trincomalee-l2669/all-inclusive-trincomalee-pigeon-island-tour-snorkeling-t790060/",
+    "https://www.getyourguide.com/trincomalee-l2669/trincomalee-pigeon-island-tour-snorkeling-t832110/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "ethics_flag": null,
+  "notes": "Tour prices read from search-result summaries of GetYourGuide pages (the pages themselves returned 403 when opened). Which listing is which price is not certain. Park fee conflicts between sources; confirm.",
+  "confidence": "medium",
+  "drive_from_stop": null,
+  "id": "pigeon-island-snorkel",
+  "name_feel": "Snorkel over coral at Pigeon Island",
+  "name_plain": "Pigeon Island National Park snorkelling trip",
+  "place": "Pigeon Island, Nilaveli",
+  "region": "east-coast",
+  "nearest_stop": "trinco",
+  "tile": "beach",
+  "what": "Take a short boat ride from Nilaveli beach to a small marine park. Snorkel over coral with reef fish, and often reef sharks and turtles.",
+  "duration_hours": 3,
+  "best_time_of_day": "morning",
+  "effort": "Easy",
+  "why_attracts": "Clear water and easy reef snorkelling close to the beach.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Pigeon+Island+Nilaveli&ns6=1"
+  ]
+ },
+ {
+  "existing_id": null,
+  "tags": [
+   "wild",
+   "adv"
+  ],
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 25,
+   "high": 200,
+   "typical": 70,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "boat, life jackets, water or snacks; yacht trips add breakfast and snorkelling",
+   "sources": [
+    "https://www.getyourguide.com/trincomalee-l2669/trincomalee-whale-dolphin-tour-navy-island-snorkeling-t1005546/",
+    "https://www.getyourguide.com/trincomalee-l2669/trincomalee-whale-dolphin-safari-tour-with-expert-guides-t246582/",
+    "https://www.expedia.com/things-to-do/trincomalee-whale-dolphin-safari-tour-with-expert-guides.a4811384.activity-details"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "ethics_flag": "Whale boats can crowd the animals and sightings are not guaranteed. Choose an operator that follows the whale watching code.",
+  "notes": "Typical USD 67-73 for shared or small-group 2-3 h trips (Trinco Bay Dive Center listings). Range from search-result summaries; pages blocked when opened. Best months not confirmed from a source; the east-coast sea season is about May-Sep per amazinglanka, but whale months for Trinco need a source.",
+  "confidence": "medium",
+  "drive_from_stop": null,
+  "id": "trinco-whales",
+  "name_feel": "Look for blue whales off Trinco",
+  "name_plain": "Trincomalee whale and dolphin watching boat tour",
+  "place": "Trincomalee coast",
+  "region": "east-coast",
+  "nearest_stop": "trinco",
+  "tile": "wild",
+  "what": "Go out on a small boat at about 6 am to look for whales and dolphins. Some trips add snorkelling at Navy Island or Pigeon Island.",
+  "duration_hours": 3,
+  "best_time_of_day": "early morning",
+  "why_attracts": "A chance to see blue whales and spinner dolphins without the crowds of the south.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Blue+whale+Sri+Lanka&ns6=1"
+  ]
+ },
+ {
+  "existing_id": null,
+  "tags": [
+   "hist"
+  ],
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "ethics_flag": null,
+  "notes": "Remove shoes and dress modestly (per holidify/Time Out type guides surfaced in search: https://www.holidify.com/places/trincomalee/sightseeing-and-things-to-do.html). No entry fee price found; ticket null. Road passes through a fort area: bring passport per one guide. Not sold as a stand-alone tour.",
+  "confidence": "low",
+  "drive_from_stop": null,
+  "id": "koneswaram-temple",
+  "name_feel": "Pray at a temple above the sea",
+  "name_plain": "Koneswaram Temple, Trincomalee",
+  "place": "Swami Rock, Trincomalee",
+  "region": "east-coast",
+  "nearest_stop": "trinco",
+  "tile": "hist",
+  "what": "Walk up to a Hindu temple of Shiva on a high cliff over Trincomalee bay. See the colourful carved towers and the sea views.",
+  "duration_hours": 1.5,
+  "best_time_of_day": "early morning or late afternoon",
+  "effort": "Easy",
+  "why_attracts": "A famous, very old Hindu shrine with big sea views.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Koneswaram+temple+Trincomalee&ns6=1"
+  ]
+ },
+ {
+  "existing_id": null,
+  "tags": [
+   "loc",
+   "hist"
+  ],
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "ethics_flag": null,
+  "notes": "One guide says about 7 km from Trincomalee centre, another conflicts; entry said to be free (source: https://www.holidify.com/places/trincomalee/sightseeing-and-things-to-do.html, from search summary). Treat distance and fee as unconfirmed.",
+  "confidence": "low",
+  "drive_from_stop": null,
+  "id": "kanniya-hot-springs",
+  "name_feel": "Dip in seven ancient hot wells",
+  "name_plain": "Kanniya Hot Springs",
+  "place": "Kanniya, near Trincomalee",
+  "region": "east-coast",
+  "nearest_stop": "trinco",
+  "tile": "loc",
+  "what": "Visit seven square wells of warm water linked to the Ramayana story. Pilgrims bathe here. Visitors can pour the water over themselves.",
+  "duration_hours": 1,
+  "best_time_of_day": "morning",
+  "effort": "Easy",
+  "why_attracts": "Unusual hot water in a tropical place, with a legend attached.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Kanniya+hot+springs&ns6=1"
+  ]
+ },
+ {
+  "existing_id": null,
+  "tags": [
+   "beach",
+   "calm",
+   "rom"
+  ],
+  "best_months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "months_source": "https://amazinglanka.com/wp/pigeon-island-national-park/",
+  "closed_or_off": "Rough sea Oct-Mar (per source)",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "ethics_flag": null,
+  "notes": "Marble Beach is said to be run by the Navy (one guide; not confirmed). Water clear May-Oct, visibility over 20 m (guide in search summary). No entry price found.",
+  "confidence": "low",
+  "drive_from_stop": null,
+  "id": "nilaveli-marble-beach",
+  "name_feel": "Swim in calm turquoise water",
+  "name_plain": "Nilaveli Beach and Marble Beach",
+  "place": "Nilaveli and Marble Bay, Trincomalee",
+  "region": "east-coast",
+  "nearest_stop": "trinco",
+  "tile": "beach",
+  "what": "Relax on a long white-sand beach (Nilaveli) or a quiet sheltered cove (Marble Beach). The water is calm for swimming in the dry season.",
+  "duration_hours": 3,
+  "best_time_of_day": "morning",
+  "effort": "Easy",
+  "why_attracts": "Quiet east-coast beaches, less busy than the south.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Nilaveli+beach&ns6=1"
+  ]
+ },
+ {
+  "existing_id": null,
+  "tags": [
+   "beach",
+   "adv"
+  ],
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 39,
+   "high": 39,
+   "typical": 39,
+   "currency": "USD",
+   "per": "adult (15 min jet ski)",
+   "what_it_includes": "15 minute jet ski",
+   "sources": [
+    "https://www.expedia.co.uk/things-to-do/jet-skiing-in-pasikudah.a50703648.activity-details",
+    "https://lakpura.com/products/water-sports-from-pasikuda"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "ethics_flag": null,
+  "notes": "Only 2 listings. Lakpura bundle (jet ski, donut or ski, kayak, 15 min each) from LKR 36,800 (total, see page). Anantara (Kalutara, not Pasikudah) list: jet ski LKR 16,500, banana boat LKR 4,500 pp. Drive from Trincomalee is roughly 2 h per a whale tour listing; nearest_stop trinco is a rough choice. Pasikudah is far from our other stops.",
+  "confidence": "low",
+  "drive_from_stop": null,
+  "id": "pasikudah-water-sports",
+  "name_feel": "Wade in the shallowest bay",
+  "name_plain": "Pasikudah beach and water sports",
+  "place": "Pasikudah Bay",
+  "region": "east-coast",
+  "nearest_stop": "trinco",
+  "tile": "beach",
+  "what": "Walk far out into a very shallow, calm bay. Try a jet ski, kayak or donut ride on the beach.",
+  "duration_hours": 3,
+  "best_time_of_day": "morning",
+  "effort": "Easy",
+  "why_attracts": "Shallow safe water that suits families.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Pasikudah+beach&ns6=1"
+  ]
+ },
+ {
+  "existing_id": null,
+  "tags": [
+   "loc",
+   "calm"
+  ],
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "ethics_flag": null,
+  "notes": "Boat rides are informal: local fishermen, arranged by guesthouses, small fee (no price found). Singing fish are not guaranteed (a writer heard none). Months: one guide says Apr-Sep most reliable; not confirmed. Source: https://www.timeout.com/sri-lanka/travel/are-you-batti-bound (from search).",
+  "confidence": "low",
+  "drive_from_stop": null,
+  "id": "batticaloa-lagoon",
+  "name_feel": "Listen for the singing fish",
+  "name_plain": "Batticaloa lagoon boat ride and singing fish",
+  "place": "Batticaloa lagoon and Kallady Bridge",
+  "region": "east-coast",
+  "nearest_stop": "trinco",
+  "tile": "loc",
+  "what": "Take a small boat on the lagoon past fishing villages, the Dutch fort and lighthouse. At night near Kallady Bridge some people hear 'singing' sounds from the water.",
+  "duration_hours": 2,
+  "best_time_of_day": "evening",
+  "effort": "Easy",
+  "why_attracts": "A rare natural sound and calm lagoon life.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Batticaloa+lagoon&ns6=1"
+  ]
+ },
+ {
+  "existing_id": null,
+  "tags": [
+   "adv",
+   "beach",
+   "soc"
+  ],
+  "best_months": [
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "months_source": "https://amazinglanka.com/wp/pigeon-island-national-park/",
+  "closed_or_off": null,
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 25,
+   "high": 80,
+   "typical": 35,
+   "currency": "USD",
+   "per": "adult (beginner lesson)",
+   "what_it_includes": "board and instructor; some include pickup",
+   "sources": [
+    "https://www.expedia.com/things-to-do/waverise-beginner-surf-experience-surf-lesson.a48334538.activity-details",
+    "https://www.travelocity.com/things-to-do/arugam-bay-surf-lessons-beginner-surf-experience.a48334538.activity-details",
+    "https://www.expedia.ca/things-to-do/a.a51800694.activity-details"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "ethics_flag": null,
+  "notes": "Prices from search summaries: USD 35, USD 39.67, AU$72 (90 min WaveRise), EUR 25-30 (Pappy's). Mixed currencies converted by me to rough USD range only for low/high; supervisor should recheck. best_months uses the east-coast season (May-Sep) from the Pigeon Island page, not a surf source: low confidence.",
+  "confidence": "low",
+  "drive_from_stop": null,
+  "id": "arugam-bay-surf",
+  "name_feel": "Catch your first wave",
+  "name_plain": "Arugam Bay surf lesson",
+  "place": "Arugam Bay",
+  "region": "east-coast",
+  "nearest_stop": "arugam",
+  "tile": "adv",
+  "what": "Take a 1 to 2 hour lesson on a gentle beach break with a local instructor. Boards are included.",
+  "duration_hours": 1.5,
+  "best_time_of_day": "morning",
+  "effort": "Moderate",
+  "why_attracts": "One of the best-known surf towns in Asia, with a relaxed bar and cafe scene.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Arugam+Bay+surf&ns6=1"
+  ]
+ },
+ {
+  "existing_id": null,
+  "tags": [
+   "wild"
+  ],
+  "best_months": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "months_source": "https://amazinglanka.com/wp/kumana-national-park/",
+  "closed_or_off": null,
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 12,
+   "currency": "USD",
+   "per": "foreign adult",
+   "child": 6,
+   "source": "https://amazinglanka.com/wp/kumana-national-park/",
+   "seen": "2026-12-05",
+   "notes": "plus 18% tax, USD 10 group fee per vehicle, LKR 300 vehicle fee. Page says figures may be old; call 1919"
+  },
+  "tour": {
+   "low": 71.61,
+   "high": 137.5,
+   "typical": 100,
+   "currency": "USD",
+   "per": "adult (half day, jeep, some with tickets)",
+   "what_it_includes": "jeep and driver; some listings add tickets",
+   "sources": [
+    "https://www.travelocity.com/things-to-do/kumana-national-park-half-day-jeep-safari.a48377700.activity-details",
+    "https://www.expedia.com/things-to-do/half-day-wild-safari-in-kumana-national-park.a48085485.activity-details",
+    "https://www.expedia.com.au/things-to-do/kumana-national-park-full-day-safari-05-00-am-06-00-pm.a51674012.activity-details"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "ethics_flag": null,
+  "notes": "Months Apr-Jul are the migratory bird season per source. Prices from search summaries (pages blocked).",
+  "confidence": "medium",
+  "drive_from_stop": "12 km south of Arugam Bay (per source)",
+  "id": "kumana-safari",
+  "name_feel": "Spot painted storks and leopards",
+  "name_plain": "Kumana National Park jeep safari",
+  "place": "Kumana National Park",
+  "region": "east-coast",
+  "nearest_stop": "arugam",
+  "tile": "wild",
+  "what": "Ride a jeep through lagoons and scrub looking for water birds, elephants and sometimes leopards. Best known for its bird colonies.",
+  "duration_hours": 5,
+  "best_time_of_day": "early morning",
+  "effort": "Easy",
+  "why_attracts": "Fewer jeeps than Yala and great birds.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Kumana+National+Park&ns6=1"
+  ]
+ },
+ {
+  "existing_id": null,
+  "tags": [
+   "wild"
+  ],
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 12,
+   "currency": "USD",
+   "per": "foreign adult",
+   "child": 6,
+   "source": "https://amazinglanka.com/wp/lahugala-kitulana-national-park/",
+   "seen": "2026-12-05",
+   "notes": "plus 18% tax and vehicle fees; page says gazetted 2022 and also cites 2026/27; call 1919"
+  },
+  "tour": null,
+  "popularity": null,
+  "ethics_flag": null,
+  "notes": "One tour listing mentions Lahugala as an optional add-on to Trincomalee-Arugam Bay transfers. No stand-alone tour price found. Best months not sourced.",
+  "confidence": "medium",
+  "drive_from_stop": null,
+  "id": "lahugala-elephants",
+  "name_feel": "See wild elephants by the roadside",
+  "name_plain": "Lahugala Kitulana National Park elephants",
+  "place": "Lahugala, near Arugam Bay",
+  "region": "east-coast",
+  "nearest_stop": "arugam",
+  "tile": "wild",
+  "what": "Look for wild elephants at the tank edge and on the grass in this small park. Often done on the way to or from Arugam Bay.",
+  "duration_hours": 2,
+  "best_time_of_day": "late afternoon",
+  "why_attracts": "Elephants without a long safari day.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Lahugala+elephants&ns6=1"
+  ]
+ },
+ {
+  "existing_id": null,
+  "tags": [
+   "hist",
+   "rom",
+   "calm"
+  ],
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": null,
+   "high": null,
+   "typical": null,
+   "currency": null,
+   "per": null,
+   "what_it_includes": "Elephant Rock sunrise/sunset tour with meals exists",
+   "sources": [
+    "https://www.getyourguide.com/arugam-bay-l124653/arugam-bay-elephant-rock-sunrise-or-sunset-tour-with-meals-t951096/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "ethics_flag": null,
+  "notes": "Price not found, so tour amounts are null (one listing only). Muhudu Maha Viharaya appears in Arugam Bay transfer itineraries.",
+  "confidence": "low",
+  "drive_from_stop": null,
+  "id": "elephant-rock-muhudu",
+  "name_feel": "Watch sunrise at Elephant Rock",
+  "name_plain": "Elephant Rock and Muhudu Maha Viharaya",
+  "place": "Arugam Bay / Pottuvil",
+  "region": "east-coast",
+  "nearest_stop": "arugam",
+  "tile": "hist",
+  "what": "Visit an old seaside temple at Pottuvil, then climb a small rock for views over the sea. Elephant Rock is a sunrise and sunset spot a short drive from town.",
+  "duration_hours": 3,
+  "best_time_of_day": "sunrise or sunset",
+  "effort": "Easy",
+  "why_attracts": "Easy sunrise spot and a quiet old temple.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Muhudu+Maha+Viharaya&ns6=1"
+  ]
+ },
+ {
+  "existing_id": null,
+  "tags": [
+   "wild",
+   "adv"
+  ],
+  "best_months": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "months_source": "https://thrillophilia.com/attractions/gal-oya-national-park",
+  "closed_or_off": null,
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 12,
+   "currency": "USD",
+   "per": "foreign adult",
+   "child": 6,
+   "source": "https://amazinglanka.com/wp/gal-oya-national-park/",
+   "seen": "2026-12-05",
+   "notes": "plus 18% tax, USD 10 per vehicle, LKR 300 vehicle fee; page says confirm on 1919"
+  },
+  "tour": {
+   "low": 50,
+   "high": 85,
+   "typical": 84,
+   "currency": "USD",
+   "per": "adult or private group (unclear)",
+   "what_it_includes": "boat safari; some add breakfast or snacks",
+   "sources": [
+    "https://www.klook.com/activity/238454/",
+    "https://www.expedia.com/things-to-do/gal-oya-national-park-safari-boat-adventure-from-arugam-bay.a50707433.activity-details",
+    "https://lakpura.com/products/gal-oya-national-park-boat-safari"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "ethics_flag": null,
+  "notes": "Months Mar-Jul from search summary of thrillophilia (not opened). Klook USD 50 is a private 2 h cruise and may be per group; Expedia USD 85 6 h per adult; another USD 84 per person. Prices not confirmed from opened pages.",
+  "confidence": "low",
+  "drive_from_stop": null,
+  "id": "gal-oya-boat-safari",
+  "name_feel": "Watch elephants swim across a lake",
+  "name_plain": "Gal Oya National Park boat safari",
+  "place": "Senanayake Samudraya, Gal Oya",
+  "region": "east-coast",
+  "nearest_stop": "arugam",
+  "tile": "wild",
+  "what": "Take a boat on a big lake. Wild elephants swim between islands and the shore. Sometimes you walk with a tracker as well.",
+  "duration_hours": 4,
+  "best_time_of_day": "early morning",
+  "effort": "Easy",
+  "why_attracts": "Rare chance to see elephants swimming.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Gal+Oya+elephants+swimming&ns6=1"
+  ]
+ },
+ {
+  "existing_id": null,
+  "tags": [
+   "hist",
+   "loc"
+  ],
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 84,
+   "high": 135,
+   "typical": 84,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "hotel pickup, guide, entrance fees, lunch (Explore Yarl full day); Expedia 4 h city tour USD 135",
+   "sources": [
+    "https://ceylontravel.net/jaffna-temples-royal-palaces-and-coastal-heritage-tour/",
+    "https://sg.trip.com/things-to-do/detail/97847434/",
+    "https://www.expedia.co.uk/things-to-do/private-jaffna-city-tour-temples.a48703613.activity-details"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": {
+   "signal": "Reviews of the Explore Yarl full-day tour (7 reviews, 5.0)",
+   "value": 7,
+   "source": "https://ceylontravel.net/jaffna-temples-royal-palaces-and-coastal-heritage-tour/"
+  },
+  "ethics_flag": null,
+  "notes": "Opened: ceylontravel.net (USD 84 'from', currency shown only as $). Trip.com SGD 96.71 and Expedia USD 135 from search summaries only. Temple entry fee not found.",
+  "confidence": "medium",
+  "drive_from_stop": null,
+  "id": "jaffna-city-temples",
+  "name_feel": "Taste Tamil culture in Jaffna",
+  "name_plain": "Jaffna city tour: Nallur temple, fort, library",
+  "place": "Jaffna",
+  "region": "north",
+  "nearest_stop": "jaffna",
+  "tile": "hist",
+  "what": "Visit Nallur Kandaswamy temple, the old Dutch fort, the famous library and Keerimalai springs. Stop for lunch at a local restaurant.",
+  "duration_hours": 10,
+  "best_time_of_day": "morning",
+  "effort": "Easy",
+  "why_attracts": "A different culture, food and temples few tourists reach.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Nallur+Kandaswamy+temple&ns6=1"
+  ]
+ },
+ {
+  "existing_id": null,
+  "tags": [
+   "adv",
+   "hist",
+   "loc"
+  ],
+  "best_months": [
+   9,
+   10,
+   11,
+   0,
+   1,
+   2,
+   3
+  ],
+  "months_source": "https://lakpura.rezdy.com/330030/delft-island-cruise",
+  "closed_or_off": "Delft cruise listed Oct-Apr only; ferry can skip Nainativu in bad weather",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 78,
+   "high": 130,
+   "typical": 115,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "private day trip, transport, ferry, guide; some include lunch",
+   "sources": [
+    "https://www.expedia.com/things-to-do/full-day-tour-delft-and-nainativu-island-adventure-from-jaffna.a50793113.activity-details",
+    "https://lakpura.com/products/delft-island-and-velanai-island-from-jaffna",
+    "https://www.expedia.com/things-to-do/delft-and-nagadeepa-islands-private-day-trip-from-jaffna.a1103136.activity-details"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "ethics_flag": null,
+  "notes": "Prices from search summaries only: Explore YARL USD 130; Recharge Travels EUR 78; Lakpura USD 103.49 (min 2). Month window is the Rezdy cruise season, not a weather study; low confidence.",
+  "confidence": "low",
+  "drive_from_stop": null,
+  "id": "delft-nainativu-islands",
+  "name_feel": "Sail to wild-pony islands",
+  "name_plain": "Delft Island and Nainativu day trip from Jaffna",
+  "place": "Delft and Nainativu islands",
+  "region": "north",
+  "nearest_stop": "jaffna",
+  "tile": "adv",
+  "what": "Take a ferry to Nainativu for its temples, then to Delft to see wild ponies, the old Dutch fort and a baobab tree. A long day.",
+  "duration_hours": 9,
+  "best_time_of_day": "early morning",
+  "effort": "Moderate",
+  "why_attracts": "Remote island scenery and living Tamil culture.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Delft+island+ponies&ns6=1"
+  ]
+ },
+ {
+  "existing_id": null,
+  "tags": [
+   "loc"
+  ],
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "ethics_flag": null,
+  "notes": "No source opened for prices or popularity; ticket and tour null. Needs a sourced food-tour listing before use.",
+  "confidence": "low",
+  "drive_from_stop": null,
+  "id": "jaffna-food",
+  "name_feel": "Eat crab curry and palmyra sweets",
+  "name_plain": "Jaffna food and market walk",
+  "place": "Jaffna",
+  "region": "north",
+  "nearest_stop": "jaffna",
+  "tile": "loc",
+  "what": "Try Jaffna crab curry, palmyra sweets, dosa and local markets. Often done with a guide as part of a city day.",
+  "duration_hours": 2,
+  "best_time_of_day": "lunch",
+  "why_attracts": "Strong, spicy Northern food unlike the south.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Jaffna+crab+curry&ns6=1"
+  ]
+ },
+ {
+  "existing_id": null,
+  "tags": [
+   "hist",
+   "wild",
+   "loc"
+  ],
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "ethics_flag": null,
+  "notes": "Sources (from search): https://www.timeout.com/sri-lanka/attractions/a-mannar-adventure (opened) and https://www.lonelyplanet.com/points-of-interest/baobab-tree-pallimunai/1195287. Baobab age 700-800 years (sources differ). No price or drive time found.",
+  "confidence": "low",
+  "drive_from_stop": null,
+  "id": "mannar-baobab-adams-bridge",
+  "name_feel": "Reach the edge of Adam's Bridge",
+  "name_plain": "Mannar island: baobab, fort and Adam's Bridge",
+  "place": "Mannar Island and Talaimannar",
+  "region": "north",
+  "nearest_stop": "jaffna",
+  "tile": "hist",
+  "what": "See the huge old baobab tree and the Dutch fort in Mannar town. Drive to Talaimannar for views of Adam's Bridge, the line of shoals toward India.",
+  "duration_hours": 6,
+  "best_time_of_day": "morning",
+  "why_attracts": "Remote and quiet; wild donkeys and old trade history.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Mannar+baobab&ns6=1"
+  ]
+ },
+ {
+  "existing_id": null,
+  "tags": [
+   "wild",
+   "calm"
+  ],
+  "best_months": [
+   11,
+   0,
+   1,
+   2,
+   3
+  ],
+  "months_source": "https://www.srilankatailormade.com/jetwing-hotspots/mannar/",
+  "closed_or_off": null,
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "ethics_flag": null,
+  "notes": "Ramsar site since July 2010, about 4,839 ha. Sources disagree: Dec-Apr or peak Jan-Mar. I could not tell which page gave which; months_source is one of the surfaced pages, not opened.",
+  "confidence": "low",
+  "drive_from_stop": null,
+  "id": "vankalai-flamingos",
+  "name_feel": "Watch flamingos on the lagoon",
+  "name_plain": "Vankalai Sanctuary flamingo and bird watching",
+  "place": "Vankalai, Mannar",
+  "region": "north",
+  "nearest_stop": "jaffna",
+  "tile": "wild",
+  "what": "Visit a large wetland where flamingos and other migrant birds feed. Go at first light for the best light and birds.",
+  "duration_hours": 3,
+  "best_time_of_day": "early morning",
+  "effort": "Easy",
+  "why_attracts": "Large flocks of flamingos in a quiet place.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Vankalai+flamingos&ns6=1"
+  ]
+ }
+]

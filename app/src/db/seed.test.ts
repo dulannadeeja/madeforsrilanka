@@ -43,10 +43,10 @@ describe("database + sample data", () => {
     expect(pl.find((p) => p.id === "tangalle")?.lat).toBeTypeOf("number");
   });
 
-  it("has 3 hotel levels per stop, 18 things to do, prices and vehicles; prices are real (owner, 2026-12-02), hotels stay samples", async () => {
+  it("has 3 hotel levels per stop, 102 things to do (18 + 84 from research), prices and vehicles; prices are real (owner, 2026-12-02), hotels stay samples", async () => {
     const h = await db.select().from(t.hotels);
     expect(h.filter((x) => x.placeId === "kandy").map((x) => x.level).sort()).toEqual(["Boutique", "Luxury", "Simple"]);
-    expect((await db.select().from(t.experiences)).length).toBe(18);
+    expect((await db.select().from(t.experiences)).length).toBe(102);
     const ps = await db.select().from(t.priceSettings);
     expect(ps.find((p) => p.key === "driver.stay_per_night")!.valueUsd).toBe(25);
     const cost = new Set(COST_SETTINGS.map((c) => c.key)); // cost model numbers are samples until the owner sends real ones (decisions.md 2026-12-04)

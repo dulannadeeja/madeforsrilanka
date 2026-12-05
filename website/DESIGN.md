@@ -190,6 +190,7 @@ Photography page (principles, page recipe, crops, look, video, permission and la
 - Real only: own photos or guests' with permission; no stock, no AI images. Current mockup photos are AI-looking placeholders and must all be replaced before launch.
 - Every page: 1 wide view, 2 close details, 1 people moment, plus one silent 3–10 s clip where useful. Natural light and colours, light edits only, subject inside the middle 60% so every crop works.
 - Crops: hero 16:8 and 4:5, cards 4:3, vibe 3:2, stories 9:16, link preview 1.91:1. Upload originals; the site serves WebP/AVIF; page under ~2 MB on phones.
+- Things to do (Dulan, 2026-12-05): until our own photos exist, a thing may use free-licence Wikimedia Commons photos (CC0, public domain, CC BY, CC BY-SA), 4 per thing, photo 1 the main photo. Each shows a small credit under the gallery: "Photos: author · licence · Wikimedia Commons", with links. No "Placeholder photo" badge on these.
 - Permission: guests per photo on WhatsApp (withdrawable, GDPR); children only with a parent's yes; friends' and drone footage with written permission; drones only flown legally (CAASL); no baited or captive wildlife.
 
 ## Travel guides

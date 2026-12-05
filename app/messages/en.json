@@ -1415,7 +1415,9 @@
       "chooseDate": "Choose a date",
       "onTheWay": "Done on the way, as part of a round trip.",
       "plan": "Plan a trip with this"
-    }
+    },
+    "photosBy": "Photos:",
+    "timesWithGuide": "Your driver-guide plans the times with you."
   },
   "Places": {
     "metaTitle": "Places to visit in Sri Lanka · MadeForSriLanka",
@@ -2036,7 +2038,8 @@
     "seaNights": "{n, plural, one {# extra night} other {# extra nights}} by the sea",
     "airport": "The airport",
     "flyOn": "Short drive to the airport for your onward flight",
-    "flyHome": "Drive to the airport for your flight"
+    "flyHome": "Drive to the airport for your flight",
+    "activity": "An activity"
   },
   "Mail": {
     "foot": "MadeForSriLanka · private Sri Lanka trips with your own driver-guide",

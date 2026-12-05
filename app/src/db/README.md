@@ -17,6 +17,12 @@ PostgreSQL, through Drizzle. Tables are in `schema.ts`. The SQL that creates the
 **Rules:**
 - Money is whole USD.
 - `is_sample = true` marks sample data. All seed data is a sample until the owner changes it in the admin.
+- A thing to do is `live` or `hidden` (`experiences.status`). Hide a thing; never delete one that is used. Use `src/lib/things/admin.ts` (`removeThing`, `hideThing`, `showThing`, `renameThing`).
+- Database triggers (migration `0014_things_safety.sql`) keep trips safe, even from plain SQL:
+  - a thing's id never changes, and it is lowercase words joined by "-" (e.g. `nine-arches`);
+  - a thing that a trip day or place uses cannot be deleted;
+  - a trip day (`included`, `add_ons`) or a place (`things_to_do`) cannot point to a thing that does not exist.
+- So the seed clears trip days and places before things to do, and adds things to do first.
 
 ## Commands (inside `app/`, with `DATABASE_URL` set)
 
