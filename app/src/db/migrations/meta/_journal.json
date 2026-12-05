@@ -162,6 +162,13 @@
       "when": 1796498846218,
       "tag": "0022_thing_trip_addons",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796500218040,
+      "tag": "0023_park_prices",
+      "breakpoints": true
     }
   ]
 }

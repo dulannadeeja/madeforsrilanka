@@ -86,7 +86,7 @@
    "placeLabel": "Kaudulla National Park",
    "region": "cultural",
    "timeText": "3 h",
-   "fromPriceUsd": 40,
+   "fromPriceUsd": 95,
    "bestMonths": "Oct–Dec",
    "effort": "Easy",
    "goodWithKids": true,
@@ -107,7 +107,8 @@
     "inc": [
      "Your private driver-guide",
      "Hotel pickup and drop-off in Sigiriya",
-     "Entry ticket"
+     "Entry ticket",
+     "Jeep and park service charge"
     ],
     "exc": [
      "Tips"
@@ -707,7 +708,7 @@
    "placeLabel": "Wasgamuwa National Park",
    "region": "cultural",
    "timeText": "3 h",
-   "fromPriceUsd": 55,
+   "fromPriceUsd": 125,
    "bestMonths": "May–Sep",
    "effort": "Easy",
    "goodWithKids": true,
@@ -728,7 +729,8 @@
     "inc": [
      "Your private driver-guide",
      "Hotel pickup and drop-off in Polonnaruwa",
-     "Entry ticket"
+     "Entry ticket",
+     "Jeep and park service charge"
     ],
     "exc": [
      "Tips"
@@ -3609,7 +3611,7 @@
    "placeLabel": "Bundala National Park",
    "region": "yala",
    "timeText": "4 h",
-   "fromPriceUsd": 30,
+   "fromPriceUsd": 85,
    "bestMonths": "Oct–May",
    "effort": "Easy",
    "goodWithKids": true,
@@ -3630,7 +3632,8 @@
     "inc": [
      "Your private driver-guide",
      "Hotel pickup and drop-off in Yala",
-     "Entry ticket"
+     "Entry ticket",
+     "Jeep and park service charge"
     ],
     "exc": [
      "Tips"
@@ -6298,8 +6301,8 @@
    "position": 0,
    "name": "Private day trip",
    "detail": "3 h",
-   "priceFor2Usd": 40,
-   "extraPersonUsd": 20,
+   "priceFor2Usd": 95,
+   "extraPersonUsd": 30,
    "isSample": true
   },
   {
@@ -6379,8 +6382,8 @@
    "position": 0,
    "name": "Private day trip",
    "detail": "3 h",
-   "priceFor2Usd": 55,
-   "extraPersonUsd": 30,
+   "priceFor2Usd": 125,
+   "extraPersonUsd": 60,
    "isSample": true
   },
   {
@@ -6712,7 +6715,7 @@
    "position": 0,
    "name": "Private day trip",
    "detail": "4 h",
-   "priceFor2Usd": 30,
+   "priceFor2Usd": 85,
    "extraPersonUsd": 15,
    "isSample": true
   },
@@ -7095,8 +7098,8 @@
    "position": 9,
    "name": "On your trip",
    "detail": "Local operator",
-   "priceFor2Usd": 55,
-   "extraPersonUsd": 30,
+   "priceFor2Usd": 85,
+   "extraPersonUsd": 15,
    "isSample": true,
    "onTrip": true
   },
@@ -7225,8 +7228,8 @@
    "position": 9,
    "name": "On your trip",
    "detail": "Local operator",
-   "priceFor2Usd": 90,
-   "extraPersonUsd": 45,
+   "priceFor2Usd": 95,
+   "extraPersonUsd": 30,
    "isSample": true,
    "onTrip": true
   },
@@ -7505,8 +7508,8 @@
    "position": 9,
    "name": "On your trip",
    "detail": "Local operator",
-   "priceFor2Usd": 105,
-   "extraPersonUsd": 55,
+   "priceFor2Usd": 125,
+   "extraPersonUsd": 60,
    "isSample": true,
    "onTrip": true
   },

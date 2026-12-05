@@ -70,4 +70,14 @@ describe("84 new things to do", () => {
     expect(withMonths.length).toBe(11);
     for (const x of M) if (x.peakMonths) expect(sql, x.id).toContain(`SET "months" = ${arr(x.months)}, "peak_months" = ${arr(x.peakMonths)} WHERE "id" = '${x.id}'`);
   });
+  it("park day trips include the jeep, the tickets and the service charge (Dulan, 2026-12-05; migration 0023)", () => {
+    const sql = readFileSync(new URL("../migrations/0023_park_prices.sql", import.meta.url), "utf8");
+    for (const id of ["kaudulla", "bundala", "wasgamuwa"]) {
+      const x = X.find((y) => y.id === id)! as unknown as { fromPriceUsd: number; ticketAdultUsd: number; details: { inc: string[] } };
+      expect(x.fromPriceUsd, id).toBeGreaterThanOrEqual(Math.ceil(2 * x.ticketAdultUsd * 1.18 + 10 * 1.18)); // never below the tickets alone
+      expect(x.details.inc).toContain("Jeep and park service charge");
+      for (const o of O.filter((y) => y.experienceId === id)) expect(o.priceFor2Usd, id).toBe(x.fromPriceUsd);
+      expect(sql).toContain(`SET "price_for_2_usd" = ${x.fromPriceUsd}, "extra_person_usd" = ${O.find((y) => y.experienceId === id)!.extraPersonUsd} WHERE "experience_id" = '${id}'`);
+    }
+  });
 });
