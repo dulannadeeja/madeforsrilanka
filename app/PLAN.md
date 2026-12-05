@@ -50,6 +50,21 @@ From the owner interview (2026-11-22):
 | 8 | **Search and speed:** titles, Google descriptions, sitemap, structured data, image sizes, under 2.5 s, accessibility check | Lighthouse and accessibility checks pass |
 | 9 | **Launch checklist:** real prices, photos, phone number, terms, privacy, PayHere live, domain | The owner signs off |
 
+## Step 7 in detail: admin and connected prices (Dulan, 2026-12-04)
+
+Goal: admins change trips, days, things to do, tickets, hotels, guide pay and vehicle rates while the business runs, and every price stays right. **No admin pages for now** (Dulan, 2026-12-04): build the website ready for them. Order now: 7.1 (a Vercel setting), 7.3, 7.6, 7.5 (only "pages refresh when data changes"), 7.7 (only "save cost and profit"); later: 7.2, 7.4, the preview in 7.5, the list in 7.7. Rules: `../decisions.md` 2026-12-04 ("Cost + margin" line). One pull request per row; each with tests for every money rule.
+
+| # | Step | Done when |
+| --- | --- | --- |
+| 7.1 | **Test sites get their own database** (a Neon branch per preview). Today previews and the live site share one database, so a branch's database change reaches live data before the merge | A preview's database change does not touch the live data |
+| 7.2 | **Admin base:** `/admin`, email-code login, two roles (owner, staff), a change log (who, when, old → new). Not indexed | The owner and a staff member log in; staff can't open owner pages |
+| 7.3 | **Cost model:** costs (guide pay per day, the guide's room and meals per night, vehicle day + km rates per type, hotel cost per room night per level, ticket costs, things-to-do costs, extras) and one margin per kind. The price engine builds each line as cost + margin. A switch keeps the live site on today's prices until the owner turns it on. Sample costs labelled | Every price line has a test; with the switch off, every price equals today's |
+| 7.4 | **Admin editing:** prices, costs and margins (owner); trips, routes and days, places, things to do and their options, hotels, vehicles, guides, photos (staff) | An admin changes each building block and the site uses it |
+| 7.5 | **Preview, then publish:** changes wait as a draft; the admin shows how every trip price moves; Publish updates the site within a minute (pages refreshed on publish, not every 5 minutes) | A wrong price never goes live without the preview |
+| 7.6 | **Quotes hold 7 days:** a sent or crew-made plan saves its price and keeps it for 7 days; Book shows "The price changed from X to Y" otherwise | A price change does not change a 3-day-old quote |
+| 7.7 | **Bookings and payments list,** with the cost and profit saved with each booking | The owner sees the profit on each booking |
+| 7.8 | **Switch on:** the owner enters real costs and margins, checks the preview, and turns the cost model on | The owner signs off |
+
 ## Rules for building
 
 - The mockup is the guide for looks and wording; `decisions.md` wins on rules.
