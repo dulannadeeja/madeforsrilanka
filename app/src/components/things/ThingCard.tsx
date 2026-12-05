@@ -37,13 +37,14 @@ export function ThingCard({ x, pick, className = "", eager }: { x: Thing; pick?:
 }
 
 /** A row of cards that scrolls sideways, with an optional "See all". */
-export function ThingRow({ title, list, onAll, pick, eager = 0 }: { title: React.ReactNode; list: Thing[]; onAll?: () => void; pick?: boolean; eager?: number }) {
+export function ThingRow({ title, list, onAll, pick, eager = 0, bar }: { title: React.ReactNode; list: Thing[]; onAll?: () => void; pick?: boolean; eager?: number; /** a line between the title and the cards (Kotiya's picks: what they are based on) */ bar?: React.ReactNode }) {
   const t = useTranslations("Things.card");
   if (!list.length) return null;
   return (
     <section className="mt-6 sm:mt-[30px]">
       <div className="flex items-baseline justify-between gap-3"><h2 className="flex items-center gap-2.5 text-[19px] font-medium leading-tight tracking-[-0.015em] sm:text-[22px]">{title}</h2>
         {onAll && <button type="button" onClick={onAll} className="inline-flex min-h-[44px] items-center text-[15px] font-medium underline underline-offset-4">{t("seeAll")}</button>}</div>
+      {bar}
       <div className="-mx-4 mt-3 flex snap-x snap-mandatory scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-1.5 pt-0.5 [scrollbar-width:none] sm:gap-3.5">
         {list.map((x, i) => <ThingCard key={x.id} x={x} pick={pick} eager={i < eager} className="shrink-0 basis-[46%] snap-start sm:basis-[min(260px,62%)]" />)}
       </div>
