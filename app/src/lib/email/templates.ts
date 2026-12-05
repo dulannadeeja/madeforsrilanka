@@ -15,7 +15,7 @@ export type BookingMail = {
   bank: { sample: boolean; note?: string; rows: string[][] };
 };
 export type ReceiptMail = { to: string; name: string; ref: string; title: string; paid: number; total: number; providerRef: string; myBooking: string };
-export type PlanMail = { to: string; title: string; summary: string[]; lines: Line[]; total: number; planLink: string; bookLink: string; sample: boolean };
+export type PlanMail = { to: string; title: string; summary: string[]; lines: Line[]; total: number; planLink: string; bookLink: string; heldUntil: string; sample: boolean };
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const first = (name: string, say: SayMail) => name.trim().split(/\s+/)[0] || say("there");
@@ -91,6 +91,7 @@ export function planEmail(m: PlanMail, say: SayMail): Mail {
     h1(say("planHi", { title: m.title })),
     list(m.summary),
     h(say("price")), table(priceRows(m.lines, m.total, say)),
+    p(say("planHeld", { date: m.heldUntil })),
     ...(m.sample ? [p(say("planSample"))] : []),
     p(say("planLink")),
     button(say("openPlan"), m.planLink),

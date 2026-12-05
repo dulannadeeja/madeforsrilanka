@@ -1,4 +1,9 @@
 import "server-only";
+import { randomBytes } from "node:crypto";
+import { eq } from "drizzle-orm";
+import * as t from "@/db/schema";
+import { getDb } from "@/lib/data/db";
+import { applyHold, holdUntil, type Held, type HoldNotice } from "./hold";
 import { depositUsd, driverStayRate, experiencePrice, get, priceHire, vehicleFor, type HirePlan, type LegTable } from "@/lib/pricing";
 import { getTripDetail } from "@/lib/data/trip";
 import { getThings } from "@/lib/data/things";
@@ -98,4 +103,29 @@ async function hireQuote(q: URLSearchParams): Promise<Quote | null> {
     query: new URLSearchParams({ hire: one(q, "hire"), start, end, adults: String(adults), kids: String(kids), ...(q.get("x4") === "1" ? { x4: "1" } : {}) }).toString(),
     own: true, ownStays: Object.entries(stays), people: adults + kids, childSeat: kids > 0, backHref: "/car-hire",
   };
+}
+
+/**
+ * Book's price: today's quote, or the saved price of a sent plan while it holds (decisions.md 2026-12-05).
+ * `quote=<code>` in the link names the saved quote; it is never part of the plan itself.
+ */
+export async function bookQuote(search: string): Promise<(Quote & { hold: HoldNotice | null; holdCode: string | null }) | null> {
+  const q = new URLSearchParams(search), code = (q.get("quote") ?? "").slice(0, 40);
+  q.delete("quote");
+  const fresh = await quote(q.toString());
+  if (!fresh) return null;
+  let held: Held | null = null;
+  if (code) {
+    const db = await getDb(), [row] = await db.select().from(t.quotes).where(eq(t.quotes.code, code));
+    if (row) held = { code: row.code, query: row.query, lines: row.lines as QuoteLine[], total: row.total, dueNow: row.dueNow, expiresAt: row.expiresAt };
+  }
+  const r = applyHold(fresh, held);
+  return { ...r.quote, hold: r.notice, holdCode: r.code };
+}
+
+/** Save a quote's price for `days` days (a sent plan; later, crew quotes). Returns its code for the Book link. */
+export async function saveQuote(Q: Quote, source: "plan_email" | "crew", days: number, planRequestId: number | null = null) {
+  const db = await getDb(), code = randomBytes(12).toString("base64url"), expiresAt = holdUntil(new Date(), days);
+  await db.insert(t.quotes).values({ code, source, kind: Q.kind, tripSlug: Q.tripSlug, query: Q.query, lines: Q.lines, total: Q.total, dueNow: Q.dueNow, planRequestId, expiresAt });
+  return { code, expiresAt };
 }
