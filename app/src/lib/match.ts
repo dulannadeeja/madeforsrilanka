@@ -25,6 +25,12 @@ export type MatchResult = { slug: string; role: Role; why: Why[]; note: string |
 export type Ask = { feel: Feel[]; who?: string | null; when?: Season | null };
 
 const WEIGHT = [1, 0.6];
+/** Coast nights count as beach only in that coast's season (Dulan, 2026-12-05; mockup kmInSeason): east Apr–Sep, south and west Oct–Apr. */
+const inSeason = (place: string, when: Season | null | undefined) => {
+  if (!when) return true;
+  const m: readonly number[] = SEASONS[when];
+  return /Trinco|Arugam|Nilaveli|Pasikudah|Uppuveli/.test(place) ? m.some((x) => x >= 3 && x <= 8) : m.some((x) => x >= 9 || x <= 3);
+};
 
 export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, MatchThing>): MatchResult[] {
   const { feel, who, when } = ask;
@@ -34,7 +40,7 @@ export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, 
     const inc = new Set(D.flatMap((d) => d.included)), all = new Set([...inc, ...D.flatMap((d) => d.addOns)]);
     let fs = 0, ws = 0;
     feel.forEach((f, j) => {
-      let p = f === "beach" ? D.reduce((a, d) => a + d.coast, 0) : 0;
+      let p = f === "beach" ? D.reduce((a, d) => a + (inSeason(d.place, when) ? d.coast : 0), 0) : 0;
       all.forEach((id) => { if (has(id, f)) p += inc.has(id) ? 2 : 1; });
       fs += WEIGHT[j] * Math.min(p, 6) / 6; ws += WEIGHT[j];
     });
@@ -61,7 +67,7 @@ export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, 
     const lines = (f: Feel | null) => {
       const L: (Why & { key: string })[] = [];
       if (f === "beach") {
-        const d = r.D.filter((x) => x.coast).sort((x, y) => y.coast - x.coast)[0];
+        const d = r.D.filter((x) => x.coast && inSeason(x.place, when)).sort((x, y) => y.coast - x.coast)[0];
         if (d) L.push({ key: `coast:${d.dayLabel}`, day: d.dayLabel, add: false, coast: d.coast, place: d.place });
       }
       for (const d of r.D) for (const [id, add] of [...d.included.map((x) => [x, false] as const), ...d.addOns.map((x) => [x, true] as const)]) {

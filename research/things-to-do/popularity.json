@@ -1,5 +1,5 @@
 {
- "_about": "Popularity of each thing to do (Dulan, 2026-12-05): 3 signals, each 0-100: how many of the travel-guide top lists name it, 12-month English Wikipedia views of its own article (log scale), review count (Tripadvisor or Google, via Wanderlog; log scale). Score = average of the signals found. Seen 2026-12-05. Made by the popularity script in the session scratchpad.",
+ "_about": "Popularity of each thing to do (Dulan, 2026-12-05): 4 signals, each 0-100: how many of the travel-guide top lists name it, 12-month English Wikipedia views of its own article (log scale), review count (Tripadvisor or Google, via Wanderlog; log scale). Score = average of the signals found. Seen 2026-12-05. Made by the popularity script in the session scratchpad. 4th signal (added 2026-12-05): how many of 21 market lists (best things by month, interest and group, from guides and tour sellers; research in market-benchmark.json) name it, scaled to the most named (12).",
  "lists": [
   {
    "name": "Rough Guides",
@@ -255,7 +255,7 @@
  ],
  "scores": {
   "sigiriya": {
-   "score": 89,
+   "score": 90,
    "guides": {
     "score": 67,
     "count": 6,
@@ -285,10 +285,28 @@
     "seen": "2026-12-05",
     "tripadvisor": 11937,
     "google": 24388
+   },
+   "market": {
+    "score": 92,
+    "count": 11,
+    "of": 21,
+    "lists": [
+     "month 4",
+     "month 5",
+     "month 6",
+     "month 7",
+     "month 8",
+     "month 9",
+     "month 10",
+     "interest hist",
+     "interest adv",
+     "group family",
+     "group couple"
+    ]
    }
   },
   "pidurangala": {
-   "score": 49,
+   "score": 41,
    "guides": {
     "score": 33,
     "count": 3,
@@ -315,10 +333,19 @@
     "seen": "2026-12-05",
     "tripadvisor": 2604,
     "google": 11525
+   },
+   "market": {
+    "score": 17,
+    "count": 2,
+    "of": 21,
+    "lists": [
+     "interest hist",
+     "group slow"
+    ]
    }
   },
   "dambulla": {
-   "score": 72,
+   "score": 62,
    "guides": {
     "score": 56,
     "count": 5,
@@ -347,10 +374,21 @@
     "seen": "2026-12-05",
     "tripadvisor": 5889,
     "google": 17111
+   },
+   "market": {
+    "score": 33,
+    "count": 4,
+    "of": 21,
+    "lists": [
+     "month 5",
+     "month 9",
+     "interest hist",
+     "group slow"
+    ]
    }
   },
   "polonnaruwa": {
-   "score": 63,
+   "score": 64,
    "guides": {
     "score": 56,
     "count": 5,
@@ -380,6 +418,21 @@
     "tripadvisor": null,
     "google": 1424,
     "note": "Wanderlog shows Tripadvisor 1 review (data glitch), so Google used"
+   },
+   "market": {
+    "score": 67,
+    "count": 8,
+    "of": 21,
+    "lists": [
+     "month 4",
+     "month 5",
+     "month 6",
+     "month 8",
+     "month 9",
+     "interest hist",
+     "group family",
+     "group slow"
+    ]
    }
   },
   "minneriya": {
@@ -412,10 +465,24 @@
     "seen": "2026-12-05",
     "tripadvisor": 1744,
     "google": 2062
+   },
+   "market": {
+    "score": 58,
+    "count": 7,
+    "of": 21,
+    "lists": [
+     "month 6",
+     "month 7",
+     "month 8",
+     "month 9",
+     "interest wild",
+     "group family",
+     "group couple"
+    ]
    }
   },
   "kaudulla": {
-   "score": 39,
+   "score": 38,
    "guides": {
     "score": 33,
     "count": 3,
@@ -442,10 +509,21 @@
     "seen": "2026-12-05",
     "tripadvisor": 1067,
     "google": 21
+   },
+   "market": {
+    "score": 33,
+    "count": 4,
+    "of": 21,
+    "lists": [
+     "month 6",
+     "month 7",
+     "month 8",
+     "interest wild"
+    ]
    }
   },
   "hurulu": {
-   "score": 23,
+   "score": 18,
    "guides": {
     "score": 11,
     "count": 1,
@@ -470,10 +548,16 @@
     "seen": "2026-12-05",
     "tripadvisor": null,
     "google": 290
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "anuradhapura": {
-   "score": 66,
+   "score": 54,
    "guides": {
     "score": 67,
     "count": 6,
@@ -504,10 +588,19 @@
     "tripadvisor": 656,
     "google": 15140,
     "note": "single site inside the sacred city, not the whole city"
+   },
+   "market": {
+    "score": 17,
+    "count": 2,
+    "of": 21,
+    "lists": [
+     "month 9",
+     "interest hist"
+    ]
    }
   },
   "mihintale": {
-   "score": 40,
+   "score": 32,
    "guides": {
     "score": 0,
     "count": 0,
@@ -530,10 +623,18 @@
     "seen": "2026-12-05",
     "tripadvisor": 1431,
     "google": 419
+   },
+   "market": {
+    "score": 8,
+    "count": 1,
+    "of": 21,
+    "lists": [
+     "month 9"
+    ]
    }
   },
   "ritigala": {
-   "score": 29,
+   "score": 22,
    "guides": {
     "score": 0,
     "count": 0,
@@ -556,10 +657,16 @@
     "seen": "2026-12-05",
     "tripadvisor": 325,
     "google": 412
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "aukana": {
-   "score": 41,
+   "score": 31,
    "guides": {
     "score": 0,
     "count": 0,
@@ -582,10 +689,16 @@
     "seen": "2026-12-05",
     "tripadvisor": 97,
     "google": 2193
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "balloon": {
-   "score": 11,
+   "score": 6,
    "guides": {
     "score": 11,
     "count": 1,
@@ -603,10 +716,16 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "village": {
-   "score": 16,
+   "score": 13,
    "guides": {
     "score": 11,
     "count": 1,
@@ -633,10 +752,18 @@
     "tripadvisor": null,
     "google": 86,
     "note": "operator listing; same kind of village tour"
+   },
+   "market": {
+    "score": 8,
+    "count": 1,
+    "of": 21,
+    "lists": [
+     "interest loc"
+    ]
    }
   },
   "ayurveda": {
-   "score": 22,
+   "score": 24,
    "guides": {
     "score": 22,
     "count": 2,
@@ -655,10 +782,20 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 25,
+    "count": 3,
+    "of": 21,
+    "lists": [
+     "month 11",
+     "interest calm",
+     "group couple"
+    ]
    }
   },
   "wasgamuwa": {
-   "score": 29,
+   "score": 24,
    "guides": {
     "score": 0,
     "count": 0,
@@ -681,10 +818,18 @@
     "seen": "2026-12-05",
     "tripadvisor": 82,
     "google": 1099
+   },
+   "market": {
+    "score": 8,
+    "count": 1,
+    "of": 21,
+    "lists": [
+     "interest wild"
+    ]
    }
   },
   "namal-uyana": {
-   "score": 30,
+   "score": 20,
    "guides": {
     "score": 0,
     "count": 0,
@@ -708,6 +853,12 @@
     "seen": "2026-12-05",
     "tripadvisor": 53,
     "google": 971
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "elephant-ride": {
@@ -727,10 +878,16 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "tooth": {
-   "score": 89,
+   "score": 71,
    "guides": {
     "score": 89,
     "count": 8,
@@ -762,10 +919,19 @@
     "seen": "2026-12-05",
     "tripadvisor": 12271,
     "google": 33846
+   },
+   "market": {
+    "score": 17,
+    "count": 2,
+    "of": 21,
+    "lists": [
+     "month 9",
+     "interest hist"
+    ]
    }
   },
   "peradeniya-gardens": {
-   "score": 55,
+   "score": 47,
    "guides": {
     "score": 33,
     "count": 3,
@@ -792,10 +958,20 @@
     "seen": "2026-12-05",
     "tripadvisor": 3896,
     "google": 24530
+   },
+   "market": {
+    "score": 25,
+    "count": 3,
+    "of": 21,
+    "lists": [
+     "interest calm",
+     "group family",
+     "group slow"
+    ]
    }
   },
   "kandy-dance-show": {
-   "score": 56,
+   "score": 43,
    "guides": {
     "score": 44,
     "count": 4,
@@ -825,10 +1001,19 @@
     "tripadvisor": null,
     "google": 1694,
     "note": "main dance-show venue in Kandy"
+   },
+   "market": {
+    "score": 17,
+    "count": 2,
+    "of": 21,
+    "lists": [
+     "interest loc",
+     "group family"
+    ]
    }
   },
   "udawattakele": {
-   "score": 26,
+   "score": 20,
    "guides": {
     "score": 0,
     "count": 0,
@@ -851,10 +1036,16 @@
     "seen": "2026-12-05",
     "tripadvisor": 452,
     "google": 3417
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "spice-garden-matale": {
-   "score": 0,
+   "score": 8,
    "guides": {
     "score": 0,
     "count": 0,
@@ -870,10 +1061,19 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 17,
+    "count": 2,
+    "of": 21,
+    "lists": [
+     "interest loc",
+     "group family"
+    ]
    }
   },
   "pinnawala": {
-   "score": 56,
+   "score": 42,
    "guides": {
     "score": 33,
     "count": 3,
@@ -900,10 +1100,16 @@
     "seen": "2026-12-05",
     "tripadvisor": 4237,
     "google": 3888
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "esala-perahera": {
-   "score": 42,
+   "score": 39,
    "guides": {
     "score": 22,
     "count": 2,
@@ -921,10 +1127,21 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 33,
+    "count": 4,
+    "of": 21,
+    "lists": [
+     "month 6",
+     "month 7",
+     "interest hist",
+     "interest loc"
+    ]
    }
   },
   "rafting": {
-   "score": 11,
+   "score": 14,
    "guides": {
     "score": 11,
     "count": 1,
@@ -942,10 +1159,19 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 17,
+    "count": 2,
+    "of": 21,
+    "lists": [
+     "month 3",
+     "interest adv"
+    ]
    }
   },
   "kitulgala-canyoning": {
-   "score": 0,
+   "score": 4,
    "guides": {
     "score": 0,
     "count": 0,
@@ -961,10 +1187,18 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 8,
+    "count": 1,
+    "of": 21,
+    "lists": [
+     "interest adv"
+    ]
    }
   },
   "knuckles-trek": {
-   "score": 50,
+   "score": 38,
    "guides": {
     "score": 33,
     "count": 3,
@@ -992,10 +1226,16 @@
     "tripadvisor": null,
     "google": 2238,
     "note": "reserve page, not a hike operator"
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "tea": {
-   "score": 56,
+   "score": 49,
    "guides": {
     "score": 56,
     "count": 5,
@@ -1017,10 +1257,22 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 42,
+    "count": 5,
+    "of": 21,
+    "lists": [
+     "month 0",
+     "month 3",
+     "month 9",
+     "interest calm",
+     "group slow"
+    ]
    }
   },
   "tea-plucking": {
-   "score": 11,
+   "score": 14,
    "guides": {
     "score": 11,
     "count": 1,
@@ -1038,10 +1290,19 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 17,
+    "count": 2,
+    "of": 21,
+    "lists": [
+     "interest loc",
+     "group family"
+    ]
    }
   },
   "gregory-lake": {
-   "score": 9,
+   "score": 7,
    "guides": {
     "score": 0,
     "count": 0,
@@ -1064,10 +1325,16 @@
     "seen": "2026-12-05",
     "tripadvisor": null,
     "google": 143
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "horton-plains": {
-   "score": 52,
+   "score": 60,
    "guides": {
     "score": 22,
     "count": 2,
@@ -1093,10 +1360,27 @@
     "seen": "2026-12-05",
     "tripadvisor": 2645,
     "google": 10733
+   },
+   "market": {
+    "score": 83,
+    "count": 10,
+    "of": 21,
+    "lists": [
+     "month 0",
+     "month 1",
+     "month 2",
+     "month 3",
+     "month 10",
+     "month 11",
+     "interest wild",
+     "interest calm",
+     "interest adv",
+     "group couple"
+    ]
    }
   },
   "adams-peak": {
-   "score": 68,
+   "score": 61,
    "guides": {
     "score": 56,
     "count": 5,
@@ -1125,10 +1409,22 @@
     "seen": "2026-12-05",
     "tripadvisor": 1539,
     "google": 6393
+   },
+   "market": {
+    "score": 42,
+    "count": 5,
+    "of": 21,
+    "lists": [
+     "month 0",
+     "month 3",
+     "month 4",
+     "month 11",
+     "interest adv"
+    ]
    }
   },
   "little-adams-peak": {
-   "score": 60,
+   "score": 51,
    "guides": {
     "score": 33,
     "count": 3,
@@ -1156,10 +1452,21 @@
     "seen": "2026-12-05",
     "tripadvisor": 5649,
     "google": 1290
+   },
+   "market": {
+    "score": 33,
+    "count": 4,
+    "of": 21,
+    "lists": [
+     "interest calm",
+     "interest adv",
+     "group family",
+     "group couple"
+    ]
    }
   },
   "nine-arches": {
-   "score": 49,
+   "score": 41,
    "guides": {
     "score": 56,
     "count": 5,
@@ -1188,10 +1495,19 @@
     "seen": "2026-12-05",
     "tripadvisor": 2950,
     "google": 2748
+   },
+   "market": {
+    "score": 17,
+    "count": 2,
+    "of": 21,
+    "lists": [
+     "interest calm",
+     "group family"
+    ]
    }
   },
   "ella-rock": {
-   "score": 58,
+   "score": 44,
    "guides": {
     "score": 44,
     "count": 4,
@@ -1220,10 +1536,19 @@
     "seen": "2026-12-05",
     "tripadvisor": null,
     "google": 2079
+   },
+   "market": {
+    "score": 17,
+    "count": 2,
+    "of": 21,
+    "lists": [
+     "month 0",
+     "interest adv"
+    ]
    }
   },
   "ravana-falls": {
-   "score": 43,
+   "score": 34,
    "guides": {
     "score": 22,
     "count": 2,
@@ -1249,10 +1574,18 @@
     "seen": "2026-12-05",
     "tripadvisor": null,
     "google": 774
+   },
+   "market": {
+    "score": 8,
+    "count": 1,
+    "of": 21,
+    "lists": [
+     "interest calm"
+    ]
    }
   },
   "ella-zipline": {
-   "score": 22,
+   "score": 20,
    "guides": {
     "score": 11,
     "count": 1,
@@ -1278,6 +1611,15 @@
     "seen": "2026-12-05",
     "tripadvisor": 202,
     "google": 4451
+   },
+   "market": {
+    "score": 17,
+    "count": 2,
+    "of": 21,
+    "lists": [
+     "interest adv",
+     "group couple"
+    ]
    }
   },
   "ella-cooking": {
@@ -1297,10 +1639,16 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "lipton-seat": {
-   "score": 38,
+   "score": 31,
    "guides": {
     "score": 11,
     "count": 1,
@@ -1325,10 +1673,18 @@
     "seen": "2026-12-05",
     "tripadvisor": 1126,
     "google": 5697
+   },
+   "market": {
+    "score": 8,
+    "count": 1,
+    "of": 21,
+    "lists": [
+     "interest calm"
+    ]
    }
   },
   "train": {
-   "score": 34,
+   "score": 45,
    "guides": {
     "score": 33,
     "count": 3,
@@ -1347,10 +1703,25 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 67,
+    "count": 8,
+    "of": 21,
+    "lists": [
+     "month 0",
+     "month 1",
+     "month 3",
+     "month 9",
+     "interest calm",
+     "group family",
+     "group slow",
+     "group couple"
+    ]
    }
   },
   "yala": {
-   "score": 78,
+   "score": 84,
    "guides": {
     "score": 78,
     "count": 7,
@@ -1381,10 +1752,29 @@
     "seen": "2026-12-05",
     "tripadvisor": 69,
     "google": 6406
+   },
+   "market": {
+    "score": 100,
+    "count": 12,
+    "of": 21,
+    "lists": [
+     "month 1",
+     "month 2",
+     "month 3",
+     "month 4",
+     "month 5",
+     "month 6",
+     "month 7",
+     "month 10",
+     "month 11",
+     "interest wild",
+     "group family",
+     "group couple"
+    ]
    }
   },
   "udawalawe": {
-   "score": 62,
+   "score": 59,
    "guides": {
     "score": 56,
     "count": 5,
@@ -1413,10 +1803,23 @@
     "seen": "2026-12-05",
     "tripadvisor": 3954,
     "google": 7133
+   },
+   "market": {
+    "score": 50,
+    "count": 6,
+    "of": 21,
+    "lists": [
+     "month 0",
+     "month 1",
+     "month 10",
+     "month 11",
+     "interest wild",
+     "group family"
+    ]
    }
   },
   "elephant-transit-home": {
-   "score": 34,
+   "score": 25,
    "guides": {
     "score": 11,
     "count": 1,
@@ -1441,6 +1844,12 @@
     "seen": "2026-12-05",
     "tripadvisor": 976,
     "google": 3297
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "whales": {
@@ -1467,6 +1876,21 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 67,
+    "count": 8,
+    "of": 21,
+    "lists": [
+     "month 0",
+     "month 1",
+     "month 2",
+     "month 3",
+     "month 10",
+     "month 11",
+     "interest wild",
+     "group couple"
+    ]
    }
   },
   "snorkel": {
@@ -1486,6 +1910,12 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "tube": {
@@ -1505,10 +1935,16 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "galle": {
-   "score": 80,
+   "score": 77,
    "guides": {
     "score": 89,
     "count": 8,
@@ -1540,10 +1976,25 @@
     "seen": "2026-12-05",
     "tripadvisor": 3522,
     "google": 22909
+   },
+   "market": {
+    "score": 67,
+    "count": 8,
+    "of": 21,
+    "lists": [
+     "month 0",
+     "month 1",
+     "month 2",
+     "month 10",
+     "month 11",
+     "interest hist",
+     "group slow",
+     "group couple"
+    ]
    }
   },
   "cook": {
-   "score": 33,
+   "score": 29,
    "guides": {
     "score": 33,
     "count": 3,
@@ -1563,6 +2014,16 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 25,
+    "count": 3,
+    "of": 21,
+    "lists": [
+     "month 11",
+     "interest loc",
+     "group family"
+    ]
    }
   },
   "homestay": {
@@ -1582,6 +2043,12 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "falls": {
@@ -1601,10 +2068,16 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "unawatuna-jungle-beach": {
-   "score": 36,
+   "score": 43,
    "guides": {
     "score": 0,
     "count": 0,
@@ -1629,6 +2102,20 @@
     "tripadvisor": null,
     "google": 2312,
     "note": "Jungle Beach only; Unawatuna Beach not counted"
+   },
+   "market": {
+    "score": 58,
+    "count": 7,
+    "of": 21,
+    "lists": [
+     "month 0",
+     "month 1",
+     "month 2",
+     "month 11",
+     "interest beach",
+     "group family",
+     "group couple"
+    ]
    }
   },
   "weligama-surf": {
@@ -1651,10 +2138,22 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 42,
+    "count": 5,
+    "of": 21,
+    "lists": [
+     "month 1",
+     "month 2",
+     "month 10",
+     "interest beach",
+     "interest adv"
+    ]
    }
   },
   "hiriketiya": {
-   "score": 44,
+   "score": 37,
    "guides": {
     "score": 11,
     "count": 1,
@@ -1680,10 +2179,20 @@
     "seen": "2026-12-05",
     "tripadvisor": 132,
     "google": 2891
+   },
+   "market": {
+    "score": 25,
+    "count": 3,
+    "of": 21,
+    "lists": [
+     "month 10",
+     "month 11",
+     "interest beach"
+    ]
    }
   },
   "coconut-tree-hill": {
-   "score": 48,
+   "score": 35,
    "guides": {
     "score": 0,
     "count": 0,
@@ -1707,10 +2216,18 @@
     "seen": "2026-12-05",
     "tripadvisor": 173,
     "google": 10548
+   },
+   "market": {
+    "score": 8,
+    "count": 1,
+    "of": 21,
+    "lists": [
+     "interest beach"
+    ]
    }
   },
   "secret-beach": {
-   "score": 34,
+   "score": 25,
    "guides": {
     "score": 0,
     "count": 0,
@@ -1734,10 +2251,18 @@
     "seen": "2026-12-05",
     "tripadvisor": 195,
     "google": 1804
+   },
+   "market": {
+    "score": 8,
+    "count": 1,
+    "of": 21,
+    "lists": [
+     "interest beach"
+    ]
    }
   },
   "stilt-fishermen": {
-   "score": 46,
+   "score": 36,
    "guides": {
     "score": 33,
     "count": 3,
@@ -1765,10 +2290,19 @@
     "seen": "2026-12-05",
     "tripadvisor": 75,
     "google": 967
+   },
+   "market": {
+    "score": 17,
+    "count": 2,
+    "of": 21,
+    "lists": [
+     "interest loc",
+     "group family"
+    ]
    }
   },
   "koggala-kayak": {
-   "score": 12,
+   "score": 8,
    "guides": {
     "score": 0,
     "count": 0,
@@ -1783,10 +2317,16 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "madu-river": {
-   "score": 40,
+   "score": 34,
    "guides": {
     "score": 11,
     "count": 1,
@@ -1812,10 +2352,19 @@
     "tripadvisor": null,
     "google": 2116,
     "note": "tour operator listing, best-known Madu River boat safari; not an official attraction page"
+   },
+   "market": {
+    "score": 17,
+    "count": 2,
+    "of": 21,
+    "lists": [
+     "interest calm",
+     "group slow"
+    ]
    }
   },
   "kosgoda-turtles": {
-   "score": 29,
+   "score": 24,
    "guides": {
     "score": 11,
     "count": 1,
@@ -1841,10 +2390,18 @@
     "tripadvisor": 59,
     "google": 774,
     "note": "another Kosgoda listing (Sea Turtle Conservation Project) shows about 1,288 Google; id not found"
+   },
+   "market": {
+    "score": 8,
+    "count": 1,
+    "of": 21,
+    "lists": [
+     "group family"
+    ]
    }
   },
   "rekawa-turtle-watch": {
-   "score": 26,
+   "score": 25,
    "guides": {
     "score": 0,
     "count": 0,
@@ -1867,10 +2424,20 @@
     "seen": "2026-12-05",
     "tripadvisor": 612,
     "google": 980
+   },
+   "market": {
+    "score": 25,
+    "count": 3,
+    "of": 21,
+    "lists": [
+     "month 3",
+     "month 4",
+     "group family"
+    ]
    }
   },
   "bentota-watersports": {
-   "score": 22,
+   "score": 11,
    "guides": {
     "score": 22,
     "count": 2,
@@ -1889,10 +2456,16 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "lunuganga": {
-   "score": 32,
+   "score": 24,
    "guides": {
     "score": 11,
     "count": 1,
@@ -1917,10 +2490,16 @@
     "seen": "2026-12-05",
     "tripadvisor": 431,
     "google": 1052
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "hikkaduwa-snorkel": {
-   "score": 18,
+   "score": 26,
    "guides": {
     "score": 11,
     "count": 1,
@@ -1947,10 +2526,22 @@
     "tripadvisor": null,
     "google": 126,
     "note": "small count; Hikkaduwa Marine NP page has only 8"
+   },
+   "market": {
+    "score": 42,
+    "count": 5,
+    "of": 21,
+    "lists": [
+     "month 0",
+     "month 1",
+     "month 2",
+     "month 10",
+     "interest beach"
+    ]
    }
   },
   "south-diving": {
-   "score": 0,
+   "score": 8,
    "guides": {
     "score": 0,
     "count": 0,
@@ -1966,10 +2557,19 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 17,
+    "count": 2,
+    "of": 21,
+    "lists": [
+     "month 2",
+     "month 10"
+    ]
    }
   },
   "sinharaja": {
-   "score": 46,
+   "score": 39,
    "guides": {
     "score": 33,
     "count": 3,
@@ -1996,10 +2596,19 @@
     "seen": "2026-12-05",
     "tripadvisor": 529,
     "google": 2493
+   },
+   "market": {
+    "score": 17,
+    "count": 2,
+    "of": 21,
+    "lists": [
+     "month 2",
+     "interest wild"
+    ]
    }
   },
   "bundala": {
-   "score": 28,
+   "score": 27,
    "guides": {
     "score": 22,
     "count": 2,
@@ -2017,10 +2626,20 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 25,
+    "count": 3,
+    "of": 21,
+    "lists": [
+     "month 10",
+     "month 11",
+     "interest wild"
+    ]
    }
   },
   "kataragama": {
-   "score": 36,
+   "score": 32,
    "guides": {
     "score": 11,
     "count": 1,
@@ -2045,10 +2664,19 @@
     "seen": "2026-12-05",
     "tripadvisor": 333,
     "google": 6496
+   },
+   "market": {
+    "score": 17,
+    "count": 2,
+    "of": 21,
+    "lists": [
+     "month 6",
+     "interest hist"
+    ]
    }
   },
   "unawatuna-nights": {
-   "score": 11,
+   "score": 6,
    "guides": {
     "score": 11,
     "count": 1,
@@ -2066,6 +2694,12 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "thalpe-yoga": {
@@ -2085,10 +2719,16 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "pigeon-island-snorkel": {
-   "score": 20,
+   "score": 28,
    "guides": {
     "score": 0,
     "count": 0,
@@ -2103,10 +2743,22 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 42,
+    "count": 5,
+    "of": 21,
+    "lists": [
+     "month 4",
+     "month 5",
+     "month 6",
+     "month 7",
+     "month 8"
+    ]
    }
   },
   "trinco-whales": {
-   "score": 33,
+   "score": 50,
    "guides": {
     "score": 33,
     "count": 3,
@@ -2126,10 +2778,25 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 67,
+    "count": 8,
+    "of": 21,
+    "lists": [
+     "month 2",
+     "month 3",
+     "month 4",
+     "month 5",
+     "month 6",
+     "month 7",
+     "month 8",
+     "interest wild"
+    ]
    }
   },
   "koneswaram-temple": {
-   "score": 33,
+   "score": 25,
    "guides": {
     "score": 11,
     "count": 1,
@@ -2154,10 +2821,16 @@
     "seen": "2026-12-05",
     "tripadvisor": 957,
     "google": 6087
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "kanniya-hot-springs": {
-   "score": 28,
+   "score": 21,
    "guides": {
     "score": 0,
     "count": 0,
@@ -2180,10 +2853,16 @@
     "seen": "2026-12-05",
     "tripadvisor": 402,
     "google": 2908
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "nilaveli-marble-beach": {
-   "score": 24,
+   "score": 32,
    "guides": {
     "score": 0,
     "count": 0,
@@ -2208,10 +2887,23 @@
     "tripadvisor": 484,
     "google": 1621,
     "note": "Nilaveli only; Marble Beach (id 990739) has TA 408, Google 1828"
+   },
+   "market": {
+    "score": 50,
+    "count": 6,
+    "of": 21,
+    "lists": [
+     "month 3",
+     "month 4",
+     "month 5",
+     "month 8",
+     "interest beach",
+     "group couple"
+    ]
    }
   },
   "pasikudah-water-sports": {
-   "score": 26,
+   "score": 25,
    "guides": {
     "score": 0,
     "count": 0,
@@ -2236,6 +2928,16 @@
     "tripadvisor": 601,
     "google": 1506,
     "note": "beach listing, not water sports"
+   },
+   "market": {
+    "score": 25,
+    "count": 3,
+    "of": 21,
+    "lists": [
+     "month 4",
+     "month 8",
+     "interest beach"
+    ]
    }
   },
   "batticaloa-lagoon": {
@@ -2264,10 +2966,16 @@
     "tripadvisor": null,
     "google": 25,
     "note": "very few reviews; weak"
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "arugam-bay-surf": {
-   "score": 61,
+   "score": 60,
    "guides": {
     "score": 67,
     "count": 6,
@@ -2289,10 +2997,24 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 58,
+    "count": 7,
+    "of": 21,
+    "lists": [
+     "month 4",
+     "month 5",
+     "month 6",
+     "month 7",
+     "month 8",
+     "interest beach",
+     "interest adv"
+    ]
    }
   },
   "kumana-safari": {
-   "score": 39,
+   "score": 29,
    "guides": {
     "score": 33,
     "count": 3,
@@ -2319,6 +3041,12 @@
     "seen": "2026-12-05",
     "tripadvisor": 95,
     "google": 611
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "lahugala-elephants": {
@@ -2338,10 +3066,16 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "elephant-rock-muhudu": {
-   "score": 31,
+   "score": 21,
    "guides": {
     "score": 0,
     "count": 0,
@@ -2366,10 +3100,16 @@
     "tripadvisor": null,
     "google": 1173,
     "note": "Muhudu temple only; Elephant Rock has no own page"
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "gal-oya-boat-safari": {
-   "score": 29,
+   "score": 26,
    "guides": {
     "score": 11,
     "count": 1,
@@ -2394,10 +3134,19 @@
     "seen": "2026-12-05",
     "tripadvisor": null,
     "google": 593
+   },
+   "market": {
+    "score": 17,
+    "count": 2,
+    "of": 21,
+    "lists": [
+     "interest wild",
+     "group slow"
+    ]
    }
   },
   "jaffna-city-temples": {
-   "score": 42,
+   "score": 36,
    "guides": {
     "score": 33,
     "count": 3,
@@ -2426,10 +3175,20 @@
     "tripadvisor": 596,
     "google": 6027,
     "note": "Nallur temple only"
+   },
+   "market": {
+    "score": 25,
+    "count": 3,
+    "of": 21,
+    "lists": [
+     "month 5",
+     "month 7",
+     "interest hist"
+    ]
    }
   },
   "delft-nainativu-islands": {
-   "score": 21,
+   "score": 18,
    "guides": {
     "score": 22,
     "count": 2,
@@ -2456,10 +3215,18 @@
     "tripadvisor": 190,
     "google": 93,
     "note": "Delft only; Nainativu not counted"
+   },
+   "market": {
+    "score": 8,
+    "count": 1,
+    "of": 21,
+    "lists": [
+     "month 7"
+    ]
    }
   },
   "jaffna-food": {
-   "score": 0,
+   "score": 4,
    "guides": {
     "score": 0,
     "count": 0,
@@ -2475,10 +3242,18 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 8,
+    "count": 1,
+    "of": 21,
+    "lists": [
+     "interest loc"
+    ]
    }
   },
   "mannar-baobab-adams-bridge": {
-   "score": 31,
+   "score": 21,
    "guides": {
     "score": 0,
     "count": 0,
@@ -2503,6 +3278,12 @@
     "tripadvisor": 59,
     "google": 1234,
     "note": "baobab only"
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "vankalai-flamingos": {
@@ -2522,10 +3303,16 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "colombo-tuk-tuk-tour": {
-   "score": 22,
+   "score": 11,
    "guides": {
     "score": 22,
     "count": 2,
@@ -2544,10 +3331,16 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "colombo-street-food-tour": {
-   "score": 11,
+   "score": 10,
    "guides": {
     "score": 11,
     "count": 1,
@@ -2565,6 +3358,14 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 8,
+    "count": 1,
+    "of": 21,
+    "lists": [
+     "interest loc"
+    ]
    }
   },
   "colombo-cooking-class": {
@@ -2584,10 +3385,16 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "gangaramaya-temple": {
-   "score": 56,
+   "score": 42,
    "guides": {
     "score": 33,
     "count": 3,
@@ -2614,10 +3421,16 @@
     "seen": "2026-12-05",
     "tripadvisor": 3190,
     "google": 14068
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "colombo-national-museum": {
-   "score": 44,
+   "score": 33,
    "guides": {
     "score": 22,
     "count": 2,
@@ -2643,10 +3456,16 @@
     "seen": "2026-12-05",
     "tripadvisor": 1368,
     "google": 6788
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "lotus-tower": {
-   "score": 56,
+   "score": 42,
    "guides": {
     "score": 0,
     "count": 0,
@@ -2669,6 +3488,12 @@
     "seen": "2026-12-05",
     "tripadvisor": 61,
     "google": 13018
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "negombo-lagoon-catamaran": {
@@ -2688,6 +3513,12 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "wilpattu-leopard-safari": {
@@ -2719,10 +3550,23 @@
     "seen": "2026-12-05",
     "tripadvisor": 769,
     "google": 3719
+   },
+   "market": {
+    "score": 50,
+    "count": 6,
+    "of": 21,
+    "lists": [
+     "month 1",
+     "month 5",
+     "month 8",
+     "month 9",
+     "month 10",
+     "interest wild"
+    ]
    }
   },
   "kalpitiya-dolphins": {
-   "score": 22,
+   "score": 32,
    "guides": {
     "score": 22,
     "count": 2,
@@ -2741,10 +3585,22 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 42,
+    "count": 5,
+    "of": 21,
+    "lists": [
+     "month 1",
+     "month 2",
+     "month 11",
+     "interest wild",
+     "group couple"
+    ]
    }
   },
   "kalpitiya-kitesurfing": {
-   "score": 22,
+   "score": 20,
    "guides": {
     "score": 22,
     "count": 2,
@@ -2762,6 +3618,15 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 17,
+    "count": 2,
+    "of": 21,
+    "lists": [
+     "month 5",
+     "interest beach"
+    ]
    }
   },
   "anawilundawa-birdwatching": {
@@ -2780,6 +3645,12 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "coast-train-colombo-galle": {
@@ -2799,10 +3670,16 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "ratnapura-gem-mining": {
-   "score": 14,
+   "score": 9,
    "guides": {
     "score": 0,
     "count": 0,
@@ -2827,6 +3704,12 @@
     "tripadvisor": null,
     "google": 135,
     "note": "gem museum only; no mine page"
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "yoga-class-lanka": {
@@ -2846,10 +3729,16 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   },
   "vesak-lantern-festival": {
-   "score": 0,
+   "score": 8,
    "guides": {
     "score": 0,
     "count": 0,
@@ -2864,6 +3753,15 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 17,
+    "count": 2,
+    "of": 21,
+    "lists": [
+     "month 4",
+     "interest loc"
+    ]
    }
   },
   "cycling-colombo-countryside": {
@@ -2883,6 +3781,12 @@
    },
    "reviews": {
     "score": null
+   },
+   "market": {
+    "score": 0,
+    "count": 0,
+    "of": 21,
+    "lists": []
    }
   }
  }

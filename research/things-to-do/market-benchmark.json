@@ -1,0 +1,1120 @@
+{
+ "meta": {
+  "note": "Evidence from opened pages only. Month codes 0=Jan..11=Dec. Source key: RT=responsibletravel best-time, RC=resplendent ceylon, NW=natural world safaris, TI=transindus, SD=scott dunn best-time, MK=mountain kingdoms, etc. 'avoid' lists are conservative and often rest on 1-2 sources. Dated (2018) Wanderlust article used only for itinerary names.",
+  "blocked": [
+   "audleytravel.com 403",
+   "lonelyplanet.com 403 (3 pages)",
+   "selectiveasia.com 404",
+   "roughguides best-time 404 and wildlife 404",
+   "lakpura.com 403 (2)",
+   "onthegotours.com 403",
+   "scottdunn honeymoon sg 404",
+   "mahlatini.com 403",
+   "elephanttravels.com 429 (2)",
+   "srilanka.travel (page returned only a title)"
+  ]
+ },
+ "byMonth": {
+  "0": {
+   "top": [
+    "whales",
+    "adams-peak",
+    "galle",
+    "unawatuna-jungle-beach",
+    "hikkaduwa-snorkel",
+    "horton-plains",
+    "train",
+    "ella-rock",
+    "tea",
+    "udawalawe"
+   ],
+   "avoid": [
+    "yala",
+    "wilpattu-leopard-safari",
+    "pigeon-island-snorkel",
+    "nilaveli-marble-beach",
+    "pasikudah-water-sports"
+   ],
+   "sources": [
+    "https://www.resplendentceylon.com/our-journal/the-best-times-to-visit-sri-lanka/",
+    "https://www.scottdunn.com/sg/sri-lanka/best-time-to-visit",
+    "https://www.mountainkingdoms.com/blog/article/best-time-to-travel-to-sri-lanka",
+    "https://www.naturalworldsafaris.com/asia/sri-lanka/when-to-go",
+    "https://www.responsibletravel.com/holidays/sri-lanka/travel-guide/best-time-to-visit-sri-lanka",
+    "https://www.roughguides.com/sri-lanka/best-beaches/"
+   ],
+   "notes": "Jan: dry SW/south, Mirissa whales (RC,SD,MK), Sri Pada season on (MK,SD). NW says avoid Yala and Wilpattu in first weeks of Jan (dry, hot). NE monsoon still wets north and east (MK,SD): east-coast beaches off. Early Jan crowded (RT)."
+  },
+  "1": {
+   "top": [
+    "yala",
+    "whales",
+    "wilpattu-leopard-safari",
+    "kalpitiya-dolphins",
+    "udawalawe",
+    "galle",
+    "unawatuna-jungle-beach",
+    "weligama-surf",
+    "hikkaduwa-snorkel",
+    "train",
+    "horton-plains"
+   ],
+   "avoid": [
+    "pigeon-island-snorkel",
+    "nilaveli-marble-beach",
+    "pasikudah-water-sports"
+   ],
+   "sources": [
+    "https://www.responsibletravel.com/holidays/sri-lanka/travel-guide/best-time-to-visit-sri-lanka",
+    "https://www.naturalworldsafaris.com/asia/sri-lanka/when-to-go",
+    "https://www.mountainkingdoms.com/blog/article/best-time-to-travel-to-sri-lanka",
+    "https://www.resplendentceylon.com/our-journal/the-best-times-to-visit-sri-lanka/",
+    "https://www.roughguides.com/sri-lanka/best-beaches/"
+   ],
+   "notes": "Feb: Yala leopard season starts (RT,NW,MK: season Feb-Jun); Wilpattu quieter safaris (MK); dolphins Kalpitiya/Mirissa (RC); Unawatuna calmest in Feb (RGB). East still NE-monsoon affected (MK)."
+  },
+  "2": {
+   "top": [
+    "whales",
+    "sinharaja",
+    "yala",
+    "kalpitiya-dolphins",
+    "galle",
+    "unawatuna-jungle-beach",
+    "hikkaduwa-snorkel",
+    "south-diving",
+    "weligama-surf",
+    "horton-plains",
+    "trinco-whales"
+   ],
+   "avoid": [],
+   "sources": [
+    "https://www.responsibletravel.com/holidays/sri-lanka/travel-guide/best-time-to-visit-sri-lanka",
+    "https://www.resplendentceylon.com/our-journal/the-best-times-to-visit-sri-lanka/",
+    "https://www.mountainkingdoms.com/blog/article/best-time-to-travel-to-sri-lanka",
+    "https://www.bradtguides.com/sri-lanka-big-five/",
+    "https://www.responsibletravel.com/holidays/honeymoon-ideas/travel-guide/sri-lanka",
+    "https://www.roughguides.com/sri-lanka/best-beaches/"
+   ],
+   "notes": "Mar: best blue-whale time off Mirissa late Feb to mid-Mar (RT,RTH); Trinco blue whales Mar-Apr (BR); Sinharaja listed for March (RC); beach, snorkel, dive on SW coast (MK). Honeymoon favourite (RT). Few drawbacks; dry window closing (MK)."
+  },
+  "3": {
+   "top": [
+    "trinco-whales",
+    "whales",
+    "rafting",
+    "adams-peak",
+    "rekawa-turtle-watch",
+    "nilaveli-marble-beach",
+    "horton-plains",
+    "train",
+    "tea",
+    "yala"
+   ],
+   "avoid": [
+    "unawatuna-jungle-beach",
+    "hikkaduwa-snorkel",
+    "bentota-watersports"
+   ],
+   "sources": [
+    "https://www.responsibletravel.com/holidays/sri-lanka/travel-guide/best-time-to-visit-sri-lanka",
+    "https://transindus.co.uk/blog/best-time-to-visit-sri-lanka",
+    "https://www.mountainkingdoms.com/blog/article/best-time-to-travel-to-sri-lanka",
+    "https://www.roughguides.com/articles/where-to-go-whale-watching-in-sri-lanka/",
+    "https://www.bradtguides.com/sri-lanka-big-five/",
+    "https://www.roughguides.com/sri-lanka/best-beaches/",
+    "https://www.resplendentceylon.com/our-journal/the-best-times-to-visit-sri-lanka/"
+   ],
+   "notes": "Apr: last chance for Mirissa blue whales at month end (RT); Trinco whales Mar/Apr onward (RGW,BR); rafting and surfing suit April (RT); Sinhala/Tamil New Year 13-14 Apr, rooms hard to find (RC,RT,MK); TransIndus says avoid SW beach stays in April (rough waves); east beach from late April (TI, RGB: Nilaveli Apr-Sep). Avoid list is weaker evidence (one source: TI). Rekawa turtle nesting Apr-Sep per Rough Guides itinerary page."
+  },
+  "4": {
+   "top": [
+    "vesak-lantern-festival",
+    "pigeon-island-snorkel",
+    "nilaveli-marble-beach",
+    "trinco-whales",
+    "pasikudah-water-sports",
+    "arugam-bay-surf",
+    "adams-peak",
+    "sigiriya",
+    "polonnaruwa",
+    "yala",
+    "rekawa-turtle-watch"
+   ],
+   "avoid": [
+    "whales",
+    "unawatuna-jungle-beach",
+    "hikkaduwa-snorkel",
+    "south-diving",
+    "bentota-watersports"
+   ],
+   "sources": [
+    "https://www.responsibletravel.com/holidays/sri-lanka/travel-guide/best-time-to-visit-sri-lanka",
+    "https://www.resplendentceylon.com/our-journal/the-best-times-to-visit-sri-lanka/",
+    "https://www.mountainkingdoms.com/blog/article/best-time-to-travel-to-sri-lanka",
+    "https://www.naturalworldsafaris.com/asia/sri-lanka/when-to-go",
+    "https://www.scottdunn.com/sg/sri-lanka/best-time-to-visit",
+    "https://transindus.co.uk/blog/top-five-wildlife-experiences-in-sri-lanka",
+    "https://www.roughguides.com/sri-lanka/best-beaches/"
+   ],
+   "notes": "May: Vesak lanterns (RT,RC,MK); east coast beaches and Trinco whales begin (RT,NW,MK); last chance Adam's Peak (RT); sloth bears Yala palu fruit May-Jul (RC,TIW). SW monsoon begins: south/west coast rain (MK,SD,NW). Mirissa whales out of season (RGW: Dec-Apr)."
+  },
+  "5": {
+   "top": [
+    "arugam-bay-surf",
+    "pigeon-island-snorkel",
+    "nilaveli-marble-beach",
+    "trinco-whales",
+    "sigiriya",
+    "polonnaruwa",
+    "dambulla",
+    "wilpattu-leopard-safari",
+    "jaffna-city-temples",
+    "yala",
+    "kalpitiya-kitesurfing"
+   ],
+   "avoid": [
+    "whales",
+    "unawatuna-jungle-beach",
+    "hikkaduwa-snorkel",
+    "south-diving",
+    "bentota-watersports",
+    "weligama-surf"
+   ],
+   "sources": [
+    "https://www.responsibletravel.com/holidays/sri-lanka/travel-guide/best-time-to-visit-sri-lanka",
+    "https://www.mountainkingdoms.com/blog/article/best-time-to-travel-to-sri-lanka",
+    "https://www.resplendentceylon.com/our-journal/the-best-times-to-visit-sri-lanka/",
+    "https://www.scottdunn.com/sg/sri-lanka/best-time-to-visit",
+    "https://www.naturalworldsafaris.com/asia/sri-lanka/when-to-go",
+    "https://www.roughguides.com/sri-lanka/best-beaches/"
+   ],
+   "notes": "Jun: east coast, Cultural Triangle, Wilpattu, Jaffna (RT,MK,NW); Arugam Bay surf, Pigeon Island dive (MK); Weligama longboard surf mentioned by RC (June) so weligama-surf conflicts with the avoid mark: sources disagree. MK says Yala safari 'ends this month' (unclear meaning). SD: avoid west coast May-Sep. Kalpitiya wind season mid-May to Oct (RGB)."
+  },
+  "6": {
+   "top": [
+    "minneriya",
+    "kaudulla",
+    "esala-perahera",
+    "kataragama",
+    "arugam-bay-surf",
+    "trinco-whales",
+    "pigeon-island-snorkel",
+    "yala",
+    "sigiriya",
+    "polonnaruwa"
+   ],
+   "avoid": [
+    "whales",
+    "unawatuna-jungle-beach",
+    "hikkaduwa-snorkel",
+    "south-diving",
+    "bentota-watersports"
+   ],
+   "sources": [
+    "https://www.mountainkingdoms.com/blog/article/best-time-to-travel-to-sri-lanka",
+    "https://www.resplendentceylon.com/our-journal/the-best-times-to-visit-sri-lanka/",
+    "https://www.responsibletravel.com/holidays/sri-lanka/travel-guide/best-time-to-visit-sri-lanka",
+    "https://transindus.co.uk/blog/best-time-to-visit-sri-lanka",
+    "https://www.bradtguides.com/sri-lanka-big-five/",
+    "https://www.naturalworldsafaris.com/asia/sri-lanka/when-to-go",
+    "https://www.scottdunn.com/sg/sri-lanka/best-time-to-visit"
+   ],
+   "notes": "Jul: Minneriya and Kaudulla gathering starts (MK; TI Jul-Sep); Esala Perahera begins in Kandy (MK; RC says Aug); Kataragama Perahera (RC); last top Yala month (RT); best sloth bear time (BR). SW/west rain, slippery hiking paths (MK)."
+  },
+  "7": {
+   "top": [
+    "esala-perahera",
+    "minneriya",
+    "kaudulla",
+    "trinco-whales",
+    "arugam-bay-surf",
+    "pigeon-island-snorkel",
+    "jaffna-city-temples",
+    "delft-nainativu-islands",
+    "yala",
+    "sigiriya"
+   ],
+   "avoid": [
+    "whales",
+    "unawatuna-jungle-beach",
+    "hikkaduwa-snorkel",
+    "south-diving",
+    "bentota-watersports"
+   ],
+   "sources": [
+    "https://www.resplendentceylon.com/our-journal/the-best-times-to-visit-sri-lanka/",
+    "https://www.mountainkingdoms.com/blog/article/best-time-to-travel-to-sri-lanka",
+    "https://www.responsibletravel.com/holidays/sri-lanka/travel-guide/best-time-to-visit-sri-lanka",
+    "https://www.naturalworldsafaris.com/asia/sri-lanka/when-to-go",
+    "https://transindus.co.uk/blog/top-five-wildlife-experiences-in-sri-lanka",
+    "https://www.bradtguides.com/sri-lanka-big-five/",
+    "https://www.responsibletravel.com/holidays/sri-lanka-wildlife/travel-guide",
+    "https://www.gadventures.com/destinations/asia/sri-lanka/"
+   ],
+   "notes": "Aug: Kandy Perahera in full swing (RC,MK,GA); Minneriya gathering Aug-Oct (RTW,NW,BR,TIW from Aug); last month Trinco whales (MK,RT); north stays dry (RT). Yala sightings harder because of crowds (RT). Delft island match is loose (north is dry in Aug per RT; Rough Guides NW itinerary pairs Jaffna and Delft)."
+  },
+  "8": {
+   "top": [
+    "minneriya",
+    "kaudulla",
+    "wilpattu-leopard-safari",
+    "pigeon-island-snorkel",
+    "nilaveli-marble-beach",
+    "arugam-bay-surf",
+    "pasikudah-water-sports",
+    "trinco-whales",
+    "sigiriya",
+    "polonnaruwa"
+   ],
+   "avoid": [
+    "yala"
+   ],
+   "sources": [
+    "https://www.responsibletravel.com/holidays/sri-lanka/travel-guide/best-time-to-visit-sri-lanka",
+    "https://www.naturalworldsafaris.com/asia/sri-lanka/when-to-go",
+    "https://transindus.co.uk/blog/top-five-wildlife-experiences-in-sri-lanka",
+    "https://www.mountainkingdoms.com/blog/article/best-time-to-travel-to-sri-lanka",
+    "https://www.resplendentceylon.com/our-journal/the-best-times-to-visit-sri-lanka/",
+    "https://www.roughguides.com/sri-lanka/best-beaches/",
+    "https://newsfirst.lk/2026/09/07/yala-national-park-blocks-1-and-2-to-close-temporarily-from-september-14"
+   ],
+   "notes": "Sep: Yala usually closed (RT,TIW). Dated news: in 2026 Yala Blocks 1 and 2 closed 14 Sep to 15 Oct (YALA26); other blocks stayed open. Minneriya gathering peaks (NW,MK,RC); east coast dry, Trinco best Sep (RGB). Rain, wind, possible cyclones in south and west late Sep (RT)."
+  },
+  "9": {
+   "top": [
+    "sigiriya",
+    "polonnaruwa",
+    "dambulla",
+    "anuradhapura",
+    "minneriya",
+    "wilpattu-leopard-safari",
+    "tooth",
+    "mihintale",
+    "tea",
+    "train"
+   ],
+   "avoid": [
+    "unawatuna-jungle-beach",
+    "hikkaduwa-snorkel",
+    "whales",
+    "weligama-surf",
+    "pigeon-island-snorkel",
+    "nilaveli-marble-beach",
+    "pasikudah-water-sports",
+    "arugam-bay-surf"
+   ],
+   "sources": [
+    "https://www.responsibletravel.com/holidays/sri-lanka/travel-guide/best-time-to-visit-sri-lanka",
+    "https://www.scottdunn.com/sg/sri-lanka/best-time-to-visit",
+    "https://www.naturalworldsafaris.com/asia/sri-lanka/when-to-go",
+    "https://www.mountainkingdoms.com/blog/article/best-time-to-travel-to-sri-lanka",
+    "https://transindus.co.uk/blog/best-time-to-visit-sri-lanka",
+    "https://www.roughguides.com/articles/where-to-go-whale-watching-in-sri-lanka/"
+   ],
+   "notes": "Oct: wettest, unpredictable (RT,NW,TI); south coast rainy (SD); NE monsoon starts, east coast avoid Oct-Dec (SD,MK); beaches choppy (NW). Cultural Triangle hottest and driest, few tourists (RT,SD). Wilpattu accessible (MK). Deepavali (RC,RT). Sources conflict: SD also says go whale watching Trinco Oct-Nov. Yala blocks 1 and 2 reopened 15 Oct in 2026 (YALA26)."
+  },
+  "10": {
+   "top": [
+    "bundala",
+    "udawalawe",
+    "wilpattu-leopard-safari",
+    "yala",
+    "horton-plains",
+    "south-diving",
+    "hikkaduwa-snorkel",
+    "weligama-surf",
+    "hiriketiya",
+    "galle",
+    "sigiriya",
+    "whales"
+   ],
+   "avoid": [
+    "pigeon-island-snorkel",
+    "nilaveli-marble-beach",
+    "pasikudah-water-sports",
+    "arugam-bay-surf"
+   ],
+   "sources": [
+    "https://www.resplendentceylon.com/our-journal/the-best-times-to-visit-sri-lanka/",
+    "https://transindus.co.uk/blog/best-time-to-visit-sri-lanka",
+    "https://www.naturalworldsafaris.com/asia/sri-lanka/when-to-go",
+    "https://www.mountainkingdoms.com/blog/article/best-time-to-travel-to-sri-lanka",
+    "https://www.scottdunn.com/sg/sri-lanka/best-time-to-visit",
+    "https://transindus.co.uk/blog/top-five-wildlife-experiences-in-sri-lanka",
+    "https://www.roughguides.com/sri-lanka/best-beaches/"
+   ],
+   "notes": "Nov: migrant bird season starts, Yala/Wilpattu/Horton Plains/Udawalawe/Bundala recommended (RC); SW coast diving at Hikkaduwa/Unawatuna/Weligama (MK); beaches at best before peak season (TI); whale season starts late Nov (NW). NE monsoon in north and east (SD,MK). Showers/damp Ella (TI)."
+  },
+  "11": {
+   "top": [
+    "adams-peak",
+    "whales",
+    "kalpitiya-dolphins",
+    "bundala",
+    "yala",
+    "udawalawe",
+    "horton-plains",
+    "galle",
+    "unawatuna-jungle-beach",
+    "hiriketiya",
+    "ayurveda",
+    "cook"
+   ],
+   "avoid": [
+    "pigeon-island-snorkel",
+    "nilaveli-marble-beach",
+    "pasikudah-water-sports",
+    "arugam-bay-surf"
+   ],
+   "sources": [
+    "https://www.resplendentceylon.com/our-journal/the-best-times-to-visit-sri-lanka/",
+    "https://www.responsibletravel.com/holidays/sri-lanka/travel-guide/best-time-to-visit-sri-lanka",
+    "https://www.scottdunn.com/sg/sri-lanka/best-time-to-visit",
+    "https://www.mountainkingdoms.com/blog/article/best-time-to-travel-to-sri-lanka",
+    "https://www.naturalworldsafaris.com/asia/sri-lanka/when-to-go",
+    "https://transindus.co.uk/blog/top-five-wildlife-experiences-in-sri-lanka",
+    "https://www.roughguides.com/sri-lanka/best-beaches/"
+   ],
+   "notes": "Dec: busiest, book ahead (RT,SD,TI); Sri Pada season starts (RC,SD,MK); Mirissa whales (SD,MK); flamingos Bundala Nov-Dec (TIW); parks open, animals at waterholes (NW); cooking and ayurveda retreats (RT); beaches best on SW coast. NE monsoon still on east (MK,SD)."
+  }
+ },
+ "byInterest": {
+  "wild": {
+   "top": [
+    "yala",
+    "wilpattu-leopard-safari",
+    "minneriya",
+    "udawalawe",
+    "whales",
+    "trinco-whales",
+    "sinharaja",
+    "kaudulla",
+    "bundala",
+    "horton-plains",
+    "wasgamuwa",
+    "kalpitiya-dolphins",
+    "gal-oya-boat-safari"
+   ],
+   "sources": [
+    "https://www.responsibletravel.com/holidays/sri-lanka-wildlife/travel-guide",
+    "https://transindus.co.uk/blog/top-five-wildlife-experiences-in-sri-lanka",
+    "https://www.bradtguides.com/sri-lanka-big-five/",
+    "https://www.wanderlustmagazine.com/inspiration/sri-lanka-wildlife-adventures-life-changing",
+    "https://gowithguide.com/blog/sri-lanka-tour-for-senior-citizens-the-island-is-beautiful-but-the-pace-decides-everything-6152",
+    "https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/"
+   ],
+   "notes": "RTW order: Yala, Minneriya, whale watching, Sinharaja, Wilpattu, Horton Plains (it says not ranked). TIW: leopards Yala/Wilpattu, sloth bears, elephants (Yala, Wilpattu, Minneriya, Udawalawe), whales (Mirissa, Kalpitiya, Trinco), birds (Sinharaja, Bundala). BR adds Wasgomuwa for elephants/sloth bears. Gal Oya boat safari appears in GW (seniors) and in 3 itineraries. Market warns against elephant rides (RTW), and orphanage visits are criticised (FPF)."
+  },
+  "beach": {
+   "top": [
+    "arugam-bay-surf",
+    "hikkaduwa-snorkel",
+    "unawatuna-jungle-beach",
+    "kalpitiya-kitesurfing",
+    "nilaveli-marble-beach",
+    "hiriketiya",
+    "weligama-surf",
+    "pasikudah-water-sports",
+    "coconut-tree-hill",
+    "secret-beach"
+   ],
+   "sources": [
+    "https://www.roughguides.com/sri-lanka/best-beaches/",
+    "https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/",
+    "https://www.kuoni.co.uk/inspiration/family-holidays-in-sri-lanka-where-to-go-and-what-to-do/"
+   ],
+   "notes": "RGB list: Arugam Bay, Bentota, Mirissa, Hikkaduwa, Unawatuna, Kalpitiya, Nilaveli, Hiriketiya, Tangalle, Trinco/Marble, Weligama, Jaffna Casuarina, Uppuveli, Talalla, Pasikudah. Mirissa matches only loosely (coconut-tree-hill, secret-beach are our two Mirissa spots). Bentota, Tangalle, Talalla, Dalawella not in our list (see missing)."
+  },
+  "hist": {
+   "top": [
+    "sigiriya",
+    "polonnaruwa",
+    "dambulla",
+    "tooth",
+    "galle",
+    "anuradhapura",
+    "esala-perahera",
+    "kataragama",
+    "pidurangala",
+    "jaffna-city-temples"
+   ],
+   "sources": [
+    "https://roughguides.com/sri-lanka/itineraries/10-days-in-sri-lanka-itinerary",
+    "https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/",
+    "https://www.kuoni.co.uk/inspiration/family-holidays-in-sri-lanka-where-to-go-and-what-to-do/",
+    "https://www.responsibletravel.com/holidays/honeymoon-ideas/travel-guide/sri-lanka",
+    "https://www.gadventures.com/destinations/asia/sri-lanka/",
+    "https://www.kuoni.co.uk/destinations/indian-ocean/sri-lanka/colombo/tours/a-sri-lanka-honeymoon-adventure/",
+    "https://www.originaltravel.co.uk/itineraries/sri-lanka-honeymoon"
+   ],
+   "notes": "Weakest evidence: no 'best history list' opened (Lonely Planet blocked). Built from what itineraries and family/honeymoon guides name: Sigiriya, Polonnaruwa, Dambulla, Kandy Tooth, Galle Fort, Anuradhapura (RGI NW itinerary), Kataragama (RGI religious 10-day), Pidurangala as Sigiriya alternative (GW, KK14)."
+  },
+  "calm": {
+   "top": [
+    "train",
+    "tea",
+    "nine-arches",
+    "ayurveda",
+    "peradeniya-gardens",
+    "madu-river",
+    "horton-plains",
+    "ravana-falls",
+    "adams",
+    "lipton-seat"
+   ],
+   "sources": [
+    "https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/",
+    "https://www.kuoni.co.uk/inspiration/family-holidays-in-sri-lanka-where-to-go-and-what-to-do/",
+    "https://www.responsibletravel.com/holidays/honeymoon-ideas/travel-guide/sri-lanka",
+    "https://gowithguide.com/blog/sri-lanka-tour-for-senior-citizens-the-island-is-beautiful-but-the-pace-decides-everything-6152",
+    "https://www.kimkim.com/c/sri-lanka-for-families-cultural-triangle-south-coast-7-days",
+    "https://www.thecommonwanderer.com/blog/sri-lanka-family-itinerary",
+    "https://flashpackingfamily.com/things-to-do-in-sri-lanka-with-kids/"
+   ],
+   "notes": "Matches: scenic train (every guide), tea factory/plantation (RGK,KU,GW,OT), Peradeniya gardens (RGK), ayurveda (RTH,RT), Nine Arches (CW,KK7 early visit), Ravana Falls (KK7,CW), Madu River boat (GW), Horton Plains (RTW,RTH), Lipton's Seat (KK7). Little Adam's Peak is 'adams' (FPF)."
+  },
+  "adv": {
+   "top": [
+    "rafting",
+    "adams-peak",
+    "ella-rock",
+    "weligama-surf",
+    "arugam-bay-surf",
+    "sigiriya",
+    "horton-plains",
+    "adams",
+    "ella-zipline",
+    "kitulgala-canyoning"
+   ],
+   "sources": [
+    "https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/",
+    "https://www.responsibletravel.com/holidays/sri-lanka/travel-guide/best-time-to-visit-sri-lanka",
+    "https://www.responsibletravel.com/holidays/honeymoon-ideas/travel-guide/sri-lanka",
+    "https://www.originaltravel.co.uk/itineraries/sri-lanka-honeymoon",
+    "https://www.mountainkingdoms.com/blog/article/best-time-to-travel-to-sri-lanka"
+   ],
+   "notes": "RGK teenagers: surfing, Kitulgala rafting, Adam's Peak, Ella Rock. RT: April suits rafting and surfing. OT: Ella zipline. Kitulgala canyoning appears only in search-result snippets (not an opened page), low confidence. Intrepid sells a Hike, Bike and Kayak 10-day (IN)."
+  },
+  "loc": {
+   "top": [
+    "cook",
+    "village",
+    "kandy-dance-show",
+    "esala-perahera",
+    "vesak-lantern-festival",
+    "stilt-fishermen",
+    "spice-garden-matale",
+    "tea-plucking",
+    "jaffna-food",
+    "colombo-street-food-tour"
+   ],
+   "sources": [
+    "https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/",
+    "https://www.responsibletravel.com/holidays/sri-lanka/travel-guide/best-time-to-visit-sri-lanka",
+    "https://flashpackingfamily.com/things-to-do-in-sri-lanka-with-kids/",
+    "https://www.kimkim.com/c/sri-lanka-for-families-cultural-triangle-south-coast-7-days",
+    "https://www.kuoni.co.uk/inspiration/family-holidays-in-sri-lanka-where-to-go-and-what-to-do/",
+    "https://www.scottdunn.com/sg/sri-lanka/tours/little-adventurers-sri-lanka",
+    "https://www.originaltravel.co.uk/itineraries/sri-lanka-honeymoon",
+    "https://www.intrepidtravel.com/en/sri-lanka"
+   ],
+   "notes": "Cooking class (RGK,KU,RT,SDL), village/bullock-style lunch (KK7, SDL village walk), Kandy dance show (RGK,KK7), festivals (RT,RC,MK), stilt fishermen (FPF,KKH), spice tour (FPF), tea picking (KU,KK7), Jaffna food/Tamil culture (RGI NW). Intrepid has a 12-day Real Food Adventure (IN) so food tours are a product, supports colombo-street-food-tour."
+  }
+ },
+ "byGroup": {
+  "family": {
+   "top": [
+    "udawalawe",
+    "yala",
+    "sigiriya",
+    "train",
+    "kandy-dance-show",
+    "peradeniya-gardens",
+    "kosgoda-turtles",
+    "rekawa-turtle-watch",
+    "adams",
+    "unawatuna-jungle-beach",
+    "stilt-fishermen",
+    "spice-garden-matale",
+    "tea-plucking",
+    "polonnaruwa",
+    "minneriya",
+    "cook",
+    "nine-arches"
+   ],
+   "avoid": [
+    "adams-peak",
+    "whales",
+    "elephant-ride",
+    "pinnawala",
+    "trinco-whales"
+   ],
+   "sources": [
+    "https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/",
+    "https://www.kuoni.co.uk/inspiration/family-holidays-in-sri-lanka-where-to-go-and-what-to-do/",
+    "https://flashpackingfamily.com/things-to-do-in-sri-lanka-with-kids/",
+    "https://www.kimkim.com/c/sri-lanka-for-families-cultural-triangle-south-coast-7-days",
+    "https://www.thecommonwanderer.com/blog/sri-lanka-family-itinerary",
+    "https://www.kimkim.com/c/2-weeks-in-sri-lanka-family-friendly-itineraries"
+   ],
+   "notes": "Sigiriya: OK for older kids, hard for young (RGK,KU,CW); Pidurangala only age 5+ (CW) - not in top. Whale trips 3-6 h, choppy, no turning back (FPF); Mirissa suits older children (RGK). Adam's Peak too far for children (FPF); Little Adam's Peak ideal (FPF, 3 and 5 year olds managed). Pinnawala skipped for mistreatment reports (FPF); elephant rides discouraged (RTW). Turtle hatcheries popular but ethics doubted (FPF). Pace: 10-12 days, few regions, 2-3 nights per base, drives under 3-4 h (RGK,CW). Teens: surf, rafting (RGK)."
+  },
+  "slow": {
+   "top": [
+    "galle",
+    "tea",
+    "train",
+    "madu-river",
+    "gal-oya-boat-safari",
+    "polonnaruwa",
+    "dambulla",
+    "peradeniya-gardens",
+    "pidurangala"
+   ],
+   "avoid": [
+    "sigiriya",
+    "yala",
+    "adams-peak"
+   ],
+   "sources": [
+    "https://gowithguide.com/blog/sri-lanka-tour-for-senior-citizens-the-island-is-beautiful-but-the-pace-decides-everything-6152"
+   ],
+   "notes": "Only one opened senior-specific source (GW, a guide-company blog, so marketing-informed). It says: skip Sigiriya climb in heat (view from water gardens/museum; Pidurangala as sunset view), Dambulla via sloped route, Polonnaruwa by golf buggy, boat safari (Gal Oya, Madu River) instead of jeep, avoid 4:30 Yala start, cap drives about 3 h, hub stays 3 nights (min 2 nights if over 60), 8-10 day tours, 12-day only with 2-3 rest days, rest day on arrival. adams-peak in avoid is my inference (not named by GW). peradeniya-gardens is inferred from flat garden walks, not named by GW. Elephant Travels senior pages hit rate limit (429)."
+  },
+  "couple": {
+   "top": [
+    "sigiriya",
+    "yala",
+    "whales",
+    "kalpitiya-dolphins",
+    "train",
+    "horton-plains",
+    "adams",
+    "ayurveda",
+    "minneriya",
+    "unawatuna-jungle-beach",
+    "nilaveli-marble-beach",
+    "galle",
+    "ella-zipline"
+   ],
+   "avoid": [],
+   "sources": [
+    "https://www.responsibletravel.com/holidays/honeymoon-ideas/travel-guide/sri-lanka",
+    "https://www.originaltravel.co.uk/itineraries/sri-lanka-honeymoon",
+    "https://www.kuoni.co.uk/destinations/indian-ocean/sri-lanka/colombo/tours/a-sri-lanka-honeymoon-adventure/",
+    "https://www.kimkim.com/c/honeymoon-in-paradise-east-coast-south-coast-and-wildlife-12-days-trip-plan",
+    "https://www.responsibletravel.com/holidays/sri-lanka/travel-guide/best-time-to-visit-sri-lanka"
+   ],
+   "notes": "RTH (Responsible Travel honeymoon page): Yala, Cultural Triangle (Sigiriya at dawn), whales/dolphins (Galle, Mirissa, Kalpitiya), Hill Country (Hakgala gardens, World's End, Little Adam's Peak, Ella train), Minneriya, beaches Unawatuna/Dalawella/Bentota/Nilaveli, ayurveda, Geoffrey Bawa hotels. RT: March popular with honeymooners. Typical honeymoon = culture + hills + Yala + beach finish (KUH, OT, KKH, SD honeymoon via search only)."
+  }
+ },
+ "itineraries": [
+  {
+   "name": "Southern Sri Lanka private tour",
+   "operator": "Ker & Downey (luxury, private)",
+   "url": "https://kerdowney.com/journeys/southern-sri-lanka-private-tour/",
+   "nights": 10,
+   "stops": [
+    "Bentota (Jetwing Sama)",
+    "Galle",
+    "Tangalle (2n, via Hiriketiya)",
+    "Yala (private jeep + naturalist)",
+    "Kandy (3n incl Santani Wellness; train)",
+    "Colombo (1n)"
+   ],
+   "bestMonths": "Page gives only: Tangalle whale watching Apr-Dec",
+   "interest": "beach+wildlife+culture",
+   "note": "Nights stated only for Tangalle 2, Kandy 3, Colombo 1."
+  },
+  {
+   "name": "Honeymoon in Paradise: East Coast, South Coast and Wildlife (12 days)",
+   "operator": "KimKim (marketplace of local agents)",
+   "url": "https://www.kimkim.com/c/honeymoon-in-paradise-east-coast-south-coast-and-wildlife-12-days-trip-plan",
+   "nights": 11,
+   "stops": [
+    "Negombo 1",
+    "Wilpattu 1",
+    "Trincomalee 2 (whales, Swami Rock)",
+    "Sigiriya 1",
+    "Kandy 1",
+    "Ella 1",
+    "Yala 1",
+    "Udawalawe 1",
+    "Sinharaja 1",
+    "Bentota 1"
+   ],
+   "bestMonths": "Only Bentota: Nov-Apr",
+   "interest": "honeymoon+wildlife",
+   "note": "Mixes east and south coast in one trip; note whales at both coasts depend on month."
+  },
+  {
+   "name": "Little Adventurers: Sri Lanka",
+   "operator": "Scott Dunn (private, family)",
+   "url": "https://www.scottdunn.com/sg/sri-lanka/tours/little-adventurers-sri-lanka",
+   "nights": 10,
+   "stops": [
+    "Horathapola Estate near Colombo 2",
+    "Yala (Uga Chena Huts) 2",
+    "Tangalle 4",
+    "Galle Fort 2"
+   ],
+   "bestMonths": "Dec-Apr best (28C); page also says Jun-Sep driest; Oct-Dec monsoon (page text partly inconsistent)",
+   "interest": "family",
+   "note": "Sample family holiday; hills only as optional tea factory."
+  },
+  {
+   "name": "Sri Lanka for Families: Cultural Triangle and South Coast (7 days)",
+   "operator": "KimKim",
+   "url": "https://www.kimkim.com/c/sri-lanka-for-families-cultural-triangle-south-coast-7-days",
+   "nights": 6,
+   "stops": [
+    "Colombo 1",
+    "Sigiriya 2 (Habarana, Minneriya)",
+    "Kandy 1",
+    "Ella 1",
+    "Unawatuna 1"
+   ],
+   "bestMonths": "Not stated",
+   "interest": "family",
+   "note": "Short family loop, 1-2 nights per base. Whale/turtle/art class options at Unawatuna."
+  },
+  {
+   "name": "Sri Lanka Family Vacation: Safaris, Temples and Beaches",
+   "operator": "KimKim",
+   "url": "https://www.kimkim.com/c/2-weeks-in-sri-lanka-family-friendly-itineraries",
+   "nights": 13,
+   "stops": [
+    "Colombo 1",
+    "Anuradhapura 2",
+    "Kandy 2",
+    "Hatton 2",
+    "Yala 2",
+    "Weligama 4"
+   ],
+   "bestMonths": "Not stated",
+   "interest": "family",
+   "note": "One of three 14-day KimKim family plans."
+  },
+  {
+   "name": "Family Adventure in Sri Lanka: Pasyala to Tangalle",
+   "operator": "KimKim",
+   "url": "https://www.kimkim.com/c/2-weeks-in-sri-lanka-family-friendly-itineraries",
+   "nights": 13,
+   "stops": [
+    "Colombo",
+    "Pasyala 1",
+    "Sigiriya 2",
+    "Kandy 1",
+    "Nuwara Eliya 1",
+    "Udawalawe 1",
+    "Tangalle 7"
+   ],
+   "bestMonths": "Not stated",
+   "interest": "family+beach",
+   "note": "Seven nights on one beach base."
+  },
+  {
+   "name": "Sri Lanka Family Wildlife Adventure",
+   "operator": "KimKim",
+   "url": "https://www.kimkim.com/c/2-weeks-in-sri-lanka-family-friendly-itineraries",
+   "nights": 13,
+   "stops": [
+    "Colombo",
+    "Galle 1",
+    "Yala 1",
+    "Ella 2",
+    "Gal Oya 3",
+    "Pasikudah 3",
+    "Sigiriya 2",
+    "Colombo 1"
+   ],
+   "bestMonths": "Not stated (Pasikudah is May-Sep per RGB)",
+   "interest": "family+wildlife",
+   "note": "Shows east-coast Gal Oya + Pasikudah in a family wildlife trip."
+  },
+  {
+   "name": "Sri Lanka with Kids: 14-Day Family Itinerary",
+   "operator": "The Common Wanderer (blog)",
+   "url": "https://www.thecommonwanderer.com/blog/sri-lanka-family-itinerary",
+   "nights": 13,
+   "stops": [
+    "Colombo 1",
+    "Galle Fort 2",
+    "Ahangama 3",
+    "Udawalawe 1",
+    "Ella 2",
+    "Kandy 1",
+    "Habarana/Sigiriya 2-3"
+   ],
+   "bestMonths": "Nov-Mar",
+   "interest": "family",
+   "note": "Rules: 3-4 h drive max, 2-3 nights per base, rest in midday heat. Nights inferred from day plan. A blog, not an operator."
+  },
+  {
+   "name": "Sri Lanka Honeymoon (Original Travel sample)",
+   "operator": "Original Travel (tailor-made)",
+   "url": "https://www.originaltravel.co.uk/itineraries/sri-lanka-honeymoon",
+   "nights": 13,
+   "stops": [
+    "Negombo 2",
+    "Hatton tea hills 3",
+    "Gal Oya 2 (Vedda walk, boat safari)",
+    "Yala 2",
+    "Weligama 4"
+   ],
+   "bestMonths": "Not stated",
+   "interest": "honeymoon",
+   "note": "Nights derived from day table. Hill + east lake + Yala + south coast finish."
+  },
+  {
+   "name": "A Sri Lanka Honeymoon Adventure (titled 12 nights)",
+   "operator": "Kuoni",
+   "url": "https://www.kuoni.co.uk/destinations/indian-ocean/sri-lanka/colombo/tours/a-sri-lanka-honeymoon-adventure/",
+   "nights": 11,
+   "stops": [
+    "Colombo 2",
+    "Kandy 2",
+    "Ella 2 (via Nuwara Eliya, train)",
+    "Yala 2",
+    "Tangalle 3"
+   ],
+   "bestMonths": "Not stated (sample dates 1 Jun 2027 and 2 Feb 2027 only for price)",
+   "interest": "honeymoon",
+   "note": "Title says 12 nights but stops add to 11."
+  },
+  {
+   "name": "7-day Sri Lanka itinerary (one-way sampler)",
+   "operator": "Rough Guides (editorial, not an operator)",
+   "url": "https://roughguides.com/sri-lanka/itineraries/10-days-in-sri-lanka-itinerary",
+   "nights": null,
+   "stops": [
+    "Dambulla",
+    "Polonnaruwa and Minneriya",
+    "Sigiriya and Kandy",
+    "Nuwara Eliya",
+    "Yala",
+    "Galle",
+    "Madu River then Colombo"
+   ],
+   "bestMonths": "Minneriya gathering Jul-Oct",
+   "interest": "culture+wildlife+beach",
+   "note": "Pace is 1 night per stop (days given, nights not). Counted as 6-7 nights."
+  },
+  {
+   "name": "Best Sri Lanka Wildlife Itinerary (coastal and marine)",
+   "operator": "Rough Guides (editorial)",
+   "url": "https://roughguides.com/sri-lanka/itineraries/10-days-in-sri-lanka-itinerary",
+   "nights": null,
+   "stops": [
+    "Mirissa 2 whales",
+    "Polhena and Weligama 1",
+    "Koggala Lake 2",
+    "Rekawa or Kalametiya 2",
+    "Kosgoda 2",
+    "Bentota river safari 1"
+   ],
+   "bestMonths": "Whales Nov-Apr; Rekawa turtle nesting Apr-Sep",
+   "interest": "wildlife",
+   "note": "10 days; all in the south-west."
+  },
+  {
+   "name": "Best Northwest Sri Lanka Itinerary",
+   "operator": "Rough Guides (editorial)",
+   "url": "https://roughguides.com/sri-lanka/itineraries/10-days-in-sri-lanka-itinerary",
+   "nights": null,
+   "stops": [
+    "Anuradhapura 2",
+    "Sigiriya then Minneriya or Kaudulla 1",
+    "Jaffna 3",
+    "Delft Island 2"
+   ],
+   "bestMonths": "Elephants Jul-Oct",
+   "interest": "culture+north",
+   "note": "8 days; north is a real itinerary theme."
+  },
+  {
+   "name": "Best Family Sri Lanka Itinerary",
+   "operator": "Rough Guides (editorial)",
+   "url": "https://roughguides.com/sri-lanka/itineraries/10-days-in-sri-lanka-itinerary",
+   "nights": null,
+   "stops": [
+    "Negombo 2",
+    "Yapahuwa 1",
+    "Polonnaruwa + Kandy evening 2",
+    "Ella 3",
+    "Koggala coast incl Kosgoda hatchery 2",
+    "Galle 1"
+   ],
+   "bestMonths": "Not stated",
+   "interest": "family",
+   "note": "11 days."
+  },
+  {
+   "name": "10-day religious heritage itinerary",
+   "operator": "Rough Guides (editorial)",
+   "url": "https://roughguides.com/sri-lanka/itineraries/10-days-in-sri-lanka-itinerary",
+   "nights": null,
+   "stops": [
+    "Dambulla",
+    "Kandy and Aluvihare",
+    "Nuwara Eliya 2",
+    "Haputale",
+    "Tissamaharama and Kataragama",
+    "Mulkirigala and Galle area",
+    "Galle 2",
+    "Colombo"
+   ],
+   "bestMonths": "Not stated",
+   "interest": "culture",
+   "note": ""
+  },
+  {
+   "name": "Wild Sri Lanka (10 days, Exodus)",
+   "operator": "Exodus via Wanderlust (article dated 2018, may be stale)",
+   "url": "https://www.wanderlustmagazine.com/inspiration/sri-lanka-wildlife-adventures-life-changing",
+   "nights": 9,
+   "stops": [
+    "South coast blue whales",
+    "Udawalawe",
+    "Yala",
+    "Sinharaja"
+   ],
+   "bestMonths": "Group departures in Feb, Mar, Apr and Nov (2018 dates)",
+   "interest": "wildlife",
+   "note": "Group tour not private; shows market timing for whale+safari: Feb-Apr and Nov."
+  },
+  {
+   "name": "Blue Whales and Dolphins (14 days)",
+   "operator": "Wildlife Worldwide via Wanderlust (2018)",
+   "url": "https://www.wanderlustmagazine.com/inspiration/sri-lanka-wildlife-adventures-life-changing",
+   "nights": 13,
+   "stops": [
+    "Kalpitiya dolphins",
+    "South coast whales",
+    "Udawalawe",
+    "Yala"
+   ],
+   "bestMonths": "Not stated",
+   "interest": "wildlife",
+   "note": "West+south coast marine combo."
+  },
+  {
+   "name": "Sri Lanka's wildlife highlights (9 days)",
+   "operator": "Audley via Wanderlust (2018)",
+   "url": "https://www.wanderlustmagazine.com/inspiration/sri-lanka-wildlife-adventures-life-changing",
+   "nights": 8,
+   "stops": [
+    "Tea Country",
+    "Sinharaja",
+    "Yala",
+    "Udawalawe"
+   ],
+   "bestMonths": "Year round",
+   "interest": "wildlife",
+   "note": "Audley site itself blocked (403); only the Wanderlust summary."
+  }
+ ],
+ "routePatterns": {
+  "bySeason": {
+   "Dec-Mar": "South/west coast beaches and Mirissa whales, hill country, Cultural Triangle, Yala/Udawalawe safari; the 'optimum period' (TI,SD,MK,IN). Avoid east coast beaches (NE monsoon).",
+   "Apr-May": "Hill country and Cultural Triangle stay warm and dry (TI); Trinco whales and east beaches from late Apr/May (TI,RT,NW); Vesak May; SW coast rough from April (TI).",
+   "Jun-Sep": "East and north coast (Trinco, Arugam Bay, Nilaveli, Jaffna), Cultural Triangle, Wilpattu, Minneriya/Kaudulla gathering (Jul-Oct), Kandy Perahera (Jul-Aug) (MK,RT,NW,TI). Avoid SW/west beaches; Yala closed in Sep.",
+   "Oct-Nov": "Shoulder: Cultural Triangle, Wilpattu, birds, SW diving in Nov; avoid south coast in Oct and east coast Oct-Dec (SD,NW,MK). Whale season restarts late Nov (NW)."
+  },
+  "byLength": {
+   "5-7 nights": "One loop of 3 regions, 1-2 nights per base (KK7, RGI 7-day). Seniors: 7-8 days is the sweet spot (GW).",
+   "8-10 nights": "Hub stays of 3 nights, max 3 h drives for slow travellers (GW). Kuoni suggests 10-14 nights for families (KU). Rough Guides kids: 10-12 days across a few regions (RGK).",
+   "12-14 nights": "Adds a second coast or east (Gal Oya, Pasikudah, Trinco) and 3-7 beach nights at the end (KK14, OT, KKH, CW). Seniors: only with 2-3 rest days (GW)."
+  },
+  "byInterest": {
+   "wildlife": "South: Mirissa (Dec-Apr) + Udawalawe + Yala (+ Sinharaja); or Wilpattu + Gal Oya/Minneriya in Jul-Oct (KKH, OT, WL, RGI).",
+   "beach": "Dec-Apr use Galle/Weligama/Tangalle/Bentota; May-Sep use Trinco/Nilaveli/Pasikudah/Arugam Bay (RGB, KU).",
+   "culture": "Cultural Triangle (Sigiriya, Dambulla, Polonnaruwa, Anuradhapura) + Kandy + train to Ella; Jaffna as a different route (RGI).",
+   "honeymoon": "Culture/hills/Yala then a beach finish of 3-4 nights (OT, KUH, RTH, KKH).",
+   "family": "Cultural Triangle, Kandy, Ella by train, Udawalawe or Yala, long beach stay (3-7 nights) on south coast (SDL, KK14, CW, RGK)."
+  }
+ },
+ "missing": [
+  {
+   "name": "Dalawella Beach / Dalawella swing area (near Galle)",
+   "why": "Named as a safe kid-friendly beach and a honeymoon beach; we have no Dalawella item.",
+   "sources": [
+    "https://flashpackingfamily.com/things-to-do-in-sri-lanka-with-kids/",
+    "https://www.responsibletravel.com/holidays/honeymoon-ideas/travel-guide/sri-lanka"
+   ]
+  },
+  {
+   "name": "Bentota family beach stay (beach itself, not watersports)",
+   "why": "Rough Guides and Kuoni name Bentota as the top family beach base with calm, safe swimming; we only have jet skis.",
+   "sources": [
+    "https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/",
+    "https://www.kuoni.co.uk/inspiration/family-holidays-in-sri-lanka-where-to-go-and-what-to-do/",
+    "https://www.roughguides.com/sri-lanka/best-beaches/"
+   ]
+  },
+  {
+   "name": "Tangalle beaches and coves",
+   "why": "Named as quiet palm-lined, sheltered family and couple beach base; appears in K&D, Scott Dunn, Kuoni, KimKim itineraries.",
+   "sources": [
+    "https://www.kuoni.co.uk/inspiration/family-holidays-in-sri-lanka-where-to-go-and-what-to-do/",
+    "https://www.roughguides.com/sri-lanka/best-beaches/",
+    "https://www.scottdunn.com/sg/sri-lanka/tours/little-adventurers-sri-lanka",
+    "https://kerdowney.com/journeys/southern-sri-lanka-private-tour/",
+    "https://www.kuoni.co.uk/destinations/indian-ocean/sri-lanka/colombo/tours/a-sri-lanka-honeymoon-adventure/"
+   ]
+  },
+  {
+   "name": "Talalla beach (beginner surf, quiet)",
+   "why": "In Rough Guides top 15 beaches.",
+   "sources": [
+    "https://www.roughguides.com/sri-lanka/best-beaches/"
+   ]
+  },
+  {
+   "name": "Nuwara Eliya / Hakgala Botanical Garden",
+   "why": "Honeymoon page names Hakgala; Nuwara Eliya is on most routes (we have Gregory Lake and tea plucking only).",
+   "sources": [
+    "https://www.responsibletravel.com/holidays/honeymoon-ideas/travel-guide/sri-lanka",
+    "https://roughguides.com/sri-lanka/itineraries/10-days-in-sri-lanka-itinerary"
+   ]
+  },
+  {
+   "name": "Kandy to Nuwara Eliya scenic train",
+   "why": "Rough Guides kids page names this ride; ours is Kandy to Ella.",
+   "sources": [
+    "https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/"
+   ]
+  },
+  {
+   "name": "Dehiwala Zoo / Colombo National Zoological Gardens",
+   "why": "Family-friendly Colombo stop in two sources.",
+   "sources": [
+    "https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/",
+    "https://www.kimkim.com/c/sri-lanka-for-families-cultural-triangle-south-coast-7-days"
+   ]
+  },
+  {
+   "name": "Pekoe Trail walking route",
+   "why": "Intrepid sells a 10-day trip 'Hike Sri Lanka's Pekoe Trail'.",
+   "sources": [
+    "https://www.intrepidtravel.com/en/sri-lanka"
+   ]
+  },
+  {
+   "name": "Polhena / Weligama bay turtle snorkel and Kalametiya birdlife",
+   "why": "Rough Guides wildlife itinerary lists Polhena and Kalametiya; partly covered by our snorkel items.",
+   "sources": [
+    "https://roughguides.com/sri-lanka/itineraries/10-days-in-sri-lanka-itinerary"
+   ]
+  },
+  {
+   "name": "Mulkirigala rock temple",
+   "why": "Rough Guides religious 10-day itinerary.",
+   "sources": [
+    "https://roughguides.com/sri-lanka/itineraries/10-days-in-sri-lanka-itinerary"
+   ]
+  },
+  {
+   "name": "Yapahuwa rock fortress",
+   "why": "Rough Guides family itinerary.",
+   "sources": [
+    "https://roughguides.com/sri-lanka/itineraries/10-days-in-sri-lanka-itinerary"
+   ]
+  },
+  {
+   "name": "Lunugamvehera National Park",
+   "why": "Resplendent Ceylon calls it a quieter alternative between Yala and Udawalawe.",
+   "sources": [
+    "https://www.resplendentceylon.com/our-journal/the-best-times-to-visit-sri-lanka/"
+   ]
+  },
+  {
+   "name": "Vedda community walk (Gal Oya)",
+   "why": "Original Travel includes a Vedda walk with the Gal Oya stay; cultural-ethics care needed.",
+   "sources": [
+    "https://www.originaltravel.co.uk/itineraries/sri-lanka-honeymoon"
+   ]
+  },
+  {
+   "name": "Tea-country wellness / Santani style retreat",
+   "why": "K&D includes riverside walks and spa in hills; partly covered by ayurveda.",
+   "sources": [
+    "https://kerdowney.com/journeys/southern-sri-lanka-private-tour/"
+   ]
+  },
+  {
+   "name": "Ravana Pool Club / Ella pool day",
+   "why": "Named by Common Wanderer and Original Travel for Ella.",
+   "sources": [
+    "https://www.thecommonwanderer.com/blog/sri-lanka-family-itinerary",
+    "https://www.originaltravel.co.uk/itineraries/sri-lanka-honeymoon"
+   ]
+  },
+  {
+   "name": "Muthurajawela wetlands (Negombo)",
+   "why": "Original Travel Negombo activity; related to our lagoon item.",
+   "sources": [
+    "https://www.originaltravel.co.uk/itineraries/sri-lanka-honeymoon"
+   ]
+  }
+ ],
+ "marketIdeas": [
+  {
+   "idea": "Recommend by month and coast: Dec-Mar = SW coast + hills, Apr-May = hills/Cultural Triangle then east, Jun-Sep = east/north/Cultural Triangle, Oct-Nov = shoulder (Cultural Triangle, birds, SW diving in Nov). Every guide opens with this two-coast rule.",
+   "source": "https://www.scottdunn.com/sg/sri-lanka/best-time-to-visit ; https://transindus.co.uk/blog/best-time-to-visit-sri-lanka ; https://www.intrepidtravel.com/en/sri-lanka"
+  },
+  {
+   "idea": "Hard exclusions by month: Yala closed (usually Sep; blocks 1 and 2 closed 14 Sep-15 Oct in 2026), Mirissa whales only Dec-Apr, Trinco whales only Mar/Apr-Aug/Sep, Minneriya Jul-Oct, east beaches off Oct-Mar, SW beaches off May-Sep, Adam's Peak season Dec to ~May.",
+   "source": "https://www.responsibletravel.com/holidays/sri-lanka/travel-guide/best-time-to-visit-sri-lanka ; https://newsfirst.lk/2026/09/07/yala-national-park-blocks-1-and-2-to-close-temporarily-from-september-14 ; https://www.roughguides.com/articles/where-to-go-whale-watching-in-sri-lanka/"
+  },
+  {
+   "idea": "Offer a non-closed park alternative when Yala is shut (Udawalawe, Wilpattu, Minneriya, Kumana east).",
+   "source": "https://www.responsibletravel.com/holidays/sri-lanka/travel-guide/best-time-to-visit-sri-lanka ; https://www.naturalworldsafaris.com/asia/sri-lanka/when-to-go"
+  },
+  {
+   "idea": "Pace is a first-class filter: nights per base (1-2 for 6-7 night loops, 2-3 for families and seniors, 3 for seniors hubs), max 3-4 h drives, rest days after arrival and at end.",
+   "source": "https://gowithguide.com/blog/sri-lanka-tour-for-senior-citizens-the-island-is-beautiful-but-the-pace-decides-everything-6152 ; https://www.thecommonwanderer.com/blog/sri-lanka-family-itinerary ; https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/"
+  },
+  {
+   "idea": "Child age matters: Sigiriya for older kids, Pidurangala 5+, Adam's Peak no, whale trips only if no seasickness, Little Adam's Peak yes.",
+   "source": "https://www.thecommonwanderer.com/blog/sri-lanka-family-itinerary ; https://flashpackingfamily.com/things-to-do-in-sri-lanka-with-kids/ ; https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/"
+  },
+  {
+   "idea": "Honeymoon recipe: culture + hills + Yala, then 3-4 nights of beach as finale; March named as honeymoon favourite.",
+   "source": "https://www.originaltravel.co.uk/itineraries/sri-lanka-honeymoon ; https://www.kuoni.co.uk/destinations/indian-ocean/sri-lanka/colombo/tours/a-sri-lanka-honeymoon-adventure/ ; https://www.responsibletravel.com/holidays/sri-lanka/travel-guide/best-time-to-visit-sri-lanka"
+  },
+  {
+   "idea": "Mix interests per trip: operators combine 3 of {culture, hills/train, safari, beach}. Single-interest trips are rare outside specialist wildlife itineraries.",
+   "source": "https://www.kimkim.com/c/honeymoon-in-paradise-east-coast-south-coast-and-wildlife-12-days-trip-plan ; https://kerdowney.com/journeys/southern-sri-lanka-private-tour/ ; https://www.scottdunn.com/sg/sri-lanka/tours/little-adventurers-sri-lanka"
+  },
+  {
+   "idea": "Season-opposite coast combo is a known product: east coast (Trinco/Gal Oya/Pasikudah) plus south in one trip, but only in the shoulder months (Apr-May).",
+   "source": "https://www.kimkim.com/c/honeymoon-in-paradise-east-coast-south-coast-and-wildlife-12-days-trip-plan ; https://www.kimkim.com/c/2-weeks-in-sri-lanka-family-friendly-itineraries"
+  },
+  {
+   "idea": "Ethics flags: guides warn against elephant rides, caution on elephant orphanages (Pinnawala), and ask for accredited whale operators. Our 'elephant-ride' and 'pinnawala' items would be downranked by the market.",
+   "source": "https://www.responsibletravel.com/holidays/sri-lanka-wildlife/travel-guide ; https://flashpackingfamily.com/things-to-do-in-sri-lanka-with-kids/"
+  },
+  {
+   "idea": "Price/comfort tier is a way operators label trips (Intrepid: Basic, Original, Comfort, Premium; Responsible/Scott Dunn: luxury). Price levels shown as examples only; Scott Dunn 12-night honeymoon from SGD 9,900 pp and Kuoni sample from GBP 4,325-5,595 (search snippet and itinerary page, not verified for current).",
+   "source": "https://www.intrepidtravel.com/en/sri-lanka ; https://www.kuoni.co.uk/destinations/indian-ocean/sri-lanka/colombo/tours/a-sri-lanka-honeymoon-adventure/"
+  },
+  {
+   "idea": "Theme product lines: food, cycling, hike-bike-kayak, Pekoe Trail walking, women's, 18-35s, family, wildlife. Suggests extra 'trip style' tags beyond our six feelings.",
+   "source": "https://www.intrepidtravel.com/en/sri-lanka"
+  },
+  {
+   "idea": "Hidden-gem mix: guides pair big names with quieter picks (Pidurangala for Sigiriya, Minneriya as quiet alternative to Yala, Lunugamvehera, Hurulu not found in sources, Wilpattu).",
+   "source": "https://www.responsibletravel.com/holidays/honeymoon-ideas/travel-guide/sri-lanka ; https://www.resplendentceylon.com/our-journal/the-best-times-to-visit-sri-lanka/ ; https://gowithguide.com/blog/sri-lanka-tour-for-senior-citizens-the-island-is-beautiful-but-the-pace-decides-everything-6152"
+  },
+  {
+   "idea": "Festivals as timing hooks: Vesak (May), Kandy Perahera (Jul-Aug), Kataragama Perahera (Jul), Deepavali (Oct/Nov), Sinhala-Tamil New Year (Apr, rooms scarce). Poya days close shops, no alcohol.",
+   "source": "https://www.resplendentceylon.com/our-journal/the-best-times-to-visit-sri-lanka/ ; https://www.responsibletravel.com/holidays/sri-lanka/travel-guide/best-time-to-visit-sri-lanka ; https://www.scottdunn.com/sg/sri-lanka/best-time-to-visit"
+  },
+  {
+   "idea": "Early start / heat timing is advice on every site: visit ruins, markets, tea factories about 8:30 am; midday rest.",
+   "source": "https://gowithguide.com/blog/sri-lanka-tour-for-senior-citizens-the-island-is-beautiful-but-the-pace-decides-everything-6152 ; https://www.responsibletravel.com/holidays/honeymoon-ideas/travel-guide/sri-lanka ; https://www.thecommonwanderer.com/blog/sri-lanka-family-itinerary"
+  }
+ ]
+}
