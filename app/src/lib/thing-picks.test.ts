@@ -34,9 +34,9 @@ describe("Kotiya's picks on Things to do: match first, then most popular (Dulan,
     const L = [T("low", { popularity: 10 }), T("noPhoto", { popularity: 70, image: null }), T("photo", { popularity: 70 }), T("top", { popularity: 99 })];
     expect(ids(pickThings({}, L))).toEqual(["top", "photo", "noPhoto", "low"]);
   });
-  it("takes at most 2 from one region before filling up", () => {
+  it("no region limit: the most popular matches, even all from one region", () => {
     const L = ["a", "b", "c", "d"].map((id, i) => T(id, { region: "south", popularity: 90 - i })).concat(T("e", { region: "hills", popularity: 10 }));
-    expect(ids(pickThings({ feel: ["wild"] }, L))).toEqual(["a", "b", "e", "c", "d"]);
+    expect(ids(pickThings({ feel: ["wild"] }, L))).toEqual(["a", "b", "c", "d", "e"]);
   });
   it("every researched thing has a popularity score from 0 to 100", () => {
     const s = Object.values(POP.scores);
@@ -47,10 +47,9 @@ describe("Kotiya's picks on Things to do: match first, then most popular (Dulan,
     const L = [T("ruinsAdv", { feelings: ["hist", "adv"], popularity: 90 }), T("hike", { feelings: ["adv"], popularity: 40 })];
     expect(ids(pickThings({ feel: ["adv"] }, L))).toEqual(["hike", "ruinsAdv"]);
   });
-  it("the region limit never lets a non-matching thing in before a match", () => {
-    const L = [T("b1", { feelings: ["beach"], region: "south", popularity: 60 }), T("b2", { feelings: ["beach"], region: "south", popularity: 50 }),
-      T("b3", { feelings: ["beach"], region: "south", popularity: 40 }), T("rock", { feelings: ["hist"], region: "cultural", popularity: 99 })];
-    expect(ids(pickThings({ feel: ["beach"] }, L))).toEqual(["b1", "b2", "b3", "rock"]);
+  it("a non-matching thing never comes before a match", () => {
+    const L = [T("b1", { feelings: ["beach"], popularity: 60 }), T("b2", { feelings: ["beach"], popularity: 50 }), T("rock", { feelings: ["hist"], popularity: 99 })];
+    expect(ids(pickThings({ feel: ["beach"] }, L))).toEqual(["b1", "b2", "rock"]);
   });
   it("in its best months a thing moves up a little (+10)", () => {
     const L = [T("a", { popularity: 50 }), T("b", { popularity: 45, peakMonths: [0, 1, 2] })];

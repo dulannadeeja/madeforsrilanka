@@ -11,7 +11,7 @@ export type PickAsk = { feel?: Feel[]; who?: Who; mon?: number };
  * - a thing's first feeling is its main one: for each feeling, things with it as the main one come first, then those with it as an extra;
  * - with 2 feelings: first the things matching both, then turns: first feeling, second, first… so both always show; then the rest;
  * - inside each step the most popular first: popularity 0–100 from research, +10 in its best months; a tie goes to the one with a photo, then list order;
- * - variety: at most 2 from one region among the matches, then more matches, and only then things that don't match.
+ * - no region limit: the most popular matches, even all from one region (Dulan, 2026-12-05); then things that don't match.
  */
 export function pickThings(ask: PickAsk, things: PickThing[], n = 5): PickThing[] {
   const feel = (ask.feel ?? []).slice(0, 2);
@@ -28,15 +28,5 @@ export function pickThings(ask: PickAsk, things: PickThing[], n = 5): PickThing[
   const matches = [...both];
   for (let k = 0; only.some((l) => k < l.length); k++) for (const l of only) if (k < l.length) matches.push(l[k]);
   const rest = ranked.filter((x) => !matches.includes(x));
-  const out: PickThing[] = [], perRegion = new Map<string, number>();
-  const take = (L: PickThing[], cap: boolean) => {
-    for (const x of L) {
-      if (out.length === n) return;
-      const r = x.region ?? "";
-      if (out.includes(x) || (cap && (perRegion.get(r) ?? 0) >= 2)) continue;
-      out.push(x); perRegion.set(r, (perRegion.get(r) ?? 0) + 1);
-    }
-  };
-  take(matches, true); take(matches, false); take(rest, true); take(rest, false);
-  return out;
+  return [...matches, ...rest].slice(0, n);
 }
