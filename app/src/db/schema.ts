@@ -268,6 +268,9 @@ export const bookings = pgTable("bookings", {
   priceLines: jsonb("price_lines").notNull(), // the lines shown at booking, as agreed
   totalUsd: integer("total_usd").notNull(),
   dueNowUsd: integer("due_now_usd").notNull(),
+  // What it costs us at booking time (step 7.7): profit = total − cost. Null when not known (the cost model is off: costs are samples).
+  costUsd: integer("cost_usd"),
+  costLines: jsonb("cost_lines"), // [{ label, cost }], one per price line
   ownHotels: boolean("own_hotels").notNull().default(false),
   driverGuideWish: text("driver_guide_wish"),
   termsVersion: text("terms_version"),

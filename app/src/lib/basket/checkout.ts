@@ -1,5 +1,5 @@
 import "server-only";
-import { quote, lkDate } from "@/lib/booking/quote";
+import { quote, lkDate, type Quote } from "@/lib/booking/quote";
 import { changedWhileBooking } from "@/lib/booking/hold";
 import { formatMoney } from "@/lib/pricing";
 import { clean, type NewBooking } from "@/lib/booking/guest";
@@ -58,7 +58,14 @@ export async function basketBooking(raw: string, f: FormData, say: SayError): Pr
     booking: {
       kind: T ? "trip" : "day_trip", tripSlug: T?.tripSlug ?? null, arrivalDate: T ? arrival : days.map((x) => x.date).sort()[0],
       plan: { query: T?.query ?? null, title, summary, basket: { hotel: n ? hotel : null, days: days.map(({ d, date }) => ({ id: d.id, query: d.query, date, price: d.price })) } },
-      lines, total, dueNow, own: T?.own ?? false, ownStays: T?.ownStays ?? [],
+      lines, total, dueNow, own: T?.own ?? false, ownStays: T?.ownStays ?? [], ...basketCost([...(T ? [T] : []), ...days.map((x) => x.q)], days.map((x) => x.date), !!T),
     },
   };
+}
+
+/** The basket's cost (step 7.7): known only when every part's cost is known. Day-trip lines carry their date, as in the price lines. */
+function basketCost(parts: Quote[], dates: string[], hasTrip: boolean): Pick<NewBooking, "cost" | "costLines"> {
+  if (parts.some((q) => q.cost == null || !q.costLines)) return { cost: null, costLines: null };
+  const costLines = parts.flatMap((q, i) => { const j = i - (hasTrip ? 1 : 0); return j < 0 ? q.costLines! : q.costLines!.map((l) => ({ ...l, label: P("Quote.withDate", { label: l.label, date: { date: dates[j] } }) })); });
+  return { cost: parts.reduce((a, q) => a + q.cost!, 0), costLines };
 }

@@ -7,8 +7,8 @@
  * - The total is rounded up to USD 5 inside the car line.
  */
 import { roundIntoLine } from "@/lib/money";
-import { experiencePrice, ticketCost, type ExperiencePrice, type TicketPrice } from "./experiences";
-import { costModelOn, driverStayRate, transportCost, tripVehicle, withMargin, type VehicleCost } from "./cost";
+import { experienceCost, experiencePrice, ticketCost, type ExperiencePrice, type TicketPrice } from "./experiences";
+import { costModelOn, driverStayRate, transportCost, tripVehicle, withMargin, type MarginKind, type VehicleCost } from "./cost";
 import { get, type PriceSettings } from "./settings";
 
 export type HotelLevel = "Simple" | "Boutique" | "Luxury";
@@ -38,7 +38,8 @@ export type TripCost = {
   perStop?: Record<string, HotelLevel>;
 };
 export type LineKey = "car" | "hotels" | "driverStay" | "tickets" | "ayurveda" | "treatment" | "honeymoon" | "addOns";
-export type TripLine = { key: LineKey; amount: number; label?: string; nights?: number; rooms?: number; names?: string[] };
+/** `cost`: what the line costs us (cost model on; null = not known), saved with a booking for its profit (step 7.7). */
+export type TripLine = { key: LineKey; amount: number; cost?: number | null; label?: string; nights?: number; rooms?: number; names?: string[] };
 export type TripPrice = { lines: TripLine[]; total: number; perPerson: number; nights: number; heads: number; rooms: number };
 
 export const heads = (p: TripPlan) => p.adults + (p.childAges?.length ?? 0);
@@ -92,19 +93,22 @@ function priceTripFromCost(p: TripPlan, baseNights: number, s: PriceSettings, ex
   const h = heads(p), r = rooms(p), nights = tripNights(p, baseNights), kids = p.childAges ?? [];
   const vid = tripVehicle(h, !!p.upgrade4x4), v = c.vehicles[vid];
   if (!v) throw new Error(`No cost for vehicle ${vid}`);
-  const lines: TripLine[] = [{ key: "car", amount: withMargin(transportCost(nights + 1, c.km, p.ownHotels ? 0 : nights, v, s), s, "transport") }];
-  if (p.ownHotels) lines.push({ key: "driverStay", amount: driverStayRate(s) * nights, nights });
+  // Each line: our cost, and its selling price = cost + the margin of its kind. The cost is kept on the line (saved with a booking).
+  const line = (key: LineKey, cost: number, kind: MarginKind, more: Partial<TripLine> = {}): TripLine => ({ key, amount: withMargin(cost, s, kind), cost: Math.round(cost), ...more });
+  const lines: TripLine[] = [line("car", transportCost(nights + 1, c.km, p.ownHotels ? 0 : nights, v, s), "transport")];
+  if (p.ownHotels) lines.push({ key: "driverStay", amount: driverStayRate(s) * nights, cost: get(s, "cost.guide.stay_per_night") * nights, nights });
   else {
     const adj = c.stay && c.perStop ? hotelAdjustment(c.stay, c.perStop, p.level, r, s, "cost.hotel") : 0;
-    lines.push({ key: "hotels", amount: withMargin(r * get(s, `cost.hotel.${p.level}.per_room_night`) * nights + adj, s, "hotels"), nights, rooms: r });
+    lines.push(line("hotels", r * get(s, `cost.hotel.${p.level}.per_room_night`) * nights + adj, "hotels", { nights, rooms: r }));
   }
-  lines.push({ key: "tickets", amount: withMargin(c.tickets.reduce((a, k) => a + ticketCost(k, p.adults, kids), 0), s, "tickets"),
-    ...(p.removed?.length ? { names: p.removed.map((k) => k.name) } : {}) });
-  if (p.ayurvedaAddon && !p.treatment) lines.push({ key: "ayurveda", amount: withMargin(get(s, "cost.extra.ayurveda_per_person_day") * 3 * p.adults, s, "extras") });
-  if (p.treatment) lines.push({ key: "treatment", amount: p.treatment.perPersonUsd * p.adults, label: p.treatment.label });
-  if (p.honeymoon) lines.push({ key: "honeymoon", amount: withMargin(get(s, "cost.extra.honeymoon_surprise"), s, "extras") });
-  const adds = (p.addOnIds ?? []).map((id) => experiences[id]).filter(Boolean);
-  if (adds.length) lines.push({ key: "addOns", amount: adds.reduce((a, x) => a + experiencePrice(x, h), 0), names: adds.map((x) => x.name) });
+  lines.push(line("tickets", c.tickets.reduce((a, k) => a + ticketCost(k, p.adults, kids), 0), "tickets", p.removed?.length ? { names: p.removed.map((k) => k.name) } : {}));
+  if (p.ayurvedaAddon && !p.treatment) lines.push(line("ayurveda", get(s, "cost.extra.ayurveda_per_person_day") * 3 * p.adults, "extras"));
+  // The partner's treatment price is passed on as it is: its cost is its price.
+  if (p.treatment) lines.push({ key: "treatment", amount: p.treatment.perPersonUsd * p.adults, cost: p.treatment.perPersonUsd * p.adults, label: p.treatment.label });
+  if (p.honeymoon) lines.push(line("honeymoon", get(s, "cost.extra.honeymoon_surprise"), "extras"));
+  const adds = (p.addOnIds ?? []).map((id) => experiences[id]).filter(Boolean), addCosts = adds.map((x) => experienceCost(x, h));
+  if (adds.length) lines.push({ key: "addOns", amount: adds.reduce((a, x) => a + experiencePrice(x, h), 0), names: adds.map((x) => x.name),
+    cost: addCosts.every((x) => x != null) ? addCosts.reduce((a: number, x) => a + x!, 0) : null });
   const rounded = roundIntoLine(lines.map((l) => ({ label: l.key, amount: l.amount })), 0);
   const out = lines.map((l, i) => ({ ...l, amount: rounded.lines[i].amount }));
   return { lines: out, total: rounded.total, perPerson: Math.round(rounded.total / h), nights, heads: h, rooms: r };

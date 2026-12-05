@@ -3,10 +3,16 @@ import { costModelOn, withMargin } from "./cost";
 import type { PriceSettings } from "./settings";
 
 /** First price option of a thing to do: price for up to 2 people + each extra person. */
-export type ExperiencePrice = { id: string; name: string; priceFor2Usd: number; extraPersonUsd: number };
+export type ExperiencePrice = { id: string; name: string; priceFor2Usd: number; extraPersonUsd: number;
+  /** Our cost (cost model on, when entered): saved with a booking (step 7.7). */
+  costFor2Usd?: number | null; costExtraPersonUsd?: number | null };
 
 /** Price of a thing to do for `people` (rounded up to USD 5). */
 export const experiencePrice = (o: ExperiencePrice, people: number) => up5(o.priceFor2Usd + o.extraPersonUsd * Math.max(0, people - 2));
+
+/** Our cost of a thing to do for `people`, or null when no cost is entered (step 7.7). */
+export const experienceCost = (o: Pick<ExperiencePrice, "costFor2Usd" | "costExtraPersonUsd">, people: number) =>
+  o.costFor2Usd == null ? null : o.costFor2Usd + (o.costExtraPersonUsd ?? 0) * Math.max(0, people - 2);
 
 /** Ticket cost of an activity included in a trip (USD, our cost; Dulan, 2026-12-04, sample): adult and 12+, child 6–11, once per group (jeep, boat, site guide). */
 export type TicketPrice = { id: string; name: string; adultUsd: number; childUsd: number; groupUsd: number };

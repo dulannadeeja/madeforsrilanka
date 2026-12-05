@@ -31,6 +31,8 @@ export function readGuest(f: FormData, say: SayError): Guest | { error: string; 
 export type NewBooking = {
   kind: "trip" | "day_trip" | "car_hire"; tripSlug: string | null; arrivalDate: string; plan: Record<string, unknown>;
   lines: QuoteLine[]; total: number; dueNow: number; own: boolean; ownStays: [string, number][];
+  /** Our cost at booking time (step 7.7), or null when not known. */
+  cost: number | null; costLines: { label: unknown; cost: number }[] | null;
 };
 
 /** Save the guest, one booking and its one payment due, in one go. Returns the booking code and the secret for its link. */
@@ -46,7 +48,7 @@ export async function saveBooking(g: Guest, x: NewBooking): Promise<{ ref: strin
     if (!ref) throw new Error("no free booking code");
     const [b] = await tx.insert(t.bookings).values({
       ref, accessToken: token, kind: x.kind, guestId: row.id, tripSlug: x.tripSlug, arrivalDate: x.arrivalDate, plan: x.plan,
-      priceLines: x.lines, totalUsd: x.total, dueNowUsd: x.dueNow, ownHotels: x.own, driverGuideWish: g.wish, termsVersion: TERMS_VERSION, status: "pending_payment",
+      priceLines: x.lines, totalUsd: x.total, dueNowUsd: x.dueNow, costUsd: x.cost, costLines: x.costLines, ownHotels: x.own, driverGuideWish: g.wish, termsVersion: TERMS_VERSION, status: "pending_payment",
     }).returning({ id: t.bookings.id });
     await tx.insert(t.payments).values({ bookingId: b.id, method: g.method, amountUsd: x.dueNow, status: "pending" });
     if (x.ownStays.length) await tx.insert(t.bookingOwnHotels).values(x.ownStays.map(([stop, nights]) => ({ bookingId: b.id, stopPlaceId: stop, nights })));

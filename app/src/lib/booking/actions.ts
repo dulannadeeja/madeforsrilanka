@@ -31,7 +31,7 @@ export async function createBooking(_: FormState, f: FormData): Promise<FormStat
   const g = readGuest(f, say);
   if ("error" in g) return g;
   const { ref, token } = await saveBooking(g, { kind: Q.kind, tripSlug: Q.tripSlug, arrivalDate: date, plan: { query: Q.query, summary: Q.summary, title: Q.title, ...(Q.holdCode ? { quote: Q.holdCode } : {}) },
-    lines: Q.lines, total: Q.total, dueNow: Q.dueNow, own: Q.own, ownStays: Q.ownStays });
+    lines: Q.lines, total: Q.total, dueNow: Q.dueNow, own: Q.own, ownStays: Q.ownStays, cost: Q.cost, costLines: Q.costLines });
   const base = await baseUrl();
   after(() => sendBookingEmail(ref, base)); // after the guest is on their way: a slow email never holds up the booking
   redirect(nextPage(g, ref, token));
