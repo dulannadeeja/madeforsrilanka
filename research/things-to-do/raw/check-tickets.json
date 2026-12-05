@@ -1,0 +1,1032 @@
+{
+ "fx": {
+  "USD_LKR": 332.11,
+  "EUR_USD": 1.0828,
+  "AUD_USD": 0.6584,
+  "source": "https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-05 (CBSL pages blocked: 403)",
+  "date": "2026-12-05",
+  "note": "x-rates mid-market rate 06:08 UTC. 1 USD = LKR 332.112, EUR 0.923563, AUD 1.518887. Earlier 2026 pages used LKR 319-323 per USD."
+ },
+ "tickets": {
+  "sigiriya": {
+   "status": "confirmed",
+   "amount": 35,
+   "currency": "USD",
+   "child": 20,
+   "extras": "museum included; pay in LKR at gate",
+   "source": "https://colomboairporttaxi.info/entry-fees-sri-lanka",
+   "seen": "2026-12-05",
+   "note": "CCF table, also on 3 other 2026 pages. Official ccf.gov.lk gave HTTP 503. Child is half ticket (6-12); under 6 free."
+  },
+  "pidurangala": {
+   "status": "confirmed",
+   "amount": 1000,
+   "currency": "LKR",
+   "child": 500,
+   "extras": "temple-run, not CCF",
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "note": "Two sources agree on LKR 1,000; child LKR 500 only from mysltravel."
+  },
+  "dambulla": {
+   "status": "confirmed",
+   "amount": 3000,
+   "currency": "LKR",
+   "child": 0,
+   "extras": "museum separate USD 3",
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "note": "LKR 3,000 on two 2026 pages. Old USD 5-11 on other pages is out of date. Child free under 12 (mysltravel). Official page not opened."
+  },
+  "polonnaruwa": {
+   "status": "confirmed",
+   "amount": 30,
+   "currency": "USD",
+   "child": 15,
+   "extras": "pay in LKR; includes museum",
+   "source": "https://colomboairporttaxi.info/entry-fees-sri-lanka",
+   "seen": "2026-12-05",
+   "note": "CCF table plus 3 pages agree."
+  },
+  "minneriya": {
+   "status": "confirmed",
+   "amount": 25,
+   "currency": "USD",
+   "child": 15,
+   "extras": "plus USD 10 service charge and VAT; jeep and tracker extra",
+   "source": "https://slvoyo.com/complete-guide-to-sri-lanka-entrance-fees-for-foreign-tourists-2026-updated-prices/",
+   "seen": "2026-12-05",
+   "note": "Base USD 25 / child 15 on 3 pages. mysltravel USD 40 is an all-in figure. DWC site not readable."
+  },
+  "kaudulla": {
+   "status": "confirmed",
+   "amount": 25,
+   "currency": "USD",
+   "child": 15,
+   "extras": "plus USD 10 service charge and VAT; jeep extra",
+   "source": "https://slvoyo.com/complete-guide-to-sri-lanka-entrance-fees-for-foreign-tourists-2026-updated-prices/",
+   "seen": "2026-12-05",
+   "note": "Same as Minneriya. Base only; DWC site not readable."
+  },
+  "hurulu": {
+   "status": "conflict",
+   "amount": 10,
+   "currency": "USD",
+   "child": 5,
+   "extras": "plus service charge and VAT",
+   "source": "https://slvoyo.com/complete-guide-to-sri-lanka-entrance-fees-for-foreign-tourists-2026-updated-prices/",
+   "seen": "2026-12-05",
+   "note": "slvoyo USD 10/5; King Lakeside USD 8/4; Pigeon Island Tours about EUR 30 all-in."
+  },
+  "anuradhapura": {
+   "status": "confirmed",
+   "amount": 30,
+   "currency": "USD",
+   "child": 15,
+   "extras": null,
+   "source": "https://colomboairporttaxi.info/entry-fees-sri-lanka",
+   "seen": "2026-12-05",
+   "note": "CCF table plus 3 pages agree. Some blogs show USD 25 (old)."
+  },
+  "mihintale": {
+   "status": "confirmed",
+   "amount": 1000,
+   "currency": "LKR",
+   "child": 1000,
+   "extras": null,
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "note": "Two pages say LKR 1,000. slvoyo says USD 3. Child figure only from mysltravel; airport page says children often free."
+  },
+  "ritigala": {
+   "status": "confirmed",
+   "amount": 6,
+   "currency": "USD",
+   "child": 3,
+   "extras": null,
+   "source": "https://colomboairporttaxi.info/entry-fees-sri-lanka",
+   "seen": "2026-12-05",
+   "note": "CCF table: USD 6, child USD 3. The LKR 200 and LKR 3,600 figures in earlier notes are not supported."
+  },
+  "aukana": {
+   "status": "confirmed",
+   "amount": 1000,
+   "currency": "LKR",
+   "child": 1000,
+   "extras": null,
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "note": "tuktukrental (CCF-checked 30 Mar 2026) and mysltravel agree."
+  },
+  "balloon": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "village": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "ayurveda": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "wasgamuwa": {
+   "status": "conflict",
+   "amount": 25,
+   "currency": "USD",
+   "child": null,
+   "extras": "vehicle permit, service charge, VAT extra",
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "note": "tuktukrental USD 25 entry; mysltravel USD 40 all-in; airport page USD 25-42."
+  },
+  "namal-uyana": {
+   "status": "conflict",
+   "amount": 6,
+   "currency": "USD",
+   "child": null,
+   "extras": null,
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "note": "tuktukrental USD 6; mysltravel LKR 500. Not settled."
+  },
+  "elephant-ride": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "tooth": {
+   "status": "changed",
+   "amount": 3000,
+   "currency": "LKR",
+   "child": null,
+   "extras": "professional video may cost extra; tickets from official machines",
+   "source": "https://colomboairporttaxi.info/entry-fees-sri-lanka",
+   "seen": "2026-12-05",
+   "note": "LKR 2,000 until 30 Jun 2026, LKR 3,000 from 1 Jul 2026 (page marks it official). Child rate not stated (decided at gate). Official site not opened."
+  },
+  "peradeniya-gardens": {
+   "status": "confirmed",
+   "amount": 3540,
+   "currency": "LKR",
+   "child": 1770,
+   "extras": "buggy and parking extra",
+   "source": "https://colomboairporttaxi.info/entry-fees-sri-lanka",
+   "seen": "2026-12-05",
+   "note": "Four pages agree (2026 tariff)."
+  },
+  "kandy-dance-show": {
+   "status": "confirmed",
+   "amount": 2000,
+   "currency": "LKR",
+   "child": null,
+   "extras": "some venues LKR 2,000-3,500",
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "note": "Two venues LKR 2,000 (checked 30 Mar 2026); airport page LKR 2,000-3,500."
+  },
+  "udawattakele": {
+   "status": "conflict",
+   "amount": 570,
+   "currency": "LKR",
+   "child": null,
+   "extras": null,
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "note": "tuktukrental LKR 570; mysltravel LKR 930 (child 470). Not settled."
+  },
+  "spice-garden-matale": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Believed free (shop income), no opened page."
+  },
+  "pinnawala": {
+   "status": "conflict",
+   "amount": 17.7,
+   "currency": "USD",
+   "child": 8.85,
+   "extras": "zoo is a separate ticket",
+   "source": "https://catchceylon.com/en/sri-lanka-entrance-fees/pinnawala-elephant-orphanage/",
+   "seen": "2026-12-05",
+   "note": "Earlier pass; not reopened. Others: slvoyo USD 17, hopscotch USD 15, airport page about USD 16 (child 8), mysltravel LKR 2,800."
+  },
+  "esala-perahera": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Seat prices not confirmed from an opened page."
+  },
+  "rafting": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "kitulgala-canyoning": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "knuckles-trek": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": "guide about LKR 4,000-6,000 per day",
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "note": "tuktukrental says some areas USD 40, most hikes free. Forest Dept not opened."
+  },
+  "tea": {
+   "status": "unknown",
+   "amount": 250,
+   "currency": "LKR",
+   "child": null,
+   "extras": null,
+   "source": "https://destinationlesstravel.com/lipton-seat-sri-lanka/",
+   "seen": "2026-12-05",
+   "note": "Dambatenne factory only, blog from 2024. Many estates are free."
+  },
+  "tea-plucking": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "gregory-lake": {
+   "status": "unknown",
+   "amount": 200,
+   "currency": "LKR",
+   "child": 200,
+   "extras": null,
+   "source": "https://mysltravel.com/?p=14740",
+   "seen": "2026-12-05",
+   "note": "Single unofficial source. Treat as unconfirmed."
+  },
+  "horton-plains": {
+   "status": "confirmed",
+   "amount": 25,
+   "currency": "USD",
+   "child": 15,
+   "extras": "plus USD 10 service charge, vehicle fee LKR 150-500, 18% VAT (search summary); walking park",
+   "source": "https://slvoyo.com/complete-guide-to-sri-lanka-entrance-fees-for-foreign-tourists-2026-updated-prices/",
+   "seen": "2026-12-05",
+   "note": "Base USD 25 / child 15 on 3 pages. All-in is roughly USD 40-42."
+  },
+  "adams-peak": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "No entry ticket found; not confirmed."
+  },
+  "little-adams-peak": {
+   "status": "free",
+   "amount": 0,
+   "currency": "LKR",
+   "child": 0,
+   "extras": null,
+   "source": "https://colomboairporttaxi.info/entry-fees-sri-lanka",
+   "seen": "2026-12-05",
+   "note": "Listed free on the airport-taxi page and pickyourtrail."
+  },
+  "nine-arches": {
+   "status": "free",
+   "amount": 0,
+   "currency": "LKR",
+   "child": 0,
+   "extras": null,
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "note": "tuktukrental: no entrance fee; airport page also lists as free."
+  },
+  "ella-rock": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": "https://slvoyo.com/complete-guide-to-sri-lanka-entrance-fees-for-foreign-tourists-2026-updated-prices/",
+   "seen": "2026-12-05",
+   "note": "slvoyo lists USD 3; hikelanka shows no fee. Not settled."
+  },
+  "ravana-falls": {
+   "status": "free",
+   "amount": 0,
+   "currency": "LKR",
+   "child": 0,
+   "extras": "viewpoint",
+   "source": "https://colomboairporttaxi.info/entry-fees-sri-lanka",
+   "seen": "2026-12-05",
+   "note": "Viewpoint listed as free. Parking or tuk-tuk may cost."
+  },
+  "ella-zipline": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "ella-cooking": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "lipton-seat": {
+   "status": "conflict",
+   "amount": 500,
+   "currency": "LKR",
+   "child": null,
+   "extras": "tuk-tuk +100, car +250 (2024 blog)",
+   "source": "https://destinationlesstravel.com/lipton-seat-sri-lanka/",
+   "seen": "2026-12-05",
+   "note": "2024 blog says LKR 500; other pages say free."
+  },
+  "train": {
+   "status": "unknown",
+   "amount": null,
+   "currency": "LKR",
+   "child": null,
+   "extras": "2nd class reserved about LKR 1,000-2,500; 3rd 440-1,000; 1st 2,500-5,000",
+   "source": "https://pickyourtrail.com/blog/kandy-to-ella-train",
+   "seen": "2026-12-05",
+   "note": "Fare is a range from one blog. Check Sri Lanka Railways."
+  },
+  "yala": {
+   "status": "conflict",
+   "amount": 25,
+   "currency": "USD",
+   "child": 15,
+   "extras": "plus service charge about USD 10 per vehicle, vehicle fee, 18% VAT (rates vary by source: 15-18%); jeep hire extra",
+   "source": "https://slvoyo.com/complete-guide-to-sri-lanka-entrance-fees-for-foreign-tourists-2026-updated-prices/",
+   "seen": "2026-12-05",
+   "note": "Base USD 25 / child 15 on most pages. Operator all-in is about USD 45 (LKR 15,000), child USD 21. pickyourtrail says LKR 13,000. DWC publishes no readable fee list."
+  },
+  "udawalawe": {
+   "status": "conflict",
+   "amount": 42,
+   "currency": "USD",
+   "child": 17,
+   "extras": "looks all-in (entry, vehicle, service, tax); jeep hire extra",
+   "source": "https://slvoyo.com/complete-guide-to-sri-lanka-entrance-fees-for-foreign-tourists-2026-updated-prices/",
+   "seen": "2026-12-05",
+   "note": "slvoyo USD 42 adult / 17 child; others USD 42.5 / 18; pickyourtrail LKR 9,430 plus VAT; tuktukrental USD 15 entry only. Base split unclear."
+  },
+  "elephant-transit-home": {
+   "status": "unknown",
+   "amount": 5,
+   "currency": "USD",
+   "child": null,
+   "extras": "plus 18% tax (search summary)",
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "note": "Single listing. Official 2026 PDF could not be read."
+  },
+  "whales": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "snorkel": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "tube": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "galle": {
+   "status": "free",
+   "amount": 0,
+   "currency": "LKR",
+   "child": 0,
+   "extras": "museums charged separately (USD 5-6)",
+   "source": "https://colomboairporttaxi.info/entry-fees-sri-lanka",
+   "seen": "2026-12-05",
+   "note": "Fort streets and ramparts free."
+  },
+  "cook": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "homestay": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "falls": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "unawatuna-jungle-beach": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Beaches; no fee stated by any source."
+  },
+  "weligama-surf": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "hiriketiya": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "No fee stated."
+  },
+  "coconut-tree-hill": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Private farm; no fee mentioned in earlier source. Not confirmed."
+  },
+  "secret-beach": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "No fee stated."
+  },
+  "stilt-fishermen": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": "informal photo fee",
+   "source": null,
+   "seen": null,
+   "note": "Informal photo fee only; no 2026 source."
+  },
+  "koggala-kayak": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "madu-river": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "kosgoda-turtles": {
+   "status": "conflict",
+   "amount": 1500,
+   "currency": "LKR",
+   "child": null,
+   "extras": null,
+   "source": "https://wanderon.in/international-trips/sri-lanka/turtle-hatcheries-in-sri-lanka",
+   "seen": "2026-12-05",
+   "note": "Earlier pass. mysltravel says LKR 2,000 (child 1,000); tuktukrental LKR 1,000-1,500 by hatchery."
+  },
+  "rekawa-turtle-watch": {
+   "status": "unknown",
+   "amount": 1500,
+   "currency": "LKR",
+   "child": 500,
+   "extras": null,
+   "source": "https://wanderon.in/international-trips/sri-lanka/turtle-hatcheries-in-sri-lanka",
+   "seen": "2026-12-05",
+   "note": "Single source (earlier pass)."
+  },
+  "bentota-watersports": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "lunuganga": {
+   "status": "confirmed",
+   "amount": 20,
+   "currency": "USD",
+   "child": null,
+   "extras": "guided tours at 11:00, 14:00, 15:00; under 7 free",
+   "source": "https://geoffreybawa.com/lunuganga",
+   "seen": "2026-12-05",
+   "note": "Official page (earlier pass, not reopened)."
+  },
+  "hikkaduwa-snorkel": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "No readable marine park fee found."
+  },
+  "south-diving": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "sinharaja": {
+   "status": "conflict",
+   "amount": 3800,
+   "currency": "LKR",
+   "child": null,
+   "extras": "guide compulsory, about LKR 2,500-6,000 per group per day",
+   "source": "https://lankawebsites.com/blog/national-parks-protected-areas/sinharaja-forest-reserve-unesco-world-heritage-rainforest",
+   "seen": "2026-12-05",
+   "note": "Earlier pass. Others: LKR 4,500 (travelcostcalculator), LKR 2,500-3,000 (lakpura), USD 15 incl guide (tuktukrental). No Forest Department page found."
+  },
+  "bundala": {
+   "status": "conflict",
+   "amount": 12,
+   "currency": "USD",
+   "child": null,
+   "extras": "plus service charge, VAT; jeep extra",
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "note": "tuktukrental USD 12 entry; ceylonexpeditions LKR 7,500 / 3,750 is from 2022 (old). airport page USD 16-25."
+  },
+  "kataragama": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "note": "Only the museum has a ticket (USD 6, rarely enforced). Temple entry not sourced."
+  },
+  "unawatuna-nights": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "thalpe-yoga": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "pigeon-island-snorkel": {
+   "status": "confirmed",
+   "amount": 25,
+   "currency": "USD",
+   "child": 15,
+   "extras": "plus 18% tax; boat and snorkel gear extra",
+   "source": "https://slvoyo.com/complete-guide-to-sri-lanka-entrance-fees-for-foreign-tourists-2026-updated-prices/",
+   "seen": "2026-12-05",
+   "note": "slvoyo and amazinglanka agree USD 25/15 (SAARC 20/10)."
+  },
+  "trinco-whales": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "koneswaram-temple": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "No opened page."
+  },
+  "kanniya-hot-springs": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Said to be free or a small fee; no opened page."
+  },
+  "nilaveli-marble-beach": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Marble Beach may be Navy-run; no fee found."
+  },
+  "pasikudah-water-sports": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "batticaloa-lagoon": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Informal boats; no price."
+  },
+  "arugam-bay-surf": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "kumana-safari": {
+   "status": "conflict",
+   "amount": 25,
+   "currency": "USD",
+   "child": 10,
+   "extras": "plus service charge and VAT; jeep extra",
+   "source": "https://slvoyo.com/complete-guide-to-sri-lanka-entrance-fees-for-foreign-tourists-2026-updated-prices/",
+   "seen": "2026-12-05",
+   "note": "slvoyo USD 27/10; tuktukrental USD 25; amazinglanka USD 12/6 (old?)."
+  },
+  "lahugala-elephants": {
+   "status": "conflict",
+   "amount": 12,
+   "currency": "USD",
+   "child": 6,
+   "extras": "plus 18% tax and vehicle fees",
+   "source": "https://amazinglanka.com/wp/lahugala-kitulana-national-park/",
+   "seen": "2026-12-05",
+   "note": "Single page (earlier pass, not reopened); page warns it may be old. Call DWC 1919."
+  },
+  "elephant-rock-muhudu": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "No fee found."
+  },
+  "gal-oya-boat-safari": {
+   "status": "unknown",
+   "amount": 12,
+   "currency": "USD",
+   "child": 6,
+   "extras": "plus 18% tax, USD 10 per vehicle, boat extra",
+   "source": "https://amazinglanka.com/wp/gal-oya-national-park/",
+   "seen": "2026-12-05",
+   "note": "Single page (earlier pass, not reopened). Boat price is separate and not an entry fee."
+  },
+  "jaffna-city-temples": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Jaffna Fort USD 5 per tuktukrental; temples not sourced."
+  },
+  "delft-nainativu-islands": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "No fee found; ferry/boat price is separate."
+  },
+  "jaffna-food": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "mannar-baobab-adams-bridge": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "No fee found."
+  },
+  "vankalai-flamingos": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "No fee found."
+  },
+  "colombo-tuk-tuk-tour": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "colombo-street-food-tour": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "colombo-cooking-class": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "gangaramaya-temple": {
+   "status": "conflict",
+   "amount": 400,
+   "currency": "LKR",
+   "child": 0,
+   "extras": null,
+   "source": "https://mysltravel.com/?p=14740",
+   "seen": "2026-12-05",
+   "note": "mysltravel LKR 400, child free; slvoyo USD 20 (outlier); airport page says donation or varies."
+  },
+  "colombo-national-museum": {
+   "status": "conflict",
+   "amount": 1500,
+   "currency": "LKR",
+   "child": 750,
+   "extras": null,
+   "source": "https://mysltravel.com/?p=14740",
+   "seen": "2026-12-05",
+   "note": "mysltravel 1,500/750; airport page LKR 1,200-1,500 (child 600-750); slvoyo USD 5/2.5."
+  },
+  "lotus-tower": {
+   "status": "confirmed",
+   "amount": 20,
+   "currency": "USD",
+   "child": 10,
+   "extras": "buffet is separate",
+   "source": "https://colomboairporttaxi.info/entry-fees-sri-lanka",
+   "seen": "2026-12-05",
+   "note": "Four pages agree. Official colombolotustower.lk shows no price."
+  },
+  "negombo-lagoon-catamaran": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "wilpattu-leopard-safari": {
+   "status": "conflict",
+   "amount": 25,
+   "currency": "USD",
+   "child": 15,
+   "extras": "plus service charge about USD 10 per vehicle, vehicle fee, 18% VAT (rates vary by source: 15-18%); jeep hire extra",
+   "source": "https://slvoyo.com/complete-guide-to-sri-lanka-entrance-fees-for-foreign-tourists-2026-updated-prices/",
+   "seen": "2026-12-05",
+   "note": "slvoyo USD 25/15; tuktukrental USD 15 entry; Pelago LKR 11,500 / 6,500 (earlier pass)."
+  },
+  "kalpitiya-dolphins": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "kalpitiya-kitesurfing": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "anawilundawa-birdwatching": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "No public fee found."
+  },
+  "coast-train-colombo-galle": {
+   "status": "unknown",
+   "amount": 240,
+   "currency": "LKR",
+   "child": null,
+   "extras": "3rd class; reserved 2nd class about LKR 1,000-2,000",
+   "source": "https://pickyourtrail.com/blog/sri-lanka-train-travel",
+   "seen": "2026-12-05",
+   "note": "One blog, updated 11 Sep 2026."
+  },
+  "ratnapura-gem-mining": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "yoga-class-lanka": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  },
+  "vesak-lantern-festival": {
+   "status": "unknown",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Festival; earlier notes say free. No opened page."
+  },
+  "cycling-colombo-countryside": {
+   "status": "none",
+   "amount": null,
+   "currency": null,
+   "child": null,
+   "extras": null,
+   "source": null,
+   "seen": null,
+   "note": "Operator-sold activity or service; no gate ticket. Price is in the tour field, not here."
+  }
+ }
+}

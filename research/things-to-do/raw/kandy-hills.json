@@ -1,0 +1,1004 @@
+[
+ {
+  "id": "tooth",
+  "existing_id": "tooth",
+  "name_feel": "See the sacred tooth relic",
+  "name_plain": "Temple of the Sacred Tooth Relic (Sri Dalada Maligawa)",
+  "place": "Kandy",
+  "region": "kandy-hills",
+  "nearest_stop": "kandy",
+  "drive_from_stop": "5 min",
+  "tags": [
+   "hist",
+   "loc"
+  ],
+  "tile": "hist",
+  "what": "Walk through the old royal temple beside Kandy Lake. Join the puja (prayer) time when the relic chamber opens.",
+  "duration_hours": 1.5,
+  "best_time_of_day": "early morning or evening puja",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 3000,
+   "currency": "LKR",
+   "per": "foreign adult",
+   "child": 1500,
+   "source": "https://amazinglanka.com/kandy/dalada_maligawa/dalada_maligawa.php",
+   "seen": "2026-12-05",
+   "notes": "Page says '1 July 2026 revision'. SAARC/Thailand/Myanmar adults LKR 2,000. Open 5:30-20:00 daily. Other sites quote LKR 2,000-2,500: confirm at the counter."
+  },
+  "tour": {
+   "low": 30,
+   "high": 85,
+   "typical": null,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "Low = guided entry ticket (about 1 hour, ticket + English guide). High = 7-hour private tuk-tuk tour with temple, Bahirawakanda, botanical gardens, dance show, lunch (different product).",
+   "sources": [
+    "https://theabroadguide.com/temple-of-the-sacred-tooth-relic-entrance-ticket-with-guide/",
+    "https://theabroadguide.com/private-kandy-city-tuk-tuk-tour-and-cultural-dance-show/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "Sri Lanka's holiest Buddhist site and a UNESCO city; the most-asked-for stop in Kandy.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Temple_of_the_Tooth"
+  ],
+  "notes": "Only 2 tour listings opened (others blocked). Popularity number not found. Dress code: knees and shoulders covered.",
+  "confidence": "medium"
+ },
+ {
+  "id": "peradeniya-gardens",
+  "existing_id": null,
+  "name_feel": "Wander among giant royal trees",
+  "name_plain": "Royal Botanic Gardens, Peradeniya",
+  "place": "Peradeniya, near Kandy",
+  "region": "kandy-hills",
+  "nearest_stop": "kandy",
+  "drive_from_stop": null,
+  "tags": [
+   "calm",
+   "rom"
+  ],
+  "tile": "tea",
+  "what": "Stroll 147 acres of lawns, orchid house, spice garden and giant trees. Good for a slow, shady walk.",
+  "duration_hours": 2,
+  "best_time_of_day": "morning or late afternoon",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 3540,
+   "currency": "LKR",
+   "per": "foreign adult",
+   "child": 1770,
+   "source": "https://amazinglanka.com/wp/peradeniya-botanical-gardens/",
+   "seen": "2026-12-05",
+   "notes": "Page labels prices as 2026. Child price is for ages 5-12. Open 7:30-18:00, ticket sales end 17:00. A 2023 gazette (not opened) is reported to give LKR 3,000: confirm."
+  },
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "One of Asia's best-known botanic gardens, flat and easy, close to Kandy.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Royal_Botanic_Gardens,_Peradeniya"
+  ],
+  "notes": "Drive time 'about 20 min' is my rough estimate, not from a source: treat as unknown. No tour listing opened.",
+  "confidence": "medium"
+ },
+ {
+  "id": "kandy-dance-show",
+  "existing_id": null,
+  "name_feel": "Watch fire and drums in Kandy",
+  "name_plain": "Kandyan cultural dance show",
+  "place": "Kandy",
+  "region": "kandy-hills",
+  "nearest_stop": "kandy",
+  "drive_from_stop": null,
+  "tags": [
+   "loc",
+   "soc"
+  ],
+  "tile": "loc",
+  "what": "One hour of Kandyan dance, drums and a fire-walking finish. Done in the evening at a theatre in town.",
+  "duration_hours": 1,
+  "best_time_of_day": "evening (about 17:00-18:00)",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "A lively, easy evening show after a day of temples.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://www.bestsrilankatours.com/sri-lanka/kandy/attractions/kandy-cultural-show"
+  ],
+  "notes": "Price NOT confirmed from an opened page. Search results reported about LKR 2,000-3,000 per adult (Tripadvisor reviews, March 2026) but I did not open them. The 7-hour tuk-tuk tour at USD 85 (theabroadguide) includes a show. Drive time not sourced.",
+  "confidence": "low"
+ },
+ {
+  "id": "udawattakele",
+  "existing_id": null,
+  "name_feel": "Walk a royal forest above Kandy",
+  "name_plain": "Udawattakele Forest Reserve",
+  "place": "Kandy",
+  "region": "kandy-hills",
+  "nearest_stop": "kandy",
+  "drive_from_stop": null,
+  "tags": [
+   "calm",
+   "wild"
+  ],
+  "tile": "wild",
+  "what": "Easy forest paths just above the Temple of the Tooth. Look for monkeys, birds and butterflies.",
+  "duration_hours": 2,
+  "best_time_of_day": "early morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 570,
+   "currency": "LKR",
+   "per": "foreign adult",
+   "child": null,
+   "source": "https://traveltriangle.com/blog/udawatta-kele-sanctuary-kandy/",
+   "seen": "2026-12-05",
+   "notes": "Blog says 'around LKR 570'. Open 6:00-18:00. Other sites say up to LKR 930-1,000; one reseller says tickets only come with a guided tour. Confirm."
+  },
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "Quiet green escape in the middle of the city.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Udawattakele_Forest_Reserve"
+  ],
+  "notes": "Temple of the Tooth is about 600 m away (same blog).",
+  "confidence": "medium"
+ },
+ {
+  "id": "spice-garden-matale",
+  "existing_id": null,
+  "name_feel": "Smell spices on the bush",
+  "name_plain": "Matale spice garden visit",
+  "place": "Matale (on the way to Sigiriya)",
+  "region": "kandy-hills",
+  "nearest_stop": "kandy",
+  "drive_from_stop": null,
+  "tags": [
+   "loc"
+  ],
+  "tile": "loc",
+  "what": "A guide shows cardamom, pepper, cinnamon and herbs growing. Often ends with a shop for oils and herbal products.",
+  "duration_hours": 1,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "Easy, hands-on stop that fits on the Kandy to Sigiriya road.",
+  "ethics_flag": "Selling pressure: guides expect tips and purchases. Check the garden is not over-pushy.",
+  "photo_refs": [
+   "https://www.mytourway.com/destination/matale-spice-gardens/"
+  ],
+  "notes": "Search results said entry and tour are usually free (tips/shop income) but I did not open a page to confirm. No tour price found.",
+  "confidence": "low"
+ },
+ {
+  "id": "pinnawala",
+  "existing_id": null,
+  "name_feel": "Watch elephants bathe in the river",
+  "name_plain": "Pinnawala Elephant Orphanage",
+  "place": "Pinnawala",
+  "region": "kandy-hills",
+  "nearest_stop": "kandy",
+  "drive_from_stop": null,
+  "tags": [
+   "wild"
+  ],
+  "tile": "wild",
+  "what": "See a large herd of rescued elephants. The herd walks to the river to bathe twice a day.",
+  "duration_hours": 2,
+  "best_time_of_day": "10:00 or 14:00 (bath times)",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 17.7,
+   "currency": "USD",
+   "per": "foreign adult",
+   "child": 8.85,
+   "source": "https://catchceylon.com/en/sri-lanka-entrance-fees/pinnawala-elephant-orphanage/",
+   "seen": "2026-12-05",
+   "notes": "Same page also shows USD 18 and USD 9 in places. Paid in rupees at the counter. Bath walks 10:00 and 14:00; ticket counter closes 17:00."
+  },
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "Famous, easy elephant stop on the Colombo to Kandy road.",
+  "ethics_flag": "Captive elephants, chained at times and fed by visitors. Many animal-welfare groups advise against it. Owner decides.",
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Pinnawala_Elephant_Orphanage"
+  ],
+  "notes": "No tour price opened. Elephant-welfare concerns are widely written about.",
+  "confidence": "medium"
+ },
+ {
+  "id": "esala-perahera",
+  "existing_id": null,
+  "name_feel": "Join Kandy's night of elephants",
+  "name_plain": "Kandy Esala Perahera festival",
+  "place": "Kandy",
+  "region": "kandy-hills",
+  "nearest_stop": "kandy",
+  "drive_from_stop": null,
+  "tags": [
+   "hist",
+   "loc"
+  ],
+  "tile": "hist",
+  "what": "Ten nights of drummers, dancers, fire and lit-up elephants carrying the relic casket through Kandy. One of Asia's biggest festivals.",
+  "duration_hours": 4,
+  "best_time_of_day": "evening",
+  "best_months": [
+   7
+  ],
+  "months_source": "https://blog.wego.com/kandy-esala-perahera/",
+  "closed_or_off": "Only in July-August; 2026 dates were 18-28 Aug (Kumbal 18-22, Randoli 23-27, Dahawal day 28 Aug). Dates change yearly with the moon.",
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "A once-a-year festival; people plan whole trips around it.",
+  "ethics_flag": "Many festival elephants are captive and work long, loud nights. Owner decides.",
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Esala_Perahera"
+  ],
+  "notes": "Seat prices NOT confirmed. Wego gives none. Search result said resellers charge about EUR 118-141 per adult and that touts resell official seats at up to 5 times (Pixidia, not opened). Book official stands at kandy.mc.gov.lk (per search result). Check the 2027 dates before selling.",
+  "confidence": "low"
+ },
+ {
+  "id": "rafting",
+  "existing_id": "rafting",
+  "name_feel": "Race down white water",
+  "name_plain": "Kitulgala white-water rafting",
+  "place": "Kitulgala (Kelani river)",
+  "region": "kandy-hills",
+  "nearest_stop": "none",
+  "drive_from_stop": null,
+  "tags": [
+   "adv"
+  ],
+  "tile": "adv",
+  "what": "Raft the Kelani river for 1-2 hours with a guide and safety kayaker. Several rapids; the river was used in the film 'Bridge on the River Kwai'.",
+  "duration_hours": 1.5,
+  "best_time_of_day": "10:00-15:00 (water drops later)",
+  "best_months": null,
+  "months_source": "https://ouratravel.com/white-water-rafting-in-sri-lanka/",
+  "closed_or_off": "Sources disagree on season (SLTDA says Nov-Apr; others say all year). Ask operator for river level.",
+  "effort": "Moderate",
+  "kids_ok": true,
+  "min_age": 10,
+  "ticket": null,
+  "tour": {
+   "low": 18,
+   "high": 85,
+   "typical": 30,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "1-hour run, from USD 18 (group of 6+) to USD 85 for 2-hour solo. Higher prices include lunch/transfer/abseiling. Typical = common 5 km run price.",
+   "sources": [
+    "https://www.kitulgalarafting.com/white-water-rafting",
+    "https://ouratravel.com/white-water-rafting-in-sri-lanka/",
+    "https://adventurelks.com/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "Sri Lanka's best-known adventure sport, close to Colombo.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Kitulgala"
+  ],
+  "notes": "Min age sources differ: SLTDA 14, many operators 6-10. Drive time not sourced. Prices seen in operators' own pages.",
+  "confidence": "medium"
+ },
+ {
+  "id": "kitulgala-canyoning",
+  "existing_id": null,
+  "name_feel": "Slide down jungle waterfalls",
+  "name_plain": "Kitulgala canyoning and waterfall jumps",
+  "place": "Kitulgala",
+  "region": "kandy-hills",
+  "nearest_stop": "none",
+  "drive_from_stop": null,
+  "tags": [
+   "adv"
+  ],
+  "tile": "adv",
+  "what": "Trek in the jungle to rock pools. Slide down stream chutes and jump from low ledges with a guide.",
+  "duration_hours": 3,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Moderate",
+  "kids_ok": true,
+  "min_age": 7,
+  "ticket": null,
+  "tour": {
+   "low": 20,
+   "high": 30,
+   "typical": 25,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "Canyoning with guide, safety gear, taxes. Cheaper per person for 3+ people.",
+   "sources": [
+    "https://www.kitulgalarafting.com/canyoning",
+    "https://forestedgeadventure.com/",
+    "https://www.srilankanexpeditions.lk/select_one.php?tours-in-sri-lanka=Stream-slides-Confidence-Jumps-in-Kitulgala"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "Rafting plus a jungle day: adventure in one place.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Kitulgala"
+  ],
+  "notes": "Min age: kitulgalarafting says above 6, Forest Edge says above 7, srilankanexpeditions lists child 3-11. Duration not given by operators: 3 h is my estimate.",
+  "confidence": "medium"
+ },
+ {
+  "id": "knuckles-trek",
+  "existing_id": null,
+  "name_feel": "Trek the wild Knuckles peaks",
+  "name_plain": "Knuckles Mountain Range hike",
+  "place": "Knuckles (Matale)",
+  "region": "kandy-hills",
+  "nearest_stop": "kandy",
+  "drive_from_stop": "1-1.5 h",
+  "tags": [
+   "adv",
+   "wild"
+  ],
+  "tile": "adv",
+  "what": "Walk through cloud forest and grass hills with a registered guide. Day hikes and 2-3 day treks with camping or village stays (Meemure).",
+  "duration_hours": 8,
+  "best_time_of_day": "morning",
+  "best_months": [
+   0,
+   1,
+   2
+  ],
+  "months_source": "https://www.srilanka-spirit.com/guides/knuckles-mountain-range-trek-guide/",
+  "closed_or_off": "Wet June-Sept; leeches and mist.",
+  "effort": "Hard",
+  "kids_ok": false,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 150,
+   "high": 220,
+   "typical": 190,
+   "currency": "USD",
+   "per": "adult (3-day camping trek)",
+   "what_it_includes": "3 days, Kandy transport, guide, entrance tickets, meals, camping. Price falls with group size (1 pax 220, 4+ pax 150).",
+   "sources": [
+    "https://www.visitknuckles.com/three-day-hike-knuckles-mountain-range"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "A quiet UNESCO mountain area with few crowds.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Knuckles_Mountain_Range"
+  ],
+  "notes": "Only one operator page opened. Guide fee about LKR 4,000-6,000 per day (srilanka-spirit). Day-hike duration is my estimate. Good for fit hikers only.",
+  "confidence": "low"
+ },
+ {
+  "id": "tea",
+  "existing_id": "tea",
+  "name_feel": "Taste fresh tea at the factory",
+  "name_plain": "Tea factory visit and tasting",
+  "place": "Nuwara Eliya and Haputale",
+  "region": "kandy-hills",
+  "nearest_stop": "nuwara",
+  "drive_from_stop": null,
+  "tags": [
+   "calm",
+   "loc"
+  ],
+  "tile": "tea",
+  "what": "Walk through a working factory to see leaves dried, rolled and graded. End with a cup of fresh tea.",
+  "duration_hours": 1,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": "Many factories do not run on some days; ask first.",
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 250,
+   "currency": "LKR",
+   "per": "foreign adult (Dambatenne factory, Haputale)",
+   "child": null,
+   "source": "https://destinationlesstravel.com/lipton-seat-sri-lanka/",
+   "seen": "2026-12-05",
+   "notes": "Price from a blog updated Feb 2024. Another blog (girlonazebra) says Damro and Blue Field estate tours are free and expect you to buy tea. Prices differ by estate."
+  },
+  "tour": {
+   "low": 40,
+   "high": 53,
+   "typical": null,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "40 = 5-hour private tuk-tuk tour with two factory tours and tasting. 53 = half-day private tour with tea plucking, factory, tasting.",
+   "sources": [
+    "https://girlonazebra.com/nuwara-eliya-tea-plantation/",
+    "https://happytovisit.com/tea-plucking-tea-factory-tour-from-nuwara-eliya/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "Tea is why people come to the hills; the factory is the easy way to see it.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Nuwara_Eliya"
+  ],
+  "notes": "Only 2 tour listings opened. Existing Dulan item is 'Hill country': place set to Nuwara Eliya/Haputale.",
+  "confidence": "medium"
+ },
+ {
+  "id": "tea-plucking",
+  "existing_id": null,
+  "name_feel": "Pick tea leaves with the pickers",
+  "name_plain": "Tea plucking experience with tea pickers",
+  "place": "Nuwara Eliya area",
+  "region": "kandy-hills",
+  "nearest_stop": "nuwara",
+  "drive_from_stop": null,
+  "tags": [
+   "loc",
+   "calm"
+  ],
+  "tile": "tea",
+  "what": "Go out into the bushes with local pluckers and try picking the two leaves and a bud. Then see the factory and taste tea.",
+  "duration_hours": 3,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 53,
+   "high": 53,
+   "typical": 53,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "Private half-day tour: pickup, guided tea plucking, factory visit, tastings. Factory entry fee extra.",
+   "sources": [
+    "https://happytovisit.com/tea-plucking-tea-factory-tour-from-nuwara-eliya/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "A hands-on way to meet the people behind the tea.",
+  "ethics_flag": "Ask that pluckers are paid or tipped fairly.",
+  "photo_refs": [
+   "https://girlonazebra.com/nuwara-eliya-tea-plantation/"
+  ],
+  "notes": "Only one price listing opened (marked $; assumed USD). The girlonazebra blog says a guide took the author to pick leaves at Blue Field as part of a USD 40 tuk-tuk tour.",
+  "confidence": "low"
+ },
+ {
+  "id": "gregory-lake",
+  "existing_id": null,
+  "name_feel": "Paddle a swan boat on a hill lake",
+  "name_plain": "Gregory Lake, Nuwara Eliya",
+  "place": "Nuwara Eliya",
+  "region": "kandy-hills",
+  "nearest_stop": "nuwara",
+  "drive_from_stop": null,
+  "tags": [
+   "calm",
+   "rom"
+  ],
+  "tile": "tea",
+  "what": "Walk or cycle around the lake in the cool air. Try a pedal boat, pony ride or lakeside cafe.",
+  "duration_hours": 2,
+  "best_time_of_day": "morning or late afternoon",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "Cool, easy and pretty: good for families and couples after a drive.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://www.trawell.in/sri-lanka/nuwara-eliya/lake-gregory"
+  ],
+  "notes": "Prices NOT confirmed from an opened page. Search results said entry about LKR 200 for foreigners and swan boat about LKR 500, but dates differ and I did not open them.",
+  "confidence": "low"
+ },
+ {
+  "id": "horton-plains",
+  "existing_id": null,
+  "name_feel": "See World's End cliff at dawn",
+  "name_plain": "Horton Plains National Park and World's End",
+  "place": "Horton Plains",
+  "region": "kandy-hills",
+  "nearest_stop": "nuwara",
+  "drive_from_stop": null,
+  "tags": [
+   "wild",
+   "calm",
+   "adv"
+  ],
+  "tile": "wild",
+  "what": "Walk a 9.5 km loop across misty grassland to the World's End cliff and Baker's Falls. Go early before the cloud arrives.",
+  "duration_hours": 4,
+  "best_time_of_day": "sunrise to mid-morning",
+  "best_months": [
+   0,
+   1,
+   2
+  ],
+  "months_source": "https://hikelanka.com/horton-plains-sunrise-trek/",
+  "closed_or_off": "Cloud often covers the view by mid-morning even in best months.",
+  "effort": "Moderate",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 25,
+   "currency": "USD",
+   "per": "foreign adult",
+   "child": 15,
+   "source": "https://amazinglanka.com/wp/horton-plains-national-park/",
+   "seen": "2026-12-05",
+   "notes": "2026 schedule. Child 6-12 USD 15, under 6 free. Vehicle fee USD 10 extra. 18% tax on top. Park open 6:00-18:00; counters close 16:00."
+  },
+  "tour": {
+   "low": 65,
+   "high": 140,
+   "typical": 90,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "Day tours from Ella/Nuwara Eliya. 65 = shared transfer + 1.5 h walk + train (park ticket extra). 90 = private + train. 140 = private sunrise trek with park ticket included.",
+   "sources": [
+    "https://happytovisit.com/visit-horton-plains-scenic-train-ride-from-ella/",
+    "https://theabroadguide.com/ella-scenic-train-ride-horton-plains-private-tour/",
+    "https://hikelanka.com/horton-plains-sunrise-trek/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "Cloud forest, wild sambar deer and a dramatic cliff view.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Horton_Plains_National_Park"
+  ],
+  "notes": "Hikelanka says trip needs 3-4 h travel to the gate (from Nuwara Eliya/Ella/Haputale). Typical USD 90 is middle of 3 listings.",
+  "confidence": "high"
+ },
+ {
+  "id": "adams-peak",
+  "existing_id": null,
+  "name_feel": "Climb Sri Pada for sunrise",
+  "name_plain": "Adam's Peak (Sri Pada) night climb",
+  "place": "Adam's Peak (Dalhousie / Nallathanniya)",
+  "region": "kandy-hills",
+  "nearest_stop": "nuwara",
+  "drive_from_stop": null,
+  "tags": [
+   "adv",
+   "hist"
+  ],
+  "tile": "adv",
+  "what": "Climb about 5,500 steps in the dark with pilgrims and reach the summit for sunrise. The top has a sacred footprint shrine; it is very cold.",
+  "duration_hours": 7,
+  "best_time_of_day": "start 2:00 am for sunrise",
+  "best_months": [
+   11,
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "months_source": "https://www.roughguides.com/destinations/asia/sri-lanka/kandy-hill-country/southern-hill-country/adams-peak/",
+  "closed_or_off": "Pilgrim season Dec to May (Duruthu poya to Vesak poya). Outside it, teashops shut and lights are off.",
+  "effort": "Hard",
+  "kids_ok": false,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 110,
+   "high": 230,
+   "typical": null,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "Overnight climb with guide and private transport. 110 = Abroad Guide (10-18 h, breakfast). 230 = Hike Lanka private for two incl. a guesthouse night. Solo 360.",
+   "sources": [
+    "https://theabroadguide.com/adams-peak-overnight-trek-via-peak-wilderness-sanctuary/",
+    "https://hikelanka.com/adams-peak-night-climb/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "A sacred peak for four religions; sunrise from the top is a bucket-list moment.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Adam's_Peak"
+  ],
+  "notes": "Not the same as our existing 'adams' (Little Adam's Peak, Ella). Guides at Dalhousie LKR 1,500-2,000 (Rough Guides, date unknown). Only 2 tour listings opened. Ascent about 4 h, descent about 2.5 h.",
+  "confidence": "medium"
+ },
+ {
+  "id": "little-adams-peak",
+  "existing_id": "adams",
+  "name_feel": "Sunrise hike, Little Adam's Peak",
+  "name_plain": "Little Adam's Peak hike",
+  "place": "Ella",
+  "region": "kandy-hills",
+  "nearest_stop": "ella",
+  "drive_from_stop": "20-30 min walk",
+  "tags": [
+   "adv",
+   "calm"
+  ],
+  "tile": "adv",
+  "what": "Easy walk through tea fields to a small peak with wide views over Ella Gap. Leave around 5 am for sunrise.",
+  "duration_hours": 2,
+  "best_time_of_day": "sunrise",
+  "best_months": [
+   1,
+   2,
+   3
+  ],
+  "months_source": "https://pickyourtrail.com/attractions/sri-lanka/little-adams-peak",
+  "closed_or_off": "Wettest in Oct-Dec.",
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 60,
+   "high": 96,
+   "typical": null,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "Guided day hikes: 60 = three walks (Ella Rock, Little Adam's Peak, Nine Arches), private, tuk-tuk transfers (two sharing). 96 = 5 h guided trek Little Adam's Peak + Nine Arches.",
+   "sources": [
+    "https://hikelanka.com/ella-day-hikes/",
+    "https://theabroadguide.com/trek-to-little-adams-peak-and-nine-arches-bridge-in-ella/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "Big view for little effort.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Ella,_Sri_Lanka"
+  ],
+  "notes": "FREE entry (source: https://pickyourtrail.com/attractions/sri-lanka/little-adams-peak). Only 2 tour listings opened. Walk time is from town centre (extra 20-30 min per source).",
+  "confidence": "medium"
+ },
+ {
+  "id": "nine-arches",
+  "existing_id": null,
+  "name_feel": "See a train cross the Nine Arches",
+  "name_plain": "Nine Arches Bridge, Demodara",
+  "place": "Ella",
+  "region": "kandy-hills",
+  "nearest_stop": "ella",
+  "drive_from_stop": null,
+  "tags": [
+   "calm",
+   "loc"
+  ],
+  "tile": "tea",
+  "what": "Walk through tea and jungle to the old stone railway bridge. Wait for the train to cross.",
+  "duration_hours": 1.5,
+  "best_time_of_day": "morning or late afternoon (check train times)",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "The classic Ella photo spot.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Nine_Arches_Bridge"
+  ],
+  "notes": "FREE entry (source: https://hikelanka.com/ella-day-hikes/). Free-entry claim is thin: hikelanka page does not mention fees; please confirm. Sold inside Ella day tours (see little-adams-peak).",
+  "confidence": "low"
+ },
+ {
+  "id": "ella-rock",
+  "existing_id": null,
+  "name_feel": "Hike to the top of Ella Rock",
+  "name_plain": "Ella Rock hike",
+  "place": "Ella",
+  "region": "kandy-hills",
+  "nearest_stop": "ella",
+  "drive_from_stop": null,
+  "tags": [
+   "adv"
+  ],
+  "tile": "adv",
+  "what": "A steep forest climb over railway line and tea slopes to a rock summit. Best at sunrise with a guide.",
+  "duration_hours": 5,
+  "best_time_of_day": "sunrise",
+  "best_months": [
+   0,
+   1,
+   2
+  ],
+  "months_source": "https://hikelanka.com/ella-day-hikes/",
+  "closed_or_off": "Upper trail muddy with leeches in wet months.",
+  "effort": "Moderate",
+  "kids_ok": false,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "The biggest view over Ella Gap.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Ella,_Sri_Lanka"
+  ],
+  "notes": "Hikelanka: 4-5 h, 10 km round trip. No separate price opened; USD 60 per person covers three walks (see little-adams-peak). Entry fee not confirmed.",
+  "confidence": "low"
+ },
+ {
+  "id": "ravana-falls",
+  "existing_id": null,
+  "name_feel": "Cool off at Ravana Falls",
+  "name_plain": "Ravana Falls, Ella",
+  "place": "Ella",
+  "region": "kandy-hills",
+  "nearest_stop": "ella",
+  "drive_from_stop": null,
+  "tags": [
+   "calm"
+  ],
+  "tile": "tea",
+  "what": "Roadside waterfall a short drive from Ella. Stop for photos; do not swim near the drop.",
+  "duration_hours": 0.5,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "Easy waterfall stop on the road to Wellawaya.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Ravana_Falls"
+  ],
+  "notes": "Search results said entry is free; I did not open a page. Drive time not sourced.",
+  "confidence": "low"
+ },
+ {
+  "id": "ella-zipline",
+  "existing_id": null,
+  "name_feel": "Fly over tea hills on a zipline",
+  "name_plain": "Ella zipline (Flying Ravana)",
+  "place": "Ella",
+  "region": "kandy-hills",
+  "nearest_stop": "ella",
+  "drive_from_stop": null,
+  "tags": [
+   "adv"
+  ],
+  "tile": "adv",
+  "what": "Ride a 550 m zipline high above the valley. Mini and mega lines are also sold.",
+  "duration_hours": 1.5,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": 8,
+  "ticket": null,
+  "tour": {
+   "low": 3500,
+   "high": 4500,
+   "typical": 4000,
+   "currency": "LKR",
+   "per": "adult (standard 550 m)",
+   "what_it_includes": "Ride only. Mini line about LKR 1,500; mega line about LKR 6,000-7,000. Page says about USD 20-25.",
+   "sources": [
+    "https://www.srilanka-spirit.com/guides/ella-flying-ravana-zipline-review/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "A quick adrenaline hit with a mountain view.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://wanderlog.com/place/details/79167/flying-ravana-mega-zipline"
+  ],
+  "notes": "Only one listing opened. Typical is the middle of the range. Age 8-10 and 30-120 kg (check operator). No year stated on source.",
+  "confidence": "low"
+ },
+ {
+  "id": "ella-cooking",
+  "existing_id": null,
+  "name_feel": "Cook rice and curry in Ella",
+  "name_plain": "Ella cooking class",
+  "place": "Ella",
+  "region": "kandy-hills",
+  "nearest_stop": "ella",
+  "drive_from_stop": null,
+  "tags": [
+   "loc"
+  ],
+  "tile": "loc",
+  "what": "Cook hoppers, curries and sambol with a local cook. Eat the meal off banana leaves.",
+  "duration_hours": 2,
+  "best_time_of_day": "afternoon",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 13,
+   "high": 13,
+   "typical": 13,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "2-hour group class, meal and recipes by WhatsApp.",
+   "sources": [
+    "https://travelerstourguide.com/activities/ella-traditional-sri-lankan-cooking-class"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "Food and local life in a friendly home setting.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://travelerstourguide.com/activities/ella-traditional-sri-lankan-cooking-class"
+  ],
+  "notes": "One listing opened ('from' price). Search results reported USD 13-30 elsewhere (not opened). Overlaps our Elpitiya cook item.",
+  "confidence": "low"
+ },
+ {
+  "id": "lipton-seat",
+  "existing_id": null,
+  "name_feel": "Watch the sun rise at Lipton's Seat",
+  "name_plain": "Lipton's Seat and Dambatenne tea factory, Haputale",
+  "place": "Haputale",
+  "region": "kandy-hills",
+  "nearest_stop": "ella",
+  "drive_from_stop": null,
+  "tags": [
+   "calm",
+   "adv"
+  ],
+  "tile": "tea",
+  "what": "Go by tuk-tuk through tea fields to the lookout used by Sir Thomas Lipton. Visit the Dambatenne tea factory on the way back.",
+  "duration_hours": 3,
+  "best_time_of_day": "sunrise",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": "Midday fog April-October (source). Factory does not make tea on some days; ask first.",
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 500,
+   "currency": "LKR",
+   "per": "foreign adult",
+   "child": null,
+   "source": "https://destinationlesstravel.com/lipton-seat-sri-lanka/",
+   "seen": "2026-12-05",
+   "notes": "Blog updated Feb 2024: LKR 500 entry; own tuk-tuk +100, car +250. Dambatenne factory LKR 250. Other pages say entry is free. A reader said Ella tuk-tuk trip cost LKR 8,000 in 2024."
+  },
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "Famous tea country lookout.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Haputale"
+  ],
+  "notes": "Tuk-tuk from Haputale about 1,500 LKR return, 30 min (same blog). Nearest stop 'ella' is a loose fit: Haputale is about 1 h from Ella (not sourced). No tour listing opened.",
+  "confidence": "low"
+ },
+ {
+  "id": "train",
+  "existing_id": "train",
+  "name_feel": "Ride the train through tea hills",
+  "name_plain": "Kandy to Ella scenic train",
+  "place": "Kandy to Ella",
+  "region": "kandy-hills",
+  "nearest_stop": "kandy",
+  "drive_from_stop": null,
+  "tags": [
+   "calm"
+  ],
+  "tile": "tea",
+  "what": "Watch tea hills, waterfalls and villages from the window of a slow train. Reserve a seat or the observation car.",
+  "duration_hours": 7,
+  "best_time_of_day": "daytime",
+  "best_months": [
+   11,
+   0,
+   1,
+   2,
+   3
+  ],
+  "months_source": "https://pickyourtrail.com/blog/kandy-to-ella-train",
+  "closed_or_off": "May and October are very rainy and cloudy; July-Sept misty.",
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": null,
+   "amount_low": 1000,
+   "amount_high": 2500,
+   "currency": "LKR",
+   "per": "adult, 2nd class reserved (approx.)",
+   "child": null,
+   "source": "https://pickyourtrail.com/blog/kandy-to-ella-train",
+   "seen": "2026-12-05",
+   "notes": "3rd class reserved LKR 440-1,000; 1st class (AC) 2,500-5,000; observation/Ella Odyssey 4,000-6,000. Page is inconsistent; check Sri Lanka Railways."
+  },
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "Often called one of the world's most scenic train rides.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Main_Line_(Sri_Lanka)"
+  ],
+  "notes": "Pickyourtrail page says about 6-7 hours, updated Sept 2026. Reseller listings (about USD 19) not opened. Book ahead; seats sell out.",
+  "confidence": "medium"
+ }
+]

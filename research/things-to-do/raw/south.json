@@ -1,0 +1,1305 @@
+[
+ {
+  "id": "yala",
+  "existing_id": "yala",
+  "name_feel": "Spot a leopard at sunrise",
+  "name_plain": "Yala National Park jeep safari",
+  "place": "Yala National Park",
+  "region": "south-east",
+  "nearest_stop": "yala",
+  "drive_from_stop": null,
+  "tags": [
+   "wild"
+  ],
+  "tile": "wild",
+  "what": "You ride in a 4x4 jeep with a driver and tracker. You look for leopards, elephants, sloth bears and birds.",
+  "duration_hours": 4,
+  "best_time_of_day": "early morning",
+  "best_months": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "months_source": "https://pickyourtrail.com/blog/yala-national-park-safari",
+  "closed_or_off": "Parts of the park close for a break, about late Sep to mid Oct (source says check which blocks are open).",
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 13000,
+   "currency": "LKR",
+   "per": "foreign adult",
+   "child": 6500,
+   "source": "https://pickyourtrail.com/blog/yala-national-park-safari",
+   "seen": "2026-12-05",
+   "notes": "Source says ~13,000 per adult; child 6-11 about 6,500; under 6 free. Jeep hire is separate (LKR 14,000-25,000 per jeep half day, 28,000-35,000 full day). Other pages quote USD 25 + tax; sources disagree, so check at gate."
+  },
+  "tour": {
+   "low": 75.06,
+   "high": 125,
+   "typical": null,
+   "currency": "USD",
+   "per": "adult (from-price)",
+   "what_it_includes": "Varies. Cheapest listing is Yala park page from-price; USD 125 is a day trip from Bentota/Hikkaduwa. Many listings do not include the park ticket.",
+   "sources": [
+    "https://us.trip.com/things-to-do/experiences/bentota/",
+    "https://us.trip.com/things-to-do/experiences/galle/",
+    "https://us.trip.com/things-to-do/experiences/hikkaduwa/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": {
+   "signal": "Trip.com reviews on Yala National Park listing",
+   "value": 247,
+   "source": "https://us.trip.com/things-to-do/experiences/bentota/"
+  },
+  "why_attracts": "The best place in Sri Lanka to see a wild leopard.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Yala_National_Park"
+  ],
+  "notes": "Tour sources are 3 Trip.com pages that show the same listings (only 2 distinct tour prices: 75.06 and 125; also VALUE PACK Yala+Udawalawe USD 100 from 1 listing). Typical left null. Park ticket sources disagree (USD 25 + 18% tax in other pages, not opened).",
+  "confidence": "medium"
+ },
+ {
+  "id": "udawalawe",
+  "existing_id": "udawalawe",
+  "name_feel": "Elephant safari at Udawalawe",
+  "name_plain": "Udawalawe National Park elephant safari",
+  "place": "Udawalawe National Park",
+  "region": "south-east",
+  "nearest_stop": "udawalawe",
+  "drive_from_stop": null,
+  "tags": [
+   "wild"
+  ],
+  "tile": "wild",
+  "what": "You ride in a jeep through open grassland and lake edges. Herds of wild elephants are easy to see.",
+  "duration_hours": 3.5,
+  "best_time_of_day": "early morning or late afternoon",
+  "best_months": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "months_source": "https://pickyourtrail.com/attractions/sri-lanka/udawalawe-national-park",
+  "closed_or_off": "No closure mentioned on source",
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 9430,
+   "currency": "LKR",
+   "per": "foreign adult",
+   "child": 5400,
+   "source": "https://pickyourtrail.com/attractions/sri-lanka/udawalawe-national-park",
+   "seen": "2026-12-05",
+   "notes": "Base fee plus 15% VAT (source page). Child 6-12 LKR 5,400; under 6 free. Jeep vehicle fee LKR 4,340 per jeep. Same page also says about LKR 13,420 all-in; sources disagree."
+  },
+  "tour": {
+   "low": 75,
+   "high": 200,
+   "typical": null,
+   "currency": "USD",
+   "per": "adult (from-price)",
+   "what_it_includes": "Varies: USD 75 is a Mirissa-Ella shuttle that includes a safari drive; USD 200 is a hotel-pickup safari tour. A separate listing shows AUD 127.94 all-inclusive (park entry, jeep, meals).",
+   "sources": [
+    "https://us.trip.com/things-to-do/experiences/galle/",
+    "https://us.trip.com/things-to-do/experiences/hikkaduwa/",
+    "https://au.trip.com/things-to-do/experiences/udawalawa/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": {
+   "signal": "Trip.com reviews on Udawalawe National Park page",
+   "value": 33,
+   "source": "https://au.trip.com/things-to-do/experiences/udawalawa/"
+  },
+  "why_attracts": "Almost sure to see elephants, close to the south coast.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Udawalawe_National_Park"
+  ],
+  "notes": "Best months Feb-Jun, wetter Oct-Jan is better for birds (source). Tour typical left null because listings differ a lot.",
+  "confidence": "medium"
+ },
+ {
+  "id": "elephant-transit-home",
+  "existing_id": null,
+  "name_feel": "Watch baby elephants at feeding time",
+  "name_plain": "Udawalawe Elephant Transit Home",
+  "place": "Elephant Transit Home, Udawalawe",
+  "region": "south-east",
+  "nearest_stop": "udawalawe",
+  "drive_from_stop": null,
+  "tags": [
+   "wild"
+  ],
+  "tile": "wild",
+  "what": "You watch orphaned baby elephants come to the feeding area. They are cared for until they can return to the wild.",
+  "duration_hours": 1,
+  "best_time_of_day": "feeding times (check on the day)",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "Close, safe view of young elephants and a conservation story.",
+  "ethics_flag": "Orphan elephants are cared for to be released. Check that visitors keep their distance and the place does not allow touching or feeding.",
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Udawalawe_Elephant_Transit_Home"
+  ],
+  "notes": "No readable official price found: the only 2026 price list I found was a PDF that would not open (a search summary said USD 5 adult + 18% tax; NOT verified). A Trip.com user post said USD 15-20; not opened. Feeding times not verified.",
+  "confidence": "low"
+ },
+ {
+  "id": "whales",
+  "existing_id": "whales",
+  "name_feel": "Meet a blue whale at dawn",
+  "name_plain": "Mirissa whale watching boat trip",
+  "place": "Mirissa harbour",
+  "region": "south-coast",
+  "nearest_stop": "mirissa",
+  "drive_from_stop": null,
+  "tags": [
+   "beach",
+   "wild"
+  ],
+  "tile": "beach",
+  "what": "A boat takes you out to deep water before sunrise. You may see blue whales, sperm whales, dolphins and turtles.",
+  "duration_hours": 4,
+  "best_time_of_day": "early morning",
+  "best_months": [
+   10,
+   11,
+   0,
+   1,
+   2,
+   3
+  ],
+  "months_source": "https://pickyourtrail.com/blog/whale-watching-mirissa",
+  "closed_or_off": "May to Oct: most operators pause because the sea is rough.",
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 8000,
+   "high": 15000,
+   "typical": null,
+   "currency": "LKR",
+   "per": "person, shared boat",
+   "what_it_includes": "Shared boat, 3-5 hours. Some prices include the wildlife fee, some do not. Harbour ticket LKR 7,000-8,000; private charter from about LKR 200,000 per boat.",
+   "sources": [
+    "https://pickyourtrail.com/blog/whale-watching-mirissa",
+    "https://us.trip.com/things-to-do/experiences/mirissa/",
+    "https://us.trip.com/things-to-do/experiences/galle/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": {
+   "signal": "Trip.com reviews, Whales and Dolphins Watching (Luxury Super Grade Cruiser)",
+   "value": 236,
+   "source": "https://us.trip.com/things-to-do/experiences/mirissa/"
+  },
+  "why_attracts": "Chance to see the biggest animal on earth.",
+  "ethics_flag": "Crowded boats can follow whales too closely. Pick an operator that keeps a respectful distance.",
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Mirissa"
+  ],
+  "notes": "Trip.com listings: luxury cruiser from USD 60, Mirissa whale watching tour from USD 80.05 (low and high above are the LKR range from the first source). Sightings never guaranteed. Source says peak Dec-Mar.",
+  "confidence": "medium"
+ },
+ {
+  "id": "snorkel",
+  "existing_id": "snorkel",
+  "name_feel": "Snorkel with turtles",
+  "name_plain": "Turtle snorkelling Mirissa or Hikkaduwa",
+  "place": "Mirissa / Secret Beach / Hikkaduwa",
+  "region": "south-coast",
+  "nearest_stop": "mirissa",
+  "drive_from_stop": null,
+  "tags": [
+   "beach"
+  ],
+  "tile": "beach",
+  "what": "You swim with a guide in shallow water where green turtles feed. You wear a mask and snorkel.",
+  "duration_hours": 2,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 10.02,
+   "high": 16.11,
+   "typical": 15.01,
+   "currency": "USD",
+   "per": "person (from-price)",
+   "what_it_includes": "Mirissa turtle snorkel trips. Hikkaduwa snorkelling (2 hours) is from USD 30.44.",
+   "sources": [
+    "https://us.trip.com/things-to-do/experiences/mirissa/",
+    "https://us.trip.com/things-to-do/experiences/hikkaduwa/",
+    "https://sg.trip.com/things-to-do/detail/59574054/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "Swim next to wild turtles in clear water.",
+  "ethics_flag": "Do not touch, chase or feed turtles. Choose a guide who keeps distance.",
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Hikkaduwa",
+   "https://en.wikipedia.org/wiki/Mirissa"
+  ],
+  "notes": "Best months not found in any source I opened. Only 2 listings had review counts (2 each).",
+  "confidence": "medium"
+ },
+ {
+  "id": "tube",
+  "existing_id": "tube",
+  "name_feel": "Float down a quiet river on a tube",
+  "name_plain": "River tubing near Elpitiya",
+  "place": "Near Elpitiya",
+  "region": "south-coast",
+  "nearest_stop": "elpitiya",
+  "drive_from_stop": null,
+  "tags": [
+   "adv",
+   "calm"
+  ],
+  "tile": "adv",
+  "what": "You float down a calm river on a rubber tube with a local guide. You pass jungle and village.",
+  "duration_hours": 2,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "A quiet, fun water ride in real village countryside.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Elpitiya"
+  ],
+  "notes": "No public listing or price found for Elpitiya. All fields left null, ask Dulan/the village host for price and months.",
+  "confidence": "low"
+ },
+ {
+  "id": "galle",
+  "existing_id": "galle",
+  "name_feel": "Galle Fort at sunset",
+  "name_plain": "Galle Fort walking tour",
+  "place": "Galle Fort",
+  "region": "south-coast",
+  "nearest_stop": "galle",
+  "drive_from_stop": null,
+  "tags": [
+   "rom",
+   "hist"
+  ],
+  "tile": "hist",
+  "what": "You walk the old Dutch fort walls and streets with the sea beside you. You see the lighthouse, clock tower, shops and cafes.",
+  "duration_hours": 2.5,
+  "best_time_of_day": "late afternoon",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 12.01,
+   "high": 49.68,
+   "typical": 35.05,
+   "currency": "USD",
+   "per": "person (from-price)",
+   "what_it_includes": "Walking tours 1.5-2.5 hours. USD 12.01 resident-led; 18.01 local guide; 35.05, 47.27, 49.68 for longer or themed walks. Typical = middle of the 5 prices.",
+   "sources": [
+    "https://www.trip.com/hot/one-day-tour-city/day-tour-galle.html",
+    "https://us.trip.com/things-to-do/experiences/galle/",
+    "https://www.trip.com/things-to-do/detail/114358594/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": {
+   "signal": "Trip.com reviews, Galle Dutch Fort",
+   "value": 287,
+   "source": "https://us.trip.com/things-to-do/experiences/bentota/"
+  },
+  "why_attracts": "A UNESCO old town by the sea, easy to walk, good at sunset.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Galle_Fort"
+  ],
+  "notes": "Walking the fort streets and walls is understood to be free (Trip.com guide said free; page not opened) so ticket is null. Third tour source (detail/114358594) did not show a price.",
+  "confidence": "medium"
+ },
+ {
+  "id": "cook",
+  "existing_id": "cook",
+  "name_feel": "Cook rice and curry with a family",
+  "name_plain": "Sri Lankan village cooking class",
+  "place": "Galle area / Elpitiya",
+  "region": "south-coast",
+  "nearest_stop": "elpitiya",
+  "drive_from_stop": null,
+  "tags": [
+   "loc"
+  ],
+  "tile": "loc",
+  "what": "You cook rice and 4-6 curries with a local family. Then you eat the meal together.",
+  "duration_hours": 4,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 25,
+   "high": 69,
+   "typical": 40,
+   "currency": "USD",
+   "per": "person",
+   "what_it_includes": "3-4 hours, usually with a market visit and the meal. Euro prices seen: EUR 33.03 to 42.51 near Galle. USD 40 for two Trip.com classes (cooking class listings).",
+   "sources": [
+    "https://ouratravel.com/cooking-classes-galle-sri-lanka/",
+    "https://www.srilanka-spirit.com/guides/cooking-class-sri-lanka-where/",
+    "https://us.trip.com/things-to-do/experiences/galle/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": {
+   "signal": "Trip.com reviews, Sea waves sri lankan cooking class",
+   "value": 405,
+   "source": "https://us.trip.com/things-to-do/experiences/bentota/"
+  },
+  "why_attracts": "Taste real home food and take the recipes home.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Sri_Lankan_cuisine"
+  ],
+  "notes": "Prices are for Galle/Unawatuna classes, not Elpitiya. Our own Elpitiya class price must be set by us.",
+  "confidence": "medium"
+ },
+ {
+  "id": "homestay",
+  "existing_id": "homestay",
+  "name_feel": "A night in a village homestay",
+  "name_plain": "Village homestay near Elpitiya",
+  "place": "Elpitiya",
+  "region": "south-coast",
+  "nearest_stop": "elpitiya",
+  "drive_from_stop": null,
+  "tags": [
+   "loc",
+   "calm"
+  ],
+  "tile": "loc",
+  "what": "You sleep in a family home in a village. You share meals and talk with the family.",
+  "duration_hours": 14,
+  "best_time_of_day": "evening to morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "Real village life, quiet nights and local food.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Elpitiya"
+  ],
+  "notes": "No price source found (Expedia was blocked). Ask Dulan for our own rate.",
+  "confidence": "low"
+ },
+ {
+  "id": "falls",
+  "existing_id": "falls",
+  "name_feel": "Hidden waterfalls by 4x4",
+  "name_plain": "Hidden waterfalls by 4x4 near Elpitiya",
+  "place": "Around Elpitiya",
+  "region": "south-coast",
+  "nearest_stop": "elpitiya",
+  "drive_from_stop": null,
+  "tags": [
+   "adv"
+  ],
+  "tile": "adv",
+  "what": "A 4x4 takes you on rough village tracks to waterfalls most tourists never see. You can swim at some of them.",
+  "duration_hours": 4,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Moderate",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "Off-the-path nature and a bumpy ride.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Elpitiya"
+  ],
+  "notes": "No price or month source found. A search result mentioned Andahalena Ella waterfall about 5 km from Elpitiya (about 12 m high, short forest walk, can be crowded at holidays; Tripadvisor page blocked, not opened).",
+  "confidence": "low"
+ },
+ {
+  "id": "unawatuna-jungle-beach",
+  "existing_id": null,
+  "name_feel": "Swim at a palm beach near the fort",
+  "name_plain": "Unawatuna Beach and Jungle Beach",
+  "place": "Unawatuna / Jungle Beach",
+  "region": "south-coast",
+  "nearest_stop": "galle",
+  "drive_from_stop": null,
+  "tags": [
+   "beach"
+  ],
+  "tile": "beach",
+  "what": "You swim, rest and eat at Unawatuna's long beach. A short walk or tuk-tuk takes you to quieter Jungle Beach for snorkelling.",
+  "duration_hours": 4,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": {
+   "signal": "Trip.com reviews, Unawatuna Beach",
+   "value": 79,
+   "source": "https://us.trip.com/things-to-do/experiences/unawatuna/"
+  },
+  "why_attracts": "Easy, pretty beach with cafes and a lively feel.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Unawatuna"
+  ],
+  "notes": "Entry is not charged as far as sources show but none state it. Best months not found. Jungle Beach had only 3 reviews on Trip.com.",
+  "confidence": "low"
+ },
+ {
+  "id": "weligama-surf",
+  "existing_id": null,
+  "name_feel": "Stand up on your first wave",
+  "name_plain": "Weligama surf lesson",
+  "place": "Weligama",
+  "region": "south-coast",
+  "nearest_stop": "mirissa",
+  "drive_from_stop": null,
+  "tags": [
+   "beach",
+   "adv"
+  ],
+  "tile": "adv",
+  "what": "A coach teaches you to stand up on a big, soft board in small, easy waves. Weligama bay is known for beginner surf.",
+  "duration_hours": 2,
+  "best_time_of_day": "morning",
+  "best_months": [
+   9,
+   10,
+   11,
+   0,
+   1,
+   2
+  ],
+  "months_source": "https://www.saltinourhair.com/sri-lanka/mirissa/",
+  "closed_or_off": null,
+  "effort": "Moderate",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 22,
+   "high": 22,
+   "typical": 22,
+   "currency": "USD",
+   "per": "person",
+   "what_it_includes": "One opened listing (Ride a Wave Surf School, 36 reviews, 5.0). Other snippets (USD 16-30) were not opened.",
+   "sources": [
+    "https://us.trip.com/things-to-do/experiences/galle/",
+    "https://www.saltinourhair.com/sri-lanka/mirissa/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": {
+   "signal": "Trip.com reviews, Ride a Wave Surf School Weligama",
+   "value": 36,
+   "source": "https://us.trip.com/things-to-do/experiences/galle/"
+  },
+  "why_attracts": "Learn to surf in warm water with friendly teachers.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Weligama"
+  ],
+  "notes": "Months: 'best surf period Oct-Mar' from Salt in Our Hair (page dated 2021, updated Nov 2026); it covers Mirissa/Weligama in general. 'Closed' line is my wording of the opposite season, not from a source. Tour has one price only.",
+  "confidence": "low"
+ },
+ {
+  "id": "hiriketiya",
+  "existing_id": null,
+  "name_feel": "Surf and chill at a surf cove",
+  "name_plain": "Hiriketiya (Hiri) beach and cafes",
+  "place": "Hiriketiya, Dickwella",
+  "region": "south-coast",
+  "nearest_stop": "none",
+  "drive_from_stop": null,
+  "tags": [
+   "beach",
+   "soc"
+  ],
+  "tile": "beach",
+  "what": "You watch or ride waves in a small round bay. The beach has cafes, yoga and a young crowd.",
+  "duration_hours": 3,
+  "best_time_of_day": "morning or sunset",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "Trendy surf village with a relaxed feel.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Tangalle"
+  ],
+  "notes": "Only a snippet describing Hiri as the south coast surf and lifestyle hub; no prices or months found. Photo ref is the Tangalle article because Hiriketiya has no page I could confirm.",
+  "confidence": "low"
+ },
+ {
+  "id": "coconut-tree-hill",
+  "existing_id": null,
+  "name_feel": "Watch sunrise from Coconut Tree Hill",
+  "name_plain": "Coconut Tree Hill Mirissa",
+  "place": "Coconut Tree Hill, Mirissa",
+  "region": "south-coast",
+  "nearest_stop": "mirissa",
+  "drive_from_stop": null,
+  "tags": [
+   "beach",
+   "rom"
+  ],
+  "tile": "beach",
+  "what": "You walk up a small hill covered in coconut palms. The view over the bay is best at sunrise.",
+  "duration_hours": 1,
+  "best_time_of_day": "sunrise",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "A famous photo spot over the bay.",
+  "ethics_flag": "A bar with loud music has opened there, which spoils sunset.",
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Mirissa"
+  ],
+  "notes": "Source: 15 minutes' walk from Mirissa beach on a private coconut farm; no entry fee mentioned. Watch for falling coconuts.",
+  "confidence": "medium"
+ },
+ {
+  "id": "secret-beach",
+  "existing_id": null,
+  "name_feel": "Find the hidden beach for sunset",
+  "name_plain": "Secret Beach Mirissa",
+  "place": "Secret Beach, Mirissa",
+  "region": "south-coast",
+  "nearest_stop": "mirissa",
+  "drive_from_stop": null,
+  "tags": [
+   "beach",
+   "rom"
+  ],
+  "tile": "beach",
+  "what": "Take a tuk-tuk and a 10-minute walk to a small bay with rock pools. You can rent sunbeds and snorkel kit.",
+  "duration_hours": 3,
+  "best_time_of_day": "late afternoon",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "Quiet bay with sunset photos.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Mirissa"
+  ],
+  "notes": "No prices in the source (Salt in Our Hair, 2021, updated Nov 2026). Go early to avoid crowds.",
+  "confidence": "medium"
+ },
+ {
+  "id": "stilt-fishermen",
+  "existing_id": null,
+  "name_feel": "See the stilt fishermen at sea",
+  "name_plain": "Stilt fishermen Koggala",
+  "place": "Koggala / Ahangama",
+  "region": "south-coast",
+  "nearest_stop": "galle",
+  "drive_from_stop": null,
+  "tags": [
+   "loc"
+  ],
+  "tile": "loc",
+  "what": "You see men sitting on poles in the shallow sea along the south road. You can take photos.",
+  "duration_hours": 1,
+  "best_time_of_day": "early morning or evening",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": {
+   "signal": "Trip.com reviews, Stilt Fisherman Sri Lanka",
+   "value": 91,
+   "source": "https://us.trip.com/things-to-do/experiences/bentota/"
+  },
+  "why_attracts": "One of the best-known pictures of Sri Lanka.",
+  "ethics_flag": "Many fishermen now pose for tips instead of fishing (read in search results; not opened). Agree any photo fee first.",
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Koggala"
+  ],
+  "notes": "Informal photo fee reported (few hundred LKR, older review 500-1500); no 2026 source opened, so ticket null.",
+  "confidence": "low"
+ },
+ {
+  "id": "koggala-kayak",
+  "existing_id": null,
+  "name_feel": "Paddle through quiet Koggala lake",
+  "name_plain": "Koggala Lake kayaking and cinnamon island",
+  "place": "Koggala Lake",
+  "region": "south-coast",
+  "nearest_stop": "galle",
+  "drive_from_stop": null,
+  "tags": [
+   "calm",
+   "loc"
+  ],
+  "tile": "loc",
+  "what": "You paddle a kayak on a calm lake with small islands. You see birds, monkeys and visit a cinnamon island.",
+  "duration_hours": 2,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 14.01,
+   "high": 14.01,
+   "typical": 14.01,
+   "currency": "USD",
+   "per": "person (from-price)",
+   "what_it_includes": "One listing, 1 review.",
+   "sources": [
+    "https://www.trip.com/hot/one-day-tour-city/day-tour-galle.html"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "Peaceful water and a taste of cinnamon farming.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Koggala_Lake"
+  ],
+  "notes": "Single listing only; low review count.",
+  "confidence": "low"
+ },
+ {
+  "id": "madu-river",
+  "existing_id": null,
+  "name_feel": "Glide through mangroves by boat",
+  "name_plain": "Madu River boat safari",
+  "place": "Madu River, Balapitiya",
+  "region": "south-coast",
+  "nearest_stop": "bentota",
+  "drive_from_stop": null,
+  "tags": [
+   "wild",
+   "calm"
+  ],
+  "tile": "wild",
+  "what": "You ride a small boat through mangrove channels and small islands. You may see birds, monkeys and monitor lizards.",
+  "duration_hours": 2,
+  "best_time_of_day": "morning or late afternoon",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 27.01,
+   "high": 40.03,
+   "typical": null,
+   "currency": "USD",
+   "per": "person (from-price)",
+   "what_it_includes": "Madu River Sunset Boat Safari with Guide USD 40.03; Ambalangoda mangrove safari, cinnamon tour and eco activities USD 27.01; Bentota River Mangroves page has 30 reviews.",
+   "sources": [
+    "https://www.trip.com/hot/one-day-tour-city/day-tour-galle.html",
+    "https://us.trip.com/things-to-do/experiences/galle/",
+    "https://us.trip.com/things-to-do/experiences/bentota/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": {
+   "signal": "Trip.com reviews, Bentota River Mangroves",
+   "value": 30,
+   "source": "https://us.trip.com/things-to-do/experiences/bentota/"
+  },
+  "why_attracts": "Calm boat ride in a green lagoon.",
+  "ethics_flag": "Fish spa and cinnamon stops are sometimes added; skip extras you do not want.",
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Madu_Ganga"
+  ],
+  "notes": "Search snippets also showed USD 26-60 listings, not opened.",
+  "confidence": "medium"
+ },
+ {
+  "id": "kosgoda-turtles",
+  "existing_id": null,
+  "name_feel": "See baby sea turtles at a hatchery",
+  "name_plain": "Kosgoda turtle hatchery visit",
+  "place": "Kosgoda",
+  "region": "south-coast",
+  "nearest_stop": "bentota",
+  "drive_from_stop": null,
+  "tags": [
+   "wild"
+  ],
+  "tile": "wild",
+  "what": "You see baby turtles in tanks and learn why they are in danger. Some places release hatchlings near sunset.",
+  "duration_hours": 1,
+  "best_time_of_day": "late afternoon",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 1500,
+   "currency": "LKR",
+   "per": "adult",
+   "child": null,
+   "source": "https://wanderon.in/international-trips/sri-lanka/turtle-hatcheries-in-sri-lanka",
+   "seen": "2026-12-05",
+   "notes": "Fees last reviewed Oct 2026 on source. Habaraduwa LKR 2,000; Bentota/Induruwa LKR 1,000; other south coast hatcheries about LKR 1,000."
+  },
+  "tour": null,
+  "popularity": {
+   "signal": "Trip.com reviews, Kosgoda Sea Turtle Conservation Project",
+   "value": 13,
+   "source": "https://us.trip.com/things-to-do/experiences/bentota/"
+  },
+  "why_attracts": "Cute baby turtles; good for children.",
+  "ethics_flag": "Not every hatchery is real conservation. Warning signs: extra fee to hold or photograph, crowded tanks, no answer on where eggs come from.",
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Kosgoda"
+  ],
+  "notes": "Habaraduwa hatchery had 41 reviews (4.2) on Trip.com. Best months not found.",
+  "confidence": "medium"
+ },
+ {
+  "id": "rekawa-turtle-watch",
+  "existing_id": null,
+  "name_feel": "Watch a turtle lay eggs at night",
+  "name_plain": "Rekawa turtle watch",
+  "place": "Rekawa beach, near Tangalle",
+  "region": "south-east",
+  "nearest_stop": "none",
+  "drive_from_stop": null,
+  "tags": [
+   "wild"
+  ],
+  "tile": "wild",
+  "what": "A guide takes you along the beach at night. You may see a turtle come ashore and lay eggs.",
+  "duration_hours": 3,
+  "best_time_of_day": "night",
+  "best_months": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "months_source": "https://wanderon.in/international-trips/sri-lanka/turtle-hatcheries-in-sri-lanka",
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 1500,
+   "currency": "LKR",
+   "per": "adult",
+   "child": 500,
+   "source": "https://wanderon.in/international-trips/sri-lanka/turtle-hatcheries-in-sri-lanka",
+   "seen": "2026-12-05",
+   "notes": "Night walks; child LKR 500. Source says fees last reviewed Oct 2026."
+  },
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "A rare, quiet wildlife moment.",
+  "ethics_flag": "Source says night walks avoid keeping turtles in captivity; follow the guide's rules on light and distance.",
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Rekawa"
+  ],
+  "notes": "Tour prices only in snippets (about USD 18) so tour is null. Source gives best months March to July.",
+  "confidence": "medium"
+ },
+ {
+  "id": "bentota-watersports",
+  "existing_id": null,
+  "name_feel": "Try jet skis on the Bentota river",
+  "name_plain": "Bentota water sports (jet ski, banana boat)",
+  "place": "Bentota",
+  "region": "south-coast",
+  "nearest_stop": "bentota",
+  "drive_from_stop": null,
+  "tags": [
+   "adv",
+   "beach"
+  ],
+  "tile": "adv",
+  "what": "You ride a jet ski or boat on the calm river and the sea. Bentota is the main water sports place of the south-west.",
+  "duration_hours": 1,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": false,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 43.48,
+   "high": 60.09,
+   "typical": null,
+   "currency": "USD",
+   "per": "person (from-price)",
+   "what_it_includes": "15-minute jet ski USD 60.09 (60.03 on another page); a jet ski listing USD 43.48.",
+   "sources": [
+    "https://us.trip.com/things-to-do/experiences/bentota/",
+    "https://us.trip.com/things-to-do/experiences/hikkaduwa/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "Fast, fun and easy.",
+  "ethics_flag": "Noise and fuel in lagoons; some guests dislike jet skis near wildlife.",
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Bentota"
+  ],
+  "notes": "Only 2 distinct prices found.",
+  "confidence": "low"
+ },
+ {
+  "id": "lunuganga",
+  "existing_id": null,
+  "name_feel": "Walk in a famous garden",
+  "name_plain": "Lunuganga estate (Geoffrey Bawa garden)",
+  "place": "Lunuganga, Bentota",
+  "region": "south-coast",
+  "nearest_stop": "bentota",
+  "drive_from_stop": null,
+  "tags": [
+   "calm",
+   "hist"
+  ],
+  "tile": "hist",
+  "what": "A guide walks you through the lakeside garden of the famous architect Geoffrey Bawa. You see terraces, statues and the house.",
+  "duration_hours": 1.5,
+  "best_time_of_day": "late morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 20,
+   "currency": "USD",
+   "per": "foreign adult",
+   "child": null,
+   "source": "https://geoffreybawa.com/lunuganga",
+   "seen": "2026-12-05",
+   "notes": "Guided garden tours at 11:00, 14:00 and 15:00 daily; under 7 free; no booking needed. Local LKR 3,500."
+  },
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "Beautiful design and a peaceful garden.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Lunuganga"
+  ],
+  "notes": "The Brief garden (Bevis Bawa) was not researched.",
+  "confidence": "high"
+ },
+ {
+  "id": "hikkaduwa-snorkel",
+  "existing_id": null,
+  "name_feel": "Snorkel over the coral at Hikkaduwa",
+  "name_plain": "Hikkaduwa coral reef snorkelling",
+  "place": "Hikkaduwa National Park",
+  "region": "south-coast",
+  "nearest_stop": "hikkaduwa",
+  "drive_from_stop": null,
+  "tags": [
+   "beach"
+  ],
+  "tile": "beach",
+  "what": "You snorkel over reef and sometimes see turtles and tropical fish. Glass-bottom boats are also available.",
+  "duration_hours": 2,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 30.44,
+   "high": 30.44,
+   "typical": 30.44,
+   "currency": "USD",
+   "per": "person (from-price)",
+   "what_it_includes": "2-hour snorkelling listing; one price only.",
+   "sources": [
+    "https://us.trip.com/things-to-do/experiences/hikkaduwa/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": {
+   "signal": "Trip.com reviews, Hikkaduwa Beach",
+   "value": 52,
+   "source": "https://us.trip.com/things-to-do/experiences/hikkaduwa/"
+  },
+  "why_attracts": "Colourful reef right off the beach.",
+  "ethics_flag": "Reef can be damaged by stepping and touching; choose guides who protect it.",
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Hikkaduwa"
+  ],
+  "notes": "Park entry fee sources disagree and none was opened, so ticket null. Months not found.",
+  "confidence": "low"
+ },
+ {
+  "id": "south-diving",
+  "existing_id": null,
+  "name_feel": "Try scuba diving for the first time",
+  "name_plain": "Discover scuba diving, Hikkaduwa or Unawatuna",
+  "place": "Hikkaduwa / Unawatuna",
+  "region": "south-coast",
+  "nearest_stop": "hikkaduwa",
+  "drive_from_stop": null,
+  "tags": [
+   "adv",
+   "beach"
+  ],
+  "tile": "adv",
+  "what": "An instructor teaches you the basics. Then you dive a few metres under with them.",
+  "duration_hours": 3,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Moderate",
+  "kids_ok": false,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 70.03,
+   "high": 86.96,
+   "typical": null,
+   "currency": "USD",
+   "per": "person (from-price)",
+   "what_it_includes": "Unawatuna discover scuba USD 70.03; Hikkaduwa scuba (3 hours) USD 86.96.",
+   "sources": [
+    "https://us.trip.com/things-to-do/experiences/unawatuna/",
+    "https://us.trip.com/things-to-do/experiences/hikkaduwa/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "First-time dive with a guide.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Hikkaduwa"
+  ],
+  "notes": "Min age not found. Two listings only.",
+  "confidence": "low"
+ },
+ {
+  "id": "sinharaja",
+  "existing_id": null,
+  "name_feel": "Walk in the wet rainforest",
+  "name_plain": "Sinharaja rainforest guided walk",
+  "place": "Sinharaja Forest Reserve",
+  "region": "south-coast",
+  "nearest_stop": "elpitiya",
+  "drive_from_stop": null,
+  "tags": [
+   "wild",
+   "adv"
+  ],
+  "tile": "wild",
+  "what": "A guide walks you along forest trails. You hear birds and may see rare birds, frogs and sometimes leeches.",
+  "duration_hours": 4,
+  "best_time_of_day": "early morning",
+  "best_months": [
+   11,
+   0,
+   1,
+   2,
+   3
+  ],
+  "months_source": "https://lankawebsites.com/blog/national-parks-protected-areas/sinharaja-forest-reserve-unesco-world-heritage-rainforest",
+  "closed_or_off": "May-Sep is wet with leeches (source). Gates can close at New Year holidays.",
+  "effort": "Moderate",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 3800,
+   "currency": "LKR",
+   "per": "foreign adult",
+   "child": null,
+   "source": "https://lankawebsites.com/blog/national-parks-protected-areas/sinharaja-forest-reserve-unesco-world-heritage-rainforest",
+   "seen": "2026-12-05",
+   "notes": "Article dated 14 Mar 2026. Guide is required, LKR 2,500 per day (unclear if per person or group)."
+  },
+  "tour": {
+   "low": 98,
+   "high": 98,
+   "typical": 98,
+   "currency": "USD",
+   "per": "person (from-price)",
+   "what_it_includes": "Sri Lanka Sinharaja Rain Forest Tour with Transport, 8 reviews.",
+   "sources": [
+    "https://us.trip.com/things-to-do/experiences/bentota/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "A UNESCO rainforest with rare birds.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Sinharaja_Forest_Reserve"
+  ],
+  "notes": "Ticket page says AI-assisted; verify with Forest Department. Single tour listing.",
+  "confidence": "medium"
+ },
+ {
+  "id": "bundala",
+  "existing_id": null,
+  "name_feel": "Spot flamingos and birds",
+  "name_plain": "Bundala National Park birdwatching safari",
+  "place": "Bundala National Park",
+  "region": "south-east",
+  "nearest_stop": "yala",
+  "drive_from_stop": null,
+  "tags": [
+   "wild"
+  ],
+  "tile": "wild",
+  "what": "You ride in a jeep past lagoons and dry forest. You see flamingos, pelicans and other birds, and sometimes elephants and crocodiles.",
+  "duration_hours": 4,
+  "best_time_of_day": "early morning",
+  "best_months": [
+   9,
+   10,
+   11,
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "months_source": "https://www.ceylonexpeditions.com/bundala-national-park-safari",
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": {
+   "amount": 7500,
+   "currency": "LKR",
+   "per": "foreign adult",
+   "child": 3750,
+   "source": "https://www.ceylonexpeditions.com/bundala-national-park-safari",
+   "seen": "2026-12-05",
+   "notes": "Source data is from May 2022 (old). Pay in rupees; cards not accepted."
+  },
+  "tour": {
+   "low": 40,
+   "high": 90,
+   "typical": null,
+   "currency": "USD",
+   "per": "jeep (not per person)",
+   "what_it_includes": "Half-day jeep USD 40-45; full day USD 85-90. May 2022 numbers.",
+   "sources": [
+    "https://www.ceylonexpeditions.com/bundala-national-park-safari"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "Quiet park, good for bird lovers, fewer jeeps than Yala.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Bundala_National_Park"
+  ],
+  "notes": "Drive time not sourced. Fee and jeep figures are from May 2022 (old); check.",
+  "confidence": "low"
+ },
+ {
+  "id": "kataragama",
+  "existing_id": null,
+  "name_feel": "Join the evening puja at Kataragama",
+  "name_plain": "Kataragama temple evening puja",
+  "place": "Kataragama",
+  "region": "south-east",
+  "nearest_stop": "yala",
+  "drive_from_stop": null,
+  "tags": [
+   "hist",
+   "loc"
+  ],
+  "tile": "hist",
+  "what": "You walk in the Sacred Precinct as pilgrims bring fruit and flowers. You hear bells and drums at puja time.",
+  "duration_hours": 2,
+  "best_time_of_day": "evening",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": "Busiest around the Esala festival in July or August.",
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "A holy place for Buddhists, Hindus and Muslims, full of life.",
+  "ethics_flag": "Dress and behaviour rules apply; ask your guide.",
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Kataragama"
+  ],
+  "notes": "Source: Rough Guides (19 km inland from Tissa). It gave no hours, dress rules or price. Pooja times in snippets conflict.",
+  "confidence": "medium"
+ },
+ {
+  "id": "unawatuna-nights",
+  "existing_id": null,
+  "name_feel": "Dance on the beach at night",
+  "name_plain": "Unawatuna and Mirissa beach nights",
+  "place": "Unawatuna / Mirissa",
+  "region": "south-coast",
+  "nearest_stop": "galle",
+  "drive_from_stop": null,
+  "tags": [
+   "soc"
+  ],
+  "tile": "beach",
+  "what": "Beach bars play music and some hold parties. Mirissa is lively but not a full party town.",
+  "duration_hours": 3,
+  "best_time_of_day": "night",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": false,
+  "min_age": null,
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "why_attracts": "Cold drinks, music and meeting other travellers.",
+  "ethics_flag": "Alcohol and late nights; no guests under 18 suggested.",
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Unawatuna"
+  ],
+  "notes": "Source: Salt in Our Hair. Doctor's House (Matara) afternoon party also named. No prices found.",
+  "confidence": "low"
+ },
+ {
+  "id": "thalpe-yoga",
+  "existing_id": null,
+  "name_feel": "Rest with yoga and a massage",
+  "name_plain": "Yoga, massage and herbal drink session",
+  "place": "Thalpe, near Galle",
+  "region": "south-coast",
+  "nearest_stop": "galle",
+  "drive_from_stop": null,
+  "tags": [
+   "calm",
+   "rom"
+  ],
+  "tile": "beach",
+  "what": "You do a yoga class, then a massage and a herbal drink.",
+  "duration_hours": 2,
+  "best_time_of_day": "morning",
+  "best_months": null,
+  "months_source": null,
+  "closed_or_off": null,
+  "effort": "Easy",
+  "kids_ok": true,
+  "min_age": null,
+  "ticket": null,
+  "tour": {
+   "low": 98.05,
+   "high": 98.05,
+   "typical": 98.05,
+   "currency": "USD",
+   "per": "person (from-price)",
+   "what_it_includes": "Thalpe: Premium Yoga, Massage, and Herbal Drink Session; one listing.",
+   "sources": [
+    "https://us.trip.com/things-to-do/experiences/unawatuna/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "why_attracts": "Slow, relaxing time.",
+  "ethics_flag": null,
+  "photo_refs": [
+   "https://en.wikipedia.org/wiki/Unawatuna"
+  ],
+  "notes": "One listing only; no reviews.",
+  "confidence": "low"
+ }
+]

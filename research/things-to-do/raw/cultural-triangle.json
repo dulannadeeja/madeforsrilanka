@@ -1,0 +1,902 @@
+[
+ {
+  "existing_id": "sigiriya",
+  "drive_from_stop": "5-10 min",
+  "min_age": null,
+  "closed_or_off": null,
+  "ethics_flag": null,
+  "ticket": {
+   "amount": 35,
+   "currency": "USD",
+   "per": "foreign adult (non-SAARC)",
+   "child": 20,
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "notes": "Child price (6-12) is from mysltravel.com page. Official CCF page returned error 503; CCF table dated 11 Mar 2025 also shows USD 35 (seen only in a search summary). Paid in LKR at gate rate."
+  },
+  "tour": {
+   "low": 40,
+   "high": 140,
+   "typical": 140,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "Range mixes a 6 h tuk-tuk sunrise tour with Pidurangala (about 40, entry extra), a private Sigiriya + Dambulla day (140, entry extra) and Hike Lanka sunrise tour (140 each for 2, ticket included). Typical = the most repeated figure.",
+   "sources": [
+    "https://www.travelersuniverse.com/sunrise-or-sunset-tour-pidurangala-rock-and-sigiriya-rock/",
+    "https://www.travelersuniverse.com/sigiriya-rock-and-dambulla-temples-day-trip/",
+    "https://hikelanka.com/sigiriya-pidurangala-sunrise/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "best_months": null,
+  "months_source": null,
+  "notes": "Drive time is a rough guess for hotels in Sigiriya village (not from a source). Best months not checked: open all year. Hikelanka says go early because the rock is hot by late morning.",
+  "kids_ok": true,
+  "id": "sigiriya",
+  "name_feel": "Climb the palace on a rock",
+  "name_plain": "Sigiriya Lion Rock fortress climb",
+  "place": "Sigiriya Rock Fortress",
+  "region": "cultural-triangle",
+  "nearest_stop": "sigiriya",
+  "tags": [
+   "hist",
+   "adv"
+  ],
+  "tile": "hist",
+  "what": "You climb about 1,200 steps to the top of a 5th century palace on a rock. You pass the mirror wall, old paintings and the lion paws.",
+  "duration_hours": 2.5,
+  "best_time_of_day": "early morning",
+  "effort": "Moderate",
+  "why_attracts": "The most famous sight in Sri Lanka, with views from the top.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Sigiriya+rock&ns6=1",
+   "https://commons.wikimedia.org/wiki/Category:Sigiriya"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "existing_id": null,
+  "drive_from_stop": "5-10 min",
+  "min_age": null,
+  "closed_or_off": null,
+  "ethics_flag": null,
+  "ticket": {
+   "amount": 1000,
+   "currency": "LKR",
+   "per": "foreign adult",
+   "child": 500,
+   "source": "https://mysltravel.com/?p=14740",
+   "seen": "2026-12-05",
+   "notes": "Child price from same page (2025-2026 list). Small donation also asked at the temple (hikelanka.com)."
+  },
+  "tour": {
+   "low": 25,
+   "high": 140,
+   "typical": 40,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "Asia by Locals: 3 h tuk-tuk + local guide, entry extra (25). Travelers Universe: about 6 h tuk-tuk tour with Sigiriya (40). Hike Lanka: both rocks with licensed guide and Sigiriya ticket (140 each for 2).",
+   "sources": [
+    "https://www.asiabylocals.com/de/sri-lanka/sigiriya/pidurangala-rock-guided-sunrise-tour",
+    "https://www.travelersuniverse.com/sunrise-or-sunset-tour-pidurangala-rock-and-sigiriya-rock/",
+    "https://hikelanka.com/sigiriya-pidurangala-sunrise/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "best_months": null,
+  "months_source": null,
+  "notes": "Hikelanka: Moderate, 1.5-2.5 h, rock slabs are hot by late morning. Asia by Locals listing is an individual, not a registered company (its own words). Drive time is a guess.",
+  "kids_ok": true,
+  "id": "pidurangala",
+  "name_feel": "Watch sunrise facing the palace rock",
+  "name_plain": "Pidurangala Rock sunrise hike",
+  "place": "Pidurangala Rock",
+  "region": "cultural-triangle",
+  "nearest_stop": "sigiriya",
+  "tags": [
+   "adv",
+   "hist"
+  ],
+  "tile": "adv",
+  "what": "You walk up a rock next to Sigiriya on forest stairs and then bare rock. At the top you see Sigiriya rock and the sun rise.",
+  "duration_hours": 2,
+  "best_time_of_day": "sunrise",
+  "effort": "Moderate",
+  "why_attracts": "A cheaper climb with the classic photo of Sigiriya rock.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Pidurangala&ns6=1",
+   "https://commons.wikimedia.org/wiki/Category:Pidurangala"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "existing_id": "dambulla",
+  "drive_from_stop": "30 min",
+  "min_age": null,
+  "closed_or_off": null,
+  "ethics_flag": null,
+  "ticket": {
+   "amount": 3000,
+   "currency": "LKR",
+   "per": "foreign adult",
+   "child": 0,
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "notes": "Child under 12 free per mysltravel.com. Shoes off, shoulders and knees covered (not from a source here)."
+  },
+  "tour": {
+   "low": 22,
+   "high": 65,
+   "typical": 22,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "Dambulla tuk-tuk tour 2 h with cave ticket (22). Cave temple + village day with bullock cart, catamaran, lunch, cave ticket (65).",
+   "sources": [
+    "https://travel-buddies.com/dambulla-tuktuk-cave-temple-tour-2hr-budget-tour/",
+    "https://theabroadguide.com/dambulla-cave-temple-and-village-all-inclusive-tour/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "best_months": null,
+  "months_source": null,
+  "notes": "Only 2 tour listings opened. Drive time is a rough guess (Dambulla to Sigiriya). Other web pages show older ticket prices (for example USD 11).",
+  "kids_ok": true,
+  "id": "dambulla",
+  "name_feel": "Dambulla cave temple",
+  "name_plain": "Dambulla Royal Cave Temple",
+  "place": "Dambulla",
+  "region": "cultural-triangle",
+  "nearest_stop": "sigiriya",
+  "tags": [
+   "hist"
+  ],
+  "tile": "hist",
+  "what": "You climb steps to five caves with over 150 Buddha statues and painted ceilings. It is a UNESCO site and a working temple.",
+  "duration_hours": 2,
+  "best_time_of_day": "morning",
+  "effort": "Easy",
+  "why_attracts": "Sacred painted caves, easy to join with Sigiriya.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Dambulla+cave+temple&ns6=1",
+   "https://commons.wikimedia.org/wiki/Category:Dambulla_cave_temple"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "existing_id": "polonnaruwa",
+  "drive_from_stop": "in town",
+  "min_age": null,
+  "closed_or_off": null,
+  "ethics_flag": null,
+  "ticket": {
+   "amount": 30,
+   "currency": "USD",
+   "per": "foreign adult",
+   "child": 15,
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "notes": "Child price from mysltravel.com. Seen on tuktukrental.com, verified date 30 Mar 2026 on that page. Paid in LKR."
+  },
+  "tour": {
+   "low": 85,
+   "high": 95,
+   "typical": 85,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "4 h guided cycling tour with tuk-tuk pickup, bike, site ticket, taxes and water. The $ sign is not named as USD on the listings.",
+   "sources": [
+    "https://www.travelersuniverse.com/polonnaruwa-all-inclusive-ancient-city-guided-cycling-tour/",
+    "https://travel-buddies.com/from-polonnaruwa-ancient-city-of-polonnaruwa-by-bike/",
+    "https://powertraveller.com/best-bike-tours-in-polonnaruwa-district/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "best_months": null,
+  "months_source": null,
+  "notes": "The tour price includes the site ticket, so do not add the ticket on top. Currency shown only as $ on the listings, so USD is an assumption.",
+  "kids_ok": true,
+  "id": "polonnaruwa",
+  "name_feel": "Old city ruins by bike",
+  "name_plain": "Polonnaruwa ancient city cycling tour",
+  "place": "Polonnaruwa",
+  "region": "cultural-triangle",
+  "nearest_stop": "polonnaruwa",
+  "tags": [
+   "hist",
+   "adv"
+  ],
+  "tile": "hist",
+  "what": "You ride a bike between 12th century palaces, a big sitting Buddha and the Gal Vihara stone statues. The paths are flat and shaded.",
+  "duration_hours": 4,
+  "best_time_of_day": "early morning",
+  "effort": "Easy",
+  "why_attracts": "Easy, flat and calm. Better than a hot walk.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Polonnaruwa+Gal+Vihara&ns6=1",
+   "https://commons.wikimedia.org/wiki/Category:Polonnaruwa"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "existing_id": "minneriya",
+  "drive_from_stop": "45 min",
+  "min_age": null,
+  "closed_or_off": null,
+  "ethics_flag": null,
+  "ticket": {
+   "amount": 25,
+   "currency": "USD",
+   "per": "foreign adult (base)",
+   "child": 15,
+   "source": "https://kinglakesidejeepsafarihabarana.com/safari-in-sri-lanka-guide/",
+   "seen": "2026-12-05",
+   "notes": "King Lakeside page: USD 25 base plus USD 10 service fee plus VAT. tuktukrental.com also shows USD 25 entry; mysltravel.com shows USD 40. Jeep and tracker are extra."
+  },
+  "tour": {
+   "low": 25,
+   "high": 55,
+   "typical": 25,
+   "currency": "EUR",
+   "per": "adult in shared jeep",
+   "what_it_includes": "Pigeon Island Tours: shared jeep 3 h morning or evening (25), full day (55). Park ticket extra. Private jeep from EUR 60 per whole vehicle (up to 6). A private listing on Otsy is from USD 35 per person with ticket.",
+   "sources": [
+    "https://pigeonislandtours.com/hurulu-eco-park-safari/",
+    "https://otsy.com/share/venue/private-jeep-safari-at-minneriya-kaudulla-hurulu-eco-park/8859166",
+    "https://www.srilanka-spirit.com/guides/minneriya-vs-kaudulla-vs-hurulu-decision/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": {
+   "signal": "Booking.com reviews, one private safari listing (9.4 of 10)",
+   "value": 71,
+   "source": "https://www.booking.com/attractions/lk/prtawbf9qnwx-minneriya-national-park-elephant-jeep-safari-private.html"
+  },
+  "best_months": [
+   7,
+   8
+  ],
+  "months_source": "https://www.srilanka-spirit.com/guides/minneriya-vs-kaudulla-vs-hurulu-decision/",
+  "notes": "Best months disagree: srilanka-spirit says Aug-Sep peak; King Lakeside says Jul-Oct; Pigeon Island says Jun-Sep. Elephants move between Minneriya, Kaudulla and Hurulu with the water, so ask the guide which park is best that week. Spirit page says jeep is LKR 6,000-10,000 per jeep for 3 h. Drive time is a rough guess.",
+  "kids_ok": true,
+  "id": "minneriya",
+  "name_feel": "Watch a hundred elephants gather",
+  "name_plain": "Minneriya National Park elephant jeep safari",
+  "place": "Minneriya National Park",
+  "region": "cultural-triangle",
+  "nearest_stop": "sigiriya",
+  "tags": [
+   "wild"
+  ],
+  "tile": "wild",
+  "what": "You ride in a jeep around a big lake. In the dry months, many wild elephants come to the shore to eat and drink.",
+  "duration_hours": 3,
+  "best_time_of_day": "afternoon",
+  "effort": "Easy",
+  "why_attracts": "One of the best wild elephant shows in Asia.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Minneriya+elephants&ns6=1",
+   "https://commons.wikimedia.org/wiki/Category:Minneriya_National_Park"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "existing_id": null,
+  "drive_from_stop": "50 min",
+  "min_age": null,
+  "closed_or_off": null,
+  "ethics_flag": null,
+  "ticket": {
+   "amount": 25,
+   "currency": "USD",
+   "per": "foreign adult (base)",
+   "child": 15,
+   "source": "https://kinglakesidejeepsafarihabarana.com/safari-in-sri-lanka-guide/",
+   "seen": "2026-12-05",
+   "notes": "Plus USD 10 service fee and VAT (King Lakeside). tuktukrental.com: USD 25. mysltravel.com: USD 40-50."
+  },
+  "tour": {
+   "low": 6000,
+   "high": 10000,
+   "typical": null,
+   "currency": "LKR",
+   "per": "jeep (3 h, shared by up to 4-6)",
+   "what_it_includes": "Jeep only, park ticket extra.",
+   "sources": [
+    "https://www.srilanka-spirit.com/guides/minneriya-vs-kaudulla-vs-hurulu-decision/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "best_months": [
+   9,
+   10,
+   11
+  ],
+  "months_source": "https://www.srilanka-spirit.com/guides/minneriya-vs-kaudulla-vs-hurulu-decision/",
+  "notes": "Only one tour source opened, so confidence low on tour price. Pigeon Island Tours says Kaudulla is best Oct-Jan; King Lakeside says Aug-Dec. Drive time is a guess.",
+  "kids_ok": true,
+  "id": "kaudulla",
+  "name_feel": "Find elephants at a wild lake",
+  "name_plain": "Kaudulla National Park elephant safari",
+  "place": "Kaudulla National Park",
+  "region": "cultural-triangle",
+  "nearest_stop": "sigiriya",
+  "tags": [
+   "wild"
+  ],
+  "tile": "wild",
+  "what": "A jeep safari around a lake where elephants gather when Minneriya is dry. You often see herds, birds and sometimes sambar deer.",
+  "duration_hours": 3,
+  "best_time_of_day": "afternoon",
+  "effort": "Easy",
+  "why_attracts": "Elephants with fewer jeeps in the quieter months.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Kaudulla+National+Park&ns6=1",
+   "https://commons.wikimedia.org/wiki/Category:Kaudulla_National_Park"
+  ],
+  "confidence": "low"
+ },
+ {
+  "existing_id": null,
+  "drive_from_stop": "30 min",
+  "min_age": null,
+  "closed_or_off": null,
+  "ethics_flag": null,
+  "ticket": {
+   "amount": 8,
+   "currency": "USD",
+   "per": "foreign adult",
+   "child": 4,
+   "source": "https://kinglakesidejeepsafarihabarana.com/safari-in-sri-lanka-guide/",
+   "seen": "2026-12-05",
+   "notes": "King Lakeside page. Pigeon Island Tours says about EUR 30 per adult including service charge and VAT, so sources disagree. Not on tuktukrental.com list."
+  },
+  "tour": {
+   "low": 25,
+   "high": 48,
+   "typical": 25,
+   "currency": "EUR",
+   "per": "adult in shared jeep",
+   "what_it_includes": "Shared jeep 3 h (25); Hurulu morning + Minneriya afternoon combo 8 h (48). Park ticket extra. Private jeep from EUR 60 per vehicle.",
+   "sources": [
+    "https://pigeonislandtours.com/hurulu-eco-park-safari/",
+    "https://www.srilanka-spirit.com/guides/minneriya-vs-kaudulla-vs-hurulu-decision/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "best_months": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "months_source": "https://pigeonislandtours.com/hurulu-eco-park-safari/",
+  "notes": "Pigeon Island Tours: best Feb-Jun, open all year. Spirit page: year-round, 70-80% sighting rate. Ticket price conflict is large (USD 8 vs about EUR 30) so confirm on the day.",
+  "kids_ok": true,
+  "id": "hurulu",
+  "name_feel": "See wild elephants, fewer jeeps",
+  "name_plain": "Hurulu Eco Park jeep safari",
+  "place": "Hurulu Eco Park",
+  "region": "cultural-triangle",
+  "nearest_stop": "sigiriya",
+  "tags": [
+   "wild"
+  ],
+  "tile": "wild",
+  "what": "A jeep safari in a forest and grass park near Habarana. It has elephants, birds and other animals, and is often quiet.",
+  "duration_hours": 3,
+  "best_time_of_day": "early morning",
+  "effort": "Easy",
+  "why_attracts": "Wild elephants without a crowd of jeeps.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Hurulu+Eco+Park&ns6=1",
+   "https://commons.wikimedia.org/wiki/Category:Hurulu_Eco_Park"
+  ],
+  "confidence": "low"
+ },
+ {
+  "existing_id": null,
+  "drive_from_stop": "in town",
+  "min_age": null,
+  "closed_or_off": null,
+  "ethics_flag": null,
+  "ticket": {
+   "amount": 30,
+   "currency": "USD",
+   "per": "foreign adult",
+   "child": 15,
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "notes": "Child price from mysltravel.com. Some blogs show USD 25."
+  },
+  "tour": {
+   "low": 25,
+   "high": 55,
+   "typical": null,
+   "currency": "USD",
+   "per": "adult (one price is per tuk-tuk)",
+   "what_it_includes": "Goal Mawil Pattu: 5 h tuk-tuk, USD 25 per tuk-tuk for up to 3, ticket and guide extra. Pelago: 4 h tuk-tuk Mihintale visit incl. ticket (52). Peek: 7 h private car Aukana + Anuradhapura, tickets extra (55).",
+   "sources": [
+    "https://www.goalmawilpattusafari.com/anuradhapura-tours/anuradhapura-ancient-city-tour",
+    "https://www.pelago.com/en-US/activity/poiyslw4g-all-inclusive--tuktuk-expedition-to-visit-mihintale-anuradhapura/",
+    "https://www.peek.com/avukana-north-central-province-sri-lanka/r034nzz/aukana-anuradhapura-sri-lankas-heritage/a0nybbe"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "best_months": null,
+  "months_source": null,
+  "notes": "Typical price not set because the three listings are different products. Cultural Triangle round ticket exists (CCF) but its price was not found. Bicycle hire USD 7-10 per day (search summary, not opened).",
+  "kids_ok": true,
+  "id": "anuradhapura",
+  "name_feel": "Wander a sacred ancient city",
+  "name_plain": "Anuradhapura sacred city tour",
+  "place": "Anuradhapura Sacred City",
+  "region": "cultural-triangle",
+  "nearest_stop": "anuradhapura",
+  "tags": [
+   "hist"
+  ],
+  "tile": "hist",
+  "what": "You visit giant white domes, the Sri Maha Bodhi tree and old pools in a 2,000 year old capital. You can go by bike or tuk-tuk.",
+  "duration_hours": 5,
+  "best_time_of_day": "early morning",
+  "effort": "Easy",
+  "why_attracts": "Holy city, quieter than Sigiriya, good for bike riding.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Anuradhapura+Ruwanwelisaya&ns6=1",
+   "https://commons.wikimedia.org/wiki/Category:Anuradhapura"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "existing_id": null,
+  "drive_from_stop": "20 min",
+  "min_age": null,
+  "closed_or_off": null,
+  "ethics_flag": null,
+  "ticket": {
+   "amount": 1000,
+   "currency": "LKR",
+   "per": "foreign adult",
+   "child": 1000,
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "notes": "Child price from mysltravel.com list. Other blogs show LKR 500 to 2,000."
+  },
+  "tour": {
+   "low": 52.05,
+   "high": 52.05,
+   "typical": 52.05,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "4 h tuk-tuk from Anuradhapura hotel, entrance, guide, refreshments, taxes. Only one listing opened.",
+   "sources": [
+    "https://www.pelago.com/en-US/activity/poiyslw4g-all-inclusive--tuktuk-expedition-to-visit-mihintale-anuradhapura/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "best_months": null,
+  "months_source": null,
+  "notes": "Poson Poya day (June) is very crowded (search summary only). Opening hours disagree between sources. Steps count and drive time are not from opened sources.",
+  "kids_ok": true,
+  "id": "mihintale",
+  "name_feel": "Climb steps to where Buddhism began",
+  "name_plain": "Mihintale sacred mountain sunrise or sunset",
+  "place": "Mihintale",
+  "region": "cultural-triangle",
+  "nearest_stop": "anuradhapura",
+  "tags": [
+   "hist",
+   "calm"
+  ],
+  "tile": "hist",
+  "what": "You climb about 1,800 white steps to temples and a big white dome on a hill. You see the plains and Anuradhapura at sunrise or sunset.",
+  "duration_hours": 4,
+  "best_time_of_day": "sunrise or sunset",
+  "effort": "Moderate",
+  "why_attracts": "A peaceful climb with views, a place sacred to Sri Lankan Buddhists.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Mihintale&ns6=1",
+   "https://commons.wikimedia.org/wiki/Category:Mihintale"
+  ],
+  "confidence": "low"
+ },
+ {
+  "existing_id": null,
+  "drive_from_stop": "about 21 km from Habarana",
+  "min_age": null,
+  "closed_or_off": null,
+  "ethics_flag": null,
+  "ticket": {
+   "amount": 6,
+   "currency": "USD",
+   "per": "foreign adult",
+   "child": null,
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "notes": "Conflict: sigiriyajungles.com says about LKR 3,600; mysltravel.com says LKR 200. Confirm at gate."
+  },
+  "tour": null,
+  "popularity": null,
+  "best_months": null,
+  "months_source": null,
+  "notes": "No tour price found: tour null. Hike about 3 km round trip, 2-3 h (sigiriyajungles.com, opened). Distance from Habarana from a search summary. Ticket sources disagree a lot.",
+  "kids_ok": true,
+  "id": "ritigala",
+  "name_feel": "Hike through a hidden forest monastery",
+  "name_plain": "Ritigala forest monastery walk",
+  "place": "Ritigala Strict Nature Reserve",
+  "region": "cultural-triangle",
+  "nearest_stop": "sigiriya",
+  "tags": [
+   "hist",
+   "adv",
+   "calm"
+  ],
+  "tile": "adv",
+  "what": "You walk on old stone paths through thick forest to ruins of a 1,000 year old monastery. There are birds, monkeys and few tourists.",
+  "duration_hours": 2.5,
+  "best_time_of_day": "morning",
+  "effort": "Moderate",
+  "why_attracts": "Quiet, wild and free of crowds.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Ritigala&ns6=1",
+   "https://commons.wikimedia.org/wiki/Category:Ritigala"
+  ],
+  "confidence": "low"
+ },
+ {
+  "existing_id": null,
+  "drive_from_stop": null,
+  "min_age": null,
+  "closed_or_off": null,
+  "ethics_flag": null,
+  "ticket": {
+   "amount": 1000,
+   "currency": "LKR",
+   "per": "foreign adult",
+   "child": null,
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "notes": "mysltravel.com also LKR 1,000. Travellers report 750 to 1,500."
+  },
+  "tour": {
+   "low": 55,
+   "high": 150,
+   "typical": null,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "Peek: 7 h private car Aukana + Anuradhapura, tickets extra (55). Tourslanka: private tour from 150, inclusions not stated.",
+   "sources": [
+    "https://www.peek.com/avukana-north-central-province-sri-lanka/r034nzz/aukana-anuradhapura-sri-lankas-heritage/a0nybbe",
+    "https://www.tourslanka.com/excursions/avukana-buddha-statue-srilanka/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "best_months": null,
+  "months_source": null,
+  "notes": "Drive time and duration not from sources (1 h is a guess). Tourslanka page says best at dawn.",
+  "kids_ok": true,
+  "id": "aukana",
+  "name_feel": "See a giant Buddha carved in stone",
+  "name_plain": "Aukana Buddha statue",
+  "place": "Aukana (Avukana)",
+  "region": "cultural-triangle",
+  "nearest_stop": "anuradhapura",
+  "tags": [
+   "hist",
+   "calm"
+  ],
+  "tile": "hist",
+  "what": "A 12 m tall standing Buddha carved from one rock, next to a big old tank. Best at first light.",
+  "duration_hours": 1,
+  "best_time_of_day": "early morning",
+  "effort": "Easy",
+  "why_attracts": "A quiet, striking statue off the main route.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Avukana+Buddha&ns6=1",
+   "https://commons.wikimedia.org/wiki/Category:Avukana_Buddha_Statue"
+  ],
+  "confidence": "low"
+ },
+ {
+  "existing_id": null,
+  "drive_from_stop": "pickup from hotel",
+  "min_age": null,
+  "closed_or_off": "No flights about May-Oct (monsoon). Cancelled on bad weather.",
+  "ethics_flag": null,
+  "ticket": null,
+  "tour": {
+   "low": 165,
+   "high": 330,
+   "typical": 250,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "About 3 h with hotel pickup, 30-60 min flight, drink. Water Garden: child USD 270. TLC: min 2 people, 20% off under 12.",
+   "sources": [
+    "https://tlc.lk/activity/hot-air-ballooning-over-sigiriya/",
+    "https://www.myceylonadventures.com/en/tours/hot-air-ballooning-in-sigiriya-sri-lanka",
+    "https://www.watergardensigiriya.com/experience/the-origins-of-sri-lankan-history/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "best_months": [
+   10,
+   11,
+   0,
+   1,
+   2,
+   3
+  ],
+  "months_source": "https://www.myceylonadventures.com/en/tours/hot-air-ballooning-in-sigiriya-sri-lanka",
+  "notes": "Some resellers show USD 250-410 (search summaries, not opened). Min age not found.",
+  "kids_ok": true,
+  "id": "balloon",
+  "name_feel": "Float over the jungle at sunrise",
+  "name_plain": "Sigiriya hot air balloon ride",
+  "place": "Sigiriya and Habarana",
+  "region": "cultural-triangle",
+  "nearest_stop": "sigiriya",
+  "tags": [
+   "adv",
+   "rom"
+  ],
+  "tile": "adv",
+  "what": "You fly in a balloon over forest, tanks and Sigiriya rock as the sun comes up. A drink follows the landing.",
+  "duration_hours": 3,
+  "best_time_of_day": "sunrise",
+  "effort": "Easy",
+  "why_attracts": "A once-in-a-life view and a romantic treat.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=hot+air+balloon+Sigiriya&ns6=1",
+   "https://commons.wikimedia.org/w/index.php?search=balloon+Sri+Lanka&ns6=1"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "existing_id": null,
+  "drive_from_stop": "15-30 min",
+  "min_age": null,
+  "closed_or_off": null,
+  "ethics_flag": "Bullock cart rides use working animals; owner can decide.",
+  "ticket": null,
+  "tour": {
+   "low": 16,
+   "high": 30,
+   "typical": 30,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "2.5-3 h: bullock cart, catamaran or canoe, cooking, lunch (some listings). Travel Power: also tuk-tuk, fortress stop and 2 h cooking class (30). CCT: from 16 (lunch not stated).",
+   "sources": [
+    "https://www.cctsrilanka.com/product/bullock-cart-tour-sri-lanka/",
+    "https://powertraveller.com/all-inclusive-sigiriya-village-tour-with-traditional-lunch/",
+    "https://sigiriyavillagetour.com/product/sigiriya-village-tour-lunch/"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "best_months": null,
+  "months_source": null,
+  "notes": "sigiriyavillagetour.com shows USD 30-315 (pickup extra, per-person not confirmed). Pelago/Travelocity listings of about USD 50 were only in search summaries. Drive time is a guess. Bullock cart use: no welfare check done.",
+  "kids_ok": true,
+  "id": "village",
+  "name_feel": "Ride a bullock cart to a village lunch",
+  "name_plain": "Sigiriya/Habarana village tour with catamaran and lunch",
+  "place": "Hiriwadunna village",
+  "region": "cultural-triangle",
+  "nearest_stop": "sigiriya",
+  "tags": [
+   "loc",
+   "calm"
+  ],
+  "tile": "loc",
+  "what": "You ride a bullock cart, then a wooden catamaran on a village tank. You see a cooking demonstration and eat a home-style lunch.",
+  "duration_hours": 2.5,
+  "best_time_of_day": "morning",
+  "effort": "Easy",
+  "why_attracts": "Local life, food and a gentle morning.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Hiriwadunna+village&ns6=1",
+   "https://commons.wikimedia.org/w/index.php?search=bullock+cart+Sri+Lanka&ns6=1"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "existing_id": null,
+  "drive_from_stop": "in town",
+  "min_age": null,
+  "closed_or_off": null,
+  "ethics_flag": null,
+  "ticket": null,
+  "tour": {
+   "low": 38,
+   "high": 49,
+   "typical": null,
+   "currency": "USD",
+   "per": "adult",
+   "what_it_includes": "Isiwara: 80 min oil massage with steam USD 38. Travelers Universe: 1 h with tuk-tuk pickup USD 49. Sigiriya Jungles: 1 h LKR 4,500 (about the same range, not converted).",
+   "sources": [
+    "https://isiwaraayurveda.com/sigiriya/",
+    "https://www.travelersuniverse.com/habarana-sigiriya-ayurvedic-full-body-massage/",
+    "https://www.sigiriyajungles.com/sigiriya-jungles-ayurveda-spa.html"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "best_months": null,
+  "months_source": null,
+  "notes": "Isiwara page shows a sale price with timer, copyright 2025. Reviews on search results warn about driver-led spas that overcharge: book by listed price. kids_ok false is a guess (not from a source).",
+  "kids_ok": false,
+  "id": "ayurveda",
+  "name_feel": "Melt into an ayurveda massage",
+  "name_plain": "Ayurveda massage and herbal steam, Sigiriya",
+  "place": "Sigiriya and Habarana spas",
+  "region": "cultural-triangle",
+  "nearest_stop": "sigiriya",
+  "tags": [
+   "calm",
+   "rom"
+  ],
+  "tile": "tea",
+  "what": "A trained therapist gives a full body massage with herbal oil. Some places add a herbal steam bath and a herbal drink.",
+  "duration_hours": 1.3,
+  "best_time_of_day": "afternoon",
+  "effort": "Easy",
+  "why_attracts": "A rest after climbing and hot days.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=ayurveda+massage+Sri+Lanka&ns6=1"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "existing_id": null,
+  "drive_from_stop": null,
+  "min_age": null,
+  "closed_or_off": null,
+  "ethics_flag": null,
+  "ticket": {
+   "amount": 25,
+   "currency": "USD",
+   "per": "foreign adult",
+   "child": null,
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "notes": "tuktukrental.com. Vehicle permit, service charge, VAT extra. Other sites show USD 12 to 65."
+  },
+  "tour": {
+   "low": 25,
+   "high": 60,
+   "typical": 26,
+   "currency": "USD",
+   "per": "adult (private jeep 3 h, ticket extra)",
+   "what_it_includes": "Travelers Universe: 3 h jeep, up to 6, from USD 25-26 per person. Safari Booking Yala page: jeep USD 25-60 half-day (a Yala-based seller).",
+   "sources": [
+    "https://www.travelersuniverse.com/wasgamuwa-national-park-safari-private-jeep/",
+    "https://www.safaribookingyala.com/safari-guides/wasgamuwa-safari-jeep-booking"
+   ],
+   "seen": "2026-12-05"
+  },
+  "popularity": null,
+  "best_months": [
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "months_source": "https://www.safaribookingyala.com/safari-guides/wasgamuwa-safari-jeep-booking",
+  "notes": "Best months (May-Sep dry season) come from a page that copies Yala texts, so low trust. Drive from Polonnaruwa or Sigiriya not found.",
+  "kids_ok": true,
+  "id": "wasgamuwa",
+  "name_feel": "Track elephants in a quiet park",
+  "name_plain": "Wasgamuwa National Park jeep safari",
+  "place": "Wasgamuwa National Park",
+  "region": "cultural-triangle",
+  "nearest_stop": "polonnaruwa",
+  "tags": [
+   "wild"
+  ],
+  "tile": "wild",
+  "what": "A jeep safari in a big forest park with elephants, birds and sometimes sloth bear. Few other vehicles.",
+  "duration_hours": 3,
+  "best_time_of_day": "early morning",
+  "effort": "Easy",
+  "why_attracts": "Wild and quiet, away from the crowds.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Wasgamuwa+National+Park&ns6=1",
+   "https://commons.wikimedia.org/wiki/Category:Wasgamuwa_National_Park"
+  ],
+  "confidence": "low"
+ },
+ {
+  "existing_id": null,
+  "drive_from_stop": "about 20 km NW of Dambulla",
+  "min_age": null,
+  "closed_or_off": null,
+  "ethics_flag": null,
+  "ticket": {
+   "amount": 6,
+   "currency": "USD",
+   "per": "foreign adult",
+   "child": null,
+   "source": "https://tuktukrental.com/sri-lanka-entrance-fees/",
+   "seen": "2026-12-05",
+   "notes": "tuktukrental.com. A visitor in another source paid LKR 500."
+  },
+  "tour": null,
+  "popularity": null,
+  "best_months": null,
+  "months_source": null,
+  "notes": "No tour price found. Hike and distance details are from a search summary only (closes 5 pm).",
+  "kids_ok": true,
+  "id": "namal-uyana",
+  "name_feel": "Climb a mountain of pink quartz",
+  "name_plain": "Jathika Namal Uyana rose quartz mountain",
+  "place": "Namal Uyana, near Dambulla",
+  "region": "cultural-triangle",
+  "nearest_stop": "sigiriya",
+  "tags": [
+   "adv",
+   "calm"
+  ],
+  "tile": "adv",
+  "what": "A forest walk to the base of a rose quartz rock. You can climb to the top for views.",
+  "duration_hours": null,
+  "best_time_of_day": "early morning or late afternoon",
+  "effort": "Moderate",
+  "why_attracts": "An unusual, quiet walk close to Dambulla.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=Namal+Uyana&ns6=1"
+  ],
+  "confidence": "low"
+ },
+ {
+  "existing_id": null,
+  "drive_from_stop": "15 min",
+  "min_age": null,
+  "closed_or_off": "Water low Aug-Nov, rainy season Dec-Feb (Palmyra page).",
+  "ethics_flag": "Welfare groups say taming uses cruelty (beating, tied legs, calf separation). Owner decides. Ayu in the Wild source: https://www.ayuinthewild.com/blog/what-to-do-in-sri-lanka/please-say-no-to-elephant-back-safari-rides-in-sri-lanka",
+  "ticket": null,
+  "tour": null,
+  "popularity": null,
+  "best_months": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "months_source": "https://www.palmyranatureresort.com/elephant-riding-sri-lanka/",
+  "notes": "No price found: tour null. Recommend wild elephant safari instead (Minneriya, Kaudulla, Hurulu).",
+  "kids_ok": false,
+  "id": "elephant-ride",
+  "name_feel": "Ride an elephant through a village",
+  "name_plain": "Elephant back safari, Habarana",
+  "place": "Habarana and Sigiriya",
+  "region": "cultural-triangle",
+  "nearest_stop": "sigiriya",
+  "tags": [
+   "wild"
+  ],
+  "tile": "wild",
+  "what": "You ride on an elephant's back for a short walk near a tank. Some places add elephant bathing.",
+  "duration_hours": null,
+  "best_time_of_day": "morning",
+  "effort": "Easy",
+  "why_attracts": "Travellers ask for it, but many now avoid it.",
+  "photo_refs": [
+   "https://commons.wikimedia.org/w/index.php?search=elephant+ride+Sri+Lanka&ns6=1"
+  ],
+  "confidence": "low"
+ }
+]
