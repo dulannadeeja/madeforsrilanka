@@ -39,7 +39,7 @@ export function ThingsBrowser({ things, children }: { things: Thing[]; children?
   const picks = [...things].sort((a, b) => Number(b.isDayTrip) - Number(a.isDayTrip)).slice(0, 3);
   return (
     <>
-      <ThingRow title={<><span className="grid size-[30px] place-items-center rounded-full bg-lime sm:size-10"><Image src="/img/kotiya-head.svg" alt="" width={32} height={32} className="size-6 sm:size-8" /></span>{t("picks")}</>} list={picks} pick />
+      <ThingRow title={<><span className="grid size-[30px] place-items-center rounded-full bg-lime sm:size-10"><Image src="/img/kotiya-head.svg" alt="" width={32} height={32} className="size-6 sm:size-8" /></span>{t("picks")}</>} list={picks} pick eager={2} />
       {children}
       <ThingRow title={t("wild")} list={things.filter((x) => x.feelings.includes("wild"))} onAll={() => seeAll({ feel: "wild" })} />
       <ThingRow title={t("withKids")} list={things.filter((x) => x.kids && x.effort !== "Hard")} onAll={() => seeAll({ kids: true })} />

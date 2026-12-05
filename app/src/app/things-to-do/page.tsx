@@ -17,6 +17,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** Things to do (website/fresh-short.html #things-to-do; step 5 part 3). */
+/** This map starts once the visitor scrolls it into the top three quarters of the screen, not while it only peeks in at the bottom (Dulan, 2026-12-05). */
+const MAP_ON_SCROLL = "0px 0px -25% 0px";
+
 export default async function Page() {
   const t = await getTranslations("Things");
   const d = await getThings(), X = d.things;
@@ -24,19 +27,20 @@ export default async function Page() {
     <div className="mx-auto max-w-[1280px] px-4 pb-28 pt-6">
       <h1 className="text-[clamp(36px,4.6vw,60px)] font-medium leading-[1] tracking-[-0.03em]">{t("title")}</h1>
       <p className="mt-2 text-lead text-mute">{t("lead")}</p>
-      <div className="mt-[18px] grid gap-3 md:grid-cols-[1fr_1.6fr] md:gap-6">
-        <div>
-          <h2 className="text-[19px] font-medium leading-tight tracking-[-0.015em] sm:text-[22px]">{t("oneMap")}</h2>
-          <p className="mt-1 text-[14.5px] text-mute">{t("mapNote")}</p>
-          <ul className="mt-4 hidden gap-2 tabular-nums md:grid">
-            <li>{t.rich("count", { n: X.length, b: (x) => <b className="text-[26px] font-medium">{x}</b> })}</li>
-            <li>{t.rich("dayTrips", { n: X.filter((x) => x.isDayTrip).length, b: (x) => <b className="text-[26px] font-medium">{x}</b> })}</li>
-            <li>{t.rich("kids", { n: X.filter((x) => x.kids).length, b: (x) => <b className="text-[26px] font-medium">{x}</b> })}</li>
-          </ul>
-        </div>
-        <PinMap pins={pinsOf(X)} ariaLabel={t("mapAll")} className="h-[340px] overflow-hidden rounded-[20px] bg-[#EEF1E6] shadow-[0_0_0_1px_var(--color-line)] sm:h-[min(52vh,460px)] sm:rounded-[24px]" />
-      </div>
       <ThingsBrowser things={X}>
+        {/* Under "Kotiya's picks", so the first cards show first and the map loads when scrolled near (Dulan, 2026-12-05) */}
+        <section className="mt-6 grid gap-3 sm:mt-[30px] md:grid-cols-[1fr_1.6fr] md:gap-6">
+          <div>
+            <h2 className="text-[19px] font-medium leading-tight tracking-[-0.015em] sm:text-[22px]">{t("oneMap")}</h2>
+            <p className="mt-1 text-[14.5px] text-mute">{t("mapNote")}</p>
+            <ul className="mt-4 hidden gap-2 tabular-nums md:grid">
+              <li>{t.rich("count", { n: X.length, b: (x) => <b className="text-[26px] font-medium">{x}</b> })}</li>
+              <li>{t.rich("dayTrips", { n: X.filter((x) => x.isDayTrip).length, b: (x) => <b className="text-[26px] font-medium">{x}</b> })}</li>
+              <li>{t.rich("kids", { n: X.filter((x) => x.kids).length, b: (x) => <b className="text-[26px] font-medium">{x}</b> })}</li>
+            </ul>
+          </div>
+          <PinMap pins={pinsOf(X)} near={MAP_ON_SCROLL} ariaLabel={t("mapAll")} className="h-[340px] overflow-hidden rounded-[20px] bg-[#EEF1E6] shadow-[0_0_0_1px_var(--color-line)] sm:h-[min(52vh,460px)] sm:rounded-[24px]" />
+        </section>
         {d.areas.length > 0 && <section className="mt-6 sm:mt-[30px]">
           <h2 className="text-[19px] font-medium leading-tight tracking-[-0.015em] sm:text-[22px]">{t("byArea")}</h2>
           <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3.5">{d.areas.map((a) => (

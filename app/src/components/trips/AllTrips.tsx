@@ -42,7 +42,7 @@ export function AllTrips({ trips, groups, seasonTypes, monthNotes }: { trips: Tr
     return [...L].sort((a, b) => sort === "price" ? a.from[level] - b.from[level] : sort === "short" ? a.nights - b.nights : f(a) - f(b) || Number(b.isPick) - Number(a.isPick));
   }, [trips, who, theme, len, sort, level, month, seasonTypes]);
 
-  const card = (t: TripSummary) => <TripCard key={t.slug} trip={t} level={level} month={month} monthFit={fitOf(t)} monthNote={month !== null ? monthNotes[month] : undefined} />;
+  const card = (t: TripSummary, i: number) => <TripCard key={t.slug} trip={t} eager={i === 0} level={level} month={month} monthFit={fitOf(t)} monthNote={month !== null ? monthNotes[month] : undefined} />;
   const grid = "grid gap-4 sm:grid-cols-2 lg:grid-cols-3";
 
   return (

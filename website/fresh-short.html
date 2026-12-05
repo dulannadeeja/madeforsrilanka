@@ -1564,7 +1564,7 @@ html.rtopen,html.rtopen body{overflow:hidden}
 .yw{grid-template-columns:minmax(0,1fr) 120px;padding-block:18px}
 @media(max-width:599px){.yw{grid-template-columns:minmax(0,1fr) 80px}.yk-l{width:30px!important;height:30px!important}}
 /* Things to do: real map */
-.ytop{margin-top:18px;display:grid;gap:12px}
+.ytop{margin-top:18px;display:grid;gap:12px}.yk+.ytop{margin-top:30px}@media(max-width:599px){.yk+.ytop{margin-top:24px}}
 .ytop-h h2{font:500 22px/1.2 var(--f);letter-spacing:-.015em;margin:0}.ytop-h p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
 .ymapbox{position:relative;height:min(52vh,460px);border-radius:24px;overflow:hidden;background:#EEF1E6;box-shadow:0 0 0 1px var(--line)}
 .ymap-el{position:absolute;inset:0}
@@ -2390,8 +2390,8 @@ function kPicks(){const pool=EXP;let score=x=>0;
  return [...pool].sort((a,b)=>score(b)-score(a)).slice(0,3)}
 function thingsUI(){L=xFilt(),F=S.xf,act=[];
  if(F.feel!=="all")act.push(["feel",(EXF.find(c=>c[0]===F.feel)||[])[1]]);if(F.kids)act.push(["kids","Kids OK"]);if(F.easy)act.push(["easy","Easy only"]);if(F.max)act.push(["max","Up to "+usd(F.max)]);if(F.day)act.push(["day","Day trips only"]);
- return `<div class="ytop"><div class="ytop-h"><h2>Everything on one map</h2><p>Tap a pin to see it. Prices are for 1–2 people.</p><ul class="ytop-k"><li><b class="num">${EXP.length}</b> things to do</li><li><b class="num">${EXP.filter(x=>x.day).length}</b> day trips with hotel pickup</li><li><b class="num">${EXP.filter(x=>x.k).length}</b> good with kids</li></ul></div><div class="ymapbox"><div class="ymap-el" id="xmapel"></div></div></div>
- <div class="yk">${xRow(`<span class="yk-l kanim" aria-hidden="true">${leo({head:true,eyes:"happy",mouth:"open",label:""})}</span>Kotiya's picks`,kPicks(),"",1)}</div>
+ return `<div class="yk">${xRow(`<span class="yk-l kanim" aria-hidden="true">${leo({head:true,eyes:"happy",mouth:"open",label:""})}</span>Kotiya's picks`,kPicks(),"",1)}</div>
+ <div class="ytop"><div class="ytop-h"><h2>Everything on one map</h2><p>Tap a pin to see it. Prices are for 1–2 people.</p><ul class="ytop-k"><li><b class="num">${EXP.length}</b> things to do</li><li><b class="num">${EXP.filter(x=>x.day).length}</b> day trips with hotel pickup</li><li><b class="num">${EXP.filter(x=>x.k).length}</b> good with kids</li></ul></div><div class="ymapbox"><div class="ymap-el" id="xmapel"></div></div></div>
   ${areaCards()}<div class="yr"><div class="yr-h"><h2>Places to visit</h2><a class="linkb" href="#places">See all ${Object.keys(PLC).length}</a></div><div class="pl-o">${["sigiriya-rock","tooth","nine-arches","yala","galle-fort","whales"].map(k=>`<a href="#place/${k}"><img src="img/${PLC[k].imgs[0]}.jpg" alt="" loading="lazy" decoding="async"><b>${PLC[k].n}</b><small>${PLC[k].p?PNAME[PLC[k].p]:PLC[k].a}</small></a>`).join("")}</div></div>
  ${xRow("Wildlife",EXP.filter(x=>x.f.includes("wild")),"wild")}
  ${xRow("With kids",EXP.filter(x=>x.k&&x.e!=="Hard"),"kids")}

@@ -12,17 +12,38 @@ type Data = { places: Record<string, [number, number]>; legs: Record<string, { l
 export type RouteMapHandle = { focus: (i: number) => void; fit: () => void };
 type Props = { ids: string[]; label?: (i: number, name: string) => string; onStop?: (i: number) => void; cooperative?: boolean; className?: string; ariaLabel: string };
 
+/**
+ * Waits until a map's box comes near the screen (step 8.2: speed). The map code (about 300 KB) and the map pieces then load;
+ * a page whose map is never scrolled to never downloads them. Calls back at once where the browser can't tell.
+ */
+export function whenNear(el: Element, go: () => void, margin = "600px"): () => void {
+  if (typeof IntersectionObserver === "undefined") { go(); return () => {}; }
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: margin });
+  io.observe(el);
+  return () => io.disconnect();
+}
+
 let ready: Promise<{ data: Data; ml: typeof import("maplibre-gl") }> | null = null;
 export function init() {
   if (ready) return ready;
   ready = (async () => {
-    const [ml, { Protocol, PMTiles }, buf, data] = await Promise.all([
-      import("maplibre-gl"), import("pmtiles"),
-      fetch("/map/lka.wasm").then((r) => r.arrayBuffer()), fetch("/map/routes.json").then((r) => r.json() as Promise<Data>),
+    const [ml, { Protocol, PMTiles, FetchSource }, data] = await Promise.all([
+      import("maplibre-gl"), import("pmtiles"), fetch("/map/routes.json").then((r) => r.json() as Promise<Data>),
     ]);
     ml.setWorkerUrl("/maplibre-gl-worker.mjs"); // copied from node_modules on install (package.json postinstall)
+    // Only the map pieces on screen are downloaded (HTTP range requests; Vercel answers 206), not the whole 7 MB file (step 8.2).
+    // If a server can't send part of a file, the whole file is fetched once instead.
+    const url = `${location.origin}/map/lka.wasm`, part = new FetchSource(url);
+    let whole: Promise<ArrayBuffer> | null = null;
+    const getBytes = async (o: number, l: number, signal?: AbortSignal, etag?: string) => {
+      if (!whole) {
+        try { return await part.getBytes(o, l, signal, etag); }
+        catch (e) { if (signal?.aborted || (e as Error).name === "AbortError") throw e; whole ??= fetch(url).then((r) => r.arrayBuffer()); }
+      }
+      return { data: (await whole).slice(o, o + l) };
+    };
     const protocol = new Protocol();
-    protocol.add(new PMTiles({ getKey: () => "lka", getBytes: async (o: number, l: number) => ({ data: buf.slice(o, o + l) }) }));
+    protocol.add(new PMTiles({ getKey: () => "lka", getBytes }));
     ml.addProtocol("pmtiles", protocol.tile);
     return { data, ml };
   })();
@@ -66,7 +87,7 @@ export const RouteMap = forwardRef<RouteMapHandle, Props>(function RouteMap({ id
 
   useEffect(() => {
     let off = false;
-    (async () => {
+    const draw = async () => {
       const { data: d, ml } = await init();
       if (off || !el.current) return;
       data.current = d;
@@ -86,8 +107,9 @@ export const RouteMap = forwardRef<RouteMapHandle, Props>(function RouteMap({ id
         m.addLayer({ id: "stop-name", type: "symbol", source: "stops", layout: { "text-field": ["get", "name"], "text-font": ["noto-sans-medium"], "text-size": 14, "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 1.25, "text-justify": "auto" }, paint: { "text-color": "#14140F", "text-halo-color": "#FFFFFF", "text-halo-width": 2 } });
         if (onStop) m.on("click", "stop", (e) => onStop(Number(e.features?.[0]?.properties?.n) - 1));
       });
-    })().catch(() => { if (el.current) el.current.textContent = ids.join(" · "); });
-    return () => { off = true; map.current?.remove(); map.current = null; };
+    };
+    const stop = el.current ? whenNear(el.current, () => draw().catch(() => { if (el.current) el.current.textContent = ids.join(" · "); })) : () => {};
+    return () => { off = true; stop(); map.current?.remove(); map.current = null; };
     // ids are fixed for one map; a new route mounts a new map
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ids.join("|")]);

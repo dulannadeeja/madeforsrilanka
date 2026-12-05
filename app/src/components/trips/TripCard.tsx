@@ -13,14 +13,15 @@ import { Money } from "@/components/ui/Money";
  * Trip card (Dulan 2026-12-04, shorter): photo with nights, plain name, "feeling name · plain line", "Pick this if",
  * month fit (or best months), price per person and for 2. A tap anywhere opens the trip (no button). Options live on the trip page.
  */
-export function TripCard({ trip, level = "Simple", month, monthFit, monthNote }: { trip: TripSummary; level?: HotelLevel; month?: number | null; monthFit?: { fit: Fit; note: string | null }; monthNote?: string }) {
+/** `eager`: the first card on a page loads its photo first (step 8.2: it is the biggest thing on screen). */
+export function TripCard({ trip, level = "Simple", month, monthFit, monthNote, eager }: { trip: TripSummary; level?: HotelLevel; month?: number | null; monthFit?: { fit: Fit; note: string | null }; monthNote?: string; eager?: boolean }) {
   const t = useTranslations("TripCard"), tl = useTranslations("Levels"), tf = useTranslations("Fit"), months = useMonths();
   const fitNote = monthFit ? monthFit.note ?? tf(monthFit.fit === "bad" ? "badNote" : "okNote") : "";
   const fitColor: Record<Fit, string> = { great: "bg-lime/60", ok: "bg-[#F6E7C1]", bad: "bg-[#F3D9CF]" };
   return (
     <article className={`relative flex min-w-0 flex-col rounded-[26px] p-2 transition-shadow hover:shadow-[0_6px_24px_rgba(20,20,15,.10)] ${trip.isPick ? "bg-[color-mix(in_srgb,var(--color-lime)_22%,#fff)] shadow-[inset_0_0_0_2px_var(--color-lime)]" : "bg-page"}`}>
       <div className="relative h-[170px] overflow-hidden rounded-[20px] sm:h-auto sm:aspect-[4/3]">
-        {trip.image && <Image src={`/img/${trip.image}.jpg`} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />}
+        {trip.image && <Image src={`/img/${trip.image}.jpg`} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" {...(eager ? { loading: "eager", fetchPriority: "high" } as const : {})} />}
         <span className="absolute left-2.5 top-2.5 rounded-full bg-card px-3 py-1 text-[14px] font-semibold tabular-nums">{t("nights", { n: trip.nights })}</span>
         {trip.isPick && <span className="absolute right-2.5 top-2.5 rounded-full bg-lime px-[11px] py-[5px] text-[14px] font-semibold">{t("pick")}</span>}
         <span className="absolute bottom-2.5 right-3 z-10"><CompareButton trip={trip} /></span>
