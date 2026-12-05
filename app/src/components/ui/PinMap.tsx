@@ -10,7 +10,8 @@ import { init, style, whenNear } from "./RouteMap";
 /** `usd` is shown in the visitor's currency. */
 export type Pin = { id: string; lat: number; lng: number; usd: number; name: string; href: string };
 
-export function PinMap({ pins, className, ariaLabel }: { pins: Pin[]; className?: string; ariaLabel: string }) {
+/** `near`: how close to the screen the map must come before it loads (see `whenNear`). */
+export function PinMap({ pins, className, ariaLabel, near }: { pins: Pin[]; className?: string; ariaLabel: string; near?: string }) {
   const el = useRef<HTMLDivElement>(null), map = useRef<MLMap | null>(null), marks = useRef<Marker[]>([]);
   const router = useRouter();
   const money = useMoney(), cur = money(1);
@@ -41,7 +42,7 @@ export function PinMap({ pins, className, ariaLabel }: { pins: Pin[]; className?
       });
       if (pins.length) { const b = new ml.LngLatBounds(); pins.forEach((p) => b.extend([p.lng, p.lat])); map.current.fitBounds(b, { padding: 50, maxZoom: 9, duration: 0 }); }
     };
-    const stop = el.current ? whenNear(el.current, () => draw().catch(() => { if (el.current) el.current.textContent = pins.map((p) => p.name).join(" · "); })) : () => {};
+    const stop = el.current ? whenNear(el.current, () => draw().catch(() => { if (el.current) el.current.textContent = pins.map((p) => p.name).join(" · "); }), near) : () => {};
     return () => { off = true; stop(); };
     // pins are compared by id
     // eslint-disable-next-line react-hooks/exhaustive-deps
