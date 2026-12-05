@@ -5,7 +5,7 @@ import { useMoney } from "@/lib/pricing/useMoney";
 import { useRouter } from "next/navigation";
 import type { Map as MLMap, Marker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { init, style } from "./RouteMap";
+import { init, style, whenNear } from "./RouteMap";
 
 /** `usd` is shown in the visitor's currency. */
 export type Pin = { id: string; lat: number; lng: number; usd: number; name: string; href: string };
@@ -17,7 +17,7 @@ export function PinMap({ pins, className, ariaLabel }: { pins: Pin[]; className?
   const key = pins.map((p) => p.id).join("|") + cur; // redraw the pins when the currency changes
   useEffect(() => {
     let off = false;
-    (async () => {
+    const draw = async () => {
       const { ml } = await init();
       if (off || !el.current) return;
       if (!map.current) {
@@ -40,8 +40,9 @@ export function PinMap({ pins, className, ariaLabel }: { pins: Pin[]; className?
         return new ml.Marker({ element: a }).setLngLat([p.lng, p.lat]).addTo(map.current!);
       });
       if (pins.length) { const b = new ml.LngLatBounds(); pins.forEach((p) => b.extend([p.lng, p.lat])); map.current.fitBounds(b, { padding: 50, maxZoom: 9, duration: 0 }); }
-    })().catch(() => { if (el.current) el.current.textContent = pins.map((p) => p.name).join(" · "); });
-    return () => { off = true; };
+    };
+    const stop = el.current ? whenNear(el.current, () => draw().catch(() => { if (el.current) el.current.textContent = pins.map((p) => p.name).join(" · "); })) : () => {};
+    return () => { off = true; stop(); };
     // pins are compared by id
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
