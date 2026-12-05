@@ -35,7 +35,7 @@ export const getThings = cache(async () => {
   const placeOf: Record<string, string> = {};
   for (const p of places) if (p.isPage && p.thingsToDo.length === 1) placeOf[p.thingsToDo[0]] = p.id;
   const costOn = costModelOn(catalog.settings);
-  const optsOf = (id: string) => opts.filter((o) => o.experienceId === id).map((o) => optionSelling(o, catalog.settings)); // cost + margin when the cost model is on
+  const optsOf = (id: string) => opts.filter((o) => o.experienceId === id && !o.onTrip).map((o) => optionSelling(o, catalog.settings)); // cost + margin when the cost model is on
   // Hidden things (experiences.status) are left out of every list, area, map, sitemap and new sale; `names` still knows them,
   // so a trip or a saved plan that has one shows its name (Dulan, 2026-12-05).
   const things: Thing[] = exps.filter((x) => x.status === "live").map((x) => ({

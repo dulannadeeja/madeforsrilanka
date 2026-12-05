@@ -122,6 +122,8 @@ export const experienceOptions = pgTable("experience_options", {
   // Our cost (cost + margin; null = not known yet, the price above is used)
   costFor2Usd: integer("cost_for_2_usd"),
   costExtraPersonUsd: integer("cost_extra_person_usd"),
+  // The price when added to a round trip or car hire, where our driver-guide is already there (Dulan, 2026-12-05): never listed or sold as a day trip.
+  onTrip: boolean("on_trip").notNull().default(false),
   isSample: boolean("is_sample").notNull().default(true),
 });
 

@@ -10,11 +10,12 @@ import { COST_SETTINGS, PRICE_SETTINGS, VEHICLE_COSTS } from "../price-keys";
 import data from "./mockup-data.json";
 import xll from "./xll.json"; // approximate map pins for things to do (the mockup's XLL), samples
 import xsea from "./xsea.json"; // months each thing runs, and why not (the mockup's XSEA, XWHY)
-import PLAIN from "./plain-names.json";
-import NEW from "./things-new.json";
+import PLAIN from "./plain-names.json"; // plain, search-friendly trip names shown first (Dulan, 2026-12-03)
+import NEW from "./things-new.json"; // 84 things to do from research/things-to-do, samples (Dulan, 2026-12-05)
 import POP from "./popularity.json"; // popularity 0-100 for Kotiya's picks (Dulan, 2026-12-05)
-import OLDPH from "./old-thing-photos.json"; // example photos for the first 18, replacing AI placeholders (Dulan, 2026-12-05) // 84 things to do from research/things-to-do, samples (Dulan, 2026-12-05)
-import TICKETS from "./ticket-prices.json"; // sample ticket prices of included activities (Dulan, 2026-12-04) // plain, search-friendly trip names shown first (Dulan, 2026-12-03)
+import TADD from "./trip-addons.json"; // researched things as add-ons on trip days (Dulan, 2026-12-05)
+import OLDPH from "./old-thing-photos.json"; // example photos for the first 18, replacing AI placeholders (Dulan, 2026-12-05)
+import TICKETS from "./ticket-prices.json"; // sample ticket prices of included activities (Dulan, 2026-12-04)
 const XLL: Record<string, number[]> = xll;
 const XSEA: Record<string, number[]> = xsea.months, XWHY: Record<string, string> = xsea.why;
 
@@ -119,6 +120,8 @@ export async function seed(db: Db) {
       }
     }
     await tx.insert(t.tripRoutes).values(routes);
+    // Add-ons from the researched things to do, by stop (Dulan, 2026-12-05; seed/trip-addons.json)
+    for (const d of days) d.addOns = [...(d.addOns ?? []), ...((TADD.days as Record<string, Record<string, Record<string, string[]>>>)[d.tripSlug]?.[d.variant ?? "main"]?.[String(d.position)] ?? [])];
     await tx.insert(t.tripDays).values(days);
     await tx.insert(t.tripGroups).values([
       { name: "Most loved", position: 0, tripSlugs: MOST_LOVED, isMostLoved: true },

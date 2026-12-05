@@ -33,7 +33,7 @@ function costOf(lines: { cost?: number | null }[], labels: Text[]): Pick<Quote, 
 /** Trip and car-hire prices with our things-to-do costs added (server only), so the add-ons line has a cost. */
 async function withCosts(prices: Record<string, ExperiencePrice>) {
   const c = await getOptionCosts();
-  return Object.fromEntries(Object.entries(prices).map(([id, x]) => [id, { ...x, ...(c[id]?.[0] ?? {}) }]));
+  return Object.fromEntries(Object.entries(prices).map(([id, x]) => [id, { ...x, ...(c.onTrip[id]?.[0] ?? c.dayTrip[id]?.[0] ?? {}) }])); // the same option the catalog priced
 }
 
 /** Today in Sri Lanka (UTC+5:30), plus some days, as YYYY-MM-DD. */
@@ -85,7 +85,7 @@ async function dayTripQuote(q: URLSearchParams, hidden = false): Promise<Quote |
   const people = Math.min(12, Math.max(1, Number(one(q, "people")) || 2));
   const pickup = data.pickupZones.includes(one(q, "pickup")) ? one(q, "pickup") : null;
   const total = experiencePrice({ id: x.id, name: x.name, priceFor2Usd: o.priceFor2Usd, extraPersonUsd: o.extraPersonUsd }, people);
-  const oc = d.settings && costModelOn(d.settings) ? (await getOptionCosts())[x.id]?.[x.options.indexOf(o)] : undefined, c = oc ? experienceCost(oc, people) : null;
+  const oc = d.settings && costModelOn(d.settings) ? (await getOptionCosts()).dayTrip[x.id]?.[x.options.indexOf(o)] : undefined, c = oc ? experienceCost(oc, people) : null;
   return {
     kind: "day_trip", title: x.name, lines: [{ label: P("Quote.dayLabel", { name: x.name, option: o.name }), sub: P("Quote.daySub", { people, price: { usd: o.priceFor2Usd }, hasExtra: o.extraPersonUsd ? "yes" : "no", extra: { usd: o.extraPersonUsd ?? 0 } }), amount: total }],
     total, dueNow: total, payInFull: true, summary: [P("Quote.personN", { n: people }), pickup ? P("Quote.pickup", { zone: pickup }) : P("Quote.pickupTell"), ...(o.detail ? [o.detail] : [])],
@@ -128,7 +128,7 @@ async function hireQuote(q: URLSearchParams): Promise<Quote | null> {
 async function hiddenThing(id: string): Promise<Thing | undefined> {
   const db = await getDb(), [x] = await db.select().from(t.experiences).where(and(eq(t.experiences.id, id), eq(t.experiences.status, "hidden")));
   if (!x) return undefined;
-  const opts = await db.select().from(t.experienceOptions).where(eq(t.experienceOptions.experienceId, id)).orderBy(asc(t.experienceOptions.position));
+  const opts = (await db.select().from(t.experienceOptions).where(eq(t.experienceOptions.experienceId, id)).orderBy(asc(t.experienceOptions.position))).filter((o) => !o.onTrip); // day-trip options only
   const s = (await getThings()).settings;
   return { id: x.id, name: x.name, placeLabel: x.placeLabel, region: x.region, timeText: x.timeText, fromPriceUsd: x.fromPriceUsd ?? 0, bestMonths: x.bestMonths,
     effort: x.effort, kids: x.goodWithKids, older: x.goodForOlder, feelings: x.feelings, image: x.image, isDayTrip: x.isDayTrip, popularity: x.popularity, lat: x.lat, lng: x.lng,

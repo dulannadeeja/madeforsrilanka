@@ -37,7 +37,8 @@ export const getCatalog = cache(async () => {
   const settings = settingsFromRows(settingsRows);
   const experiences: Record<string, ExperiencePrice> = {};
   for (const x of exps) {
-    const o = opts.filter((y) => y.experienceId === x.id).sort((a, b) => a.position - b.position)[0];
+    // On a trip or car hire the "On your trip" option is used when there is one: our driver-guide is already there (Dulan, 2026-12-05)
+    const mine = opts.filter((y) => y.experienceId === x.id).sort((a, b) => a.position - b.position), o = mine.find((y) => y.onTrip) ?? mine[0];
     if (o) { const q = optionSelling(o, settings); experiences[x.id] = { id: x.id, name: x.name, priceFor2Usd: q.priceFor2Usd, extraPersonUsd: q.extraPersonUsd }; }
   }
   // Ticket cost of included activities that cost something and are not locked (Dulan, 2026-12-04): these get a "Remove" button on the trip page.

@@ -41,7 +41,7 @@ export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, 
     let fs = 0, ws = 0;
     feel.forEach((f, j) => {
       let p = f === "beach" ? D.reduce((a, d) => a + (inSeason(d.place, when) ? d.coast : 0), 0) : 0;
-      all.forEach((id) => { if (has(id, f)) p += inc.has(id) ? 2 : 1; });
+      all.forEach((id) => { if (has(id, f) && (f !== "beach" || D.some((d) => (d.included.includes(id) || d.addOns.includes(id)) && inSeason(d.place, when)))) p += inc.has(id) ? 2 : 1; }); // beach things too: only in that coast's season
       fs += WEIGHT[j] * Math.min(p, 6) / 6; ws += WEIGHT[j];
     });
     const fit = ws ? fs / ws : 0, wf = !who ? 1 : T.whoFor.includes(who) ? 1 : who === "families" ? 0 : 0.5, ft = T.season;
@@ -71,7 +71,7 @@ export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, 
         if (d) L.push({ key: `coast:${d.dayLabel}`, day: d.dayLabel, add: false, coast: d.coast, place: d.place });
       }
       for (const d of r.D) for (const [id, add] of [...d.included.map((x) => [x, false] as const), ...d.addOns.map((x) => [x, true] as const)]) {
-        if ((!f || has(id, f)) && (f || !add) && !L.some((y) => y.key === id) && things[id]) L.push({ key: id, day: d.dayLabel, add, thing: id, name: things[id].name });
+        if ((!f || has(id, f)) && (f !== "beach" || inSeason(d.place, when)) && (f || !add) && !L.some((y) => y.key === id) && things[id]) L.push({ key: id, day: d.dayLabel, add, thing: id, name: things[id].name });
       }
       return L;
     };

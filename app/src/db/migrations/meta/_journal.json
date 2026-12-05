@@ -155,6 +155,13 @@
       "when": 1796495965488,
       "tag": "0021_thing_picks_fixes",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796498846218,
+      "tag": "0022_thing_trip_addons",
+      "breakpoints": true
     }
   ]
 }

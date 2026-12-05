@@ -2270,7 +2270,7 @@ function kMatch(feel,who,when){const ex=id=>EXP.find(x=>x.id===id),W=[1,.6];
  const has=(id,f)=>{const x=ex(id);return !!x&&x.f.some(t=>KFTAG[f].includes(t))};
  const R=TRIPS.filter(t=>!t.hide&&!t.to).map(T=>{const D=kmDays(T),inc=new Set(D.flatMap(d=>d.inc)),all=new Set([...inc,...D.flatMap(d=>d.add)]);
   /* coast nights count as beach only in that coast's season (Dulan, 2026-12-05): east Apr–Sep, south and west Oct–Apr */
-  let fs=0,ws=0;feel.forEach((f,j)=>{let p=f==="beach"?D.reduce((a,d)=>a+(kmInSeason(d.txt,when)?d.coast:0),0):0;all.forEach(id=>{if(has(id,f))p+=inc.has(id)?2:1});fs+=W[j]*Math.min(p,6)/6;ws+=W[j]});
+  let fs=0,ws=0;feel.forEach((f,j)=>{let p=f==="beach"?D.reduce((a,d)=>a+(kmInSeason(d.txt,when)?d.coast:0),0):0;all.forEach(id=>{if(has(id,f)&&(f!=="beach"||D.some(d=>(d.inc.includes(id)||d.add.includes(id))&&kmInSeason(d.txt,when))))p+=inc.has(id)?2:1});fs+=W[j]*Math.min(p,6)/6;ws+=W[j]});
   const fit=ws?fs/ws:0,g=TG[T.slug]||[],wf=!who?1:g.includes(who)?1:who==="families"?0:.5,ft=FT[TFT[T.slug]];
   let sf=1;if(ft){if(when){const m=KSEASON[when];sf=m.some(x=>ft[0].includes(x))?1:m.some(x=>ft[1].includes(x))?.7:0}else if(ft[0].length<=2)sf=.6}
   const lf=T.n<5?.8:T.n>16?.85:1;
@@ -2280,7 +2280,7 @@ function kMatch(feel,who,when){const ex=id=>EXP.find(x=>x.id===id),W=[1,.6];
  for(const r of R){if(pick.length>=3)break;if(ok(r)&&!pick.some(p=>p[0]===r))pick.push([r,"also"])}
  return pick.map(([r,role])=>{const seen=new Set(),lines=f=>{const L=[];
    if(f==="beach"){const d=r.D.filter(d=>d.coast&&kmInSeason(d.txt,when)).sort((a,b)=>b.coast-a.coast)[0];if(d)L.push({lab:d.lab,n:d.coast>1?`${d.coast} days on the coast · ${d.txt}`:`On the coast · ${d.txt}`,pl:d.txt,add:0})}
-   for(const d of r.D)for(const [id,add] of [...d.inc.map(x=>[x,0]),...d.add.map(x=>[x,1])])if((!f||has(id,f))&&(f||!add)&&!L.some(y=>y.id===id)){const x=ex(id);if(x)L.push({id,lab:d.lab,n:x.n,pl:x.pl,add})}
+   for(const d of r.D)for(const [id,add] of [...d.inc.map(x=>[x,0]),...d.add.map(x=>[x,1])])if((!f||has(id,f))&&(f!=="beach"||kmInSeason(d.txt,when))&&(f||!add)&&!L.some(y=>y.id===id)){const x=ex(id);if(x)L.push({id,lab:d.lab,n:x.n,pl:x.pl,add})}
    return L};
   /* why it fits: 2 lines, one for each tile tapped (the first tile fills both when it is alone); no tile: the trip's first 2 included things */
   const per=(feel.length?feel:[""]).map(lines),why=[];

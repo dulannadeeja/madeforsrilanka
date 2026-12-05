@@ -21,7 +21,7 @@ describe("84 new things to do", () => {
   it("each is a sample day trip with one sample price option, whole dollars rounded up to 5", () => {
     for (const x of X) {
       expect([x.isSample, x.isDayTrip, x.details.sample], x.id).toEqual([true, true, true]);
-      const o = O.filter((y) => y.experienceId === x.id);
+      const o = O.filter((y) => y.experienceId === x.id && !(y as { onTrip?: boolean }).onTrip); // one day-trip option; "On your trip" apart
       expect(o.length, x.id).toBe(1);
       expect(o[0].isSample).toBe(true);
       expect(o[0].priceFor2Usd % 5, x.id).toBe(0);

@@ -26,7 +26,8 @@ export const getCostData = cache(async (): Promise<CostData> => {
  */
 export const getOptionCosts = cache(async () => {
   const db = await getDb(), opts = await db.select().from(t.experienceOptions).orderBy(asc(t.experienceOptions.position));
-  const m: Record<string, { costFor2Usd: number | null; costExtraPersonUsd: number | null }[]> = {};
-  for (const o of opts) (m[o.experienceId] ??= []).push({ costFor2Usd: o.costFor2Usd, costExtraPersonUsd: o.costExtraPersonUsd });
-  return m;
+  const m: Record<string, { costFor2Usd: number | null; costExtraPersonUsd: number | null }[]> = {}, trip: typeof m = {};
+  // Day-trip options by index (as Things lists them); the "On your trip" option apart (Dulan, 2026-12-05)
+  for (const o of opts) ((o.onTrip ? trip : m)[o.experienceId] ??= []).push({ costFor2Usd: o.costFor2Usd, costExtraPersonUsd: o.costExtraPersonUsd });
+  return { dayTrip: m, onTrip: trip };
 });

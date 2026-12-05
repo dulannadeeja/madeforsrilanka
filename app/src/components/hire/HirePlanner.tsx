@@ -1,4 +1,5 @@
 "use client";
+import { AddPrice } from "@/components/ui/AddPrice";
 import { useMoney } from "@/lib/pricing/useMoney";
 import Image from "next/image";
 import Link from "next/link";
@@ -121,7 +122,7 @@ export function HirePlanner({ data }: { data: HireData }) {
                 {near.length > 0 && <div className="grid">{near.map((id) => { const on = adds.includes(id); return (
                   <button key={id} type="button" aria-pressed={on} onClick={() => toggleAdd(r.index, id)} className="flex min-h-[44px] w-full items-center gap-2.5 text-left text-[14.5px]">
                     <span aria-hidden className={`grid size-5 shrink-0 place-items-center rounded-full text-[12px] ${on ? "bg-ink text-white" : "shadow-[inset_0_0_0_1.5px_var(--color-ink)]"}`}>{on ? "✓" : "+"}</span>
-                    <span className="min-w-0 flex-1">{data.things[id]?.name}</span><b className="shrink-0 font-medium tabular-nums">+{formatMoney(experiencePrice(data.prices[id], guests))}</b></button>); })}</div>}
+                    <span className="min-w-0 flex-1">{data.things[id]?.name}</span><span className="shrink-0 font-medium"><AddPrice usd={experiencePrice(data.prices[id], guests)} /></span></button>); })}</div>}
                 {!r.last && <button type="button" onClick={() => removeDay(r.index)} aria-label={t("removeLabel", { n: r.index + 1 })} className="inline-flex min-h-[44px] w-fit items-center underline">{t("remove")}</button>}
               </article>
             );

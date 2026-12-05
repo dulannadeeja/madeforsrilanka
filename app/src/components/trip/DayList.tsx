@@ -1,4 +1,5 @@
 "use client";
+import { AddPrice } from "@/components/ui/AddPrice";
 import { useMoney } from "@/lib/pricing/useMoney";
 import Link from "next/link";
 import { useState } from "react";
@@ -29,13 +30,12 @@ export const placeHref = (T: Pick<TripCtx, "t">, s: { id?: string; place?: strin
 const duration = (T: Pick<TripCtx, "t">, id: string) => { const x = T.t.experiences[id], p = x?.placeId ? T.t.places[x.placeId] : null; return (p?.parentId ? p.howLong : x?.timeText) ?? ""; };
 
 export function AddButton({ id }: { id: string }) {
-  const formatMoney = useMoney(); // prices in the visitor's currency
   const T = useTrip(), on = T.plan.adds.includes(id), x = T.t.experiences[id];
   if (!x || !T.t.prices[id] || (x.hidden && !on)) return null; // a hidden thing can be taken out of a plan, never added new
   return (
     <button type="button" aria-pressed={on} onClick={() => T.set({ adds: on ? T.plan.adds.filter((a) => a !== id) : [...T.plan.adds, id] })}
       className={`mt-1 inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-left ${on ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>
-      <span aria-hidden>{on ? "✓" : "+"}</span>{x.name} <b className="tabular-nums">+{formatMoney(T.addPrice(id))}</b>
+      <span aria-hidden>{on ? "✓" : "+"}</span>{x.name} <AddPrice usd={T.addPrice(id)} />
     </button>
   );
 }

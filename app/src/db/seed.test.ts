@@ -69,4 +69,12 @@ describe("database + sample data", () => {
     expect(legs.find((l) => l.a === "airport" && l.b === "sigiriya")?.passBy).toBe("Kurunegala, Dambulla");
     expect(legs.find((l) => l.a === "mirissa" && l.b === "yala")?.km).toBe(141); // one length per road
   });
+
+  it("trip days carry the researched add-ons, each with an 'On your trip' price (Dulan, 2026-12-05)", async () => {
+    const days = await db.select().from(t.tripDays).where(eq(t.tripDays.tripSlug, "summer-island"));
+    const trinco = days.find((d) => d.placeText === "Trincomalee")!;
+    expect(trinco.addOns).toEqual(expect.arrayContaining(["trinco-whales", "pigeon-island-snorkel"]));
+    const opts = await db.select().from(t.experienceOptions).where(eq(t.experienceOptions.experienceId, "ella-rock"));
+    expect(opts.map((o) => [o.onTrip, o.priceFor2Usd])).toEqual([[false, 120], [true, 0]]);
+  });
 });
