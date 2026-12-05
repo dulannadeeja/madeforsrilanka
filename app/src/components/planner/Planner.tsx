@@ -50,14 +50,14 @@ function say(tp: PlanT, s: Step, a: Answers, month: (m: number) => string): [str
 }
 
 /** Kotiya, the trip planner (website/kotiya-plan.md; mockup #plan): one question at a time, then one ready trip with every price. No sign-up. */
-export function Planner({ data, preset }: { data: PlannerData; preset: { who?: string; feel?: string; trip?: string; want?: string } }) {
+export function Planner({ data, preset }: { data: PlannerData; preset: { who?: string; feel?: string; trip?: string; want?: string; mon?: string } }) {
   const tp = useTranslations("Plan"), tl = useTranslations("Levels"), months = useMonths();
   const ROWS = rowsOf(tp);
   const formatMoney = useMoney(); // prices in the visitor's currency
   const { answers: saved, save } = useKotiya();
   const [sel, setSel] = useState<Feel[] | null>(null), [dsel, setDsel] = useState<string[] | null>(null), [talk, setTalk] = useState(false);
   const top = useRef<HTMLDivElement>(null), done = useRef(false);
-  // Presets from links: group and feelings (home "Plan your kind of trip"), a trip's nights (trip page), saved things to do.
+  // Presets from links: group, feelings and month (home "Plan your kind of trip"), a trip's nights (trip page), saved things to do.
   // the dark price bar on phones: lift the "Talk to us" button above it
   const planning = !!nextStep(saved);
   useEffect(() => { if (!planning) return; document.body.dataset.bar = ""; return () => { delete document.body.dataset.bar; }; }, [planning]);
@@ -67,6 +67,9 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     let changed = false;
     if (who && a.who === undefined) { a.who = who; changed = true; }
     if (preset.trip && a.len === undefined && data.trips[preset.trip]) { a.len = data.trips[preset.trip].nights; changed = true; }
+    // Home "When?" (Dulan, 2026-12-05): the season chip's first month; the guest can change it here.
+    const mon = Number(preset.mon);
+    if (preset.mon && Number.isInteger(mon) && mon >= 0 && mon <= 11 && a.mon === undefined) { a.mon = mon; changed = true; }
     if (changed) save(a);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getCatalog } from "@/lib/data/catalog";
+import { getMatchData } from "@/lib/data/match";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { TripCard } from "@/components/trips/TripCard";
@@ -48,8 +49,7 @@ export default async function Home() {
   const loved = (groups.find((g) => g.isMostLoved)?.tripSlugs ?? []).map((s) => by[s]).filter(Boolean);
   const lead = by["the-classic"];
   const kotiya = <KotiyaButton title={t("kotiya.title")} sub={t("kotiya.sub")} />;
-  const pickSlugs = [...new Set(homeData.who.flatMap((w) => [w.trip, ...Object.values(w.byFeel as Partial<Record<string, string>>).filter((s): s is string => !!s)]))];
-  const picks = Object.fromEntries(pickSlugs.map((s) => [s, by[s] && { name: by[s].name, nights: by[s].nights, totalFor2: by[s].totalFor2.Simple }]).filter(([, v]) => v));
+  const match = await getMatchData();
 
   return (
     <main>
@@ -85,7 +85,7 @@ export default async function Home() {
       </Sec>
 
       {/* 3 Plan your kind of trip (was Who's coming + How do you want to feel) */}
-      <Sec id="vibes"><H2 center>{t("kind.title")}</H2><p className="mx-auto mt-2 max-w-[62ch] text-center text-mute">{t("kind.sub")}</p><PlanKind who={homeData.who} picks={picks} /></Sec>
+      <Sec id="vibes"><H2 center>{t("kind.title")}</H2><p className="mx-auto mt-2 max-w-[62ch] text-center text-mute">{t("kind.sub")}</p><PlanKind who={homeData.who} data={match} /></Sec>
 
       {/* 4 Why us */}
       <Sec id="why" white>
