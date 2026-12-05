@@ -244,7 +244,7 @@
     },
     "kind": {
       "title": "Plan your kind of trip",
-      "sub": "Two quick taps. Kotiya shows a trip that fits."
+      "sub": "Tap what calls you. Kotiya shows a trip that fits."
     },
     "why": {
       "title": "0 shop stops.<br></br>Not one, ever.",
@@ -457,10 +457,19 @@
     "sample": "Sample film"
   },
   "PlanKind": {
-    "step1": "Who's coming?",
-    "step2": "What calls you?",
-    "step2Hint": "Pick 1 or 2. Or skip.",
-    "empty": "Tap your group. I'll show you a trip that fits.",
+    "step1": "What calls you?",
+    "step1Hint": "Pick 1 or 2.",
+    "step2": "Who's coming?",
+    "step2Hint": "Optional",
+    "dream": {
+      "wild": "Spot a leopard at sunrise",
+      "beach": "Meet a blue whale at dawn",
+      "hist": "Climb the palace on a rock",
+      "tea": "Wake up above the clouds",
+      "adv": "Find hidden waterfalls",
+      "loc": "Cook rice and curry with a family"
+    },
+    "empty": "Tap what calls you. I'll show you a trip that fits.",
     "sayTile": "{tile}? Lovely. Here's the trip I'd start with.",
     "pick": "Kotiya's pick",
     "trip": "{name} · {nights} nights",
