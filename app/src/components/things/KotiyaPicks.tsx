@@ -48,7 +48,7 @@ export function KotiyaPicks({ things }: { things: Thing[] }) {
   );
   return (
     <>
-      <ThingRow title={<><span className="grid size-[30px] place-items-center rounded-full bg-lime sm:size-10"><Image src="/img/kotiya-head.svg" alt="" width={32} height={32} className="size-6 sm:size-8" /></span>{t("picks")}</>} list={picks} pick eager={2} bar={bar} />
+      <ThingRow key={picks.map((x) => x.id).join()} /* new picks start at the first card */ title={<><span className="grid size-[30px] place-items-center rounded-full bg-lime sm:size-10"><Image src="/img/kotiya-head.svg" alt="" width={32} height={32} className="size-6 sm:size-8" /></span>{t("picks")}</>} list={picks} pick eager={2} bar={bar} />
       <Sheet open={open} onClose={() => setDraft(null)} title={t("sheetTitle")}>
         <div className="grid gap-5">
           <fieldset><legend className="font-semibold">{t("qLike")} <span className="font-normal text-mute">{t("upTo2")}</span></legend>
