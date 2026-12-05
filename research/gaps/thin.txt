@@ -1,0 +1,45 @@
+Main-interest things available per month (Jan..Dec); under 5 = thin
+               Ja Fe Ma Ap Ma Ju Ju Au Se Oc No De
+wild   all     24 24 24 23 21 21 22 22 21 21 23 24
+wild   family  23 23 23 22 20 20 21 21 20 20 22 23
+wild   slow    18 18 18 18 16 16 17 17 17 17 17 18
+beach  all      8  8  8  9  3  3  3  3  3  9  8  8
+beach  family   7  7  7  8  3  3  3  3  3  8  7  7
+beach  slow     8  8  8  9  3  3  3  3  3  9  8  8
+hist   all     16 16 16 16 16 16 17 17 16 16 16 16
+hist   family  15 15 15 15 15 15 16 16 15 15 15 15
+hist   slow    12 12 12 12 12 12 13 13 12 12 12 12
+tea    all     10 10 10 10 10 10 10 10 10 10 10 10
+tea    family   9  9  9  9  9  9  9  9  9  9  9  9
+tea    slow    10 10 10 10 10 10 10 10 10 10 10 10
+adv    all     18 18 18 17 15 14 14 14 14 17 18 19
+adv    family  12 12 12 11 10 10 10 10 10 11 12 12
+adv    slow     4  4  4  4  2  2  2  2  2  3  4  4
+loc    all     18 18 18 18 19 18 18 18 18 18 18 18
+loc    family  18 18 18 18 19 18 18 18 18 18 18 18
+loc    slow    16 16 16 16 17 16 16 16 16 16 16 16
+
+Trips GREAT in each season, by group
+Dec-Mar families  6 the-classic(7) full-island(14) wildlife-whales(5) ramayana-trail(7) family-island(12) christmas(12)
+Dec-Mar couples   14 the-classic(7) deep-dive(10) full-island(14) honeymoon(9) slow-gentle(12) tea-hills-trains(4) beach-romance(4) kandy-stopover(2) grand-island(21) winter-sun(28) ayurveda-retreat(14) christmas(12) wildlife-birds(10) culture-calm(12)
+Dec-Mar friends   4 the-classic(7) wildlife-whales(5) surf-chill(10) wildlife-birds(10)
+Dec-Mar slow      8 deep-dive(10) slow-gentle(12) ramayana-trail(7) tea-hills-trains(4) grand-island(21) winter-sun(28) ayurveda-retreat(14) culture-calm(12)
+Dec-Mar solo      9 the-classic(7) full-island(14) wildlife-whales(5) tea-hills-trains(4) surf-chill(10) kandy-stopover(2) ayurveda-retreat(14) wildlife-birds(10) culture-calm(12)
+Apr-May families  5 the-classic(7) full-island(14) wildlife-whales(5) ramayana-trail(7) family-island(12)
+Apr-May couples   13 the-classic(7) deep-dive(10) full-island(14) honeymoon(9) slow-gentle(12) tea-hills-trains(4) beach-romance(4) kandy-stopover(2) grand-island(21) winter-sun(28) ayurveda-retreat(14) wildlife-birds(10) culture-calm(12)
+Apr-May friends   4 the-classic(7) wildlife-whales(5) surf-chill(10) wildlife-birds(10)
+Apr-May slow      8 deep-dive(10) slow-gentle(12) ramayana-trail(7) tea-hills-trains(4) grand-island(21) winter-sun(28) ayurveda-retreat(14) culture-calm(12)
+Apr-May solo      9 the-classic(7) full-island(14) wildlife-whales(5) tea-hills-trains(4) surf-chill(10) kandy-stopover(2) ayurveda-retreat(14) wildlife-birds(10) culture-calm(12)
+Jun-Sep families  4 green-season-east(8) ramayana-trail(7) kandy-perahera(6) summer-family(14)
+Jun-Sep couples   6 green-season-east(8) tea-hills-trains(4) kandy-perahera(6) kandy-stopover(2) summer-island(12) summer-honeymoon(10)
+Jun-Sep friends   3 green-season-east(8) kandy-perahera(6) summer-island(12)
+Jun-Sep slow      2 ramayana-trail(7) tea-hills-trains(4)
+Jun-Sep solo      3 tea-hills-trains(4) kandy-stopover(2) summer-island(12)
+Oct-Nov families  0 
+Oct-Nov couples   1 wildlife-birds(10)
+Oct-Nov friends   2 surf-chill(10) wildlife-birds(10)
+Oct-Nov slow      0 
+Oct-Nov solo      2 surf-chill(10) wildlife-birds(10)
+
+Things on no trip day: 84 of 102; top by popularity: adams-peak(61,hills) horton-plains(60,hills) arugam-bay-surf(60,east) anuradhapura(54,cultural) trinco-whales(50,east) wilpattu-leopard-safari(50,west) peradeniya-gardens(47,kandy) ella-rock(44,hills) kandy-dance-show(43,kandy) unawatuna-jungle-beach(43,south) pinnawala(42,kandy) weligama-surf(42,south) gangaramaya-temple(42,west) lotus-tower(42,west) pidurangala(41,cultural) nine-arches(41,hills) esala-perahera(39,kandy) sinharaja(39,south) kaudulla(38,cultural) knuckles-trek(38,kandy) hiriketiya(37,south) stilt-fishermen(36,south) jaffna-city-temples(36,north) coconut-tree-hill(35,south) ravana-falls(34,hills)
+by region {"hills":11,"east":12,"cultural":13,"west":16,"kandy":7,"south":16,"north":5,"yala":4}
