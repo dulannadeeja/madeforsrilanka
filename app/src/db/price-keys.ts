@@ -20,3 +20,33 @@ export const PRICE_SETTINGS: { key: string; valueUsd: number; label: string }[] 
   { key: "hire.max_days", valueUsd: 30, label: "Car hire: longest hire in days" },
   { key: "booking.deposit_percent", valueUsd: 30, label: "Deposit to book a trip (%)" },
 ];
+
+/**
+ * Cost + margin (decisions.md 2026-12-04): what we pay, and one margin (%) per kind of cost. The selling price = cost + margin.
+ * Off until the owner gives the real numbers ("pricing.cost_model" = 0): today's prices above stay in use.
+ * Every value here is a SAMPLE (placeholder, not the owner's numbers). Vehicle day and km costs are on the vehicles table.
+ */
+export const COST_SETTINGS: { key: string; valueUsd: number; label: string }[] = [
+  { key: "pricing.cost_model", valueUsd: 0, label: "Price from cost + margin (1 = on, 0 = off: use the fixed prices)" },
+  { key: "cost.guide.per_day", valueUsd: 30, label: "Driver-guide pay, per day (trip nights + 1)" },
+  { key: "cost.guide.stay_per_night", valueUsd: 15, label: "Driver-guide's room and meals, per night (our cost)" },
+  { key: "cost.km.safety_percent", valueUsd: 10, label: "Extra km to cover detours, % of the trip's km" },
+  { key: "cost.hotel.Simple.per_room_night", valueUsd: 60, label: "Simple hotel, our cost per room per night" },
+  { key: "cost.hotel.Boutique.per_room_night", valueUsd: 115, label: "Boutique hotel, our cost per room per night" },
+  { key: "cost.hotel.Luxury.per_room_night", valueUsd: 230, label: "Luxury hotel, our cost per room per night" },
+  { key: "cost.extra.honeymoon_surprise", valueUsd: 40, label: "Honeymoon surprise, our cost" },
+  { key: "cost.extra.ayurveda_per_person_day", valueUsd: 45, label: "Ayurveda add-on, our cost per person per day" },
+  { key: "margin.transport", valueUsd: 25, label: "Margin on driver-guide and vehicle (%)" },
+  { key: "margin.hotels", valueUsd: 10, label: "Margin on hotels (%)" },
+  { key: "margin.tickets", valueUsd: 0, label: "Margin on tickets and site guides (%)" },
+  { key: "margin.things", valueUsd: 15, label: "Margin on things to do (%)" },
+  { key: "margin.extras", valueUsd: 20, label: "Margin on extras: honeymoon surprise, Ayurveda (%)" },
+];
+
+/** SAMPLE vehicle costs (our cost): day rate and per km (fuel and wear). Same ids as the vehicles table. */
+export const VEHICLE_COSTS: Record<string, { dayUsd: number; perKmUsd: number }> = {
+  car: { dayUsd: 35, perKmUsd: 0.12 },
+  van: { dayUsd: 50, perKmUsd: 0.16 },
+  large: { dayUsd: 70, perKmUsd: 0.22 },
+  x4: { dayUsd: 60, perKmUsd: 0.18 },
+};

@@ -1,5 +1,5 @@
 import "server-only";
-import { depositUsd, experiencePrice, get, priceHire, vehicleFor, type HirePlan, type LegTable } from "@/lib/pricing";
+import { depositUsd, driverStayRate, experiencePrice, get, priceHire, vehicleFor, type HirePlan, type LegTable } from "@/lib/pricing";
 import { getTripDetail } from "@/lib/data/trip";
 import { getThings } from "@/lib/data/things";
 import { getHireData } from "@/lib/data/fleet";
@@ -41,7 +41,7 @@ async function tripQuote(q: URLSearchParams): Promise<Quote | null> {
   const t = await getTripDetail(one(q, "trip"));
   if (!t || "redirect" in t) return null;
   const plan = planFromQuery(t, q.toString()), v = derive(t, plan), s = t.settings;
-  const o = { heads: v.heads, up: plan.up, level: plan.level, changed: Object.keys(plan.hs).length, kids: plan.kids.length, stayRate: get(s, "driver.stay_per_night") };
+  const o = { heads: v.heads, up: plan.up, level: plan.level, changed: Object.keys(plan.hs).length, kids: plan.kids.length, stayRate: driverStayRate(s) };
   const lines = v.price.lines.map((l) => { const [label, sub] = lineText(l, o); return { label, sub, amount: l.amount }; });
   const kids = plan.kids.length;
   return {

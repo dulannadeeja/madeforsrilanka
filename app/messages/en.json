@@ -1452,6 +1452,9 @@
     "lines": {
       "dayRate": "{car} and driver-guide · {n, plural, one {# day} other {# days}}",
       "dayRateNote": "{price} a day · {km} km a day included",
+      "dayRateCostNote": "{price} a day",
+      "km": "Km driven",
+      "kmNote": "about {km} km in all, + {pct}% to be safe",
       "rounded": "{text} · total rounded up to the nearest USD 5",
       "extraKm": "Extra km",
       "extraKmNote": "{over} km over {incl} km · {price} per 100 km",
@@ -1513,6 +1516,7 @@
       "r2": "No driving after 8 pm, except to the airport.",
       "r3": "Longer days only when safe: {price} an extra hour.",
       "r4": "{km} km a day included. Extra km: {price} per 100 km.",
+      "r4cost": "You pay for the km we drive, plus {pct}% to be safe.",
       "r5": "Expressway tolls for the planned route are included. New tolls from changes on the road go on the final bill.",
       "r6": "You book your hotels. Pick ones within about {km} km of each stop, with a driver room if you can. We arrange your driver-guide's room and meals.",
       "r7": "Tickets are not included. Add them with + on each day, or pay at the gate.",

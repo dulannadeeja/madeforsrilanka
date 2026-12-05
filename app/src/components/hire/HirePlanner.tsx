@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { depositUsd, experiencePrice, get, leg, MAX_DRIVE_MINUTES, priceHire, vehicleFor, type HirePlan, type HireRow, type LegTable } from "@/lib/pricing";
+import { costModelOn, driverStayRate, depositUsd, experiencePrice, get, hireDayRate, leg, MAX_DRIVE_MINUTES, priceHire, vehicleFor, type HirePlan, type HireRow, type LegTable } from "@/lib/pricing";
 import { driveTime } from "@/lib/trips/days";
 import type { HireData } from "@/lib/data/fleet";
 import { Stepper } from "@/components/ui/Stepper";
@@ -50,12 +50,14 @@ export function HirePlanner({ data }: { data: HireData }) {
   const toggleAdd = (i: number, id: string) => { const a = h.adds[i] ?? []; set({ adds: { ...h.adds, [i]: a.includes(id) ? a.filter((x) => x !== id) : [...a, id] } }); };
   const ids = p.rows.reduce<string[]>((a, r) => (a[a.length - 1] === r.to ? a : [...a, r.to]), [p.rows[0]?.from ?? h.start]).filter((x, i, a) => a.indexOf(x) === i);
   const passBy = (a: string, b: string) => legs.get([a, b].sort().join("|"))?.passBy;
-  const rounded = p.lines[0].amount - v.dayRateUsd * p.dayCount;
+  // Cost model on: no km included; every km + a safety % (decisions.md 2026-12-04).
+  const costOn = costModelOn(s), dayRate = hireDayRate(v, s), safety = get(s, "cost.km.safety_percent");
+  const rounded = p.lines[0].amount - dayRate * p.dayCount;
   const label: Record<string, [string, string]> = {
-    dayRate: [t("lines.dayRate", { car: car.name, n: p.dayCount }), ((x: string) => (rounded ? t("lines.rounded", { text: x }) : x))(t("lines.dayRateNote", { price: formatMoney(v.dayRateUsd), km: kmDay }))],
-    extraKm: [t("lines.extraKm"), p.extraKm ? t("lines.extraKmNote", { over: p.extraKm, incl: kmDay * p.dayCount, price: formatMoney(v.extraKmUsd * 100) }) : t("lines.withinKm", { km: p.km, incl: kmDay * p.dayCount })],
+    dayRate: [t("lines.dayRate", { car: car.name, n: p.dayCount }), ((x: string) => (rounded ? t("lines.rounded", { text: x }) : x))(costOn ? t("lines.dayRateCostNote", { price: formatMoney(dayRate) }) : t("lines.dayRateNote", { price: formatMoney(dayRate), km: kmDay }))],
+    extraKm: costOn ? [t("lines.km"), t("lines.kmNote", { km: p.km, pct: safety })] : [t("lines.extraKm"), p.extraKm ? t("lines.extraKmNote", { over: p.extraKm, incl: kmDay * p.dayCount, price: formatMoney(v.extraKmUsd * 100) }) : t("lines.withinKm", { km: p.km, incl: kmDay * p.dayCount })],
     tolls: [t("lines.tolls"), p.lines.find((l) => l.key === "tolls")!.amount ? t("lines.tollsRoute") : t("lines.tollsNone")],
-    driverStay: [t("lines.stay"), p.dayCount > 1 ? t("lines.stayNote", { n: p.dayCount - 1, price: formatMoney(get(s, "driver.stay_per_night")) }) : t("lines.noNights")],
+    driverStay: [t("lines.stay"), p.dayCount > 1 ? t("lines.stayNote", { n: p.dayCount - 1, price: formatMoney(driverStayRate(s)) }) : t("lines.noNights")],
     addOns: [t("lines.addOns"), Object.values(h.adds).flat().map((x) => data.things[x]?.name).filter(Boolean).join(", ")],
   };
   const pay = one ? p.total : depositUsd(p.total, s);
@@ -134,7 +136,7 @@ export function HirePlanner({ data }: { data: HireData }) {
             <li>{t("rules.r1")}</li>
             <li>{t("rules.r2")}</li>
             <li>{t("rules.r3", { price: formatMoney(get(s, "hire.extra_hour")) })}</li>
-            <li>{t("rules.r4", { km: kmDay, price: formatMoney(v.extraKmUsd * 100) })}</li>
+            <li>{costOn ? t("rules.r4cost", { pct: safety }) : t("rules.r4", { km: kmDay, price: formatMoney(v.extraKmUsd * 100) })}</li>
             <li>{t("rules.r5")}</li>
             <li>{t("rules.r6", { km: get(s, "own_hotels.free_km") })}</li>
             <li>{t("rules.r7")}</li>

@@ -5,6 +5,8 @@ import * as t from "@/db/schema";
 import { getDb } from "./db";
 import { getCatalog } from "./catalog";
 import { maxShorter, type Day } from "@/lib/trips/days";
+import { tripCost, tripKm } from "@/lib/trips/cost-info";
+import { costModelOn } from "@/lib/pricing";
 import type { PlannerThing, PlannerTrip } from "@/lib/planner";
 
 export type PlannerData = Awaited<ReturnType<typeof getPlannerData>>;
@@ -24,8 +26,13 @@ export const getPlannerData = cache(async () => {
       included: D.flatMap((d) => d.included), adds: D.flatMap((d) => d.addOns), hard: D.filter((d) => d.effort === "Hard").map((d) => d.title),
       treatment: tr.treatmentLabel ? { label: tr.treatmentLabel, perPersonUsd: tr.treatmentPerPersonUsd ?? 0 } : null,
       image: tr.image, plainLine: tr.plainLine, from: catalog.trips.find((x) => x.slug === tr.slug)?.from.Simple ?? 0 };
+    if (costModelOn(catalog.settings)) { // the cost model's km and tickets for this trip, extras and beach nights (decisions.md 2026-12-04)
+      const data = catalog.costData, east = tr.seasonType === "S", base = tripCost(D, { data, east });
+      trips[tr.slug].cost = { km: base.km, tickets: base.tickets, beachKm: tripKm(D, { data, east, beachNights: 1 }) - base.km,
+        addKm: Object.fromEntries([...new Set(D.flatMap((d) => d.addOns))].map((id) => [id, tripKm(D, { data, east, adds: [id] }) - base.km])) };
+    }
   }
   const things: Record<string, PlannerThing> = Object.fromEntries(exps.map((x) => [x.id, { id: x.id, name: x.name, kids: x.goodWithKids, effort: x.effort,
     feelings: x.feelings, months: x.months, offNote: x.offNote, image: x.image, timeText: x.timeText }]));
-  return { trips, things, settings: catalog.settings, prices: catalog.experiences };
+  return { trips, things, settings: catalog.settings, prices: catalog.experiences, vehicles: costModelOn(catalog.settings) ? catalog.costData.vehicles : {} };
 });

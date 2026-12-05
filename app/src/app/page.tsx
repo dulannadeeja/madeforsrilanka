@@ -40,7 +40,7 @@ const KotiyaButton = ({ title, sub }: { title: string; sub: string }) => (
 /** Home (website/fresh-short.html; order and sizes from easy-plan, Dulan 2026-12-01). Key sections first. */
 export default async function Home() {
   const t = await getTranslations("Home"), tAll = await getTranslations();
-  const { trips, groups, settings } = await getCatalog();
+  const { trips, groups, settings, costs } = await getCatalog();
   const { guides, cars } = await getFleet();
   const falls = (await getThings()).things.find((x) => x.id === "falls");
   const by = Object.fromEntries(trips.map((t) => [t.slug, t]));
@@ -188,7 +188,7 @@ export default async function Home() {
         { kind: t("raptor.wholeTrip"), title: t("raptor.fourByFour"), meta: t("raptor.everyDay"), price: <><small className="text-[14px] font-normal tracking-normal text-[#A9A99C]">{t("raptor.from")}</small> <Money usd={get(settings, "car.upgrade_4x4")} /></>, cta: t("raptor.seeOnTrip"), href: `/trips/${lead?.slug ?? "the-classic"}` },
       ]} />
 
-      <Sec id="dollar"><DollarCalc settings={settings} trip={lead?.name ?? tAll("Header.tripNames.the-classic")} tripHref={`/trips/${lead?.slug ?? "the-classic"}`} /></Sec>
+      <Sec id="dollar"><DollarCalc settings={settings} trip={lead?.name ?? tAll("Header.tripNames.the-classic")} tripHref={`/trips/${lead?.slug ?? "the-classic"}`} {...(lead && costs[lead.slug] ? { cost: costs[lead.slug], nights: lead.nights } : {})} /></Sec>
 
       <Sec id="real">
         <h2 className="text-[30px] font-medium leading-[1.05] tracking-[-0.03em] sm:text-[clamp(30px,4.2vw,48px)]">{t("real.title")}</h2>
