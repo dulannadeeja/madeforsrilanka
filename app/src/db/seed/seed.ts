@@ -11,7 +11,9 @@ import data from "./mockup-data.json";
 import xll from "./xll.json"; // approximate map pins for things to do (the mockup's XLL), samples
 import xsea from "./xsea.json"; // months each thing runs, and why not (the mockup's XSEA, XWHY)
 import PLAIN from "./plain-names.json";
-import NEW from "./things-new.json"; // 84 things to do from research/things-to-do, samples (Dulan, 2026-12-05)
+import NEW from "./things-new.json";
+import POP from "./popularity.json"; // popularity 0-100 for Kotiya's picks (Dulan, 2026-12-05)
+import OLDPH from "./old-thing-photos.json"; // example photos for the first 18, replacing AI placeholders (Dulan, 2026-12-05) // 84 things to do from research/things-to-do, samples (Dulan, 2026-12-05)
 import TICKETS from "./ticket-prices.json"; // sample ticket prices of included activities (Dulan, 2026-12-04) // plain, search-friendly trip names shown first (Dulan, 2026-12-03)
 const XLL: Record<string, number[]> = xll;
 const XSEA: Record<string, number[]> = xsea.months, XWHY: Record<string, string> = xsea.why;
@@ -39,6 +41,9 @@ export async function seed(db: Db) {
       placeId: Object.entries<any>(D.PLC).find(([, p]) => p.p && p.x?.length === 1 && p.x[0] === x.id)?.[0] ?? null,
     })));
     await tx.insert(t.experiences).values((NEW as any).experiences);
+    for (const [id, v] of Object.entries<any>(OLDPH.photos))
+      await tx.update(t.experiences).set({ image: v.image, details: { ...(D.EXD[id] ?? {}), ph: v.ph } }).where(eq(t.experiences.id, id));
+    for (const [id, p] of Object.entries(POP.scores)) await tx.update(t.experiences).set({ popularity: p }).where(eq(t.experiences.id, id));
 
     // Places: place pages (PLC), route stops (PNAME + PLL) and towns for the own-hotel check (OWNTOWN)
     const coords = (id: string): [number, number] | null => D.PLL[id] ?? D.PLLX[id] ?? null;

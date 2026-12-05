@@ -13,7 +13,7 @@ export type ExpDetails = { hl?: string[]; inc?: string[]; exc?: string[]; st?: [
   ph?: { src: string; cap: string; by: string; lic: string; url: string }[]; sample?: boolean; estimated?: boolean };
 export type Thing = {
   id: string; name: string; placeLabel: string; region: string | null; timeText: string | null; fromPriceUsd: number; bestMonths: string | null;
-  effort: "Easy" | "Moderate" | "Hard" | null; kids: boolean; older: boolean; feelings: string[]; image: string | null; isDayTrip: boolean;
+  effort: "Easy" | "Moderate" | "Hard" | null; kids: boolean; older: boolean; feelings: string[]; image: string | null; isDayTrip: boolean; popularity: number;
   lat: number | null; lng: number | null; placePage: string | null; options: ExpOption[];
   /** Months it runs (0–11); null = all year. offNote says why it does not run in the other months. */
   months: number[] | null; offNote: string | null;
@@ -38,7 +38,7 @@ export const getThings = cache(async () => {
   // so a trip or a saved plan that has one shows its name (Dulan, 2026-12-05).
   const things: Thing[] = exps.filter((x) => x.status === "live").map((x) => ({
     id: x.id, name: x.name, placeLabel: x.placeLabel, region: x.region, timeText: x.timeText, fromPriceUsd: costOn && optsOf(x.id).length ? Math.min(...optsOf(x.id).map((o) => o.priceFor2Usd)) : x.fromPriceUsd ?? 0, bestMonths: x.bestMonths,
-    effort: x.effort, kids: x.goodWithKids, older: x.goodForOlder, feelings: x.feelings, image: x.image, isDayTrip: x.isDayTrip, lat: x.lat, lng: x.lng, months: x.months, offNote: x.offNote,
+    effort: x.effort, kids: x.goodWithKids, older: x.goodForOlder, feelings: x.feelings, image: x.image, isDayTrip: x.isDayTrip, popularity: x.popularity, lat: x.lat, lng: x.lng, months: x.months, offNote: x.offNote,
     placePage: placeOf[x.id] ?? null,
     options: optsOf(x.id).map((o) => ({ name: o.name, detail: o.detail, priceFor2Usd: o.priceFor2Usd, extraPersonUsd: o.extraPersonUsd })),
   }));
