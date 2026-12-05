@@ -19,6 +19,7 @@ export const PRICE_SETTINGS: { key: string; valueUsd: number; label: string }[] 
   { key: "hire.day_out_km", valueUsd: 60, label: "Car hire: km counted for a day out from the same base" },
   { key: "hire.max_days", valueUsd: 30, label: "Car hire: longest hire in days" },
   { key: "booking.deposit_percent", valueUsd: 30, label: "Deposit to book a trip (%)" },
+  { key: "quote.hold_days", valueUsd: 7, label: "A sent plan keeps its price for this many days" },
 ];
 
 /**

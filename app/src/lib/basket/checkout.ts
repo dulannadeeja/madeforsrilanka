@@ -1,5 +1,7 @@
 import "server-only";
 import { quote, lkDate } from "@/lib/booking/quote";
+import { changedWhileBooking } from "@/lib/booking/hold";
+import { formatMoney } from "@/lib/pricing";
 import { clean, type NewBooking } from "@/lib/booking/guest";
 import { getThings } from "@/lib/data/things";
 import { priceBasket } from "./price";
@@ -15,7 +17,7 @@ const ISO = /^\d{4}-\d{2}-\d{2}$/;
  * pay now = the deposit on the round trip and the things added to its days, plus the day trips in full.
  * Form fields: date (arrival, with a round trip), day-<id> (each day trip's date), hotel (pickup hotel, with day trips).
  */
-export async function basketBooking(raw: string, f: FormData, say: SayError): Promise<{ booking: NewBooking } | { error: string; field?: string }> {
+export async function basketBooking(raw: string, f: FormData, say: SayError): Promise<{ booking: NewBooking } | { error: string; field?: string; price?: number }> {
   let json: unknown = null;
   try { json = JSON.parse(raw); } catch { /* checked below */ }
   const p = await priceBasket(parseBasket(json));
@@ -49,6 +51,9 @@ export async function basketBooking(raw: string, f: FormData, say: SayError): Pr
   const total = (T?.total ?? 0) + days.reduce((a, x) => a + x.q.total, 0), dueNow = (T?.dueNow ?? 0) + days.reduce((a, x) => a + x.q.total, 0);
   // The two ways of adding up must agree; if not, something changed while the guest was paying.
   if (total !== p.sums.total || dueNow !== p.sums.now) return { error: say("priceChanged") };
+  // The price changed since the guest opened checkout (decisions.md 2026-12-05): show it; pressing Book again books at the new price.
+  const seen = f.get("seen") == null ? null : Number(f.get("seen"));
+  if (changedWhileBooking(seen, total)) return { error: say("bookPriceChanged", { from: formatMoney(seen!), to: formatMoney(total) }), price: total };
   return {
     booking: {
       kind: T ? "trip" : "day_trip", tripSlug: T?.tripSlug ?? null, arrivalDate: T ? arrival : days.map((x) => x.date).sort()[0],

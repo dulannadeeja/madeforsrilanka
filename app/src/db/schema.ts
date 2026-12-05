@@ -314,6 +314,25 @@ export const planRequests = pgTable("plan_requests", {
 });
 
 /**
+ * A saved price (decisions.md 2026-12-05): a plan sent by "Send me this plan" (later: made by our crew) keeps these lines and total
+ * until `expires_at`. Booking the same plan before then pays this price, even if today's price is higher or lower.
+ */
+export const quotes = pgTable("quotes", {
+  id: serial("id").primaryKey(),
+  code: text("code").notNull().unique(), // random; in the Book link
+  source: text("source").notNull(), // "plan_email" (later "crew")
+  kind: text("kind").notNull(),
+  tripSlug: text("trip_slug"),
+  query: text("query").notNull(), // the exact plan; a different plan is not held
+  lines: jsonb("lines").notNull(), // [{ label, sub, amount }], words as phrases
+  total: integer("total_usd").notNull(),
+  dueNow: integer("due_now_usd").notNull(),
+  planRequestId: integer("plan_request_id").references(() => planRequests.id),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+});
+
+/**
  * "Call me back" (mockup callback sheet): a guest asks a crew member to phone them. No sign-up.
  * The crew is told by email; the row is the record if the email can't be sent.
  */
