@@ -12,7 +12,7 @@ const span = (label: string): [number, number] | null => {
 
 /**
  * The booked trip, day by day, built from the same plan the guest booked (shorter trips, extra beach nights,
- * the flight home). Like the trip page, the last day is the drive to the airport. Things listed are the tickets included plus the extras the guest added.
+ * the flight home). Like the trip page, the last day is the drive to the airport. Things listed are the tickets included (less any the guest removed) plus the extras the guest added.
  * Words made here (the extra beach nights, the airport day) come from messages ("InTrip"); day titles and places come from the content.
  */
 export function bookedDays(t: TripDetail, plan: Plan, say: SayInTrip): TripDayLine[] {
@@ -21,7 +21,7 @@ export function bookedDays(t: TripDetail, plan: Plan, say: SayInTrip): TripDayLi
   for (const r of v.rows) {
     const s = span(r.dayLabel);
     if (!s) continue;
-    const things = [...r.included, ...r.addOns.filter((id) => plan.adds.includes(id))].map(exp);
+    const things = [...r.included.filter((id) => !v.drop.includes(id)), ...r.addOns.filter((id) => plan.adds.includes(id))].map(exp);
     L.push({ first: s[0], last: s[1], label: r.dayLabel, place: name(r.to), title: r.title, effort: r.effort, things, note: r.note ?? null });
   }
   if (v.beach > 0) {

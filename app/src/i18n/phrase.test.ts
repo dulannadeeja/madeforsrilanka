@@ -25,6 +25,7 @@ describe("saved words are phrases, made into words when shown (decisions.md 2026
     expect(lineText({ key: "hotels", amount: 1, nights: 7, rooms: 2 }, o).map(r)).toEqual(["Hotels", "Simple + 1 changed · 7 nights · 2 rooms"]);
     expect(lineText({ key: "driverStay", amount: 1, nights: 7 }, o).map(r)).toEqual(["Driver-guide's stay", "7 nights · USD 15 a night"]);
     expect(lineText({ key: "car", amount: 1 }, o).map(r)).toEqual(["Car, driver-guide and every km", "Car, picked for 2"]);
+    expect(lineText({ key: "tickets", amount: 1, names: ["Sigiriya", "Yala"] }, o).map(r)[1]).toMatch(/^without Sigiriya, Yala · /);
     expect(lineText({ key: "treatment", amount: 1, label: "Massage" }, o).map(r)).toEqual(["Massage", "partner to confirm"]);
   });
   it("phrases survive being saved as JSON", () => {

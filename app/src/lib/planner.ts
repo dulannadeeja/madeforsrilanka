@@ -5,7 +5,7 @@
 import { priceTrip, type HotelLevel, type PriceSettings, type ExperiencePrice } from "@/lib/pricing";
 
 export type Who = "friends" | "couple" | "family" | "slow" | "solo";
-export type Feel = "wild" | "calm" | "rom" | "soc" | "adv" | "loc";
+export type Feel = "wild" | "beach" | "hist" | "tea" | "adv" | "loc";
 export type Answers = {
   who?: Who; hm?: 0 | 1; kids?: string; ages?: "u5" | "5-12" | "teen" | "mix"; size?: number; ssize?: number; mob?: 0 | 1;
   mon?: number | "none"; len?: number | "help"; hol?: number; feel?: Feel[]; ayur?: boolean; do?: string[]; level?: HotelLevel;
@@ -19,10 +19,15 @@ export type PlannerThing = { id: string; name: string; kids: boolean; effort: st
  * The words ("About 1 week" …) are Plan.holiday.h0 … h4 in messages.
  */
 export const HOLIDAYS = [5, 7, 10, 19, 28] as const;
-/** Feelings and their photos, in order. The words are Plan.feel.<id>.name and .sub in messages. */
-export const FEELS: [Feel, string][] = [["wild", "yala-main"], ["calm", "hero_tea_estate"], ["rom", "galle-main"], ["soc", "mirissa-main"], ["adv", "suv"], ["loc", "kandy-main"]];
-/** Feelings → the tags on things to do. */
-const FEEL_TAGS: Record<Feel, string[]> = { wild: ["wild"], calm: ["calm"], rom: ["rom"], soc: ["beach"], adv: ["adv"], loc: ["loc", "hist"] };
+/** What calls you (Dulan, 2026-12-04): the 6 tiles and their photos, in order. The words are Plan.feel.<id>.name and .sub in messages. */
+export const FEELS: [Feel, string][] = [["wild", "yala-main"], ["beach", "mirissa-main"], ["hist", "sigiriya-main"], ["tea", "hero_tea_estate"], ["adv", "suv"], ["loc", "kandy-main"]];
+/** Older keys (saved answers, old links) → the new tiles: calm → tea hills, romantic and nights out → beaches. */
+export const OLD_FEEL: Record<string, Feel> = { calm: "tea", rom: "beach", soc: "beach", nights: "beach", night: "beach" };
+const ALL_FEELS = new Set<string>(FEELS.map(([f]) => f));
+/** Any feeling key → a current one, or undefined. */
+export const toFeel = (k: string): Feel | undefined => (ALL_FEELS.has(k) ? (k as Feel) : OLD_FEEL[k]);
+/** Tiles → the tags on things to do (also the Things to do filter). */
+export const FEEL_TAGS: Record<Feel, string[]> = { wild: ["wild"], beach: ["beach"], hist: ["hist"], tea: ["calm"], adv: ["adv"], loc: ["loc"] };
 export const MAIN_STEPS: Step[] = ["who", "mon", "len", "feel", "do", "level"];
 
 export function steps(a: Answers): Step[] {
@@ -64,12 +69,12 @@ export function chooseTrip(a: Answers, trips: Record<string, PlannerTrip>): Plan
   if (xmas && n >= 9 && n <= 15) want.push("christmas");
   if (sum) {
     if (a.hm === 1) want.push("summer-honeymoon"); else if (a.who === "family") want.push("summer-family");
-    else if (a.who === "friends" && F.includes("adv")) want.push("surf-chill"); else want.push(n <= 9 ? "green-season-east" : "summer-island");
+    else if (a.who === "friends" && (F.includes("adv") || F.includes("beach"))) want.push("surf-chill"); else want.push(n <= 9 ? "green-season-east" : "summer-island");
   } else {
     if (a.hm === 1) want.push(n <= 6 ? "beach-romance" : "honeymoon"); else if (a.who === "family") want.push("family-island");
     else if (a.who === "slow") want.push(n >= 21 ? "winter-sun" : n <= 5 ? "tea-hills-trains" : "slow-gentle");
-    else if (a.who === "friends" && F.includes("adv")) want.push("surf-chill"); else if (F.includes("wild") && n <= 6) want.push("wildlife-whales");
-    else if (a.who === "couple" && F.includes("rom") && n <= 5) want.push("beach-romance");
+    else if (a.who === "friends" && (F.includes("adv") || F.includes("beach"))) want.push("surf-chill"); else if (F.includes("wild") && n <= 6) want.push("wildlife-whales");
+    else if (a.who === "couple" && F.includes("beach") && n <= 5) want.push("beach-romance");
   }
   for (const w of want) { const t = by(w); if (t && Math.abs(t.nights - n) <= 5) return t; }
   const core = (sum ? ["green-season-east", "summer-island", "summer-family"] : ["the-classic", "deep-dive", "full-island", "grand-island", "winter-sun"]).map(by).filter(Boolean);

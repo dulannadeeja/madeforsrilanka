@@ -7,10 +7,9 @@ import { Icon } from "@/components/ui/Icon";
 import { TripCard } from "@/components/trips/TripCard";
 import { CompareBar } from "@/components/trips/Compare";
 import { HeroVideo } from "@/components/home/HeroVideo";
-import { WhoComing } from "@/components/home/WhoComing";
+import { PlanKind } from "@/components/home/PlanKind";
 import { CompareDay } from "@/components/home/CompareDay";
 import { DollarCalc } from "@/components/home/DollarCalc";
-import { DreamBoard } from "@/components/home/DreamBoard";
 import { RealTrips, FromTheRoad } from "@/components/home/RealTrips";
 import { Raptor } from "@/components/home/Raptor";
 import homeData from "@/content/home-data.json";
@@ -48,7 +47,8 @@ export default async function Home() {
   const loved = (groups.find((g) => g.isMostLoved)?.tripSlugs ?? []).map((s) => by[s]).filter(Boolean);
   const lead = by["the-classic"];
   const kotiya = <KotiyaButton title={t("kotiya.title")} sub={t("kotiya.sub")} />;
-  const picks = Object.fromEntries(homeData.who.map((w) => [w.trip, by[w.trip] && { name: by[w.trip].name, nights: by[w.trip].nights, totalFor2: by[w.trip].totalFor2.Simple }]).filter(([, v]) => v));
+  const pickSlugs = [...new Set(homeData.who.flatMap((w) => [w.trip, ...Object.values(w.byFeel as Partial<Record<string, string>>).filter((s): s is string => !!s)]))];
+  const picks = Object.fromEntries(pickSlugs.map((s) => [s, by[s] && { name: by[s].name, nights: by[s].nights, totalFor2: by[s].totalFor2.Simple }]).filter(([, v]) => v));
 
   return (
     <main>
@@ -83,8 +83,8 @@ export default async function Home() {
         <div className="mt-5 text-center"><ButtonLink href="/trips" variant="ink" large chevron>{t("ready.seeAll")}</ButtonLink></div>
       </Sec>
 
-      {/* 3 Who's coming */}
-      <Sec id="vibes"><H2 center>{t("who.title")}</H2><p className="mx-auto mt-2 max-w-[62ch] text-center text-mute">{t("who.sub")}</p><div className="mt-4 sm:mt-6"><WhoComing who={homeData.who} picks={picks} /></div></Sec>
+      {/* 3 Plan your kind of trip (was Who's coming + How do you want to feel) */}
+      <Sec id="vibes"><H2 center>{t("kind.title")}</H2><p className="mx-auto mt-2 max-w-[62ch] text-center text-mute">{t("kind.sub")}</p><PlanKind who={homeData.who} picks={picks} /></Sec>
 
       {/* 4 Why us */}
       <Sec id="why" white>
@@ -182,7 +182,6 @@ export default async function Home() {
       </Sec>
 
       {/* Lower sections */}
-      <Sec id="dream" white><H2 center>{t("dream.title")}</H2><p className="mx-auto mt-2 max-w-[62ch] text-center text-mute">{t("dream.sub")}</p><DreamBoard dream={homeData.dream} /></Sec>
 
       <Raptor ways={[
         ...(falls ? [{ kind: t("raptor.oneDay"), title: falls.name, meta: t("raptor.pickup", { time: falls.timeText ?? "" }), price: <><Money usd={falls.fromPriceUsd} /> <small className="text-[14px] font-normal tracking-normal text-[#A9A99C]">{t("raptor.forTwo")}</small></>, cta: t("raptor.book"), href: "/things-to-do/falls" }] : []),

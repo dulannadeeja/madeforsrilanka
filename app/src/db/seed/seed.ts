@@ -9,7 +9,8 @@ import { PRICE_SETTINGS } from "../price-keys";
 import data from "./mockup-data.json";
 import xll from "./xll.json"; // approximate map pins for things to do (the mockup's XLL), samples
 import xsea from "./xsea.json"; // months each thing runs, and why not (the mockup's XSEA, XWHY)
-import PLAIN from "./plain-names.json"; // plain, search-friendly trip names shown first (Dulan, 2026-12-03)
+import PLAIN from "./plain-names.json";
+import TICKETS from "./ticket-prices.json"; // sample ticket prices of included activities (Dulan, 2026-12-04) // plain, search-friendly trip names shown first (Dulan, 2026-12-03)
 const XLL: Record<string, number[]> = xll;
 const XSEA: Record<string, number[]> = xsea.months, XWHY: Record<string, string> = xsea.why;
 
@@ -65,6 +66,7 @@ export async function seed(db: Db) {
       id: x.id, name: x.n, placeLabel: x.pl, region: x.rg, timeText: x.t, fromPriceUsd: x.p, bestMonths: x.mo,
       effort: x.e, goodWithKids: !!x.k, goodForOlder: !!x.o, months: XSEA[x.id] ?? null, offNote: XWHY[x.id] ?? null, lat: XLL[x.id]?.[0] ?? null, lng: XLL[x.id]?.[1] ?? null, feelings: x.f ?? [], image: x.img, isDayTrip: !!x.day,
       easierChoice: D.TALT[x.id] ?? null, details: D.EXD[x.id] ?? null,
+      ...(() => { const k = (TICKETS as Record<string, unknown>)[x.id]; return Array.isArray(k) ? { ticketAdultUsd: k[0], ticketChildUsd: k[1], ticketGroupUsd: k[2], ticketLocked: TICKETS._locked.includes(x.id) } : {}; })(),
       placeId: Object.entries<any>(D.PLC).find(([, p]) => p.p && p.x?.length === 1 && p.x[0] === x.id)?.[0] ?? null,
     })));
     await tx.insert(t.areas).values(D.AREAS.map((a: any, i: number) => ({ slug: a.slug, name: a.n, position: i, regions: a.regs, image: a.img, line: a.line, tip: a.tip })));
