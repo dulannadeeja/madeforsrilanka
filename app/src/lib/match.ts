@@ -1,7 +1,7 @@
 /**
  * Trip match (decisions.md 2026-12-05; the mockup's kMatch): scores every listed trip from its own days (things to do and their
  * feeling tags, nights at a beach stop), the group and the season, and returns the best fit plus a shorter and a longer trip,
- * each with 2 "why it fits" lines. Used by home "Plan your kind of trip"; the planner moves to it next.
+ * each with 2 "why it fits" lines. Used by home "Plan your kind of trip"; the planner ranks with rankTrips (planner.ts chooseTrip).
  * Checked against the mockup: match.test-data.json. Months are 0–11.
  */
 import { FEEL_TAGS, type Feel } from "@/lib/planner";
@@ -22,22 +22,26 @@ export type Why = { day: string; add: boolean } & ({ thing: string; name: string
 export type Role = "best" | "shorter" | "longer" | "also";
 export type MatchResult = { slug: string; role: Role; why: Why[]; note: string | null };
 /** feel: 1 or 2 tiles, the first counts more. who: a home group key (friends, couples, families, slow, solo). */
-export type Ask = { feel: Feel[]; who?: string | null; when?: Season | null };
+/** when: a "When?" chip, or a list of months (the planner's arrival month). */
+export type When = Season | readonly number[];
+export type Ask = { feel: Feel[]; who?: string | null; when?: When | null };
+const monthsOf = (w: When): readonly number[] => (typeof w === "string" ? SEASONS[w] : w);
 
 const WEIGHT = [1, 0.6];
 /** Coast nights count as beach only in that coast's season (Dulan, 2026-12-05; mockup kmInSeason): east Apr–Sep, south and west Oct–Apr. */
-const inSeason = (place: string, when: Season | null | undefined) => {
+const inSeason = (place: string, when: When | null | undefined) => {
   if (!when) return true;
-  const m: readonly number[] = SEASONS[when];
+  const m = monthsOf(when);
   return /Trinco|Arugam|Nilaveli|Pasikudah|Uppuveli/.test(place) ? m.some((x) => x >= 3 && x <= 8) : m.some((x) => x >= 9 || x <= 3);
 };
 
 /** Focus weight: a trip with no fitting day keeps 60% of its score (tested over 1,110 asks, 2026-12-05). */
 const FB = 0.6;
-export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, MatchThing>): MatchResult[] {
+/** Every trip with its score, best first (score 0 left out: a bad month, or not for families). The mockup's kRank. */
+export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, MatchThing>) {
   const { feel, who, when } = ask;
   const has = (id: string, f: Feel) => !!things[id] && things[id].feelings.some((t) => FEEL_TAGS[f].includes(t));
-  const scored = trips.map((T) => {
+  return trips.map((T) => {
     const D = T.days.map((d) => ({ ...d, coast: beachDays([d]), place: d.placeText.split(" to ").pop() ?? d.placeText }));
     const inc = new Set(D.flatMap((d) => d.included)), all = new Set([...inc, ...D.flatMap((d) => d.addOns)]);
     let fs = 0, ws = 0;
@@ -53,12 +57,18 @@ export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, 
     const fit = ws ? fs / ws : 0, wf = !who ? 1 : T.whoFor.includes(who) ? 1 : who === "families" ? 0 : 0.5, ft = T.season;
     let sf = 1;
     if (ft) {
-      if (when) { const m: readonly number[] = SEASONS[when]; sf = m.some((x) => ft.great.includes(x)) ? 1 : m.some((x) => ft.ok.includes(x)) ? 0.7 : 0; }
+      if (when) { const m = monthsOf(when); sf = m.some((x) => ft.great.includes(x)) ? 1 : m.some((x) => ft.ok.includes(x)) ? 0.7 : 0; }
       else if (ft.great.length <= 2) sf = 0.6;
     }
     const lf = T.nights < 5 ? 0.8 : T.nights > 16 ? 0.85 : 1;
-    return { T, D, sf, fit, score: (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * lf * (T.isPick ? 1.05 : 1) };
+    return { T, D, sf, fit, lf, score: (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * lf * (T.isPick ? 1.05 : 1) };
   }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score || a.T.nights - b.T.nights || (a.T.slug < b.T.slug ? -1 : 1));
+}
+
+export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, MatchThing>): MatchResult[] {
+  const { feel, when } = ask;
+  const has = (id: string, f: Feel) => !!things[id] && things[id].feelings.some((t) => FEEL_TAGS[f].includes(t));
+  const scored = rankTrips(ask, trips, things);
   if (!scored.length) return [];
   type R = (typeof scored)[number];
   const b = scored[0], ok = (r: R) => !feel.length || r.fit >= b.fit / 2;

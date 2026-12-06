@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { MONTH_IDS, useMonths } from "@/i18n/months";
 import { experiencePrice, get } from "@/lib/pricing";
-import { chooseTrip, childAges, FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
+import { alsoTrips, chooseTrip, childAges, FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
   toFeel, type Answers, type Feel, type Step } from "@/lib/planner";
 import { useKotiya } from "@/lib/useKotiya";
 import type { PlannerData } from "@/lib/data/planner";
@@ -78,10 +78,10 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   // Home "Plan your kind of trip" feelings, 1 or 2 (older keys in old links are moved to the new tiles).
   const feelPre = [...new Set((preset.feel ?? "").split(",").map(toFeel).filter((f): f is Feel => !!f))].slice(0, 2);
   const curSel = sel ?? a.feel ?? feelPre;
-  const set = (p: Partial<Answers>) => { save({ ...a, ...p }); setSel(null); setDsel(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
-  const edit = (s: Step) => { const st = steps(a), i = st.indexOf(s === "hol" ? "len" : s); if (i < 0) return; const n = { ...a }; st.slice(i).forEach((x) => delete n[x]); if (s === "len" || s === "hol") delete n.hol; save(n); setSel(null); setDsel(null); };
+  const set = (p: Partial<Answers>) => { save({ ...a, tpick: undefined, ...p }); setSel(null); setDsel(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
+  const edit = (s: Step) => { const st = steps(a), i = st.indexOf(s === "hol" ? "len" : s); if (i < 0) return; const n = { ...a }; st.slice(i).forEach((x) => delete n[x]); delete n.tpick; if (s === "len" || s === "hol") delete n.hol; save(n); setSel(null); setDsel(null); };
   const reset = () => { save({}); setSel(null); setDsel(null); };
-  const t = chooseTrip(a, data.trips), T = data.trips[t.slug], nd = nightsDelta(a, t), n0 = nights(a);
+  const t = chooseTrip(a, data.trips, data.match), also = alsoTrips(a, data.trips, data.match), T = data.trips[t.slug], nd = nightsDelta(a, t), n0 = nights(a);
   const priced = n0 ? planPrice({ ...a, level: a.level ?? "Boutique" }, t, data.settings, data.prices, data.vehicles) : null;
   const [ad, ch] = people(a), heads = ad + ch;
   const xp = (id: string) => (data.prices[id] ? experiencePrice(data.prices[id], Math.min(8, heads)) : 0);
@@ -122,7 +122,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
           {on && <span className="absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-lime text-ink" aria-hidden>✓</span>}
           <span className="relative grid"><b className="font-semibold">{tp(`feel.${k}.name`)}</b><small className="text-small">{tp(`feel.${k}.sub`)}</small></span>
         </button>); })}</div>
-      <button type="button" aria-pressed={!!a.ayur} onClick={() => save({ ...a, ayur: !a.ayur })} className={`inline-flex min-h-[46px] w-fit items-center gap-2 rounded-full px-4 ${a.ayur ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>
+      <button type="button" aria-pressed={!!a.ayur} onClick={() => save({ ...a, tpick: undefined, ayur: !a.ayur })} className={`inline-flex min-h-[46px] w-fit items-center gap-2 rounded-full px-4 ${a.ayur ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>
         <span aria-hidden>{a.ayur ? "✓" : "+"}</span>{tp("ayur")}</button>
       <Button variant="ink" large disabled={!curSel.length} onClick={() => set({ feel: curSel })} className="disabled:opacity-50">{curSel.length ? tp("continueWith", { feels: feelLabel(tp, curSel) }) : tp("pickOne")} <Icon name="chev" /></Button>
     </div>);
@@ -173,6 +173,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
           <p className="text-[26px] font-medium tracking-tight">{tp("tripNights", { trip: T.name, n: nn })}</p>
           {n0 && t.nights !== n0 && <p className="text-mute">{nn === n0 ? tp("setTo", { n: n0, how: nd > 0 ? tp("extraSea", { n: nd }) : tp("fewerRest", { n: -nd }) }) : tp("closest", { n: nn })}</p>}
           <p>{T.stops}</p>
+          {also.length > 0 && <p className="text-mute">{tp("alsoGood")}{" "}{also.map((x, i) => <span key={x.slug}>{i > 0 && ", "}<button type="button" onClick={() => save({ ...a, tpick: x.slug, do: [] })} className="min-h-[44px] text-ink underline underline-offset-[3px]">{tp("tripNights", { trip: x.name, n: x.nights })}</button></span>)}</p>}
           {hard.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("oneHard", { list: hard.join(", ") })}</p>}
           <p className="text-mute">{tp("line", { feels: feelLabel(tp, a.feel ?? []), level: a.level ? tl(a.level) : "", people: tp("opt.people", { n: heads }) })}{ch ? tp("kidsIn", { n: ch }) : ""}{typeof a.mon === "number" ? tp("arriving", { month: months.long(a.mon) }) : ""}{a.hm === 1 ? tp("hmCake") : ""}</p>
           <p className="text-[34px] font-medium tabular-nums">{formatMoney(priced.total)} <small className="text-base font-normal text-mute">{tp("totalEach", { price: formatMoney(priced.perPerson) })}</small></p>

@@ -4,6 +4,7 @@ import { asc } from "drizzle-orm";
 import * as t from "@/db/schema";
 import { getDb } from "./db";
 import { getCatalog } from "./catalog";
+import { getMatchData } from "./match";
 import { maxShorter, type Day } from "@/lib/trips/days";
 import { tripCost, tripKm } from "@/lib/trips/cost-info";
 import { costModelOn } from "@/lib/pricing";
@@ -11,11 +12,11 @@ import type { PlannerThing, PlannerTrip } from "@/lib/planner";
 
 export type PlannerData = Awaited<ReturnType<typeof getPlannerData>>;
 
-/** What Kotiya needs, sent to the browser once: every ready trip (nights, how much shorter it can be, tickets and extras), things to do, prices. */
+/** What Kotiya needs, sent to the browser once: the trip match's data (the planner ranks trips with it), every ready trip (nights, how much shorter it can be, tickets and extras), things to do, prices. */
 export const getPlannerData = cache(async () => {
   const db = await getDb();
-  const [tripRows, routes, days, exps, catalog] = await Promise.all([db.select().from(t.trips), db.select().from(t.tripRoutes),
-    db.select().from(t.tripDays).orderBy(asc(t.tripDays.position)), db.select().from(t.experiences).orderBy(asc(t.experiences.position)), getCatalog()]);
+  const [tripRows, routes, days, exps, catalog, match] = await Promise.all([db.select().from(t.trips), db.select().from(t.tripRoutes),
+    db.select().from(t.tripDays).orderBy(asc(t.tripDays.position)), db.select().from(t.experiences).orderBy(asc(t.experiences.position)), getCatalog(), getMatchData()]);
   const hidden = new Set(exps.filter((x) => x.status !== "live").map((x) => x.id)); // never offered as a new extra (tickets included still show)
   const order = ["main", "w", "s"];
   const trips: Record<string, PlannerTrip & { image: string | null; plainLine: string | null; from: number }> = {};
@@ -35,5 +36,5 @@ export const getPlannerData = cache(async () => {
   }
   const things: Record<string, PlannerThing> = Object.fromEntries(exps.map((x) => [x.id, { id: x.id, name: x.name, kids: x.goodWithKids, effort: x.effort,
     feelings: x.feelings, months: x.months, offNote: x.offNote, image: x.image, timeText: x.timeText }]));
-  return { trips, things, settings: catalog.settings, prices: catalog.experiences, vehicles: costModelOn(catalog.settings) ? catalog.costData.vehicles : {} };
+  return { trips, things, match: { trips: match.trips, things: match.things }, settings: catalog.settings, prices: catalog.experiences, vehicles: costModelOn(catalog.settings) ? catalog.costData.vehicles : {} };
 });

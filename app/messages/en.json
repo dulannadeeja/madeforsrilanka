@@ -1208,6 +1208,7 @@
     "change": "Change {what}: {value}",
     "samplePhoto": "Sample photo",
     "tripNights": "{trip} · {n} nights",
+    "alsoGood": "Also good for you:",
     "setTo": "Set to your {n} nights: {how}.",
     "extraSea": "{n} extra nights by the sea",
     "fewerRest": "{n} fewer rest nights",
