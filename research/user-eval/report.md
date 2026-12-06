@@ -90,3 +90,7 @@ No ranking change (Dulan). T50 (May, wanted the east coast) still gets Heart of 
 The group questions now end with "Another size" (− / + counters). H03 can enter 3 adults and 1 child (before: priced as 4 adults and 1 child). H07 and H11 can enter 2 friends (before: had to pick 3). Checked in the mockup test and in the app.
 
 Problem 7: 3 new draft trips were added to `research/gaps/draft-trips.json` (Two Bases, No Rush; Elephants & Tea Mist; Under the Reef). They are hidden until the owner checks them, so the guest results do not change yet.
+
+## After fix 9 (2026-12-06): Ayurveda by nights
+
+H30 (21 nights, Ayurveda) now gets Winter Sun shortened to 21 nights: 5 hotel changes, no hard climb, 7 cure days, USD 6,130 (sample). Before: The Long Way Round, 9 changes, a hard climb, 3 Ayurveda days. Guests asking 17–20 nights get the Ayurveda Retreat (10 cure days) with extra beach nights.
