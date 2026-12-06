@@ -258,7 +258,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
               <h3 className="text-[17px] font-semibold">{tp("good.title")}</h3>
               {nd.length > 0 && <p className="text-mute">{tp("good.told", { list: nd.map((c) => tp(`opt.sp.${c}`).toLowerCase()).join(", ") })}</p>}
               <ul className="grid list-disc gap-1.5 pl-5">
-                {t.longest && <li>{tp("good.drive", { from: t.longest.from, to: t.longest.to, time: driveTime(t.longest.minutes, tdr) })}</li>}
+                {t.longest && <li>{tp.rich("good.drive", { from: t.longest.from, to: t.longest.to, time: driveTime(t.longest.minutes, tdr), nw: (x) => <span className="whitespace-nowrap">{x}</span> })}</li>}
                 {li("vegan", tp("good.food"))}
                 {li("pool", tp(`good.pool${a.level ?? "Boutique"}`) + " " + tp("good.poolAsk"))}
                 {li("stepfree", tp("good.stepfree"))}

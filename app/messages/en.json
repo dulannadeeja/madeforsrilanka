@@ -1337,7 +1337,7 @@
     "good": {
       "title": "Good to know",
       "told": "You told us: {list}. We send this with your plan.",
-      "drive": "Longest drive: {from} to {to}, about {time}, with stops on the way.",
+      "drive": "Longest drive: {from} to {to}, about <nw>{time}</nw>, with stops on the way.",
       "food": "Vegan or vegetarian food is easy: rice and curry has many vegetable dishes. Tell us about any allergy.",
       "poolSimple": "Simple hotels: a pool where possible.",
       "poolBoutique": "Boutique hotels: most have a pool.",
