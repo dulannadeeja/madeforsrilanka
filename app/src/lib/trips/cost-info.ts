@@ -1,7 +1,7 @@
 /**
  * What the cost model needs about a trip as planned (decisions.md 2026-12-04): its km and the tickets the guest keeps.
  * km = road km between stops (the drive to the airport too) + each activity's km from its stop and back + the road to the beach for extra beach nights.
- * An activity's km is the saved Google Maps km (experiences.km_from_stay); until it is saved, the site's road estimate between the two map points, there and back.
+ * An activity's km is the measured road km there and back (experiences.km_from_stay, OpenStreetMap, decisions.md 2026-12-06); until it is saved, the site's road estimate between the two map points, there and back.
  */
 import type { HotelLevel, TicketPrice, TripCost, VehicleCost } from "@/lib/pricing";
 import { dayPlaces, isDeparture, leg, tripFacts, type Day, type LatLng, type Leg } from "./days";

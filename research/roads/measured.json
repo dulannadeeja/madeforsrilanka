@@ -1,0 +1,1370 @@
+{
+ "source": "OpenStreetMap data via the OSRM public router (router.project-osrm.org)",
+ "measured": "2026-12-06",
+ "stops": {
+  "airport|anuradhapura": [
+   178,
+   199
+  ],
+  "airport|arugam": [
+   331,
+   367
+  ],
+  "airport|ella": [
+   218,
+   248
+  ],
+  "airport|elpitiya": [
+   128,
+   111
+  ],
+  "airport|galle": [
+   159,
+   136
+  ],
+  "airport|hikkaduwa": [
+   148,
+   131
+  ],
+  "airport|kandy": [
+   108,
+   134
+  ],
+  "airport|mirissa": [
+   183,
+   157
+  ],
+  "airport|nuwara": [
+   161,
+   195
+  ],
+  "airport|polonnaruwa": [
+   200,
+   221
+  ],
+  "airport|sigiriya": [
+   152,
+   172
+  ],
+  "airport|trinco": [
+   240,
+   270
+  ],
+  "airport|udawalawe": [
+   187,
+   226
+  ],
+  "airport|yala": [
+   305,
+   271
+  ],
+  "anuradhapura|arugam": [
+   309,
+   356
+  ],
+  "anuradhapura|ella": [
+   231,
+   293
+  ],
+  "anuradhapura|elpitiya": [
+   269,
+   285
+  ],
+  "anuradhapura|galle": [
+   301,
+   310
+  ],
+  "anuradhapura|hikkaduwa": [
+   290,
+   305
+  ],
+  "anuradhapura|kandy": [
+   135,
+   163
+  ],
+  "anuradhapura|mirissa": [
+   324,
+   331
+  ],
+  "anuradhapura|nuwara": [
+   208,
+   255
+  ],
+  "anuradhapura|polonnaruwa": [
+   101,
+   118
+  ],
+  "anuradhapura|sigiriya": [
+   70,
+   92
+  ],
+  "anuradhapura|trinco": [
+   108,
+   119
+  ],
+  "anuradhapura|udawalawe": [
+   302,
+   361
+  ],
+  "anuradhapura|yala": [
+   334,
+   414
+  ],
+  "arugam|ella": [
+   133,
+   149
+  ],
+  "arugam|elpitiya": [
+   301,
+   284
+  ],
+  "arugam|galle": [
+   278,
+   267
+  ],
+  "arugam|hikkaduwa": [
+   298,
+   286
+  ],
+  "arugam|kandy": [
+   214,
+   252
+  ],
+  "arugam|mirissa": [
+   257,
+   256
+  ],
+  "arugam|nuwara": [
+   187,
+   215
+  ],
+  "arugam|polonnaruwa": [
+   208,
+   238
+  ],
+  "arugam|sigiriya": [
+   262,
+   300
+  ],
+  "arugam|trinco": [
+   247,
+   298
+  ],
+  "arugam|udawalawe": [
+   177,
+   214
+  ],
+  "arugam|yala": [
+   172,
+   201
+  ],
+  "ella|elpitiya": [
+   221,
+   200
+  ],
+  "ella|galle": [
+   197,
+   184
+  ],
+  "ella|hikkaduwa": [
+   217,
+   202
+  ],
+  "ella|kandy": [
+   136,
+   163
+  ],
+  "ella|mirissa": [
+   176,
+   172
+  ],
+  "ella|nuwara": [
+   59,
+   75
+  ],
+  "ella|polonnaruwa": [
+   169,
+   208
+  ],
+  "ella|sigiriya": [
+   186,
+   238
+  ],
+  "ella|trinco": [
+   274,
+   331
+  ],
+  "ella|udawalawe": [
+   96,
+   131
+  ],
+  "ella|yala": [
+   107,
+   134
+  ],
+  "elpitiya|galle": [
+   40,
+   37
+  ],
+  "elpitiya|hikkaduwa": [
+   29,
+   31
+  ],
+  "elpitiya|kandy": [
+   190,
+   182
+  ],
+  "elpitiya|mirissa": [
+   63,
+   57
+  ],
+  "elpitiya|nuwara": [
+   223,
+   230
+  ],
+  "elpitiya|polonnaruwa": [
+   291,
+   280
+  ],
+  "elpitiya|sigiriya": [
+   243,
+   231
+  ],
+  "elpitiya|trinco": [
+   331,
+   329
+  ],
+  "elpitiya|udawalawe": [
+   160,
+   150
+  ],
+  "elpitiya|yala": [
+   185,
+   171
+  ],
+  "galle|hikkaduwa": [
+   19,
+   23
+  ],
+  "galle|kandy": [
+   221,
+   207
+  ],
+  "galle|mirissa": [
+   33,
+   37
+  ],
+  "galle|nuwara": [
+   261,
+   254
+  ],
+  "galle|polonnaruwa": [
+   323,
+   304
+  ],
+  "galle|sigiriya": [
+   274,
+   256
+  ],
+  "galle|trinco": [
+   362,
+   353
+  ],
+  "galle|udawalawe": [
+   138,
+   134
+  ],
+  "galle|yala": [
+   162,
+   156
+  ],
+  "hikkaduwa|kandy": [
+   210,
+   202
+  ],
+  "hikkaduwa|mirissa": [
+   60,
+   59
+  ],
+  "hikkaduwa|nuwara": [
+   244,
+   250
+  ],
+  "hikkaduwa|polonnaruwa": [
+   312,
+   299
+  ],
+  "hikkaduwa|sigiriya": [
+   263,
+   251
+  ],
+  "hikkaduwa|trinco": [
+   351,
+   349
+  ],
+  "hikkaduwa|udawalawe": [
+   157,
+   152
+  ],
+  "hikkaduwa|yala": [
+   182,
+   174
+  ],
+  "kandy|mirissa": [
+   244,
+   228
+  ],
+  "kandy|nuwara": [
+   74,
+   93
+  ],
+  "kandy|polonnaruwa": [
+   139,
+   158
+  ],
+  "kandy|sigiriya": [
+   90,
+   109
+  ],
+  "kandy|trinco": [
+   178,
+   207
+  ],
+  "kandy|udawalawe": [
+   207,
+   245
+  ],
+  "kandy|yala": [
+   241,
+   292
+  ],
+  "mirissa|nuwara": [
+   237,
+   242
+  ],
+  "mirissa|polonnaruwa": [
+   347,
+   325
+  ],
+  "mirissa|sigiriya": [
+   298,
+   277
+  ],
+  "mirissa|trinco": [
+   386,
+   375
+  ],
+  "mirissa|udawalawe": [
+   114,
+   122
+  ],
+  "mirissa|yala": [
+   139,
+   144
+  ],
+  "nuwara|polonnaruwa": [
+   184,
+   224
+  ],
+  "nuwara|sigiriya": [
+   162,
+   200
+  ],
+  "nuwara|trinco": [
+   250,
+   297
+  ],
+  "nuwara|udawalawe": [
+   152,
+   188
+  ],
+  "nuwara|yala": [
+   170,
+   203
+  ],
+  "polonnaruwa|sigiriya": [
+   53,
+   63
+  ],
+  "polonnaruwa|trinco": [
+   105,
+   122
+  ],
+  "polonnaruwa|udawalawe": [
+   260,
+   323
+  ],
+  "polonnaruwa|yala": [
+   256,
+   309
+  ],
+  "sigiriya|trinco": [
+   95,
+   116
+  ],
+  "sigiriya|udawalawe": [
+   274,
+   307
+  ],
+  "sigiriya|yala": [
+   288,
+   359
+  ],
+  "trinco|udawalawe": [
+   363,
+   405
+  ],
+  "trinco|yala": [
+   345,
+   417
+  ],
+  "udawalawe|yala": [
+   93,
+   129
+  ]
+ },
+ "things": {
+  "adams": {
+   "stop": "ella",
+   "km": 3.3,
+   "min": 6,
+   "straight_km": 1.6
+  },
+  "ella-cooking": {
+   "stop": "ella",
+   "km": 3.1,
+   "min": 4,
+   "straight_km": 1.3
+  },
+  "ella-rock": {
+   "stop": "ella",
+   "km": 1.7,
+   "min": 2,
+   "straight_km": 1.5
+  },
+  "ella-zipline": {
+   "stop": "ella",
+   "km": 3.1,
+   "min": 4,
+   "straight_km": 1.3
+  },
+  "lipton-seat": {
+   "stop": "ella",
+   "km": 24.9,
+   "min": 46,
+   "straight_km": 9.3
+  },
+  "adams-peak": {
+   "stop": "nuwara",
+   "km": 73.0,
+   "min": 97,
+   "straight_km": 36.0
+  },
+  "gregory-lake": {
+   "stop": "nuwara",
+   "km": 3.8,
+   "min": 6,
+   "straight_km": 1.8
+  },
+  "horton-plains": {
+   "stop": "nuwara",
+   "km": 31.6,
+   "min": 41,
+   "straight_km": 19.0
+  },
+  "anawilundawa-birdwatching": {
+   "stop": "airport",
+   "km": 69.5,
+   "min": 86,
+   "straight_km": 59.7
+  },
+  "coast-train-colombo-galle": {
+   "stop": "airport",
+   "km": 40.2,
+   "min": 45,
+   "straight_km": 27.6
+  },
+  "colombo-cooking-class": {
+   "stop": "airport",
+   "km": 40.3,
+   "min": 46,
+   "straight_km": 27.7
+  },
+  "colombo-national-museum": {
+   "stop": "airport",
+   "km": 41.4,
+   "min": 47,
+   "straight_km": 30.1
+  },
+  "colombo-street-food-tour": {
+   "stop": "airport",
+   "km": 41.8,
+   "min": 47,
+   "straight_km": 28.7
+  },
+  "colombo-tuk-tuk-tour": {
+   "stop": "airport",
+   "km": 40.3,
+   "min": 46,
+   "straight_km": 27.7
+  },
+  "cycling-colombo-countryside": {
+   "stop": "airport",
+   "km": 40.3,
+   "min": 46,
+   "straight_km": 27.7
+  },
+  "gangaramaya-temple": {
+   "stop": "airport",
+   "km": 40.7,
+   "min": 47,
+   "straight_km": 29.5
+  },
+  "lotus-tower": {
+   "stop": "airport",
+   "km": 39.4,
+   "min": 44,
+   "straight_km": 28.3
+  },
+  "anuradhapura": {
+   "stop": "anuradhapura",
+   "km": 6.0,
+   "min": 10,
+   "straight_km": 4.4
+  },
+  "delft-nainativu-islands": {
+   "stop": "anuradhapura",
+   "km": 254.4,
+   "min": 423,
+   "straight_km": 155.7
+  },
+  "jaffna-city-temples": {
+   "stop": "anuradhapura",
+   "km": 204.2,
+   "min": 226,
+   "straight_km": 157.1
+  },
+  "jaffna-food": {
+   "stop": "anuradhapura",
+   "km": 206.5,
+   "min": 229,
+   "straight_km": 156.8
+  },
+  "kalpitiya-dolphins": {
+   "stop": "anuradhapura",
+   "km": 113.7,
+   "min": 136,
+   "straight_km": 77.3
+  },
+  "kalpitiya-kitesurfing": {
+   "stop": "anuradhapura",
+   "km": 122.6,
+   "min": 154,
+   "straight_km": 73.4
+  },
+  "mannar-baobab-adams-bridge": {
+   "stop": "anuradhapura",
+   "km": 107.3,
+   "min": 141,
+   "straight_km": 91.4
+  },
+  "mihintale": {
+   "stop": "anuradhapura",
+   "km": 18.0,
+   "min": 24,
+   "straight_km": 13.2
+  },
+  "arugam-bay-surf": {
+   "stop": "arugam",
+   "km": 1.7,
+   "min": 3,
+   "straight_km": 1.2
+  },
+  "elephant-rock-muhudu": {
+   "stop": "arugam",
+   "km": 5.5,
+   "min": 9,
+   "straight_km": 4.2
+  },
+  "gal-oya-boat-safari": {
+   "stop": "arugam",
+   "km": 77.6,
+   "min": 95,
+   "straight_km": 57.0
+  },
+  "lahugala-elephants": {
+   "stop": "arugam",
+   "km": 30.3,
+   "min": 56,
+   "straight_km": 19.3
+  },
+  "aukana": {
+   "stop": "sigiriya",
+   "km": 49.8,
+   "min": 63,
+   "straight_km": 27.9
+  },
+  "ayurveda": {
+   "stop": "sigiriya",
+   "km": 0.0,
+   "min": 0,
+   "straight_km": 0.0
+  },
+  "balloon": {
+   "stop": "sigiriya",
+   "km": 0.0,
+   "min": 0,
+   "straight_km": 0.0
+  },
+  "dambulla": {
+   "stop": "sigiriya",
+   "km": 19.0,
+   "min": 28,
+   "straight_km": 16.4
+  },
+  "elephant-ride": {
+   "stop": "sigiriya",
+   "km": 12.6,
+   "min": 20,
+   "straight_km": 9.5
+  },
+  "hurulu": {
+   "stop": "sigiriya",
+   "km": 14.9,
+   "min": 23,
+   "straight_km": 11.3
+  },
+  "batticaloa-lagoon": {
+   "stop": "polonnaruwa",
+   "km": 97.2,
+   "min": 112,
+   "straight_km": 81.7
+  },
+  "kaudulla": {
+   "stop": "polonnaruwa",
+   "km": 37.2,
+   "min": 52,
+   "straight_km": 26.7
+  },
+  "minneriya": {
+   "stop": "polonnaruwa",
+   "km": 18.6,
+   "min": 23,
+   "straight_km": 14.9
+  },
+  "bentota-watersports": {
+   "stop": "elpitiya",
+   "km": 30.7,
+   "min": 36,
+   "straight_km": 23.8
+  },
+  "cook": {
+   "stop": "elpitiya",
+   "km": 0.4,
+   "min": 1,
+   "straight_km": 0.3
+  },
+  "falls": {
+   "stop": "elpitiya",
+   "km": 16.4,
+   "min": 27,
+   "straight_km": 11.8
+  },
+  "homestay": {
+   "stop": "elpitiya",
+   "km": 3.9,
+   "min": 8,
+   "straight_km": 2.9
+  },
+  "kosgoda-turtles": {
+   "stop": "elpitiya",
+   "km": 21.5,
+   "min": 26,
+   "straight_km": 17.1
+  },
+  "lunuganga": {
+   "stop": "elpitiya",
+   "km": 24.9,
+   "min": 33,
+   "straight_km": 19.6
+  },
+  "madu-river": {
+   "stop": "elpitiya",
+   "km": 17.9,
+   "min": 22,
+   "straight_km": 14.0
+  },
+  "bundala": {
+   "stop": "yala",
+   "km": 37.5,
+   "min": 57,
+   "straight_km": 23.6
+  },
+  "kataragama": {
+   "stop": "yala",
+   "km": 37.1,
+   "min": 54,
+   "straight_km": 16.1
+  },
+  "kumana-safari": {
+   "stop": "yala",
+   "km": 46.1,
+   "min": 139,
+   "straight_km": 37.9
+  },
+  "coconut-tree-hill": {
+   "stop": "mirissa",
+   "km": 1.7,
+   "min": 2,
+   "straight_km": 1.5
+  },
+  "hiriketiya": {
+   "stop": "mirissa",
+   "km": 33.3,
+   "min": 39,
+   "straight_km": 27.7
+  },
+  "elephant-transit-home": {
+   "stop": "udawalawe",
+   "km": 15.3,
+   "min": 29,
+   "straight_km": 9.4
+  },
+  "esala-perahera": {
+   "stop": "kandy",
+   "km": 1.7,
+   "min": 4,
+   "straight_km": 0.9
+  },
+  "kandy-dance-show": {
+   "stop": "kandy",
+   "km": 1.7,
+   "min": 4,
+   "straight_km": 0.9
+  },
+  "kitulgala-canyoning": {
+   "stop": "kandy",
+   "km": 62.8,
+   "min": 76,
+   "straight_km": 40.9
+  },
+  "knuckles-trek": {
+   "stop": "kandy",
+   "km": 41.4,
+   "min": 63,
+   "straight_km": 25.4
+  },
+  "galle": {
+   "stop": "galle",
+   "km": 1.1,
+   "min": 2,
+   "straight_km": 0.8
+  },
+  "koggala-kayak": {
+   "stop": "galle",
+   "km": 21.4,
+   "min": 28,
+   "straight_km": 13.4
+  },
+  "hikkaduwa-snorkel": {
+   "stop": "hikkaduwa",
+   "km": 1.0,
+   "min": 3,
+   "straight_km": 1.3
+  },
+  "kanniya-hot-springs": {
+   "stop": "trinco",
+   "km": 6.3,
+   "min": 10,
+   "straight_km": 5.2
+  },
+  "koneswaram-temple": {
+   "stop": "trinco",
+   "km": 3.4,
+   "min": 5,
+   "straight_km": 3.4
+  },
+  "namal-uyana": {
+   "stop": "sigiriya",
+   "km": 17.0,
+   "min": 23,
+   "straight_km": 15.1
+  },
+  "pidurangala": {
+   "stop": "sigiriya",
+   "km": 2.7,
+   "min": 6,
+   "straight_km": 1.0
+  },
+  "ritigala": {
+   "stop": "sigiriya",
+   "km": 32.1,
+   "min": 59,
+   "straight_km": 20.8
+  },
+  "sigiriya": {
+   "stop": "sigiriya",
+   "km": 0.0,
+   "min": 0,
+   "straight_km": 0.0
+  },
+  "village": {
+   "stop": "sigiriya",
+   "km": 12.6,
+   "min": 20,
+   "straight_km": 9.5
+  },
+  "negombo-lagoon-catamaran": {
+   "stop": "airport",
+   "km": 8.2,
+   "min": 15,
+   "straight_km": 6.7
+  },
+  "nilaveli-marble-beach": {
+   "stop": "trinco",
+   "km": 14.5,
+   "min": 20,
+   "straight_km": 12.6
+  },
+  "pigeon-island-snorkel": {
+   "stop": "trinco",
+   "km": 14.0,
+   "min": 19,
+   "straight_km": 12.0
+  },
+  "trinco-whales": {
+   "stop": "trinco",
+   "km": 3.2,
+   "min": 4,
+   "straight_km": 3.0
+  },
+  "nine-arches": {
+   "stop": "ella",
+   "km": 3.7,
+   "min": 6,
+   "straight_km": 2.0
+  },
+  "ravana-falls": {
+   "stop": "ella",
+   "km": 4.7,
+   "min": 6,
+   "straight_km": 3.1
+  },
+  "pasikudah-water-sports": {
+   "stop": "polonnaruwa",
+   "km": 71.3,
+   "min": 85,
+   "straight_km": 61.8
+  },
+  "polonnaruwa": {
+   "stop": "polonnaruwa",
+   "km": 0.0,
+   "min": 0,
+   "straight_km": 0.0
+  },
+  "wasgamuwa": {
+   "stop": "polonnaruwa",
+   "km": 105.8,
+   "min": 174,
+   "straight_km": 25.9
+  },
+  "peradeniya-gardens": {
+   "stop": "kandy",
+   "km": 6.5,
+   "min": 8,
+   "straight_km": 4.8
+  },
+  "pinnawala": {
+   "stop": "kandy",
+   "km": 39.5,
+   "min": 48,
+   "straight_km": 27.1
+  },
+  "spice-garden-matale": {
+   "stop": "kandy",
+   "km": 25.8,
+   "min": 36,
+   "straight_km": 20.2
+  },
+  "tooth": {
+   "stop": "kandy",
+   "km": 1.7,
+   "min": 3,
+   "straight_km": 0.8
+  },
+  "udawattakele": {
+   "stop": "kandy",
+   "km": 1.9,
+   "min": 3,
+   "straight_km": 1.1
+  },
+  "rafting": {
+   "stop": "nuwara",
+   "km": 74.6,
+   "min": 91,
+   "straight_km": 41.2
+  },
+  "tea": {
+   "stop": "nuwara",
+   "km": 4.2,
+   "min": 8,
+   "straight_km": 2.2
+  },
+  "tea-plucking": {
+   "stop": "nuwara",
+   "km": 3.9,
+   "min": 6,
+   "straight_km": 2.1
+  },
+  "train": {
+   "stop": "nuwara",
+   "km": 27.8,
+   "min": 52,
+   "straight_km": 11.6
+  },
+  "ratnapura-gem-mining": {
+   "stop": "elpitiya",
+   "km": 115.4,
+   "min": 110,
+   "straight_km": 50.9
+  },
+  "sinharaja": {
+   "stop": "elpitiya",
+   "km": 92.5,
+   "min": 110,
+   "straight_km": 32.8
+  },
+  "tube": {
+   "stop": "elpitiya",
+   "km": 6.7,
+   "min": 12,
+   "straight_km": 4.5
+  },
+  "rekawa-turtle-watch": {
+   "stop": "mirissa",
+   "km": 53.3,
+   "min": 55,
+   "straight_km": 39.4
+  },
+  "secret-beach": {
+   "stop": "mirissa",
+   "km": 1.8,
+   "min": 4,
+   "straight_km": 1.0
+  },
+  "weligama-surf": {
+   "stop": "mirissa",
+   "km": 5.6,
+   "min": 7,
+   "straight_km": 4.3
+  },
+  "whales": {
+   "stop": "mirissa",
+   "km": 0.7,
+   "min": 1,
+   "straight_km": 0.9
+  },
+  "snorkel": {
+   "stop": "hikkaduwa",
+   "km": 0.5,
+   "min": 1,
+   "straight_km": 0.3
+  },
+  "south-diving": {
+   "stop": "hikkaduwa",
+   "km": 0.1,
+   "min": 0,
+   "straight_km": 0.1
+  },
+  "stilt-fishermen": {
+   "stop": "galle",
+   "km": 14.0,
+   "min": 15,
+   "straight_km": 12.3
+  },
+  "thalpe-yoga": {
+   "stop": "galle",
+   "km": 7.1,
+   "min": 8,
+   "straight_km": 5.9
+  },
+  "unawatuna-jungle-beach": {
+   "stop": "galle",
+   "km": 6.3,
+   "min": 9,
+   "straight_km": 4.1
+  },
+  "unawatuna-nights": {
+   "stop": "galle",
+   "km": 6.3,
+   "min": 9,
+   "straight_km": 4.1
+  },
+  "udawalawe": {
+   "stop": "udawalawe",
+   "km": 1.9,
+   "min": 6,
+   "straight_km": 0.5
+  },
+  "vankalai-flamingos": {
+   "stop": "anuradhapura",
+   "km": 101.3,
+   "min": 133,
+   "straight_km": 87.5
+  },
+  "wilpattu-leopard-safari": {
+   "stop": "anuradhapura",
+   "km": 116.3,
+   "min": 198,
+   "straight_km": 46.5
+  },
+  "yala": {
+   "stop": "yala",
+   "km": 14.6,
+   "min": 44,
+   "straight_km": 13.5
+  }
+ },
+ "hotels": {
+  "Grand Udawalawe Safari Resort": {
+   "stop": "udawalawe",
+   "found": true,
+   "lat": 6.41933,
+   "lng": 80.8064884,
+   "label": "Grand Udawalawe Safari Resort, Timbolketiya-Tanamalwila Road, Timbolketiya, Udawalawe, Rat",
+   "km": 16.3,
+   "min": 30
+  },
+  "Centauria Wild": {
+   "stop": "udawalawe",
+   "found": true,
+   "lat": 6.4370863,
+   "lng": 80.8594171,
+   "label": "Centauria Wild, Timbolketiya-Tanamalwila Road, Udawalawe, Monaragala District, Uva Provinc",
+   "km": 10.1,
+   "min": 23
+  },
+  "Kalu's Hideaway": {
+   "stop": "udawalawe",
+   "found": true,
+   "lat": 6.4160584,
+   "lng": 80.8463305,
+   "label": "Kalu's Hideaway Hotel, Sama Mawatha, Udawalawe, Monaragala District, Uva Province, 05452, ",
+   "km": 13.6,
+   "min": 31
+  },
+  "Goldi Sands Hotel": {
+   "stop": "airport",
+   "found": true,
+   "lat": 7.2453066,
+   "lng": 79.841938,
+   "label": "Goldi Sands Hotel, Poruthota Road, Negombo, Gampaha District, Western Province, 11540, Sri",
+   "km": 10.5,
+   "min": 20
+  },
+  "Jetwing Lagoon": {
+   "stop": "airport",
+   "found": true,
+   "lat": 7.168514,
+   "lng": 79.8265918,
+   "label": "Jetwing Lagoon, Pamunugama Road, Taladuwa, Negombo, Gampaha District, Western Province, Sr",
+   "km": 13.4,
+   "min": 22
+  },
+  "Heritance Negombo": {
+   "stop": "airport",
+   "found": true,
+   "lat": 7.2349235,
+   "lng": 79.8409121,
+   "label": "Sentido Heritance Negombo, Lewis Place, Periyamulla, Negombo, Gampaha District, Western Pr",
+   "km": 9.5,
+   "min": 18
+  },
+  "Sigiriya Village Hotel": {
+   "stop": "sigiriya",
+   "found": true,
+   "lat": 7.9496079,
+   "lng": 80.7612692,
+   "label": "Sigiriya Village, Hotel Road, Sigiriya, Matale District, Central Province, 21121, Sri Lank",
+   "km": 0.9,
+   "min": 2
+  },
+  "Jetwing Vil Uyana": {
+   "stop": "sigiriya",
+   "found": true,
+   "lat": 7.9509573,
+   "lng": 80.7443371,
+   "label": "Jetwing Vil Uyana, Sigiriya Road, Sigiriya, Matale District, Central Province, 12120, Sri ",
+   "km": 2.2,
+   "min": 4
+  },
+  "Water Garden Sigiriya": {
+   "stop": "sigiriya",
+   "found": true,
+   "lat": 7.992271,
+   "lng": 80.7453207,
+   "label": "Water Garden Sigiriya, Dambulla-Habarana Road, Sigiriya, Matale District, Central Province",
+   "km": 8.1,
+   "min": 15
+  },
+  "The Deer Park Hotel": {
+   "stop": "polonnaruwa",
+   "found": false
+  },
+  "Amaya Lake": {
+   "stop": "polonnaruwa",
+   "found": true,
+   "lat": 7.8944619,
+   "lng": 80.7001182,
+   "label": "Amaya Lake Hotel, Kandalama Road, Kumbuk-kandanwela, Matale District, Central Province, Sr",
+   "km": 62.8,
+   "min": 74
+  },
+  "Cinnamon Lodge Habarana": {
+   "stop": "polonnaruwa",
+   "found": true,
+   "lat": 8.03492,
+   "lng": 80.7492269,
+   "label": "Cinnamon Lodge Habarana, Service Road - Cinnamon Chaaya Village, Habarana, Anuradhapura Di",
+   "km": 44.3,
+   "min": 49
+  },
+  "Rajarata Hotel": {
+   "stop": "anuradhapura",
+   "found": true,
+   "lat": 8.3307638,
+   "lng": 80.4190197,
+   "label": "Rajarata, Muditha Mawatha, Anuradhapura, Anuradhapura District, North Central Province, 50",
+   "km": 3.1,
+   "min": 5
+  },
+  "Palm Garden Village Hotel": {
+   "stop": "anuradhapura",
+   "found": true,
+   "lat": 8.3157186,
+   "lng": 80.3440595,
+   "label": "Palm Garden village, Puttalam-Anuradhapura Road, Pandulagama, Anuradhapura, Anuradhapura D",
+   "km": 7.6,
+   "min": 9
+  },
+  "Uga Ulagalla": {
+   "stop": "anuradhapura",
+   "found": false
+  },
+  "Trinco Blu by Cinnamon": {
+   "stop": "trinco",
+   "found": true,
+   "lat": 8.618104,
+   "lng": 81.2179033,
+   "label": "Trinco Blu by Cinnamon, Alles Garden Road, Uppuveli, Trincomalee District, Eastern Provinc",
+   "km": 3.7,
+   "min": 6
+  },
+  "Anilana Nilaveli": {
+   "stop": "trinco",
+   "found": true,
+   "lat": 8.7071516,
+   "lng": 81.1866484,
+   "label": "Anilana Nilaveli, Trincomalee-Pulmoddai Road, Nilaveli, Trincomalee District, Eastern Prov",
+   "km": 15.5,
+   "min": 21
+  },
+  "Jungle Beach by Uga": {
+   "stop": "trinco",
+   "found": false
+  },
+  "Cinnamon Citadel Kandy": {
+   "stop": "kandy",
+   "found": true,
+   "lat": 7.3057606,
+   "lng": 80.623794,
+   "label": "Cinnamon Citadel, 124, Srimath Kudaratwatte Mawatha, Levula, Dodamwala, Halloluwa, Kandy D",
+   "km": 4.0,
+   "min": 8
+  },
+  "The Elephant Stables": {
+   "stop": "kandy",
+   "found": false
+  },
+  "Kings Pavilion": {
+   "stop": "kandy",
+   "found": false
+  },
+  "Araliya Green Hills": {
+   "stop": "nuwara",
+   "found": true,
+   "lat": 6.967034,
+   "lng": 80.7646588,
+   "label": "Araliya Green Hills, Glenfall Road, Haddon Hill, Nuwara Eliya, Nuwara Eliya District, Cent",
+   "km": 2.7,
+   "min": 5
+  },
+  "Jetwing St. Andrew's": {
+   "stop": "nuwara",
+   "found": true,
+   "lat": 6.9795881,
+   "lng": 80.7638358,
+   "label": "Jetwing St.Andrews Hotel, St. Andrew's Drive, Bambarakele, Nuwara Eliya, Nuwara Eliya Dist",
+   "km": 3.1,
+   "min": 5
+  },
+  "Heritance Tea Factory": {
+   "stop": "nuwara",
+   "found": true,
+   "lat": 6.9924744,
+   "lng": 80.8287296,
+   "label": "Heritance Tea Factory Road, Park Green, Kandapola, Nuwara Eliya District, Central Province",
+   "km": 9.7,
+   "min": 17
+  },
+  "Hide Ella Hotel": {
+   "stop": "ella",
+   "found": true,
+   "lat": 6.872156,
+   "lng": 81.046786,
+   "label": "Hide Ella Hotel & Resort, Waterfall Road, Pattiyakumbura, Ella, Badulla District, Uva Prov",
+   "km": 1.9,
+   "min": 3
+  },
+  "Ella Flower Garden Resort": {
+   "stop": "ella",
+   "found": true,
+   "lat": 6.8709425,
+   "lng": 81.0566174,
+   "label": "Ella Flower Garden Resort, Ella-Passara Road, Newburgh, Ella, Badulla District, Uva Provin",
+   "km": 2.7,
+   "min": 4
+  },
+  "98 Acres Resort & Spa": {
+   "stop": "ella",
+   "found": false
+  },
+  "Kithala Resort": {
+   "stop": "yala",
+   "found": false
+  },
+  "Cinnamon Wild Yala": {
+   "stop": "yala",
+   "found": true,
+   "lat": 6.2595788,
+   "lng": 81.4046125,
+   "label": "Cinnamon Wild Yala, Chaaya Wild Yala Hotel Road, Palatupana, Hambantota District, Southern",
+   "km": 6.9,
+   "min": 20
+  },
+  "Wild Coast Tented Lodge": {
+   "stop": "yala",
+   "found": false
+  },
+  "Hideaway Arugam Bay": {
+   "stop": "arugam",
+   "found": true,
+   "lat": 6.8416009,
+   "lng": 81.8321642,
+   "label": "Hideaway, Pottuvil-Panama Road, Arugam Bay, Ampara District, Eastern Province, 35200, Sri ",
+   "km": 0.5,
+   "min": 1
+  },
+  "Jetwing Surf": {
+   "stop": "arugam",
+   "found": true,
+   "lat": 6.8800463,
+   "lng": 81.8440705,
+   "label": "Jetwing Surf, Kottukal Beach Road, Pottuvil, Ampara District, Eastern Province, 32506, Sri",
+   "km": 6.1,
+   "min": 10
+  },
+  "Kottukal Beach House by Jetwing": {
+   "stop": "arugam",
+   "found": false
+  },
+  "Paradise Beach Club Mirissa": {
+   "stop": "mirissa",
+   "found": false
+  },
+  "Weligama Bay Marriott": {
+   "stop": "mirissa",
+   "found": true,
+   "lat": 5.9729788,
+   "lng": 80.4395631,
+   "label": "Weligama Bay Marriott Resort & Spa, 700, Matara Road, Weligama, Matara District, Southern ",
+   "km": 4.3,
+   "min": 6
+  },
+  "Cape Weligama": {
+   "stop": "mirissa",
+   "found": true,
+   "lat": 5.9585784,
+   "lng": 80.4102893,
+   "label": "Cape Weligama, Kalukanda Road, Kumbalgama, Weligama, Matara District, Southern Province, 8",
+   "km": 8.7,
+   "min": 11
+  },
+  "Thaproban Pavilion Resort": {
+   "stop": "galle",
+   "found": false
+  },
+  "The Galle Fort Hotel": {
+   "stop": "galle",
+   "found": false
+  },
+  "Amangalla": {
+   "stop": "galle",
+   "found": true,
+   "lat": 6.0286114,
+   "lng": 80.217001,
+   "label": "Amangalla, Church Street, Talbot Town, Galle, Galle District, Southern Province, 80000, Sr",
+   "km": 0.7,
+   "min": 1
+  },
+  "Coral Sands Hotel": {
+   "stop": "hikkaduwa",
+   "found": true,
+   "lat": 6.1366834,
+   "lng": 80.0997271,
+   "label": "Coral Sands, Galle Road, Hikkaduwa, Galle District, Southern Province, 80244, Sri Lanka",
+   "km": 0.9,
+   "min": 1
+  },
+  "Citrus Hikkaduwa": {
+   "stop": "hikkaduwa",
+   "found": true,
+   "lat": 6.12957,
+   "lng": 80.1029656,
+   "label": "Citrus, 400, Galle Road, Dodanduwa, Wewala, Hikkaduwa, Galle District, Southern Province, ",
+   "km": 1.8,
+   "min": 3
+  },
+  "Hikka Tranz by Cinnamon": {
+   "stop": "hikkaduwa",
+   "found": true,
+   "lat": 6.1315436,
+   "lng": 80.1006679,
+   "label": "Hikka Tranz by Cinnamon, Galle Road, Dodanduwa, Wewala, Hikkaduwa, Galle District, Souther",
+   "km": 1.5,
+   "min": 2
+  },
+  "Our partner village guesthouse": {
+   "stop": "elpitiya",
+   "found": false
+  },
+  "Kahanda Kanda": {
+   "stop": "elpitiya",
+   "found": true,
+   "lat": 6.0210488,
+   "lng": 80.3411254,
+   "label": "Kahanda Kanda, Galle Dikkumbura Main Road, Thiththagalla, Galle District, Southern Provinc",
+   "km": 48.7,
+   "min": 46
+  },
+  "Heritance Ahungalla": {
+   "stop": "elpitiya",
+   "found": true,
+   "lat": 6.3117851,
+   "lng": 80.0316824,
+   "label": "Heritance Ahungalla, Rajapaksha Mawatha, Ahungalla, Galle District, Southern Province, 805",
+   "km": 21.4,
+   "min": 26
+  }
+ }
+}

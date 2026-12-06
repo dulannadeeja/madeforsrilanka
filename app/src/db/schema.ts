@@ -6,7 +6,7 @@
  */
 import { relations, sql } from "drizzle-orm";
 import {
-  boolean, check, doublePrecision, integer, jsonb, pgEnum, pgTable, primaryKey, serial, smallint, text, timestamp, uniqueIndex,
+  boolean, check, date, doublePrecision, integer, jsonb, pgEnum, pgTable, primaryKey, serial, smallint, text, timestamp, uniqueIndex,
 } from "drizzle-orm/pg-core";
 
 export const effortEnum = pgEnum("effort", ["Easy", "Moderate", "Hard"]);
@@ -46,6 +46,9 @@ export const roadLegs = pgTable("road_legs", {
   passBy: text("pass_by"),
   tollUsd: integer("toll_usd").notNull().default(0),
   isSample: boolean("is_sample").notNull().default(true),
+  // Where the time came from: "map" (OpenStreetMap time x factor + 15%) or "research" (web sources + 15%, kept when longer); decisions.md 2026-12-06.
+  source: text("source"),
+  measuredOn: date("measured_on"),
 }, (t) => [primaryKey({ columns: [t.a, t.b] })]);
 
 /* ---------- Things to do ---------- */
@@ -88,10 +91,13 @@ export const experiences = pgTable("experiences", {
   ticketChildUsd: integer("ticket_child_usd"), // ages 6–11
   ticketGroupUsd: integer("ticket_group_usd"), // jeep, boat or site guide, once per group
   ticketIsSample: boolean("ticket_is_sample").notNull().default(true),
-  // Road km from the stop's hotel to it and back (Google Maps, looked up again within 30 days; decisions.md 2026-12-04).
+  // Road km from the stop to it and back (OpenStreetMap, measured 2026-12-06; decisions.md 2026-12-04 and 2026-12-06).
   // null = not looked up yet: estimated from the map points.
   kmFromStay: integer("km_from_stay"),
   kmCheckedAt: timestamp("km_checked_at", { withTimezone: true }),
+  // The side trip from its nearest stop (OpenStreetMap, decisions.md 2026-12-06): that stop and the one-way drive in minutes (map x factor + 15%).
+  driveStop: text("drive_stop"),
+  driveMinutes: integer("drive_minutes"),
   ticketLocked: boolean("ticket_locked").notNull().default(false), // the stop exists only for it (parks, rocks): no Remove button (Dulan, 2026-12-04)
   isSample: boolean("is_sample").notNull().default(true),
 }, (t) => [

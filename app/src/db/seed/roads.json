@@ -1,0 +1,614 @@
+{
+ "_": "OpenStreetMap data (ODbL) via the OSRM public router, measured once on the date below; time = map x factor + 15%, rounded up to 10 min, or the researched time when longer (decisions.md 2026-12-06)",
+ "measured": "2026-12-06",
+ "legs": {
+  "airport|anuradhapura": "research",
+  "airport|arugam": "map",
+  "airport|ella": "map",
+  "airport|elpitiya": "research",
+  "airport|galle": "research",
+  "airport|hikkaduwa": "map",
+  "airport|kandy": "research",
+  "airport|mirissa": "research",
+  "airport|nuwara": "map",
+  "airport|polonnaruwa": "map",
+  "airport|sigiriya": "research",
+  "airport|trinco": "research",
+  "airport|udawalawe": "research",
+  "airport|yala": "map",
+  "anuradhapura|arugam": "map",
+  "anuradhapura|ella": "map",
+  "anuradhapura|elpitiya": "map",
+  "anuradhapura|galle": "map",
+  "anuradhapura|hikkaduwa": "map",
+  "anuradhapura|kandy": "map",
+  "anuradhapura|mirissa": "map",
+  "anuradhapura|nuwara": "map",
+  "anuradhapura|polonnaruwa": "map",
+  "anuradhapura|sigiriya": "map",
+  "anuradhapura|trinco": "map",
+  "anuradhapura|udawalawe": "map",
+  "anuradhapura|yala": "map",
+  "arugam|ella": "map",
+  "arugam|elpitiya": "map",
+  "arugam|galle": "map",
+  "arugam|hikkaduwa": "map",
+  "arugam|kandy": "map",
+  "arugam|mirissa": "map",
+  "arugam|nuwara": "map",
+  "arugam|polonnaruwa": "map",
+  "arugam|sigiriya": "map",
+  "arugam|trinco": "map",
+  "arugam|udawalawe": "map",
+  "arugam|yala": "map",
+  "ella|elpitiya": "research",
+  "ella|galle": "research",
+  "ella|hikkaduwa": "map",
+  "ella|kandy": "research",
+  "ella|mirissa": "research",
+  "ella|nuwara": "map",
+  "ella|polonnaruwa": "map",
+  "ella|sigiriya": "map",
+  "ella|trinco": "map",
+  "ella|udawalawe": "map",
+  "ella|yala": "map",
+  "elpitiya|galle": "research",
+  "elpitiya|hikkaduwa": "map",
+  "elpitiya|kandy": "map",
+  "elpitiya|mirissa": "research",
+  "elpitiya|nuwara": "map",
+  "elpitiya|polonnaruwa": "map",
+  "elpitiya|sigiriya": "map",
+  "elpitiya|trinco": "map",
+  "elpitiya|udawalawe": "research",
+  "elpitiya|yala": "map",
+  "galle|hikkaduwa": "map",
+  "galle|kandy": "map",
+  "galle|mirissa": "research",
+  "galle|nuwara": "map",
+  "galle|polonnaruwa": "map",
+  "galle|sigiriya": "map",
+  "galle|trinco": "map",
+  "galle|udawalawe": "map",
+  "galle|yala": "map",
+  "hikkaduwa|kandy": "map",
+  "hikkaduwa|mirissa": "map",
+  "hikkaduwa|nuwara": "map",
+  "hikkaduwa|polonnaruwa": "map",
+  "hikkaduwa|sigiriya": "map",
+  "hikkaduwa|trinco": "map",
+  "hikkaduwa|udawalawe": "map",
+  "hikkaduwa|yala": "map",
+  "kandy|mirissa": "map",
+  "kandy|nuwara": "map",
+  "kandy|polonnaruwa": "research",
+  "kandy|sigiriya": "research",
+  "kandy|trinco": "research",
+  "kandy|udawalawe": "map",
+  "kandy|yala": "map",
+  "mirissa|nuwara": "map",
+  "mirissa|polonnaruwa": "map",
+  "mirissa|sigiriya": "map",
+  "mirissa|trinco": "map",
+  "mirissa|udawalawe": "research",
+  "mirissa|yala": "map",
+  "nuwara|polonnaruwa": "map",
+  "nuwara|sigiriya": "map",
+  "nuwara|trinco": "map",
+  "nuwara|udawalawe": "map",
+  "nuwara|yala": "map",
+  "polonnaruwa|sigiriya": "research",
+  "polonnaruwa|trinco": "map",
+  "polonnaruwa|udawalawe": "map",
+  "polonnaruwa|yala": "map",
+  "sigiriya|trinco": "map",
+  "sigiriya|udawalawe": "map",
+  "sigiriya|yala": "map",
+  "trinco|udawalawe": "map",
+  "trinco|yala": "map",
+  "udawalawe|yala": "map"
+ },
+ "things": {
+  "_": "id: [nearest stop, km there and back, one-way minutes]",
+  "adams": [
+   "ella",
+   7,
+   20
+  ],
+  "adams-peak": [
+   "nuwara",
+   146,
+   190
+  ],
+  "anawilundawa-birdwatching": [
+   "airport",
+   139,
+   110
+  ],
+  "anuradhapura": [
+   "anuradhapura",
+   12,
+   20
+  ],
+  "arugam-bay-surf": [
+   "arugam",
+   3,
+   10
+  ],
+  "aukana": [
+   "sigiriya",
+   100,
+   80
+  ],
+  "ayurveda": [
+   "sigiriya",
+   0,
+   0
+  ],
+  "balloon": [
+   "sigiriya",
+   0,
+   0
+  ],
+  "batticaloa-lagoon": [
+   "polonnaruwa",
+   194,
+   150
+  ],
+  "bentota-watersports": [
+   "elpitiya",
+   61,
+   50
+  ],
+  "bundala": [
+   "yala",
+   75,
+   80
+  ],
+  "coast-train-colombo-galle": [
+   "airport",
+   80,
+   60
+  ],
+  "coconut-tree-hill": [
+   "mirissa",
+   3,
+   10
+  ],
+  "colombo-cooking-class": [
+   "airport",
+   81,
+   60
+  ],
+  "colombo-national-museum": [
+   "airport",
+   83,
+   60
+  ],
+  "colombo-street-food-tour": [
+   "airport",
+   84,
+   60
+  ],
+  "colombo-tuk-tuk-tour": [
+   "airport",
+   81,
+   60
+  ],
+  "cook": [
+   "elpitiya",
+   1,
+   10
+  ],
+  "cycling-colombo-countryside": [
+   "airport",
+   81,
+   60
+  ],
+  "dambulla": [
+   "sigiriya",
+   38,
+   40
+  ],
+  "delft-nainativu-islands": [
+   "anuradhapura",
+   509,
+   540
+  ],
+  "elephant-ride": [
+   "sigiriya",
+   25,
+   30
+  ],
+  "elephant-rock-muhudu": [
+   "arugam",
+   11,
+   20
+  ],
+  "elephant-transit-home": [
+   "udawalawe",
+   31,
+   40
+  ],
+  "ella-cooking": [
+   "ella",
+   6,
+   10
+  ],
+  "ella-rock": [
+   "ella",
+   3,
+   10
+  ],
+  "ella-zipline": [
+   "ella",
+   6,
+   10
+  ],
+  "esala-perahera": [
+   "kandy",
+   3,
+   10
+  ],
+  "falls": [
+   "elpitiya",
+   33,
+   40
+  ],
+  "gal-oya-boat-safari": [
+   "arugam",
+   155,
+   130
+  ],
+  "galle": [
+   "galle",
+   2,
+   10
+  ],
+  "gangaramaya-temple": [
+   "airport",
+   81,
+   60
+  ],
+  "gregory-lake": [
+   "nuwara",
+   8,
+   20
+  ],
+  "hikkaduwa-snorkel": [
+   "hikkaduwa",
+   2,
+   10
+  ],
+  "hiriketiya": [
+   "mirissa",
+   67,
+   50
+  ],
+  "homestay": [
+   "elpitiya",
+   8,
+   20
+  ],
+  "horton-plains": [
+   "nuwara",
+   63,
+   90
+  ],
+  "hurulu": [
+   "sigiriya",
+   30,
+   30
+  ],
+  "jaffna-city-temples": [
+   "anuradhapura",
+   408,
+   290
+  ],
+  "jaffna-food": [
+   "anuradhapura",
+   413,
+   290
+  ],
+  "kalpitiya-dolphins": [
+   "anuradhapura",
+   227,
+   180
+  ],
+  "kalpitiya-kitesurfing": [
+   "anuradhapura",
+   245,
+   200
+  ],
+  "kandy-dance-show": [
+   "kandy",
+   3,
+   10
+  ],
+  "kanniya-hot-springs": [
+   "trinco",
+   13,
+   20
+  ],
+  "kataragama": [
+   "yala",
+   74,
+   70
+  ],
+  "kaudulla": [
+   "polonnaruwa",
+   74,
+   70
+  ],
+  "kitulgala-canyoning": [
+   "kandy",
+   126,
+   150
+  ],
+  "knuckles-trek": [
+   "kandy",
+   83,
+   130
+  ],
+  "koggala-kayak": [
+   "galle",
+   43,
+   40
+  ],
+  "koneswaram-temple": [
+   "trinco",
+   7,
+   10
+  ],
+  "kosgoda-turtles": [
+   "elpitiya",
+   43,
+   40
+  ],
+  "kumana-safari": [
+   "yala",
+   92,
+   180
+  ],
+  "lahugala-elephants": [
+   "arugam",
+   61,
+   80
+  ],
+  "lipton-seat": [
+   "ella",
+   50,
+   90
+  ],
+  "lotus-tower": [
+   "airport",
+   79,
+   60
+  ],
+  "lunuganga": [
+   "elpitiya",
+   50,
+   50
+  ],
+  "madu-river": [
+   "elpitiya",
+   36,
+   30
+  ],
+  "mannar-baobab-adams-bridge": [
+   "anuradhapura",
+   215,
+   180
+  ],
+  "mihintale": [
+   "anuradhapura",
+   36,
+   40
+  ],
+  "minneriya": [
+   "polonnaruwa",
+   37,
+   30
+  ],
+  "namal-uyana": [
+   "sigiriya",
+   34,
+   30
+  ],
+  "negombo-lagoon-catamaran": [
+   "airport",
+   16,
+   20
+  ],
+  "nilaveli-marble-beach": [
+   "trinco",
+   29,
+   30
+  ],
+  "nine-arches": [
+   "ella",
+   7,
+   20
+  ],
+  "pasikudah-water-sports": [
+   "polonnaruwa",
+   143,
+   110
+  ],
+  "peradeniya-gardens": [
+   "kandy",
+   13,
+   20
+  ],
+  "pidurangala": [
+   "sigiriya",
+   5,
+   10
+  ],
+  "pigeon-island-snorkel": [
+   "trinco",
+   28,
+   30
+  ],
+  "pinnawala": [
+   "kandy",
+   79,
+   100
+  ],
+  "polonnaruwa": [
+   "polonnaruwa",
+   0,
+   0
+  ],
+  "rafting": [
+   "nuwara",
+   149,
+   180
+  ],
+  "ratnapura-gem-mining": [
+   "elpitiya",
+   231,
+   140
+  ],
+  "ravana-falls": [
+   "ella",
+   9,
+   20
+  ],
+  "rekawa-turtle-watch": [
+   "mirissa",
+   107,
+   70
+  ],
+  "ritigala": [
+   "sigiriya",
+   64,
+   80
+  ],
+  "secret-beach": [
+   "mirissa",
+   4,
+   10
+  ],
+  "sigiriya": [
+   "sigiriya",
+   0,
+   0
+  ],
+  "sinharaja": [
+   "elpitiya",
+   185,
+   140
+  ],
+  "snorkel": [
+   "hikkaduwa",
+   1,
+   10
+  ],
+  "south-diving": [
+   "hikkaduwa",
+   0,
+   0
+  ],
+  "spice-garden-matale": [
+   "kandy",
+   52,
+   80
+  ],
+  "stilt-fishermen": [
+   "galle",
+   28,
+   20
+  ],
+  "tea": [
+   "nuwara",
+   8,
+   20
+  ],
+  "tea-plucking": [
+   "nuwara",
+   8,
+   20
+  ],
+  "thalpe-yoga": [
+   "galle",
+   14,
+   20
+  ],
+  "tooth": [
+   "kandy",
+   3,
+   10
+  ],
+  "train": [
+   "nuwara",
+   56,
+   110
+  ],
+  "trinco-whales": [
+   "trinco",
+   6,
+   10
+  ],
+  "tube": [
+   "elpitiya",
+   13,
+   20
+  ],
+  "udawalawe": [
+   "udawalawe",
+   4,
+   10
+  ],
+  "udawattakele": [
+   "kandy",
+   4,
+   10
+  ],
+  "unawatuna-jungle-beach": [
+   "galle",
+   13,
+   20
+  ],
+  "unawatuna-nights": [
+   "galle",
+   13,
+   20
+  ],
+  "vankalai-flamingos": [
+   "anuradhapura",
+   203,
+   170
+  ],
+  "village": [
+   "sigiriya",
+   25,
+   30
+  ],
+  "wasgamuwa": [
+   "polonnaruwa",
+   212,
+   230
+  ],
+  "weligama-surf": [
+   "mirissa",
+   11,
+   10
+  ],
+  "whales": [
+   "mirissa",
+   1,
+   10
+  ],
+  "wilpattu-leopard-safari": [
+   "anuradhapura",
+   233,
+   260
+  ],
+  "yala": [
+   "yala",
+   29,
+   60
+  ]
+ }
+}
