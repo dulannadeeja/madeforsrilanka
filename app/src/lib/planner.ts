@@ -125,8 +125,8 @@ export function fitsFor(a: Answers, trips: Record<string, PlannerTrip>, m: Match
 /** Honeymoon and ayurveda keep their fixed trips (special stays the match can't see): honeymoon when the nights are within 5, ayurveda by its night ranges (Dulan, 2026-12-06). */
 function fixedTrip(a: Answers, trips: Record<string, PlannerTrip>, n: number) {
   const m = a.mon, sum = typeof m === "number" && m >= 4 && m <= 8, want: string[] = [];
-  // Ayurveda (Dulan, 2026-12-06): 21+ nights Winter Sun (shortened), 10–20 the Ayurveda Retreat (extra beach nights), 8–9 Culture & Calm.
-  if (a.ayur && n >= 21) want.push("winter-sun"); else if (a.ayur && !sum && n >= 10 && n <= 20) want.push("ayurveda-retreat"); else if (a.ayur && !sum && n >= 8 && n <= 9) want.push("culture-calm");
+  // Ayurveda (Dulan, 2026-12-06): 21+ nights Winter Sun (shortened; not May–Sep), 10–20 the Ayurveda Retreat (extra beach nights), 8–9 Culture & Calm.
+  if (a.ayur && !sum && n >= 21) want.push("winter-sun"); else if (a.ayur && !sum && n >= 10 && n <= 20) want.push("ayurveda-retreat"); else if (a.ayur && !sum && n >= 8 && n <= 9) want.push("culture-calm");
   if (a.hm === 1) want.push(sum ? "summer-honeymoon" : n <= 6 ? "beach-romance" : "honeymoon");
   return want.map((w) => trips[w]).find((t) => t && (t.treatment || Math.abs(t.nights - n) <= 5)); // the ayurveda trips have their own night ranges
 }

@@ -67,7 +67,7 @@ describe("database + sample data", () => {
     const ag = legs.find((l) => l.a === "airport" && l.b === "galle");
     expect(ag?.tollUsd).toBe(8);
     expect(legs.find((l) => l.a === "airport" && l.b === "sigiriya")?.passBy).toBe("Kurunegala, Dambulla");
-    expect(legs.find((l) => l.a === "mirissa" && l.b === "yala")?.km).toBe(141); // one length per road
+    expect(legs.find((l) => l.a === "mirissa" && l.b === "yala")?.km).toBe(130); // one length per road (researched, decisions.md 2026-12-06)
   });
 
   it("trip days carry the researched add-ons, each with an 'On your trip' price (Dulan, 2026-12-05)", async () => {

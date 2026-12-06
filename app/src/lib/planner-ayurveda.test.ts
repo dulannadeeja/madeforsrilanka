@@ -20,4 +20,8 @@ describe("Ayurveda trips by nights", () => {
     expect(c.slug).toBe("culture-calm");
     expect(c.nights + nightsDelta(ask(10), c)).toBe(10);
   }, 120_000);
+  it("Jun–Sep: no Winter Sun for 21+ nights; the best summer trip instead (May is an OK month for it; decisions.md 2026-12-06)", async () => {
+    const D = await getPlannerData();
+    for (const mon of [5, 6, 7, 8]) for (const n of [21, 28]) expect(chooseTrip(ask(n, mon), D.trips, D.match, D.things).slug).not.toBe("winter-sun");
+  }, 120_000);
 });
