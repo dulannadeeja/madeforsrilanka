@@ -17,10 +17,18 @@ describe("Kotiya's picks on Things to do: match first, then most popular (Dulan,
     expect(ids(pickThings({ who: "family" }, L))).toEqual(["mod", "easy"]);
     expect(ids(pickThings({ who: "slow" }, L))).toEqual(["adult", "easy"]);
   });
-  it("with 2 feelings: things matching both first, then turns between the two, then the most popular of the rest", () => {
+  it("with 2 feelings: the most popular of each first, then things matching both (popularity 30+), then turns (Dulan, 2026-12-06)", () => {
     const L = [T("hist90", { feelings: ["hist"], popularity: 90 }), T("beach80", { feelings: ["beach"], popularity: 80 }), T("wild20", { popularity: 20 }),
-      T("wild60", { popularity: 60 }), T("beach30", { feelings: ["beach"], popularity: 30 }), T("both10", { feelings: ["wild", "beach"], popularity: 10 })];
-    expect(ids(pickThings({ feel: ["wild", "beach"] }, L))).toEqual(["both10", "wild60", "beach80", "wild20", "beach30"]);
+      T("wild60", { popularity: 60 }), T("beach30", { feelings: ["beach"], popularity: 30 }), T("both10", { feelings: ["wild", "beach"], popularity: 10 }),
+      T("both40", { feelings: ["wild", "beach"], popularity: 40 })];
+    expect(ids(pickThings({ feel: ["wild", "beach"] }, L))).toEqual(["wild60", "beach80", "both40", "wild20", "beach30"]);
+  });
+  it("famous first: a little-known thing never takes a place before the 2 most popular matches (Dulan, 2026-12-06)", () => {
+    const L = [T("sigiriya", { feelings: ["hist"], popularity: 90 }), T("baobab", { feelings: ["hist", "wild"], popularity: 21 }), T("yala", { popularity: 84 }),
+      T("flamingo", { feelings: ["wild"], popularity: 0, months: [0, 1, 2] })];
+    const p = ids(pickThings({ feel: ["hist", "wild"], mon: 0 }, L));
+    expect(p.slice(0, 2)).toEqual(["sigiriya", "yala"]);
+    expect(p.indexOf("baobab")).toBeGreaterThan(1);
   });
   it("both feelings always show, even when the first has many more matches", () => {
     const L = [...Array.from({ length: 6 }, (_, i) => T("w" + i, { popularity: 99 - i })), T("b", { feelings: ["beach"], popularity: 5 })];

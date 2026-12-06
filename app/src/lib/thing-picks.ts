@@ -33,14 +33,22 @@ export function pickThings(ask: PickAsk, things: PickThing[], n = 5): PickThing[
   const ranked = things.map((x, i) => ({ x, i })).filter((r) => ok(r.x) && !monsoon(r.x))
     .sort((a, b) => later(a.x) - later(b.x) || pop(b.x) - pop(a.x) || Number(!!b.x.image) - Number(!!a.x.image) || a.i - b.i).map((r) => r.x);
   const mainFirst = (L: PickThing[], f: Feel) => [...L.filter((x) => main(x, f)), ...L.filter((x) => !main(x, f))];
-  const both = feel.length === 2 ? mainFirst(ranked.filter((x) => has(x, feel[0]) && has(x, feel[1])), feel[0]) : [];
+  // Famous first, then special (Dulan, 2026-12-06): "both interests" and "only now" need popularity 30 or more.
+  const strong = (x: PickThing) => x.popularity >= 30;
+  const both = feel.length === 2 ? mainFirst(ranked.filter((x) => has(x, feel[0]) && has(x, feel[1]) && strong(x)), feel[0]) : [];
   const only = feel.map((f) => mainFirst(ranked.filter((x) => has(x, f) && !both.includes(x)), f));
   const matches = [...both];
-  for (let k = 0; only.some((l) => k < l.length); k++) for (const l of only) if (k < l.length) matches.push(l[k]);
+  for (let k = 0; only.some((l) => k < l.length); k++) for (const l of only) if (k < l.length && !matches.includes(l[k])) matches.push(l[k]);
   const rest = ranked.filter((x) => !matches.includes(x));
   const seq = [...matches, ...rest], m = ask.mon;
-  const short = (x: PickThing) => m != null && !!x.months && x.months.length <= 6 && x.months.includes(m);
-  const now = seq.filter((x) => short(x) && (!feel.length || matches.includes(x))).slice(0, 2);
-  const chosen = new Set([...now, ...seq.filter((x) => !now.includes(x)).slice(0, n - now.length)]);
-  return seq.filter((x) => chosen.has(x));
+  // The 2 most popular matching things always come first, main interest first (ranked is already in popularity order).
+  // 1 interest: its 2 most popular (main interest first, 2026-12-05); 2 interests: the most popular of each; none: the 2 most popular.
+  const bestOf = (f: Feel, not: PickThing[] = []) => mainFirst(ranked.filter((x) => has(x, f) && !not.includes(x)), f);
+  const top = !feel.length ? ranked.slice(0, 2) : feel.length === 1 ? bestOf(feel[0]).slice(0, 2)
+    : (() => { const a = bestOf(feel[0]).slice(0, 1); return [...a, ...bestOf(feel[1], a).slice(0, 1)]; })();
+  const short = (x: PickThing) => m != null && !!x.months && x.months.length <= 6 && x.months.includes(m) && strong(x);
+  const now = seq.filter((x) => !top.includes(x) && short(x) && (!feel.length || matches.includes(x))).slice(0, 2);
+  const others = seq.filter((x) => !top.includes(x) && !now.includes(x)).slice(0, n - top.length - now.length);
+  const chosen = new Set([...now, ...others]);
+  return [...top, ...seq.filter((x) => chosen.has(x))].slice(0, n);
 }
