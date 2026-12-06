@@ -10,4 +10,5 @@ Decided by Dulan, 2026-12-06 (see decisions.md). Work in progress.
 
 | `theirs.json` | 58 competitor packages (4–5 per guest, opened 2026-12-06 or reused from earlier research), with URLs, routes, inclusions and prices as shown; `like_for_like` marks private driver trips with similar hotels |
 
-Still to come: the independent scoring and the report.
+| `scores.json` | Independent scores per guest (7 criteria, 0–2), ours vs the best competitor |
+| `findings.md` | The report: totals, ranked problems, strengths |
