@@ -139,7 +139,6 @@
     "plan": "Plan my trip",
     "hire": "Car + driver-guide",
     "beforeYouGo": "Before you go",
-    "guides": "Travel guides",
     "faq": "FAQ",
     "places": "Places to visit",
     "safety": "Safety",
@@ -205,12 +204,8 @@
     "prevPhoto": "Previous photo",
     "nextPhoto": "Next photo",
     "fewer": "One {unit} fewer",
-    "more": "One {unit} more"
-  },
-  "BeforeYouGo": {
-    "title": "Before you go · MadeForSriLanka",
-    "heading": "Before you go",
-    "line": "Travel guides, the FAQ and safety."
+    "more": "One {unit} more",
+    "freeWithGuide": "Free with your guide"
   },
   "Home": {
     "kotiya": {
@@ -321,7 +316,7 @@
     },
     "basics": {
       "title": "Before you fly",
-      "lead": "The four things guests ask us most. Short answers here, full guides written by us.",
+      "lead": "The four things guests ask us most, with short answers.",
       "else": "Something else?",
       "ask": "Ask us on WhatsApp",
       "qs": {
@@ -341,8 +336,7 @@
           "q": "What about money?",
           "a": "The currency is the Sri Lankan rupee. Cards work in most hotels. Carry some cash for small shops and tips."
         }
-      },
-      "guide": "Read the full guide"
+      }
     },
     "raptor": {
       "oneDay": "One day",
@@ -457,6 +451,7 @@
     "sample": "Sample film"
   },
   "PlanKind": {
+    "onlyIn": "Only in {months}",
     "step1": "What calls you?",
     "step1Hint": "Pick 1 or 2.",
     "step2": "Who's coming?",
@@ -816,8 +811,8 @@
     "Info": {
       "fitTitle": "Is this trip right for you?",
       "hardDays": "{n, plural, one {hard day} other {hard days}}",
-      "longest": "longest drive",
-      "longestFrom": "longest drive, {from} to {to}",
+      "longest": "longest drive on the trip",
+      "longestFrom": "longest drive on the trip, {from} to {to}",
       "km": "{km} km",
       "byRoad": "by road, about",
       "goodIf": "<b>Good for you if</b> {text}",
@@ -910,7 +905,10 @@
           "q": "Do you stop at shops?",
           "a": "No. 0 shop stops, unless you ask."
         }
-      }
+      },
+      "airport": "<b>{label}</b> {list}. With stops on the way.",
+      "airOne": "Airport drive:",
+      "airTwo": "Airport drives:"
     },
     "Details": {
       "title": "Details",
@@ -964,6 +962,7 @@
       "putBack": "Put back",
       "putBackLabel": "Put {name} back in this trip",
       "notInc": "Not included · add it for {price}",
+      "onlyIn": "Only {months}",
       "guidePlans": "Your driver-guide plans it with you",
       "night": "{n, plural, =1 {Night} other {# nights}} in <place></place>",
       "dinner": "Dinner on your own tonight",
@@ -988,7 +987,18 @@
       "toAirport": "Drive to the airport for your flight",
       "shortDrive": "Short drive",
       "seeMore": "See {n, plural, one {# more day} other {# more days}}",
-      "sample": "Sample day plan. We fit it around you."
+      "sample": "Sample day plan. We fit it around you.",
+      "added": "({n} added)",
+      "addNight": "Add a night in {place}",
+      "removeNight": "Remove the added night",
+      "long": "<b>This day becomes about {time}</b> ({drive} of it driving). A good day is up to 10 h.",
+      "longSub": "about {time} · long day",
+      "takeOut": "Take out {name}",
+      "slot": "{slot, select, sunrise {Sunrise} morning {Morning} midday {Midday} afternoon {Afternoon} other {Evening}}",
+      "slotDay": "Day {n} · {slot}",
+      "nextMorning": "Next morning · {slot}",
+      "clash": "<b>{name} does not fit this day:</b> {why, select, late {you arrive after the drive, too late for it} hard {the day already has a hard climb} other {{other} is at that time}}.",
+      "clashFull": "<b>{name} does not fit this day:</b> there is no free time left for it."
     },
     "Map": {
       "mapOf": "Map of {name}",
@@ -1074,7 +1084,13 @@
       "bookingHere": "<b>Booking here?</b> A village cooking lunch is free. Same price as other sites.",
       "bookDeposit": "Book with a {n}% deposit",
       "depositToday": "Deposit today: {price}. The rest when you arrive.",
-      "pdf": "Download as PDF"
+      "pdf": "Download as PDF",
+      "needs": {
+        "stepfree": "Step-free room",
+        "vegan": "Vegan or vegetarian food",
+        "pool": "Need a pool"
+      },
+      "needsNote": "No extra cost. We ask each hotel and tell you what they say."
     },
     "Stay": {
       "title": "Where you stay",
@@ -1109,16 +1125,19 @@
       "size": "How many of you?",
       "ssize": "How many of you?",
       "mob": "Any trouble with walking or stairs?",
+      "pace": "How do you like to travel?",
       "len": "How many nights in Sri Lanka?",
       "hol": "How long is your whole holiday, with flights?",
       "feel": "What calls you?",
       "do": "Anything you'd love to do?",
       "level": "Which hotels?",
-      "done": "Here's your trip!"
+      "done": "Here's your trip!",
+      "sp": "Anything special?"
     },
     "say": {
       "who": "Ayubowan! I'm Kotiya. A few quick taps and I'll build your trip, with every price. No place names needed.",
       "mob": "One quick one, so I plan the right pace.",
+      "pace": "One quick one, so I plan the right pace. Tick any, or none.",
       "mon": {
         "easy": "Easy walking it is.",
         "honeymoon": "Congratulations!",
@@ -1142,7 +1161,11 @@
       "doOne": "{feels} it is. Pick any. Or skip.",
       "levelPicks": "Lovely picks. Last one.",
       "levelNone": "No problem. Last one.",
-      "done": "Every price is shown. Nothing to pay yet."
+      "done": "Every price is shown. Nothing to pay yet.",
+      "spOne": "{feels} it is. Anything you love most? Tick any, or skip.",
+      "spMix": "{feels}, a nice mix. Anything you love most? Tick any, or skip.",
+      "spNoted": "Noted.",
+      "soloCost": "Travelling alone: the car, driver-guide and room cost the same for 1 or 2, so solo trips cost about {price} a night with Simple hotels (sample price)."
     },
     "opt": {
       "hmYes": "Yes, it is",
@@ -1159,11 +1182,35 @@
       "fivePlus": "5 or more",
       "mob0": "No, we walk fine",
       "mob1": "Yes, keep walking easy",
+      "pace": {
+        "fewer": "Fewer hotel changes",
+        "noclimb": "No hard climbs",
+        "easy": "Easy walking only"
+      },
+      "paceNone": "None of these",
       "nights": "{n} nights",
       "weeks": "{n} weeks",
       "help": "Help me choose",
       "slowGood": "Good for a slow pace",
-      "notSure": "Not sure yet"
+      "notSure": "Not sure yet",
+      "sp": {
+        "surf": "Surf",
+        "birds": "Birds",
+        "train": "Train rides",
+        "snorkel": "Snorkelling",
+        "ramayana": "Ramayana places",
+        "diving": "Scuba diving",
+        "north": "The north (Jaffna)",
+        "been": "Been here before",
+        "stepfree": "Step-free room",
+        "vegan": "Vegan or vegetarian food",
+        "pool": "Need a pool"
+      },
+      "otherNights": "Another number",
+      "otherNightsSmall": "3 to 35 nights",
+      "otherSize": "Another size",
+      "otherSizeKids": "Any number of adults and children",
+      "otherSizeSmall": "2 to 8 people"
     },
     "ayur": "I'd like Ayurveda treatment days",
     "continueWith": "Continue with {feels}",
@@ -1207,6 +1254,7 @@
     "change": "Change {what}: {value}",
     "samplePhoto": "Sample photo",
     "tripNights": "{trip} · {n} nights",
+    "alsoGood": "Also good for you:",
     "setTo": "Set to your {n} nights: {how}.",
     "extraSea": "{n} extra nights by the sea",
     "fewerRest": "{n} fewer rest nights",
@@ -1220,6 +1268,10 @@
     "includes": "Car, driver-guide and every km · hotels · tickets and site guides",
     "includesPicked": "Car, driver-guide and every km · hotels · tickets and site guides · things you picked",
     "notRunning": "Not running in {month}: {list}. Your driver-guide plans something else that day.",
+    "swapNote": "Open nearby instead: {list}.",
+    "moves": "{n, plural, =0 {One hotel for all {m} nights.} one {# hotel change in {m} nights.} other {# hotel changes in {m} nights.}}",
+    "fewerMoves": "Most stops are one night. For fewer moves, ask us to skip a stop, or choose a trip with longer stays.",
+    "noClimb": "No hard climbs: the Sigiriya climb is taken out, and that day is a slow day by the pool, with a view of Sigiriya Rock. Its ticket is off the price.",
     "youPicked": "Things you picked",
     "wouldAdd": "I'd add these",
     "ideas": "The ones with + are my ideas for you.",
@@ -1269,7 +1321,47 @@
         "name": "Local life",
         "sub": "Village food and homestays"
       }
-    }
+    },
+    "spHas": "Has your: {list}.",
+    "spAsk": "Not on this trip: {list}. Ask us to add a day.",
+    "spNone": "No ready trip yet for {list}. We plan it with you. Ask us on WhatsApp.",
+    "spBeen": "Been here before? This trip goes beyond the classic loop.",
+    "spSkip": "Skip",
+    "lessNight": "One night less",
+    "moreNight": "One night more",
+    "continueNights": "Continue with {n} nights",
+    "soloLine": "Travelling alone: about {night} a night. With a friend: {duo} each.",
+    "monthNote": "{month}: {note}.",
+    "okRain": "Some rain is possible this month",
+    "eastEnd": "For a drier beach in {month}, ask us to end on the east coast.",
+    "gAdults": "Adults",
+    "gKids": "Children, under 18",
+    "gPeople": "People",
+    "lessOne": "One less: {what}",
+    "moreOne": "One more: {what}",
+    "gMoreKids": "More than {a} adults or {c} children? Message us and we plan it with you.",
+    "gMore": "More than {n} people? Message us and we plan it with you.",
+    "continueGroup": "Continue with {label}",
+    "good": {
+      "title": "Good to know",
+      "told": "You told us: {list}. We send this with your plan.",
+      "drive": "Longest drive on the trip: {from} to {to}, about <nw>{time}</nw>.",
+      "food": "Vegan or vegetarian food is easy: rice and curry has many vegetable dishes. Tell us about any allergy.",
+      "poolSimple": "Simple hotels: a pool where possible.",
+      "poolBoutique": "Boutique hotels: most have a pool.",
+      "poolLuxury": "Luxury hotels: the best hotel at each stop.",
+      "poolAsk": "Need a pool? Tell us, and we check each hotel.",
+      "stepfree": "Step-free room: tell us, and we ask each hotel. The car carries a folding wheelchair or walker.",
+      "links": "Travelling alone or with children? <safety>Read our safety rules</safety>. More answers in the <faq>FAQ</faq>.",
+      "airArrive": "about {time} on arrival",
+      "airDepart": "about {time} at the end",
+      "airOne": "Airport drive: {list}.",
+      "airTwo": "Airport drives: {list}.",
+      "stops": "With stops on the way.",
+      "both": "{a} and {b}"
+    },
+    "cureMin": "This trip needs at least {n} nights ({cure}).",
+    "cureOther": "For {n} nights, see <trip></trip> ({cure})."
   },
   "Things": {
     "metaTitle": "Things to do in Sri Lanka: day trips with hotel pickup · MadeForSriLanka",
@@ -1640,7 +1732,10 @@
       "bankLine": "We show our bank details on the next page",
       "country": "Country you live in",
       "rules": "Booking rules",
-      "agree": "I agree to the booking rules and the <terms>booking terms</terms>"
+      "agree": "I agree to the booking rules and the <terms>booking terms</terms>",
+      "request": "Anything else you'd like? (optional)",
+      "requestHint": "A thing to do, a place or a hotel we don't show? We check and send you a price within 24 hours. Your price now does not change.",
+      "yourRequest": "Your request: {text} · We reply within 24 hours."
     }
   },
   "Pay": {
@@ -1685,10 +1780,10 @@
       "today": "Today: the<br></br>tea hill train",
       "s1": "Breakfast with a hill view",
       "s1Note": "Visited 7:15 am",
-      "s2": "Kandy station, train 8:47 am",
-      "s2Note": "Seats booked for you · your driver-guide takes the bags ahead",
+      "s2": "Nanu Oya station, morning train",
+      "s2Note": "Seats booked for you · your driver-guide drives you there and takes the bags ahead",
       "s3": "Meet your driver-guide at Ella station",
-      "s3Note": "About 3:30 pm · tonight's hotel in Ella",
+      "s3Note": "Early afternoon · tonight's hotel in Ella",
       "photo": "Photo",
       "guide": "Your driver-guide",
       "langs": "English · German",
@@ -1981,7 +2076,13 @@
     "withDate": "{label} · {date}",
     "booking": "Booking",
     "yourBooking": "Your booking",
-    "yourBookingLower": "your booking"
+    "yourBookingLower": "your booking",
+    "needStepfree": "Step-free room: we ask each hotel",
+    "needVegan": "Vegan or vegetarian food",
+    "needPool": "Need a pool: we check each hotel",
+    "addedNights": "Added nights: {list}",
+    "longDay": "Long day: {day}, about {hours} h (from the guest's changes)",
+    "clash": "Does not fit its day: {name} ({day}); we will suggest a change"
   },
   "Lines": {
     "car": "Car, driver-guide and every km",
@@ -2100,6 +2201,13 @@
     "callPhone": "Phone: {phone}",
     "callBest": "Best time: {time}",
     "callAnyTime": "any time, 7am–10pm Sri Lanka time",
-    "callRequest": "Request number {id}. Call within our hours, 7am–10pm Sri Lanka time."
+    "callRequest": "Request number {id}. Call within our hours, 7am–10pm Sri Lanka time.",
+    "yourRequest": "Your request: {text}",
+    "requestReply": "We check it and send you a price within 24 hours. Your booking price does not change until you agree.",
+    "requestSubject": "Request with booking {ref}: {name}",
+    "requestHi": "{name} asked for something we don't offer yet",
+    "requestBooking": "Booking {ref}: {title}",
+    "requestContacts": "WhatsApp {wa} · email {email}",
+    "requestTodo": "Check it, then send a price within 24 hours."
   }
 }

@@ -13,6 +13,10 @@ export const parseAnswers = (raw: string): Answers => {
     if (!v || typeof v !== "object") return {};
     // Answers saved before 2026-12-04 use the old feelings (calm, rom, soc): move them to the new tiles.
     if (Array.isArray(v.feel)) v.feel = [...new Set((v.feel as string[]).map(toFeel).filter((f): f is Feel => !!f))];
+    // Answers saved before 2026-12-06 have the walking question only: it becomes "How do you like to travel?".
+    if (v.pace === undefined && (v.mob === 0 || v.mob === 1)) v.pace = v.mob === 1 ? ["easy"] : [];
+    // Plans finished before "Anything special?" (2026-12-06) had no wishes: keep showing their result.
+    if (v.sp === undefined && (v.do !== undefined || v.level !== undefined)) v.sp = [];
     return v;
   } catch { return {}; }
 };

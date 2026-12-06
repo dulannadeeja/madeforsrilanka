@@ -1,0 +1,1193 @@
+{
+ "criteria": {
+  "1": "season fit",
+  "2": "must-see coverage",
+  "3": "pace",
+  "4": "group fit",
+  "5": "nights fit",
+  "6": "value (null = n/a, not counted)",
+  "7": "inclusions clarity"
+ },
+ "note": "Scores 0-2. Best = the single competitor package that scored highest for that guest. Value uses SAMPLE hotel prices on our side. Competitor \"not stated/not collected\" is scored for clarity, not for quality.",
+ "scenarios": {
+  "S01": {
+   "ours": {
+    "1": 2,
+    "2": 2,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "7": 2,
+    "6": 2
+   },
+   "best": {
+    "1": 2,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 2,
+    "7": 1,
+    "6": 1,
+    "pkg": "P15"
+   },
+   "notes": [
+    "Ours the-classic Jan = great; Day 2 Sigiriya, Day 3 Kandy tooth, Day 4-5 Ella train, Day 6 Yala, Day 7 Galle all included; whales only an add-on (Day 7). Day 2 is Hard right after landing; 5 one-night stays.",
+    "P15 (year-round claim) includes Yala safari + whale watching + train but says sightseeing entrance fees NOT included and lists no Sigiriya; drive hours not stated.",
+    "Kotiya picks: mannar-baobab-adams-bridge (north) and kalpitiya-dolphins (west) are off our route and far; Kandy tooth, Ella train, Polonnaruwa, Dambulla (all on the trip) are missing.",
+    "Value: ours USD 136 pppn (Boutique, SAMPLE hotel prices) vs P15 USD 173 pppn (estimate from page price); ratio 0.79"
+   ],
+   "alsoOk": true,
+   "homeOk": true,
+   "picksOk": false,
+   "picksMissing": [
+    "tooth",
+    "train",
+    "polonnaruwa",
+    "dambulla"
+   ],
+   "sumOurs": 13,
+   "sumBest": 9,
+   "plannerTrip": "the-classic",
+   "nights": 7,
+   "nd": 0
+  },
+  "S02": {
+   "ours": {
+    "1": 2,
+    "2": 2,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "7": 2,
+    "6": null
+   },
+   "best": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "7": 0,
+    "6": null,
+    "pkg": "P38"
+   },
+   "notes": [
+    "Ours full-island Feb = great; Day 2 Sigiriya, 3 Polonnaruwa, 4 Kandy, 5 Nuwara Eliya, 6-7 Ella, 8 Yala, 9-13 Mirissa, 14 Galle. 9 stays, 7 one-night.",
+    "P38 (slow-paced, 15 n) states Dec-Mar best for SW + Cultural Triangle, only 4 stays, but inclusions and price for this trip not collected (FAQ only: about GBP 6,800 pp for 2 weeks).",
+    "P19/P20 put Trincomalee in a February trip; east coast is wet in Feb (scenarioNotes S02).",
+    "Home 3 trips show 'christmas' (runs 20 Dec-2 Jan, FT 'X') as the shorter option in February: BAD season.",
+    "Value: n/a (best package not like-for-like or has no price); ours USD 129 pppn SAMPLE; median of known like-for-like in this guest's list: 161"
+   ],
+   "alsoOk": true,
+   "homeOk": false,
+   "picksOk": true,
+   "picksMissing": [
+    "tooth",
+    "train"
+   ],
+   "sumOurs": 11,
+   "sumBest": 10,
+   "plannerTrip": "full-island",
+   "nights": 14,
+   "nd": 0
+  },
+  "S03": {
+   "ours": {
+    "1": 2,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "7": 2,
+    "6": null
+   },
+   "best": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 1,
+    "7": 2,
+    "6": null,
+    "pkg": "P02"
+   },
+   "notes": [
+    "Ours honeymoon (9 n +1 beach night): Day 2 Sigiriya Hard, Day 4-5 Ella train, Day 6-8 Mirissa, Day 9 Galle. Tea is only an add-on at Kandy (Day 3); no hill-country stay. A priced honeymoon surprise line exists (lib/pricing/trip.ts) but the day text does not say what it is.",
+    "P02 (luxury, not like-for-like, price on request, 14 n vs 10 asked): Hatton tea estate 2 n, Tangalle 3 n, whales Dec-Apr, entrance fees included. Better tea + honeymoon match but stretched and no price.",
+    "Planner picks honeymoon; home 'best' is slow-gentle (not honeymoon): the two screens disagree.",
+    "Value: n/a (best package not like-for-like or has no price); ours USD 135 pppn SAMPLE; median of known like-for-like in this guest's list: 188"
+   ],
+   "alsoOk": true,
+   "homeOk": true,
+   "picksOk": true,
+   "picksMissing": [
+    "train"
+   ],
+   "sumOurs": 10,
+   "sumBest": 11,
+   "plannerTrip": "honeymoon",
+   "nights": 10,
+   "nd": 1
+  },
+  "S04": {
+   "ours": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "7": 2,
+    "6": 2
+   },
+   "best": {
+    "1": 2,
+    "2": 2,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "7": 0,
+    "6": 1,
+    "pkg": "P42"
+   },
+   "notes": [
+    "Ours summer-honeymoon Jul = great; east coast Day 5-10 Trincomalee (6 n), Day 4 Sigiriya, Day 3 Dambulla included; whales/Pigeon Island/Nilaveli are add-ons. Day 11 Trinco to airport is a long final drive (our legs table has no Trinco-airport figure; estimate 5-6 h).",
+    "P42 east-coast route fits July (Trinco 2, Nilaveli 1, whale cruise) but is a 12 n culture + wildlife trip, not a honeymoon; inclusions not collected.",
+    "P33 / P48 honeymoon-in-summer are luxury or list-only (GBP 6,300 pp; USD 4,940 from).",
+    "Value: ours USD 135 pppn (Boutique, SAMPLE hotel prices) vs P42 USD 194 pppn (estimate from page price); ratio 0.70"
+   ],
+   "alsoOk": true,
+   "homeOk": true,
+   "picksOk": true,
+   "picksMissing": [
+    "trinco-whales"
+   ],
+   "sumOurs": 14,
+   "sumBest": 8,
+   "plannerTrip": "summer-honeymoon",
+   "nights": 10,
+   "nd": 0
+  },
+  "S05": {
+   "ours": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "7": 2,
+    "6": 2
+   },
+   "best": {
+    "1": 2,
+    "2": 2,
+    "3": 1,
+    "4": 2,
+    "5": 1,
+    "7": 0,
+    "6": 1,
+    "pkg": "P22"
+   },
+   "notes": [
+    "Ours summer-family Jul = great; Day 2 Minneriya included (gathering Jul-Oct = in season), Day 4-7 Trinco, Day 8-9 Kandy, Day 11-12 Ella, Day 13-14 Udawalawe. No hard day. Yala is not on this route although it is open in July.",
+    "P22 (10 n summer family: Wilpattu, Polonnaruwa, Trinco, jeep safaris, snorkelling) is 4 nights short of 14; no inclusions stated.",
+    "Kotiya picks list yala (not on this trip) and omit minneriya, the July hook that is Day 2 of the trip.",
+    "Value: ours USD 110 pppn (Boutique, SAMPLE hotel prices) vs P22 USD 234 pppn (estimate from page price); ratio 0.47"
+   ],
+   "alsoOk": true,
+   "homeOk": true,
+   "picksOk": false,
+   "picksMissing": [
+    "minneriya",
+    "udawalawe"
+   ],
+   "sumOurs": 14,
+   "sumBest": 9,
+   "plannerTrip": "summer-family",
+   "nights": 14,
+   "nd": 0
+  },
+  "S06": {
+   "ours": {
+    "1": 2,
+    "2": 2,
+    "3": 1,
+    "4": 1,
+    "5": 2,
+    "7": 2,
+    "6": 2
+   },
+   "best": {
+    "1": 2,
+    "2": 2,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "7": 0,
+    "6": 1,
+    "pkg": "P21"
+   },
+   "notes": [
+    "Ours christmas Dec = great; Day 2 Sigiriya is marked Hard and INCLUDED for a family with kids 5-12 (conflicts.txt FAMILY-included / FAMILY-HARD-DAY). Day 6 Yala, Day 7-11 Mirissa, Day 12 Galle.",
+    "P21 (winter and Easter, child price up to 11, Yala + Tangalle) fits but states no inclusions.",
+    "Value: ours USD 111 pppn (Boutique, SAMPLE hotel prices) vs P21 USD 226 pppn (estimate from page price); ratio 0.49"
+   ],
+   "alsoOk": true,
+   "homeOk": true,
+   "picksOk": true,
+   "picksMissing": [],
+   "sumOurs": 12,
+   "sumBest": 10,
+   "plannerTrip": "christmas",
+   "nights": 12,
+   "nd": 0
+  },
+  "S07": {
+   "ours": {
+    "1": 1,
+    "2": 1,
+    "3": 0,
+    "4": 1,
+    "5": 2,
+    "7": 1,
+    "6": null
+   },
+   "best": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "7": 0,
+    "6": null,
+    "pkg": "P35"
+   },
+   "notes": [
+    "Ours family-island (12 n cut to 10, nd -2): Day 2 Minneriya is INCLUDED in March but the elephants gather Jul-Oct (xsea.json; conflicts.txt OFF-SEASON-included). 9 stays in 10 nights, 7 one-night stays, with a toddler; day labels all say Easy, which hides the hotel moves.",
+    "P35 (luxury, not like-for-like; about USD 670 pppn estimate): 4 stays in 10 n, 'minimal travel time', Dec-Mar best. Clearly the better pace and group fit, at 4-5x our price.",
+    "Also trips: the-classic has Sigiriya Hard included (FAMILY-included conflict) - not a toddler trip.",
+    "Picks: horton-plains (long walk) and far-north vankalai-flamingos / west kalpitiya-dolphins are poor for a toddler.",
+    "Value: n/a (best package not like-for-like or has no price); ours USD 147 pppn SAMPLE; median of known like-for-like in this guest's list: 161"
+   ],
+   "alsoOk": false,
+   "homeOk": true,
+   "picksOk": false,
+   "picksMissing": [
+    "turtle hatchery",
+    "train"
+   ],
+   "sumOurs": 6,
+   "sumBest": 10,
+   "plannerTrip": "family-island",
+   "nights": 10,
+   "nd": -2
+  },
+  "S08": {
+   "ours": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 2,
+    "7": 1,
+    "6": 2
+   },
+   "best": {
+    "1": 1,
+    "2": 2,
+    "3": 1,
+    "4": 2,
+    "5": 1,
+    "7": 0,
+    "6": 1,
+    "pkg": "P23"
+   },
+   "notes": [
+    "Ours family-island (cut 2 n): Day 2 Minneriya INCLUDED in April (off-season). Built for young kids ('Little Explorers', easy days); teens asking for adventure get Ella hikes only as add-ons, Sigiriya as an add-on.",
+    "P23 (Rickshaw, teens): rafting, Ella zip-line, Udawalawe, Weligama surf: stronger adventure fit; Kitulgala rafting in April clashes with our own note that the river is too low Jan-Apr; 13 n vs 10 asked; inclusions not stated.",
+    "Value: ours USD 115 pppn (Boutique, SAMPLE hotel prices) vs P23 USD 191 pppn (estimate from page price); ratio 0.60"
+   ],
+   "alsoOk": true,
+   "homeOk": true,
+   "picksOk": true,
+   "picksMissing": [
+    "ella-rock",
+    "yala"
+   ],
+   "sumOurs": 9,
+   "sumBest": 8,
+   "plannerTrip": "family-island",
+   "nights": 10,
+   "nd": -2
+  },
+  "S09": {
+   "ours": {
+    "1": 0,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "7": 0,
+    "6": 2
+   },
+   "best": {
+    "1": 1,
+    "2": 2,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "7": 1,
+    "6": 1,
+    "pkg": "P13"
+   },
+   "notes": [
+    "Ours family-island Oct (season 'ok'): Day 8 Yala INCLUDED but our own xsea says the park closes September to mid-October; Day 9-11 'snorkel' INCLUDED but sea is rough May-Oct. Neither is in conflicts.txt (new). Day 2 Minneriya (Oct) is right. 9 stays in 10 nights.",
+    "P13 (family 10-day, Dec departures, no season text): Sigiriya, Polonnaruwa, Anuradhapura, Yala jeep, whale watching - also includes Yala/whales that fail in October; breakfast + dinner stated, tickets not explicit.",
+    "Value: ours USD 112 pppn (Boutique, SAMPLE hotel prices) vs P13 USD 253 pppn (estimate from page price); ratio 0.44"
+   ],
+   "alsoOk": true,
+   "homeOk": true,
+   "picksOk": true,
+   "picksMissing": [],
+   "sumOurs": 8,
+   "sumBest": 10,
+   "plannerTrip": "family-island",
+   "nights": 10,
+   "nd": -2
+  },
+  "S10": {
+   "ours": {
+    "1": 1,
+    "2": 2,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "7": 2,
+    "6": 2
+   },
+   "best": {
+    "1": 1,
+    "2": 2,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "7": 1,
+    "6": 1,
+    "pkg": "P11"
+   },
+   "notes": [
+    "Ours surf-chill Jan = great; Day 1 'Kitulgala to Kandy' is led by white-water rafting but rafting is OFF Jan-Apr (xsea rafting: May-Dec) - the headline of Day 1 and the home why-line cannot run. Weligama surf Oct-Mar is in season.",
+    "P11 includes 4 surf breaks + breakfast and dinner, but Arugam Bay (3 n) is off-season in Dec-Jan; tickets not specified.",
+    "Also/home list culture-calm, which is not for friends (TG).",
+    "Value: ours USD 115 pppn (Boutique, SAMPLE hotel prices) vs P11 USD 210 pppn (estimate from page price); ratio 0.55"
+   ],
+   "alsoOk": false,
+   "homeOk": false,
+   "picksOk": true,
+   "picksMissing": [],
+   "sumOurs": 12,
+   "sumBest": 10,
+   "plannerTrip": "surf-chill",
+   "nights": 10,
+   "nd": 0
+  },
+  "S11": {
+   "ours": {
+    "1": 2,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "7": 2,
+    "6": null
+   },
+   "best": {
+    "1": 1,
+    "2": 2,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "7": 1,
+    "6": null,
+    "pkg": "P12"
+   },
+   "notes": [
+    "Ours summer-island (12 n cut to 10) Jul = great, but the trip has no surf day at all: Trincomalee + Sigiriya + Kandy + Ella. Arugam Bay is in Kotiya picks, not on the route. Surf-chill (which has a summer Arugam variant, TALT alt 's') is only the 'also'.",
+    "P12 (surf + culture, 11 d, 16+, Trinco 2 + Arugam Bay 3 + Yala): right coast for July, but listed only for December dates and priced as non-like-for-like (triple/twin).",
+    "Home 3rd trip is summer-family (families only) for four friends.",
+    "Value: n/a (best package not like-for-like or has no price); ours USD 115 pppn SAMPLE; median of known like-for-like in this guest's list: 210"
+   ],
+   "alsoOk": true,
+   "homeOk": false,
+   "picksOk": true,
+   "picksMissing": [
+    "arugam surf on route"
+   ],
+   "sumOurs": 10,
+   "sumBest": 9,
+   "plannerTrip": "summer-island",
+   "nights": 10,
+   "nd": -2
+  },
+  "S12": {
+   "ours": {
+    "1": 2,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 2,
+    "7": 2,
+    "6": null
+   },
+   "best": {
+    "1": 1,
+    "2": 2,
+    "3": 1,
+    "4": 1,
+    "5": 2,
+    "7": 0,
+    "6": null,
+    "pkg": "P41"
+   },
+   "notes": [
+    "Ours full-island Feb: cultural sites Day 2-4 and 14; 'local life' is thin (only Kandy tooth / dance add-ons). Solo price USD 3,490 total (about 249 pppn) vs 129 pppn for the same trip as a couple.",
+    "P41 (KimKim, Kalpitiya to Colombo): Jaffna temples, village cycling, Polonnaruwa, Kandy: closer to culture + local life; no price or inclusions on page.",
+    "Value: n/a (best package not like-for-like or has no price); ours USD 249 pppn SAMPLE; median of known like-for-like in this guest's list: 155"
+   ],
+   "alsoOk": true,
+   "homeOk": true,
+   "picksOk": true,
+   "picksMissing": [
+    "sigiriya",
+    "polonnaruwa"
+   ],
+   "sumOurs": 9,
+   "sumBest": 7,
+   "plannerTrip": "full-island",
+   "nights": 14,
+   "nd": 0
+  },
+  "S13": {
+   "ours": {
+    "1": 2,
+    "2": 1,
+    "3": 0,
+    "4": 1,
+    "5": 0,
+    "7": 1,
+    "6": null
+   },
+   "best": {
+    "1": 2,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 2,
+    "7": 1,
+    "6": null,
+    "pkg": "P14"
+   },
+   "notes": [
+    "Ours summer-island 12 n cut to 7 (nd -5, the only |nd|>=4): 7 hotels in 7 nights for a solo wildlife guest; wildlife = Minneriya (Day 3, in season) only; Yala/Wilpattu are picks but off route. Solo price 1,800 = 257 pppn.",
+    "P14 (6 n Perahera tour) has Minneriya safari, Trinco whale/dolphin watching, 3.5 h max drives, B&B, USD 105 pppn double-sharing; no solo price (value n/a).",
+    "Also list green-season-east (not for solo); home list summer-family (families only, 14 n).",
+    "Value: n/a (solo/single supplement not comparable); ours USD 257 pppn SAMPLE; median of known like-for-like in this guest's list: 139",
+    "WARNING nights: nd=-5 (|nd|>=4)"
+   ],
+   "alsoOk": false,
+   "homeOk": false,
+   "picksOk": true,
+   "picksMissing": [
+    "yala"
+   ],
+   "sumOurs": 5,
+   "sumBest": 8,
+   "plannerTrip": "summer-island",
+   "nights": 7,
+   "nd": -5
+  },
+  "S14": {
+   "ours": {
+    "1": 2,
+    "2": 1,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "7": 2,
+    "6": null
+   },
+   "best": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "7": 0,
+    "6": null,
+    "pkg": "P38"
+   },
+   "notes": [
+    "Ours culture-calm (12 n +2 beach): all days Easy, 7 stays; Dambulla + Kandy tooth + Nuwara Eliya tea + Ella train; Sigiriya and Polonnaruwa not included.",
+    "P38 slow-paced 15 n: Polonnaruwa, Sigiriya early climb, tea factory, Galle; stated Dec-Mar best; no inclusions collected.",
+    "Picks (aukana, lunuganga, elephant-rock-muhudu, flamingos) are far and obscure for a slow couple; they omit the trip's own tooth, train and tea highlights.",
+    "Value: n/a (best package not like-for-like or has no price); ours USD 141 pppn SAMPLE; median of known like-for-like in this guest's list: 155"
+   ],
+   "alsoOk": true,
+   "homeOk": true,
+   "picksOk": false,
+   "picksMissing": [
+    "tooth",
+    "train",
+    "sigiriya",
+    "polonnaruwa"
+   ],
+   "sumOurs": 11,
+   "sumBest": 10,
+   "plannerTrip": "culture-calm",
+   "nights": 14,
+   "nd": 2
+  },
+  "S15": {
+   "ours": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "7": 2,
+    "6": 2
+   },
+   "best": {
+    "1": 1,
+    "2": 2,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "7": 1,
+    "6": 1,
+    "pkg": "P08"
+   },
+   "notes": [
+    "Ours slow-gentle Nov = ok (south coast rain starts); Easy days, Mirissa 6 n; tea at Nuwara Eliya, train; 'local life' only via picks (village is off route).",
+    "P08 senior package (12 n, breakfast days 2-11, Dec dates) covers Nuwara Eliya, Ella, Kandy, Galle; P26 has homestay/farm-stay but is a 15 n family-adventure.",
+    "Value: ours USD 130 pppn (Boutique, SAMPLE hotel prices) vs P08 USD 155 pppn (estimate from page price); ratio 0.84"
+   ],
+   "alsoOk": true,
+   "homeOk": true,
+   "picksOk": true,
+   "picksMissing": [
+    "village"
+   ],
+   "sumOurs": 12,
+   "sumBest": 10,
+   "plannerTrip": "slow-gentle",
+   "nights": 12,
+   "nd": 0
+  },
+  "S16": {
+   "ours": {
+    "1": 2,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 2,
+    "7": 2,
+    "6": 2
+   },
+   "best": {
+    "1": 2,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 2,
+    "7": 1,
+    "6": 1,
+    "pkg": "P15"
+   },
+   "notes": [
+    "Ours honeymoon trip chosen for a couple who did not say honeymoon (hm=0): Day 2 Sigiriya Hard, Ella 2 n, Mirissa cut to 1 n. Tea/hiking only as add-ons (Little Adam's, Ella Rock); no Nuwara Eliya stay. Home 'best' is culture-calm, which has the tea stop; the planner and home disagree.",
+    "P15 (7 d, Kandy 2 / Ella 2 / Mirissa 1; Little Adam's, Nine Arch, train included) fits similarly; entrance fees NOT included.",
+    "Value: ours USD 136 pppn (Boutique, SAMPLE hotel prices) vs P15 USD 173 pppn (estimate from page price); ratio 0.79"
+   ],
+   "alsoOk": true,
+   "homeOk": true,
+   "picksOk": true,
+   "picksMissing": [],
+   "sumOurs": 11,
+   "sumBest": 9,
+   "plannerTrip": "honeymoon",
+   "nights": 7,
+   "nd": -2
+  },
+  "S17": {
+   "ours": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 1,
+    "5": 2,
+    "7": 2,
+    "6": 2
+   },
+   "best": {
+    "1": 2,
+    "2": 2,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "7": 0,
+    "6": 1,
+    "pkg": "P42"
+   },
+   "notes": [
+    "Ours summer-honeymoon Aug = great (hm=0, so the honeymoon-named trip is picked on match score); Day 2 Kandy tooth, Day 3 Dambulla, Day 4 Sigiriya, Day 5-10 Trinco. Day 11 Trinco to airport is the longest day (estimate 5-6 h, no figure in our legs table).",
+    "P42 east coast + culture, 12 n, USD 194 pppn estimate; inclusions not collected.",
+    "Value: ours USD 132 pppn (Boutique, SAMPLE hotel prices) vs P42 USD 194 pppn (estimate from page price); ratio 0.68"
+   ],
+   "alsoOk": true,
+   "homeOk": true,
+   "picksOk": true,
+   "picksMissing": [],
+   "sumOurs": 13,
+   "sumBest": 8,
+   "plannerTrip": "summer-honeymoon",
+   "nights": 10,
+   "nd": 0
+  },
+  "S18": {
+   "ours": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "7": 2,
+    "6": 2
+   },
+   "best": {
+    "1": 1,
+    "2": 2,
+    "3": 1,
+    "4": 1,
+    "5": 0,
+    "7": 2,
+    "6": 1,
+    "pkg": "P25"
+   },
+   "notes": [
+    "Ours the-classic May = ok: only ONE safari (Day 6 Yala) in 7 nights for a leopards + elephants guest; Minneriya not in season in May; home 'best' is culture-calm (a culture trip) and the wildlife trips (wildlife-whales 5 n, wildlife-birds 10 n, Nov-Apr) are out of season.",
+    "P25 wildlife-specialist 14 n (park entrance fees included, wildlife guides) is stretched +7 nights; P34 states Yala rain May-Aug.",
+    "Value: ours USD 136 pppn (Boutique, SAMPLE hotel prices) vs P25 USD 248 pppn (estimate from page price); ratio 0.55"
+   ],
+   "alsoOk": true,
+   "homeOk": false,
+   "picksOk": true,
+   "picksMissing": [],
+   "sumOurs": 11,
+   "sumBest": 8,
+   "plannerTrip": "the-classic",
+   "nights": 7,
+   "nd": 0
+  },
+  "S19": {
+   "ours": {
+    "1": 2,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "7": 2,
+    "6": null
+   },
+   "best": {
+    "1": 1,
+    "2": 2,
+    "3": 1,
+    "4": 1,
+    "5": 2,
+    "7": 0,
+    "6": null,
+    "pkg": "P44"
+   },
+   "notes": [
+    "Ours tea-hills-trains (4 n +1 beach night): Day 1 Kandy tooth included, Day 2 tea, Day 3 train; no Sigiriya/Dambulla/ancient city for a 'culture' guest (picks list sigiriya + polonnaruwa, off route). Four one-night stays in 5 nights.",
+    "P44 (KimKim 5 days): Dambulla, Sigiriya 2 n, Kandy Tooth, Galle fort - better culture coverage; Minneriya listed (off in March); price/inclusions not shown.",
+    "Also trips (beach-romance 4 n, kandy-stopover 2 n) are not culture trips.",
+    "Value: n/a (best package not like-for-like or has no price); ours USD 143 pppn SAMPLE; median of known like-for-like in this guest's list: 88"
+   ],
+   "alsoOk": false,
+   "homeOk": true,
+   "picksOk": true,
+   "picksMissing": [
+    "sigiriya",
+    "polonnaruwa"
+   ],
+   "sumOurs": 10,
+   "sumBest": 7,
+   "plannerTrip": "tea-hills-trains",
+   "nights": 5,
+   "nd": 1
+  },
+  "S20": {
+   "ours": {
+    "1": 2,
+    "2": 2,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "7": 2,
+    "6": 2
+   },
+   "best": {
+    "1": 2,
+    "2": 2,
+    "3": 1,
+    "4": 1,
+    "5": 2,
+    "7": 1,
+    "6": 1,
+    "pkg": "P09"
+   },
+   "notes": [
+    "Ours grand-island 21 n Jan: Anuradhapura, Sigiriya, Dambulla, Polonnaruwa, Kandy 2, NE, Ella 2, Yala, Elpitiya homestay, Mirissa 8, Galle. 12 stays in the first 13 nights.",
+    "P09 (20 n BTR, USD 3,500 pp): Horton Plains, Ella, Yala, whales, Galle; no Anuradhapura/Polonnaruwa; tickets not stated.",
+    "Home shows christmas (12 n) as 'shorter' in January: season 'ok' (X trip, only first days of Jan).",
+    "Value: ours USD 126 pppn (Boutique, SAMPLE hotel prices) vs P09 USD 175 pppn (estimate from page price); ratio 0.72"
+   ],
+   "alsoOk": true,
+   "homeOk": false,
+   "picksOk": true,
+   "picksMissing": [],
+   "sumOurs": 13,
+   "sumBest": 10,
+   "plannerTrip": "grand-island",
+   "nights": 21,
+   "nd": 0
+  },
+  "S21": {
+   "ours": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "7": 2,
+    "6": 2
+   },
+   "best": {
+    "1": 2,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 0,
+    "7": 1,
+    "6": 1,
+    "pkg": "P09"
+   },
+   "notes": [
+    "Ours winter-sun 28 n exactly fits; Elpitiya 7 n, Mirissa 7 n, Galle 8 n, only 3 one-night stays. No competitor sells 28 nights (scenarioNotes S21).",
+    "Home shows slow-gentle 12 n, honeymoon 9 n, full-island 14 n; winter-sun (28 n) not shown there but is the planner pick.",
+    "Value: ours USD 140 pppn (Boutique, SAMPLE hotel prices) vs P09 USD 175 pppn (estimate from page price); ratio 0.80"
+   ],
+   "alsoOk": true,
+   "homeOk": false,
+   "picksOk": true,
+   "picksMissing": [],
+   "sumOurs": 14,
+   "sumBest": 7,
+   "plannerTrip": "winter-sun",
+   "nights": 28,
+   "nd": 0
+  },
+  "S22": {
+   "ours": {
+    "1": 2,
+    "2": 1,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "7": 2,
+    "6": null
+   },
+   "best": {
+    "1": 1,
+    "2": 2,
+    "3": 2,
+    "4": 1,
+    "5": 2,
+    "7": 0,
+    "6": null,
+    "pkg": "P52"
+   },
+   "notes": [
+    "Ours picked culture-calm (3 Ayurveda days, treatment USD 180 pp) although 'Heal & Restore' (ayurveda-retreat, 14 n, 10 treatment days, doctor consult) exists and fits 14 n exactly. lib/planner.ts fixedTrip() only ever returns winter-sun (ayur, n>=21) or culture-calm (ayur, n 8-16, not May-Sep), so ayurveda-retreat is never chosen. Solo price 3,670 = 262 pppn.",
+    "P52 (Lakpura) is the specialist match but its page was blocked (403); only a snippet, no inclusions or price - scores reflect missing evidence, not weakness.",
+    "Kotiya picks list tea, gardens, train: no ayurveda or yoga pick. Home third trip grand-island is not for solo.",
+    "Value: n/a (best package not like-for-like or has no price); ours USD 262 pppn SAMPLE; median of known like-for-like in this guest's list: 167"
+   ],
+   "alsoOk": false,
+   "homeOk": false,
+   "picksOk": false,
+   "picksMissing": [
+    "ayurveda",
+    "thalpe-yoga"
+   ],
+   "sumOurs": 11,
+   "sumBest": 8,
+   "plannerTrip": "culture-calm",
+   "nights": 14,
+   "nd": 2
+  },
+  "S23": {
+   "ours": {
+    "1": 1,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "7": 1,
+    "6": 1
+   },
+   "best": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 1,
+    "5": 2,
+    "7": 2,
+    "6": 2,
+    "pkg": "P14"
+   },
+   "notes": [
+    "Ours kandy-perahera Jul-Aug: season 'great' by month, but our own data (things-new.json esala-perahera) says the 2026 festival ran 18-28 Aug, so a LATE-JULY guest may miss it; the page has no date check. The Perahera seat is only an add-on (Day 3), not included.",
+    "P14 includes a reserved Perahera gallery seat, B&B, taxes, max 3.5 h drives, USD 105 pppn (3-star).",
+    "Value: ours USD 139 pppn (Boutique, SAMPLE hotel prices) vs P14 USD 105 pppn (estimate from page price); ratio 1.32"
+   ],
+   "alsoOk": true,
+   "homeOk": false,
+   "picksOk": true,
+   "picksMissing": [
+    "dambulla",
+    "minneriya"
+   ],
+   "sumOurs": 11,
+   "sumBest": 13,
+   "plannerTrip": "kandy-perahera",
+   "nights": 6,
+   "nd": 0
+  },
+  "S24": {
+   "ours": {
+    "1": 2,
+    "2": 2,
+    "3": 1,
+    "4": 2,
+    "5": 1,
+    "7": 2,
+    "6": 2
+   },
+   "best": {
+    "1": 2,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 2,
+    "7": 1,
+    "6": 1,
+    "pkg": "P15"
+   },
+   "notes": [
+    "Ours surf-chill 10 n cut to 7 (nd -3) Nov = great (Yala open, rafting on, surf season). 6 stays in 7 nights.",
+    "Home 3 trips: green-season-east and summer-island are both BAD in November (FT 'S': east coast rainy). Kotiya pick trinco-whales is in a month the east coast is rainy.",
+    "P15 7 d has Yala + whale watching (Nov ok) but no adventure.",
+    "Value: ours USD 136 pppn (Boutique, SAMPLE hotel prices) vs P15 USD 173 pppn (estimate from page price); ratio 0.79"
+   ],
+   "alsoOk": true,
+   "homeOk": false,
+   "picksOk": false,
+   "picksMissing": [],
+   "sumOurs": 12,
+   "sumBest": 9,
+   "plannerTrip": "surf-chill",
+   "nights": 7,
+   "nd": -3
+  },
+  "S25": {
+   "ours": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "7": 1,
+    "6": 2
+   },
+   "best": {
+    "1": 2,
+    "2": 2,
+    "3": 1,
+    "4": 1,
+    "5": 2,
+    "7": 0,
+    "6": 1,
+    "pkg": "P42"
+   },
+   "notes": [
+    "Ours summer-island Jun: Day 3 Minneriya INCLUDED but the gathering is Jul-Oct (PART-SEASON-included, conflicts.txt). Beach (Trinco 4 n) fits; the only wildlife item is out of season; Yala (open in June) is not on the route.",
+    "P42 has Wilpattu private safari 2 n (peak May-Aug in our things-new data), whale/dolphin cruise, Nilaveli; inclusions not collected.",
+    "Home 3rd trip summer-family (families only) for a couple.",
+    "Value: ours USD 130 pppn (Boutique, SAMPLE hotel prices) vs P42 USD 194 pppn (estimate from page price); ratio 0.67"
+   ],
+   "alsoOk": true,
+   "homeOk": false,
+   "picksOk": true,
+   "picksMissing": [
+    "wilpattu-leopard-safari"
+   ],
+   "sumOurs": 11,
+   "sumBest": 9,
+   "plannerTrip": "summer-island",
+   "nights": 12,
+   "nd": 0
+  },
+  "S26": {
+   "ours": {
+    "1": 2,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "7": 2,
+    "6": null
+   },
+   "best": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 1,
+    "7": 0,
+    "6": null,
+    "pkg": "P35"
+   },
+   "notes": [
+    "Ours ramayana-trail 7 n Feb = great (A); beach is thin: Day 5 Ella to Mirissa (pass-through) and Day 6-7 Galle; 5 one-night stays with kids 5-12. 'Local life' not on route.",
+    "P35 (luxury; not like-for-like): Tangalle 4 n, Galle Fort local host, village walk and cooking; best Dec-Apr.",
+    "Home shows christmas (BAD in Feb) as 'shorter', and a 14 n full-island as best for 7 n.",
+    "Value: n/a (best package not like-for-like or has no price); ours USD 115 pppn SAMPLE; median of known like-for-like in this guest's list: 161"
+   ],
+   "alsoOk": true,
+   "homeOk": false,
+   "picksOk": true,
+   "picksMissing": [
+    "village",
+    "turtle hatchery"
+   ],
+   "sumOurs": 10,
+   "sumBest": 9,
+   "plannerTrip": "ramayana-trail",
+   "nights": 7,
+   "nd": 0
+  },
+  "S27": {
+   "ours": {
+    "1": 2,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 2,
+    "7": 2,
+    "6": null
+   },
+   "best": {
+    "1": 2,
+    "2": 2,
+    "3": 1,
+    "4": 1,
+    "5": 2,
+    "7": 1,
+    "6": null,
+    "pkg": "P04"
+   },
+   "notes": [
+    "Ours surf-chill Dec = great; Little Adam's included (Day 2-3), but 'tea hills' = Ella only; Mirissa 4 n is surf. No tea-factory/Nuwara Eliya. Boutique level only (no budget option): solo 2,525 = 253 pppn.",
+    "P04 (private driver, Sigiriya climb, train, Little Adam's, Nine Arch, Sinharaja walk): single price USD 2,300 for 9 n (about 256 pppn, estimate); breakfast stated, tickets not.",
+    "Picks list ritigala, namal-uyana: no tea pick for a tea guest.",
+    "Value: n/a (solo/single supplement not comparable); ours USD 253 pppn SAMPLE; median of known like-for-like in this guest's list: 183"
+   ],
+   "alsoOk": true,
+   "homeOk": true,
+   "picksOk": false,
+   "picksMissing": [
+    "tea",
+    "horton-plains",
+    "lipton-seat"
+   ],
+   "sumOurs": 9,
+   "sumBest": 9,
+   "plannerTrip": "surf-chill",
+   "nights": 10,
+   "nd": 0
+  },
+  "S28": {
+   "ours": {
+    "1": 2,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 2,
+    "7": 2,
+    "6": 2
+   },
+   "best": {
+    "1": 2,
+    "2": 2,
+    "3": 1,
+    "4": 1,
+    "5": 2,
+    "7": 1,
+    "6": 1,
+    "pkg": "P16"
+   },
+   "notes": [
+    "Ours deep-dive (culture-first, slow/couples): Sigiriya Hard Day 2, 9 stays in 10 n, beach only Day 9-10 at Galle; whales are an add-on. The guest asked beach first + whales. Home 'best' is full-island (14 n) and the planner trip is a different trip.",
+    "P16 includes whale/dolphin watching, Yala safari, turtle snorkel, 3 n Mirissa; sightseeing entrance NOT included.",
+    "Value: ours USD 132 pppn (Boutique, SAMPLE hotel prices) vs P16 USD 178 pppn (estimate from page price); ratio 0.74"
+   ],
+   "alsoOk": true,
+   "homeOk": false,
+   "picksOk": true,
+   "picksMissing": [],
+   "sumOurs": 11,
+   "sumBest": 10,
+   "plannerTrip": "deep-dive",
+   "nights": 10,
+   "nd": 0
+  },
+  "S29": {
+   "ours": {
+    "1": 2,
+    "2": 2,
+    "3": 0,
+    "4": 1,
+    "5": 2,
+    "7": 2,
+    "6": 2
+   },
+   "best": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "7": 1,
+    "6": 1,
+    "pkg": "P08"
+   },
+   "notes": [
+    "Ours deep-dive for four older friends 'easy pace': Day 2 Sigiriya Hard INCLUDED (SLOW-HARD in conflicts.txt), Day 3 Polonnaruwa and Day 7 Yala Moderate, 9 stays in 10 n with 8 one-night hops. 'slow-gentle' (also list, Easy days) would fit better and is only 'also'.",
+    "P08 senior package: breakfast days 2-11; stops Galle, Mirissa, Udawalawe, Ella, NE, Kandy; fewer ancient sites.",
+    "Value: ours USD 115 pppn (Boutique, SAMPLE hotel prices) vs P08 USD 155 pppn (estimate from page price); ratio 0.74"
+   ],
+   "alsoOk": true,
+   "homeOk": true,
+   "picksOk": true,
+   "picksMissing": [
+    "sigiriya (hard, ok to skip)"
+   ],
+   "sumOurs": 11,
+   "sumBest": 9,
+   "plannerTrip": "deep-dive",
+   "nights": 10,
+   "nd": 0
+  },
+  "S30": {
+   "ours": {
+    "1": 2,
+    "2": 2,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "7": 2,
+    "6": 2
+   },
+   "best": {
+    "1": 1,
+    "2": 2,
+    "3": 1,
+    "4": 1,
+    "5": 2,
+    "7": 1,
+    "6": 1,
+    "pkg": "P04"
+   },
+   "notes": [
+    "Ours summer-island (12 n cut to 10) Sep = great: Sigiriya, Minneriya (Sep in season), Kandy tooth, NE tea, Ella train; 4 Trinco nights are beach in a culture + tea trip. Yala correctly absent (closed Sep). Final drive from Ella to airport not shown (estimate 5-6 h).",
+    "P04: Sinharaja walk in Sep is wet season (our note May-Sep); breakfast stated.",
+    "Value: ours USD 132 pppn (Boutique, SAMPLE hotel prices) vs P04 USD 178 pppn (estimate from page price); ratio 0.74"
+   ],
+   "alsoOk": true,
+   "homeOk": false,
+   "picksOk": false,
+   "picksMissing": [
+    "tea",
+    "tooth"
+   ],
+   "sumOurs": 13,
+   "sumBest": 9,
+   "plannerTrip": "summer-island",
+   "nights": 10,
+   "nd": -2
+  }
+ },
+ "totals": {
+  "ours": 327,
+  "best": 273,
+  "winsOurs": 24,
+  "winsTheirs": 5,
+  "ties": 1,
+  "mean_1": {
+   "ours": 1.7,
+   "best": 1.63,
+   "n": 30
+  },
+  "mean_2": {
+   "ours": 1.43,
+   "best": 1.8,
+   "n": 30
+  },
+  "mean_3": {
+   "ours": 1.2,
+   "best": 1.23,
+   "n": 30
+  },
+  "mean_4": {
+   "ours": 1.67,
+   "best": 1.43,
+   "n": 30
+  },
+  "mean_5": {
+   "ours": 1.9,
+   "best": 1.67,
+   "n": 30
+  },
+  "mean_6": {
+   "ours": 1.95,
+   "best": 1.05,
+   "n": 19
+  },
+  "mean_7": {
+   "ours": 1.77,
+   "best": 0.67,
+   "n": 30
+  },
+  "fitOnly_1to5": {
+   "ours": 237,
+   "best": 233,
+   "winsOurs": 11,
+   "winsTheirs": 11
+  },
+  "alsoOk": 25,
+  "homeOk": 16,
+  "picksOk": 22
+ }
+}

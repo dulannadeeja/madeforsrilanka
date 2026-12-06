@@ -1,0 +1,2025 @@
+{
+ "about": "Round-trip gaps for MadeForSriLanka vs market, built from pages opened 2026-12-05. Every claim has a URL in itineraries[].url or a source name. 'as seen' prices are page prices at fetch time. Status Proposed/Open: owner decides. Months are 0=Jan. 34 pages opened; blocked sites in seenOnlyInSearch. Gap seller counts count only sellers whose pages I opened unless noted.",
+ "pagesOpened": [
+  "https://www.reddottours.com/itinerary/sri-lanka/sri-lankas-northern-heritage",
+  "https://reddottours.com/sri-lanka-itineraries/sri-lanka-east-coast-for-families",
+  "https://kuoni.co.uk/destinations/indian-ocean/sri-lanka/tours/sri-lanka-north-to-south-suggested-itinerary",
+  "https://kuoni.co.uk/destinations/indian-ocean/sri-lanka/tours/east-coast-explorer-suggested-itinerary",
+  "https://www.kuoni.co.uk/destinations/indian-ocean/sri-lanka/tours/sri-lanka-safari-adventure-and-beach-with-teens/",
+  "https://kuoni.co.uk/sri-lanka/east-coast-sri-lanka",
+  "https://gowithguide.com/blog/sri-lanka-tour-for-senior-citizens-the-island-is-beautiful-but-the-pace-decides-everything-6152",
+  "https://www.originaltravel.co.uk/indian-subcontinent/sri-lanka/east-coast-beaches",
+  "https://originaltravel.co.uk/itinerary/sri-lanka/family-summer-holiday-in-sri-lanka-original-travel/pot200019",
+  "https://www.responsibletravel.com/holidays/sri-lanka/travel-guide/sri-lanka-itineraries",
+  "https://www.scottdunn.com/sg/sri-lanka/tours/sri-lanka-safari",
+  "https://www.scottdunn.com/sri-lanka/tours/summer-in-sri-lanka",
+  "https://www.scottdunn.com/us/sri-lanka/tours/sri-lanka-with-kids",
+  "https://www.kimkim.com/c/cultural-journey-through-sri-lanka-kalpitiya-to-colombo-15-days",
+  "https://kimkim.com/c/highlights-of-sri-lanka-sigiriya-kandy-bentota-5-days",
+  "https://www.kimkim.com/c/sri-lanka-in-july-travel-tips-weather-and-more",
+  "https://bluebaytravel.co.uk/holidays/sri-lanka/tour/7nts-sri-lanka-private-tour",
+  "https://www.theultimatetravelcompany.co.uk/indian-subcontinent/sri-lanka/itinerary/wildlife-sri-lanka",
+  "https://www.experiencetravelgroup.com/sri_lanka/info/east-coast",
+  "https://www.experiencetravelgroup.com/itinerary/sri-lanka-summer-family-adventure",
+  "https://www.experiencetravelgroup.com/sri_lanka/itinerary/slow-paced",
+  "https://transindus.co.uk/destinations/sri-lanka/east-coast",
+  "https://turquoiseholidays.co.uk/srilanka/east-coast",
+  "https://www.selectiveasia.com/blog/sri-lanka/making-the-most-of-sri-lankas-east-coast-beaches/",
+  "https://cazloyd.com/sri-lanka/places-to-visit/east-coast-sri-lanka/",
+  "https://cazloyd.com/itinerary/a-sri-lankan-summer-for-all-ages/",
+  "https://cazloyd.com/itinerary/luxury-wellness-in-sri-lanka/",
+  "https://www.srilankatailormade.com/itinerary/the-north-of-sri-lanka/",
+  "https://www.insightguides.com/destinations/asia-pacific/sri-lanka/trips/culture-wildlife-east-coast/",
+  "https://www.inspiringtravel.co.uk/tours/asia/family-friendly-sri-lanka-tour",
+  "https://farandwild.travel/indian-subcontinent/sri-lanka/north-sri-lanka-explorer",
+  "https://www.designerjourneys.com/trip-gallery/5-day-sri-lanka-tour-1792010511",
+  "https://nzherald.co.nz/travel/best-ways-to-visit-sri-lanka-if-youre-over-60/HUYQC3APRRAI7EMQRC74K3X2NM",
+  "https://www.roughguides.com/destinations/asia/sri-lanka/fact-file"
+ ],
+ "itineraries": [
+  {
+   "name": "Sri Lanka's Northern Heritage",
+   "seller": "Red Dot Tours",
+   "url": "https://www.reddottours.com/itinerary/sri-lanka/sri-lankas-northern-heritage",
+   "nights": 15,
+   "stops": [
+    {
+     "place": "Kalpitiya",
+     "nights": 1
+    },
+    {
+     "place": "Wilpattu",
+     "nights": 2
+    },
+    {
+     "place": "Anuradhapura",
+     "nights": 2
+    },
+    {
+     "place": "Mannar",
+     "nights": 2
+    },
+    {
+     "place": "Jaffna",
+     "nights": 3
+    },
+    {
+     "place": "Trincomalee",
+     "nights": 2
+    },
+    {
+     "place": "Habarana",
+     "nights": 2
+    },
+    {
+     "place": "Negombo",
+     "nights": 1
+    }
+   ],
+   "months": "Not stated on page",
+   "whoFor": "Not stated (culture + wildlife, lesser-known north)",
+   "activities": [
+    "dolphin/whale watching Kalpitiya",
+    "Wilpattu jeep safaris",
+    "Mihintale",
+    "Anuradhapura tuk-tuk tour",
+    "Aukana Buddha",
+    "Mannar baobabs, wild donkeys, flamingos",
+    "Giant's Tank birding",
+    "Jaffna fort/Casuarina Beach/Keerimalai springs",
+    "Delft and Nagadeepa islands",
+    "Nilaveli + Pigeon Island snorkel",
+    "Pidurangala",
+    "Sigiriya"
+   ],
+   "price": "From $4,660 pp, sample itinerary (as seen)",
+   "drive": "Not stated",
+   "tags": [
+    "north",
+    "east",
+    "wildlife"
+   ]
+  },
+  {
+   "name": "Sri Lanka In Depth",
+   "seller": "Kuoni",
+   "url": "https://kuoni.co.uk/destinations/indian-ocean/sri-lanka/tours/sri-lanka-north-to-south-suggested-itinerary",
+   "nights": 16,
+   "stops": [
+    {
+     "place": "Colombo",
+     "nights": 1
+    },
+    {
+     "place": "Anuradhapura",
+     "nights": 2
+    },
+    {
+     "place": "Jaffna",
+     "nights": 2
+    },
+    {
+     "place": "Passikudah",
+     "nights": 2
+    },
+    {
+     "place": "Habarana",
+     "nights": 2
+    },
+    {
+     "place": "Kandy",
+     "nights": 1
+    },
+    {
+     "place": "Ella",
+     "nights": 2
+    },
+    {
+     "place": "Yala",
+     "nights": 2
+    },
+    {
+     "place": "Galle",
+     "nights": 2
+    }
+   ],
+   "months": "Page: Minneriya elephants Apr-Oct; whales Nov-Apr",
+   "whoFor": "Couples/general (not stated)",
+   "activities": [
+    "Anuradhapura ruins",
+    "Jaffna fort, market, temples",
+    "Passikudah beach + optional watersports",
+    "Minneriya jeep safari",
+    "Sigiriya",
+    "Dambulla",
+    "Ella train",
+    "Yala jeep",
+    "Galle"
+   ],
+   "price": "GBP 5,295 (3 May 2027) to 6,225 (1 Jan 2027) pp, flights incl? not stated (as seen)",
+   "drive": "Mostly not stated",
+   "tags": [
+    "north",
+    "east",
+    "grand"
+   ]
+  },
+  {
+   "name": "Island Explorers: Sri Lanka Family Adventure (page returned at the East Coast Explorer URL; title does not match slug, check)",
+   "seller": "Kuoni",
+   "url": "https://kuoni.co.uk/destinations/indian-ocean/sri-lanka/tours/east-coast-explorer-suggested-itinerary",
+   "nights": 13,
+   "stops": [
+    {
+     "place": "Negombo",
+     "nights": 1
+    },
+    {
+     "place": "Sigiriya",
+     "nights": 4
+    },
+    {
+     "place": "Kandy",
+     "nights": 1
+    },
+    {
+     "place": "Hatton",
+     "nights": 2
+    },
+    {
+     "place": "Udawalawe",
+     "nights": 2
+    },
+    {
+     "place": "Hambantota",
+     "nights": 3
+    }
+   ],
+   "months": "Minneriya Apr-Oct only; price tiers: low 28 May, mid 12 Feb, high 29 Jul 2027",
+   "whoFor": "Family, 2 adults + 2 kids under 11",
+   "activities": [
+    "Sigiriya climb",
+    "Kandy half-day",
+    "tea factory",
+    "Udawalawe 3h jeep + Elephant Transit Home",
+    "beach club, kids club, water park, golf"
+   ],
+   "price": "GBP 2,995 (28 May 2027) to 3,750 (29 Jul 2027) pp, family of 4, flights incl (as seen). Page also says 11 nights in one place.",
+   "drive": "Not stated",
+   "tags": [
+    "family"
+   ]
+  },
+  {
+   "name": "Sri Lanka: Safari, Adventure and Beach with Teens",
+   "seller": "Kuoni",
+   "url": "https://www.kuoni.co.uk/destinations/indian-ocean/sri-lanka/tours/sri-lanka-safari-adventure-and-beach-with-teens/",
+   "nights": 10,
+   "stops": [
+    {
+     "place": "Colombo",
+     "nights": 2
+    },
+    {
+     "place": "Cultural Triangle (Uga Ulagalla)",
+     "nights": 3
+    },
+    {
+     "place": "Passikudah",
+     "nights": 4
+    },
+    {
+     "place": "Negombo",
+     "nights": 1
+    }
+   ],
+   "months": "Page recommends it for a summer holiday (east coast weather); Minneriya Apr-Oct",
+   "whoFor": "Families with teenagers (12+)",
+   "activities": [
+    "Colombo foodie visit, Gangaramaya, Lotus Tower",
+    "Wilpattu 3h jeep safari",
+    "one on-site activity (archery/kayak/cycling/horse)",
+    "Sigiriya + Polonnaruwa optional",
+    "Minneriya jeep en route to coast",
+    "beach time",
+    "crab curry cooking class (optional)",
+    "short flight east coast to Negombo"
+   ],
+   "price": "GBP 2,895 (27 May 2027) / 3,225 (18 Jan) / 3,575 (12 Jul), pp, family of 4, flights incl (as seen)",
+   "drive": "~40 min to Anuradhapura, ~45 min to Sigiriya from hotel; Passikudah not stated",
+   "tags": [
+    "family",
+    "east",
+    "summer"
+   ]
+  },
+  {
+   "name": "Summer in Sri Lanka",
+   "seller": "Scott Dunn",
+   "url": "https://www.scottdunn.com/sri-lanka/tours/summer-in-sri-lanka",
+   "nights": 11,
+   "stops": [
+    {
+     "place": "Sigiriya",
+     "nights": 3
+    },
+    {
+     "place": "Kalkudah",
+     "nights": 3
+    },
+    {
+     "place": "Gal Oya",
+     "nights": 2
+    },
+    {
+     "place": "Hill Country (Thotalagala)",
+     "nights": 3
+    }
+   ],
+   "months": "Departures Jun, Jul, Aug 2027; page: north-east coast driest May-Aug",
+   "whoFor": "UK summer-holiday travellers, boutique stays",
+   "activities": [
+    "Sigiriya Rock",
+    "village + farm by tuk-tuk and canoe",
+    "kayaking",
+    "Polonnaruwa en route",
+    "beach/swim at Kalkudah",
+    "Vedda walk, jungle walk, Gal Oya boat safari",
+    "Pekoe Trail walk",
+    "lunch with tea plucker family"
+   ],
+   "price": "From GBP 6,300 pp, 2 sharing, excl flights (as seen)",
+   "drive": "Not stated",
+   "tags": [
+    "east",
+    "summer",
+    "family-ok"
+   ]
+  },
+  {
+   "name": "Wild Encounters: Sri Lanka",
+   "seller": "Scott Dunn",
+   "url": "https://www.scottdunn.com/sg/sri-lanka/tours/sri-lanka-safari",
+   "nights": 13,
+   "stops": [
+    {
+     "place": "Wilpattu",
+     "nights": 2
+    },
+    {
+     "place": "East coast Pasikuda",
+     "nights": 3
+    },
+    {
+     "place": "Gal Oya",
+     "nights": 2
+    },
+    {
+     "place": "Kumana",
+     "nights": 2
+    },
+    {
+     "place": "Yala",
+     "nights": 2
+    },
+    {
+     "place": "Galle",
+     "nights": 2
+    }
+   ],
+   "months": "Page: SW dry Dec-Mar; Yala rain May-Aug; inter-monsoon rain Oct-Nov; whales Nov-Apr",
+   "whoFor": "Wildlife enthusiasts, birders",
+   "activities": [
+    "Wilpattu leopard drives",
+    "Polonnaruwa",
+    "beach + snorkel optional",
+    "Gal Oya jungle walk and boat safari",
+    "Kumana birding",
+    "Yala",
+    "Galle Fort"
+   ],
+   "price": "From SGD 7,100 (May-Jun 2027) to 14,700 (Dec-Mar, Jul-Aug) pp (as seen)",
+   "drive": "Gal Oya jetty 1h from lodge; others not stated",
+   "tags": [
+    "wildlife",
+    "east"
+   ]
+  },
+  {
+   "name": "Little Adventurers: Sri Lanka (re-opened for pace and months)",
+   "seller": "Scott Dunn",
+   "url": "https://www.scottdunn.com/us/sri-lanka/tours/sri-lanka-with-kids",
+   "nights": 10,
+   "stops": [
+    {
+     "place": "Horathapola",
+     "nights": 2
+    },
+    {
+     "place": "Yala",
+     "nights": 2
+    },
+    {
+     "place": "Tangalle",
+     "nights": 4
+    },
+    {
+     "place": "Galle",
+     "nights": 2
+    }
+   ],
+   "months": "Best Dec-Apr; Jun-Sep driest; Oct-Dec heavy downpours (page)",
+   "whoFor": "Families, young kids and teens",
+   "activities": [
+    "village walk, cooking",
+    "Yala drives",
+    "Rekawa turtles optional",
+    "Galle Fort tour with local host"
+   ],
+   "price": "From $5,500 (May, Jun, Oct 2027); $6,700 (Apr, Sep, Nov); $7,800 (Dec-Mar, Jul-Aug) pp 2 sharing excl flights (as seen)",
+   "drive": "'Minimal travel time', no hours",
+   "tags": [
+    "family"
+   ],
+   "note": "Nights sum to 10 though Tangalle 4 and Galle 2 overlap on days 8-9 on the page."
+  },
+  {
+   "name": "A Sri Lankan Summer for All Ages",
+   "seller": "Cazenove+Loyd",
+   "url": "https://cazloyd.com/itinerary/a-sri-lankan-summer-for-all-ages/",
+   "nights": null,
+   "stops": [
+    {
+     "place": "Wilpattu",
+     "nights": null
+    },
+    {
+     "place": "Sigiriya",
+     "nights": null
+    },
+    {
+     "place": "Kalkudah",
+     "nights": null
+    },
+    {
+     "place": "Gal Oya",
+     "nights": null
+    },
+    {
+     "place": "Hill Country (Thotalagala)",
+     "nights": null
+    },
+    {
+     "place": "Koggala",
+     "nights": null
+    }
+   ],
+   "months": "Not stated on page (search snippet said Jun-Sep, unverified)",
+   "whoFor": "Families",
+   "activities": [
+    "Wilpattu 4x4",
+    "village cycling, fortress climb",
+    "paddleboarding Kalkudah",
+    "Gal Oya boat safari, swimming elephants, Vedda walk",
+    "tea trails, Haputale-Ella train",
+    "puppet show, cricket with locals"
+   ],
+   "price": "14 days from GBP 6,485 pp excl flights (as seen)",
+   "drive": "Not stated; east coast is 3-4h from Sigiriya/Dambulla, 6-7h from Colombo (their east coast page)",
+   "tags": [
+    "family",
+    "east",
+    "summer"
+   ]
+  },
+  {
+   "name": "Sri Lanka Summer Family Adventure",
+   "seller": "Experience Travel Group",
+   "url": "https://www.experiencetravelgroup.com/itinerary/sri-lanka-summer-family-adventure",
+   "nights": 17,
+   "stops": [
+    {
+     "place": "Colombo",
+     "nights": 2
+    },
+    {
+     "place": "Wilpattu",
+     "nights": 2
+    },
+    {
+     "place": "Cultural Triangle",
+     "nights": 3
+    },
+    {
+     "place": "Kalkudah Bay",
+     "nights": 3
+    },
+    {
+     "place": "Gal Oya",
+     "nights": 2
+    },
+    {
+     "place": "AMBA tea estate near Ella",
+     "nights": 2
+    },
+    {
+     "place": "Kandy hills",
+     "nights": 2
+    }
+   ],
+   "months": "April to September",
+   "whoFor": "Families with teens",
+   "activities": [
+    "Wilpattu safari",
+    "cycling, Pidurangala sunset, Polonnaruwa",
+    "saltwater pool, beach, fishermen",
+    "Gal Oya boat safari",
+    "Pekoe Trail walk to Nine Arches, waterfalls",
+    "Ella-Kandy train",
+    "Kandy tuk-tuk tour"
+   ],
+   "price": "Not shown for this trip; general: 2 weeks about GBP 5,000-10,000 pp",
+   "drive": "Not stated",
+   "tags": [
+    "family",
+    "east",
+    "summer"
+   ],
+   "note": "Nights marked 'not stated' on page for some stops; I inferred from day ranges (2,2,3,3,2,2,2 = 16 plus 1 = 17 days 2-17)."
+  },
+  {
+   "name": "Relaxed Sri Lanka Holiday (slow-paced)",
+   "seller": "Experience Travel Group",
+   "url": "https://www.experiencetravelgroup.com/sri_lanka/itinerary/slow-paced",
+   "nights": 15,
+   "stops": [
+    {
+     "place": "Gampaha",
+     "nights": 2
+    },
+    {
+     "place": "Cultural Triangle",
+     "nights": 3
+    },
+    {
+     "place": "Kandy hills",
+     "nights": 3
+    },
+    {
+     "place": "Galle coast",
+     "nights": 5
+    }
+   ],
+   "months": "Dec-Sep; east coast May-Sep; Dec-Mar best SW + Cultural Triangle",
+   "whoFor": "Couples, slow pace",
+   "activities": [
+    "Dambadeniya fortress",
+    "cycling Giritale Tank",
+    "Polonnaruwa",
+    "Sigiriya early climb",
+    "tea factory, cooking class",
+    "Galle Fort walk, Kapu Ela bird cruise"
+   ],
+   "price": "None for this trip; FAQ: typical 2 weeks about GBP 6,800 pp",
+   "drive": "Not stated",
+   "tags": [
+    "slow"
+   ],
+   "note": "Nights inferred from day ranges (page 16 days). Only 4 bases."
+  },
+  {
+   "name": "North Sri Lanka Explorer: Ruins, Reefs and Islands",
+   "seller": "Far & Wild",
+   "url": "https://farandwild.travel/indian-subcontinent/sri-lanka/north-sri-lanka-explorer",
+   "nights": 11,
+   "stops": [
+    {
+     "place": "Chilaw",
+     "nights": 1
+    },
+    {
+     "place": "Kalpitiya",
+     "nights": 2
+    },
+    {
+     "place": "Jaffna",
+     "nights": 3
+    },
+    {
+     "place": "Trincomalee",
+     "nights": 2
+    },
+    {
+     "place": "Habarana",
+     "nights": 2
+    },
+    {
+     "place": "Negombo",
+     "nights": 1
+    }
+   ],
+   "months": "Not stated",
+   "whoFor": "Return visitors",
+   "activities": [
+    "dolphin/whale boats, snorkel, kitesurf",
+    "Wilpattu day trip",
+    "Delft ferry (wild horses, fort), Nagadeepa",
+    "Jaffna fort, churches, Hindu temples",
+    "Trinco hot springs, Koneswaram, Pigeon Island optional",
+    "Reswehara and Avukana Buddhas",
+    "Ritigala (go early)"
+   ],
+   "price": "From GBP 2,415 pp excl flights (as seen)",
+   "drive": "Chilaw 45 min from Colombo; Kalpitiya 1.5h; Kalpitiya-Jaffna 5h; Jaffna-Trinco ~4h; Trinco-Habarana 1.5h; Habarana-Negombo <5h with stop",
+   "tags": [
+    "north",
+    "east"
+   ]
+  },
+  {
+   "name": "The North of Sri Lanka (6 nights / 7 days)",
+   "seller": "Sri Lanka Tailor-Made",
+   "url": "https://www.srilankatailormade.com/itinerary/the-north-of-sri-lanka/",
+   "nights": 6,
+   "stops": [
+    {
+     "place": "Colombo",
+     "nights": 1
+    },
+    {
+     "place": "Jaffna",
+     "nights": 4
+    },
+    {
+     "place": "Dambulla",
+     "nights": 1
+    }
+   ],
+   "months": "Not stated",
+   "whoFor": "Not stated (authentic cultural)",
+   "activities": [
+    "Pettah and street food",
+    "Yal Devi train option",
+    "Jaffna fort, Nallur Kovil, library",
+    "Delft + Nainativu",
+    "Point Pedro, Manalkadu dunes, Casuarina Beach",
+    "Loris night trail"
+   ],
+   "price": "Enquiry only",
+   "drive": "Airport-Colombo 55 min; Colombo-Jaffna train ~7h; Delft ferry 45 min; Jaffna-Point Pedro ~1h; Jaffna-Dambulla 4h30; Dambulla-airport 4h",
+   "tags": [
+    "north",
+    "short"
+   ]
+  },
+  {
+   "name": "Cultural Journey through Sri Lanka: Kalpitiya to Colombo",
+   "seller": "KimKim",
+   "url": "https://www.kimkim.com/c/cultural-journey-through-sri-lanka-kalpitiya-to-colombo-15-days",
+   "nights": 14,
+   "stops": [
+    {
+     "place": "Kalpitiya",
+     "nights": 2
+    },
+    {
+     "place": "Anuradhapura",
+     "nights": 1
+    },
+    {
+     "place": "Jaffna",
+     "nights": 2
+    },
+    {
+     "place": "Giritale",
+     "nights": 3
+    },
+    {
+     "place": "Kandy",
+     "nights": 2
+    },
+    {
+     "place": "Tissamaharama",
+     "nights": 1
+    },
+    {
+     "place": "Ahangama",
+     "nights": 2
+    },
+    {
+     "place": "Colombo",
+     "nights": 1
+    }
+   ],
+   "months": "Not stated",
+   "whoFor": "Not stated",
+   "activities": [
+    "Wilpattu",
+    "Mihintale",
+    "Jaffna fort, temples, Nainativu optional",
+    "Polonnaruwa, village cycling, Pidurangala, Minneriya",
+    "Kandy show",
+    "Yala jeep",
+    "Galle fort"
+   ],
+   "price": "Not shown",
+   "drive": "Not stated",
+   "tags": [
+    "north"
+   ]
+  },
+  {
+   "name": "Sri Lanka East Coast Culture and Wildlife Tour",
+   "seller": "Insight Guides (Rough Guides trips)",
+   "url": "https://www.insightguides.com/destinations/asia-pacific/sri-lanka/trips/culture-wildlife-east-coast/",
+   "nights": 12,
+   "stops": [
+    {
+     "place": "Colombo",
+     "nights": 1
+    },
+    {
+     "place": "Wilpattu",
+     "nights": 2
+    },
+    {
+     "place": "Anuradhapura",
+     "nights": 1
+    },
+    {
+     "place": "Trincomalee",
+     "nights": 2
+    },
+    {
+     "place": "Nilaveli",
+     "nights": 1
+    },
+    {
+     "place": "Sigiriya",
+     "nights": 2
+    },
+    {
+     "place": "Habarana",
+     "nights": 1
+    },
+    {
+     "place": "Kandy",
+     "nights": 2
+    }
+   ],
+   "months": "Not stated",
+   "whoFor": "Curious, tailor-made",
+   "activities": [
+    "Wilpattu private safari",
+    "cycling Anuradhapura",
+    "Mihintale",
+    "Koneswaram Temple",
+    "catamaran whale and dolphin cruise",
+    "Nilaveli beach, yoga, optional snorkel",
+    "Lion Rock + Pidurangala sunset",
+    "Dambulla",
+    "village workshops, Ayurveda demo",
+    "Temple of the Tooth"
+   ],
+   "price": "From USD 2,334 per adult (as seen)",
+   "drive": "Not stated",
+   "tags": [
+    "east",
+    "wildlife"
+   ]
+  },
+  {
+   "name": "Family Friendly Sri Lanka Tour",
+   "seller": "Inspiring Travel",
+   "url": "https://www.inspiringtravel.co.uk/tours/asia/family-friendly-sri-lanka-tour",
+   "nights": 14,
+   "stops": [
+    {
+     "place": "Colombo",
+     "nights": null
+    },
+    {
+     "place": "Kitulgala",
+     "nights": null
+    },
+    {
+     "place": "Hatton",
+     "nights": null
+    },
+    {
+     "place": "Kandy",
+     "nights": null
+    },
+    {
+     "place": "Dambulla",
+     "nights": null
+    },
+    {
+     "place": "Wilpattu (2 days)",
+     "nights": null
+    },
+    {
+     "place": "Trincomalee (several days)",
+     "nights": null
+    },
+    {
+     "place": "Negombo",
+     "nights": null
+    }
+   ],
+   "months": "August recommended (Kandy Perahera)",
+   "whoFor": "Families",
+   "activities": [
+    "Colombo tuk-tuk",
+    "white-water rafting",
+    "tea picking",
+    "Kandy village trek, Perahera from hotel balcony",
+    "Sigiriya climb",
+    "Minneriya safari",
+    "Wilpattu jeeps",
+    "Trinco beach, optional whales/snorkel"
+   ],
+   "price": "From GBP 5,405 pp incl flights (as seen); page says 14 nights and 15 days",
+   "drive": "Not stated",
+   "tags": [
+    "family",
+    "east",
+    "summer"
+   ]
+  },
+  {
+   "name": "Highlights of Sri Lanka, 5 Days",
+   "seller": "KimKim",
+   "url": "https://kimkim.com/c/highlights-of-sri-lanka-sigiriya-kandy-bentota-5-days",
+   "nights": 4,
+   "stops": [
+    {
+     "place": "Sigiriya",
+     "nights": 2
+    },
+    {
+     "place": "Kandy",
+     "nights": 1
+    },
+    {
+     "place": "Bentota",
+     "nights": 1
+    }
+   ],
+   "months": "Not stated",
+   "whoFor": "First look",
+   "activities": [
+    "Dambulla",
+    "Sigiriya",
+    "Minneriya",
+    "Kandy palace/Tooth",
+    "Bentota watersports",
+    "Galle fort"
+   ],
+   "price": "Not shown",
+   "drive": "Not stated",
+   "tags": [
+    "short"
+   ],
+   "note": "Page last updated May 2022."
+  },
+  {
+   "name": "5 Day Sri Lanka Tour (Kandy, Nuwara Eliya, Ella, Colombo)",
+   "seller": "Designer Journeys",
+   "url": "https://www.designerjourneys.com/trip-gallery/5-day-sri-lanka-tour-1792010511",
+   "nights": 4,
+   "stops": [
+    {
+     "place": "Kandy",
+     "nights": 1
+    },
+    {
+     "place": "Nuwara Eliya",
+     "nights": 1
+    },
+    {
+     "place": "Ella",
+     "nights": 1
+    },
+    {
+     "place": "Colombo",
+     "nights": 1
+    }
+   ],
+   "months": "Not stated",
+   "whoFor": "Not stated",
+   "activities": [
+    "Kandy dance show",
+    "Peradeniya gardens, Ramboda Falls, tea factory",
+    "train Nanu Oya-Ella",
+    "Little Adam's Peak"
+   ],
+   "price": "AU$2,228 per traveller sharing (as seen)",
+   "drive": "Not stated ('drive throughout the day' to Kandy)",
+   "tags": [
+    "short",
+    "fast"
+   ]
+  },
+  {
+   "name": "7nts Sri Lanka Private Tour",
+   "seller": "Blue Bay Travel",
+   "url": "https://bluebaytravel.co.uk/holidays/sri-lanka/tour/7nts-sri-lanka-private-tour",
+   "nights": 7,
+   "stops": [
+    {
+     "place": "Dambulla",
+     "nights": 2
+    },
+    {
+     "place": "Kandy",
+     "nights": 2
+    },
+    {
+     "place": "Colombo (listed)",
+     "nights": 2
+    }
+   ],
+   "months": "Not stated",
+   "whoFor": "Adventurous, scenic, city, couples",
+   "activities": [
+    "Sigiriya",
+    "Dambulla temple, spice garden",
+    "Kandy city, Peradeniya",
+    "Nuwara Eliya + train",
+    "Yala",
+    "Galle old town"
+   ],
+   "price": "Not shown",
+   "drive": "Not stated",
+   "tags": [
+    "short"
+   ],
+   "note": "Page lists hotels for 6 nights only and day plan does not match; use only as pattern."
+  },
+  {
+   "name": "Wildlife Sri Lanka",
+   "seller": "The Ultimate Travel Company",
+   "url": "https://www.theultimatetravelcompany.co.uk/indian-subcontinent/sri-lanka/itinerary/wildlife-sri-lanka",
+   "nights": 13,
+   "stops": [
+    {
+     "place": "Colombo",
+     "nights": 1
+    },
+    {
+     "place": "Wilpattu",
+     "nights": 2
+    },
+    {
+     "place": "Sigiriya",
+     "nights": 3
+    },
+    {
+     "place": "Gal Oya",
+     "nights": 3
+    },
+    {
+     "place": "Yala",
+     "nights": 3
+    },
+    {
+     "place": "Galle",
+     "nights": 2
+    }
+   ],
+   "months": "Not given; whales Nov-Apr",
+   "whoFor": "Wildlife",
+   "activities": [
+    "Wilpattu, Minneriya/Kaudulla/Hurulu by season",
+    "Wasgamuwa",
+    "Gal Oya boat safari + Vedda guides",
+    "Kumana",
+    "Udawalawe + Transit Home",
+    "Galle Fort"
+   ],
+   "price": "From GBP 8,895 pp, 2 sharing, flights incl (as seen)",
+   "drive": "Not stated",
+   "tags": [
+    "wildlife",
+    "east"
+   ],
+   "note": "Page says 14 days; stops listed sum to 14 nights; Yala 3 vs 2 conflict."
+  },
+  {
+   "name": "Itinerary list (12 itineraries, names + nights + prices only)",
+   "seller": "Red Dot Tours",
+   "url": "https://reddottours.com/sri-lanka-itineraries/sri-lanka-east-coast-for-families",
+   "nights": null,
+   "stops": null,
+   "months": "Not given",
+   "whoFor": "Includes 'Sri Lanka with Little Ones' 12n, 'Sri Lanka East Coast Tour' 12n, 'Honeymoon in the Summer' 13n, 'Ancient Cities and East' 9n",
+   "activities": [],
+   "price": "Little Ones from $3,580; East Coast Tour from $4,780; Ancient Cities and East 9n from $3,980; Honeymoon in Summer 13n from $4,940 (as seen)",
+   "drive": "-",
+   "tags": [
+    "listing"
+   ],
+   "note": "Listing page only; routes not shown."
+  },
+  {
+   "name": "Itinerary ideas (Wild South 10d, Sri Lanka for the Soul 10d, etc.)",
+   "seller": "Original Travel",
+   "url": "https://originaltravel.co.uk/itinerary/sri-lanka/family-summer-holiday-in-sri-lanka-original-travel/pot200019",
+   "nights": null,
+   "stops": null,
+   "months": "Page: NE dry May-Sep, NE monsoon Oct-Jan; shoulder Apr, Sep, Oct; whales March, April, August, September (east); east best in European summer",
+   "whoFor": "Families, couples, wellness",
+   "activities": [
+    "Wild South: Mirissa, Yala, Galle (10 days, GBP 3,700-4,800)",
+    "Temples, Rainforests and Beaches 15d incl Jaffna (GBP 5,950-7,700)"
+   ],
+   "price": "as listed",
+   "drive": "-",
+   "tags": [
+    "listing"
+   ],
+   "note": "Page lists days only."
+  }
+ ],
+ "seenOnlyInSearch": [
+  {
+   "seller": "Lakpura",
+   "items": [
+    "Escapade to the East 10 days (Jaffna, Trincomalee, Polonnaruwa, Sigiriya, Colombo)",
+    "Incredible Jaffna 7 days",
+    "Experience of the North East 11 days",
+    "Wonders of the East 7 days (Sigiriya, Dambulla, Polonnaruwa, Minneriya, Trinco, Colombo)",
+    "Into the Hills 7d, Urbanization to Nature 4d, Glimpse 5d"
+   ],
+   "urls": [
+    "https://www.lakpura.com/products/escapade-to-the-east-10-days",
+    "https://www.lakpura.com/products/incredible-jaffna-7-days",
+    "https://www.lakpura.com/products/wonders-of-the-east-7-days"
+   ],
+   "status": "403 on fetch; titles/days only from search snippets"
+  },
+  {
+   "seller": "On the Go Tours",
+   "items": [
+    "Sri Lanka North East & Beach 10 days (Wilpattu, Anuradhapura, Jaffna, Trincomalee, Passekudah)"
+   ],
+   "urls": [
+    "https://www.onthegotours.com/Sri-Lanka/Sri-Lanka-North-East-and-Beach-10-Days"
+   ],
+   "status": "403 on fetch"
+  },
+  {
+   "seller": "Audley Travel",
+   "items": [
+    "Northern Sri Lanka, 14-15 days tailor-made"
+   ],
+   "urls": [
+    "https://www.audleytravel.com/sri-lanka/tours/northern-sri-lanka"
+   ],
+   "status": "403 on fetch"
+  },
+  {
+   "seller": "Trailfinders",
+   "items": [
+    "Sri Lanka's Undiscovered North, private 11 days"
+   ],
+   "urls": [
+    "https://trailfinders.ie/tours/india-the-himalayas-and-sri-lanka/sri-lanka/tour-sri-lanka-s-undiscovered-north"
+   ],
+   "status": "page opened but no itinerary text"
+  },
+  {
+   "seller": "Elephant Travels",
+   "items": [
+    "7-day relaxed tour for older couples; 10-day; 21-day; 7-day family (beach by season: east May-Sep)"
+   ],
+   "urls": [
+    "https://elephanttravels.com/7-day-relaxed-sri-lanka-tour-for-older-couples/"
+   ],
+   "status": "429 on fetch"
+  },
+  {
+   "seller": "Corinthian Travel",
+   "items": [
+    "13 days / 12 nights with 3 nights Uga Jungle Beach Trincomalee"
+   ],
+   "urls": [
+    "https://www.corinthiantravel.co.uk/?p=5184"
+   ],
+   "status": "not opened"
+  }
+ ],
+ "blocked": [
+  "lakpura.com (403)",
+  "onthegotours.com (403)",
+  "audleytravel.com (403)",
+  "ifonly.net (403)",
+  "elephanttravels.com (429)",
+  "rickshawtravel.co.uk (404)",
+  "abercrombiekent (redirect to homepage, no Sri Lanka text)",
+  "trailfinders.ie (page had no itinerary text)"
+ ],
+ "notFound": "Jacada, Black Tomato, Bales, Inside Asia, Sri Lanka in Style, A&K: no usable page found or opened.",
+ "gaps": [
+  {
+   "rank": 1,
+   "id": "wilpattu-ancient-northwest",
+   "name": "Wilpattu and the ancient north-west (a trip with Wilpattu as the start)",
+   "status": "Proposed",
+   "sellersOpened": [
+    "Red Dot (Wilpattu 2, Anuradhapura 2)",
+    "Scott Dunn Wild Encounters (Wilpattu 2)",
+    "Cazenove+Loyd Summer for All Ages",
+    "Experience Travel Summer Family",
+    "Insight Guides East Coast",
+    "Inspiring Travel Family (Wilpattu 2 days)",
+    "Ultimate Travel Wildlife (Wilpattu 2)",
+    "Far & Wild North (Wilpattu day trip)",
+    "KimKim Kalpitiya (Kalpitiya 2 incl Wilpattu)",
+    "Kuoni Teens (Wilpattu jeep)"
+   ],
+   "sellerCount": 10,
+   "ourNearest": "None. No trip of ours has Wilpattu; thing wilpattu-leopard-safari is unused by trips.",
+   "suggestedNights": 7,
+   "route": [
+    {
+     "place": "Wilpattu",
+     "nights": 2
+    },
+    {
+     "place": "Anuradhapura",
+     "nights": 2
+    },
+    {
+     "place": "Sigiriya",
+     "nights": 3
+    }
+   ],
+   "routeBasis": "Red Dot Wilpattu 2 + Anuradhapura 2; Ultimate Travel Sigiriya 3; Far & Wild ends Habarana to Negombo under 5h",
+   "greatMonths": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "okMonths": [
+    10
+   ],
+   "monthBasis": "Benchmark: Wilpattu Jun-Sep; Minneriya/Kaudulla Jul-Oct; Scott Dunn warns inter-monsoon rain Oct-Nov. Months are Proposed, owner decides.",
+   "whoFor": [
+    "couples",
+    "friends",
+    "solo",
+    "slow"
+   ],
+   "ourThingIds": [
+    "wilpattu-leopard-safari",
+    "anuradhapura",
+    "mihintale",
+    "aukana",
+    "ritigala",
+    "sigiriya",
+    "pidurangala",
+    "kaudulla",
+    "minneriya",
+    "hurulu",
+    "namal-uyana",
+    "dambulla"
+   ],
+   "doubts": "Wilpattu to Sigiriya ~2.5h came from a search snippet only."
+  },
+  {
+   "rank": 2,
+   "id": "east-beach-gal-oya-family",
+   "name": "East coast beach (Kalkudah/Pasikudah) with Gal Oya, family summer",
+   "status": "Proposed",
+   "sellersOpened": [
+    "Scott Dunn Summer in Sri Lanka",
+    "Scott Dunn Wild Encounters",
+    "Cazenove+Loyd Summer for All Ages",
+    "Experience Travel Summer Family",
+    "Kuoni Teens",
+    "Kuoni In Depth (Passikudah)",
+    "Ultimate Travel (Gal Oya)",
+    "Original Travel/KimKim family wildlife (benchmark)"
+   ],
+   "sellerCount": 7,
+   "ourNearest": "summer-family 14n goes to Trincomalee, not Pasikudah or Gal Oya; no trip has Gal Oya.",
+   "suggestedNights": 10,
+   "route": [
+    {
+     "place": "Sigiriya",
+     "nights": 3
+    },
+    {
+     "place": "Kalkudah/Pasikudah",
+     "nights": 3
+    },
+    {
+     "place": "Gal Oya",
+     "nights": 2
+    },
+    {
+     "place": "Hill country (Ella or Haputale)",
+     "nights": 2
+    }
+   ],
+   "routeBasis": "Scott Dunn Summer: Sigiriya 3, Kalkudah 3, Gal Oya 2, Hill 3; ETG: Kalkudah 3, Gal Oya 2, tea estate 2",
+   "greatMonths": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "okMonths": [
+    3,
+    4
+   ],
+   "monthBasis": "Scott Dunn: north-east driest May-Aug; ETG Apr-Sep; Kuoni Teens recommends summer.",
+   "whoFor": [
+    "families",
+    "couples"
+   ],
+   "ourThingIds": [
+    "sigiriya",
+    "pidurangala",
+    "village",
+    "minneriya",
+    "polonnaruwa",
+    "pasikudah-water-sports",
+    "batticaloa-lagoon",
+    "gal-oya-boat-safari",
+    "kumana-safari",
+    "tea-plucking",
+    "ella-cooking",
+    "nine-arches",
+    "train"
+   ],
+   "doubts": "Sellers do not give drive hours for Sigiriya to Pasikudah (Cazloyd: 3-4h) or Pasikudah to Gal Oya."
+  },
+  {
+   "rank": 3,
+   "id": "jaffna-north",
+   "name": "Jaffna and the north (with or without Trincomalee)",
+   "status": "Proposed",
+   "sellersOpened": [
+    "Sri Lanka Tailor-Made (6n)",
+    "Far & Wild (11n)",
+    "Red Dot (15n)",
+    "Kuoni In Depth (16n)",
+    "KimKim (14n)"
+   ],
+   "sellerCountOpened": 5,
+   "sellersSearchOnly": [
+    "Lakpura (7d, 10d, 11d)",
+    "On the Go (10d)",
+    "Audley",
+    "Trailfinders",
+    "Rough Guides northwest (in benchmark)"
+   ],
+   "sellerCount": 5,
+   "ourNearest": "None. Things exist: jaffna-city-temples, delft-nainativu-islands, jaffna-food, mannar-baobab-adams-bridge, vankalai-flamingos.",
+   "suggestedNights": 8,
+   "route": [
+    {
+     "place": "Anuradhapura",
+     "nights": 1
+    },
+    {
+     "place": "Jaffna",
+     "nights": 3
+    },
+    {
+     "place": "Trincomalee/Nilaveli",
+     "nights": 2
+    },
+    {
+     "place": "Sigiriya/Habarana",
+     "nights": 2
+    }
+   ],
+   "routeBasis": "Jaffna 3 (Red Dot, Far & Wild); Jaffna-Trinco ~4h (Far & Wild); Trinco-Habarana 1.5h (Far & Wild); Anuradhapura 1 (KimKim). SLTM shows a shorter 6n with Jaffna 4.",
+   "greatMonths": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "okMonths": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "monthBasis": "Responsible Travel: north-east Feb-Sep; ETG/Rough Guides fact file: east and north-east May-Sep, NE monsoon Oct-Jan. KimKim July page: Jaffna highs 91F. Proposed.",
+   "whoFor": [
+    "couples",
+    "friends",
+    "solo",
+    "families (older kids)"
+   ],
+   "ourThingIds": [
+    "anuradhapura",
+    "mihintale",
+    "jaffna-city-temples",
+    "jaffna-food",
+    "delft-nainativu-islands",
+    "mannar-baobab-adams-bridge",
+    "vankalai-flamingos",
+    "koneswaram-temple",
+    "trinco-whales",
+    "pigeon-island-snorkel",
+    "nilaveli-marble-beach",
+    "kanniya-hot-springs",
+    "sigiriya",
+    "pidurangala"
+   ],
+   "doubts": "No opened page gives Anuradhapura to Jaffna drive hours; Far & Wild Kalpitiya to Jaffna is 5h. Delft may need a boat charter or navy ferry (SLTM)."
+  },
+  {
+   "rank": 4,
+   "id": "slow-hubs",
+   "name": "Slow trip: 3 bases, 3 nights each, short drives (older travellers)",
+   "status": "Proposed",
+   "sellersOpened": [
+    "Go With Guide (hub 3 nights, 3h cap)",
+    "Experience Travel slow-paced (2,3,3,5)"
+   ],
+   "sellerCount": 2,
+   "sellersSearchOnly": [
+    "Elephant Travels (7, 10, 21 day older couples)",
+    "Lakpura senior tours"
+   ],
+   "ourNearest": "slow-gentle 12n, culture-calm 12n exist but deep-dive 10n (slow) has 8 stops and ramayana-trail 7n (slow) has 5.",
+   "suggestedNights": 9,
+   "route": [
+    {
+     "place": "Sigiriya/Habarana",
+     "nights": 3
+    },
+    {
+     "place": "Kandy hills",
+     "nights": 3
+    },
+    {
+     "place": "Galle coast",
+     "nights": 3
+    }
+   ],
+   "routeBasis": "ETG: CT 3, Kandy hills 3, Galle coast 5; Go With Guide: hubs Kandy and Galle 3 nights each",
+   "greatMonths": [
+    11,
+    0,
+    1,
+    2,
+    3
+   ],
+   "okMonths": [],
+   "monthBasis": "ETG: Cultural Triangle and SW driest Dec-Mar.",
+   "whoFor": [
+    "slow",
+    "couples"
+   ],
+   "ourThingIds": [
+    "sigiriya",
+    "pidurangala",
+    "polonnaruwa",
+    "dambulla",
+    "tooth",
+    "peradeniya-gardens",
+    "tea",
+    "udawattakele",
+    "galle",
+    "koggala-kayak",
+    "madu-river"
+   ],
+   "doubts": "Kandy to Galle transfer is over Go With Guide's 3h cap; page itself is inconsistent (3 nights vs at least 2 nights)."
+  },
+  {
+   "rank": 5,
+   "id": "short-east-summer",
+   "name": "Short summer east: Sigiriya + Trincomalee/Nilaveli (6 nights)",
+   "status": "Proposed",
+   "sellersOpened": [],
+   "sellerCount": 0,
+   "sellersSearchOnly": [
+    "Lakpura Wonders of the East 7d",
+    "Elephant Travels 7-day family (east May-Sep)"
+   ],
+   "ourNearest": "green-season-east is 8n; kandy-perahera 6n",
+   "suggestedNights": 6,
+   "route": [
+    {
+     "place": "Sigiriya/Habarana",
+     "nights": 3
+    },
+    {
+     "place": "Trincomalee/Nilaveli",
+     "nights": 3
+    }
+   ],
+   "routeBasis": "Weak. Scott Dunn Summer Sigiriya 3 then beach 3; Corinthian Trinco 3 (snippet).",
+   "greatMonths": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "okMonths": [
+    4
+   ],
+   "monthBasis": "East coast May-Sep (many sellers).",
+   "whoFor": [
+    "couples",
+    "families",
+    "friends"
+   ],
+   "ourThingIds": [
+    "sigiriya",
+    "pidurangala",
+    "minneriya",
+    "polonnaruwa",
+    "dambulla",
+    "koneswaram-temple",
+    "pigeon-island-snorkel",
+    "nilaveli-marble-beach",
+    "trinco-whales",
+    "kanniya-hot-springs"
+   ],
+   "doubts": "No opened page sells a 6-7n east trip. Evidence is search snippets. Rank low."
+  },
+  {
+   "rank": 6,
+   "id": "oct-nov",
+   "name": "October and November (shoulder)",
+   "status": "Open",
+   "sellersOpened": [],
+   "sellerCount": 0,
+   "ourNearest": "No trip of ours has Oct (index 9) as a great month; wildlife-birds, surf-chill start Nov.",
+   "suggestedNights": null,
+   "route": [],
+   "routeBasis": "No seller sells a dedicated Oct-Nov round trip. Market says Oct-Nov is unsettled across the island (Rough Guides fact file), NE monsoon Oct-Jan (ETG, Original Travel), shoulder months Apr, Sep, Oct quieter (Original Travel). Scott Dunn prices Sep-Nov at mid tier; Little Adventurers warns of heavy downpours Oct-Dec.",
+   "greatMonths": [],
+   "okMonths": [
+    9,
+    10
+   ],
+   "monthBasis": "Gap 1 (Wilpattu + Cultural Triangle, elephants Apr-Oct at Minneriya) is the nearest dry-ish option in October; hills and SW improve in Nov (Lakpura via search snippet).",
+   "whoFor": [],
+   "ourThingIds": [
+    "kaudulla",
+    "minneriya",
+    "anuradhapura",
+    "sigiriya",
+    "dambulla",
+    "tooth"
+   ],
+   "doubts": "Owner decision. Do not sell the east or Jaffna in Oct-Nov."
+  }
+ ],
+ "pace": {
+  "marketNightsPerStop": {
+   "familyTrips": [
+    "Scott Dunn Little Adventurers 2,2,4,2 (avg 2.5)",
+    "Kuoni Island Explorers 1,4,1,2,2,3 (avg 2.2)",
+    "Kuoni Teens 2,3,4,1 (avg 2.5)",
+    "ETG Summer Family 2,2,3,3,2,2,2 (avg 2.3)",
+    "Scott Dunn Summer 3,3,2,3 (avg 2.75)",
+    "Scott Dunn Wild Encounters 2,3,2,2,2,2 (avg 2.2)",
+    "KimKim 7-day family 1,2,1,1,1 (fast; from benchmark) and Common Wanderer 2-3 nights (benchmark)"
+   ],
+   "slowTrips": [
+    "ETG slow-paced 2,3,3,5 (avg 3.25)",
+    "Go With Guide: hubs 3 nights, 1 rest night on arrival; FAQ on same page says at least 2 nights per hotel"
+   ],
+   "north/east": [
+    "Far & Wild 1,2,3,2,2,1",
+    "Red Dot 1,2,2,2,3,2,2,1",
+    "Kuoni In Depth 1,2,2,2,2,1,2,2,2"
+   ],
+   "fastExamples": [
+    "Designer Journeys 4n: 1,1,1,1",
+    "KimKim 5-day: 2,1,1"
+   ]
+  },
+  "maxDriveHours": {
+   "seniors": "Go With Guide: cap 3 hours a day; one big transfer every other day; start 8:30, rest by midday; skip Sigiriya 1,200 steps (view from Pidurangala or water gardens), swap 4:30 safaris for afternoon or boat",
+   "families": "The Common Wanderer (benchmark): 3-4h max. Kuoni Teens uses 40-45 min hops and a short flight east to west. No seller page I opened states a family cap in hours.",
+   "longestSellerLegs": [
+    "Kalpitiya to Jaffna 5h (Far & Wild)",
+    "Jaffna to Dambulla 4h30 (Sri Lanka Tailor-Made)",
+    "Dambulla to airport 4h",
+    "Jaffna to Trinco ~4h",
+    "Trinco to Pasikudah 3.5h (Selective Asia)",
+    "Sigiriya/Dambulla to east coast 3-4h and Colombo to east coast 6-7h (Cazenove+Loyd)"
+   ]
+  },
+  "avgNightsPerStopRange": {
+   "opened": "1.8 to 3.25 for family and slow trips",
+   "note": "Family trips by Scott Dunn, Kuoni, ETG mostly 2 or more nights per base."
+  },
+  "ourTripsLookingTooFast": {
+   "rule": "who includes slow or families AND listed overnight stops average under 1.8 nights. Stops include day-visit places such as Minneriya or Dambulla, so real overnight counts may be lower than the list; check against the real day plans.",
+   "trips": [
+    {
+     "slug": "the-classic",
+     "nights": 7,
+     "who": "couples/families/friends/solo",
+     "overnightStopsListed": 5,
+     "avgNightsPerStop": 1.4
+    },
+    {
+     "slug": "deep-dive",
+     "nights": 10,
+     "who": "slow/couples",
+     "overnightStopsListed": 8,
+     "avgNightsPerStop": 1.25
+    },
+    {
+     "slug": "full-island",
+     "nights": 14,
+     "who": "couples/families/solo",
+     "overnightStopsListed": 8,
+     "avgNightsPerStop": 1.75
+    },
+    {
+     "slug": "wildlife-whales",
+     "nights": 5,
+     "who": "families/friends/solo",
+     "overnightStopsListed": 4,
+     "avgNightsPerStop": 1.25
+    },
+    {
+     "slug": "ramayana-trail",
+     "nights": 7,
+     "who": "families/slow",
+     "overnightStopsListed": 5,
+     "avgNightsPerStop": 1.4
+    },
+    {
+     "slug": "tea-hills-trains",
+     "nights": 4,
+     "who": "couples/solo/slow",
+     "overnightStopsListed": 4,
+     "avgNightsPerStop": 1.0
+    },
+    {
+     "slug": "family-island",
+     "nights": 12,
+     "who": "families",
+     "overnightStopsListed": 9,
+     "avgNightsPerStop": 1.33
+    },
+    {
+     "slug": "summer-family",
+     "nights": 14,
+     "who": "families",
+     "overnightStopsListed": 8,
+     "avgNightsPerStop": 1.75
+    }
+   ]
+  },
+  "ourTripsAll": [
+   {
+    "slug": "the-classic",
+    "nights": 7,
+    "who": "couples/families/friends/solo",
+    "overnightStopsListed": 5,
+    "avgNightsPerStop": 1.4,
+    "stops": [
+     "Sigiriya",
+     "Kandy",
+     "Ella",
+     "Yala",
+     "Galle"
+    ]
+   },
+   {
+    "slug": "deep-dive",
+    "nights": 10,
+    "who": "slow/couples",
+    "overnightStopsListed": 8,
+    "avgNightsPerStop": 1.25,
+    "stops": [
+     "Sigiriya",
+     "Polonnaruwa",
+     "Kandy",
+     "Nuwara Eliya",
+     "Ella",
+     "Yala",
+     "Elpitiya",
+     "Galle"
+    ]
+   },
+   {
+    "slug": "full-island",
+    "nights": 14,
+    "who": "couples/families/solo",
+    "overnightStopsListed": 8,
+    "avgNightsPerStop": 1.75,
+    "stops": [
+     "Sigiriya",
+     "Polonnaruwa",
+     "Kandy",
+     "Nuwara Eliya",
+     "Ella",
+     "Yala",
+     "Mirissa",
+     "Galle"
+    ]
+   },
+   {
+    "slug": "honeymoon",
+    "nights": 9,
+    "who": "couples",
+    "overnightStopsListed": 5,
+    "avgNightsPerStop": 1.8,
+    "stops": [
+     "Sigiriya",
+     "Kandy",
+     "Ella",
+     "Mirissa",
+     "Galle"
+    ]
+   },
+   {
+    "slug": "wildlife-whales",
+    "nights": 5,
+    "who": "families/friends/solo",
+    "overnightStopsListed": 4,
+    "avgNightsPerStop": 1.25,
+    "stops": [
+     "Sigiriya",
+     "Yala",
+     "Udawalawe",
+     "Mirissa"
+    ]
+   },
+   {
+    "slug": "slow-gentle",
+    "nights": 12,
+    "who": "slow/couples",
+    "overnightStopsListed": 5,
+    "avgNightsPerStop": 2.4,
+    "stops": [
+     "Kandy",
+     "Nuwara Eliya",
+     "Ella",
+     "Mirissa",
+     "Galle"
+    ]
+   },
+   {
+    "slug": "green-season-east",
+    "nights": 8,
+    "who": "couples/families/friends",
+    "overnightStopsListed": 4,
+    "avgNightsPerStop": 2.0,
+    "stops": [
+     "Sigiriya",
+     "Minneriya",
+     "Trincomalee",
+     "Kandy"
+    ]
+   },
+   {
+    "slug": "ramayana-trail",
+    "nights": 7,
+    "who": "families/slow",
+    "overnightStopsListed": 5,
+    "avgNightsPerStop": 1.4,
+    "stops": [
+     "Kandy",
+     "Nuwara Eliya",
+     "Ella",
+     "Mirissa",
+     "Galle"
+    ]
+   },
+   {
+    "slug": "tea-hills-trains",
+    "nights": 4,
+    "who": "couples/solo/slow",
+    "overnightStopsListed": 4,
+    "avgNightsPerStop": 1.0,
+    "stops": [
+     "Kandy",
+     "Nuwara Eliya",
+     "Ella",
+     "Galle"
+    ]
+   },
+   {
+    "slug": "beach-romance",
+    "nights": 4,
+    "who": "couples",
+    "overnightStopsListed": 3,
+    "avgNightsPerStop": 1.33,
+    "stops": [
+     "Galle",
+     "Mirissa",
+     "Elpitiya"
+    ]
+   },
+   {
+    "slug": "family-island",
+    "nights": 12,
+    "who": "families",
+    "overnightStopsListed": 9,
+    "avgNightsPerStop": 1.33,
+    "stops": [
+     "Sigiriya",
+     "Minneriya",
+     "Dambulla",
+     "Kandy",
+     "Nuwara Eliya",
+     "Ella",
+     "Yala",
+     "Mirissa",
+     "Elpitiya"
+    ]
+   },
+   {
+    "slug": "surf-chill",
+    "nights": 10,
+    "who": "friends/solo",
+    "overnightStopsListed": 6,
+    "avgNightsPerStop": 1.67,
+    "stops": [
+     "Kandy",
+     "Ella",
+     "Yala",
+     "Mirissa",
+     "Elpitiya",
+     "Galle"
+    ]
+   },
+   {
+    "slug": "kandy-perahera",
+    "nights": 6,
+    "who": "families/couples/friends",
+    "overnightStopsListed": 3,
+    "avgNightsPerStop": 2.0,
+    "stops": [
+     "Kandy",
+     "Sigiriya",
+     "Minneriya"
+    ]
+   },
+   {
+    "slug": "kandy-stopover",
+    "nights": 2,
+    "who": "solo/couples",
+    "overnightStopsListed": 1,
+    "avgNightsPerStop": 2.0,
+    "stops": [
+     "Kandy"
+    ]
+   },
+   {
+    "slug": "grand-island",
+    "nights": 21,
+    "who": "slow/couples",
+    "overnightStopsListed": 11,
+    "avgNightsPerStop": 1.91,
+    "stops": [
+     "Anuradhapura",
+     "Sigiriya",
+     "Dambulla",
+     "Polonnaruwa",
+     "Kandy",
+     "Nuwara Eliya",
+     "Ella",
+     "Yala",
+     "Elpitiya",
+     "Mirissa",
+     "Galle"
+    ]
+   },
+   {
+    "slug": "winter-sun",
+    "nights": 28,
+    "who": "slow/couples",
+    "overnightStopsListed": 6,
+    "avgNightsPerStop": 4.67,
+    "stops": [
+     "Kandy",
+     "Nuwara Eliya",
+     "Ella",
+     "Elpitiya",
+     "Mirissa",
+     "Galle"
+    ]
+   },
+   {
+    "slug": "ayurveda-retreat",
+    "nights": 14,
+    "who": "slow/couples/solo",
+    "overnightStopsListed": 3,
+    "avgNightsPerStop": 4.67,
+    "stops": [
+     "Elpitiya",
+     "Galle",
+     "Mirissa"
+    ]
+   },
+   {
+    "slug": "summer-island",
+    "nights": 12,
+    "who": "couples/friends/solo",
+    "overnightStopsListed": 6,
+    "avgNightsPerStop": 2.0,
+    "stops": [
+     "Sigiriya",
+     "Minneriya",
+     "Trincomalee",
+     "Kandy",
+     "Nuwara Eliya",
+     "Ella"
+    ]
+   },
+   {
+    "slug": "summer-family",
+    "nights": 14,
+    "who": "families",
+    "overnightStopsListed": 8,
+    "avgNightsPerStop": 1.75,
+    "stops": [
+     "Sigiriya",
+     "Minneriya",
+     "Dambulla",
+     "Trincomalee",
+     "Kandy",
+     "Nuwara Eliya",
+     "Ella",
+     "Udawalawe"
+    ]
+   },
+   {
+    "slug": "summer-honeymoon",
+    "nights": 10,
+    "who": "couples",
+    "overnightStopsListed": 3,
+    "avgNightsPerStop": 3.33,
+    "stops": [
+     "Kandy",
+     "Sigiriya",
+     "Trincomalee"
+    ]
+   },
+   {
+    "slug": "christmas",
+    "nights": 12,
+    "who": "couples/families",
+    "overnightStopsListed": 6,
+    "avgNightsPerStop": 2.0,
+    "stops": [
+     "Sigiriya",
+     "Kandy",
+     "Ella",
+     "Yala",
+     "Mirissa",
+     "Galle"
+    ]
+   },
+   {
+    "slug": "wildlife-birds",
+    "nights": 10,
+    "who": "solo/couples/friends",
+    "overnightStopsListed": 4,
+    "avgNightsPerStop": 2.5,
+    "stops": [
+     "Elpitiya",
+     "Udawalawe",
+     "Yala",
+     "Sigiriya"
+    ]
+   },
+   {
+    "slug": "culture-calm",
+    "nights": 12,
+    "who": "solo/couples/slow",
+    "overnightStopsListed": 6,
+    "avgNightsPerStop": 2.0,
+    "stops": [
+     "Dambulla",
+     "Kandy",
+     "Nuwara Eliya",
+     "Ella",
+     "Elpitiya",
+     "Mirissa"
+    ]
+   }
+  ],
+  "caveat": "We only have stop lists, not nights per stop, so averages are estimates."
+ },
+ "eastSummer": {
+  "months": "May-Sep (ETG, Experience Travel, Turquoise, Selective Asia, Rough Guides fact file, Original Travel). Whales March, April, August, September (Original Travel); July start of Trinco whale season (KimKim). Oct-Nov changeable (Selective Asia).",
+  "heatNote": "NZ Herald writer in July: highs in the high 30s, sightsee early, rest at midday, check air conditioning.",
+  "swimNote": "Selective Asia: Trinco water can be rough with red flags; Pasikudah is one of the safer swimming beaches with a shallow shelf (also Kuoni: knee-deep for long stretches, Original Travel: calm shallow).",
+  "byPlace": {
+   "Trincomalee/Uppuveli": [
+    {
+     "item": "Koneswaram Temple + Fort Frederick",
+     "sellers": [
+      "Red Dot",
+      "Original Travel",
+      "Insight Guides",
+      "Selective Asia",
+      "Far & Wild"
+     ],
+     "ourId": "koneswaram-temple"
+    },
+    {
+     "item": "Whale and dolphin catamaran cruise",
+     "sellers": [
+      "Insight Guides",
+      "Original Travel",
+      "Far & Wild (optional)",
+      "Kuoni",
+      "Red Dot (spotting)"
+     ],
+     "ourId": "trinco-whales"
+    },
+    {
+     "item": "Hot springs",
+     "sellers": [
+      "Far & Wild",
+      "Experience Travel"
+     ],
+     "ourId": "kanniya-hot-springs"
+    },
+    {
+     "item": "Dive/snorkel reefs",
+     "sellers": [
+      "Selective Asia",
+      "Kuoni",
+      "Turquoise"
+     ],
+     "ourId": "pigeon-island-snorkel"
+    }
+   ],
+   "Nilaveli": [
+    {
+     "item": "Pigeon Island snorkelling",
+     "sellers": [
+      "Red Dot",
+      "Far & Wild",
+      "Insight Guides (optional)"
+     ],
+     "ourId": "pigeon-island-snorkel"
+    },
+    {
+     "item": "Beach, swim, yoga, spa",
+     "sellers": [
+      "Insight Guides",
+      "Selective Asia"
+     ],
+     "ourId": "nilaveli-marble-beach"
+    }
+   ],
+   "Pasikudah/Kalkudah": [
+    {
+     "item": "Calm shallow swim, wade, paddleboard, water sports, snorkel",
+     "sellers": [
+      "Kuoni",
+      "Cazenove+Loyd",
+      "Kuoni In Depth",
+      "Scott Dunn Wild",
+      "Selective Asia"
+     ],
+     "ourId": "pasikudah-water-sports"
+    },
+    {
+     "item": "Crab curry cooking class",
+     "sellers": [
+      "Kuoni (half-day)",
+      "Kuoni Teens"
+     ],
+     "ourId": null
+    },
+    {
+     "item": "Fishing villages, fishermen at work",
+     "sellers": [
+      "Scott Dunn Summer",
+      "ETG",
+      "Original Travel"
+     ],
+     "ourId": null
+    },
+    {
+     "item": "Batticaloa lagoon",
+     "sellers": [
+      "Experience Travel",
+      "Selective Asia"
+     ],
+     "ourId": "batticaloa-lagoon"
+    },
+    {
+     "item": "Polonnaruwa on the way",
+     "sellers": [
+      "Scott Dunn Summer",
+      "Scott Dunn Wild"
+     ],
+     "ourId": "polonnaruwa"
+    },
+    {
+     "item": "Minneriya jeep on the way",
+     "sellers": [
+      "Kuoni Teens"
+     ],
+     "ourId": "minneriya"
+    }
+   ],
+   "Gal Oya/Kumana": [
+    {
+     "item": "Boat safari, swimming elephants, Vedda walk",
+     "sellers": [
+      "Scott Dunn x2",
+      "Cazenove+Loyd",
+      "ETG",
+      "Ultimate Travel"
+     ],
+     "ourId": "gal-oya-boat-safari"
+    },
+    {
+     "item": "Kumana game drives, birding",
+     "sellers": [
+      "Scott Dunn Wild",
+      "Ultimate Travel"
+     ],
+     "ourId": "kumana-safari"
+    }
+   ],
+   "Arugam Bay": [
+    {
+     "item": "Surf, cafes, seafood",
+     "sellers": [
+      "Kuoni",
+      "Experience Travel"
+     ],
+     "ourId": "arugam-bay-surf"
+    },
+    {
+     "item": "Lagoon safari elephants/crocodiles",
+     "sellers": [
+      "Kuoni"
+     ],
+     "ourId": null
+    }
+   ]
+  },
+  "inMarketNotInOurThings": [
+   "Crab curry cooking class (east)",
+   "Pekoe Trail walk (Scott Dunn, ETG)",
+   "puppet show and village cricket (Cazenove+Loyd)",
+   "kayaking Malwathu Oya (Scott Dunn)",
+   "Loris night trail (SLTM)",
+   "Reswehara Buddha (Far & Wild)",
+   "Wasgamuwa jeep day (Ultimate Travel; ours: wasgamuwa exists)",
+   "Lagoon safari Arugam"
+  ]
+ }
+}

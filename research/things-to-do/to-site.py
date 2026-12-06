@@ -28,6 +28,10 @@ TOWN = {"sigiriya": "Sigiriya", "polonnaruwa": "Polonnaruwa", "anuradhapura": "A
         "negombo": "Negombo", "kalpitiya": "Kalpitiya", "airport": "Negombo", "jaffna": "Jaffna"}
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 up5 = lambda usd: int(math.ceil(usd / 5.0) * 5)
+# Left out of other months only when it really can't run then (Dulan, 2026-12-05); the rest run all year and their best months only move them up.
+CLOSED = {"balloon", "esala-perahera", "adams-peak", "pigeon-island-snorkel", "delft-nainativu-islands", "kalpitiya-dolphins", "vesak-lantern-festival",
+          "arugam-bay-surf", "weligama-surf", "nilaveli-marble-beach", "vankalai-flamingos"}
+RUNS = {"esala-perahera": [6, 7]}  # the research best month is August; the festival runs July-August
 
 
 def months_text(m):
@@ -124,7 +128,8 @@ for pos, i in enumerate(new):
     rows.append({
         "id": i["id"], "name": i["name_feel"], "placeLabel": i["place"], "region": region_of(i, base), "timeText": hours,
         "fromPriceUsd": for2, "bestMonths": months_text(i.get("best_months")), "effort": i.get("effort"),
-        "goodWithKids": bool(i.get("kids_ok")), "months": i.get("best_months"), "offNote": i.get("closed_or_off"),
+        "goodWithKids": bool(i.get("kids_ok")),
+        "months": RUNS.get(i["id"], i.get("best_months")) if i["id"] in CLOSED else None, "peakMonths": i.get("best_months"), "offNote": i.get("closed_or_off"),
         "lat": g.get("lat"), "lng": g.get("lng"), "feelings": list(dict.fromkeys(feel)),
         "image": details["ph"][0]["src"] if details.get("ph") else None, "isDayTrip": True, "details": details,
         "ticketAdultUsd": ticket, "ticketChildUsd": child_usd(t) if ticket else None, "ticketIsSample": True,

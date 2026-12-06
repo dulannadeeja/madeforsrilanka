@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import type { Thing } from "@/lib/data/things";
-import { FEELS, type Answers, type Feel, type Who } from "@/lib/planner";
+import { FEELS, noClimb, type Answers, type Feel, type Who } from "@/lib/planner";
 import { pickThings } from "@/lib/thing-picks";
 import { useKotiya } from "@/lib/useKotiya";
 import { useMonths } from "@/i18n/months";
@@ -30,7 +30,7 @@ export function KotiyaPicks({ things }: { things: Thing[] }) {
   const cur: Choice = { feel: a.feel ?? [], mon: typeof a.mon === "number" ? a.mon : undefined, who: a.who };
   const [draft, setDraft] = useState<Choice | null>(null), open = draft !== null;
   const saved = !!(cur.feel.length || cur.mon != null || cur.who);
-  const picks = pickThings({ feel: cur.feel, who: cur.who, mon: cur.mon ?? now ?? undefined }, things) as Thing[];
+  const picks = pickThings({ feel: cur.feel, who: cur.who, mon: cur.mon ?? now ?? undefined, noClimb: noClimb(a) }, things) as Thing[];
   const d = draft ?? cur, upd = (p: Partial<Choice>) => setDraft({ ...d, ...p });
   const toggleFeel = (f: Feel) => upd({ feel: d.feel.includes(f) ? d.feel.filter((x) => x !== f) : [...d.feel, f] });
   const apply = () => { const n: Answers = { ...a, feel: d.feel.length ? d.feel : undefined, mon: d.mon, who: d.who }; save(n); setDraft(null); };

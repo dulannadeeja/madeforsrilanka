@@ -23,7 +23,7 @@ import { Money } from "@/components/ui/Money";
 import { getTranslations } from "next-intl/server";
 import { canonical } from "@/lib/seo/site-map";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations("Site"))("title"), alternates: canonical("/") };
 }
@@ -175,7 +175,6 @@ export default async function Home() {
                 <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-4 py-3.5 text-[17px] font-medium leading-tight tracking-[-0.015em] min-[900px]:text-[19px] [&::-webkit-details-marker]:hidden">{t(`basics.qs.${k}.q`)}
                   <span className="grid size-7 shrink-0 place-items-center rounded-full bg-page group-open:bg-lime"><Icon name="plus" size={14} className="group-open:hidden" /><Icon name="minus" size={14} className="hidden group-open:block" /></span></summary>
                 <p className="max-w-[58ch] text-mute">{t(`basics.qs.${k}.a`)}</p>
-                <Link href="/before-you-go" className="mb-2 mt-1 inline-flex min-h-[44px] items-center gap-1 text-[15px] font-medium">{t("basics.guide")} <Icon name="chev" size={15} /></Link>
               </details>
             ))}
           </div>

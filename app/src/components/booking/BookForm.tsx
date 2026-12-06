@@ -49,6 +49,9 @@ export function GuestFields({ bad, card, rules, wish }: { bad: (f: string) => tr
       <input name="email" type="email" inputMode="email" autoComplete="email" placeholder={t("email")} aria-label={t("email")} required aria-invalid={bad("email")} className={input} />
     </fieldset>
     {wish && <p className="text-small text-mute">{t("wish", { wish })}</p>}
+    <label className="grid gap-1"><b className="font-semibold">{t("request")}</b>
+      <textarea name="request" rows={4} maxLength={1000} aria-describedby="request-hint" className={input + " py-3"} />
+      <small id="request-hint" className="text-small text-mute">{t("requestHint")}</small></label>
     <fieldset className="grid gap-2"><legend className="mb-1 font-semibold">{t("howPay")}</legend>
       <label className={`flex min-h-[56px] items-center gap-3 rounded-[14px] bg-tint px-4 ${card ? "" : "opacity-60"}`}><input type="radio" name="method" value="payhere" disabled={!card} checked={method === "payhere"} onChange={() => setMethod("payhere")} className="size-5 accent-ink" />
         <span className="grid"><b className="font-semibold">{t("card")}</b><small className="text-small text-mute">{card ? t("cardLine") : t("opensSoon")}</small></span></label>

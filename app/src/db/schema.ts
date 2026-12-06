@@ -6,7 +6,7 @@
  */
 import { relations, sql } from "drizzle-orm";
 import {
-  boolean, check, doublePrecision, integer, jsonb, pgEnum, pgTable, primaryKey, serial, smallint, text, timestamp, uniqueIndex,
+  boolean, check, date, doublePrecision, integer, jsonb, pgEnum, pgTable, primaryKey, serial, smallint, text, timestamp, uniqueIndex,
 } from "drizzle-orm/pg-core";
 
 export const effortEnum = pgEnum("effort", ["Easy", "Moderate", "Hard"]);
@@ -46,6 +46,9 @@ export const roadLegs = pgTable("road_legs", {
   passBy: text("pass_by"),
   tollUsd: integer("toll_usd").notNull().default(0),
   isSample: boolean("is_sample").notNull().default(true),
+  // Where the time came from: "map" (OpenStreetMap time x factor + 15%) or "research" (web sources + 15%, kept when longer); decisions.md 2026-12-06.
+  source: text("source"),
+  measuredOn: date("measured_on"),
 }, (t) => [primaryKey({ columns: [t.a, t.b] })]);
 
 /* ---------- Things to do ---------- */
@@ -70,7 +73,8 @@ export const experiences = pgTable("experiences", {
   goodWithKids: boolean("good_with_kids").notNull().default(false),
   position: smallint("position").notNull().default(0), // order on the Things to do page
   goodForOlder: boolean("good_for_older").notNull().default(false), // "Good for older travellers"; with Easy, shown under "Easy and slow"
-  months: smallint("months").array(), // months it runs (0–11); null = all year
+  months: smallint("months").array(), // months it runs (0–11); null = all year. Only a real closed season (Dulan, 2026-12-05)
+  peakMonths: smallint("peak_months").array(), // its best months (0–11): Kotiya's picks move it up a little then; null = none known
   offNote: text("off_note"), // why it doesn't run in the other months
   lat: doublePrecision("lat"), // map pin (approximate, sample)
   lng: doublePrecision("lng"),
@@ -87,10 +91,18 @@ export const experiences = pgTable("experiences", {
   ticketChildUsd: integer("ticket_child_usd"), // ages 6–11
   ticketGroupUsd: integer("ticket_group_usd"), // jeep, boat or site guide, once per group
   ticketIsSample: boolean("ticket_is_sample").notNull().default(true),
-  // Road km from the stop's hotel to it and back (Google Maps, looked up again within 30 days; decisions.md 2026-12-04).
+  // Road km from the stop to it and back (OpenStreetMap, measured 2026-12-06; decisions.md 2026-12-04 and 2026-12-06).
   // null = not looked up yet: estimated from the map points.
   kmFromStay: integer("km_from_stay"),
   kmCheckedAt: timestamp("km_checked_at", { withTimezone: true }),
+  // The side trip from its nearest stop (OpenStreetMap, decisions.md 2026-12-06): that stop and the one-way drive in minutes (map x factor + 15%).
+  driveStop: text("drive_stop"),
+  driveMinutes: integer("drive_minutes"),
+  // Its time slot in a day (sunrise, morning, midday, afternoon, evening), another slot that also works, and whether its time is fixed
+  // (a gate, a boat, a train, a show). From its own hint; samples until the owner checks (decisions.md 2026-12-06).
+  slot: text("slot"),
+  slotAlt: text("slot_alt"),
+  slotFixed: boolean("slot_fixed").notNull().default(false),
   ticketLocked: boolean("ticket_locked").notNull().default(false), // the stop exists only for it (parks, rocks): no Remove button (Dulan, 2026-12-04)
   isSample: boolean("is_sample").notNull().default(true),
 }, (t) => [
@@ -121,6 +133,8 @@ export const experienceOptions = pgTable("experience_options", {
   // Our cost (cost + margin; null = not known yet, the price above is used)
   costFor2Usd: integer("cost_for_2_usd"),
   costExtraPersonUsd: integer("cost_extra_person_usd"),
+  // The price when added to a round trip or car hire, where our driver-guide is already there (Dulan, 2026-12-05): never listed or sold as a day trip.
+  onTrip: boolean("on_trip").notNull().default(false),
   isSample: boolean("is_sample").notNull().default(true),
 });
 
@@ -302,6 +316,23 @@ export const bookingOwnHotels = pgTable("booking_own_hotels", {
   extraUsd: integer("extra_usd"),
   confirmed: boolean("confirmed").notNull().default(false),
 });
+
+/**
+ * "Anything else you'd like?": a guest asks for something we don't offer yet (Dulan, 2026-12-06).
+ * Its own list, so the crew dashboard (later) can show new ones: new → priced (our crew sent a price) → done.
+ * A request never changes a booking's price by itself.
+ */
+export const guestRequests = pgTable("guest_requests", {
+  id: serial("id").primaryKey(),
+  bookingId: integer("booking_id").references(() => bookings.id, { onDelete: "cascade" }), // null later for requests from other places
+  source: text("source").notNull().default("booking"),
+  text: text("text").notNull(),
+  status: text("status").notNull().default("new"),
+  priceUsd: integer("price_usd"), // what our crew offered, once priced
+  emailed: boolean("emailed").notNull().default(false), // our crew was told by email
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [check("guest_requests_status_check", sql`${t.status} in ('new', 'priced', 'done')`)]);
 
 export const payments = pgTable("payments", {
   id: serial("id").primaryKey(),

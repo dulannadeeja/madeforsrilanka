@@ -4,7 +4,7 @@ import { getCatalog } from "@/lib/data/catalog";
 import { sitemapEntries } from "@/lib/seo/site-map";
 import { SITE_URL } from "./layout";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 /** /sitemap.xml: every public page (step 8.1). New trips, things to do and places join it from the database. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

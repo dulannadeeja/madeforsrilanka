@@ -1,0 +1,3914 @@
+{
+ "about": "Competitor packages for a like-for-like comparison with private driver/driver-guide trips (3-4 star or boutique). Built 2026-12-06. Reused 24 packages from research/gaps/new-trips.json and research/things-to-do/market-benchmark.json (seen 2026-12-05), plus new pages opened 2026-12-06. Prices are as shown on each page at fetch; 'pppn' = USD per person per night, an estimate computed as stated in each record's usd_pppn.method. Rates used (approximate): 1 USD = 0.79 GBP; 1 USD = 0.923563 EUR (no EUR prices used). Many marketplace prices are 'from' prices for a private double room in December 2026 departures; they are not season-matched to the scenarios. like_for_like=false means group tour, flights-in, or luxury: shown for context only. No judgement of MadeForSriLanka is made here.",
+ "packages": {
+  "P01": {
+   "id": "P01",
+   "key": "olanka_hm12",
+   "seller": "Olanka Travels (local DMC)",
+   "url": "https://www.olankatravels.com/tours/sri-lanka/12-dreamy-honeymoon-days",
+   "name": "Sri Lanka 12 Dreamy Honeymoon Days",
+   "nights": 11,
+   "route": [
+    [
+     "Negombo",
+     1
+    ],
+    [
+     "Dambulla",
+     3
+    ],
+    [
+     "Pussellawa",
+     3
+    ],
+    [
+     "Yala",
+     2
+    ],
+    [
+     "Galle",
+     2
+    ]
+   ],
+   "months": "Not stated",
+   "whoFor": "Honeymoon couples",
+   "included": {
+    "hotel": "Luxury and boutique (Wallawwa, Water Garden Sigiriya, Lavender House, Wild Culture Yala, Aditya Resort)",
+    "meals": "Breakfast; breakfast+dinner at Pussellawa and Yala",
+    "tickets": "Not stated",
+    "driver": "Private driver/guide + tour consultant, private luxury A/C car",
+    "private": true,
+    "other": "Airport pick-up and drop-off"
+   },
+   "price": {
+    "asShown": "Starting at USD 4,850 per person",
+    "currency": "USD",
+    "basis": "per person",
+    "season": "not stated"
+   },
+   "usd_pppn": {
+    "value": 441,
+    "method": "4850 / 11 nights; luxury tier, not like for like with 3-4 star",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Negombo-Dambulla 4h; Dambulla-Pussellawa 4.5h; Pussellawa-Yala 5.5h; Yala-Galle 3h; Dambulla-Polonnaruwa 1.5h"
+   },
+   "activities": [
+    "Sigiriya + Pidurangala sunset",
+    "Kandy Tooth temple",
+    "tea plantation",
+    "Nanu Oya-Ella train, Nine Arch Bridge",
+    "Yala jeep safari",
+    "Galle Fort walk"
+   ],
+   "tier": "luxury (above like-for-like)",
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": false
+  },
+  "P02": {
+   "id": "P02",
+   "key": "slis_hm14",
+   "seller": "Sri Lanka in Style (UK tailor-made seller)",
+   "url": "https://www.srilankainstyle.com/itinerary/the-ultimate-honeymoon-package",
+   "name": "The Ultimate Honeymoon Package",
+   "nights": 14,
+   "route": [
+    [
+     "Airport boutique hotel",
+     1
+    ],
+    [
+     "Ulagalla (Cultural Triangle)",
+     2
+    ],
+    [
+     "Kandy",
+     2
+    ],
+    [
+     "Hatton tea estate",
+     2
+    ],
+    [
+     "Wild Coast Tented Lodge, Yala",
+     2
+    ],
+    [
+     "Tangalle",
+     3
+    ],
+    [
+     "Near Galle (Kahanda Kanda)",
+     2
+    ]
+   ],
+   "months": "Not stated; whales Dec-Apr",
+   "whoFor": "Honeymoon",
+   "included": {
+    "hotel": "Boutique and luxury",
+    "meals": "Breakfast at all hotels plus selected meals",
+    "tickets": "Entrance fees and sightseeing costs included",
+    "driver": "Dedicated English-speaking chauffeur-guide (private guides for tea and Yala)",
+    "private": "Dedicated chauffeur-guide; whole-trip private not stated",
+    "other": "Bottled water, mobile Wi-Fi in vehicle; one seaplane leg"
+   },
+   "price": {
+    "asShown": "Price on request",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "Airport transfer about 30 min only"
+   },
+   "activities": [
+    "horse riding and walks at Ulagalla",
+    "Kandy temple and gardens",
+    "private tea experience Hatton",
+    "Yala drives",
+    "whale and dolphin watching Dec-Apr",
+    "Galle walks"
+   ],
+   "tier": "luxury (above like-for-like)",
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": false
+  },
+  "P03": {
+   "id": "P03",
+   "key": "sanka6",
+   "seller": "Sanka Holiday Tours (local driver-guide)",
+   "url": "https://sankaholidaytours.com/multi-day/honeymoon",
+   "name": "Sri Lanka for two (7-day honeymoon package)",
+   "nights": 6,
+   "route": [
+    [
+     "Kandy or Nuwara Eliya",
+     1
+    ],
+    [
+     "Ella",
+     2
+    ],
+    [
+     "Yala/Tissamaharama",
+     1
+    ],
+    [
+     "Mirissa",
+     1
+    ],
+    [
+     "Galle Fort",
+     1
+    ]
+   ],
+   "months": "Not stated; whale watching Nov-Apr",
+   "whoFor": "Couples/honeymoon",
+   "included": {
+    "hotel": "NOT included (guest picks budget, 3-4 star or premium and books direct)",
+    "meals": "Not included",
+    "tickets": "Not included (park and entry fees extra)",
+    "driver": "Sanka as driver and local guide, private A/C car (1-4), van (5-8)",
+    "private": true,
+    "other": "Fuel, tolls, parking, hotel pick-up daily"
+   },
+   "price": {
+    "asShown": "No price listed; quote by form or WhatsApp",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "Day 1 3.5-5h; Day 2 2-3h; Day 4 3.5-4.5h; Day 5 3-4h; Day 6 45 min; Day 7 2-2.5h; total about 15-20h (my sum)"
+   },
+   "activities": [
+    "tea estate walk",
+    "Nine Arch Bridge",
+    "Little Adam's Peak sunrise",
+    "private morning safari (leopards, elephants)",
+    "optional whale watching",
+    "Galle Fort"
+   ],
+   "tier": "transport-only (not like for like: no hotels)",
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": false
+  },
+  "P04": {
+   "id": "P04",
+   "key": "btr10",
+   "seller": "BTR SL Luxury Travels and Tours (via TourRadar)",
+   "url": "https://www.tourradar.com/t/316496",
+   "name": "Sri Lanka 10 Days Tour Package with Private Driver (SL10D)",
+   "nights": 9,
+   "route": [
+    [
+     "Dambulla/Sigiriya",
+     null
+    ],
+    [
+     "Kandy",
+     null
+    ],
+    [
+     "Ella",
+     null
+    ],
+    [
+     "Udawalawe",
+     null
+    ],
+    [
+     "Sinharaja",
+     null
+    ],
+    [
+     "Unawatuna/Galle",
+     null
+    ]
+   ],
+   "months": "Sample departures 9-29 Dec 2026; no season given",
+   "whoFor": "General, private",
+   "included": {
+    "hotel": "Not stated (hotel, villa or chalet, private room)",
+    "meals": "Breakfast daily from Day 2",
+    "tickets": "Not stated",
+    "driver": "Guide for the whole tour + private jeep/4WD",
+    "private": true,
+    "other": "10% deposit"
+   },
+   "price": {
+    "asShown": "From US$1,600 pp, private double room (family $1,400, triple $1,500, single $2,300)",
+    "currency": "USD",
+    "basis": "per person, private double",
+    "season": "Dec 2026 departures"
+   },
+   "usd_pppn": {
+    "value": 178,
+    "method": "1600 / 9 nights",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Sigiriya climb",
+    "Kandy-Ella train",
+    "Little Adam's Peak",
+    "Nine Arch Bridge",
+    "Udawalawe safari",
+    "Sinharaja walk",
+    "Galle Fort"
+   ],
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P05": {
+   "id": "P05",
+   "key": "aitken10",
+   "seller": "Aitken Spence Travel (via TourRadar)",
+   "url": "https://www.tourradar.com/t/139166",
+   "name": "Best of Sri Lanka 10 Days, Private Tour",
+   "nights": 9,
+   "route": [
+    [
+     "Colombo",
+     1
+    ],
+    [
+     "Habarana",
+     1
+    ],
+    [
+     "Kandy",
+     1
+    ],
+    [
+     "Ella",
+     2
+    ],
+    [
+     "Yala/Tissamaharama",
+     1
+    ],
+    [
+     "Galle",
+     1
+    ],
+    [
+     "Wadduwa/Bentota",
+     2
+    ]
+   ],
+   "months": "Dec 13-31 2026 departures shown; no season text",
+   "whoFor": "General, private, couples",
+   "included": {
+    "hotel": "3-5 star choice per stop (e.g. 3*/4* mix)",
+    "meals": "Breakfast daily",
+    "tickets": "Not stated",
+    "driver": "Jeep/4WD; PARTIALLY guided (local guides join some activities)",
+    "private": true,
+    "other": "20% deposit; hotels may change to similar"
+   },
+   "price": {
+    "asShown": "From $1,906, shown $1,525 pp with 20% off (Double Standard); departures: $1,694 pp (13-20 Dec), $1,783 pp (21-31 Dec), private double",
+    "currency": "USD",
+    "basis": "per person",
+    "season": "Dec 2026"
+   },
+   "usd_pppn": {
+    "value": 188,
+    "method": "1694 (13-20 Dec departure) / 9 nights; headline 1525 gives 169",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Dambulla, Polonnaruwa, Sigiriya",
+    "Kandy + dance show",
+    "tea factory",
+    "Ella gap, Nine Arch Bridge",
+    "Yala safari x2",
+    "Galle Fort"
+   ],
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P06": {
+   "id": "P06",
+   "key": "btr_local10",
+   "seller": "BTR SL Luxury Travels and Tours (via TourRadar)",
+   "url": "https://www.tourradar.com/t/316499",
+   "name": "Sri Lanka: Live Like A Local, Private & Customized Tour (10 days)",
+   "nights": 9,
+   "route": [
+    [
+     "Kandy",
+     2
+    ],
+    [
+     "Ella",
+     2
+    ],
+    [
+     "Udawalawe",
+     1
+    ],
+    [
+     "Sinharaja/Mirissa",
+     null
+    ],
+    [
+     "Galle/Unawatuna",
+     null
+    ],
+    [
+     "Hikkaduwa",
+     null
+    ]
+   ],
+   "months": "Dec 9-29 2026 departures shown",
+   "whoFor": "City and culture, low intensity, all ages",
+   "included": {
+    "hotel": "Not stated",
+    "meals": "Breakfast Days 1-9",
+    "tickets": "Not stated",
+    "driver": "Guide for the whole tour in English; transport included",
+    "private": true,
+    "other": ""
+   },
+   "price": {
+    "asShown": "From US$1,700 pp, private double room",
+    "currency": "USD",
+    "basis": "per person, private double",
+    "season": "Dec 2026"
+   },
+   "usd_pppn": {
+    "value": 189,
+    "method": "1700 / 9 nights",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Kandy-Ella train",
+    "Little Adam's Peak",
+    "Udawalawe safari",
+    "Sinharaja walk",
+    "Mirissa boat",
+    "Galle Fort cycle tour"
+   ],
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P07": {
+   "id": "P07",
+   "key": "btr12",
+   "seller": "BTR SL Luxury Travels and Tours (via TourRadar)",
+   "url": "https://www.tourradar.com/t/316498",
+   "name": "My Life Sri Lanka - Private Tour, 12 days (SL-12D)",
+   "nights": 11,
+   "route": [
+    [
+     "Sigiriya",
+     null
+    ],
+    [
+     "Kandy",
+     null
+    ],
+    [
+     "Ella",
+     null
+    ],
+    [
+     "Udawalawe",
+     null
+    ],
+    [
+     "Sinharaja",
+     null
+    ],
+    [
+     "Mirissa",
+     null
+    ],
+    [
+     "Unawatuna/Galle",
+     null
+    ]
+   ],
+   "months": "Dec 9-31 2026 departures shown",
+   "whoFor": "Private, low intensity",
+   "included": {
+    "hotel": "Not stated",
+    "meals": "Breakfast Days 2-12",
+    "tickets": "Not stated",
+    "driver": "English-speaking guide for the whole tour",
+    "private": true,
+    "other": ""
+   },
+   "price": {
+    "asShown": "From US$1,700 pp, private double room",
+    "currency": "USD",
+    "basis": "per person",
+    "season": "Dec 2026"
+   },
+   "usd_pppn": {
+    "value": 155,
+    "method": "1700 / 11 nights (nights inferred from 12 days)",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Sigiriya",
+    "Kandy-Ella train",
+    "Little Adam's Peak",
+    "Udawalawe",
+    "Sinharaja",
+    "Mirissa whales",
+    "Galle Fort",
+    "Madu Ganga"
+   ],
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P08": {
+   "id": "P08",
+   "key": "btr_senior12",
+   "seller": "BTR SL Luxury Travels and Tours (via TourRadar)",
+   "url": "https://www.tourradar.com/t/316500",
+   "name": "Sri Lanka Senior Citizen Special Tour Packages - Private & Customized (12 days)",
+   "nights": 11,
+   "route": [
+    [
+     "Galle",
+     null
+    ],
+    [
+     "Mirissa",
+     null
+    ],
+    [
+     "Udawalawe",
+     null
+    ],
+    [
+     "Ella",
+     null
+    ],
+    [
+     "Nuwara Eliya",
+     null
+    ],
+    [
+     "Kandy",
+     null
+    ]
+   ],
+   "months": "Dec 9-31 2026 departures shown",
+   "whoFor": "Senior travellers, private",
+   "included": {
+    "hotel": "Not stated",
+    "meals": "Breakfast Days 2-11",
+    "tickets": "Not stated",
+    "driver": "Guide for the whole tour in English",
+    "private": true,
+    "other": ""
+   },
+   "price": {
+    "asShown": "From US$1,700 pp, private double room",
+    "currency": "USD",
+    "basis": "per person",
+    "season": "Dec 2026"
+   },
+   "usd_pppn": {
+    "value": 155,
+    "method": "1700 / 11 nights (inferred)",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Galle Fort",
+    "Mirissa whales",
+    "Udawalawe jeep safari",
+    "Nuwara Eliya waterfalls, Hill Club",
+    "Kandy Lake"
+   ],
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P09": {
+   "id": "P09",
+   "key": "btr21",
+   "seller": "BTR SL Luxury Travels and Tours (via TourRadar)",
+   "url": "https://www.tourradar.com/t/316493",
+   "name": "Sri Lanka 21 days private tour: sightseeing, wildlife, cultural, boat tour (SL21)",
+   "nights": 20,
+   "route": [
+    [
+     "Kandy",
+     null
+    ],
+    [
+     "Dambulla/Sigiriya",
+     null
+    ],
+    [
+     "Nuwara Eliya (Horton Plains)",
+     null
+    ],
+    [
+     "Ella",
+     null
+    ],
+    [
+     "Yala",
+     null
+    ],
+    [
+     "Mirissa",
+     null
+    ],
+    [
+     "Galle",
+     null
+    ],
+    [
+     "Colombo",
+     null
+    ]
+   ],
+   "months": "Dec 9 2026 - Jan 9 2027 sample dates",
+   "whoFor": "Private, everything",
+   "included": {
+    "hotel": "Not stated",
+    "meals": "Breakfast on most days",
+    "tickets": "Not stated",
+    "driver": "Guide for the whole tour",
+    "private": true,
+    "other": ""
+   },
+   "price": {
+    "asShown": "From US$3,500 pp, private double room",
+    "currency": "USD",
+    "basis": "per person",
+    "season": "Dec-Jan"
+   },
+   "usd_pppn": {
+    "value": 175,
+    "method": "3500 / 20 nights (inferred)",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Pinnawala",
+    "Horton Plains",
+    "Ella tea walk",
+    "Yala safari",
+    "Mirissa whales",
+    "Galle Fort",
+    "Madu River"
+   ],
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P10": {
+   "id": "P10",
+   "key": "stel_surf10",
+   "seller": "Stelaran Holidays (via TourRadar)",
+   "url": "https://www.tourradar.com/t/189698",
+   "name": "Arugam Bay surf (10 days, private)",
+   "nights": 9,
+   "route": [
+    [
+     "Colombo",
+     1
+    ],
+    [
+     "Unawatuna",
+     null
+    ],
+    [
+     "Kataragama/Yala",
+     null
+    ],
+    [
+     "Arugam Bay",
+     null
+    ],
+    [
+     "Unawatuna",
+     null
+    ],
+    [
+     "Mirissa",
+     null
+    ]
+   ],
+   "months": "Departures 11 Dec 2026 - 6 Apr 2027 shown",
+   "whoFor": "Friends/family, surf + wildlife",
+   "included": {
+    "hotel": "Not stated",
+    "meals": "Mostly breakfast and dinner",
+    "tickets": "Not specified",
+    "driver": "Guide for whole tour in English",
+    "private": true,
+    "other": "20% deposit"
+   },
+   "price": {
+    "asShown": "From US$2,200 pp, private double room",
+    "currency": "USD",
+    "basis": "per person",
+    "season": "Dec-Apr departures"
+   },
+   "usd_pppn": {
+    "value": 244,
+    "method": "2200 / 9 nights (nights inferred)",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Yala full-day",
+    "Kumana",
+    "Bundala",
+    "Arugam Bay surf",
+    "whale watching",
+    "Galle Fort"
+   ],
+   "note": "Arugam Bay main season is May-Sep; this page lists Dec-Apr departures only.",
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P11": {
+   "id": "P11",
+   "key": "ran_surf11",
+   "seller": "Ran lankatour holidays (via TourRadar)",
+   "url": "https://www.tourradar.com/t/318597",
+   "name": "Sri Lanka Surf & Soul Escape Tour (11 days)",
+   "nights": 10,
+   "route": [
+    [
+     "Hikkaduwa",
+     2
+    ],
+    [
+     "Midigama",
+     2
+    ],
+    [
+     "Mirissa",
+     2
+    ],
+    [
+     "Arugam Bay",
+     3
+    ],
+    [
+     "Negombo",
+     1
+    ]
+   ],
+   "months": "16-26 Dec 2026 departure shown; whale watching Nov-Apr",
+   "whoFor": "Surfers, friends",
+   "included": {
+    "hotel": "Not specified",
+    "meals": "Breakfast and dinner daily",
+    "tickets": "Not specified",
+    "driver": "English-speaking guide with you throughout",
+    "private": "Tagged Private, but shared-room option present; unclear",
+    "other": "Surf sessions at 4 breaks included"
+   },
+   "price": {
+    "asShown": "From US$2,100 pp, private double room",
+    "currency": "USD",
+    "basis": "per person",
+    "season": "Dec 2026"
+   },
+   "usd_pppn": {
+    "value": 210,
+    "method": "2100 / 10 nights (nights inferred from days)",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "surf sessions x4 coasts",
+    "Hikkaduwa snorkel",
+    "Madu river",
+    "turtle hatchery",
+    "Galle Fort",
+    "Nine Arch Bridge"
+   ],
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P12": {
+   "id": "P12",
+   "key": "serendib11",
+   "seller": "Serendib Roots (via TourRadar)",
+   "url": "https://www.tourradar.com/t/163368",
+   "name": "Sun Baths on Sands plus surfing (11 days)",
+   "nights": 10,
+   "route": [
+    [
+     "Kandy/airport",
+     1
+    ],
+    [
+     "Dambulla",
+     1
+    ],
+    [
+     "Sigiriya",
+     1
+    ],
+    [
+     "Trincomalee",
+     2
+    ],
+    [
+     "Arugam Bay",
+     3
+    ],
+    [
+     "Yala",
+     1
+    ],
+    [
+     "Colombo",
+     1
+    ]
+   ],
+   "months": "9-28 Dec 2026 departures shown",
+   "whoFor": "Surf + culture, age 16+",
+   "included": {
+    "hotel": "Hotel/camping/cottage/resort, private rooms",
+    "meals": "Breakfast and dinner most days",
+    "tickets": "Not clear",
+    "driver": "Partially guided; private vehicle or mini-coach; private Yala jeep",
+    "private": "GROUP tour (2-100) with private rooms",
+    "other": ""
+   },
+   "price": {
+    "asShown": "From US$1,250 pp triple; $1,450 twin/double; single $2,800",
+    "currency": "USD",
+    "basis": "per person",
+    "season": "Dec 2026"
+   },
+   "usd_pppn": {
+    "value": 145,
+    "method": "1450 twin / 10 nights",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Pinnawala",
+    "Sigiriya",
+    "Yala jeep",
+    "surf at Arugam Bay"
+   ],
+   "like_for_like": false,
+   "note": "Group tour: shown as a market signal only, not a like-for-like private trip.",
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null
+  },
+  "P13": {
+   "id": "P13",
+   "key": "lanka_family10",
+   "seller": "Lanka Safe Tours (via TourRadar)",
+   "url": "https://www.tourradar.com/t/173617",
+   "name": "Sri Lanka Family Holiday Tour, 10-day",
+   "nights": 9,
+   "route": [
+    [
+     "Sigiriya/Habarana",
+     3
+    ],
+    [
+     "Kandy",
+     2
+    ],
+    [
+     "Nuwara Eliya",
+     1
+    ],
+    [
+     "Tissamaharama",
+     1
+    ],
+    [
+     "Mirissa",
+     2
+    ]
+   ],
+   "months": "Dec 2026 departures shown; no season text",
+   "whoFor": "Families",
+   "included": {
+    "hotel": "Page says 5-star in Habarana, Kandy, Nuwara Eliya, Tissamaharama; hostel in Mirissa",
+    "meals": "Breakfast and dinner most days",
+    "tickets": "Not explicit",
+    "driver": "Private driver and vehicle; local guides for selected activities only",
+    "private": true,
+    "other": "20% deposit"
+   },
+   "price": {
+    "asShown": "From US$2,275 pp private double; triple $1,726; single $4,500",
+    "currency": "USD",
+    "basis": "per person",
+    "season": "Dec 2026"
+   },
+   "usd_pppn": {
+    "value": 253,
+    "method": "2275 / 9 nights",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Sigiriya",
+    "Anuradhapura/Mihintale",
+    "Polonnaruwa",
+    "Kandy",
+    "Ravana Falls",
+    "Yala jeep",
+    "whale and dolphin watching",
+    "Galle Fort"
+   ],
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P14": {
+   "id": "P14",
+   "key": "fantasia_perahera",
+   "seller": "FantAsia Tours (local operator)",
+   "url": "https://fantasiatours.com/viewDetailedItinerary/83",
+   "name": "Sri Lanka Kandy Esala Perahera Tour (7 days / 6 nights)",
+   "nights": 6,
+   "route": [
+    [
+     "Anuradhapura",
+     1
+    ],
+    [
+     "Trincomalee/Nilaveli",
+     2
+    ],
+    [
+     "Habarana",
+     2
+    ],
+    [
+     "Kandy",
+     1
+    ]
+   ],
+   "months": "Perahera usually July-August",
+   "whoFor": "Culture + festival",
+   "included": {
+    "hotel": "3-star every stop, double room, B&B",
+    "meals": "Breakfast daily",
+    "tickets": "Site entrance/activity charges 'paid on site' as listed; reserved Perahera gallery seat included",
+    "driver": "Accredited English-speaking chauffeur-guide, A/C car",
+    "private": "Not stated explicitly",
+    "other": "Taxes and service charges"
+   },
+   "price": {
+    "asShown": "From USD 630 per person, double sharing; no season given",
+    "currency": "USD",
+    "basis": "per person, double sharing",
+    "season": "not stated"
+   },
+   "usd_pppn": {
+    "value": 105,
+    "method": "630 / 6 nights",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "3.5h; 2h; 2h; 1h; 2.5h; 3.5h (airport legs included)"
+   },
+   "activities": [
+    "Anuradhapura",
+    "whale/dolphin watching Trinco",
+    "Nilaveli beach",
+    "Sigiriya",
+    "Polonnaruwa by bicycle",
+    "Minneriya safari",
+    "Kandy Tooth temple + Perahera seat"
+   ],
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P15": {
+   "id": "P15",
+   "key": "ttd7",
+   "seller": "TTD Cars (via GoWithGuide)",
+   "url": "https://gowithguide.com/sri-lanka/tour/colombo-sri-lanka-7-days-tour-by-private-suv-mpv-or-minivan-seats-up-to-9-guests-20745",
+   "name": "Sri Lanka 7 Days Tour by Private SUV, MPV or Minivan",
+   "nights": 6,
+   "route": [
+    [
+     "Colombo",
+     1
+    ],
+    [
+     "Kandy",
+     2
+    ],
+    [
+     "Ella",
+     2
+    ],
+    [
+     "Mirissa",
+     1
+    ]
+   ],
+   "months": "Year round",
+   "whoFor": "Couples, groups up to 9",
+   "included": {
+    "hotel": "Colombo 3-star; Kandy, Ella, Mirissa 4-star",
+    "meals": "2 lunches + some breakfasts",
+    "tickets": "Train, Yala safari and whale watching included; sightseeing entrance fees NOT included",
+    "driver": "Chauffeur; guide/tracker at some points only",
+    "private": true,
+    "other": "Fuel and tolls"
+   },
+   "price": {
+    "asShown": "$2,080 USD per group (default 2 adults); page says includes $960 pp accommodation",
+    "currency": "USD",
+    "basis": "per group (2 adults default)",
+    "season": "year round"
+   },
+   "usd_pppn": {
+    "value": 173,
+    "method": "2080 / 2 adults / 6 nights; assumes the 2-adult default",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Dambulla",
+    "Kandy temples + dance",
+    "scenic train to Ella",
+    "Nine Arch Bridge",
+    "Little Adam's Peak",
+    "Yala safari",
+    "whale watching"
+   ],
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P16": {
+   "id": "P16",
+   "key": "ttd10",
+   "seller": "TTD Cars (via GoWithGuide)",
+   "url": "https://gowithguide.com/sri-lanka/tour/colombo-sri-lanka-10-days-tour-by-private-suv-mpv-or-minivan-seats-up-to-9-guests-20465",
+   "name": "Sri Lanka 10 Days Tour by Private SUV, MPV or Minivan",
+   "nights": 9,
+   "route": [
+    [
+     "Colombo",
+     1
+    ],
+    [
+     "Kandy",
+     2
+    ],
+    [
+     "Ella",
+     3
+    ],
+    [
+     "Mirissa",
+     3
+    ]
+   ],
+   "months": "Year round",
+   "whoFor": "Friends, couples, groups up to 9",
+   "included": {
+    "hotel": "Colombo 3-star; others 4-star",
+    "meals": "Some lunches/breakfasts only",
+    "tickets": "Whale/dolphin, Yala safari, dance show, train included; sightseeing entrance fees NOT",
+    "driver": "Chauffeur; guide/tracker at set points",
+    "private": true,
+    "other": "Fuel and tolls; group discount for 4+"
+   },
+   "price": {
+    "asShown": "$3,200 USD per group (default 2 adults); accommodation listed separately $1,605 pp (total unclear)",
+    "currency": "USD",
+    "basis": "per group, 2 adults default",
+    "season": "year round"
+   },
+   "usd_pppn": {
+    "value": 178,
+    "method": "3200 / 2 / 9; unclear if accommodation is inside this figure",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated; departures 5-7 am some days"
+   },
+   "activities": [
+    "Kandy",
+    "Kandy-Ella train",
+    "Little Adam's Peak",
+    "Lipton's Seat",
+    "Upper Diyaluma Falls",
+    "Yala safari",
+    "turtle snorkel",
+    "whale watching",
+    "Galle Fort"
+   ],
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P17": {
+   "id": "P17",
+   "key": "holi_classic6",
+   "seller": "Holidify marketplace (local agents; operator not named)",
+   "url": "https://www.holidify.com/tour-package/classic-sri-lanka-experience-34103.html",
+   "name": "Classic 5 Nights & 6 Days Sri Lanka Experience",
+   "nights": 5,
+   "route": [
+    [
+     "Kandy",
+     1
+    ],
+    [
+     "Nuwara Eliya",
+     1
+    ],
+    [
+     "Yala",
+     1
+    ],
+    [
+     "Bentota",
+     2
+    ]
+   ],
+   "months": "Not stated",
+   "whoFor": "First look, any group size",
+   "included": {
+    "hotel": "3-star mid-range",
+    "meals": "Breakfast and dinner (5 each)",
+    "tickets": "NOT included (listed per person in LKR)",
+    "driver": "English-speaking chauffeur; no guide listed",
+    "private": true,
+    "other": "Water, passenger insurance, taxes"
+   },
+   "price": {
+    "asShown": "USD 360 pp (2 pax); 310 pp (4 pax); 275 pp (6 pax); 255 pp (8 pax)",
+    "currency": "USD",
+    "basis": "per person by group size",
+    "season": "not stated"
+   },
+   "usd_pppn": {
+    "value": 72,
+    "method": "360 / 5 nights (2 pax); 4 pax: 62",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Pinnawala",
+    "Temple of the Tooth",
+    "tea factory",
+    "Nine Arches",
+    "Yala safari",
+    "Mirissa",
+    "Galle Fort",
+    "Bentota river and turtle hatchery"
+   ],
+   "tier": "budget",
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P18": {
+   "id": "P18",
+   "key": "holi_explorer9",
+   "seller": "Holidify marketplace (local agents; operator not named)",
+   "url": "https://www.holidify.com/tour-package/sri-lanka-explorer-scenic-culture-wildlife-and-beaches-tour-25734.html",
+   "name": "9 Days Sri Lanka Explorer",
+   "nights": 8,
+   "route": [
+    [
+     "Sigiriya",
+     1
+    ],
+    [
+     "Kandy",
+     1
+    ],
+    [
+     "Nuwara Eliya",
+     1
+    ],
+    [
+     "Ella",
+     1
+    ],
+    [
+     "Yala",
+     1
+    ],
+    [
+     "Mirissa",
+     1
+    ],
+    [
+     "Bentota",
+     1
+    ],
+    [
+     "Colombo",
+     1
+    ]
+   ],
+   "months": "Not stated",
+   "whoFor": "Couples/families; honeymoon courtesies",
+   "included": {
+    "hotel": "3-star mid-range (named hotels)",
+    "meals": "Breakfast and dinner",
+    "tickets": "NOT included (music and site entry); Nanu Oya-Ella train ticket included",
+    "driver": "English-speaking driver/chauffeur; no guide",
+    "private": "Not stated (chauffeur-driven, probably private)",
+    "other": "Airport transfers, SIM card"
+   },
+   "price": {
+    "asShown": "US$660 pp (10% off US$735), one adult listing",
+    "currency": "USD",
+    "basis": "per person",
+    "season": "varies by arrival date"
+   },
+   "usd_pppn": {
+    "value": 82,
+    "method": "660 / 8 nights",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Pinnawala",
+    "Sigiriya",
+    "Kandy",
+    "tea factory",
+    "Nanu Oya-Ella train",
+    "Yala",
+    "Mirissa",
+    "Galle Fort"
+   ],
+   "tier": "budget (1 night per stop)",
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P19": {
+   "id": "P19",
+   "key": "olanka14",
+   "seller": "Olanka Travels (local DMC)",
+   "url": "https://www.olankatravels.com/tours/sri-lanka/14-days-ceylon-discovery-trail",
+   "name": "Sri Lanka 14 Days - Ceylon Discovery Trail",
+   "nights": 13,
+   "route": [
+    [
+     "Negombo",
+     1
+    ],
+    [
+     "Anuradhapura",
+     1
+    ],
+    [
+     "Trincomalee",
+     2
+    ],
+    [
+     "Sigiriya",
+     2
+    ],
+    [
+     "Kandy",
+     1
+    ],
+    [
+     "Ella",
+     2
+    ],
+    [
+     "Yala",
+     1
+    ],
+    [
+     "Kalutara/Bentota",
+     2
+    ],
+    [
+     "Colombo",
+     1
+    ]
+   ],
+   "months": "Not stated",
+   "whoFor": "Family, couple, friends",
+   "included": {
+    "hotel": "4-star, named (Regal Reseau, Trinco Blu, Habarana Village, Cinnamon Red ...)",
+    "meals": "Breakfast, plus dinner at most stops",
+    "tickets": "Not specified",
+    "driver": "Private driver/guide, private A/C car",
+    "private": true,
+    "other": "Airport transfers; optional Wilpattu safari"
+   },
+   "price": {
+    "asShown": "From USD 2,170 per person",
+    "currency": "USD",
+    "basis": "per person",
+    "season": "not stated"
+   },
+   "usd_pppn": {
+    "value": 167,
+    "method": "2170 / 13 nights",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "4h; 2h15; 2h; 3h; 4h; 1.5h; 3h (listed legs about 19h45 total)"
+   },
+   "activities": [
+    "Anuradhapura",
+    "Trincomalee whales + Pigeon Island",
+    "Sigiriya + Minneriya",
+    "Kandy",
+    "Nine Arch Bridge, Ella Rock",
+    "Yala",
+    "Galle Fort",
+    "Madu River"
+   ],
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P20": {
+   "id": "P20",
+   "key": "tui14",
+   "seller": "TUI (design-your-trip tour)",
+   "url": "https://www.tui.co.uk/design-your-trip/tour/grand-tour-of-sri-lanka-1",
+   "name": "Sri Lanka with private driver/guide: culture & beach, Trincomalee to the South",
+   "nights": 13,
+   "route": [
+    [
+     "Negombo",
+     1
+    ],
+    [
+     "Anuradhapura",
+     2
+    ],
+    [
+     "Trincomalee",
+     2
+    ],
+    [
+     "Sigiriya",
+     2
+    ],
+    [
+     "Kandy",
+     2
+    ],
+    [
+     "Bandarawela",
+     2
+    ],
+    [
+     "Tissamaharama",
+     1
+    ],
+    [
+     "Hikkaduwa",
+     1
+    ]
+   ],
+   "months": "Not stated",
+   "whoFor": "Couples, culture + beach",
+   "included": {
+    "hotel": "Not stated ('Recommended')",
+    "meals": "2 lunches only",
+    "tickets": "Not stated",
+    "driver": "English-speaking driver-guide for the whole trip",
+    "private": true,
+    "other": "Optional 4-night Bentota/Ahungalla beach extension"
+   },
+   "price": {
+    "asShown": "From GBP 1,048 for 2 adults (page does not say if per person)",
+    "currency": "GBP",
+    "basis": "for 2 adults (unclear)",
+    "season": "not stated"
+   },
+   "usd_pppn": {
+    "value": 51,
+    "method": "1048 GBP / 0.79 = USD 1327 for 2 adults / 2 / 13 nights; if the GBP figure is per person the value is double. Rate approximate",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "No total given"
+   },
+   "activities": [
+    "Yapahuwa",
+    "Anuradhapura",
+    "Hiriwaduna village lunch",
+    "Sigiriya",
+    "Polonnaruwa cycling",
+    "Kandy",
+    "spice garden with massage"
+   ],
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P21": {
+   "id": "P21",
+   "key": "rick_2wk",
+   "seller": "Rickshaw Travel (UK)",
+   "url": "https://www.rickshawtravel.co.uk/sri-lanka-with-children/itineraries/golden-sands-natural-wonders",
+   "name": "2 Week Sri Lanka Family Holiday",
+   "nights": 12,
+   "route": [
+    [
+     "Negombo",
+     null
+    ],
+    [
+     "Habarana",
+     null
+    ],
+    [
+     "Polonnaruwa",
+     null
+    ],
+    [
+     "Kandy",
+     null
+    ],
+    [
+     "Ella",
+     null
+    ],
+    [
+     "Yala",
+     null
+    ],
+    [
+     "Tangalle",
+     null
+    ],
+    [
+     "Colombo",
+     null
+    ]
+   ],
+   "months": "Winter and Easter",
+   "whoFor": "Families",
+   "included": {
+    "hotel": "'hand-picked family-friendly' (level not stated)",
+    "meals": "Not stated",
+    "tickets": "Not stated",
+    "driver": "Not stated for this plan",
+    "private": "Not stated",
+    "other": ""
+   },
+   "price": {
+    "asShown": "From GBP 2,144 per adult, GBP 1,754 per child up to 11; excl flights",
+    "currency": "GBP",
+    "basis": "per adult",
+    "season": "not stated"
+   },
+   "usd_pppn": {
+    "value": 226,
+    "method": "GBP 2144 / 0.79 / 12 nights (rate approximate)",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Yala elephants",
+    "Polonnaruwa cycling",
+    "Negombo fishing",
+    "Tangalle beach"
+   ],
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P22": {
+   "id": "P22",
+   "key": "rick_summer",
+   "seller": "Rickshaw Travel (UK)",
+   "url": "https://www.rickshawtravel.co.uk/sri-lanka-with-children/itineraries/golden-sands-natural-wonders",
+   "name": "Summer in Sri Lanka (family)",
+   "nights": 10,
+   "route": [
+    [
+     "Negombo",
+     null
+    ],
+    [
+     "Wilpattu",
+     null
+    ],
+    [
+     "Habarana",
+     null
+    ],
+    [
+     "Polonnaruwa",
+     null
+    ],
+    [
+     "Trincomalee",
+     null
+    ],
+    [
+     "Kandy",
+     null
+    ]
+   ],
+   "months": "Summer",
+   "whoFor": "Families",
+   "included": {
+    "hotel": "Not stated",
+    "meals": "Not stated",
+    "tickets": "Not stated",
+    "driver": "Not stated; jeep safaris",
+    "private": "Not stated",
+    "other": ""
+   },
+   "price": {
+    "asShown": "From GBP 1,849 per adult, GBP 1,499 per child; excl flights",
+    "currency": "GBP",
+    "basis": "per adult",
+    "season": "not stated"
+   },
+   "usd_pppn": {
+    "value": 234,
+    "method": "GBP 1849 / 0.79 / 10 nights (rate approximate)",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "jeep safaris",
+    "Polonnaruwa cycling",
+    "snorkelling",
+    "fire-walking ceremony"
+   ],
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P23": {
+   "id": "P23",
+   "key": "rick_teens",
+   "seller": "Rickshaw Travel (UK)",
+   "url": "https://www.rickshawtravel.co.uk/sri-lanka-with-children/itineraries/golden-sands-natural-wonders",
+   "name": "Sri Lanka with Teenagers",
+   "nights": 13,
+   "route": [
+    [
+     "Negombo",
+     null
+    ],
+    [
+     "Habarana",
+     null
+    ],
+    [
+     "Polonnaruwa",
+     null
+    ],
+    [
+     "Kandy",
+     null
+    ],
+    [
+     "Kitulgala",
+     null
+    ],
+    [
+     "Ella",
+     null
+    ],
+    [
+     "Udawalawe",
+     null
+    ],
+    [
+     "Weligama",
+     null
+    ],
+    [
+     "Colombo",
+     null
+    ]
+   ],
+   "months": "Not stated",
+   "whoFor": "Families with teens",
+   "included": {
+    "hotel": "Not stated",
+    "meals": "Not stated",
+    "tickets": "Not stated",
+    "driver": "Not stated",
+    "private": "Not stated",
+    "other": ""
+   },
+   "price": {
+    "asShown": "From GBP 1,959 per adult; excl flights; higher in high season",
+    "currency": "GBP",
+    "basis": "per adult",
+    "season": "not stated"
+   },
+   "usd_pppn": {
+    "value": 191,
+    "method": "GBP 1959 / 0.79 / 13 nights (rate approximate)",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Kandy cycling",
+    "Kelani river rafting",
+    "Ella zip-line",
+    "Udawalawe safari",
+    "Weligama surf"
+   ],
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P24": {
+   "id": "P24",
+   "key": "rick_kids",
+   "seller": "Rickshaw Travel (UK)",
+   "url": "https://www.rickshawtravel.co.uk/sri-lanka-with-children/itineraries/golden-sands-natural-wonders",
+   "name": "2 Weeks in Sri Lanka with Young Kids",
+   "nights": 11,
+   "route": [
+    [
+     "Sigiriya",
+     null
+    ],
+    [
+     "Kandy",
+     null
+    ],
+    [
+     "Ella",
+     null
+    ],
+    [
+     "Mirissa",
+     null
+    ]
+   ],
+   "months": "Not stated",
+   "whoFor": "Families with young children",
+   "included": {
+    "hotel": "Not stated",
+    "meals": "Not stated",
+    "tickets": "Not stated",
+    "driver": "Private driver at the family's pace",
+    "private": true,
+    "other": ""
+   },
+   "price": {
+    "asShown": "From GBP 1,399 per adult, GBP 1,189 per child; excl flights",
+    "currency": "GBP",
+    "basis": "per adult",
+    "season": "not stated"
+   },
+   "usd_pppn": {
+    "value": 161,
+    "method": "GBP 1399 / 0.79 / 11 nights (rate approximate)",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Sigiriya Rock",
+    "Kandy",
+    "Ella hikes",
+    "Mirissa beach"
+   ],
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P25": {
+   "id": "P25",
+   "key": "rt_wild14",
+   "seller": "Responsible Travel (UK marketplace, local partner)",
+   "url": "https://www.responsibletravel.com/holiday/6808/wildlife-holiday-in-sri-lanka-private-departure",
+   "name": "Wildlife holiday in Sri Lanka, private departure",
+   "nights": 14,
+   "route": [
+    [
+     "Minneriya/Kaudulla",
+     null
+    ],
+    [
+     "Kitulgala",
+     null
+    ],
+    [
+     "Nuwara Eliya + Horton Plains",
+     null
+    ],
+    [
+     "Udawalawe",
+     null
+    ],
+    [
+     "Yala/Tissamaharama",
+     null
+    ],
+    [
+     "Bundala",
+     null
+    ]
+   ],
+   "months": "South and hills best Nov-Apr; north and east dry Apr-Sep; whales Nov-Apr",
+   "whoFor": "Wildlife, families, couples",
+   "included": {
+    "hotel": "Family-run guesthouses/hotels/villas; upgrades optional",
+    "meals": "B&B or half board (half board 11 nights)",
+    "tickets": "Park entrance fees included",
+    "driver": "Dedicated licensed chauffeur-guide + wildlife guides",
+    "private": true,
+    "other": "Page says 14 days and 15 days; nights uncertain"
+   },
+   "price": {
+    "asShown": "From GBP 2,745 (currency symbol garbled; basis not stated); excl flights",
+    "currency": "GBP (inferred)",
+    "basis": "not stated",
+    "season": "not stated"
+   },
+   "usd_pppn": {
+    "value": 248,
+    "method": "GBP 2745 / 0.79 / 14 nights; assumes per person and 14 nights (both unconfirmed)",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "elephant safaris",
+    "birdwatching",
+    "whale watching Nov-Apr",
+    "Horton Plains"
+   ],
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P26": {
+   "id": "P26",
+   "key": "rt_family16",
+   "seller": "Responsible Travel (UK marketplace, local partner)",
+   "url": "https://www.responsibletravel.com/holiday/17370/family-adventure-holiday-in-sri-lanka",
+   "name": "Family adventure holiday in Sri Lanka",
+   "nights": 15,
+   "route": [
+    [
+     "Ella",
+     null
+    ],
+    [
+     "Uda Walawe",
+     null
+    ],
+    [
+     "Wilpattu",
+     null
+    ],
+    [
+     "Knuckles (Eagles Crest)",
+     null
+    ],
+    [
+     "Uva (Amba Estate)",
+     null
+    ]
+   ],
+   "months": "Tailor-made all year",
+   "whoFor": "Families, local life",
+   "included": {
+    "hotel": "Locally owned hotels, homestay, farm-stay",
+    "meals": "Specified meals and snacks",
+    "tickets": "Not stated",
+    "driver": "Local guides and drivers; tips included",
+    "private": "Tailor-made; not stated",
+    "other": "Pekoe Trail part"
+   },
+   "price": {
+    "asShown": "About GBP 3,600-3,800 pp, 2 adults sharing; excl flights (symbol garbled)",
+    "currency": "GBP (inferred)",
+    "basis": "per person",
+    "season": "not stated"
+   },
+   "usd_pppn": {
+    "value": 312,
+    "method": "mid GBP 3700 / 0.79 / 15 nights (16 days assumed = 15 nights; rate approximate)",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Wilpattu safari",
+    "Uda Walawe Transit Home",
+    "Pekoe Trail walk",
+    "homestay"
+   ],
+   "tier": "upper-mid",
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": false
+  },
+  "P27": {
+   "id": "P27",
+   "key": "rt_lux12",
+   "seller": "Responsible Travel (UK marketplace)",
+   "url": "https://www.responsibletravel.com/holiday/22994/luxury-sri-lanka-12-day-tour",
+   "name": "Luxury Sri Lanka 12 day tour",
+   "nights": null,
+   "route": [
+    [
+     "Sigiriya/Polonnaruwa/Anuradhapura",
+     null
+    ],
+    [
+     "Kandy",
+     null
+    ],
+    [
+     "Yala/Udawalawe",
+     null
+    ],
+    [
+     "Weligama",
+     null
+    ]
+   ],
+   "months": "Low season May; high season to March",
+   "whoFor": "Couples, luxury",
+   "included": {
+    "hotel": "Luxury (Ulagalla, Wallawwa, Tea Trails/Wild Coast)",
+    "meals": "Not stated",
+    "tickets": "Not clear",
+    "driver": "Not clear",
+    "private": "Not stated",
+    "other": ""
+   },
+   "price": {
+    "asShown": "From GBP 4,110; GBP 5,510 pp low season; GBP 6,899 pp high season (dates garbled)",
+    "currency": "GBP",
+    "basis": "per person 2 adults",
+    "season": "low/high"
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Yala",
+    "Udawalawe",
+    "Peradeniya botany"
+   ],
+   "tier": "luxury (above like-for-like)",
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": false
+  },
+  "P28": {
+   "id": "P28",
+   "key": "uncharted7",
+   "seller": "Viator listing seen on AAA TripCanvas (operator not named)",
+   "url": "https://www.aaa.com/tripcanvas/thing-to-do/uncharted-ceylon-private-7-days-tour-104893P83",
+   "name": "Uncharted Ceylon - Private 7 Days Tour",
+   "nights": null,
+   "route": [],
+   "months": "Not stated",
+   "whoFor": "Couples/groups",
+   "included": {
+    "hotel": "3-4 star, optional",
+    "meals": "Breakfast (with accommodation option)",
+    "tickets": "Entrance fees NOT included",
+    "driver": "Private A/C vehicle, English-speaking chauffeur-guide, driver accommodation",
+    "private": true,
+    "other": "Fuel, taxes"
+   },
+   "price": {
+    "asShown": "With accommodation: $1,568 (1 traveller), $1,680 (2 travellers); car only $784; van $974.40 (basis unclear)",
+    "currency": "USD (not stated)",
+    "basis": "unclear",
+    "season": "not stated"
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "UNESCO sites",
+    "hill trails",
+    "tea country",
+    "Colombo"
+   ],
+   "note": "Route not shown on page; marketplace.",
+   "seen": "2026-12-06",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P29": {
+   "id": "P29",
+   "key": "rd_north",
+   "seller": "Red Dot Tours",
+   "url": "https://www.reddottours.com/itinerary/sri-lanka/sri-lankas-northern-heritage",
+   "name": "Sri Lanka's Northern Heritage",
+   "nights": 15,
+   "route": [
+    [
+     "Kalpitiya",
+     1
+    ],
+    [
+     "Wilpattu",
+     2
+    ],
+    [
+     "Anuradhapura",
+     2
+    ],
+    [
+     "Mannar",
+     2
+    ],
+    [
+     "Jaffna",
+     3
+    ],
+    [
+     "Trincomalee",
+     2
+    ],
+    [
+     "Habarana",
+     2
+    ],
+    [
+     "Negombo",
+     1
+    ]
+   ],
+   "months": "Not stated on page",
+   "whoFor": "Not stated (culture + wildlife, lesser-known north)",
+   "included": {
+    "hotel": "see seller page",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "From $4,660 pp, sample itinerary (as seen)",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": {
+    "value": 311,
+    "method": "4660 / 15 nights",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "dolphin/whale watching Kalpitiya",
+    "Wilpattu jeep safaris",
+    "Mihintale",
+    "Anuradhapura tuk-tuk tour",
+    "Aukana Buddha",
+    "Mannar baobabs, wild donkeys, flamingos",
+    "Giant's Tank birding",
+    "Jaffna fort/Casuarina Beach/Keerimalai springs",
+    "Delft and Nagadeepa islands",
+    "Nilaveli + Pigeon Island snorkel",
+    "Pidurangala",
+    "Sigiriya"
+   ],
+   "seen": "2026-12-05",
+   "reused_from": "research/gaps/new-trips.json",
+   "note": null,
+   "tier": "upper (above like-for-like)",
+   "blocked_or_unverified": null,
+   "like_for_like": false
+  },
+  "P30": {
+   "id": "P30",
+   "key": "kuoni_indepth",
+   "seller": "Kuoni",
+   "url": "https://kuoni.co.uk/destinations/indian-ocean/sri-lanka/tours/sri-lanka-north-to-south-suggested-itinerary",
+   "name": "Sri Lanka In Depth",
+   "nights": 16,
+   "route": [
+    [
+     "Colombo",
+     1
+    ],
+    [
+     "Anuradhapura",
+     2
+    ],
+    [
+     "Jaffna",
+     2
+    ],
+    [
+     "Passikudah",
+     2
+    ],
+    [
+     "Habarana",
+     2
+    ],
+    [
+     "Kandy",
+     1
+    ],
+    [
+     "Ella",
+     2
+    ],
+    [
+     "Yala",
+     2
+    ],
+    [
+     "Galle",
+     2
+    ]
+   ],
+   "months": "Page: Minneriya elephants Apr-Oct; whales Nov-Apr",
+   "whoFor": "Couples/general (not stated)",
+   "included": {
+    "hotel": "see seller page",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "GBP 5,295 (3 May 2027) to 6,225 (1 Jan 2027) pp, flights incl? not stated (as seen)",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "Mostly not stated"
+   },
+   "activities": [
+    "Anuradhapura ruins",
+    "Jaffna fort, market, temples",
+    "Passikudah beach + optional watersports",
+    "Minneriya jeep safari",
+    "Sigiriya",
+    "Dambulla",
+    "Ella train",
+    "Yala jeep",
+    "Galle"
+   ],
+   "seen": "2026-12-05",
+   "reused_from": "research/gaps/new-trips.json",
+   "note": "Price may include flights; not stated",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P31": {
+   "id": "P31",
+   "key": "kuoni_family",
+   "seller": "Kuoni",
+   "url": "https://kuoni.co.uk/destinations/indian-ocean/sri-lanka/tours/east-coast-explorer-suggested-itinerary",
+   "name": "Island Explorers: Sri Lanka Family Adventure (page returned at the East Coast Explorer URL; title does not match slug, check)",
+   "nights": 13,
+   "route": [
+    [
+     "Negombo",
+     1
+    ],
+    [
+     "Sigiriya",
+     4
+    ],
+    [
+     "Kandy",
+     1
+    ],
+    [
+     "Hatton",
+     2
+    ],
+    [
+     "Udawalawe",
+     2
+    ],
+    [
+     "Hambantota",
+     3
+    ]
+   ],
+   "months": "Minneriya Apr-Oct only; price tiers: low 28 May, mid 12 Feb, high 29 Jul 2027",
+   "whoFor": "Family, 2 adults + 2 kids under 11",
+   "included": {
+    "hotel": "see seller page",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "GBP 2,995 (28 May 2027) to 3,750 (29 Jul 2027) pp, family of 4, flights incl (as seen). Page also says 11 nights in one place.",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Sigiriya climb",
+    "Kandy half-day",
+    "tea factory",
+    "Udawalawe 3h jeep + Elephant Transit Home",
+    "beach club, kids club, water park, golf"
+   ],
+   "seen": "2026-12-05",
+   "reused_from": "research/gaps/new-trips.json",
+   "note": "Price includes flights (family of 4); land price not separable",
+   "blocked_or_unverified": null,
+   "like_for_like": false
+  },
+  "P32": {
+   "id": "P32",
+   "key": "kuoni_teens",
+   "seller": "Kuoni",
+   "url": "https://www.kuoni.co.uk/destinations/indian-ocean/sri-lanka/tours/sri-lanka-safari-adventure-and-beach-with-teens/",
+   "name": "Sri Lanka: Safari, Adventure and Beach with Teens",
+   "nights": 10,
+   "route": [
+    [
+     "Colombo",
+     2
+    ],
+    [
+     "Cultural Triangle (Uga Ulagalla)",
+     3
+    ],
+    [
+     "Passikudah",
+     4
+    ],
+    [
+     "Negombo",
+     1
+    ]
+   ],
+   "months": "Page recommends it for a summer holiday (east coast weather); Minneriya Apr-Oct",
+   "whoFor": "Families with teenagers (12+)",
+   "included": {
+    "hotel": "see seller page",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "GBP 2,895 (27 May 2027) / 3,225 (18 Jan) / 3,575 (12 Jul), pp, family of 4, flights incl (as seen)",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "~40 min to Anuradhapura, ~45 min to Sigiriya from hotel; Passikudah not stated"
+   },
+   "activities": [
+    "Colombo foodie visit, Gangaramaya, Lotus Tower",
+    "Wilpattu 3h jeep safari",
+    "one on-site activity (archery/kayak/cycling/horse)",
+    "Sigiriya + Polonnaruwa optional",
+    "Minneriya jeep en route to coast",
+    "beach time",
+    "crab curry cooking class (optional)",
+    "short flight east coast to Negombo"
+   ],
+   "seen": "2026-12-05",
+   "reused_from": "research/gaps/new-trips.json",
+   "note": "Price includes flights (family of 4); land price not separable",
+   "blocked_or_unverified": null,
+   "like_for_like": false
+  },
+  "P33": {
+   "id": "P33",
+   "key": "sd_summer",
+   "seller": "Scott Dunn",
+   "url": "https://www.scottdunn.com/sri-lanka/tours/summer-in-sri-lanka",
+   "name": "Summer in Sri Lanka",
+   "nights": 11,
+   "route": [
+    [
+     "Sigiriya",
+     3
+    ],
+    [
+     "Kalkudah",
+     3
+    ],
+    [
+     "Gal Oya",
+     2
+    ],
+    [
+     "Hill Country (Thotalagala)",
+     3
+    ]
+   ],
+   "months": "Departures Jun, Jul, Aug 2027; page: north-east coast driest May-Aug",
+   "whoFor": "UK summer-holiday travellers, boutique stays",
+   "included": {
+    "hotel": "see seller page",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "From GBP 6,300 pp, 2 sharing, excl flights (as seen)",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": {
+    "value": 725,
+    "method": "GBP 6300 / 0.79 / 11 nights (rate approximate)",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Sigiriya Rock",
+    "village + farm by tuk-tuk and canoe",
+    "kayaking",
+    "Polonnaruwa en route",
+    "beach/swim at Kalkudah",
+    "Vedda walk, jungle walk, Gal Oya boat safari",
+    "Pekoe Trail walk",
+    "lunch with tea plucker family"
+   ],
+   "seen": "2026-12-05",
+   "reused_from": "research/gaps/new-trips.json",
+   "note": null,
+   "tier": "luxury (above like-for-like)",
+   "blocked_or_unverified": null,
+   "like_for_like": false
+  },
+  "P34": {
+   "id": "P34",
+   "key": "sd_wild",
+   "seller": "Scott Dunn",
+   "url": "https://www.scottdunn.com/sg/sri-lanka/tours/sri-lanka-safari",
+   "name": "Wild Encounters: Sri Lanka",
+   "nights": 13,
+   "route": [
+    [
+     "Wilpattu",
+     2
+    ],
+    [
+     "East coast Pasikuda",
+     3
+    ],
+    [
+     "Gal Oya",
+     2
+    ],
+    [
+     "Kumana",
+     2
+    ],
+    [
+     "Yala",
+     2
+    ],
+    [
+     "Galle",
+     2
+    ]
+   ],
+   "months": "Page: SW dry Dec-Mar; Yala rain May-Aug; inter-monsoon rain Oct-Nov; whales Nov-Apr",
+   "whoFor": "Wildlife enthusiasts, birders",
+   "included": {
+    "hotel": "see seller page",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "From SGD 7,100 (May-Jun 2027) to 14,700 (Dec-Mar, Jul-Aug) pp (as seen)",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "Gal Oya jetty 1h from lodge; others not stated"
+   },
+   "activities": [
+    "Wilpattu leopard drives",
+    "Polonnaruwa",
+    "beach + snorkel optional",
+    "Gal Oya jungle walk and boat safari",
+    "Kumana birding",
+    "Yala",
+    "Galle Fort"
+   ],
+   "seen": "2026-12-05",
+   "reused_from": "research/gaps/new-trips.json",
+   "note": null,
+   "tier": "luxury (above like-for-like)",
+   "blocked_or_unverified": null,
+   "like_for_like": false
+  },
+  "P35": {
+   "id": "P35",
+   "key": "sd_little",
+   "seller": "Scott Dunn",
+   "url": "https://www.scottdunn.com/us/sri-lanka/tours/sri-lanka-with-kids",
+   "name": "Little Adventurers: Sri Lanka (re-opened for pace and months)",
+   "nights": 10,
+   "route": [
+    [
+     "Horathapola",
+     2
+    ],
+    [
+     "Yala",
+     2
+    ],
+    [
+     "Tangalle",
+     4
+    ],
+    [
+     "Galle",
+     2
+    ]
+   ],
+   "months": "Best Dec-Apr; Jun-Sep driest; Oct-Dec heavy downpours (page)",
+   "whoFor": "Families, young kids and teens",
+   "included": {
+    "hotel": "see seller page",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "From $5,500 (May, Jun, Oct 2027); $6,700 (Apr, Sep, Nov); $7,800 (Dec-Mar, Jul-Aug) pp 2 sharing excl flights (as seen)",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": {
+    "value": 670,
+    "method": "mid-season USD 6700 / 10 nights; range 550-780",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "'Minimal travel time', no hours"
+   },
+   "activities": [
+    "village walk, cooking",
+    "Yala drives",
+    "Rekawa turtles optional",
+    "Galle Fort tour with local host"
+   ],
+   "seen": "2026-12-05",
+   "reused_from": "research/gaps/new-trips.json",
+   "note": "Nights sum to 10 though Tangalle 4 and Galle 2 overlap on days 8-9 on the page.",
+   "tier": "luxury (above like-for-like)",
+   "blocked_or_unverified": null,
+   "like_for_like": false
+  },
+  "P36": {
+   "id": "P36",
+   "key": "cl_summer",
+   "seller": "Cazenove+Loyd",
+   "url": "https://cazloyd.com/itinerary/a-sri-lankan-summer-for-all-ages/",
+   "name": "A Sri Lankan Summer for All Ages",
+   "nights": null,
+   "route": [
+    [
+     "Wilpattu",
+     null
+    ],
+    [
+     "Sigiriya",
+     null
+    ],
+    [
+     "Kalkudah",
+     null
+    ],
+    [
+     "Gal Oya",
+     null
+    ],
+    [
+     "Hill Country (Thotalagala)",
+     null
+    ],
+    [
+     "Koggala",
+     null
+    ]
+   ],
+   "months": "Not stated on page (search snippet said Jun-Sep, unverified)",
+   "whoFor": "Families",
+   "included": {
+    "hotel": "see seller page",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "14 days from GBP 6,485 pp excl flights (as seen)",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "Not stated; east coast is 3-4h from Sigiriya/Dambulla, 6-7h from Colombo (their east coast page)"
+   },
+   "activities": [
+    "Wilpattu 4x4",
+    "village cycling, fortress climb",
+    "paddleboarding Kalkudah",
+    "Gal Oya boat safari, swimming elephants, Vedda walk",
+    "tea trails, Haputale-Ella train",
+    "puppet show, cricket with locals"
+   ],
+   "seen": "2026-12-05",
+   "reused_from": "research/gaps/new-trips.json",
+   "note": null,
+   "tier": "luxury (above like-for-like)",
+   "blocked_or_unverified": null,
+   "like_for_like": false
+  },
+  "P37": {
+   "id": "P37",
+   "key": "etg_summer",
+   "seller": "Experience Travel Group",
+   "url": "https://www.experiencetravelgroup.com/itinerary/sri-lanka-summer-family-adventure",
+   "name": "Sri Lanka Summer Family Adventure",
+   "nights": 17,
+   "route": [
+    [
+     "Colombo",
+     2
+    ],
+    [
+     "Wilpattu",
+     2
+    ],
+    [
+     "Cultural Triangle",
+     3
+    ],
+    [
+     "Kalkudah Bay",
+     3
+    ],
+    [
+     "Gal Oya",
+     2
+    ],
+    [
+     "AMBA tea estate near Ella",
+     2
+    ],
+    [
+     "Kandy hills",
+     2
+    ]
+   ],
+   "months": "April to September",
+   "whoFor": "Families with teens",
+   "included": {
+    "hotel": "see seller page",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "Not shown for this trip; general: 2 weeks about GBP 5,000-10,000 pp",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Wilpattu safari",
+    "cycling, Pidurangala sunset, Polonnaruwa",
+    "saltwater pool, beach, fishermen",
+    "Gal Oya boat safari",
+    "Pekoe Trail walk to Nine Arches, waterfalls",
+    "Ella-Kandy train",
+    "Kandy tuk-tuk tour"
+   ],
+   "seen": "2026-12-05",
+   "reused_from": "research/gaps/new-trips.json",
+   "note": "Nights marked 'not stated' on page for some stops; I inferred from day ranges (2,2,3,3,2,2,2 = 16 plus 1 = 17 days 2-17).",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P38": {
+   "id": "P38",
+   "key": "etg_slow",
+   "seller": "Experience Travel Group",
+   "url": "https://www.experiencetravelgroup.com/sri_lanka/itinerary/slow-paced",
+   "name": "Relaxed Sri Lanka Holiday (slow-paced)",
+   "nights": 15,
+   "route": [
+    [
+     "Gampaha",
+     2
+    ],
+    [
+     "Cultural Triangle",
+     3
+    ],
+    [
+     "Kandy hills",
+     3
+    ],
+    [
+     "Galle coast",
+     5
+    ]
+   ],
+   "months": "Dec-Sep; east coast May-Sep; Dec-Mar best SW + Cultural Triangle",
+   "whoFor": "Couples, slow pace",
+   "included": {
+    "hotel": "see seller page",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "None for this trip; FAQ: typical 2 weeks about GBP 6,800 pp",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Dambadeniya fortress",
+    "cycling Giritale Tank",
+    "Polonnaruwa",
+    "Sigiriya early climb",
+    "tea factory, cooking class",
+    "Galle Fort walk, Kapu Ela bird cruise"
+   ],
+   "seen": "2026-12-05",
+   "reused_from": "research/gaps/new-trips.json",
+   "note": "Price: FAQ only (two weeks about GBP 6,800 pp), not for this trip",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P39": {
+   "id": "P39",
+   "key": "fw_north",
+   "seller": "Far & Wild",
+   "url": "https://farandwild.travel/indian-subcontinent/sri-lanka/north-sri-lanka-explorer",
+   "name": "North Sri Lanka Explorer: Ruins, Reefs and Islands",
+   "nights": 11,
+   "route": [
+    [
+     "Chilaw",
+     1
+    ],
+    [
+     "Kalpitiya",
+     2
+    ],
+    [
+     "Jaffna",
+     3
+    ],
+    [
+     "Trincomalee",
+     2
+    ],
+    [
+     "Habarana",
+     2
+    ],
+    [
+     "Negombo",
+     1
+    ]
+   ],
+   "months": "Not stated",
+   "whoFor": "Return visitors",
+   "included": {
+    "hotel": "see seller page",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "From GBP 2,415 pp excl flights (as seen)",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": {
+    "value": 278,
+    "method": "GBP 2415 / 0.79 / 11 nights (rate approximate)",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Chilaw 45 min from Colombo; Kalpitiya 1.5h; Kalpitiya-Jaffna 5h; Jaffna-Trinco ~4h; Trinco-Habarana 1.5h; Habarana-Negombo <5h with stop"
+   },
+   "activities": [
+    "dolphin/whale boats, snorkel, kitesurf",
+    "Wilpattu day trip",
+    "Delft ferry (wild horses, fort), Nagadeepa",
+    "Jaffna fort, churches, Hindu temples",
+    "Trinco hot springs, Koneswaram, Pigeon Island optional",
+    "Reswehara and Avukana Buddhas",
+    "Ritigala (go early)"
+   ],
+   "seen": "2026-12-05",
+   "reused_from": "research/gaps/new-trips.json",
+   "note": null,
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P40": {
+   "id": "P40",
+   "key": "slt_north",
+   "seller": "Sri Lanka Tailor-Made",
+   "url": "https://www.srilankatailormade.com/itinerary/the-north-of-sri-lanka/",
+   "name": "The North of Sri Lanka (6 nights / 7 days)",
+   "nights": 6,
+   "route": [
+    [
+     "Colombo",
+     1
+    ],
+    [
+     "Jaffna",
+     4
+    ],
+    [
+     "Dambulla",
+     1
+    ]
+   ],
+   "months": "Not stated",
+   "whoFor": "Not stated (authentic cultural)",
+   "included": {
+    "hotel": "see seller page",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "Enquiry only",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "Airport-Colombo 55 min; Colombo-Jaffna train ~7h; Delft ferry 45 min; Jaffna-Point Pedro ~1h; Jaffna-Dambulla 4h30; Dambulla-airport 4h"
+   },
+   "activities": [
+    "Pettah and street food",
+    "Yal Devi train option",
+    "Jaffna fort, Nallur Kovil, library",
+    "Delft + Nainativu",
+    "Point Pedro, Manalkadu dunes, Casuarina Beach",
+    "Loris night trail"
+   ],
+   "seen": "2026-12-05",
+   "reused_from": "research/gaps/new-trips.json",
+   "note": null,
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P41": {
+   "id": "P41",
+   "key": "kk_cultural",
+   "seller": "KimKim",
+   "url": "https://www.kimkim.com/c/cultural-journey-through-sri-lanka-kalpitiya-to-colombo-15-days",
+   "name": "Cultural Journey through Sri Lanka: Kalpitiya to Colombo",
+   "nights": 14,
+   "route": [
+    [
+     "Kalpitiya",
+     2
+    ],
+    [
+     "Anuradhapura",
+     1
+    ],
+    [
+     "Jaffna",
+     2
+    ],
+    [
+     "Giritale",
+     3
+    ],
+    [
+     "Kandy",
+     2
+    ],
+    [
+     "Tissamaharama",
+     1
+    ],
+    [
+     "Ahangama",
+     2
+    ],
+    [
+     "Colombo",
+     1
+    ]
+   ],
+   "months": "Not stated",
+   "whoFor": "Not stated",
+   "included": {
+    "hotel": "see seller page",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "Not shown",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Wilpattu",
+    "Mihintale",
+    "Jaffna fort, temples, Nainativu optional",
+    "Polonnaruwa, village cycling, Pidurangala, Minneriya",
+    "Kandy show",
+    "Yala jeep",
+    "Galle fort"
+   ],
+   "seen": "2026-12-05",
+   "reused_from": "research/gaps/new-trips.json",
+   "note": null,
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P42": {
+   "id": "P42",
+   "key": "ig_east",
+   "seller": "Insight Guides (Rough Guides trips)",
+   "url": "https://www.insightguides.com/destinations/asia-pacific/sri-lanka/trips/culture-wildlife-east-coast/",
+   "name": "Sri Lanka East Coast Culture and Wildlife Tour",
+   "nights": 12,
+   "route": [
+    [
+     "Colombo",
+     1
+    ],
+    [
+     "Wilpattu",
+     2
+    ],
+    [
+     "Anuradhapura",
+     1
+    ],
+    [
+     "Trincomalee",
+     2
+    ],
+    [
+     "Nilaveli",
+     1
+    ],
+    [
+     "Sigiriya",
+     2
+    ],
+    [
+     "Habarana",
+     1
+    ],
+    [
+     "Kandy",
+     2
+    ]
+   ],
+   "months": "Not stated",
+   "whoFor": "Curious, tailor-made",
+   "included": {
+    "hotel": "see seller page",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "From USD 2,334 per adult (as seen)",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": {
+    "value": 194,
+    "method": "USD 2334 / 12 nights",
+    "label": "estimate"
+   },
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Wilpattu private safari",
+    "cycling Anuradhapura",
+    "Mihintale",
+    "Koneswaram Temple",
+    "catamaran whale and dolphin cruise",
+    "Nilaveli beach, yoga, optional snorkel",
+    "Lion Rock + Pidurangala sunset",
+    "Dambulla",
+    "village workshops, Ayurveda demo",
+    "Temple of the Tooth"
+   ],
+   "seen": "2026-12-05",
+   "reused_from": "research/gaps/new-trips.json",
+   "note": null,
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P43": {
+   "id": "P43",
+   "key": "insp_family",
+   "seller": "Inspiring Travel",
+   "url": "https://www.inspiringtravel.co.uk/tours/asia/family-friendly-sri-lanka-tour",
+   "name": "Family Friendly Sri Lanka Tour",
+   "nights": 14,
+   "route": [
+    [
+     "Colombo",
+     null
+    ],
+    [
+     "Kitulgala",
+     null
+    ],
+    [
+     "Hatton",
+     null
+    ],
+    [
+     "Kandy",
+     null
+    ],
+    [
+     "Dambulla",
+     null
+    ],
+    [
+     "Wilpattu (2 days)",
+     null
+    ],
+    [
+     "Trincomalee (several days)",
+     null
+    ],
+    [
+     "Negombo",
+     null
+    ]
+   ],
+   "months": "August recommended (Kandy Perahera)",
+   "whoFor": "Families",
+   "included": {
+    "hotel": "see seller page",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "From GBP 5,405 pp incl flights (as seen); page says 14 nights and 15 days",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Colombo tuk-tuk",
+    "white-water rafting",
+    "tea picking",
+    "Kandy village trek, Perahera from hotel balcony",
+    "Sigiriya climb",
+    "Minneriya safari",
+    "Wilpattu jeeps",
+    "Trinco beach, optional whales/snorkel"
+   ],
+   "seen": "2026-12-05",
+   "reused_from": "research/gaps/new-trips.json",
+   "note": "Price includes flights; land price not separable",
+   "blocked_or_unverified": null,
+   "like_for_like": false
+  },
+  "P44": {
+   "id": "P44",
+   "key": "kk_5d",
+   "seller": "KimKim",
+   "url": "https://kimkim.com/c/highlights-of-sri-lanka-sigiriya-kandy-bentota-5-days",
+   "name": "Highlights of Sri Lanka, 5 Days",
+   "nights": 4,
+   "route": [
+    [
+     "Sigiriya",
+     2
+    ],
+    [
+     "Kandy",
+     1
+    ],
+    [
+     "Bentota",
+     1
+    ]
+   ],
+   "months": "Not stated",
+   "whoFor": "First look",
+   "included": {
+    "hotel": "see seller page",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "Not shown",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Dambulla",
+    "Sigiriya",
+    "Minneriya",
+    "Kandy palace/Tooth",
+    "Bentota watersports",
+    "Galle fort"
+   ],
+   "seen": "2026-12-05",
+   "reused_from": "research/gaps/new-trips.json",
+   "note": "Page last updated May 2022.",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P45": {
+   "id": "P45",
+   "key": "dj_5d",
+   "seller": "Designer Journeys",
+   "url": "https://www.designerjourneys.com/trip-gallery/5-day-sri-lanka-tour-1792010511",
+   "name": "5 Day Sri Lanka Tour (Kandy, Nuwara Eliya, Ella, Colombo)",
+   "nights": 4,
+   "route": [
+    [
+     "Kandy",
+     1
+    ],
+    [
+     "Nuwara Eliya",
+     1
+    ],
+    [
+     "Ella",
+     1
+    ],
+    [
+     "Colombo",
+     1
+    ]
+   ],
+   "months": "Not stated",
+   "whoFor": "Not stated",
+   "included": {
+    "hotel": "see seller page",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "AU$2,228 per traveller sharing (as seen)",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "Not stated ('drive throughout the day' to Kandy)"
+   },
+   "activities": [
+    "Kandy dance show",
+    "Peradeniya gardens, Ramboda Falls, tea factory",
+    "train Nanu Oya-Ella",
+    "Little Adam's Peak"
+   ],
+   "seen": "2026-12-05",
+   "reused_from": "research/gaps/new-trips.json",
+   "note": "AU$ price; no rate given in brief, no USD figure computed",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P46": {
+   "id": "P46",
+   "key": "bb_7",
+   "seller": "Blue Bay Travel",
+   "url": "https://bluebaytravel.co.uk/holidays/sri-lanka/tour/7nts-sri-lanka-private-tour",
+   "name": "7nts Sri Lanka Private Tour",
+   "nights": 7,
+   "route": [
+    [
+     "Dambulla",
+     2
+    ],
+    [
+     "Kandy",
+     2
+    ],
+    [
+     "Colombo (listed)",
+     2
+    ]
+   ],
+   "months": "Not stated",
+   "whoFor": "Adventurous, scenic, city, couples",
+   "included": {
+    "hotel": "see seller page",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "Not shown",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Sigiriya",
+    "Dambulla temple, spice garden",
+    "Kandy city, Peradeniya",
+    "Nuwara Eliya + train",
+    "Yala",
+    "Galle old town"
+   ],
+   "seen": "2026-12-05",
+   "reused_from": "research/gaps/new-trips.json",
+   "note": "Page lists hotels for 6 nights only and day plan does not match; use only as pattern.",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P47": {
+   "id": "P47",
+   "key": "utc_wild",
+   "seller": "The Ultimate Travel Company",
+   "url": "https://www.theultimatetravelcompany.co.uk/indian-subcontinent/sri-lanka/itinerary/wildlife-sri-lanka",
+   "name": "Wildlife Sri Lanka",
+   "nights": 13,
+   "route": [
+    [
+     "Colombo",
+     1
+    ],
+    [
+     "Wilpattu",
+     2
+    ],
+    [
+     "Sigiriya",
+     3
+    ],
+    [
+     "Gal Oya",
+     3
+    ],
+    [
+     "Yala",
+     3
+    ],
+    [
+     "Galle",
+     2
+    ]
+   ],
+   "months": "Not given; whales Nov-Apr",
+   "whoFor": "Wildlife",
+   "included": {
+    "hotel": "see seller page",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "From GBP 8,895 pp, 2 sharing, flights incl (as seen)",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "Not stated"
+   },
+   "activities": [
+    "Wilpattu, Minneriya/Kaudulla/Hurulu by season",
+    "Wasgamuwa",
+    "Gal Oya boat safari + Vedda guides",
+    "Kumana",
+    "Udawalawe + Transit Home",
+    "Galle Fort"
+   ],
+   "seen": "2026-12-05",
+   "reused_from": "research/gaps/new-trips.json",
+   "note": "Price includes flights; land price not separable",
+   "blocked_or_unverified": null,
+   "like_for_like": false
+  },
+  "P48": {
+   "id": "P48",
+   "key": "rd_list",
+   "seller": "Red Dot Tours",
+   "url": "https://reddottours.com/sri-lanka-itineraries/sri-lanka-east-coast-for-families",
+   "name": "Itinerary list (12 itineraries, names + nights + prices only)",
+   "nights": null,
+   "route": [],
+   "months": "Not given",
+   "whoFor": "Includes 'Sri Lanka with Little Ones' 12n, 'Sri Lanka East Coast Tour' 12n, 'Honeymoon in the Summer' 13n, 'Ancient Cities and East' 9n",
+   "included": {
+    "hotel": "see seller page",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "Little Ones from $3,580; East Coast Tour from $4,780; Ancient Cities and East 9n from $3,980; Honeymoon in Summer 13n from $4,940 (as seen)",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "-"
+   },
+   "activities": [],
+   "seen": "2026-12-05",
+   "reused_from": "research/gaps/new-trips.json",
+   "note": "Listing page only; routes not shown.",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P49": {
+   "id": "P49",
+   "key": "kk_hm12",
+   "seller": "KimKim (marketplace of local agents)",
+   "url": "https://www.kimkim.com/c/honeymoon-in-paradise-east-coast-south-coast-and-wildlife-12-days-trip-plan",
+   "name": "Honeymoon in Paradise: East Coast, South Coast and Wildlife (12 days)",
+   "nights": 11,
+   "route": [
+    [
+     "Negombo",
+     1
+    ],
+    [
+     "Wilpattu",
+     1
+    ],
+    [
+     "Trincomalee",
+     2
+    ],
+    [
+     "Sigiriya",
+     1
+    ],
+    [
+     "Kandy",
+     1
+    ],
+    [
+     "Ella",
+     1
+    ],
+    [
+     "Yala",
+     1
+    ],
+    [
+     "Udawalawe",
+     1
+    ],
+    [
+     "Sinharaja",
+     1
+    ],
+    [
+     "Bentota",
+     1
+    ]
+   ],
+   "months": "Only Bentota Nov-Apr",
+   "whoFor": "Honeymoon + wildlife",
+   "included": {
+    "hotel": "not collected",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "not collected",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "not collected"
+   },
+   "activities": [],
+   "seen": "2026-12-05",
+   "reused_from": "research/things-to-do/market-benchmark.json",
+   "note": "Price not collected; mixes east and south coast",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P50": {
+   "id": "P50",
+   "key": "kk_fam7",
+   "seller": "KimKim",
+   "url": "https://www.kimkim.com/c/sri-lanka-for-families-cultural-triangle-south-coast-7-days",
+   "name": "Sri Lanka for Families: Cultural Triangle and South Coast (7 days)",
+   "nights": 6,
+   "route": [
+    [
+     "Colombo",
+     1
+    ],
+    [
+     "Sigiriya",
+     2
+    ],
+    [
+     "Kandy",
+     1
+    ],
+    [
+     "Ella",
+     1
+    ],
+    [
+     "Unawatuna",
+     1
+    ]
+   ],
+   "months": "Not stated",
+   "whoFor": "Family",
+   "included": {
+    "hotel": "not collected",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "not collected",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "not collected"
+   },
+   "activities": [],
+   "seen": "2026-12-05",
+   "reused_from": "research/things-to-do/market-benchmark.json",
+   "note": "Price not collected",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P51": {
+   "id": "P51",
+   "key": "kk_fam14",
+   "seller": "KimKim",
+   "url": "https://www.kimkim.com/c/2-weeks-in-sri-lanka-family-friendly-itineraries",
+   "name": "Sri Lanka Family Vacation: Safaris, Temples and Beaches (14-day plans)",
+   "nights": 13,
+   "route": [
+    [
+     "Colombo",
+     1
+    ],
+    [
+     "Anuradhapura",
+     2
+    ],
+    [
+     "Kandy",
+     2
+    ],
+    [
+     "Hatton",
+     2
+    ],
+    [
+     "Yala",
+     2
+    ],
+    [
+     "Weligama",
+     4
+    ]
+   ],
+   "months": "Not stated",
+   "whoFor": "Family",
+   "included": {
+    "hotel": "not collected",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "not collected",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "not collected"
+   },
+   "activities": [],
+   "seen": "2026-12-05",
+   "reused_from": "research/things-to-do/market-benchmark.json",
+   "note": "Price not collected; one of three 14-day KimKim family plans",
+   "blocked_or_unverified": null,
+   "like_for_like": true
+  },
+  "P52": {
+   "id": "P52",
+   "key": "lakpura_ayur14",
+   "seller": "Lakpura (local DMC)",
+   "url": "https://www.lakpura.com/products/ayurvedha-wellness-and-anti-stress-tour-14-days",
+   "name": "Ayurvedha Wellness and Anti-Stress Tour 14 days",
+   "nights": 13,
+   "route": [
+    [
+     "Siddhalepa resort (south coast)",
+     null
+    ]
+   ],
+   "months": "not collected",
+   "whoFor": "Ayurveda",
+   "included": {
+    "hotel": "not collected",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "No price in snippet",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "not collected"
+   },
+   "activities": [],
+   "seen": "2026-12-06",
+   "note": "Snippet: private tour for own party, English-speaking chauffeur-guide, fuel/tolls included, stay at Siddhalepa Ayurveda Health Resort on south coast; hotel, meals and chauffeur's stay excluded.",
+   "blocked_or_unverified": "lakpura.com returned 403 on fetch",
+   "like_for_like": true,
+   "seenOnlyInSearch": true
+  },
+  "P53": {
+   "id": "P53",
+   "key": "mango_ayur14",
+   "seller": "Mango Vacations via LocalAdventures",
+   "url": "https://localadventures.mx/tours/colombo-sri-lanka-classis-ayurveda-y-wellness-tour-vajxt8b",
+   "name": "Zenith AyurSerenity (Ayurveda and wellness, 14 days)",
+   "nights": 13,
+   "route": [],
+   "months": "not collected",
+   "whoFor": "Ayurveda",
+   "included": {
+    "hotel": "not collected",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "USD 1,900 (per snippet)",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "not collected"
+   },
+   "activities": [],
+   "seen": "2026-12-06",
+   "note": "Snippet says the price includes flights and an optional Bentota ayurveda course; the page I opened with this URL showed a different (group) tour, so treat as unverified.",
+   "blocked_or_unverified": "Opened page did not match the snippet",
+   "like_for_like": false,
+   "seenOnlyInSearch": true
+  },
+  "P54": {
+   "id": "P54",
+   "key": "tr_ayur15",
+   "seller": "TourRadar listing",
+   "url": "https://www.tourradar.com/t/320462",
+   "name": "Ayurveda Wellness Tour (15 days, group)",
+   "nights": 14,
+   "route": [],
+   "months": "not collected",
+   "whoFor": "Ayurveda",
+   "included": {
+    "hotel": "not collected",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "US$4,500 pp (per snippet)",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "not collected"
+   },
+   "activities": [],
+   "seen": "2026-12-06",
+   "note": "Group tour of 2-20, not private.",
+   "blocked_or_unverified": "Seen in a search snippet only; page not opened",
+   "like_for_like": false,
+   "seenOnlyInSearch": true
+  },
+  "P55": {
+   "id": "P55",
+   "key": "pelago_kandy",
+   "seller": "Pelago listing",
+   "url": "https://www.pelago.com/en/activity/pbkuhvb24-august-kandy-festive-tour-colombo",
+   "name": "Kandy festive tour (August Perahera), Colombo",
+   "nights": null,
+   "route": [
+    [
+     "Kandy",
+     null
+    ]
+   ],
+   "months": "not collected",
+   "whoFor": "Perahera",
+   "included": {
+    "hotel": "not collected",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "From USD 950.76 private car with chauffeur (snippet)",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "not collected"
+   },
+   "activities": [],
+   "seen": "2026-12-06",
+   "note": "Says Perahera seats reserved for your dates.",
+   "blocked_or_unverified": "Seen in a search snippet only; page not opened",
+   "like_for_like": true,
+   "seenOnlyInSearch": true
+  },
+  "P56": {
+   "id": "P56",
+   "key": "cexp6",
+   "seller": "Ceylon Expeditions (local DMC)",
+   "url": "https://www.ceylonexpeditions.com/luxury-family-holiday-packages-sri-lanka-6-nights",
+   "name": "Luxury Family Holiday Sri Lanka, 6 nights",
+   "nights": 6,
+   "route": [],
+   "months": "not collected",
+   "whoFor": "Perahera/family",
+   "included": {
+    "hotel": "not collected",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "From USD 868 pp for 2 travellers, USD 618 pp for 6 (offer expired Oct 2023, per snippet)",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "not collected"
+   },
+   "activities": [],
+   "seen": "2026-12-06",
+   "note": "Notes August hotel supplement in Kandy for the Perahera. Price is stale.",
+   "blocked_or_unverified": "Offer date 2023; stale",
+   "like_for_like": true,
+   "seenOnlyInSearch": true
+  },
+  "P57": {
+   "id": "P57",
+   "key": "wetu14",
+   "seller": "Unnamed operator on wetu.com",
+   "url": "https://wetu.com/Itinerary/Overview/4c9d8861-9da0-4fd9-9e11-61f52552f028",
+   "name": "14-day classic private itinerary (Wetu price sheet, 2024)",
+   "nights": 13,
+   "route": [],
+   "months": "not collected",
+   "whoFor": "Couple",
+   "included": {
+    "hotel": "not collected",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "USD 1,600 pp standard hotels / 2,500 deluxe / 4,300 super luxury, double occupancy (2024 sheet, per snippet)",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "not collected"
+   },
+   "activities": [],
+   "seen": "2026-12-06",
+   "note": "Route does not include Trincomalee. Dated 2024.",
+   "blocked_or_unverified": "Dated 2024; snippet only",
+   "like_for_like": true,
+   "seenOnlyInSearch": true
+  },
+  "P58": {
+   "id": "P58",
+   "key": "viator_9n",
+   "seller": "Viator listing seen on AAA TripCanvas",
+   "url": "https://www.aaa.com/tripcanvas/thing-to-do/sri-lanka-private-tour-package-9-night-10-day-with-drivervehicleaccommodations-91905P23",
+   "name": "Sri Lanka private tour package 9 night 10 day with driver+vehicle+accommodations",
+   "nights": 9,
+   "route": [],
+   "months": "not collected",
+   "whoFor": "General",
+   "included": {
+    "hotel": "not collected",
+    "meals": "not collected",
+    "tickets": "not collected",
+    "driver": "not collected",
+    "private": "not collected"
+   },
+   "price": {
+    "asShown": "Starting $666 (budget/4-star/5-star options listed $500-700; per person or per booking not stated)",
+    "currency": null,
+    "basis": null,
+    "season": null
+   },
+   "usd_pppn": null,
+   "drive": {
+    "stated": "not collected"
+   },
+   "activities": [],
+   "seen": "2026-12-06",
+   "note": "Opened: breakfast and dinner, English-speaking guide, entrance fees and jeep fees NOT included. Route not shown. Price basis unclear so not used for per-night figures.",
+   "blocked_or_unverified": "Seen in a search snippet only; page not opened",
+   "like_for_like": true,
+   "seenOnlyInSearch": true
+  }
+ },
+ "scenarios": {
+  "S01": [
+   "P15",
+   "P46",
+   "P28",
+   "P18",
+   "P03"
+  ],
+  "S02": [
+   "P19",
+   "P20",
+   "P38",
+   "P07",
+   "P42"
+  ],
+  "S03": [
+   "P01",
+   "P02",
+   "P49",
+   "P06",
+   "P05"
+  ],
+  "S04": [
+   "P33",
+   "P48",
+   "P22",
+   "P42",
+   "P14"
+  ],
+  "S05": [
+   "P36",
+   "P37",
+   "P22",
+   "P31",
+   "P13"
+  ],
+  "S06": [
+   "P21",
+   "P35",
+   "P51",
+   "P13",
+   "P48"
+  ],
+  "S07": [
+   "P35",
+   "P24",
+   "P50",
+   "P51"
+  ],
+  "S08": [
+   "P32",
+   "P23",
+   "P43",
+   "P13"
+  ],
+  "S09": [
+   "P13",
+   "P22",
+   "P24",
+   "P37"
+  ],
+  "S10": [
+   "P11",
+   "P10",
+   "P16",
+   "P06",
+   "P12"
+  ],
+  "S11": [
+   "P10",
+   "P11",
+   "P12",
+   "P16"
+  ],
+  "S12": [
+   "P19",
+   "P20",
+   "P38",
+   "P07",
+   "P41"
+  ],
+  "S13": [
+   "P15",
+   "P28",
+   "P46",
+   "P14",
+   "P03"
+  ],
+  "S14": [
+   "P38",
+   "P20",
+   "P19",
+   "P08",
+   "P30"
+  ],
+  "S15": [
+   "P08",
+   "P38",
+   "P25",
+   "P26"
+  ],
+  "S16": [
+   "P15",
+   "P03",
+   "P45",
+   "P28",
+   "P17"
+  ],
+  "S17": [
+   "P42",
+   "P22",
+   "P33",
+   "P39",
+   "P14"
+  ],
+  "S18": [
+   "P03",
+   "P15",
+   "P25",
+   "P34",
+   "P28"
+  ],
+  "S19": [
+   "P45",
+   "P44",
+   "P17",
+   "P14"
+  ],
+  "S20": [
+   "P09",
+   "P30",
+   "P29",
+   "P41",
+   "P26"
+  ],
+  "S21": [
+   "P09",
+   "P26",
+   "P29",
+   "P38"
+  ],
+  "S22": [
+   "P52",
+   "P53",
+   "P54",
+   "P19"
+  ],
+  "S23": [
+   "P14",
+   "P55",
+   "P56",
+   "P17"
+  ],
+  "S24": [
+   "P15",
+   "P03",
+   "P28",
+   "P46",
+   "P17"
+  ],
+  "S25": [
+   "P42",
+   "P33",
+   "P22",
+   "P19",
+   "P39"
+  ],
+  "S26": [
+   "P50",
+   "P17",
+   "P24",
+   "P35",
+   "P15"
+  ],
+  "S27": [
+   "P04",
+   "P06",
+   "P05",
+   "P16"
+  ],
+  "S28": [
+   "P16",
+   "P06",
+   "P04",
+   "P05",
+   "P18"
+  ],
+  "S29": [
+   "P08",
+   "P38",
+   "P20",
+   "P18",
+   "P17"
+  ],
+  "S30": [
+   "P04",
+   "P05",
+   "P18",
+   "P06"
+  ]
+ },
+ "scenarioNotes": {
+  "S01": "Yala and wildlife in Jan are dry-season; few 7-night packages show a wildlife stop beyond one Yala drive.",
+  "S02": "Beach in Feb fits south coast; olanka14 and tui14 include Trincomalee (east coast is wet in Feb per earlier research), check months.",
+  "S03": "Honeymoon packages seen are luxury or price-on-request; mid-range honeymoon prices are only on BTR/Aitken general packages.",
+  "S04": "July beach means east coast (Trincomalee/Nilaveli/Pasikudah); south coast is rough in July. Honeymoon label only on rd_list (Honeymoon in Summer 13n, listing page).",
+  "S05": "Mostly UK sellers with children pricing; lanka_family10 lists 5-star hotels (as stated).",
+  "S06": "Dec-Jan: south coast beaches and Yala fit; packages with east coast stops fit less.",
+  "S07": "Toddler-friendly: only sd_little and rick_kids state a slow pace/private driver; price not collected for the KimKim ones.",
+  "S08": "Teen packages price flights in (Kuoni) or give adult price only (Rickshaw).",
+  "S09": "October is a shoulder month; benchmark says avoid south coast Oct and east Oct-Dec.",
+  "S10": "Group of 4: TTD Cars lists a per-group price; other prices are per person in a double room, group size effect not shown.",
+  "S11": "July surf = Arugam Bay; the opened pages list Dec-Apr departures only; ran_surf11 and ttd10 are mostly south coast stops (rough in July).",
+  "S12": "Solo: BTR single-room prices are higher (btr10 single $2,300 vs $1,600 double).",
+  "S13": "No page clearly sells a private 7-night wildlife-only trip in Aug; Minneriya gathering Jul-Oct is the usual hook.",
+  "S14": "Slow-pace trips found are UK sellers (etg_slow price from FAQ only) and BTR senior package (guide, hotels not stated).",
+  "S15": "Local-life packages are rare; rt_family16 is the closest (homestay, farm-stay), 15 nights not 12.",
+  "S16": "Hiking packages are 1-night-per-stop loops; few state the hiking itself (Little Adam's Peak, Ella Rock).",
+  "S17": "East-coast Aug: ig_east and fantasia_perahera have Trincomalee/Nilaveli; others are Pasikudah/Kalkudah (sd_summer) or north-east.",
+  "S18": "Leopard-focused packages found are wildlife specialists (UK); sanka6 offers private morning safari but hotels not included.",
+  "S19": "Only 4-6 night packages found; two are one-night-per-stop marketplace plans.",
+  "S20": "Few 3-week private packages with prices; btr21 is the only priced one fully opened.",
+  "S21": "No 28-night package found. These are the longest priced/seen: btr21 (20n), rt_family16 (15n), etg_slow (15n), rd_north (15n). Beach-and-calm 4-week is not sold as a package in what I found.",
+  "S22": "No priced private ayurveda trip with driver found. lakpura page was blocked (403); others are group tours or unverified snippets.",
+  "S23": "Perahera: fantasia_perahera is the only opened page with a reserved seat; the others are search snippets (one stale 2023 price).",
+  "S24": "Two friends, Nov: holi_classic6 prices by group size (2 pax $360, 4 pax $310).",
+  "S25": "June: east and north coast fits; Yala/Wilpattu wet-season issues noted in earlier research.",
+  "S26": "Local-life beach for a family in Feb is mostly south-coast loops from KimKim/Holidify.",
+  "S27": "Backpacker style: BTR/Aitken/TTD packages are driver-plus-hotel; budget guesthouse level is not stated on any page.",
+  "S28": "Beach-first then whales in Jan: south coast ends in most packages (Mirissa whales Dec-Apr).",
+  "S29": "4 older friends: holi_classic6 shows 4-pax price; BTR senior and etg_slow are 12-15 nights.",
+  "S30": "Sept: Yala closes in Sept per earlier research; ttd10/aitken10/btr10 include Yala or Udawalawe."
+ },
+ "blocked": [
+  {
+   "site": "lakpura.com",
+   "status": "403",
+   "what": "Ayurveda 14 days page"
+  },
+  {
+   "site": "onthegotours.com",
+   "status": "403",
+   "what": "Highlights Journey 7 days; prior research also 403"
+  },
+  {
+   "site": "audleytravel.com / ifonly.net / elephanttravels.com",
+   "status": "403/429 earlier",
+   "what": "from earlier research"
+  },
+  {
+   "site": "aaa.com tripcanvas 'Your Private 06 nights and 07 Days tour'",
+   "status": "page had no tour details",
+   "what": "skipped"
+  },
+  {
+   "site": "tourradar.com/t/234295",
+   "status": "404",
+   "what": "skipped"
+  },
+  {
+   "site": "localadventures.mx 3-week private page",
+   "status": "returned a different (12-day group) tour",
+   "what": "price USD 1,156 pp in a search snippet not used"
+  }
+ ]
+}

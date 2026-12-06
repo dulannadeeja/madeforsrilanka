@@ -18,7 +18,7 @@ export async function SiteFooter() {
         <div className="mx-auto max-w-[1280px] px-4">
           <div className="grid grid-cols-2 gap-7 md:grid-cols-4">
             {col(t("trips"), [[t("readyTrips"), "/trips"], [t("things"), "/things-to-do"], [t("plan"), "/plan"], [t("hire"), "/car-hire"]])}
-            {col(t("beforeYouGo"), [[t("guides"), "/before-you-go"], [t("faq"), "/#basics"], [t("places"), "/places"], [t("safety"), "/safety"]])}
+            {col(t("beforeYouGo"), [[t("faq"), "/#basics"], [t("places"), "/places"], [t("safety"), "/safety"]])}
             {col(t("about"), [[t("crew"), "/crew"], [t("myBooking"), "/my-booking"], [t("terms"), "/terms"], [t("privacy"), "/privacy"]])}
             <FooterTalk />
           </div>

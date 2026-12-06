@@ -1,0 +1,2614 @@
+[
+ {
+  "id": "H01",
+  "home": {
+   "feel": [
+    "hist",
+    "loc"
+   ],
+   "who": "solo",
+   "when": "none"
+  },
+  "planner": {
+   "who": "solo",
+   "mon": "none",
+   "mob": 0,
+   "len": 5,
+   "feel": [
+    "hist",
+    "loc"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "see Sigiriya or Kandy",
+   "a good local meal"
+  ],
+  "couldNotSay": [
+   "only 3 nights; smallest option is 5",
+   "max 1 hotel change and max 4 hours drive a day",
+   "hotel near airport"
+  ],
+  "answerNotes": "Picked 5 nights, the smallest"
+ },
+ {
+  "id": "H02",
+  "home": {
+   "feel": [
+    "beach",
+    "hist"
+   ],
+   "who": "slow",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "slow",
+   "mon": 1,
+   "ssize": 2,
+   "mob": 0,
+   "len": 28,
+   "feel": [
+    "beach",
+    "hist"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "long beach stay",
+   "hill country"
+  ],
+  "couldNotSay": [
+   "35 nights; longest option is 28",
+   "limit of 6 hotel changes",
+   "10+ beach nights, not east coast in Feb"
+  ],
+  "answerNotes": "Retired couple wanting slow stays, so slow"
+ },
+ {
+  "id": "H03",
+  "home": {
+   "feel": [
+    "beach",
+    "wild"
+   ],
+   "who": "families",
+   "when": "apr-may"
+  },
+  "planner": {
+   "who": "family",
+   "mon": 3,
+   "kids": "4,1",
+   "ages": "u5",
+   "mob": 1,
+   "len": 10,
+   "feel": [
+    "beach",
+    "wild"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "calm beach day",
+   "easy wildlife"
+  ],
+  "couldNotSay": [
+   "3 adults + toddler (grandfather with stick); no matching group option",
+   "child car seat",
+   "step-free hotels, lifts",
+   "max 2-3 hours drives"
+  ],
+  "answerNotes": "Used 4,1 as nearest to 3 adults + 1 child"
+ },
+ {
+  "id": "H04",
+  "home": {
+   "feel": [
+    "hist",
+    "wild"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 1,
+   "hm": 0,
+   "mob": 1,
+   "len": 12,
+   "feel": [
+    "hist",
+    "wild"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "ramp-friendly jeep safari",
+   "step-free sights"
+  ],
+  "couldNotSay": [
+   "wheelchair, not just easy walking",
+   "step-free hotels",
+   "wheelchair-fit vehicle",
+   "honest access notes"
+  ],
+  "answerNotes": "mob 1 is nearest to wheelchair"
+ },
+ {
+  "id": "H05",
+  "home": {
+   "feel": [
+    "beach",
+    "wild"
+   ],
+   "who": "couples",
+   "when": "jun-sep"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 5,
+   "hm": 0,
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "beach",
+    "wild"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "a safari",
+   "good beach"
+  ],
+  "couldNotSay": [
+   "must have a dry-weather beach in June (east coast)"
+  ],
+  "answerNotes": "Chose couple, June"
+ },
+ {
+  "id": "H06",
+  "home": {
+   "feel": [
+    "wild",
+    "adv"
+   ],
+   "who": "solo",
+   "when": "oct-nov"
+  },
+  "planner": {
+   "who": "solo",
+   "mon": 10,
+   "mob": 0,
+   "len": 12,
+   "feel": [
+    "wild",
+    "adv"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "birdwatching with a bird guide",
+   "Sinharaja",
+   "Horton Plains"
+  ],
+  "couldNotSay": [
+   "birdwatching; wild tile is mainly mammals",
+   "bird-expert guide and early starts"
+  ],
+  "answerNotes": "Wild first, adv for rainforest hikes"
+ },
+ {
+  "id": "H07",
+  "home": {
+   "feel": [
+    "beach",
+    "adv"
+   ],
+   "who": "friends",
+   "when": "jun-sep"
+  },
+  "planner": {
+   "who": "friends",
+   "mon": 5,
+   "size": 3,
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "beach",
+    "adv"
+   ],
+   "ayur": false,
+   "level": "Simple"
+  },
+  "hopeToAdd": [
+   "surf lessons",
+   "board hire"
+  ],
+  "couldNotSay": [
+   "only 2 people; friends starts at 3",
+   "surfing; no surf tile",
+   "Arugam Bay east coast in June",
+   "cheap total price"
+  ],
+  "answerNotes": "Friends size 3, nearest to 2"
+ },
+ {
+  "id": "H08",
+  "home": {
+   "feel": [
+    "hist",
+    "loc"
+   ],
+   "who": "solo",
+   "when": "none"
+  },
+  "planner": {
+   "who": "solo",
+   "mon": "none",
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "hist",
+    "loc"
+   ],
+   "ayur": false,
+   "level": "Simple"
+  },
+  "hopeToAdd": [
+   "meditation retreat visit",
+   "Buddhist sites"
+  ],
+  "couldNotSay": [
+   "Buddhist meditation retreat stay",
+   "quiet places, no tourist crowds"
+  ],
+  "answerNotes": "No meditation option"
+ },
+ {
+  "id": "H09",
+  "home": {
+   "feel": [
+    "tea",
+    "loc"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 2,
+   "hm": 0,
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "tea",
+    "loc"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "tea factory visit",
+   "plantation walk"
+  ],
+  "couldNotSay": [
+   "tea estate bungalow stay",
+   "9 nights; options 7 or 10"
+  ],
+  "answerNotes": "Chose 10 for 9 nights"
+ },
+ {
+  "id": "H10",
+  "home": {
+   "feel": [
+    "loc",
+    "hist"
+   ],
+   "who": "solo",
+   "when": "none"
+  },
+  "planner": {
+   "who": "solo",
+   "mon": "none",
+   "mob": 0,
+   "len": 7,
+   "feel": [
+    "loc",
+    "hist"
+   ],
+   "ayur": false,
+   "level": "Simple"
+  },
+  "hopeToAdd": [
+   "cooking class",
+   "street food and market tours"
+  ],
+  "couldNotSay": [
+   "8 nights; options 7 or 10",
+   "food focus; no food tile",
+   "no hotel buffet"
+  ],
+  "answerNotes": "Chose 7 for 8 nights"
+ },
+ {
+  "id": "H11",
+  "home": {
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "who": "friends",
+   "when": "none"
+  },
+  "planner": {
+   "who": "friends",
+   "mon": "none",
+   "size": 3,
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "cricket ground visit",
+   "a match"
+  ],
+  "couldNotSay": [
+   "only 2 people; friends starts at 3",
+   "cricket and match dates"
+  ],
+  "answerNotes": "Friends size 3, nearest to 2"
+ },
+ {
+  "id": "H12",
+  "home": {
+   "feel": [
+    "tea",
+    "hist"
+   ],
+   "who": "solo",
+   "when": "none"
+  },
+  "planner": {
+   "who": "solo",
+   "mon": "none",
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "tea",
+    "hist"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "train rides Kandy-Ella, coast line",
+   "observation car"
+  ],
+  "couldNotSay": [
+   "train rides as the main aim; no train tile",
+   "at least 3 train rides"
+  ],
+  "answerNotes": "Tea tile as nearest to trains"
+ },
+ {
+  "id": "H13",
+  "home": {
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "who": "couples",
+   "when": "none"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": "none",
+   "hm": 0,
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Simple"
+  },
+  "hopeToAdd": [
+   "big sights",
+   "a beach"
+  ],
+  "couldNotSay": [
+   "hard price cap about 1300 USD each",
+   "buses to save money"
+  ],
+  "answerNotes": "Simple level"
+ },
+ {
+  "id": "H14",
+  "home": {
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 1,
+   "hm": 0,
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Luxury"
+  },
+  "hopeToAdd": [
+   "private villa",
+   "private chef",
+   "private guide"
+  ],
+  "couldNotSay": [
+   "private villa and chef",
+   "only private, no standard tour"
+  ],
+  "answerNotes": "Luxury"
+ },
+ {
+  "id": "H15",
+  "home": {
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "who": "solo",
+   "when": "apr-may"
+  },
+  "planner": {
+   "who": "solo",
+   "mon": 3,
+   "mob": 0,
+   "len": 12,
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "yoga",
+   "safe plans"
+  ],
+  "couldNotSay": [
+   "women-friendly and safe options",
+   "yoga",
+   "fair single price",
+   "hotels in towns, not lonely"
+  ],
+  "answerNotes": "Boutique for 90 USD"
+ },
+ {
+  "id": "H16",
+  "home": {
+   "feel": [
+    "loc",
+    "wild"
+   ],
+   "who": "couples",
+   "when": "none"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": "none",
+   "hm": 0,
+   "mob": 0,
+   "len": 12,
+   "feel": [
+    "loc",
+    "wild"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "vegan cooking class"
+  ],
+  "couldNotSay": [
+   "vegan food at all hotels",
+   "no meat, fish or dairy"
+  ],
+  "answerNotes": "No diet question"
+ },
+ {
+  "id": "H17",
+  "home": {
+   "feel": [
+    "hist",
+    "loc"
+   ],
+   "who": "couples",
+   "when": "jun-sep"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 7,
+   "hm": 0,
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "hist",
+    "loc"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "Esala Perahera seats",
+   "Temple of the Tooth"
+  ],
+  "couldNotSay": [
+   "Esala Perahera festival dates and seats",
+   "Kandy stay for several nights"
+  ],
+  "answerNotes": "Hist first"
+ },
+ {
+  "id": "H18",
+  "home": {
+   "feel": [
+    "hist",
+    "loc"
+   ],
+   "who": "couples",
+   "when": "apr-may"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 4,
+   "hm": 0,
+   "mob": 0,
+   "len": 7,
+   "feel": [
+    "hist",
+    "loc"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "Vesak lanterns",
+   "time with monks"
+  ],
+  "couldNotSay": [
+   "Vesak festival timing",
+   "learning from monks",
+   "8 nights; options 7 or 10"
+  ],
+  "answerNotes": "Chose 7 for 8 nights"
+ },
+ {
+  "id": "H19",
+  "home": {
+   "feel": [
+    "beach",
+    "wild"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 11,
+   "hm": 0,
+   "mob": 0,
+   "len": 21,
+   "feel": [
+    "beach",
+    "wild"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "safari",
+   "beach for Christmas"
+  ],
+  "couldNotSay": [
+   "booking over Christmas and New Year, busy period"
+  ],
+  "answerNotes": "21 nights exact"
+ },
+ {
+  "id": "H20",
+  "home": {
+   "feel": [
+    "loc",
+    "adv"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 1,
+   "hm": 0,
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "loc",
+    "adv"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "off-the-path places",
+   "new beaches"
+  ],
+  "couldNotSay": [
+   "avoid repeating Sigiriya, Kandy, Ella",
+   "off the usual loop"
+  ],
+  "answerNotes": "No off-the-beaten-path tile; loc and adv nearest"
+ },
+ {
+  "id": "H21",
+  "home": {
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 2,
+   "hm": 0,
+   "mob": 0,
+   "len": 12,
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "late-start days"
+  ],
+  "couldNotSay": [
+   "no start before 8 am",
+   "no sunrise tours"
+  ],
+  "answerNotes": "Chose culture and beach"
+ },
+ {
+  "id": "H22",
+  "home": {
+   "feel": [
+    "tea",
+    "hist"
+   ],
+   "who": "couples",
+   "when": "apr-may"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 3,
+   "hm": 0,
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "tea",
+    "hist"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "scenic train ride"
+  ],
+  "couldNotSay": [
+   "max 3 hours driving a day",
+   "max 4 hotel changes",
+   "train instead of long drives"
+  ],
+  "answerNotes": "Couple not slow"
+ },
+ {
+  "id": "H23",
+  "home": {
+   "feel": [
+    "beach",
+    "hist"
+   ],
+   "who": "couples",
+   "when": "none"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": "none",
+   "hm": 0,
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "beach",
+    "hist"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "easy beach days"
+  ],
+  "couldNotSay": [
+   "20 weeks pregnant",
+   "no rough roads or hard-road jeeps",
+   "air conditioning",
+   "9 nights; options 7 or 10"
+  ],
+  "answerNotes": "mob 0: not late-stage; chose 10 for 9 nights"
+ },
+ {
+  "id": "H24",
+  "home": {
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "who": "friends",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "friends",
+   "mon": 0,
+   "size": 8,
+   "mob": 0,
+   "len": 12,
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "group dinners",
+   "beach days"
+  ],
+  "couldNotSay": [
+   "private vans for 8",
+   "total price for 8"
+  ],
+  "answerNotes": "Friends 8"
+ },
+ {
+  "id": "H25",
+  "home": {
+   "feel": [
+    "adv",
+    "wild"
+   ],
+   "who": "families",
+   "when": "jun-sep"
+  },
+  "planner": {
+   "who": "family",
+   "mon": 6,
+   "kids": "2,2",
+   "ages": "teen",
+   "mob": 0,
+   "len": 12,
+   "feel": [
+    "adv",
+    "wild"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "surf",
+   "zip line",
+   "hike",
+   "safari"
+  ],
+  "couldNotSay": [
+   "max 2 temple/museum visits",
+   "teenage action focus"
+  ],
+  "answerNotes": "Teens"
+ },
+ {
+  "id": "H26",
+  "home": {
+   "feel": [
+    "beach",
+    "adv"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 2,
+   "hm": 0,
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "beach",
+    "adv"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "scuba diving days",
+   "gear hire"
+  ],
+  "couldNotSay": [
+   "scuba diving; no dive tile",
+   "3 dive days",
+   "March dive conditions"
+  ],
+  "answerNotes": "Beach nearest to diving"
+ },
+ {
+  "id": "H27",
+  "home": {
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "who": "couples",
+   "when": "jun-sep"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 7,
+   "hm": 0,
+   "mob": 0,
+   "len": 12,
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "Jaffna and Nallur temple",
+   "Trincomalee beach"
+  ],
+  "couldNotSay": [
+   "Jaffna and the north",
+   "Nallur festival in August",
+   "history-sensitive trip"
+  ],
+  "answerNotes": "Hist first"
+ },
+ {
+  "id": "H28",
+  "home": {
+   "feel": [
+    "hist",
+    "loc"
+   ],
+   "who": "couples",
+   "when": "none"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": "none",
+   "hm": 0,
+   "mob": 0,
+   "len": 7,
+   "feel": [
+    "hist",
+    "loc"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "Ramayana sites",
+   "vegetarian food"
+  ],
+  "couldNotSay": [
+   "Ramayana sites theme",
+   "vegetarian food"
+  ],
+  "answerNotes": "Spiritual theme under hist"
+ },
+ {
+  "id": "H29",
+  "home": {
+   "feel": [
+    "wild",
+    "loc"
+   ],
+   "who": "solo",
+   "when": "none"
+  },
+  "planner": {
+   "who": "solo",
+   "mon": "none",
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "wild",
+    "loc"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "golden-hour photo stops",
+   "fisher villages",
+   "train ride"
+  ],
+  "couldNotSay": [
+   "photography pace: slow time at places",
+   "early morning and sunset timing"
+  ],
+  "answerNotes": "Wild first"
+ },
+ {
+  "id": "H30",
+  "home": {
+   "feel": [
+    "loc",
+    "hist"
+   ],
+   "who": "couples",
+   "when": "none"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": "none",
+   "hm": 0,
+   "mob": 0,
+   "len": 21,
+   "feel": [
+    "loc",
+    "hist"
+   ],
+   "ayur": true,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "Ayurveda hotel stay with doctor"
+  ],
+  "couldNotSay": [
+   "14+ night Ayurveda cure with doctor",
+   "treatments included",
+   "vegetarian Ayurvedic meals"
+  ],
+  "answerNotes": "Ayur ticked; 21 nights for 14 cure + culture"
+ },
+ {
+  "id": "T01",
+  "home": {
+   "feel": [
+    "hist",
+    "tea"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 1,
+   "hm": 0,
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "hist",
+    "tea"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "scenic train ride",
+   "week by the sea"
+  ],
+  "couldNotSay": [],
+  "answerNotes": "Couple in 60s, not slow"
+ },
+ {
+  "id": "T02",
+  "home": {
+   "feel": [
+    "wild",
+    "hist"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 0,
+   "hm": 0,
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "wild",
+    "hist"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "leopard safari",
+   "beach days"
+  ],
+  "couldNotSay": [],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T03",
+  "home": {
+   "feel": [
+    "hist",
+    "tea"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 2,
+   "hm": 0,
+   "mob": 0,
+   "len": 7,
+   "feel": [
+    "hist",
+    "tea"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "train ride"
+  ],
+  "couldNotSay": [
+   "end trip near the airport"
+  ],
+  "answerNotes": "250 USD is not over 250, so Boutique"
+ },
+ {
+  "id": "T04",
+  "home": {
+   "feel": [
+    "hist",
+    "wild"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 0,
+   "hm": 0,
+   "mob": 0,
+   "len": 21,
+   "feel": [
+    "hist",
+    "wild"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "hill country",
+   "beach days in south or west"
+  ],
+  "couldNotSay": [],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T05",
+  "home": {
+   "feel": [
+    "hist",
+    "tea"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 1,
+   "hm": 0,
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "hist",
+    "tea"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "beach end"
+  ],
+  "couldNotSay": [
+   "no early starts"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T06",
+  "home": {
+   "feel": [
+    "loc",
+    "wild"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 2,
+   "hm": 0,
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "loc",
+    "wild"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "train ride",
+   "national park",
+   "markets"
+  ],
+  "couldNotSay": [
+   "avoid tourist traps"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T07",
+  "home": {
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "who": "families",
+   "when": "jun-sep"
+  },
+  "planner": {
+   "who": "family",
+   "mon": 7,
+   "kids": "2,2",
+   "ages": "5-12",
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "elephants",
+   "swim"
+  ],
+  "couldNotSay": [
+   "pool hotels",
+   "monsoon-aware plan for August"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T08",
+  "home": {
+   "feel": [
+    "hist",
+    "tea"
+   ],
+   "who": "solo",
+   "when": "oct-nov"
+  },
+  "planner": {
+   "who": "solo",
+   "mon": 10,
+   "mob": 0,
+   "len": 12,
+   "feel": [
+    "hist",
+    "tea"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "Ella train",
+   "ancient cities"
+  ],
+  "couldNotSay": [
+   "talkative driver",
+   "fair single price"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T09",
+  "home": {
+   "feel": [
+    "hist",
+    "wild"
+   ],
+   "who": "friends",
+   "when": "apr-may"
+  },
+  "planner": {
+   "who": "friends",
+   "mon": 3,
+   "size": 4,
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "hist",
+    "wild"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "safari",
+   "tea hills",
+   "free afternoons"
+  ],
+  "couldNotSay": [
+   "two couples (travel as 4 friends)"
+  ],
+  "answerNotes": "Friends size 4"
+ },
+ {
+  "id": "T10",
+  "home": {
+   "feel": [
+    "beach",
+    "hist"
+   ],
+   "who": "slow",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "slow",
+   "mon": 0,
+   "ssize": 2,
+   "mob": 0,
+   "len": 28,
+   "feel": [
+    "beach",
+    "hist"
+   ],
+   "ayur": true,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "Ayurveda days",
+   "two beach weeks"
+  ],
+  "couldNotSay": [],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T11",
+  "home": {
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 11,
+   "hm": 0,
+   "mob": 0,
+   "len": 12,
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "design hotels",
+   "quiet places"
+  ],
+  "couldNotSay": [
+   "design hotels and quiet places"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T12",
+  "home": {
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "who": "families",
+   "when": "apr-may"
+  },
+  "planner": {
+   "who": "family",
+   "mon": 3,
+   "kids": "2,2",
+   "ages": "5-12",
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "train ride",
+   "elephant safari"
+  ],
+  "couldNotSay": [
+   "short drives for car sickness"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T13",
+  "home": {
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "who": "families",
+   "when": "jun-sep"
+  },
+  "planner": {
+   "who": "family",
+   "mon": 6,
+   "kids": "2,2",
+   "ages": "5-12",
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "elephants",
+   "pool",
+   "train"
+  ],
+  "couldNotSay": [
+   "16 nights; options 14 or 21",
+   "east coast beach in July"
+  ],
+  "answerNotes": "Chose 14 for 16 nights"
+ },
+ {
+  "id": "T14",
+  "home": {
+   "feel": [
+    "hist",
+    "wild"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 1,
+   "hm": 0,
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "hist",
+    "wild"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "safari",
+   "beach at the end"
+  ],
+  "couldNotSay": [
+   "17 nights; options 14 or 21",
+   "half board"
+  ],
+  "answerNotes": "Chose 14 for 17 nights"
+ },
+ {
+  "id": "T15",
+  "home": {
+   "feel": [
+    "loc",
+    "beach"
+   ],
+   "who": "friends",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "friends",
+   "mon": 2,
+   "size": 3,
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "loc",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "yoga",
+   "train ride",
+   "markets"
+  ],
+  "couldNotSay": [
+   "yoga",
+   "safe friendly guide"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T16",
+  "home": {
+   "feel": [
+    "tea",
+    "hist"
+   ],
+   "who": "slow",
+   "when": "oct-nov"
+  },
+  "planner": {
+   "who": "slow",
+   "mon": 10,
+   "ssize": 2,
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "tea",
+    "hist"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "plantation visit",
+   "gardens"
+  ],
+  "couldNotSay": [
+   "gardens"
+  ],
+  "answerNotes": "Calm pace, so slow"
+ },
+ {
+  "id": "T17",
+  "home": {
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "who": "families",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "family",
+   "mon": 11,
+   "kids": "2,2",
+   "ages": "5-12",
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "train ride",
+   "elephants"
+  ],
+  "couldNotSay": [
+   "kid-friendly pool hotel",
+   "short drives for age 5"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T18",
+  "home": {
+   "feel": [
+    "adv",
+    "wild"
+   ],
+   "who": "families",
+   "when": "jun-sep"
+  },
+  "planner": {
+   "who": "family",
+   "mon": 6,
+   "kids": "2,2",
+   "ages": "teen",
+   "mob": 0,
+   "len": 12,
+   "feel": [
+    "adv",
+    "wild"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "easy hike",
+   "surf or snorkel",
+   "train"
+  ],
+  "couldNotSay": [
+   "fun guide"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T19",
+  "home": {
+   "feel": [
+    "loc",
+    "wild"
+   ],
+   "who": "couples",
+   "when": "apr-may"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 3,
+   "hm": 0,
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "loc",
+    "wild"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "Sinhala New Year local life",
+   "local food"
+  ],
+  "couldNotSay": [
+   "17 nights; options 14 or 21",
+   "Sinhala New Year timing"
+  ],
+  "answerNotes": "Chose 14 for 17 nights"
+ },
+ {
+  "id": "T20",
+  "home": {
+   "feel": [
+    "wild",
+    "hist"
+   ],
+   "who": "couples",
+   "when": "oct-nov"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 9,
+   "hm": 0,
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "wild",
+    "hist"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "leopard safari",
+   "coffee and food"
+  ],
+  "couldNotSay": [],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T21",
+  "home": {
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "who": "friends",
+   "when": "jun-sep"
+  },
+  "planner": {
+   "who": "friends",
+   "mon": 8,
+   "size": 4,
+   "mob": 0,
+   "len": 12,
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "ayur": true,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "wellness days",
+   "good food"
+  ],
+  "couldNotSay": [
+   "van with space for bags"
+  ],
+  "answerNotes": "Ayur for wellness days"
+ },
+ {
+  "id": "T22",
+  "home": {
+   "feel": [
+    "hist",
+    "adv"
+   ],
+   "who": "solo",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "solo",
+   "mon": 1,
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "hist",
+    "adv"
+   ],
+   "ayur": false,
+   "level": "Simple"
+  },
+  "hopeToAdd": [
+   "surf lesson",
+   "meeting other travellers"
+  ],
+  "couldNotSay": [
+   "meet other travellers",
+   "trusted driver for solo woman",
+   "fair single price"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T23",
+  "home": {
+   "feel": [
+    "beach",
+    "wild"
+   ],
+   "who": "families",
+   "when": "apr-may"
+  },
+  "planner": {
+   "who": "family",
+   "mon": 3,
+   "kids": "2,2",
+   "ages": "mix",
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "beach",
+    "wild"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "calm water beach",
+   "animals"
+  ],
+  "couldNotSay": [
+   "calm-water beach",
+   "no long drives or hard walks"
+  ],
+  "answerNotes": "Ages 3 and 6 as mix"
+ },
+ {
+  "id": "T24",
+  "home": {
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "who": "families",
+   "when": "jun-sep"
+  },
+  "planner": {
+   "who": "family",
+   "mon": 7,
+   "kids": "2,3",
+   "ages": "mix",
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "elephants",
+   "adventure"
+  ],
+  "couldNotSay": [
+   "east coast beach in August",
+   "price for family of five"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T25",
+  "home": {
+   "feel": [
+    "wild",
+    "hist"
+   ],
+   "who": "families",
+   "when": "jun-sep"
+  },
+  "planner": {
+   "who": "family",
+   "mon": 6,
+   "kids": "2,2",
+   "ages": "5-12",
+   "mob": 0,
+   "len": 12,
+   "feel": [
+    "wild",
+    "hist"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "leopard safari",
+   "train ride"
+  ],
+  "couldNotSay": [],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T26",
+  "home": {
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "who": "families",
+   "when": "oct-nov"
+  },
+  "planner": {
+   "who": "family",
+   "mon": 9,
+   "kids": "2,2",
+   "ages": "5-12",
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "safari",
+   "sea"
+  ],
+  "couldNotSay": [
+   "short drives"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T27",
+  "home": {
+   "feel": [
+    "beach",
+    "hist"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 0,
+   "hm": 1,
+   "mob": 0,
+   "len": 12,
+   "feel": [
+    "beach",
+    "hist"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "private dinner",
+   "train ride"
+  ],
+  "couldNotSay": [
+   "private dinner"
+  ],
+  "answerNotes": "200 USD is Boutique"
+ },
+ {
+  "id": "T28",
+  "home": {
+   "feel": [
+    "beach",
+    "hist"
+   ],
+   "who": "couples",
+   "when": "jun-sep"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 8,
+   "hm": 1,
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "beach",
+    "hist"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "east coast sunsets",
+   "luxury nights"
+  ],
+  "couldNotSay": [
+   "east coast beach in September",
+   "a few luxury nights"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T29",
+  "home": {
+   "feel": [
+    "hist",
+    "tea"
+   ],
+   "who": "couples",
+   "when": "oct-nov"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 10,
+   "hm": 0,
+   "mob": 0,
+   "len": 12,
+   "feel": [
+    "hist",
+    "tea"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "safari",
+   "days at the sea"
+  ],
+  "couldNotSay": [],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T30",
+  "home": {
+   "feel": [
+    "adv",
+    "beach"
+   ],
+   "who": "friends",
+   "when": "jun-sep"
+  },
+  "planner": {
+   "who": "friends",
+   "mon": 6,
+   "size": 3,
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "adv",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Simple"
+  },
+  "hopeToAdd": [
+   "surf",
+   "hike",
+   "train"
+  ],
+  "couldNotSay": [
+   "beer"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T31",
+  "home": {
+   "feel": [
+    "beach",
+    "adv"
+   ],
+   "who": "friends",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "friends",
+   "mon": 0,
+   "size": 4,
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "beach",
+    "adv"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "surf",
+   "safari",
+   "party night"
+  ],
+  "couldNotSay": [
+   "party nights",
+   "fun driver"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T32",
+  "home": {
+   "feel": [
+    "adv",
+    "hist"
+   ],
+   "who": "solo",
+   "when": "oct-nov"
+  },
+  "planner": {
+   "who": "solo",
+   "mon": 9,
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "adv",
+    "hist"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "hikes",
+   "local food"
+  ],
+  "couldNotSay": [
+   "fair single price"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T33",
+  "home": {
+   "feel": [
+    "tea",
+    "hist"
+   ],
+   "who": "slow",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "slow",
+   "mon": 2,
+   "ssize": 2,
+   "mob": 1,
+   "len": 14,
+   "feel": [
+    "tea",
+    "hist"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "gardens"
+  ],
+  "couldNotSay": [
+   "lift or ground-floor rooms",
+   "no hard climbs",
+   "no more than 4 hotel changes"
+  ],
+  "answerNotes": "mob 1 for hotel lifts"
+ },
+ {
+  "id": "T34",
+  "home": {
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 11,
+   "hm": 0,
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "safari",
+   "beach week"
+  ],
+  "couldNotSay": [
+   "Christmas busy period"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T35",
+  "home": {
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "who": "couples",
+   "when": "oct-nov"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 9,
+   "hm": 0,
+   "mob": 0,
+   "len": 7,
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "Sigiriya",
+   "relax at the end"
+  ],
+  "couldNotSay": [
+   "8 nights; options 7 or 10",
+   "few hotel changes"
+  ],
+  "answerNotes": "Chose 7 for 8 nights"
+ },
+ {
+  "id": "T36",
+  "home": {
+   "feel": [
+    "hist",
+    "loc"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 1,
+   "hm": 0,
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "hist",
+    "loc"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "train ride",
+   "beach at the end",
+   "photo stops"
+  ],
+  "couldNotSay": [
+   "French-speaking guide",
+   "15 nights"
+  ],
+  "answerNotes": "Chose 14 for 15 nights"
+ },
+ {
+  "id": "T37",
+  "home": {
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "who": "families",
+   "when": "jun-sep"
+  },
+  "planner": {
+   "who": "family",
+   "mon": 7,
+   "kids": "2,2",
+   "ages": "5-12",
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "pool",
+   "animals"
+  ],
+  "couldNotSay": [
+   "east coast beach in August",
+   "few temples"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T38",
+  "home": {
+   "feel": [
+    "hist",
+    "tea"
+   ],
+   "who": "slow",
+   "when": "oct-nov"
+  },
+  "planner": {
+   "who": "slow",
+   "mon": 10,
+   "ssize": 2,
+   "mob": 0,
+   "len": 12,
+   "feel": [
+    "hist",
+    "tea"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "ancient cities",
+   "tea gardens"
+  ],
+  "couldNotSay": [],
+  "answerNotes": "Slow pace stated"
+ },
+ {
+  "id": "T39",
+  "home": {
+   "feel": [
+    "beach",
+    "hist"
+   ],
+   "who": "couples",
+   "when": "jun-sep"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 7,
+   "hm": 1,
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "beach",
+    "hist"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "good food",
+   "romantic dinner"
+  ],
+  "couldNotSay": [
+   "east coast beach in August"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T40",
+  "home": {
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "who": "families",
+   "when": "jun-sep"
+  },
+  "planner": {
+   "who": "family",
+   "mon": 5,
+   "kids": "2,1",
+   "ages": "5-12",
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "elephants",
+   "train"
+  ],
+  "couldNotSay": [
+   "beach with OK sea in June"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T41",
+  "home": {
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 2,
+   "hm": 0,
+   "mob": 0,
+   "len": 12,
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "train",
+   "coffee",
+   "boutique hotels"
+  ],
+  "couldNotSay": [],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T42",
+  "home": {
+   "feel": [
+    "hist",
+    "tea"
+   ],
+   "who": "slow",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "slow",
+   "mon": 2,
+   "ssize": 2,
+   "mob": 1,
+   "len": 14,
+   "feel": [
+    "hist",
+    "tea"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "gardens"
+  ],
+  "couldNotSay": [
+   "avoid steps"
+  ],
+  "answerNotes": "Healthy but slow, so slow"
+ },
+ {
+  "id": "T43",
+  "home": {
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "who": "families",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "family",
+   "mon": 1,
+   "kids": "2,2",
+   "ages": "5-12",
+   "mob": 0,
+   "len": 12,
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "simple local food"
+  ],
+  "couldNotSay": [
+   "short drives"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T44",
+  "home": {
+   "feel": [
+    "hist",
+    "wild"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 0,
+   "hm": 0,
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "hist",
+    "wild"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "long beach stay",
+   "quiet places"
+  ],
+  "couldNotSay": [
+   "16 nights; options 14 or 21",
+   "quiet places"
+  ],
+  "answerNotes": "Chose 14 for 16 nights"
+ },
+ {
+  "id": "T45",
+  "home": {
+   "feel": [
+    "tea",
+    "wild"
+   ],
+   "who": "couples",
+   "when": "apr-may"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 3,
+   "hm": 0,
+   "mob": 0,
+   "len": 12,
+   "feel": [
+    "tea",
+    "wild"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "culture",
+   "active days"
+  ],
+  "couldNotSay": [],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T46",
+  "home": {
+   "feel": [
+    "hist",
+    "tea"
+   ],
+   "who": "slow",
+   "when": "oct-nov"
+  },
+  "planner": {
+   "who": "slow",
+   "mon": 10,
+   "ssize": 2,
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "hist",
+    "tea"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "expert history guide"
+  ],
+  "couldNotSay": [
+   "history-guide quality"
+  ],
+  "answerNotes": "Gentle trip, so slow"
+ },
+ {
+  "id": "T47",
+  "home": {
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "who": "couples",
+   "when": "jun-sep"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 7,
+   "hm": 0,
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "hist",
+    "beach"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "lively atmosphere",
+   "local food"
+  ],
+  "couldNotSay": [
+   "east coast beach in August"
+  ],
+  "answerNotes": "Direct match"
+ },
+ {
+  "id": "T48",
+  "home": {
+   "feel": [
+    "wild",
+    "loc"
+   ],
+   "who": "families",
+   "when": "jun-sep"
+  },
+  "planner": {
+   "who": "family",
+   "mon": 5,
+   "kids": "2,1",
+   "ages": "5-12",
+   "mob": 0,
+   "len": 5,
+   "feel": [
+    "wild",
+    "loc"
+   ],
+   "ayur": false,
+   "level": "Simple"
+  },
+  "hopeToAdd": [
+   "animals",
+   "simple veg food"
+  ],
+  "couldNotSay": [
+   "6 nights; options 5 or 7",
+   "vegetarian food"
+  ],
+  "answerNotes": "Chose 5 for 6 nights, to keep price low"
+ },
+ {
+  "id": "T49",
+  "home": {
+   "feel": [
+    "beach",
+    "loc"
+   ],
+   "who": "couples",
+   "when": "dec-mar"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 0,
+   "hm": 0,
+   "mob": 0,
+   "len": 14,
+   "feel": [
+    "beach",
+    "loc"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "spa",
+   "lazy days"
+  ],
+  "couldNotSay": [
+   "spa days",
+   "few hotel changes"
+  ],
+  "answerNotes": "Not Ayurveda, so ayur false"
+ },
+ {
+  "id": "T50",
+  "home": {
+   "feel": [
+    "hist",
+    "wild"
+   ],
+   "who": "couples",
+   "when": "apr-may"
+  },
+  "planner": {
+   "who": "couple",
+   "mon": 4,
+   "hm": 0,
+   "mob": 0,
+   "len": 10,
+   "feel": [
+    "hist",
+    "wild"
+   ],
+   "ayur": false,
+   "level": "Boutique"
+  },
+  "hopeToAdd": [
+   "east coast sea"
+  ],
+  "couldNotSay": [],
+  "answerNotes": "Direct match"
+ }
+]

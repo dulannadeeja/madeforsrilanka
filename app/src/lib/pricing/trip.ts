@@ -19,6 +19,7 @@ export type TripPlan = {
   level: HotelLevel;
   beachNights?: number; // extra nights at the end (0 = none)
   shorterBy?: number; // nights taken off
+  stopNights?: number; // nights added at stops ("Add a night in Ella", Dulan 2026-12-06)
   upgrade4x4?: boolean; // only for 1–2 guests
   honeymoon?: boolean;
   ayurvedaAddon?: boolean; // 3 days; ignored when the trip has its own treatment
@@ -47,7 +48,7 @@ export function rooms(p: TripPlan) {
   const h = heads(p);
   return Math.min(h, Math.max(p.rooms || Math.ceil(h / 2), Math.ceil(p.adults / 2)));
 }
-export const tripNights = (p: TripPlan, base: number) => base + (p.beachNights ?? 0) - (p.shorterBy ?? 0);
+export const tripNights = (p: TripPlan, base: number) => base + (p.beachNights ?? 0) + (p.stopNights ?? 0) - (p.shorterBy ?? 0);
 
 export function carRatePer7(s: PriceSettings, h: number) {
   return get(s, h <= 2 ? "car.per_7_nights.up_to_2" : h <= 6 ? "car.per_7_nights.up_to_6" : "car.per_7_nights.more");

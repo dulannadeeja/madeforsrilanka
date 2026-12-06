@@ -21,7 +21,7 @@ describe("84 new things to do", () => {
   it("each is a sample day trip with one sample price option, whole dollars rounded up to 5", () => {
     for (const x of X) {
       expect([x.isSample, x.isDayTrip, x.details.sample], x.id).toEqual([true, true, true]);
-      const o = O.filter((y) => y.experienceId === x.id);
+      const o = O.filter((y) => y.experienceId === x.id && !(y as { onTrip?: boolean }).onTrip); // one day-trip option; "On your trip" apart
       expect(o.length, x.id).toBe(1);
       expect(o[0].isSample).toBe(true);
       expect(o[0].priceFor2Usd % 5, x.id).toBe(0);
@@ -58,8 +58,27 @@ describe("84 new things to do", () => {
     }
   });
   it("the live database gets the same popularity as the seed (Kotiya's picks)", () => {
-    const sql = readFileSync(new URL("../migrations/0018_thing_popularity.sql", import.meta.url), "utf8");
+    const sql = readFileSync(new URL("../migrations/0021_thing_picks_fixes.sql", import.meta.url), "utf8"); // 0021 sets every score again (4 signals)
     for (const [id, p] of Object.entries(POP.scores)) expect(sql, id).toContain(`SET "popularity" = ${p} WHERE "id" = '${id}'`);
     for (const x of X) expect(POP.scores, x.id).toHaveProperty(x.id);
+  });
+  it("only a real closed season leaves a thing out; the live database gets the same months (decisions.md 2026-12-05)", () => {
+    const sql = readFileSync(new URL("../migrations/0019_thing_months.sql", import.meta.url), "utf8");
+    const M = NEW.experiences as unknown as { id: string; months: number[] | null; peakMonths: number[] | null }[];
+    const arr = (l: number[] | null) => (l ? `ARRAY[${l.join(",")}]::smallint[]` : "NULL");
+    const withMonths = M.filter((x) => x.months);
+    expect(withMonths.length).toBe(12); // + Trincomalee whales May–Sep (decisions.md 2026-12-06, migration 0028)
+    expect(readFileSync(new URL("../migrations/0028_expert_fixes.sql", import.meta.url), "utf8")).toContain(`"months" = ARRAY[4,5,6,7,8]::smallint[]`);
+    for (const x of M) if (x.peakMonths) expect(sql, x.id).toContain(`SET "months" = ${arr(x.months)}, "peak_months" = ${arr(x.peakMonths)} WHERE "id" = '${x.id}'`);
+  });
+  it("park day trips include the jeep, the tickets and the service charge (Dulan, 2026-12-05; migration 0023)", () => {
+    const sql = readFileSync(new URL("../migrations/0023_park_prices.sql", import.meta.url), "utf8");
+    for (const id of ["kaudulla", "bundala", "wasgamuwa"]) {
+      const x = X.find((y) => y.id === id)! as unknown as { fromPriceUsd: number; ticketAdultUsd: number; details: { inc: string[] } };
+      expect(x.fromPriceUsd, id).toBeGreaterThanOrEqual(Math.ceil(2 * x.ticketAdultUsd * 1.18 + 10 * 1.18)); // never below the tickets alone
+      expect(x.details.inc).toContain("Jeep and park service charge");
+      for (const o of O.filter((y) => y.experienceId === id)) expect(o.priceFor2Usd, id).toBe(x.fromPriceUsd);
+      expect(sql).toContain(`SET "price_for_2_usd" = ${x.fromPriceUsd}, "extra_person_usd" = ${O.find((y) => y.experienceId === id)!.extraPersonUsd} WHERE "experience_id" = '${id}'`);
+    }
   });
 });

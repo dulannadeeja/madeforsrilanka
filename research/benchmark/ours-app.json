@@ -1,0 +1,6113 @@
+[
+ {
+  "id": "S01",
+  "desc": "Couple, first visit, January, 7 nights, culture + wildlife",
+  "planner": {
+   "trip": "the-classic",
+   "name": "First Love",
+   "baseNights": 7,
+   "nights": 7,
+   "nd": 0,
+   "also": [
+    "wildlife-birds",
+    "honeymoon"
+   ],
+   "people": [
+    2,
+    0
+   ],
+   "priceTotalUsd": 1910,
+   "pricePerPersonUsd": 955,
+   "perPersonPerNightUsd": 136,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport",
+     "line": "Land, breathe, cool coconut",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Sigiriya",
+     "line": "Climb the palace on a rock",
+     "effort": "Hard",
+     "included": [
+      "sigiriya"
+     ],
+     "addOns": [
+      "dambulla",
+      "minneriya",
+      "pidurangala"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Kandy",
+     "line": "Hear the drums wake the temple",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "tea",
+      "peradeniya-gardens",
+      "kandy-dance-show"
+     ]
+    },
+    {
+     "day": "Day 4–5",
+     "place": "Ella",
+     "line": "Ride the train through tea hills",
+     "effort": "Moderate",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    },
+    {
+     "day": "Day 6",
+     "place": "Yala",
+     "line": "Spot a leopard at sunrise",
+     "effort": "Moderate",
+     "included": [
+      "yala"
+     ],
+     "addOns": [
+      "udawalawe",
+      "kataragama",
+      "bundala"
+     ]
+    },
+    {
+     "day": "Day 7",
+     "place": "Galle",
+     "line": "Sunset on the Galle Fort walls",
+     "effort": "Easy",
+     "included": [
+      "galle"
+     ],
+     "addOns": [
+      "whales",
+      "cook",
+      "unawatuna-jungle-beach"
+     ]
+    }
+   ],
+   "season": [
+    [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     9,
+     10
+    ],
+    {
+     "ok": "Some rain is possible this month",
+     "bad": "Rain on the south and west coasts. Try a Jun–Sep trip"
+    }
+   ],
+   "whoFor": [
+    "couples",
+    "families",
+    "friends",
+    "solo"
+   ],
+   "suggestedAdds": [
+    "dambulla",
+    "pidurangala"
+   ],
+   "addList": [
+    "dambulla",
+    "pidurangala",
+    "udawalawe",
+    "kataragama",
+    "bundala",
+    "whales",
+    "tea",
+    "peradeniya-gardens",
+    "kandy-dance-show",
+    "adams",
+    "ella-rock",
+    "nine-arches",
+    "ravana-falls",
+    "cook",
+    "unawatuna-jungle-beach"
+   ]
+  },
+  "home": [
+   {
+    "slug": "full-island",
+    "role": "best",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 2 Find elephants at a wild lake"
+    ],
+    "note": null
+   },
+   {
+    "slug": "the-classic",
+    "role": "shorter",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 2 Watch a hundred elephants gather"
+    ],
+    "note": null
+   },
+   {
+    "slug": "grand-island",
+    "role": "longer",
+    "why": [
+     "Day 2 Wander a sacred ancient city",
+     "Day 2 Look for leopards in quiet forest"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "mannar-baobab-adams-bridge",
+   "sigiriya",
+   "yala",
+   "whales",
+   "kalpitiya-dolphins"
+  ]
+ },
+ {
+  "id": "S02",
+  "desc": "Couple, February, 14 nights, culture + beach",
+  "planner": {
+   "trip": "full-island",
+   "name": "Two Weeks in Paradise",
+   "baseNights": 14,
+   "nights": 14,
+   "nd": 0,
+   "also": [
+    "culture-calm",
+    "slow-gentle"
+   ],
+   "people": [
+    2,
+    0
+   ],
+   "priceTotalUsd": 3600,
+   "pricePerPersonUsd": 1800,
+   "perPersonPerNightUsd": 129,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Sigiriya",
+     "line": "Land, then drive to the rock country",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Sigiriya",
+     "line": "Climb the palace on a rock",
+     "effort": "Hard",
+     "included": [
+      "sigiriya"
+     ],
+     "addOns": [
+      "dambulla",
+      "pidurangala",
+      "kaudulla"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Polonnaruwa",
+     "line": "Old royal city by bike",
+     "effort": "Moderate",
+     "included": [
+      "polonnaruwa"
+     ],
+     "addOns": [
+      "pasikudah-water-sports",
+      "wasgamuwa",
+      "batticaloa-lagoon"
+     ]
+    },
+    {
+     "day": "Day 4",
+     "place": "Kandy",
+     "line": "Temple drums by the lake",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "peradeniya-gardens",
+      "kandy-dance-show",
+      "pinnawala"
+     ]
+    },
+    {
+     "day": "Day 5",
+     "place": "Nuwara Eliya",
+     "line": "Tea country and cool air",
+     "effort": "Easy",
+     "included": [
+      "tea"
+     ],
+     "addOns": [
+      "adams-peak",
+      "horton-plains",
+      "tea-plucking"
+     ]
+    },
+    {
+     "day": "Day 6–7",
+     "place": "Ella",
+     "line": "The train, then easy hill walks",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    },
+    {
+     "day": "Day 8",
+     "place": "Yala",
+     "line": "Leopards at gate opening",
+     "effort": "Moderate",
+     "included": [
+      "yala"
+     ],
+     "addOns": [
+      "udawalawe",
+      "kataragama",
+      "bundala"
+     ]
+    },
+    {
+     "day": "Day 9–13",
+     "place": "Mirissa",
+     "line": "Five beach days",
+     "effort": "Easy",
+     "included": [],
+     "addOns": [
+      "whales",
+      "snorkel",
+      "cook",
+      "weligama-surf",
+      "hiriketiya",
+      "coconut-tree-hill"
+     ]
+    },
+    {
+     "day": "Day 14",
+     "place": "Galle",
+     "line": "Fort walls at sunset",
+     "effort": "Easy",
+     "included": [
+      "galle"
+     ],
+     "addOns": [
+      "unawatuna-jungle-beach",
+      "stilt-fishermen",
+      "koggala-kayak"
+     ]
+    }
+   ],
+   "season": [
+    [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     9,
+     10
+    ],
+    {
+     "ok": "Some rain is possible this month",
+     "bad": "Rain on the south and west coasts. Try a Jun–Sep trip"
+    }
+   ],
+   "whoFor": [
+    "couples",
+    "families",
+    "solo"
+   ],
+   "suggestedAdds": [
+    "dambulla",
+    "pidurangala"
+   ],
+   "addList": [
+    "dambulla",
+    "pidurangala",
+    "pasikudah-water-sports",
+    "adams-peak",
+    "kataragama",
+    "whales",
+    "snorkel",
+    "weligama-surf",
+    "hiriketiya",
+    "coconut-tree-hill",
+    "unawatuna-jungle-beach",
+    "kaudulla",
+    "wasgamuwa",
+    "batticaloa-lagoon",
+    "peradeniya-gardens",
+    "kandy-dance-show",
+    "pinnawala",
+    "horton-plains",
+    "tea-plucking",
+    "adams",
+    "ella-rock",
+    "nine-arches",
+    "ravana-falls",
+    "udawalawe",
+    "bundala",
+    "cook",
+    "stilt-fishermen",
+    "koggala-kayak"
+   ]
+  },
+  "home": [
+   {
+    "slug": "full-island",
+    "role": "best",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 9–13 5 coast days Mirissa"
+    ],
+    "note": null
+   },
+   {
+    "slug": "christmas",
+    "role": "shorter",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 7–11 5 coast days Mirissa"
+    ],
+    "note": null
+   },
+   {
+    "slug": "grand-island",
+    "role": "longer",
+    "why": [
+     "Day 2 Wander a sacred ancient city",
+     "Day 13–20 8 coast days Mirissa"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "sigiriya",
+   "unawatuna-jungle-beach",
+   "galle",
+   "snorkel",
+   "whales"
+  ]
+ },
+ {
+  "id": "S03",
+  "desc": "Honeymoon, December, 10 nights, beach + tea hills",
+  "planner": {
+   "trip": "honeymoon",
+   "name": "Honeymoon Bliss",
+   "baseNights": 9,
+   "nights": 10,
+   "nd": 1,
+   "also": [
+    "slow-gentle",
+    "deep-dive"
+   ],
+   "people": [
+    2,
+    0
+   ],
+   "priceTotalUsd": 2695,
+   "pricePerPersonUsd": 1348,
+   "perPersonPerNightUsd": 135,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Sigiriya",
+     "line": "Land, then a quiet villa",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Sigiriya",
+     "line": "Sunrise on the rock, spa afternoon",
+     "effort": "Hard",
+     "included": [
+      "sigiriya"
+     ],
+     "addOns": [
+      "dambulla",
+      "pidurangala",
+      "kaudulla"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Kandy",
+     "line": "Temple drums by the lake",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "tea",
+      "peradeniya-gardens",
+      "kandy-dance-show"
+     ]
+    },
+    {
+     "day": "Day 4–5",
+     "place": "Ella",
+     "line": "Train and a hill-top hideaway",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    },
+    {
+     "day": "Day 6–8",
+     "place": "Mirissa",
+     "line": "Three slow beach days",
+     "effort": "Easy",
+     "included": [],
+     "addOns": [
+      "whales",
+      "snorkel",
+      "weligama-surf",
+      "hiriketiya",
+      "coconut-tree-hill",
+      "secret-beach"
+     ]
+    },
+    {
+     "day": "Day 9",
+     "place": "Galle",
+     "line": "Sunset on the walls, dinner for two",
+     "effort": "Easy",
+     "included": [
+      "galle"
+     ],
+     "addOns": [
+      "unawatuna-jungle-beach",
+      "stilt-fishermen",
+      "koggala-kayak"
+     ]
+    }
+   ],
+   "season": [
+    [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     9,
+     10
+    ],
+    {
+     "ok": "Some rain is possible this month",
+     "bad": "Rain on the south and west coasts. Try a Jun–Sep trip"
+    }
+   ],
+   "whoFor": [
+    "couples"
+   ],
+   "suggestedAdds": [
+    "tea",
+    "peradeniya-gardens"
+   ],
+   "addList": [
+    "tea",
+    "peradeniya-gardens",
+    "adams",
+    "nine-arches",
+    "ravana-falls",
+    "whales",
+    "snorkel",
+    "weligama-surf",
+    "hiriketiya",
+    "coconut-tree-hill",
+    "secret-beach",
+    "unawatuna-jungle-beach",
+    "koggala-kayak",
+    "dambulla",
+    "pidurangala",
+    "kaudulla",
+    "kandy-dance-show",
+    "ella-rock",
+    "stilt-fishermen"
+   ]
+  },
+  "home": [
+   {
+    "slug": "slow-gentle",
+    "role": "best",
+    "why": [
+     "Day 6–11 6 coast days Mirissa",
+     "Day 2–3 Wander among giant royal trees"
+    ],
+    "note": null
+   },
+   {
+    "slug": "honeymoon",
+    "role": "shorter",
+    "why": [
+     "Day 6–8 3 coast days Mirissa",
+     "Day 3 Tea factory visit and tasting"
+    ],
+    "note": null
+   },
+   {
+    "slug": "full-island",
+    "role": "longer",
+    "why": [
+     "Day 9–13 5 coast days Mirissa",
+     "Day 3 Listen for the singing fish"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "thalpe-yoga",
+   "unawatuna-jungle-beach",
+   "tea",
+   "snorkel",
+   "whales"
+  ]
+ },
+ {
+  "id": "S04",
+  "desc": "Honeymoon, July, 10 nights, beach",
+  "planner": {
+   "trip": "summer-honeymoon",
+   "name": "Honeymoon on the Sunrise Coast",
+   "baseNights": 10,
+   "nights": 10,
+   "nd": 0,
+   "also": [
+    "summer-island",
+    "green-season-east"
+   ],
+   "people": [
+    2,
+    0
+   ],
+   "priceTotalUsd": 2695,
+   "pricePerPersonUsd": 1348,
+   "perPersonPerNightUsd": 135,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Kandy",
+     "line": "Land, then up to the hills",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Kandy",
+     "line": "Temple of the Tooth and the lake",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "tea",
+      "peradeniya-gardens",
+      "kandy-dance-show"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Kandy to Sigiriya",
+     "line": "A cave temple on the way",
+     "effort": "Easy",
+     "included": [
+      "dambulla"
+     ],
+     "addOns": []
+    },
+    {
+     "day": "Day 4",
+     "place": "Sigiriya",
+     "line": "Sunrise on the rock",
+     "effort": "Hard",
+     "included": [
+      "sigiriya"
+     ],
+     "addOns": [
+      "minneriya",
+      "pidurangala",
+      "kaudulla"
+     ]
+    },
+    {
+     "day": "Day 5–10",
+     "place": "Trincomalee",
+     "line": "Five days by the calm sea",
+     "effort": "Easy",
+     "included": [],
+     "addOns": [
+      "trinco-whales",
+      "nilaveli-marble-beach",
+      "pigeon-island-snorkel",
+      "koneswaram-temple",
+      "kanniya-hot-springs"
+     ]
+    },
+    {
+     "day": "Day 11",
+     "place": "Trincomalee to the airport",
+     "line": "Leave early: a long drive to your flight (about 6 h 30)",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    }
+   ],
+   "season": [
+    [
+     5,
+     6,
+     7,
+     8
+    ],
+    [
+     3,
+     4,
+     9
+    ],
+    {
+     "ok": "Good, with some showers",
+     "bad": "The east coast is rainy now. Try a Dec–Apr trip"
+    }
+   ],
+   "whoFor": [
+    "couples"
+   ],
+   "suggestedAdds": [
+    "nilaveli-marble-beach",
+    "pigeon-island-snorkel"
+   ],
+   "addList": [
+    "nilaveli-marble-beach",
+    "pigeon-island-snorkel",
+    "tea",
+    "peradeniya-gardens",
+    "kandy-dance-show",
+    "minneriya",
+    "pidurangala",
+    "kaudulla",
+    "trinco-whales",
+    "koneswaram-temple",
+    "kanniya-hot-springs"
+   ]
+  },
+  "home": [
+   {
+    "slug": "summer-honeymoon",
+    "role": "best",
+    "why": [
+     "Day 5–10 6 coast days Trincomalee",
+     "Day 5–10 Swim in calm turquoise water"
+    ],
+    "note": null
+   },
+   {
+    "slug": "green-season-east",
+    "role": "shorter",
+    "why": [
+     "Day 4–6 3 coast days Trincomalee",
+     "Day 4–6 Swim in calm turquoise water"
+    ],
+    "note": null
+   },
+   {
+    "slug": "summer-island",
+    "role": "longer",
+    "why": [
+     "Day 4–7 4 coast days Trincomalee",
+     "Day 4–7 Swim in calm turquoise water"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "nilaveli-marble-beach",
+   "pigeon-island-snorkel",
+   "pasikudah-water-sports",
+   "arugam-bay-surf",
+   "kalpitiya-kitesurfing"
+  ]
+ },
+ {
+  "id": "S05",
+  "desc": "Family, 2 kids 5-12, July/August, 14 nights, wildlife + beach",
+  "planner": {
+   "trip": "summer-family",
+   "name": "Elephants & Sandcastles",
+   "baseNights": 14,
+   "nights": 14,
+   "nd": 0,
+   "also": [
+    "green-season-east",
+    "kandy-perahera"
+   ],
+   "people": [
+    2,
+    2
+   ],
+   "priceTotalUsd": 6130,
+   "pricePerPersonUsd": 1533,
+   "perPersonPerNightUsd": 110,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Sigiriya",
+     "line": "Land, then a pool and a nap",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Minneriya",
+     "line": "The great elephant gathering",
+     "effort": "Easy",
+     "included": [
+      "minneriya"
+     ],
+     "addOns": [
+      "sigiriya",
+      "pidurangala",
+      "kaudulla"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Dambulla",
+     "line": "Cave temple, then a pool afternoon",
+     "effort": "Easy",
+     "included": [
+      "dambulla"
+     ],
+     "addOns": [
+      "aukana",
+      "ayurveda",
+      "ritigala"
+     ]
+    },
+    {
+     "day": "Day 4–7",
+     "place": "Trincomalee",
+     "line": "Four beach days on the calm east coast",
+     "effort": "Easy",
+     "included": [],
+     "addOns": [
+      "trinco-whales",
+      "nilaveli-marble-beach",
+      "pigeon-island-snorkel",
+      "koneswaram-temple",
+      "kanniya-hot-springs"
+     ]
+    },
+    {
+     "day": "Day 8–9",
+     "place": "Kandy",
+     "line": "Temple drums by the lake",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "peradeniya-gardens",
+      "kandy-dance-show",
+      "pinnawala",
+      "esala-perahera"
+     ]
+    },
+    {
+     "day": "Day 10",
+     "place": "Nuwara Eliya",
+     "line": "Tea factory and cool air",
+     "effort": "Easy",
+     "included": [
+      "tea"
+     ],
+     "addOns": [
+      "horton-plains",
+      "tea-plucking",
+      "gregory-lake"
+     ]
+    },
+    {
+     "day": "Day 11–12",
+     "place": "Ella",
+     "line": "The famous train, short walks",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    },
+    {
+     "day": "Day 13–14",
+     "place": "Ella to Udawalawe",
+     "line": "Elephant safari",
+     "effort": "Easy",
+     "included": [
+      "udawalawe"
+     ],
+     "addOns": []
+    },
+    {
+     "day": "Day 15",
+     "place": "Udawalawe to the airport",
+     "line": "Slow morning, then fly",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    }
+   ],
+   "season": [
+    [
+     5,
+     6,
+     7,
+     8
+    ],
+    [
+     3,
+     4,
+     9
+    ],
+    {
+     "ok": "Good, with some showers",
+     "bad": "The east coast is rainy now. Try a Dec–Apr trip"
+    }
+   ],
+   "whoFor": [
+    "families"
+   ],
+   "suggestedAdds": [
+    "pigeon-island-snorkel",
+    "kaudulla"
+   ],
+   "addList": [
+    "pigeon-island-snorkel",
+    "kaudulla",
+    "trinco-whales",
+    "nilaveli-marble-beach",
+    "pinnawala",
+    "horton-plains",
+    "sigiriya",
+    "pidurangala",
+    "aukana",
+    "ritigala",
+    "koneswaram-temple",
+    "kanniya-hot-springs",
+    "peradeniya-gardens",
+    "kandy-dance-show",
+    "esala-perahera",
+    "tea-plucking",
+    "gregory-lake",
+    "adams",
+    "nine-arches",
+    "ravana-falls"
+   ]
+  },
+  "home": [
+   {
+    "slug": "summer-family",
+    "role": "best",
+    "why": [
+     "Day 2 Watch a hundred elephants gather",
+     "Day 4–7 4 coast days Trincomalee"
+    ],
+    "note": null
+   },
+   {
+    "slug": "green-season-east",
+    "role": "shorter",
+    "why": [
+     "Day 2 Find elephants at a wild lake",
+     "Day 4–6 3 coast days Trincomalee"
+    ],
+    "note": null
+   },
+   {
+    "slug": "kandy-perahera",
+    "role": "also",
+    "why": [
+     "Day 3 Watch elephants bathe in the river",
+     "Day 3 Trek the wild Knuckles peaks"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "pigeon-island-snorkel",
+   "yala",
+   "nilaveli-marble-beach",
+   "horton-plains",
+   "pasikudah-water-sports"
+  ]
+ },
+ {
+  "id": "S06",
+  "desc": "Family, 2 kids 5-12, Christmas holidays, 12 nights, wildlife + beach",
+  "planner": {
+   "trip": "christmas",
+   "name": "Christmas by the Indian Ocean",
+   "baseNights": 12,
+   "nights": 12,
+   "nd": 0,
+   "also": [
+    "family-island",
+    "full-island"
+   ],
+   "people": [
+    2,
+    2
+   ],
+   "priceTotalUsd": 5305,
+   "pricePerPersonUsd": 1326,
+   "perPersonPerNightUsd": 111,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Sigiriya",
+     "line": "Land, then drive to the rock country",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Sigiriya",
+     "line": "Climb the palace on a rock",
+     "effort": "Hard",
+     "included": [
+      "sigiriya"
+     ],
+     "addOns": [
+      "dambulla",
+      "pidurangala",
+      "kaudulla"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Kandy",
+     "line": "Temple drums by the lake",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "peradeniya-gardens",
+      "kandy-dance-show",
+      "pinnawala"
+     ]
+    },
+    {
+     "day": "Day 4–5",
+     "place": "Ella",
+     "line": "The train through tea hills",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    },
+    {
+     "day": "Day 6",
+     "place": "Yala",
+     "line": "Leopards at gate opening",
+     "effort": "Moderate",
+     "included": [
+      "yala"
+     ],
+     "addOns": [
+      "kataragama",
+      "bundala"
+     ]
+    },
+    {
+     "day": "Day 7–11",
+     "place": "Mirissa",
+     "line": "Christmas and New Year by the sea",
+     "effort": "Easy",
+     "included": [],
+     "addOns": [
+      "whales",
+      "snorkel",
+      "weligama-surf",
+      "hiriketiya",
+      "coconut-tree-hill",
+      "secret-beach"
+     ]
+    },
+    {
+     "day": "Day 12",
+     "place": "Galle",
+     "line": "Fort walls",
+     "effort": "Easy",
+     "included": [
+      "galle"
+     ],
+     "addOns": [
+      "unawatuna-jungle-beach",
+      "stilt-fishermen",
+      "koggala-kayak"
+     ]
+    }
+   ],
+   "season": [
+    [
+     11
+    ],
+    [
+     0
+    ],
+    {
+     "ok": "Only the first days of January",
+     "bad": "This trip runs over Christmas and New Year"
+    }
+   ],
+   "whoFor": [
+    "couples",
+    "families"
+   ],
+   "suggestedAdds": [
+    "whales",
+    "kaudulla"
+   ],
+   "addList": [
+    "whales",
+    "kaudulla",
+    "pinnawala",
+    "bundala",
+    "snorkel",
+    "weligama-surf",
+    "hiriketiya",
+    "coconut-tree-hill",
+    "secret-beach",
+    "unawatuna-jungle-beach",
+    "dambulla",
+    "pidurangala",
+    "peradeniya-gardens",
+    "kandy-dance-show",
+    "adams",
+    "nine-arches",
+    "ravana-falls",
+    "kataragama",
+    "stilt-fishermen",
+    "koggala-kayak"
+   ]
+  },
+  "home": [
+   {
+    "slug": "wildlife-whales",
+    "role": "best",
+    "why": [
+     "Day 2 Find elephants at a wild lake",
+     "Day 5 1 coast days Mirissa"
+    ],
+    "note": null
+   },
+   {
+    "slug": "full-island",
+    "role": "longer",
+    "why": [
+     "Day 2 Find elephants at a wild lake",
+     "Day 9–13 5 coast days Mirissa"
+    ],
+    "note": null
+   },
+   {
+    "slug": "christmas",
+    "role": "also",
+    "why": [
+     "Day 2 Find elephants at a wild lake",
+     "Day 7–11 5 coast days Mirissa"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "whales",
+   "yala",
+   "unawatuna-jungle-beach",
+   "horton-plains",
+   "snorkel"
+  ]
+ },
+ {
+  "id": "S07",
+  "desc": "Family with a toddler, March, 10 nights, easy wildlife",
+  "planner": {
+   "trip": "family-island",
+   "name": "Little Explorers",
+   "baseNights": 12,
+   "nights": 10,
+   "nd": -2,
+   "also": [
+    "the-classic",
+    "full-island"
+   ],
+   "people": [
+    2,
+    1
+   ],
+   "priceTotalUsd": 4420,
+   "pricePerPersonUsd": 1473,
+   "perPersonPerNightUsd": 147,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Sigiriya",
+     "line": "Land, then a pool and a nap",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Minneriya",
+     "line": "Elephants at the old lake",
+     "effort": "Easy",
+     "included": [
+      "minneriya"
+     ],
+     "addOns": [
+      "sigiriya",
+      "pidurangala",
+      "kaudulla"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Dambulla",
+     "line": "Cave temple, then a rest afternoon",
+     "effort": "Easy",
+     "included": [
+      "dambulla"
+     ],
+     "addOns": [
+      "aukana",
+      "ayurveda",
+      "ritigala"
+     ]
+    },
+    {
+     "day": "Day 4",
+     "place": "Kandy",
+     "line": "Temple drums by the lake",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "peradeniya-gardens",
+      "kandy-dance-show",
+      "pinnawala"
+     ]
+    },
+    {
+     "day": "Day 5",
+     "place": "Nuwara Eliya",
+     "line": "Tea factory and cool air",
+     "effort": "Easy",
+     "included": [
+      "tea"
+     ],
+     "addOns": [
+      "adams-peak",
+      "horton-plains",
+      "tea-plucking"
+     ]
+    },
+    {
+     "day": "Day 6–7",
+     "place": "Ella",
+     "line": "The famous train, short walks",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    },
+    {
+     "day": "Day 8",
+     "place": "Yala",
+     "line": "Leopard jeep safari",
+     "effort": "Moderate",
+     "included": [
+      "yala"
+     ],
+     "addOns": [
+      "udawalawe",
+      "kataragama",
+      "bundala"
+     ]
+    },
+    {
+     "day": "Day 9–11",
+     "place": "Mirissa",
+     "line": "Beach and turtles",
+     "effort": "Easy",
+     "included": [
+      "snorkel"
+     ],
+     "addOns": [
+      "whales",
+      "tube",
+      "weligama-surf",
+      "hiriketiya",
+      "coconut-tree-hill",
+      "secret-beach"
+     ]
+    },
+    {
+     "day": "Day 12",
+     "place": "Elpitiya",
+     "line": "Lunch with a family in our village",
+     "effort": "Easy",
+     "included": [
+      "cook"
+     ],
+     "addOns": [
+      "falls",
+      "sinharaja"
+     ]
+    }
+   ],
+   "season": [
+    [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     9,
+     10
+    ],
+    {
+     "ok": "Some rain is possible this month",
+     "bad": "Rain on the south and west coasts. Try a Jun–Sep trip"
+    }
+   ],
+   "whoFor": [
+    "families"
+   ],
+   "suggestedAdds": [
+    "kaudulla",
+    "pinnawala"
+   ],
+   "addList": [
+    "kaudulla",
+    "pinnawala",
+    "horton-plains",
+    "udawalawe",
+    "bundala",
+    "whales",
+    "sinharaja",
+    "sigiriya",
+    "pidurangala",
+    "aukana",
+    "ritigala",
+    "peradeniya-gardens",
+    "kandy-dance-show",
+    "tea-plucking",
+    "adams",
+    "nine-arches",
+    "ravana-falls",
+    "kataragama",
+    "tube",
+    "weligama-surf",
+    "hiriketiya",
+    "coconut-tree-hill",
+    "secret-beach",
+    "falls"
+   ]
+  },
+  "home": [
+   {
+    "slug": "wildlife-whales",
+    "role": "best",
+    "why": [
+     "Day 2 Find elephants at a wild lake",
+     "Day 3 Spot a leopard at sunrise"
+    ],
+    "note": null
+   },
+   {
+    "slug": "family-island",
+    "role": "longer",
+    "why": [
+     "Day 2 Watch a hundred elephants gather",
+     "Day 2 Find elephants at a wild lake"
+    ],
+    "note": null
+   },
+   {
+    "slug": "full-island",
+    "role": "also",
+    "why": [
+     "Day 2 Find elephants at a wild lake",
+     "Day 3 Track elephants in a quiet park"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "yala",
+   "horton-plains",
+   "udawalawe",
+   "kalpitiya-dolphins",
+   "vankalai-flamingos"
+  ]
+ },
+ {
+  "id": "S08",
+  "desc": "Family with teens, April (Easter), 10 nights, adventure + wildlife",
+  "planner": {
+   "trip": "family-island",
+   "name": "Little Explorers",
+   "baseNights": 12,
+   "nights": 10,
+   "nd": -2,
+   "also": [
+    "full-island",
+    "the-classic"
+   ],
+   "people": [
+    2,
+    2
+   ],
+   "priceTotalUsd": 4585,
+   "pricePerPersonUsd": 1146,
+   "perPersonPerNightUsd": 115,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Sigiriya",
+     "line": "Land, then a pool and a nap",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Minneriya",
+     "line": "Elephants at the old lake",
+     "effort": "Easy",
+     "included": [
+      "minneriya"
+     ],
+     "addOns": [
+      "sigiriya",
+      "pidurangala",
+      "kaudulla"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Dambulla",
+     "line": "Cave temple, then a rest afternoon",
+     "effort": "Easy",
+     "included": [
+      "dambulla"
+     ],
+     "addOns": [
+      "aukana",
+      "ayurveda",
+      "ritigala"
+     ]
+    },
+    {
+     "day": "Day 4",
+     "place": "Kandy",
+     "line": "Temple drums by the lake",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "peradeniya-gardens",
+      "kandy-dance-show",
+      "pinnawala"
+     ]
+    },
+    {
+     "day": "Day 5",
+     "place": "Nuwara Eliya",
+     "line": "Tea factory and cool air",
+     "effort": "Easy",
+     "included": [
+      "tea"
+     ],
+     "addOns": [
+      "adams-peak",
+      "horton-plains",
+      "tea-plucking"
+     ]
+    },
+    {
+     "day": "Day 6–7",
+     "place": "Ella",
+     "line": "The famous train, short walks",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    },
+    {
+     "day": "Day 8",
+     "place": "Yala",
+     "line": "Leopard jeep safari",
+     "effort": "Moderate",
+     "included": [
+      "yala"
+     ],
+     "addOns": [
+      "udawalawe",
+      "kataragama",
+      "bundala"
+     ]
+    },
+    {
+     "day": "Day 9–11",
+     "place": "Mirissa",
+     "line": "Beach and turtles",
+     "effort": "Easy",
+     "included": [
+      "snorkel"
+     ],
+     "addOns": [
+      "whales",
+      "tube",
+      "weligama-surf",
+      "hiriketiya",
+      "coconut-tree-hill",
+      "secret-beach"
+     ]
+    },
+    {
+     "day": "Day 12",
+     "place": "Elpitiya",
+     "line": "Lunch with a family in our village",
+     "effort": "Easy",
+     "included": [
+      "cook"
+     ],
+     "addOns": [
+      "falls",
+      "sinharaja"
+     ]
+    }
+   ],
+   "season": [
+    [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     9,
+     10
+    ],
+    {
+     "ok": "Some rain is possible this month",
+     "bad": "Rain on the south and west coasts. Try a Jun–Sep trip"
+    }
+   ],
+   "whoFor": [
+    "families"
+   ],
+   "suggestedAdds": [
+    "horton-plains",
+    "sinharaja"
+   ],
+   "addList": [
+    "horton-plains",
+    "sinharaja",
+    "sigiriya",
+    "pidurangala",
+    "kaudulla",
+    "ritigala",
+    "pinnawala",
+    "adams",
+    "udawalawe",
+    "bundala",
+    "whales",
+    "tube",
+    "falls",
+    "aukana",
+    "peradeniya-gardens",
+    "kandy-dance-show",
+    "tea-plucking",
+    "nine-arches",
+    "ravana-falls",
+    "kataragama",
+    "hiriketiya",
+    "coconut-tree-hill",
+    "secret-beach"
+   ]
+  },
+  "home": [
+   {
+    "slug": "family-island",
+    "role": "best",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 2 Watch a hundred elephants gather"
+    ],
+    "note": null
+   },
+   {
+    "slug": "the-classic",
+    "role": "shorter",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 2 Watch a hundred elephants gather"
+    ],
+    "note": null
+   },
+   {
+    "slug": "full-island",
+    "role": "longer",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 2 Find elephants at a wild lake"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "horton-plains",
+   "sinharaja",
+   "gal-oya-boat-safari",
+   "balloon",
+   "vankalai-flamingos"
+  ]
+ },
+ {
+  "id": "S09",
+  "desc": "Family, October half-term, 10 nights, wildlife + culture",
+  "planner": {
+   "trip": "family-island",
+   "name": "Little Explorers",
+   "baseNights": 12,
+   "nights": 10,
+   "nd": -2,
+   "also": [
+    "green-season-east",
+    "the-classic"
+   ],
+   "people": [
+    2,
+    2
+   ],
+   "priceTotalUsd": 4475,
+   "pricePerPersonUsd": 1119,
+   "perPersonPerNightUsd": 112,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Sigiriya",
+     "line": "Land, then a pool and a nap",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Minneriya",
+     "line": "Elephants at the old lake",
+     "effort": "Easy",
+     "included": [
+      "minneriya"
+     ],
+     "addOns": [
+      "sigiriya",
+      "pidurangala",
+      "kaudulla"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Dambulla",
+     "line": "Cave temple, then a rest afternoon",
+     "effort": "Easy",
+     "included": [
+      "dambulla"
+     ],
+     "addOns": [
+      "aukana",
+      "ayurveda",
+      "ritigala"
+     ]
+    },
+    {
+     "day": "Day 4",
+     "place": "Kandy",
+     "line": "Temple drums by the lake",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "peradeniya-gardens",
+      "kandy-dance-show",
+      "pinnawala"
+     ]
+    },
+    {
+     "day": "Day 5",
+     "place": "Nuwara Eliya",
+     "line": "Tea factory and cool air",
+     "effort": "Easy",
+     "included": [
+      "tea"
+     ],
+     "addOns": [
+      "adams-peak",
+      "horton-plains",
+      "tea-plucking"
+     ]
+    },
+    {
+     "day": "Day 6–7",
+     "place": "Ella",
+     "line": "The famous train, short walks",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    },
+    {
+     "day": "Day 8",
+     "place": "Yala",
+     "line": "Leopard jeep safari",
+     "effort": "Moderate",
+     "included": [
+      "yala"
+     ],
+     "addOns": [
+      "udawalawe",
+      "kataragama",
+      "bundala"
+     ]
+    },
+    {
+     "day": "Day 9–11",
+     "place": "Mirissa",
+     "line": "Beach and turtles",
+     "effort": "Easy",
+     "included": [
+      "snorkel"
+     ],
+     "addOns": [
+      "whales",
+      "tube",
+      "weligama-surf",
+      "hiriketiya",
+      "coconut-tree-hill",
+      "secret-beach"
+     ]
+    },
+    {
+     "day": "Day 12",
+     "place": "Elpitiya",
+     "line": "Lunch with a family in our village",
+     "effort": "Easy",
+     "included": [
+      "cook"
+     ],
+     "addOns": [
+      "falls",
+      "sinharaja"
+     ]
+    }
+   ],
+   "season": [
+    [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     9,
+     10
+    ],
+    {
+     "ok": "Some rain is possible this month",
+     "bad": "Rain on the south and west coasts. Try a Jun–Sep trip"
+    }
+   ],
+   "whoFor": [
+    "families"
+   ],
+   "suggestedAdds": [
+    "sigiriya",
+    "pidurangala"
+   ],
+   "addList": [
+    "sigiriya",
+    "pidurangala",
+    "kaudulla",
+    "aukana",
+    "ritigala",
+    "pinnawala",
+    "horton-plains",
+    "udawalawe",
+    "kataragama",
+    "bundala",
+    "sinharaja",
+    "peradeniya-gardens",
+    "kandy-dance-show",
+    "tea-plucking",
+    "adams",
+    "nine-arches",
+    "ravana-falls",
+    "tube",
+    "weligama-surf",
+    "hiriketiya",
+    "coconut-tree-hill",
+    "secret-beach",
+    "falls"
+   ]
+  },
+  "home": [
+   {
+    "slug": "family-island",
+    "role": "best",
+    "why": [
+     "Day 2 Watch a hundred elephants gather",
+     "Day 2 Climb the palace on a rock"
+    ],
+    "note": "Some rain is possible this month"
+   },
+   {
+    "slug": "the-classic",
+    "role": "shorter",
+    "why": [
+     "Day 2 Watch a hundred elephants gather",
+     "Day 2 Climb the palace on a rock"
+    ],
+    "note": "Some rain is possible this month"
+   },
+   {
+    "slug": "full-island",
+    "role": "longer",
+    "why": [
+     "Day 2 Find elephants at a wild lake",
+     "Day 2 Climb the palace on a rock"
+    ],
+    "note": "Some rain is possible this month"
+   }
+  ],
+  "kotiyaPicks": [
+   "mannar-baobab-adams-bridge",
+   "horton-plains",
+   "galle",
+   "udawalawe",
+   "minneriya"
+  ]
+ },
+ {
+  "id": "S10",
+  "desc": "4 friends, January, 10 nights, adventure + beach/surf",
+  "planner": {
+   "trip": "surf-chill",
+   "name": "Ride the Waves",
+   "baseNights": 10,
+   "nights": 10,
+   "nd": 0,
+   "also": [
+    "the-classic",
+    "culture-calm"
+   ],
+   "people": [
+    4,
+    0
+   ],
+   "priceTotalUsd": 4585,
+   "pricePerPersonUsd": 1146,
+   "perPersonPerNightUsd": 115,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Kitulgala to Kandy",
+     "line": "Rapids on the way to the hills",
+     "effort": "Moderate",
+     "included": [],
+     "addOns": [
+      "rafting"
+     ]
+    },
+    {
+     "day": "Day 2–3",
+     "place": "Ella",
+     "line": "Sunrise hike and the train",
+     "effort": "Moderate",
+     "included": [
+      "adams"
+     ],
+     "addOns": [
+      "train",
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    },
+    {
+     "day": "Day 4",
+     "place": "Yala",
+     "line": "Leopards at gate opening",
+     "effort": "Moderate",
+     "included": [
+      "yala"
+     ],
+     "addOns": [
+      "kataragama",
+      "bundala"
+     ]
+    },
+    {
+     "day": "Day 5–8",
+     "place": "Mirissa",
+     "line": "Surf days in Weligama bay",
+     "effort": "Moderate",
+     "included": [],
+     "addOns": [
+      "whales",
+      "tube",
+      "weligama-surf",
+      "hiriketiya",
+      "coconut-tree-hill",
+      "secret-beach"
+     ]
+    },
+    {
+     "day": "Day 9",
+     "place": "Elpitiya",
+     "line": "Hidden waterfalls by 4×4",
+     "effort": "Moderate",
+     "included": [
+      "falls"
+     ],
+     "addOns": [
+      "cook",
+      "sinharaja"
+     ]
+    },
+    {
+     "day": "Day 10",
+     "place": "Galle",
+     "line": "Fort walk",
+     "effort": "Easy",
+     "included": [
+      "galle"
+     ],
+     "addOns": [
+      "unawatuna-jungle-beach",
+      "stilt-fishermen",
+      "koggala-kayak"
+     ]
+    }
+   ],
+   "season": [
+    [
+     10,
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    {
+     "ok": "From May to September we surf at Arugam Bay instead"
+    }
+   ],
+   "whoFor": [
+    "friends",
+    "solo"
+   ],
+   "suggestedAdds": [
+    "weligama-surf",
+    "ella-rock"
+   ],
+   "addList": [
+    "weligama-surf",
+    "ella-rock",
+    "whales",
+    "tube",
+    "hiriketiya",
+    "coconut-tree-hill",
+    "secret-beach",
+    "sinharaja",
+    "unawatuna-jungle-beach",
+    "train",
+    "nine-arches",
+    "ravana-falls",
+    "kataragama",
+    "bundala",
+    "cook",
+    "stilt-fishermen",
+    "koggala-kayak"
+   ]
+  },
+  "home": [
+   {
+    "slug": "surf-chill",
+    "role": "best",
+    "why": [
+     "Day 1 White-water rafting",
+     "Day 5–8 4 coast days Mirissa"
+    ],
+    "note": null
+   },
+   {
+    "slug": "the-classic",
+    "role": "shorter",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 7 1 coast days Galle"
+    ],
+    "note": null
+   },
+   {
+    "slug": "culture-calm",
+    "role": "longer",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 10–12 3 coast days Mirissa"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "weligama-surf",
+   "kalpitiya-kitesurfing",
+   "bentota-watersports",
+   "south-diving",
+   "adams-peak"
+  ]
+ },
+ {
+  "id": "S11",
+  "desc": "4 friends, July, 10 nights, adventure + surf",
+  "planner": {
+   "trip": "summer-island",
+   "name": "Sunrise Coast & Ancient Kings",
+   "baseNights": 12,
+   "nights": 10,
+   "nd": -2,
+   "also": [
+    "green-season-east",
+    "surf-chill"
+   ],
+   "people": [
+    4,
+    0
+   ],
+   "priceTotalUsd": 4585,
+   "pricePerPersonUsd": 1146,
+   "perPersonPerNightUsd": 115,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Sigiriya",
+     "line": "Land, then drive to the rock country",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Sigiriya",
+     "line": "Climb the palace on a rock",
+     "effort": "Hard",
+     "included": [
+      "sigiriya"
+     ],
+     "addOns": [
+      "dambulla",
+      "pidurangala",
+      "kaudulla"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Minneriya",
+     "line": "The great elephant gathering",
+     "effort": "Easy",
+     "included": [
+      "minneriya"
+     ],
+     "addOns": [
+      "polonnaruwa",
+      "aukana",
+      "ayurveda"
+     ]
+    },
+    {
+     "day": "Day 4–7",
+     "place": "Trincomalee",
+     "line": "Four days on the calm east coast",
+     "effort": "Easy",
+     "included": [],
+     "addOns": [
+      "trinco-whales",
+      "nilaveli-marble-beach",
+      "pigeon-island-snorkel",
+      "koneswaram-temple",
+      "kanniya-hot-springs"
+     ]
+    },
+    {
+     "day": "Day 8–9",
+     "place": "Kandy",
+     "line": "Temple drums; the Perahera in August",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "peradeniya-gardens",
+      "kandy-dance-show",
+      "pinnawala",
+      "esala-perahera"
+     ]
+    },
+    {
+     "day": "Day 10",
+     "place": "Nuwara Eliya",
+     "line": "Tea country and cool air",
+     "effort": "Easy",
+     "included": [
+      "tea"
+     ],
+     "addOns": [
+      "horton-plains",
+      "tea-plucking",
+      "gregory-lake"
+     ]
+    },
+    {
+     "day": "Day 11–12",
+     "place": "Ella",
+     "line": "The train and easy hill walks",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    }
+   ],
+   "season": [
+    [
+     5,
+     6,
+     7,
+     8
+    ],
+    [
+     3,
+     4,
+     9
+    ],
+    {
+     "ok": "Good, with some showers",
+     "bad": "The east coast is rainy now. Try a Dec–Apr trip"
+    }
+   ],
+   "whoFor": [
+    "couples",
+    "friends",
+    "solo"
+   ],
+   "suggestedAdds": [
+    "pigeon-island-snorkel",
+    "pidurangala"
+   ],
+   "addList": [
+    "pigeon-island-snorkel",
+    "pidurangala",
+    "polonnaruwa",
+    "trinco-whales",
+    "nilaveli-marble-beach",
+    "horton-plains",
+    "adams",
+    "ella-rock",
+    "dambulla",
+    "kaudulla",
+    "aukana",
+    "ayurveda",
+    "koneswaram-temple",
+    "kanniya-hot-springs",
+    "peradeniya-gardens",
+    "kandy-dance-show",
+    "pinnawala",
+    "esala-perahera",
+    "tea-plucking",
+    "gregory-lake",
+    "nine-arches",
+    "ravana-falls"
+   ]
+  },
+  "home": [
+   {
+    "slug": "summer-island",
+    "role": "best",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 4–7 4 coast days Trincomalee"
+    ],
+    "note": null
+   },
+   {
+    "slug": "green-season-east",
+    "role": "shorter",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 4–6 3 coast days Trincomalee"
+    ],
+    "note": null
+   },
+   {
+    "slug": "summer-family",
+    "role": "longer",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 4–7 4 coast days Trincomalee"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "arugam-bay-surf",
+   "kalpitiya-kitesurfing",
+   "pigeon-island-snorkel",
+   "pasikudah-water-sports",
+   "adams"
+  ]
+ },
+ {
+  "id": "S12",
+  "desc": "Solo traveller, February, 14 nights, culture + local life",
+  "planner": {
+   "trip": "full-island",
+   "name": "Two Weeks in Paradise",
+   "baseNights": 14,
+   "nights": 14,
+   "nd": 0,
+   "also": [
+    "culture-calm",
+    "the-classic"
+   ],
+   "people": [
+    1,
+    0
+   ],
+   "priceTotalUsd": 3490,
+   "pricePerPersonUsd": 3490,
+   "perPersonPerNightUsd": 249,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Sigiriya",
+     "line": "Land, then drive to the rock country",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Sigiriya",
+     "line": "Climb the palace on a rock",
+     "effort": "Hard",
+     "included": [
+      "sigiriya"
+     ],
+     "addOns": [
+      "dambulla",
+      "pidurangala",
+      "kaudulla"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Polonnaruwa",
+     "line": "Old royal city by bike",
+     "effort": "Moderate",
+     "included": [
+      "polonnaruwa"
+     ],
+     "addOns": [
+      "pasikudah-water-sports",
+      "wasgamuwa",
+      "batticaloa-lagoon"
+     ]
+    },
+    {
+     "day": "Day 4",
+     "place": "Kandy",
+     "line": "Temple drums by the lake",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "peradeniya-gardens",
+      "kandy-dance-show",
+      "pinnawala"
+     ]
+    },
+    {
+     "day": "Day 5",
+     "place": "Nuwara Eliya",
+     "line": "Tea country and cool air",
+     "effort": "Easy",
+     "included": [
+      "tea"
+     ],
+     "addOns": [
+      "adams-peak",
+      "horton-plains",
+      "tea-plucking"
+     ]
+    },
+    {
+     "day": "Day 6–7",
+     "place": "Ella",
+     "line": "The train, then easy hill walks",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    },
+    {
+     "day": "Day 8",
+     "place": "Yala",
+     "line": "Leopards at gate opening",
+     "effort": "Moderate",
+     "included": [
+      "yala"
+     ],
+     "addOns": [
+      "udawalawe",
+      "kataragama",
+      "bundala"
+     ]
+    },
+    {
+     "day": "Day 9–13",
+     "place": "Mirissa",
+     "line": "Five beach days",
+     "effort": "Easy",
+     "included": [],
+     "addOns": [
+      "whales",
+      "snorkel",
+      "cook",
+      "weligama-surf",
+      "hiriketiya",
+      "coconut-tree-hill"
+     ]
+    },
+    {
+     "day": "Day 14",
+     "place": "Galle",
+     "line": "Fort walls at sunset",
+     "effort": "Easy",
+     "included": [
+      "galle"
+     ],
+     "addOns": [
+      "unawatuna-jungle-beach",
+      "stilt-fishermen",
+      "koggala-kayak"
+     ]
+    }
+   ],
+   "season": [
+    [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     9,
+     10
+    ],
+    {
+     "ok": "Some rain is possible this month",
+     "bad": "Rain on the south and west coasts. Try a Jun–Sep trip"
+    }
+   ],
+   "whoFor": [
+    "couples",
+    "families",
+    "solo"
+   ],
+   "suggestedAdds": [
+    "kataragama",
+    "dambulla"
+   ],
+   "addList": [
+    "kataragama",
+    "dambulla",
+    "pidurangala",
+    "batticaloa-lagoon",
+    "kandy-dance-show",
+    "adams-peak",
+    "tea-plucking",
+    "nine-arches",
+    "cook",
+    "stilt-fishermen",
+    "koggala-kayak",
+    "kaudulla",
+    "pasikudah-water-sports",
+    "wasgamuwa",
+    "peradeniya-gardens",
+    "pinnawala",
+    "horton-plains",
+    "adams",
+    "ella-rock",
+    "ravana-falls",
+    "udawalawe",
+    "bundala",
+    "whales",
+    "snorkel",
+    "weligama-surf",
+    "hiriketiya",
+    "coconut-tree-hill",
+    "unawatuna-jungle-beach"
+   ]
+  },
+  "home": [
+   {
+    "slug": "the-classic",
+    "role": "best",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 3 Temple of the Tooth"
+    ],
+    "note": null
+   },
+   {
+    "slug": "tea-hills-trains",
+    "role": "shorter",
+    "why": [
+     "Day 1 Temple of the Tooth",
+     "Day 2 Tea factory visit and tasting"
+    ],
+    "note": null
+   },
+   {
+    "slug": "full-island",
+    "role": "longer",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 3 Listen for the singing fish"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "tooth",
+   "gangaramaya-temple",
+   "jaffna-city-temples",
+   "kataragama",
+   "adams-peak"
+  ]
+ },
+ {
+  "id": "S13",
+  "desc": "Solo, August, 7 nights, wildlife",
+  "planner": {
+   "trip": "summer-island",
+   "name": "Sunrise Coast & Ancient Kings",
+   "baseNights": 12,
+   "nights": 7,
+   "nd": -5,
+   "also": [
+    "green-season-east",
+    "surf-chill"
+   ],
+   "people": [
+    1,
+    0
+   ],
+   "priceTotalUsd": 1800,
+   "pricePerPersonUsd": 1800,
+   "perPersonPerNightUsd": 257,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Sigiriya",
+     "line": "Land, then drive to the rock country",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Sigiriya",
+     "line": "Climb the palace on a rock",
+     "effort": "Hard",
+     "included": [
+      "sigiriya"
+     ],
+     "addOns": [
+      "dambulla",
+      "pidurangala",
+      "kaudulla"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Minneriya",
+     "line": "The great elephant gathering",
+     "effort": "Easy",
+     "included": [
+      "minneriya"
+     ],
+     "addOns": [
+      "polonnaruwa",
+      "aukana",
+      "ayurveda"
+     ]
+    },
+    {
+     "day": "Day 4–7",
+     "place": "Trincomalee",
+     "line": "Four days on the calm east coast",
+     "effort": "Easy",
+     "included": [],
+     "addOns": [
+      "trinco-whales",
+      "nilaveli-marble-beach",
+      "pigeon-island-snorkel",
+      "koneswaram-temple",
+      "kanniya-hot-springs"
+     ]
+    },
+    {
+     "day": "Day 8–9",
+     "place": "Kandy",
+     "line": "Temple drums; the Perahera in August",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "peradeniya-gardens",
+      "kandy-dance-show",
+      "pinnawala",
+      "esala-perahera"
+     ]
+    },
+    {
+     "day": "Day 10",
+     "place": "Nuwara Eliya",
+     "line": "Tea country and cool air",
+     "effort": "Easy",
+     "included": [
+      "tea"
+     ],
+     "addOns": [
+      "horton-plains",
+      "tea-plucking",
+      "gregory-lake"
+     ]
+    },
+    {
+     "day": "Day 11–12",
+     "place": "Ella",
+     "line": "The train and easy hill walks",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    }
+   ],
+   "season": [
+    [
+     5,
+     6,
+     7,
+     8
+    ],
+    [
+     3,
+     4,
+     9
+    ],
+    {
+     "ok": "Good, with some showers",
+     "bad": "The east coast is rainy now. Try a Dec–Apr trip"
+    }
+   ],
+   "whoFor": [
+    "couples",
+    "friends",
+    "solo"
+   ],
+   "suggestedAdds": [
+    "kaudulla",
+    "trinco-whales"
+   ],
+   "addList": [
+    "kaudulla",
+    "trinco-whales",
+    "pigeon-island-snorkel",
+    "pinnawala",
+    "horton-plains",
+    "dambulla",
+    "pidurangala",
+    "polonnaruwa",
+    "aukana",
+    "ayurveda",
+    "nilaveli-marble-beach",
+    "koneswaram-temple",
+    "kanniya-hot-springs",
+    "peradeniya-gardens",
+    "kandy-dance-show",
+    "esala-perahera",
+    "tea-plucking",
+    "gregory-lake",
+    "adams",
+    "ella-rock",
+    "nine-arches",
+    "ravana-falls"
+   ]
+  },
+  "home": [
+   {
+    "slug": "summer-island",
+    "role": "best",
+    "why": [
+     "Day 2 Find elephants at a wild lake",
+     "Day 3 Watch a hundred elephants gather"
+    ],
+    "note": null
+   },
+   {
+    "slug": "surf-chill",
+    "role": "shorter",
+    "why": [
+     "Day 4 Spot a leopard at sunrise",
+     "Day 4 Spot flamingos and birds"
+    ],
+    "note": "From May to September we surf at Arugam Bay instead"
+   },
+   {
+    "slug": "summer-family",
+    "role": "longer",
+    "why": [
+     "Day 2 Watch a hundred elephants gather",
+     "Day 2 Find elephants at a wild lake"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "yala",
+   "horton-plains",
+   "wilpattu-leopard-safari",
+   "minneriya",
+   "pigeon-island-snorkel"
+  ]
+ },
+ {
+  "id": "S14",
+  "desc": "Older couple, slow pace, February, 14 nights, tea hills + culture",
+  "planner": {
+   "trip": "culture-calm",
+   "name": "Temples, Tea & Calm",
+   "baseNights": 12,
+   "nights": 14,
+   "nd": 2,
+   "also": [
+    "slow-gentle",
+    "deep-dive"
+   ],
+   "people": [
+    2,
+    0
+   ],
+   "priceTotalUsd": 3960,
+   "pricePerPersonUsd": 1980,
+   "perPersonPerNightUsd": 141,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Dambulla",
+     "line": "Land, then a quiet first night",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Dambulla",
+     "line": "Cave temple, then a slow afternoon",
+     "effort": "Easy",
+     "included": [
+      "dambulla"
+     ],
+     "addOns": [
+      "sigiriya",
+      "pidurangala",
+      "kaudulla"
+     ]
+    },
+    {
+     "day": "Day 3–4",
+     "place": "Kandy",
+     "line": "Temple of the Tooth and the lake",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "peradeniya-gardens",
+      "kandy-dance-show",
+      "pinnawala",
+      "knuckles-trek"
+     ]
+    },
+    {
+     "day": "Day 5",
+     "place": "Nuwara Eliya",
+     "line": "Tea country and cool air",
+     "effort": "Easy",
+     "included": [
+      "tea"
+     ],
+     "addOns": [
+      "adams-peak",
+      "horton-plains",
+      "tea-plucking"
+     ]
+    },
+    {
+     "day": "Day 6",
+     "place": "Ella",
+     "line": "The train through tea hills",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches"
+     ]
+    },
+    {
+     "day": "Day 7–9",
+     "place": "Elpitiya",
+     "line": "Three Ayurveda days near our village",
+     "effort": "Easy",
+     "included": [
+      "cook"
+     ],
+     "addOns": [
+      "sinharaja"
+     ]
+    },
+    {
+     "day": "Day 10–12",
+     "place": "Mirissa",
+     "line": "Three calm beach days",
+     "effort": "Easy",
+     "included": [],
+     "addOns": [
+      "whales",
+      "weligama-surf",
+      "hiriketiya",
+      "coconut-tree-hill",
+      "secret-beach",
+      "rekawa-turtle-watch"
+     ]
+    }
+   ],
+   "season": [
+    [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     9,
+     10
+    ],
+    {
+     "ok": "Some rain is possible this month",
+     "bad": "Rain on the south and west coasts. Try a Jun–Sep trip"
+    }
+   ],
+   "whoFor": [
+    "solo",
+    "couples",
+    "slow"
+   ],
+   "suggestedAdds": [
+    "peradeniya-gardens",
+    "tea-plucking"
+   ],
+   "addList": [
+    "peradeniya-gardens",
+    "tea-plucking",
+    "nine-arches",
+    "kaudulla",
+    "kandy-dance-show",
+    "pinnawala",
+    "whales",
+    "hiriketiya",
+    "coconut-tree-hill",
+    "secret-beach",
+    "rekawa-turtle-watch"
+   ]
+  },
+  "home": [
+   {
+    "slug": "deep-dive",
+    "role": "best",
+    "why": [
+     "Day 4 Wander among giant royal trees",
+     "Day 2 Climb the palace on a rock"
+    ],
+    "note": null
+   },
+   {
+    "slug": "ramayana-trail",
+    "role": "shorter",
+    "why": [
+     "Day 2 Wander among giant royal trees",
+     "Day 2 Temple of the Tooth"
+    ],
+    "note": null
+   },
+   {
+    "slug": "culture-calm",
+    "role": "longer",
+    "why": [
+     "Day 3–4 Wander among giant royal trees",
+     "Day 2 Dambulla cave temple"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "aukana",
+   "lunuganga",
+   "elephant-rock-muhudu",
+   "tea",
+   "vankalai-flamingos"
+  ]
+ },
+ {
+  "id": "S15",
+  "desc": "Older couple, slow pace, November, 12 nights, tea + local life",
+  "planner": {
+   "trip": "slow-gentle",
+   "name": "Gentle Island",
+   "baseNights": 12,
+   "nights": 12,
+   "nd": 0,
+   "also": [
+    "culture-calm",
+    "deep-dive"
+   ],
+   "people": [
+    2,
+    0
+   ],
+   "priceTotalUsd": 3120,
+   "pricePerPersonUsd": 1560,
+   "perPersonPerNightUsd": 130,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Kandy",
+     "line": "Land, then a slow drive to the hills",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2–3",
+     "place": "Kandy",
+     "line": "Temple drums by the lake, two easy days",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "peradeniya-gardens",
+      "kandy-dance-show",
+      "pinnawala",
+      "knuckles-trek"
+     ]
+    },
+    {
+     "day": "Day 4",
+     "place": "Nuwara Eliya",
+     "line": "Tea country and cool air",
+     "effort": "Easy",
+     "included": [
+      "tea"
+     ],
+     "addOns": [
+      "adams-peak",
+      "horton-plains",
+      "tea-plucking"
+     ]
+    },
+    {
+     "day": "Day 5",
+     "place": "Ella",
+     "line": "A short train ride through tea hills",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    },
+    {
+     "day": "Day 6–11",
+     "place": "Mirissa",
+     "line": "Six slow beach days",
+     "effort": "Easy",
+     "included": [],
+     "addOns": [
+      "whales",
+      "cook",
+      "weligama-surf",
+      "hiriketiya",
+      "coconut-tree-hill",
+      "secret-beach"
+     ]
+    },
+    {
+     "day": "Day 12",
+     "place": "Galle",
+     "line": "Fort walls at sunset",
+     "effort": "Easy",
+     "included": [
+      "galle"
+     ],
+     "addOns": [
+      "unawatuna-jungle-beach",
+      "stilt-fishermen",
+      "koggala-kayak"
+     ]
+    }
+   ],
+   "season": [
+    [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     9,
+     10
+    ],
+    {
+     "ok": "Some rain is possible this month",
+     "bad": "Rain on the south and west coasts. Try a Jun–Sep trip"
+    }
+   ],
+   "whoFor": [
+    "slow",
+    "couples"
+   ],
+   "suggestedAdds": [
+    "tea-plucking",
+    "nine-arches"
+   ],
+   "addList": [
+    "tea-plucking",
+    "nine-arches",
+    "koggala-kayak",
+    "peradeniya-gardens",
+    "kandy-dance-show",
+    "ravana-falls",
+    "cook",
+    "stilt-fishermen",
+    "pinnawala",
+    "whales",
+    "hiriketiya",
+    "coconut-tree-hill",
+    "secret-beach",
+    "unawatuna-jungle-beach"
+   ]
+  },
+  "home": [
+   {
+    "slug": "slow-gentle",
+    "role": "best",
+    "why": [
+     "Day 2–3 Wander among giant royal trees",
+     "Day 2–3 Temple of the Tooth"
+    ],
+    "note": "Some rain is possible this month"
+   },
+   {
+    "slug": "deep-dive",
+    "role": "shorter",
+    "why": [
+     "Day 4 Wander among giant royal trees",
+     "Day 4 Temple of the Tooth"
+    ],
+    "note": "Some rain is possible this month"
+   },
+   {
+    "slug": "grand-island",
+    "role": "longer",
+    "why": [
+     "Day 2 Climb steps to where Buddhism began",
+     "Day 5 Listen for the singing fish"
+    ],
+    "note": "Some rain is possible this month"
+   }
+  ],
+  "kotiyaPicks": [
+   "tea",
+   "nine-arches",
+   "tea-plucking",
+   "village",
+   "koggala-kayak"
+  ]
+ },
+ {
+  "id": "S16",
+  "desc": "Couple, April, 7 nights, tea hills + hiking",
+  "planner": {
+   "trip": "honeymoon",
+   "name": "Honeymoon Bliss",
+   "baseNights": 9,
+   "nights": 7,
+   "nd": -2,
+   "also": [
+    "the-classic",
+    "slow-gentle"
+   ],
+   "people": [
+    2,
+    0
+   ],
+   "priceTotalUsd": 1910,
+   "pricePerPersonUsd": 955,
+   "perPersonPerNightUsd": 136,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Sigiriya",
+     "line": "Land, then a quiet villa",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Sigiriya",
+     "line": "Sunrise on the rock, spa afternoon",
+     "effort": "Hard",
+     "included": [
+      "sigiriya"
+     ],
+     "addOns": [
+      "dambulla",
+      "pidurangala",
+      "kaudulla"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Kandy",
+     "line": "Temple drums by the lake",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "tea",
+      "peradeniya-gardens",
+      "kandy-dance-show"
+     ]
+    },
+    {
+     "day": "Day 4–5",
+     "place": "Ella",
+     "line": "Train and a hill-top hideaway",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    },
+    {
+     "day": "Day 6–8",
+     "place": "Mirissa",
+     "line": "Three slow beach days",
+     "effort": "Easy",
+     "included": [],
+     "addOns": [
+      "whales",
+      "snorkel",
+      "weligama-surf",
+      "hiriketiya",
+      "coconut-tree-hill",
+      "secret-beach"
+     ]
+    },
+    {
+     "day": "Day 9",
+     "place": "Galle",
+     "line": "Sunset on the walls, dinner for two",
+     "effort": "Easy",
+     "included": [
+      "galle"
+     ],
+     "addOns": [
+      "unawatuna-jungle-beach",
+      "stilt-fishermen",
+      "koggala-kayak"
+     ]
+    }
+   ],
+   "season": [
+    [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     9,
+     10
+    ],
+    {
+     "ok": "Some rain is possible this month",
+     "bad": "Rain on the south and west coasts. Try a Jun–Sep trip"
+    }
+   ],
+   "whoFor": [
+    "couples"
+   ],
+   "suggestedAdds": [
+    "adams",
+    "pidurangala"
+   ],
+   "addList": [
+    "adams",
+    "pidurangala",
+    "tea",
+    "peradeniya-gardens",
+    "ella-rock",
+    "nine-arches",
+    "ravana-falls",
+    "koggala-kayak",
+    "dambulla",
+    "kaudulla",
+    "kandy-dance-show",
+    "whales",
+    "snorkel",
+    "hiriketiya",
+    "coconut-tree-hill",
+    "secret-beach",
+    "unawatuna-jungle-beach",
+    "stilt-fishermen"
+   ]
+  },
+  "home": [
+   {
+    "slug": "culture-calm",
+    "role": "best",
+    "why": [
+     "Day 3–4 Wander among giant royal trees",
+     "Day 2 Climb the palace on a rock"
+    ],
+    "note": null
+   },
+   {
+    "slug": "honeymoon",
+    "role": "shorter",
+    "why": [
+     "Day 3 Tea factory visit and tasting",
+     "Day 2 Climb the palace on a rock"
+    ],
+    "note": null
+   },
+   {
+    "slug": "full-island",
+    "role": "longer",
+    "why": [
+     "Day 3 Listen for the singing fish",
+     "Day 2 Climb the palace on a rock"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "lipton-seat",
+   "horton-plains",
+   "adams",
+   "adams-peak",
+   "balloon"
+  ]
+ },
+ {
+  "id": "S17",
+  "desc": "Couple, August, 10 nights, culture + east coast beach",
+  "planner": {
+   "trip": "summer-honeymoon",
+   "name": "Honeymoon on the Sunrise Coast",
+   "baseNights": 10,
+   "nights": 10,
+   "nd": 0,
+   "also": [
+    "summer-island",
+    "green-season-east"
+   ],
+   "people": [
+    2,
+    0
+   ],
+   "priceTotalUsd": 2635,
+   "pricePerPersonUsd": 1318,
+   "perPersonPerNightUsd": 132,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Kandy",
+     "line": "Land, then up to the hills",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Kandy",
+     "line": "Temple of the Tooth and the lake",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "tea",
+      "peradeniya-gardens",
+      "kandy-dance-show"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Kandy to Sigiriya",
+     "line": "A cave temple on the way",
+     "effort": "Easy",
+     "included": [
+      "dambulla"
+     ],
+     "addOns": []
+    },
+    {
+     "day": "Day 4",
+     "place": "Sigiriya",
+     "line": "Sunrise on the rock",
+     "effort": "Hard",
+     "included": [
+      "sigiriya"
+     ],
+     "addOns": [
+      "minneriya",
+      "pidurangala",
+      "kaudulla"
+     ]
+    },
+    {
+     "day": "Day 5–10",
+     "place": "Trincomalee",
+     "line": "Five days by the calm sea",
+     "effort": "Easy",
+     "included": [],
+     "addOns": [
+      "trinco-whales",
+      "nilaveli-marble-beach",
+      "pigeon-island-snorkel",
+      "koneswaram-temple",
+      "kanniya-hot-springs"
+     ]
+    },
+    {
+     "day": "Day 11",
+     "place": "Trincomalee to the airport",
+     "line": "Leave early: a long drive to your flight (about 6 h 30)",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    }
+   ],
+   "season": [
+    [
+     5,
+     6,
+     7,
+     8
+    ],
+    [
+     3,
+     4,
+     9
+    ],
+    {
+     "ok": "Good, with some showers",
+     "bad": "The east coast is rainy now. Try a Dec–Apr trip"
+    }
+   ],
+   "whoFor": [
+    "couples"
+   ],
+   "suggestedAdds": [
+    "pidurangala",
+    "nilaveli-marble-beach"
+   ],
+   "addList": [
+    "pidurangala",
+    "nilaveli-marble-beach",
+    "pigeon-island-snorkel",
+    "koneswaram-temple",
+    "kanniya-hot-springs",
+    "tea",
+    "peradeniya-gardens",
+    "kandy-dance-show",
+    "minneriya",
+    "kaudulla",
+    "trinco-whales"
+   ]
+  },
+  "home": [
+   {
+    "slug": "summer-honeymoon",
+    "role": "best",
+    "why": [
+     "Day 2 Temple of the Tooth",
+     "Day 5–10 6 coast days Trincomalee"
+    ],
+    "note": null
+   },
+   {
+    "slug": "green-season-east",
+    "role": "shorter",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 4–6 3 coast days Trincomalee"
+    ],
+    "note": null
+   },
+   {
+    "slug": "summer-island",
+    "role": "longer",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 4–7 4 coast days Trincomalee"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "sigiriya",
+   "nilaveli-marble-beach",
+   "galle",
+   "pigeon-island-snorkel",
+   "tooth"
+  ]
+ },
+ {
+  "id": "S18",
+  "desc": "Couple, May, 7 nights, wildlife (leopards, elephants)",
+  "planner": {
+   "trip": "the-classic",
+   "name": "First Love",
+   "baseNights": 7,
+   "nights": 7,
+   "nd": 0,
+   "also": [
+    "green-season-east",
+    "wildlife-birds"
+   ],
+   "people": [
+    2,
+    0
+   ],
+   "priceTotalUsd": 1910,
+   "pricePerPersonUsd": 955,
+   "perPersonPerNightUsd": 136,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport",
+     "line": "Land, breathe, cool coconut",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Sigiriya",
+     "line": "Climb the palace on a rock",
+     "effort": "Hard",
+     "included": [
+      "sigiriya"
+     ],
+     "addOns": [
+      "dambulla",
+      "minneriya",
+      "pidurangala"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Kandy",
+     "line": "Hear the drums wake the temple",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "tea",
+      "peradeniya-gardens",
+      "kandy-dance-show"
+     ]
+    },
+    {
+     "day": "Day 4–5",
+     "place": "Ella",
+     "line": "Ride the train through tea hills",
+     "effort": "Moderate",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    },
+    {
+     "day": "Day 6",
+     "place": "Yala",
+     "line": "Spot a leopard at sunrise",
+     "effort": "Moderate",
+     "included": [
+      "yala"
+     ],
+     "addOns": [
+      "udawalawe",
+      "kataragama",
+      "bundala"
+     ]
+    },
+    {
+     "day": "Day 7",
+     "place": "Galle",
+     "line": "Sunset on the Galle Fort walls",
+     "effort": "Easy",
+     "included": [
+      "galle"
+     ],
+     "addOns": [
+      "whales",
+      "cook",
+      "unawatuna-jungle-beach"
+     ]
+    }
+   ],
+   "season": [
+    [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     9,
+     10
+    ],
+    {
+     "ok": "Some rain is possible this month",
+     "bad": "Rain on the south and west coasts. Try a Jun–Sep trip"
+    }
+   ],
+   "whoFor": [
+    "couples",
+    "families",
+    "friends",
+    "solo"
+   ],
+   "suggestedAdds": [
+    "udawalawe",
+    "bundala"
+   ],
+   "addList": [
+    "udawalawe",
+    "bundala",
+    "dambulla",
+    "pidurangala",
+    "tea",
+    "peradeniya-gardens",
+    "kandy-dance-show",
+    "adams",
+    "ella-rock",
+    "nine-arches",
+    "ravana-falls",
+    "kataragama",
+    "cook",
+    "unawatuna-jungle-beach"
+   ]
+  },
+  "home": [
+   {
+    "slug": "culture-calm",
+    "role": "best",
+    "why": [
+     "Day 2 Find elephants at a wild lake",
+     "Day 3–4 Watch elephants bathe in the river"
+    ],
+    "note": null
+   },
+   {
+    "slug": "deep-dive",
+    "role": "shorter",
+    "why": [
+     "Day 2 Find elephants at a wild lake",
+     "Day 3 Watch a hundred elephants gather"
+    ],
+    "note": null
+   },
+   {
+    "slug": "full-island",
+    "role": "longer",
+    "why": [
+     "Day 2 Find elephants at a wild lake",
+     "Day 3 Track elephants in a quiet park"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "yala",
+   "horton-plains",
+   "wilpattu-leopard-safari",
+   "udawalawe",
+   "pigeon-island-snorkel"
+  ]
+ },
+ {
+  "id": "S19",
+  "desc": "Couple, March, short 5-night culture trip",
+  "planner": {
+   "trip": "tea-hills-trains",
+   "name": "Misty Hills & the Blue Train",
+   "baseNights": 4,
+   "nights": 5,
+   "nd": 1,
+   "also": [
+    "beach-romance",
+    "kandy-stopover"
+   ],
+   "people": [
+    2,
+    0
+   ],
+   "priceTotalUsd": 1430,
+   "pricePerPersonUsd": 715,
+   "perPersonPerNightUsd": 143,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Kandy",
+     "line": "Temple drums by the lake",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Nuwara Eliya",
+     "line": "Tea factory and cool air",
+     "effort": "Easy",
+     "included": [
+      "tea"
+     ],
+     "addOns": [
+      "adams-peak",
+      "horton-plains",
+      "tea-plucking"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Ella",
+     "line": "The famous train through tea hills",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches"
+     ]
+    },
+    {
+     "day": "Day 4",
+     "place": "Ella to Galle",
+     "line": "Down to the south coast",
+     "effort": "Easy",
+     "included": [],
+     "addOns": [
+      "galle"
+     ]
+    }
+   ],
+   "season": [
+    [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7,
+     8
+    ],
+    [
+     4,
+     5,
+     9,
+     10,
+     11
+    ],
+    {
+     "ok": "Some rain in the hills this month"
+    }
+   ],
+   "whoFor": [
+    "couples",
+    "solo",
+    "slow"
+   ],
+   "suggestedAdds": [
+    "adams-peak",
+    "galle"
+   ],
+   "addList": [
+    "adams-peak",
+    "galle",
+    "horton-plains",
+    "tea-plucking",
+    "adams",
+    "ella-rock",
+    "nine-arches"
+   ]
+  },
+  "home": [
+   {
+    "slug": "the-classic",
+    "role": "best",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 2 Dambulla cave temple"
+    ],
+    "note": null
+   },
+   {
+    "slug": "tea-hills-trains",
+    "role": "shorter",
+    "why": [
+     "Day 1 Temple of the Tooth",
+     "Day 2 Climb Sri Pada for sunrise"
+    ],
+    "note": null
+   },
+   {
+    "slug": "full-island",
+    "role": "longer",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 2 Dambulla cave temple"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "sigiriya",
+   "galle",
+   "tooth",
+   "polonnaruwa",
+   "adams-peak"
+  ]
+ },
+ {
+  "id": "S20",
+  "desc": "Couple, January, 3 weeks, everything + beach",
+  "planner": {
+   "trip": "grand-island",
+   "name": "The Long Way Round",
+   "baseNights": 21,
+   "nights": 21,
+   "nd": 0,
+   "also": [
+    "full-island",
+    "winter-sun"
+   ],
+   "people": [
+    2,
+    0
+   ],
+   "priceTotalUsd": 5290,
+   "pricePerPersonUsd": 2645,
+   "perPersonPerNightUsd": 126,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Anuradhapura",
+     "line": "Land, then north to the old capital",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Anuradhapura",
+     "line": "Old capital by bike",
+     "effort": "Moderate",
+     "included": [],
+     "addOns": [
+      "anuradhapura",
+      "wilpattu-leopard-safari",
+      "mihintale"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Sigiriya",
+     "line": "Climb the palace on a rock",
+     "effort": "Hard",
+     "included": [
+      "sigiriya"
+     ],
+     "addOns": [
+      "pidurangala",
+      "kaudulla",
+      "aukana"
+     ]
+    },
+    {
+     "day": "Day 4",
+     "place": "Dambulla",
+     "line": "Cave temple, then a rest afternoon",
+     "effort": "Easy",
+     "included": [
+      "dambulla"
+     ],
+     "addOns": [
+      "ayurveda",
+      "ritigala",
+      "namal-uyana"
+     ]
+    },
+    {
+     "day": "Day 5",
+     "place": "Polonnaruwa",
+     "line": "Old royal city by bike",
+     "effort": "Moderate",
+     "included": [
+      "polonnaruwa"
+     ],
+     "addOns": [
+      "pasikudah-water-sports",
+      "wasgamuwa",
+      "batticaloa-lagoon"
+     ]
+    },
+    {
+     "day": "Day 6–7",
+     "place": "Kandy",
+     "line": "Temple drums and a slow day",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "peradeniya-gardens",
+      "kandy-dance-show",
+      "pinnawala",
+      "knuckles-trek"
+     ]
+    },
+    {
+     "day": "Day 8",
+     "place": "Nuwara Eliya",
+     "line": "Tea country",
+     "effort": "Easy",
+     "included": [
+      "tea"
+     ],
+     "addOns": [
+      "adams-peak",
+      "horton-plains",
+      "tea-plucking"
+     ]
+    },
+    {
+     "day": "Day 9–10",
+     "place": "Ella",
+     "line": "The train and easy hill walks",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    },
+    {
+     "day": "Day 11",
+     "place": "Yala",
+     "line": "Leopards at gate opening",
+     "effort": "Moderate",
+     "included": [
+      "yala"
+     ],
+     "addOns": [
+      "udawalawe",
+      "kataragama",
+      "bundala"
+     ]
+    },
+    {
+     "day": "Day 12",
+     "place": "Elpitiya",
+     "line": "A night in our village",
+     "effort": "Easy",
+     "included": [
+      "homestay"
+     ],
+     "addOns": [
+      "cook",
+      "falls",
+      "sinharaja"
+     ]
+    },
+    {
+     "day": "Day 13–20",
+     "place": "Mirissa",
+     "line": "A full beach week",
+     "effort": "Easy",
+     "included": [],
+     "addOns": [
+      "whales",
+      "snorkel",
+      "tube",
+      "weligama-surf",
+      "hiriketiya",
+      "coconut-tree-hill"
+     ]
+    },
+    {
+     "day": "Day 21",
+     "place": "Galle",
+     "line": "Fort walls",
+     "effort": "Easy",
+     "included": [
+      "galle"
+     ],
+     "addOns": [
+      "unawatuna-jungle-beach",
+      "stilt-fishermen",
+      "koggala-kayak"
+     ]
+    }
+   ],
+   "season": [
+    [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     9,
+     10
+    ],
+    {
+     "ok": "Some rain is possible this month",
+     "bad": "Rain on the south and west coasts. Try a Jun–Sep trip"
+    }
+   ],
+   "whoFor": [
+    "slow",
+    "couples"
+   ],
+   "suggestedAdds": [
+    "anuradhapura",
+    "mihintale"
+   ],
+   "addList": [
+    "anuradhapura",
+    "mihintale",
+    "pidurangala",
+    "aukana",
+    "ritigala",
+    "pasikudah-water-sports",
+    "adams-peak",
+    "kataragama",
+    "whales",
+    "snorkel",
+    "weligama-surf",
+    "hiriketiya",
+    "coconut-tree-hill",
+    "unawatuna-jungle-beach",
+    "wilpattu-leopard-safari",
+    "kaudulla",
+    "ayurveda",
+    "namal-uyana",
+    "wasgamuwa",
+    "batticaloa-lagoon",
+    "peradeniya-gardens",
+    "kandy-dance-show",
+    "pinnawala",
+    "knuckles-trek",
+    "horton-plains",
+    "tea-plucking",
+    "adams",
+    "ella-rock",
+    "nine-arches",
+    "ravana-falls",
+    "udawalawe",
+    "bundala",
+    "cook",
+    "falls",
+    "sinharaja",
+    "tube",
+    "stilt-fishermen",
+    "koggala-kayak"
+   ]
+  },
+  "home": [
+   {
+    "slug": "full-island",
+    "role": "best",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 9–13 5 coast days Mirissa"
+    ],
+    "note": null
+   },
+   {
+    "slug": "christmas",
+    "role": "shorter",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 7–11 5 coast days Mirissa"
+    ],
+    "note": null
+   },
+   {
+    "slug": "grand-island",
+    "role": "longer",
+    "why": [
+     "Day 2 Wander a sacred ancient city",
+     "Day 13–20 8 coast days Mirissa"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "sigiriya",
+   "unawatuna-jungle-beach",
+   "galle",
+   "snorkel",
+   "whales"
+  ]
+ },
+ {
+  "id": "S21",
+  "desc": "Couple, winter sun, 4 weeks, beach + calm",
+  "planner": {
+   "trip": "winter-sun",
+   "name": "A Month in the Sun",
+   "baseNights": 28,
+   "nights": 28,
+   "nd": 0,
+   "also": [
+    "grand-island",
+    "full-island"
+   ],
+   "people": [
+    2,
+    0
+   ],
+   "priceTotalUsd": 7820,
+   "pricePerPersonUsd": 3910,
+   "perPersonPerNightUsd": 140,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Kandy",
+     "line": "Land, then a slow drive to the hills",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2–4",
+     "place": "Kandy",
+     "line": "Temple drums and slow days by the lake",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "peradeniya-gardens",
+      "kandy-dance-show",
+      "pinnawala",
+      "knuckles-trek",
+      "udawattakele",
+      "spice-garden-matale"
+     ]
+    },
+    {
+     "day": "Day 5",
+     "place": "Nuwara Eliya",
+     "line": "Tea country and cool air",
+     "effort": "Easy",
+     "included": [
+      "tea"
+     ],
+     "addOns": [
+      "adams-peak",
+      "horton-plains",
+      "tea-plucking"
+     ]
+    },
+    {
+     "day": "Day 6",
+     "place": "Ella",
+     "line": "A short train ride through tea hills",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    },
+    {
+     "day": "Day 7–13",
+     "place": "Elpitiya",
+     "line": "A week of Ayurveda near our village",
+     "effort": "Easy",
+     "included": [
+      "cook"
+     ],
+     "addOns": [
+      "sinharaja"
+     ]
+    },
+    {
+     "day": "Day 14–20",
+     "place": "Mirissa",
+     "line": "A slow beach week",
+     "effort": "Easy",
+     "included": [],
+     "addOns": [
+      "whales",
+      "weligama-surf",
+      "hiriketiya",
+      "coconut-tree-hill",
+      "secret-beach",
+      "rekawa-turtle-watch"
+     ]
+    },
+    {
+     "day": "Day 21–28",
+     "place": "Galle",
+     "line": "A second beach week near Galle",
+     "effort": "Easy",
+     "included": [
+      "galle"
+     ],
+     "addOns": [
+      "unawatuna-jungle-beach",
+      "stilt-fishermen",
+      "koggala-kayak",
+      "unawatuna-nights",
+      "thalpe-yoga"
+     ]
+    },
+    {
+     "day": "Day 29",
+     "place": "Galle to the airport",
+     "line": "Slow morning, then fly",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    }
+   ],
+   "season": [
+    [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     9,
+     10
+    ],
+    {
+     "ok": "Some rain is possible this month",
+     "bad": "Rain on the south and west coasts. Try a Jun–Sep trip"
+    }
+   ],
+   "whoFor": [
+    "slow",
+    "couples"
+   ],
+   "suggestedAdds": [
+    "thalpe-yoga",
+    "peradeniya-gardens"
+   ],
+   "addList": [
+    "thalpe-yoga",
+    "peradeniya-gardens",
+    "udawattakele",
+    "horton-plains",
+    "tea-plucking",
+    "nine-arches",
+    "ravana-falls",
+    "whales",
+    "weligama-surf",
+    "hiriketiya",
+    "coconut-tree-hill",
+    "secret-beach",
+    "unawatuna-jungle-beach",
+    "koggala-kayak",
+    "unawatuna-nights",
+    "kandy-dance-show",
+    "pinnawala",
+    "knuckles-trek",
+    "spice-garden-matale",
+    "adams-peak",
+    "ella-rock",
+    "sinharaja",
+    "rekawa-turtle-watch",
+    "stilt-fishermen"
+   ]
+  },
+  "home": [
+   {
+    "slug": "slow-gentle",
+    "role": "best",
+    "why": [
+     "Day 6–11 6 coast days Mirissa",
+     "Day 2–3 Wander among giant royal trees"
+    ],
+    "note": null
+   },
+   {
+    "slug": "honeymoon",
+    "role": "shorter",
+    "why": [
+     "Day 6–8 3 coast days Mirissa",
+     "Day 3 Tea factory visit and tasting"
+    ],
+    "note": null
+   },
+   {
+    "slug": "full-island",
+    "role": "longer",
+    "why": [
+     "Day 9–13 5 coast days Mirissa",
+     "Day 3 Listen for the singing fish"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "thalpe-yoga",
+   "unawatuna-jungle-beach",
+   "tea",
+   "snorkel",
+   "whales"
+  ]
+ },
+ {
+  "id": "S22",
+  "desc": "Solo, January, 14 nights, wellness/ayurveda",
+  "planner": {
+   "trip": "culture-calm",
+   "name": "Temples, Tea & Calm",
+   "baseNights": 12,
+   "nights": 14,
+   "nd": 2,
+   "also": [
+    "full-island",
+    "surf-chill"
+   ],
+   "people": [
+    1,
+    0
+   ],
+   "priceTotalUsd": 3670,
+   "pricePerPersonUsd": 3670,
+   "perPersonPerNightUsd": 262,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Dambulla",
+     "line": "Land, then a quiet first night",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Dambulla",
+     "line": "Cave temple, then a slow afternoon",
+     "effort": "Easy",
+     "included": [
+      "dambulla"
+     ],
+     "addOns": [
+      "sigiriya",
+      "pidurangala",
+      "kaudulla"
+     ]
+    },
+    {
+     "day": "Day 3–4",
+     "place": "Kandy",
+     "line": "Temple of the Tooth and the lake",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "peradeniya-gardens",
+      "kandy-dance-show",
+      "pinnawala",
+      "knuckles-trek"
+     ]
+    },
+    {
+     "day": "Day 5",
+     "place": "Nuwara Eliya",
+     "line": "Tea country and cool air",
+     "effort": "Easy",
+     "included": [
+      "tea"
+     ],
+     "addOns": [
+      "adams-peak",
+      "horton-plains",
+      "tea-plucking"
+     ]
+    },
+    {
+     "day": "Day 6",
+     "place": "Ella",
+     "line": "The train through tea hills",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches"
+     ]
+    },
+    {
+     "day": "Day 7–9",
+     "place": "Elpitiya",
+     "line": "Three Ayurveda days near our village",
+     "effort": "Easy",
+     "included": [
+      "cook"
+     ],
+     "addOns": [
+      "sinharaja"
+     ]
+    },
+    {
+     "day": "Day 10–12",
+     "place": "Mirissa",
+     "line": "Three calm beach days",
+     "effort": "Easy",
+     "included": [],
+     "addOns": [
+      "whales",
+      "weligama-surf",
+      "hiriketiya",
+      "coconut-tree-hill",
+      "secret-beach",
+      "rekawa-turtle-watch"
+     ]
+    }
+   ],
+   "season": [
+    [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     9,
+     10
+    ],
+    {
+     "ok": "Some rain is possible this month",
+     "bad": "Rain on the south and west coasts. Try a Jun–Sep trip"
+    }
+   ],
+   "whoFor": [
+    "solo",
+    "couples",
+    "slow"
+   ],
+   "suggestedAdds": [
+    "peradeniya-gardens",
+    "horton-plains"
+   ],
+   "addList": [
+    "peradeniya-gardens",
+    "horton-plains",
+    "tea-plucking",
+    "adams",
+    "nine-arches",
+    "sigiriya",
+    "pidurangala",
+    "kaudulla",
+    "kandy-dance-show",
+    "pinnawala",
+    "knuckles-trek",
+    "adams-peak",
+    "ella-rock",
+    "sinharaja",
+    "whales",
+    "weligama-surf",
+    "hiriketiya",
+    "coconut-tree-hill",
+    "secret-beach",
+    "rekawa-turtle-watch"
+   ]
+  },
+  "home": [
+   {
+    "slug": "full-island",
+    "role": "best",
+    "why": [
+     "Day 3 Listen for the singing fish",
+     "Day 4 Wander among giant royal trees"
+    ],
+    "note": null
+   },
+   {
+    "slug": "surf-chill",
+    "role": "shorter",
+    "why": [
+     "Day 2–3 Sunrise hike, Little Adam's Peak",
+     "Day 2–3 Ride the train through tea hills"
+    ],
+    "note": null
+   },
+   {
+    "slug": "grand-island",
+    "role": "longer",
+    "why": [
+     "Day 2 Climb steps to where Buddhism began",
+     "Day 3 See a giant Buddha carved in stone"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "tea",
+   "peradeniya-gardens",
+   "train",
+   "nine-arches",
+   "vankalai-flamingos"
+  ]
+ },
+ {
+  "id": "S23",
+  "desc": "Couple, late July, 6 nights, Kandy Perahera festival + culture",
+  "planner": {
+   "trip": "kandy-perahera",
+   "name": "Night of a Thousand Drums",
+   "baseNights": 6,
+   "nights": 6,
+   "nd": 0,
+   "also": [
+    "green-season-east",
+    "tea-hills-trains"
+   ],
+   "people": [
+    2,
+    0
+   ],
+   "priceTotalUsd": 1670,
+   "pricePerPersonUsd": 835,
+   "perPersonPerNightUsd": 139,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Kandy",
+     "line": "Land, then up to the hills",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Kandy",
+     "line": "Temple of the Tooth, the festival town",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "tea",
+      "peradeniya-gardens",
+      "kandy-dance-show"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Kandy",
+     "line": "Perahera night: the great parade",
+     "effort": "Easy",
+     "included": [],
+     "addOns": [
+      "pinnawala",
+      "esala-perahera",
+      "knuckles-trek"
+     ]
+    },
+    {
+     "day": "Day 4",
+     "place": "Kandy to Sigiriya",
+     "line": "A cave temple on the way",
+     "effort": "Easy",
+     "included": [
+      "dambulla"
+     ],
+     "addOns": []
+    },
+    {
+     "day": "Day 5–6",
+     "place": "Minneriya",
+     "line": "Elephants gather at the old lake",
+     "effort": "Easy",
+     "included": [
+      "minneriya"
+     ],
+     "addOns": [
+      "sigiriya",
+      "pidurangala",
+      "kaudulla",
+      "aukana"
+     ]
+    },
+    {
+     "day": "Day 7",
+     "place": "Sigiriya to the airport",
+     "line": "Slow morning, then fly",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    }
+   ],
+   "season": [
+    [
+     6,
+     7
+    ],
+    [],
+    {
+     "bad": "The festival is in July or August"
+    }
+   ],
+   "whoFor": [
+    "families",
+    "couples",
+    "friends"
+   ],
+   "suggestedAdds": [
+    "esala-perahera",
+    "tea"
+   ],
+   "addList": [
+    "esala-perahera",
+    "tea",
+    "kandy-dance-show",
+    "sigiriya",
+    "pidurangala",
+    "aukana",
+    "peradeniya-gardens",
+    "pinnawala",
+    "knuckles-trek",
+    "kaudulla"
+   ]
+  },
+  "home": [
+   {
+    "slug": "summer-island",
+    "role": "best",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 4–7 Dip in seven ancient hot wells"
+    ],
+    "note": null
+   },
+   {
+    "slug": "kandy-perahera",
+    "role": "shorter",
+    "why": [
+     "Day 2 Temple of the Tooth",
+     "Day 2 Tea factory visit and tasting"
+    ],
+    "note": null
+   },
+   {
+    "slug": "summer-family",
+    "role": "longer",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 4–7 Dip in seven ancient hot wells"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "tooth",
+   "gangaramaya-temple",
+   "esala-perahera",
+   "jaffna-city-temples",
+   "kataragama"
+  ]
+ },
+ {
+  "id": "S24",
+  "desc": "2 friends, November, 7 nights, wildlife + adventure",
+  "planner": {
+   "trip": "surf-chill",
+   "name": "Ride the Waves",
+   "baseNights": 10,
+   "nights": 7,
+   "nd": -3,
+   "also": [
+    "wildlife-birds",
+    "the-classic"
+   ],
+   "people": [
+    2,
+    0
+   ],
+   "priceTotalUsd": 1910,
+   "pricePerPersonUsd": 955,
+   "perPersonPerNightUsd": 136,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Kitulgala to Kandy",
+     "line": "Rapids on the way to the hills",
+     "effort": "Moderate",
+     "included": [],
+     "addOns": [
+      "rafting"
+     ]
+    },
+    {
+     "day": "Day 2–3",
+     "place": "Ella",
+     "line": "Sunrise hike and the train",
+     "effort": "Moderate",
+     "included": [
+      "adams"
+     ],
+     "addOns": [
+      "train",
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    },
+    {
+     "day": "Day 4",
+     "place": "Yala",
+     "line": "Leopards at gate opening",
+     "effort": "Moderate",
+     "included": [
+      "yala"
+     ],
+     "addOns": [
+      "kataragama",
+      "bundala"
+     ]
+    },
+    {
+     "day": "Day 5–8",
+     "place": "Mirissa",
+     "line": "Surf days in Weligama bay",
+     "effort": "Moderate",
+     "included": [],
+     "addOns": [
+      "whales",
+      "tube",
+      "weligama-surf",
+      "hiriketiya",
+      "coconut-tree-hill",
+      "secret-beach"
+     ]
+    },
+    {
+     "day": "Day 9",
+     "place": "Elpitiya",
+     "line": "Hidden waterfalls by 4×4",
+     "effort": "Moderate",
+     "included": [
+      "falls"
+     ],
+     "addOns": [
+      "cook",
+      "sinharaja"
+     ]
+    },
+    {
+     "day": "Day 10",
+     "place": "Galle",
+     "line": "Fort walk",
+     "effort": "Easy",
+     "included": [
+      "galle"
+     ],
+     "addOns": [
+      "unawatuna-jungle-beach",
+      "stilt-fishermen",
+      "koggala-kayak"
+     ]
+    }
+   ],
+   "season": [
+    [
+     10,
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    {
+     "ok": "From May to September we surf at Arugam Bay instead"
+    }
+   ],
+   "whoFor": [
+    "friends",
+    "solo"
+   ],
+   "suggestedAdds": [
+    "sinharaja",
+    "rafting"
+   ],
+   "addList": [
+    "sinharaja",
+    "rafting",
+    "ella-rock",
+    "bundala",
+    "whales",
+    "tube",
+    "weligama-surf",
+    "train",
+    "nine-arches",
+    "ravana-falls",
+    "kataragama",
+    "hiriketiya",
+    "coconut-tree-hill",
+    "secret-beach",
+    "cook",
+    "unawatuna-jungle-beach",
+    "stilt-fishermen",
+    "koggala-kayak"
+   ]
+  },
+  "home": [
+   {
+    "slug": "surf-chill",
+    "role": "best",
+    "why": [
+     "Day 4 Spot a leopard at sunrise",
+     "Day 1 White-water rafting"
+    ],
+    "note": null
+   },
+   {
+    "slug": "green-season-east",
+    "role": "shorter",
+    "why": [
+     "Day 2 Find elephants at a wild lake",
+     "Day 2 Climb the palace on a rock"
+    ],
+    "note": "Good, with some showers"
+   },
+   {
+    "slug": "summer-island",
+    "role": "longer",
+    "why": [
+     "Day 2 Find elephants at a wild lake",
+     "Day 2 Climb the palace on a rock"
+    ],
+    "note": "Good, with some showers"
+   }
+  ],
+  "kotiyaPicks": [
+   "horton-plains",
+   "trinco-whales",
+   "kalpitiya-dolphins",
+   "sinharaja",
+   "weligama-surf"
+  ]
+ },
+ {
+  "id": "S25",
+  "desc": "Couple, June, 12 nights, wildlife + beach",
+  "planner": {
+   "trip": "summer-island",
+   "name": "Sunrise Coast & Ancient Kings",
+   "baseNights": 12,
+   "nights": 12,
+   "nd": 0,
+   "also": [
+    "green-season-east",
+    "summer-honeymoon"
+   ],
+   "people": [
+    2,
+    0
+   ],
+   "priceTotalUsd": 3120,
+   "pricePerPersonUsd": 1560,
+   "perPersonPerNightUsd": 130,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Sigiriya",
+     "line": "Land, then drive to the rock country",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Sigiriya",
+     "line": "Climb the palace on a rock",
+     "effort": "Hard",
+     "included": [
+      "sigiriya"
+     ],
+     "addOns": [
+      "dambulla",
+      "pidurangala",
+      "kaudulla"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Minneriya",
+     "line": "The great elephant gathering",
+     "effort": "Easy",
+     "included": [
+      "minneriya"
+     ],
+     "addOns": [
+      "polonnaruwa",
+      "aukana",
+      "ayurveda"
+     ]
+    },
+    {
+     "day": "Day 4–7",
+     "place": "Trincomalee",
+     "line": "Four days on the calm east coast",
+     "effort": "Easy",
+     "included": [],
+     "addOns": [
+      "trinco-whales",
+      "nilaveli-marble-beach",
+      "pigeon-island-snorkel",
+      "koneswaram-temple",
+      "kanniya-hot-springs"
+     ]
+    },
+    {
+     "day": "Day 8–9",
+     "place": "Kandy",
+     "line": "Temple drums; the Perahera in August",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "peradeniya-gardens",
+      "kandy-dance-show",
+      "pinnawala",
+      "esala-perahera"
+     ]
+    },
+    {
+     "day": "Day 10",
+     "place": "Nuwara Eliya",
+     "line": "Tea country and cool air",
+     "effort": "Easy",
+     "included": [
+      "tea"
+     ],
+     "addOns": [
+      "horton-plains",
+      "tea-plucking",
+      "gregory-lake"
+     ]
+    },
+    {
+     "day": "Day 11–12",
+     "place": "Ella",
+     "line": "The train and easy hill walks",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    }
+   ],
+   "season": [
+    [
+     5,
+     6,
+     7,
+     8
+    ],
+    [
+     3,
+     4,
+     9
+    ],
+    {
+     "ok": "Good, with some showers",
+     "bad": "The east coast is rainy now. Try a Dec–Apr trip"
+    }
+   ],
+   "whoFor": [
+    "couples",
+    "friends",
+    "solo"
+   ],
+   "suggestedAdds": [
+    "pigeon-island-snorkel",
+    "kaudulla"
+   ],
+   "addList": [
+    "pigeon-island-snorkel",
+    "kaudulla",
+    "trinco-whales",
+    "nilaveli-marble-beach",
+    "pinnawala",
+    "horton-plains",
+    "dambulla",
+    "pidurangala",
+    "polonnaruwa",
+    "aukana",
+    "ayurveda",
+    "koneswaram-temple",
+    "kanniya-hot-springs",
+    "peradeniya-gardens",
+    "kandy-dance-show",
+    "tea-plucking",
+    "gregory-lake",
+    "adams",
+    "ella-rock",
+    "nine-arches",
+    "ravana-falls"
+   ]
+  },
+  "home": [
+   {
+    "slug": "summer-island",
+    "role": "best",
+    "why": [
+     "Day 2 Find elephants at a wild lake",
+     "Day 4–7 4 coast days Trincomalee"
+    ],
+    "note": null
+   },
+   {
+    "slug": "green-season-east",
+    "role": "shorter",
+    "why": [
+     "Day 2 Find elephants at a wild lake",
+     "Day 4–6 3 coast days Trincomalee"
+    ],
+    "note": null
+   },
+   {
+    "slug": "summer-family",
+    "role": "longer",
+    "why": [
+     "Day 2 Watch a hundred elephants gather",
+     "Day 4–7 4 coast days Trincomalee"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "pigeon-island-snorkel",
+   "yala",
+   "nilaveli-marble-beach",
+   "horton-plains",
+   "pasikudah-water-sports"
+  ]
+ },
+ {
+  "id": "S26",
+  "desc": "Family, February half-term, 7 nights, beach + local life",
+  "planner": {
+   "trip": "ramayana-trail",
+   "name": "In the Footsteps of Sita",
+   "baseNights": 7,
+   "nights": 7,
+   "nd": 0,
+   "also": [
+    "the-classic",
+    "wildlife-whales"
+   ],
+   "people": [
+    2,
+    2
+   ],
+   "priceTotalUsd": 3230,
+   "pricePerPersonUsd": 808,
+   "perPersonPerNightUsd": 115,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Kandy",
+     "line": "Land, then drive to the hills",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Kandy",
+     "line": "Temple of the Tooth and the lake",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "peradeniya-gardens",
+      "kandy-dance-show",
+      "pinnawala"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Nuwara Eliya",
+     "line": "Seetha Amman Temple and Hakgala garden",
+     "effort": "Easy",
+     "included": [],
+     "addOns": [
+      "tea",
+      "adams-peak",
+      "horton-plains"
+     ]
+    },
+    {
+     "day": "Day 4",
+     "place": "Ella",
+     "line": "Train to Ella, then Ravana Falls and the cave",
+     "effort": "Moderate",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches"
+     ]
+    },
+    {
+     "day": "Day 5",
+     "place": "Ella to Mirissa",
+     "line": "Ussangoda on the way to the coast",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 6–7",
+     "place": "Galle",
+     "line": "Rumassala hill and Galle Fort",
+     "effort": "Easy",
+     "included": [
+      "galle"
+     ],
+     "addOns": [
+      "whales",
+      "unawatuna-jungle-beach",
+      "stilt-fishermen",
+      "koggala-kayak"
+     ]
+    },
+    {
+     "day": "Day 8",
+     "place": "Galle to the airport",
+     "line": "Slow morning, then fly",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    }
+   ],
+   "season": [
+    [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7,
+     8
+    ],
+    [
+     4,
+     5,
+     9,
+     10,
+     11
+    ],
+    {
+     "ok": "Some rain in the hills this month"
+    }
+   ],
+   "whoFor": [
+    "families",
+    "slow"
+   ],
+   "suggestedAdds": [
+    "kandy-dance-show",
+    "tea"
+   ],
+   "addList": [
+    "kandy-dance-show",
+    "tea",
+    "nine-arches",
+    "whales",
+    "unawatuna-jungle-beach",
+    "stilt-fishermen",
+    "koggala-kayak",
+    "peradeniya-gardens",
+    "pinnawala",
+    "horton-plains",
+    "adams"
+   ]
+  },
+  "home": [
+   {
+    "slug": "full-island",
+    "role": "best",
+    "why": [
+     "Day 9–13 5 coast days Mirissa",
+     "Day 3 Listen for the singing fish"
+    ],
+    "note": null
+   },
+   {
+    "slug": "christmas",
+    "role": "shorter",
+    "why": [
+     "Day 7–11 5 coast days Mirissa",
+     "Day 3 Temple of the Tooth"
+    ],
+    "note": null
+   },
+   {
+    "slug": "family-island",
+    "role": "also",
+    "why": [
+     "Day 9–11 3 coast days Mirissa",
+     "Day 4 Temple of the Tooth"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "unawatuna-jungle-beach",
+   "kandy-dance-show",
+   "hiriketiya",
+   "snorkel",
+   "weligama-surf"
+  ]
+ },
+ {
+  "id": "S27",
+  "desc": "Solo backpacker style, December, 10 nights, hiking + tea hills",
+  "planner": {
+   "trip": "surf-chill",
+   "name": "Ride the Waves",
+   "baseNights": 10,
+   "nights": 10,
+   "nd": 0,
+   "also": [
+    "culture-calm",
+    "full-island"
+   ],
+   "people": [
+    1,
+    0
+   ],
+   "priceTotalUsd": 2525,
+   "pricePerPersonUsd": 2525,
+   "perPersonPerNightUsd": 253,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Kitulgala to Kandy",
+     "line": "Rapids on the way to the hills",
+     "effort": "Moderate",
+     "included": [],
+     "addOns": [
+      "rafting"
+     ]
+    },
+    {
+     "day": "Day 2–3",
+     "place": "Ella",
+     "line": "Sunrise hike and the train",
+     "effort": "Moderate",
+     "included": [
+      "adams"
+     ],
+     "addOns": [
+      "train",
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    },
+    {
+     "day": "Day 4",
+     "place": "Yala",
+     "line": "Leopards at gate opening",
+     "effort": "Moderate",
+     "included": [
+      "yala"
+     ],
+     "addOns": [
+      "kataragama",
+      "bundala"
+     ]
+    },
+    {
+     "day": "Day 5–8",
+     "place": "Mirissa",
+     "line": "Surf days in Weligama bay",
+     "effort": "Moderate",
+     "included": [],
+     "addOns": [
+      "whales",
+      "tube",
+      "weligama-surf",
+      "hiriketiya",
+      "coconut-tree-hill",
+      "secret-beach"
+     ]
+    },
+    {
+     "day": "Day 9",
+     "place": "Elpitiya",
+     "line": "Hidden waterfalls by 4×4",
+     "effort": "Moderate",
+     "included": [
+      "falls"
+     ],
+     "addOns": [
+      "cook",
+      "sinharaja"
+     ]
+    },
+    {
+     "day": "Day 10",
+     "place": "Galle",
+     "line": "Fort walk",
+     "effort": "Easy",
+     "included": [
+      "galle"
+     ],
+     "addOns": [
+      "unawatuna-jungle-beach",
+      "stilt-fishermen",
+      "koggala-kayak"
+     ]
+    }
+   ],
+   "season": [
+    [
+     10,
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    {
+     "ok": "From May to September we surf at Arugam Bay instead"
+    }
+   ],
+   "whoFor": [
+    "friends",
+    "solo"
+   ],
+   "suggestedAdds": [
+    "tube",
+    "rafting"
+   ],
+   "addList": [
+    "tube",
+    "rafting",
+    "train",
+    "ella-rock",
+    "nine-arches",
+    "ravana-falls",
+    "weligama-surf",
+    "sinharaja",
+    "koggala-kayak",
+    "kataragama",
+    "bundala",
+    "whales",
+    "hiriketiya",
+    "coconut-tree-hill",
+    "secret-beach",
+    "cook",
+    "unawatuna-jungle-beach",
+    "stilt-fishermen"
+   ]
+  },
+  "home": [
+   {
+    "slug": "culture-calm",
+    "role": "best",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 3–4 Wander among giant royal trees"
+    ],
+    "note": null
+   },
+   {
+    "slug": "surf-chill",
+    "role": "shorter",
+    "why": [
+     "Day 1 White-water rafting",
+     "Day 2–3 Sunrise hike, Little Adam's Peak"
+    ],
+    "note": null
+   },
+   {
+    "slug": "full-island",
+    "role": "longer",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 3 Listen for the singing fish"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "adams",
+   "ritigala",
+   "namal-uyana",
+   "adams-peak",
+   "weligama-surf"
+  ]
+ },
+ {
+  "id": "S28",
+  "desc": "Couple, January, 10 nights, beach first + whales/wildlife",
+  "planner": {
+   "trip": "deep-dive",
+   "name": "Heart of the Island",
+   "baseNights": 10,
+   "nights": 10,
+   "nd": 0,
+   "also": [
+    "culture-calm",
+    "full-island"
+   ],
+   "people": [
+    2,
+    0
+   ],
+   "priceTotalUsd": 2635,
+   "pricePerPersonUsd": 1318,
+   "perPersonPerNightUsd": 132,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Sigiriya",
+     "line": "Land, then drive to the rock country",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Sigiriya",
+     "line": "Climb the palace on a rock",
+     "effort": "Hard",
+     "included": [
+      "sigiriya"
+     ],
+     "addOns": [
+      "dambulla",
+      "pidurangala",
+      "kaudulla"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Polonnaruwa",
+     "line": "Old royal city by bike",
+     "effort": "Moderate",
+     "included": [
+      "polonnaruwa"
+     ],
+     "addOns": [
+      "minneriya",
+      "pasikudah-water-sports",
+      "wasgamuwa"
+     ]
+    },
+    {
+     "day": "Day 4",
+     "place": "Kandy",
+     "line": "Temple drums by the lake",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "peradeniya-gardens",
+      "kandy-dance-show",
+      "pinnawala"
+     ]
+    },
+    {
+     "day": "Day 5",
+     "place": "Nuwara Eliya",
+     "line": "Tea country and cool air",
+     "effort": "Easy",
+     "included": [
+      "tea"
+     ],
+     "addOns": [
+      "adams-peak",
+      "horton-plains",
+      "tea-plucking"
+     ]
+    },
+    {
+     "day": "Day 6",
+     "place": "Ella",
+     "line": "Train through the tea hills",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches"
+     ]
+    },
+    {
+     "day": "Day 7",
+     "place": "Yala",
+     "line": "Leopards at gate opening",
+     "effort": "Moderate",
+     "included": [
+      "yala"
+     ],
+     "addOns": [
+      "udawalawe",
+      "kataragama",
+      "bundala"
+     ]
+    },
+    {
+     "day": "Day 8",
+     "place": "Elpitiya",
+     "line": "Hidden falls near our home",
+     "effort": "Moderate",
+     "included": [
+      "falls"
+     ],
+     "addOns": [
+      "tube",
+      "cook",
+      "sinharaja"
+     ]
+    },
+    {
+     "day": "Day 9–10",
+     "place": "Galle",
+     "line": "Sunset on the fort walls",
+     "effort": "Easy",
+     "included": [
+      "galle"
+     ],
+     "addOns": [
+      "whales",
+      "unawatuna-jungle-beach",
+      "stilt-fishermen",
+      "koggala-kayak"
+     ]
+    },
+    {
+     "day": "Day 11",
+     "place": "Galle to the airport",
+     "line": "Slow morning, then fly",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    }
+   ],
+   "season": [
+    [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     9,
+     10
+    ],
+    {
+     "ok": "Some rain is possible this month",
+     "bad": "Rain on the south and west coasts. Try a Jun–Sep trip"
+    }
+   ],
+   "whoFor": [
+    "slow",
+    "couples"
+   ],
+   "suggestedAdds": [
+    "whales",
+    "kaudulla"
+   ],
+   "addList": [
+    "whales",
+    "kaudulla",
+    "pasikudah-water-sports",
+    "wasgamuwa",
+    "pinnawala",
+    "horton-plains",
+    "udawalawe",
+    "bundala",
+    "sinharaja",
+    "unawatuna-jungle-beach",
+    "dambulla",
+    "pidurangala",
+    "peradeniya-gardens",
+    "kandy-dance-show",
+    "adams-peak",
+    "tea-plucking",
+    "adams",
+    "ella-rock",
+    "nine-arches",
+    "kataragama",
+    "tube",
+    "cook",
+    "stilt-fishermen",
+    "koggala-kayak"
+   ]
+  },
+  "home": [
+   {
+    "slug": "full-island",
+    "role": "best",
+    "why": [
+     "Day 9–13 5 coast days Mirissa",
+     "Day 2 Find elephants at a wild lake"
+    ],
+    "note": null
+   },
+   {
+    "slug": "christmas",
+    "role": "shorter",
+    "why": [
+     "Day 7–11 5 coast days Mirissa",
+     "Day 2 Find elephants at a wild lake"
+    ],
+    "note": null
+   },
+   {
+    "slug": "grand-island",
+    "role": "longer",
+    "why": [
+     "Day 13–20 8 coast days Mirissa",
+     "Day 2 Look for leopards in quiet forest"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "whales",
+   "unawatuna-jungle-beach",
+   "yala",
+   "hiriketiya",
+   "snorkel"
+  ]
+ },
+ {
+  "id": "S29",
+  "desc": "Group of 4 older friends, March, 10 nights, culture at an easy pace",
+  "planner": {
+   "trip": "deep-dive",
+   "name": "Heart of the Island",
+   "baseNights": 10,
+   "nights": 10,
+   "nd": 0,
+   "also": [
+    "culture-calm",
+    "slow-gentle"
+   ],
+   "people": [
+    4,
+    0
+   ],
+   "priceTotalUsd": 4585,
+   "pricePerPersonUsd": 1146,
+   "perPersonPerNightUsd": 115,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Sigiriya",
+     "line": "Land, then drive to the rock country",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Sigiriya",
+     "line": "Climb the palace on a rock",
+     "effort": "Hard",
+     "included": [
+      "sigiriya"
+     ],
+     "addOns": [
+      "dambulla",
+      "pidurangala",
+      "kaudulla"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Polonnaruwa",
+     "line": "Old royal city by bike",
+     "effort": "Moderate",
+     "included": [
+      "polonnaruwa"
+     ],
+     "addOns": [
+      "minneriya",
+      "pasikudah-water-sports",
+      "wasgamuwa"
+     ]
+    },
+    {
+     "day": "Day 4",
+     "place": "Kandy",
+     "line": "Temple drums by the lake",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "peradeniya-gardens",
+      "kandy-dance-show",
+      "pinnawala"
+     ]
+    },
+    {
+     "day": "Day 5",
+     "place": "Nuwara Eliya",
+     "line": "Tea country and cool air",
+     "effort": "Easy",
+     "included": [
+      "tea"
+     ],
+     "addOns": [
+      "adams-peak",
+      "horton-plains",
+      "tea-plucking"
+     ]
+    },
+    {
+     "day": "Day 6",
+     "place": "Ella",
+     "line": "Train through the tea hills",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches"
+     ]
+    },
+    {
+     "day": "Day 7",
+     "place": "Yala",
+     "line": "Leopards at gate opening",
+     "effort": "Moderate",
+     "included": [
+      "yala"
+     ],
+     "addOns": [
+      "udawalawe",
+      "kataragama",
+      "bundala"
+     ]
+    },
+    {
+     "day": "Day 8",
+     "place": "Elpitiya",
+     "line": "Hidden falls near our home",
+     "effort": "Moderate",
+     "included": [
+      "falls"
+     ],
+     "addOns": [
+      "tube",
+      "cook",
+      "sinharaja"
+     ]
+    },
+    {
+     "day": "Day 9–10",
+     "place": "Galle",
+     "line": "Sunset on the fort walls",
+     "effort": "Easy",
+     "included": [
+      "galle"
+     ],
+     "addOns": [
+      "whales",
+      "unawatuna-jungle-beach",
+      "stilt-fishermen",
+      "koggala-kayak"
+     ]
+    },
+    {
+     "day": "Day 11",
+     "place": "Galle to the airport",
+     "line": "Slow morning, then fly",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    }
+   ],
+   "season": [
+    [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     9,
+     10
+    ],
+    {
+     "ok": "Some rain is possible this month",
+     "bad": "Rain on the south and west coasts. Try a Jun–Sep trip"
+    }
+   ],
+   "whoFor": [
+    "slow",
+    "couples"
+   ],
+   "suggestedAdds": [
+    "dambulla",
+    "kataragama"
+   ],
+   "addList": [
+    "dambulla",
+    "kataragama",
+    "kaudulla",
+    "pasikudah-water-sports",
+    "wasgamuwa",
+    "peradeniya-gardens",
+    "kandy-dance-show",
+    "pinnawala",
+    "tea-plucking",
+    "nine-arches",
+    "udawalawe",
+    "bundala",
+    "tube",
+    "cook",
+    "whales",
+    "unawatuna-jungle-beach",
+    "stilt-fishermen",
+    "koggala-kayak"
+   ]
+  },
+  "home": [
+   {
+    "slug": "deep-dive",
+    "role": "best",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 2 Dambulla cave temple"
+    ],
+    "note": null
+   },
+   {
+    "slug": "ramayana-trail",
+    "role": "shorter",
+    "why": [
+     "Day 2 Temple of the Tooth",
+     "Day 3 Climb Sri Pada for sunrise"
+    ],
+    "note": null
+   },
+   {
+    "slug": "culture-calm",
+    "role": "longer",
+    "why": [
+     "Day 2 Dambulla cave temple",
+     "Day 2 Climb the palace on a rock"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "galle",
+   "tooth",
+   "dambulla",
+   "anuradhapura",
+   "gangaramaya-temple"
+  ]
+ },
+ {
+  "id": "S30",
+  "desc": "Couple, September, 10 nights, culture + tea hills",
+  "planner": {
+   "trip": "summer-island",
+   "name": "Sunrise Coast & Ancient Kings",
+   "baseNights": 12,
+   "nights": 10,
+   "nd": -2,
+   "also": [
+    "green-season-east",
+    "summer-honeymoon"
+   ],
+   "people": [
+    2,
+    0
+   ],
+   "priceTotalUsd": 2635,
+   "pricePerPersonUsd": 1318,
+   "perPersonPerNightUsd": 132,
+   "priceNote": "Boutique hotels; hotel and some prices are samples",
+   "days": [
+    {
+     "day": "Day 1",
+     "place": "Airport to Sigiriya",
+     "line": "Land, then drive to the rock country",
+     "effort": "Easy",
+     "included": [],
+     "addOns": []
+    },
+    {
+     "day": "Day 2",
+     "place": "Sigiriya",
+     "line": "Climb the palace on a rock",
+     "effort": "Hard",
+     "included": [
+      "sigiriya"
+     ],
+     "addOns": [
+      "dambulla",
+      "pidurangala",
+      "kaudulla"
+     ]
+    },
+    {
+     "day": "Day 3",
+     "place": "Minneriya",
+     "line": "The great elephant gathering",
+     "effort": "Easy",
+     "included": [
+      "minneriya"
+     ],
+     "addOns": [
+      "polonnaruwa",
+      "aukana",
+      "ayurveda"
+     ]
+    },
+    {
+     "day": "Day 4–7",
+     "place": "Trincomalee",
+     "line": "Four days on the calm east coast",
+     "effort": "Easy",
+     "included": [],
+     "addOns": [
+      "trinco-whales",
+      "nilaveli-marble-beach",
+      "pigeon-island-snorkel",
+      "koneswaram-temple",
+      "kanniya-hot-springs"
+     ]
+    },
+    {
+     "day": "Day 8–9",
+     "place": "Kandy",
+     "line": "Temple drums; the Perahera in August",
+     "effort": "Easy",
+     "included": [
+      "tooth"
+     ],
+     "addOns": [
+      "peradeniya-gardens",
+      "kandy-dance-show",
+      "pinnawala",
+      "esala-perahera"
+     ]
+    },
+    {
+     "day": "Day 10",
+     "place": "Nuwara Eliya",
+     "line": "Tea country and cool air",
+     "effort": "Easy",
+     "included": [
+      "tea"
+     ],
+     "addOns": [
+      "horton-plains",
+      "tea-plucking",
+      "gregory-lake"
+     ]
+    },
+    {
+     "day": "Day 11–12",
+     "place": "Ella",
+     "line": "The train and easy hill walks",
+     "effort": "Easy",
+     "included": [
+      "train"
+     ],
+     "addOns": [
+      "adams",
+      "ella-rock",
+      "nine-arches",
+      "ravana-falls"
+     ]
+    }
+   ],
+   "season": [
+    [
+     5,
+     6,
+     7,
+     8
+    ],
+    [
+     3,
+     4,
+     9
+    ],
+    {
+     "ok": "Good, with some showers",
+     "bad": "The east coast is rainy now. Try a Dec–Apr trip"
+    }
+   ],
+   "whoFor": [
+    "couples",
+    "friends",
+    "solo"
+   ],
+   "suggestedAdds": [
+    "aukana",
+    "dambulla"
+   ],
+   "addList": [
+    "aukana",
+    "dambulla",
+    "pidurangala",
+    "polonnaruwa",
+    "ayurveda",
+    "nilaveli-marble-beach",
+    "koneswaram-temple",
+    "kanniya-hot-springs",
+    "peradeniya-gardens",
+    "horton-plains",
+    "tea-plucking",
+    "gregory-lake",
+    "adams",
+    "nine-arches",
+    "ravana-falls",
+    "kaudulla",
+    "trinco-whales",
+    "pigeon-island-snorkel",
+    "kandy-dance-show",
+    "pinnawala",
+    "ella-rock"
+   ]
+  },
+  "home": [
+   {
+    "slug": "summer-island",
+    "role": "best",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 3 See a giant Buddha carved in stone"
+    ],
+    "note": null
+   },
+   {
+    "slug": "green-season-east",
+    "role": "shorter",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 3 See a giant Buddha carved in stone"
+    ],
+    "note": null
+   },
+   {
+    "slug": "summer-family",
+    "role": "longer",
+    "why": [
+     "Day 2 Climb the palace on a rock",
+     "Day 3 See a giant Buddha carved in stone"
+    ],
+    "note": null
+   }
+  ],
+  "kotiyaPicks": [
+   "mihintale",
+   "aukana",
+   "lunuganga",
+   "elephant-rock-muhudu",
+   "nilaveli-marble-beach"
+  ]
+ }
+]

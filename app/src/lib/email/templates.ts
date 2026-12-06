@@ -12,6 +12,7 @@ export type BookingMail = {
   to: string; name: string; ref: string; title: string; summary: string[]; lines: Line[]; total: number; due: number; payInFull: boolean;
   kind: "trip" | "day_trip" | "car_hire"; date: string | null; method: "bank_transfer" | "payhere"; ownHotels: boolean;
   /** absolute links */ myBooking: string; payLink?: string;
+  /** "Anything else you'd like?" (Dulan, 2026-12-06) */ request?: string | null;
   bank: { sample: boolean; note?: string; rows: string[][] };
 };
 export type ReceiptMail = { to: string; name: string; ref: string; title: string; paid: number; total: number; providerRef: string; myBooking: string };
@@ -67,6 +68,7 @@ export function bookingEmail(m: BookingMail, say: SayMail): Mail {
     if (m.bank.sample) parts.push(p(m.bank.note ?? say("bankSample")));
   }
   if (m.ownHotels) parts.push(h(say("hotels")), p(say("hotelsText")));
+  if (m.request) parts.push(p(say("yourRequest", { text: m.request })), p(say("requestReply")));
   parts.push(h(say("myBooking")), p(say("myBookingText")), button(say("openBooking"), m.myBooking),
     p(say("openWithCode", { ref: m.ref })),
     p(say("crewWhatsApp")));
@@ -98,6 +100,17 @@ export function planEmail(m: PlanMail, say: SayMail): Mail {
     button(say("bookTrip"), m.bookLink),
     p(say("planOnce")),
   ]);
+}
+
+export type RequestMail = { to: string; name: string; ref: string; title: string; wa: string; email: string; request: string };
+/** To our crew: a guest asked for something we don't offer yet, with their booking (Dulan, 2026-12-06). */
+export function requestEmail(m: RequestMail, say: SayMail): Mail {
+  return mail(say, m.to, say("requestSubject", { ref: m.ref, name: m.name }), [
+    h1(say("requestHi", { name: m.name })),
+    p(m.request),
+    list([say("requestBooking", { ref: m.ref, title: m.title }), say("requestContacts", { wa: m.wa, email: m.email })]),
+    p(say("requestTodo")),
+  ], `request-${m.ref}`);
 }
 
 export type CallbackMail = { to: string; name: string; phone: string; bestTime: string | null; id: number };

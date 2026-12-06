@@ -115,15 +115,33 @@ export function driveTime(minutes: number, say: SayDrive) {
   return say("time", { h: Math.floor(m / 60), m: m % 60 });
 }
 
-/** "Is this trip right for you?": hard days, the longest drive, total km. */
-export function tripFacts(days: Day[], legs: Record<string, Leg>, coords: Record<string, LatLng | null>) {
+/** "Is this trip right for you?": hard days, total km, the longest drive between stops, and the airport drives on arrival and at the end, shown apart (Dulan, 2026-12-06). */
+export function tripFacts(days: Day[], legs: Record<string, Leg>, coords: Record<string, LatLng | null>, { home = true } = {}) {
   let km = 0, longest: { leg: Leg; from: string; to: string } | null = null;
+  const all: { leg: Leg; from: string; to: string }[] = [];
   for (const [a, b] of dayPlaces(days)) {
     if (a === b) continue;
     const L = leg(a, b, legs, coords);
     if (!L) continue;
     km += L.km;
-    if (!longest || L.minutes > longest.leg.minutes) longest = { leg: L, from: a, to: b };
+    all.push({ leg: L, from: a, to: b });
+    if (a !== "airport" && b !== "airport" && (!longest || L.minutes > longest.leg.minutes)) longest = { leg: L, from: a, to: b };
   }
-  return { hard: days.filter((d) => d.effort === "Hard").length, km, longest };
+  const end = all[all.length - 1]?.to; // the guest always drives back: add it when the days stop before the airport
+  if (home && end && end !== "airport") { const L = leg(end, "airport", legs, coords); if (L) { km += L.km; all.push({ leg: L, from: end, to: "airport" }); } }
+  const arrive = all[0]?.from === "airport" ? all[0].leg.minutes : null, last = all[all.length - 1], depart = last?.to === "airport" ? last.leg.minutes : null;
+  return { hard: days.filter((d) => d.effort === "Hard").length, km, longest, arrive, depart };
+}
+
+/** The most nights a guest can add at one stop (Dulan, 2026-12-06). */
+export const MAX_ADDED_NIGHTS = 3;
+/** Add nights at stops ("Add a night in Ella", Dulan 2026-12-06): the first day that ends at each stop gets them; later day labels move on. */
+export function addNights(days: Day[], xn: Record<string, number>) {
+  if (!Object.values(xn).some((n) => n > 0)) return days;
+  const d = days.map((x) => ({ ...x })), dep = d.length > 0 && isDeparture(d[d.length - 1]), st = dep ? d.length - 1 : d.length, P = dayPlaces(d);
+  const len = d.map((x, i) => (i < st ? dayLength(x.dayLabel) || 1 : 1)), done = new Set<string>();
+  for (let i = 0; i < st; i++) { const p = P[i][1]; if (xn[p] > 0 && !done.has(p)) { len[i] += Math.min(MAX_ADDED_NIGHTS, xn[p]); done.add(p); } }
+  let day = 1;
+  d.forEach((x, i) => { const l = len[i]; x.dayLabel = l > 1 ? `Day ${day}–${day + l - 1}` : `Day ${day}`; day += l; });
+  return d;
 }

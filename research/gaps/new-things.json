@@ -1,0 +1,1379 @@
+{
+ "about": "Gap list for MadeForSriLanka, 2026-12-05. Research only. Things the travel market names that our 102 things do not have. market_mentions = number of OPENED guide or operator pages that name it (snippet-only evidence is listed apart and does not count). score = market_mentions + 2 x number of weak spots filled (families_jun_sep, east_coast_summer, couples_beach, slow_travellers). Tour prices marked snippet come from search results, not opened pages. Ticket USD at 332.11 LKR per USD. nearby_trips are matched by stop to trip names in website/product-truth.md, not checked day by day. Skipped on purpose: Dehiwala and National Zoo (captive animals; Rough Guides kids, KimKim), Vedda community walk (1 page, cultural-ethics), seaplane scenic flight (1 page, price found only for Colombo), Sembuwatta lake, Aluvihare, Muthurajawela, Ravana Pool Club, cricket match (1 page each or event-dependent), Pettah market (likely inside our Colombo tours). Blocked: lonelyplanet.com (403), bluelankatours.com (bot check), theculturetrip.com (503), lakpura.com product pages (403), Lonely Planet Pekoe article (403).",
+ "weak_spots": [
+  "families_jun_sep",
+  "east_coast_summer",
+  "couples_beach",
+  "slow_travellers"
+ ],
+ "items": [
+  {
+   "id": "bentota-beach-stay",
+   "name_plain": "Bentota beach stay: calm sea and a long golden beach",
+   "place": "Bentota Beach",
+   "region": "south-coast",
+   "nearest_stop": "bentota",
+   "tags": [
+    "beach",
+    "calm"
+   ],
+   "tile": "beach",
+   "what": "Bentota has a wide, flat golden beach with calm water for swimming. Guides name it as the easy family and couples beach base, with the river and hotels close by.",
+   "duration_hours": 5,
+   "best_months": [
+    10,
+    11,
+    0,
+    1,
+    2,
+    3
+   ],
+   "months_source": "https://www.roughguides.com/sri-lanka/best-beaches/ (Nov-Apr; Dec-Mar steadiest)",
+   "closed_or_off": null,
+   "effort": "Easy",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": null,
+   "tour": null,
+   "ethics_flag": null,
+   "sources": [
+    "https://flashpackingfamily.com/things-to-do-in-sri-lanka-with-kids/",
+    "https://www.kuoni.co.uk/inspiration/family-holidays-in-sri-lanka-where-to-go-and-what-to-do/",
+    "https://www.responsibletravel.com/holidays/honeymoon-ideas/travel-guide/sri-lanka",
+    "https://www.roughguides.com/sri-lanka/best-beaches/",
+    "https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/",
+    "https://www.roughguides.com/sri-lanka/things-to-do/"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://www.roughguides.com/sri-lanka/things-to-do/",
+    "https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/",
+    "https://flashpackingfamily.com/things-to-do-in-sri-lanka-with-kids/",
+    "https://www.roughguides.com/sri-lanka/best-beaches/",
+    "https://www.responsibletravel.com/holidays/honeymoon-ideas/travel-guide/sri-lanka",
+    "https://www.kuoni.co.uk/inspiration/family-holidays-in-sri-lanka-where-to-go-and-what-to-do/"
+   ],
+   "market_mentions": 6,
+   "snippet_only_sources": [],
+   "fills": [
+    "couples_beach",
+    "slow_travellers"
+   ],
+   "nearby_trips": [
+    "Barefoot South Coast (4n)",
+    "Honeymoon Bliss (9n)",
+    "Heal & Restore (14n)",
+    "Two Weeks in Paradise (14n)",
+    "Gentle Island (12n)"
+   ],
+   "confidence": "high",
+   "notes": "Beach is free; no ticket. Not a Jun-Sep beach (guides give Nov-Apr). We only have Bentota watersports and Lunuganga, not the beach stay.",
+   "score": 10,
+   "rank": 1
+  },
+  {
+   "id": "uppuveli-beach",
+   "name_plain": "Uppuveli beach: shallow, quiet water near Trincomalee",
+   "place": "Uppuveli, Trincomalee",
+   "region": "east-coast",
+   "nearest_stop": "trinco",
+   "tags": [
+    "beach",
+    "calm"
+   ],
+   "tile": "beach",
+   "what": "A quiet beach just north of Trincomalee where the sea stays shallow for a long way out. Guides say it is calmer than Nilaveli and good for swimming in the dry east-coast summer.",
+   "duration_hours": 4,
+   "best_months": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "months_source": "https://www.roughguides.com/sri-lanka/best-beaches/ (May-Sep)",
+   "closed_or_off": "Strong currents Oct-Feb on the Trincomalee coast (Rough Guides, Nilaveli row): https://www.roughguides.com/sri-lanka/best-beaches/",
+   "effort": "Easy",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": null,
+   "tour": null,
+   "ethics_flag": null,
+   "sources": [
+    "https://www.outlooktraveller.com/amp/story/experiences/places-of-interest/have-you-checked-out-these-hidden-gems-in-sri-lanka",
+    "https://www.roughguides.com/sri-lanka/best-beaches/",
+    "https://www.roughguides.com/sri-lanka/east/",
+    "https://www.wtravelmagazine.com/the-sri-lankan-coast-the-guidebooks-forget-in-july/"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://www.roughguides.com/sri-lanka/best-beaches/",
+    "https://www.wtravelmagazine.com/the-sri-lankan-coast-the-guidebooks-forget-in-july/",
+    "https://www.outlooktraveller.com/amp/story/experiences/places-of-interest/have-you-checked-out-these-hidden-gems-in-sri-lanka",
+    "https://www.roughguides.com/sri-lanka/east/"
+   ],
+   "market_mentions": 4,
+   "snippet_only_sources": [
+    "https://www.lakpura.com/pages/uppuveli-city",
+    "https://www.roughguides.com/destinations/asia/sri-lanka/east/north-trincomalee/uppuveli"
+   ],
+   "fills": [
+    "east_coast_summer",
+    "families_jun_sep",
+    "couples_beach"
+   ],
+   "nearby_trips": [
+    "Elephants & Sandcastles (14n)",
+    "A Week on the Sunrise Coast (8n)",
+    "Honeymoon on the Sunrise Coast (10n)",
+    "Sunrise Coast & Ancient Kings (12n)"
+   ],
+   "confidence": "high",
+   "notes": "Fills our biggest summer gap with a calm family beach. Snippet: July is the peak month and hotels fill (lakpura and others, not opened). We already have Nilaveli Marble Beach and Pigeon Island.",
+   "score": 10,
+   "rank": 2
+  },
+  {
+   "id": "yapahuwa-rock-fortress",
+   "name_plain": "Yapahuwa rock fortress: lion stairs and a medieval capital",
+   "place": "Yapahuwa (near Dambulla / Maho)",
+   "region": "cultural-triangle",
+   "nearest_stop": "sigiriya",
+   "tags": [
+    "hist",
+    "adv"
+   ],
+   "tile": "hist",
+   "what": "A short, steep stone staircase flanked by carved lions leads to a medieval royal fort on a rock. It is quiet, with wide views from the top.",
+   "duration_hours": 3,
+   "best_months": null,
+   "months_source": null,
+   "closed_or_off": null,
+   "effort": "Moderate",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": {
+    "usd": 6.0,
+    "source": "https://www.saltinourhair.com/sri-lanka/yapahuwa-rock-fortress",
+    "note": "LKR 2,000 (page says about USD 6.50; USD 6.0 at 332.11). Reseller ticket USD 8.95 and guided USD 22.63 on lakpura (snippet)."
+   },
+   "tour": {
+    "typical_usd": 100,
+    "low_usd": 100,
+    "high_usd": 100,
+    "listings": 1,
+    "unit": "per person",
+    "status": "snippet: Pelago day tour from Sigiriya, Yapahuwa is 1.5 h of it, ticket not included",
+    "urls": [
+     "https://www.pelago.com/en/activity/ppxiadb9u-yapahuwa-ancient-kingdom-from-sigiriya-sigiriya"
+    ]
+   },
+   "ethics_flag": null,
+   "sources": [
+    "https://jetwinghotels.com/islandinsider/travel-spots-10-uncommon-places-and-hidden-attractions-in-sri-lanka/",
+    "https://roughguides.com/sri-lanka/itineraries/10-days-in-sri-lanka-itinerary",
+    "https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/",
+    "https://www.saltinourhair.com/sri-lanka/yapahuwa-rock-fortress",
+    "https://www.srilankatailormade.com/jetwing-blogs/hidden-gems-in-sri-lanka-youve-never-heard-of/"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/",
+    "https://www.srilankatailormade.com/jetwing-blogs/hidden-gems-in-sri-lanka-youve-never-heard-of/",
+    "https://jetwinghotels.com/islandinsider/travel-spots-10-uncommon-places-and-hidden-attractions-in-sri-lanka/",
+    "https://roughguides.com/sri-lanka/itineraries/10-days-in-sri-lanka-itinerary",
+    "https://www.saltinourhair.com/sri-lanka/yapahuwa-rock-fortress"
+   ],
+   "market_mentions": 5,
+   "snippet_only_sources": [
+    "https://lakpura.com/products/yapahuwa-rock-fortress-entrance-tickets"
+   ],
+   "fills": [
+    "families_jun_sep",
+    "slow_travellers"
+   ],
+   "nearby_trips": [
+    "Heart of the Island (10n)",
+    "Sunrise Coast & Ancient Kings (12n)",
+    "Temples, Tea & Calm (12n)"
+   ],
+   "confidence": "high",
+   "notes": "Opens 8 AM. The author went in August on a clear day in the dry zone (this is not a rain warning). Final summit path is steep: wear proper shoes. Rough Guides family itinerary uses it. Few places to sleep: do it as a day trip from Dambulla or Sigiriya. Kandy about 2.5 h by car.",
+   "score": 9,
+   "rank": 3
+  },
+  {
+   "id": "unawatuna-beach",
+   "name_plain": "Unawatuna beach: calm reef bay for swimming",
+   "place": "Unawatuna",
+   "region": "south-coast",
+   "nearest_stop": "galle",
+   "tags": [
+    "beach",
+    "calm"
+   ],
+   "tile": "beach",
+   "what": "A beach behind an offshore reef, with calm and warm water that weak swimmers and children can use. It is a short drive from Galle Fort.",
+   "duration_hours": 3,
+   "best_months": [
+    11,
+    0,
+    1,
+    2,
+    3
+   ],
+   "months_source": "https://www.roughguides.com/sri-lanka/best-beaches/ (Dec-Apr; Feb calmest)",
+   "closed_or_off": null,
+   "effort": "Easy",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": null,
+   "tour": null,
+   "ethics_flag": null,
+   "sources": [
+    "https://www.kimkim.com/c/sri-lanka-for-families-cultural-triangle-south-coast-7-days",
+    "https://www.responsibletravel.com/holidays/honeymoon-ideas/travel-guide/sri-lanka",
+    "https://www.roughguides.com/sri-lanka/best-beaches/",
+    "https://www.thecommonwanderer.com/blog/sri-lanka-family-itinerary"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://www.roughguides.com/sri-lanka/best-beaches/",
+    "https://www.responsibletravel.com/holidays/honeymoon-ideas/travel-guide/sri-lanka",
+    "https://www.kimkim.com/c/sri-lanka-for-families-cultural-triangle-south-coast-7-days",
+    "https://www.thecommonwanderer.com/blog/sri-lanka-family-itinerary"
+   ],
+   "market_mentions": 4,
+   "snippet_only_sources": [],
+   "fills": [
+    "couples_beach",
+    "slow_travellers"
+   ],
+   "nearby_trips": [
+    "Barefoot South Coast (4n)",
+    "Honeymoon Bliss (9n)",
+    "Little Explorers (12n)"
+   ],
+   "confidence": "high",
+   "notes": "We already have Jungle Beach and Unawatuna nights, but not the main swimming bay. Could be merged with Dalawella as one \"calm bays near Galle\" item.",
+   "score": 8,
+   "rank": 4
+  },
+  {
+   "id": "kandy-three-temple-loop",
+   "name_plain": "Kandy three-temple loop: Embekke, Lankathilaka, Gadaladeniya",
+   "place": "Near Kandy",
+   "region": "kandy-hills",
+   "nearest_stop": "kandy",
+   "tags": [
+    "hist",
+    "loc"
+   ],
+   "tile": "hist",
+   "what": "A half-day tour of three older temples outside Kandy, with wood carvings and hillside stairs. Quieter than the Temple of the Tooth.",
+   "duration_hours": 4,
+   "best_months": null,
+   "months_source": null,
+   "closed_or_off": null,
+   "effort": "Moderate",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": {
+    "usd": null,
+    "source": null,
+    "note": "Fees vary by tour; Gadaladeniya shown free on one listing (snippet)."
+   },
+   "tour": {
+    "typical_usd": 43,
+    "low_usd": 21,
+    "high_usd": 65,
+    "listings": 3,
+    "unit": "per person",
+    "status": "snippet: tuk-tuk 21.21, day tour from 43.20, cycling from 65 (AAA, Lakpura search results)",
+    "urls": [
+     "https://www.aaa.com/tripcanvas/thing-to-do/three-temples-loop-with-spice-trail-one-day-tour-142730P106",
+     "https://www.lakpura.com/products/3-temple-loop-cycling-tour-from-kandy-city"
+    ]
+   },
+   "ethics_flag": null,
+   "sources": [
+    "https://jetwinghotels.com/islandinsider/travel-spots-10-uncommon-places-and-hidden-attractions-in-sri-lanka/",
+    "https://www.kuoni.co.uk/inspiration/family-holidays-in-sri-lanka-where-to-go-and-what-to-do/",
+    "https://www.scottdunn.com/hk/sri-lanka/things-to-do/kandy-temple-trail",
+    "https://www.thecommonwanderer.com/blog/sri-lanka-family-itinerary"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://www.kuoni.co.uk/inspiration/family-holidays-in-sri-lanka-where-to-go-and-what-to-do/",
+    "https://www.thecommonwanderer.com/blog/sri-lanka-family-itinerary",
+    "https://jetwinghotels.com/islandinsider/travel-spots-10-uncommon-places-and-hidden-attractions-in-sri-lanka/",
+    "https://www.scottdunn.com/hk/sri-lanka/things-to-do/kandy-temple-trail"
+   ],
+   "market_mentions": 4,
+   "snippet_only_sources": [],
+   "fills": [
+    "slow_travellers",
+    "families_jun_sep"
+   ],
+   "nearby_trips": [
+    "48 Hours in the Hill Capital (2n)",
+    "Temples, Tea & Calm (12n)",
+    "Heart of the Island (10n)"
+   ],
+   "confidence": "high",
+   "notes": "Scott Dunn grades it Moderate and says Lankathilaka has a hillside stair (opened). Shoes off, dress code applies.",
+   "score": 8,
+   "rank": 5
+  },
+  {
+   "id": "tangalle-beaches",
+   "name_plain": "Tangalle quiet coves: Goyambokka and Medaketiya",
+   "place": "Tangalle",
+   "region": "south-coast",
+   "nearest_stop": "mirissa",
+   "tags": [
+    "beach",
+    "calm"
+   ],
+   "tile": "beach",
+   "what": "Palm-lined, quiet coves east of Mirissa. Goyambokka is the sheltered one for swimming. Medaketiya and the wider beaches have strong waves.",
+   "duration_hours": 4,
+   "best_months": [
+    11,
+    0,
+    1,
+    2,
+    3
+   ],
+   "months_source": "https://www.roughguides.com/sri-lanka/best-beaches/ (Dec-Apr)",
+   "closed_or_off": null,
+   "effort": "Easy",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": null,
+   "tour": null,
+   "ethics_flag": null,
+   "sources": [
+    "https://www.kuoni.co.uk/inspiration/family-holidays-in-sri-lanka-where-to-go-and-what-to-do/",
+    "https://www.roughguides.com/sri-lanka/best-beaches/",
+    "https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/",
+    "https://www.roughguides.com/sri-lanka/best-beaches/",
+    "https://www.kuoni.co.uk/inspiration/family-holidays-in-sri-lanka-where-to-go-and-what-to-do/"
+   ],
+   "market_mentions": 3,
+   "snippet_only_sources": [
+    "https://pickyourtrail.com/attractions/sri-lanka/tangalle-beach",
+    "https://www.roughguides.com/destinations/asia/sri-lanka/south/tangalla-around/around-tangalla"
+   ],
+   "fills": [
+    "couples_beach",
+    "slow_travellers"
+   ],
+   "nearby_trips": [
+    "Barefoot South Coast (4n)",
+    "Honeymoon Bliss (9n)"
+   ],
+   "confidence": "medium",
+   "notes": "Safety: Rough Guides says the coves are calm but Marakolliya is more exposed than Medaketiya (opened). A snippet says Rough Guides warns of steep shelving and currents at Medaketiya (not opened). Rekawa turtle walk is already in our list. Mirissa is our nearest stop; the distance to Tangalle is not sourced.",
+   "score": 7,
+   "rank": 6
+  },
+  {
+   "id": "kandy-lake-walk",
+   "name_plain": "Kandy Lake walk and the hilltop Buddha statue",
+   "place": "Kandy Lake, Bahirawakanda",
+   "region": "kandy-hills",
+   "nearest_stop": "kandy",
+   "tags": [
+    "calm",
+    "loc"
+   ],
+   "tile": "calm",
+   "what": "An easy walk round the town lake next to the Tooth temple, then up to the large white Buddha statue for city views.",
+   "duration_hours": 2,
+   "best_months": null,
+   "months_source": null,
+   "closed_or_off": null,
+   "effort": "Easy",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": {
+    "usd": null,
+    "source": null,
+    "note": "No ticket found."
+   },
+   "tour": null,
+   "ethics_flag": null,
+   "sources": [
+    "https://uk.trip.com/toplist/tripbest/sri-lanka-best-things-to-do-10070100084090",
+    "https://www.kimkim.com/c/sri-lanka-for-families-cultural-triangle-south-coast-7-days",
+    "https://www.thecommonwanderer.com/blog/sri-lanka-family-itinerary"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://uk.trip.com/toplist/tripbest/sri-lanka-best-things-to-do-10070100084090",
+    "https://www.kimkim.com/c/sri-lanka-for-families-cultural-triangle-south-coast-7-days",
+    "https://www.thecommonwanderer.com/blog/sri-lanka-family-itinerary"
+   ],
+   "market_mentions": 3,
+   "snippet_only_sources": [],
+   "fills": [
+    "slow_travellers",
+    "families_jun_sep"
+   ],
+   "nearby_trips": [
+    "48 Hours in the Hill Capital (2n)",
+    "Night of a Thousand Drums (6n)",
+    "Little Explorers (12n)"
+   ],
+   "confidence": "medium",
+   "notes": "Trip.com ranks Kandy Lake 4.7 (traveller score, not editorial). Cost not sourced. A good evening walk after the dance show we already have.",
+   "score": 7,
+   "rank": 7
+  },
+  {
+   "id": "mirissa-beach-day",
+   "name_plain": "Mirissa beach day: reef-calm bay and sunsets",
+   "place": "Mirissa",
+   "region": "south-coast",
+   "nearest_stop": "mirissa",
+   "tags": [
+    "beach",
+    "calm"
+   ],
+   "tile": "beach",
+   "what": "A relaxed bay where the reef keeps the water calm in the day. Named as a place to swim and rest between the whale and sunrise trips we already have.",
+   "duration_hours": 3,
+   "best_months": [
+    10,
+    11,
+    0,
+    1,
+    2,
+    3
+   ],
+   "months_source": "https://www.roughguides.com/sri-lanka/best-beaches/ (Nov-Apr)",
+   "closed_or_off": null,
+   "effort": "Easy",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": null,
+   "tour": null,
+   "ethics_flag": null,
+   "sources": [
+    "https://www.roughguides.com/sri-lanka/best-beaches/",
+    "https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/",
+    "https://www.roughguides.com/sri-lanka/things-to-do/",
+    "https://www.thecommonwanderer.com/blog/sri-lanka-family-itinerary"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://www.roughguides.com/sri-lanka/things-to-do/",
+    "https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/",
+    "https://www.roughguides.com/sri-lanka/best-beaches/",
+    "https://www.thecommonwanderer.com/blog/sri-lanka-family-itinerary"
+   ],
+   "market_mentions": 4,
+   "snippet_only_sources": [],
+   "fills": [
+    "couples_beach"
+   ],
+   "nearby_trips": [
+    "Barefoot South Coast (4n)",
+    "Leopards & Whales (5n)",
+    "Honeymoon Bliss (9n)"
+   ],
+   "confidence": "medium",
+   "notes": "Low priority: overlaps whales, Coconut Tree Hill and Secret Beach. Rough Guides kids page rates Mirissa as best for older children.",
+   "score": 6,
+   "rank": 8
+  },
+  {
+   "id": "diyaluma-falls-hike",
+   "name_plain": "Diyaluma Falls: hike to the top pools",
+   "place": "Koslanda, near Ella",
+   "region": "kandy-hills",
+   "nearest_stop": "ella",
+   "tags": [
+    "adv"
+   ],
+   "tile": "adv",
+   "what": "Sri Lanka's second-highest waterfall, 220 m. A 30 to 45 minute walk from the Poonagala side leads to rock pools at the top.",
+   "duration_hours": 3,
+   "best_months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "months_source": "https://www.srilankatailormade.com/jetwing-hotspots/diyaluma-falls/ (May-Oct); other snippets disagree",
+   "closed_or_off": "Swimming near the drop-off is unsafe in monsoon (saltinourhair, opened). Not a closure.",
+   "effort": "Moderate",
+   "kids_ok": true,
+   "min_age": "older kids (Common Wanderer says older kids; no number)",
+   "ticket": {
+    "usd": null,
+    "source": null,
+    "note": "Entry fee not mentioned on opened pages."
+   },
+   "tour": {
+    "typical_usd": 4.5,
+    "status": "local guide about LKR 1,500 (saltinourhair, opened); a guide fee, not a tour price"
+   },
+   "ethics_flag": "Elephants are active near the trail: do not walk alone or at dark (saltinourhair). The pool edge is dangerous: no headfirst dives.",
+   "sources": [
+    "https://www.saltinourhair.com/sri-lanka/diyaluma-falls-sri-lanka",
+    "https://www.srilankatailormade.com/jetwing-hotspots/diyaluma-falls/",
+    "https://www.thecommonwanderer.com/blog/sri-lanka-family-itinerary",
+    "https://www.wildjunket.com/things-to-do-in-sri-lanka/"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://www.wildjunket.com/things-to-do-in-sri-lanka/",
+    "https://www.thecommonwanderer.com/blog/sri-lanka-family-itinerary",
+    "https://www.saltinourhair.com/sri-lanka/diyaluma-falls-sri-lanka",
+    "https://www.srilankatailormade.com/jetwing-hotspots/diyaluma-falls/"
+   ],
+   "market_mentions": 4,
+   "snippet_only_sources": [
+    "https://www.tripadvisor.co.uk/Attractions-g2136793-Activities-Koslanda_Uva_Province.html"
+   ],
+   "fills": [
+    "slow_travellers"
+   ],
+   "nearby_trips": [
+    "Wings & Wild (10n)",
+    "Ride the Waves (10n)",
+    "Two Weeks in Paradise (14n)"
+   ],
+   "confidence": "medium",
+   "notes": "Named in two guide lists (Wild Junket, Common Wanderer) and two single-page guides. Best-month sources conflict (May-Oct vs Jan-Aug vs Dec-Mar, snippets). Ella is about 1 h away. The \"hidden falls\" stops in the site mockup may already cover a falls day: check.",
+   "score": 6,
+   "rank": 9
+  },
+  {
+   "id": "dalawella-beach",
+   "name_plain": "Dalawella beach: calm cove, turtles and the palm swing",
+   "place": "Dalawella, near Unawatuna",
+   "region": "south-coast",
+   "nearest_stop": "galle",
+   "tags": [
+    "beach",
+    "calm"
+   ],
+   "tile": "beach",
+   "what": "A crescent beach behind a reef, with calm water that small children can use. Turtles sometimes swim in the shallows. A palm rope swing stands just round the corner.",
+   "duration_hours": 3,
+   "best_months": [
+    10,
+    11,
+    0,
+    1,
+    2,
+    3
+   ],
+   "months_source": "search snippet (airial, sunshineseeker pages): Nov-Apr dry season; not opened",
+   "closed_or_off": null,
+   "effort": "Easy",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": {
+    "usd": null,
+    "source": null,
+    "note": "Beach is free. Rope swing fee LKR 500 for a few minutes (snippet, guesthouse-run)."
+   },
+   "tour": null,
+   "ethics_flag": "Turtles in the shallows: do not touch or chase. The swing is run by a guesthouse; one guide calls it overrated (snippet).",
+   "sources": [
+    "https://flashpackingfamily.com/things-to-do-in-sri-lanka-with-kids/",
+    "https://thesurfatlas.com/sri-lanka-surf/dalawella-beach/",
+    "https://www.responsibletravel.com/holidays/honeymoon-ideas/travel-guide/sri-lanka"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://flashpackingfamily.com/things-to-do-in-sri-lanka-with-kids/",
+    "https://www.responsibletravel.com/holidays/honeymoon-ideas/travel-guide/sri-lanka"
+   ],
+   "market_mentions": 2,
+   "snippet_only_sources": [
+    "https://airial.travel/attractions/sri-lanka/unawatuna/dalawella-beach-sri-lanka-0nzuppFy",
+    "https://www.sunshineseeker.com/destinations/dalawella-beach-unawatuna/"
+   ],
+   "fills": [
+    "couples_beach",
+    "slow_travellers"
+   ],
+   "nearby_trips": [
+    "Barefoot South Coast (4n)",
+    "Honeymoon Bliss (9n)",
+    "Little Explorers (12n)"
+   ],
+   "confidence": "medium",
+   "notes": "Two opened sources (family blog: calm, safe for small kids; honeymoon page: crescent sand, swing, turtles). Months and fee are snippet only. One snippet guide says only Wijaya beach is good for swimming: check on the day.",
+   "score": 6,
+   "rank": 10
+  },
+  {
+   "id": "casuarina-beach-jaffna",
+   "name_plain": "Casuarina beach, Karainagar (Jaffna)",
+   "place": "Karainagar Island, Jaffna",
+   "region": "north",
+   "nearest_stop": "jaffna",
+   "tags": [
+    "beach",
+    "calm"
+   ],
+   "tile": "beach",
+   "what": "A quiet beach in the north where the water stays shallow for a long stretch. It works as a swim stop after a Jaffna city day.",
+   "duration_hours": 3,
+   "best_months": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "months_source": "https://www.roughguides.com/sri-lanka/best-beaches/ (May-Sep; Feb-Mar calmest)",
+   "closed_or_off": null,
+   "effort": "Easy",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": null,
+   "tour": null,
+   "ethics_flag": null,
+   "sources": [
+    "https://timeout.com/sri-lanka/things-to-do/27-exciting-ways-to-enjoy-the-best-of-sri-lanka",
+    "https://www.roughguides.com/sri-lanka/best-beaches/"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://www.roughguides.com/sri-lanka/best-beaches/",
+    "https://timeout.com/sri-lanka/things-to-do/27-exciting-ways-to-enjoy-the-best-of-sri-lanka"
+   ],
+   "market_mentions": 2,
+   "snippet_only_sources": [],
+   "fills": [
+    "east_coast_summer",
+    "families_jun_sep"
+   ],
+   "nearby_trips": [
+    "(Jaffna is not in a current ready trip; sits with our Jaffna city tour)"
+   ],
+   "confidence": "medium",
+   "notes": "Timeout names Casuarina and Kankesanthurai beaches among Jaffna sights. No prices found. Jaffna is far from Trincomalee (about 4 hours, search snippet).",
+   "score": 6,
+   "rank": 11
+  },
+  {
+   "id": "kandy-nuwara-eliya-train",
+   "name_plain": "Scenic train, Kandy to Nanu Oya (Nuwara Eliya)",
+   "place": "Kandy to Nanu Oya",
+   "region": "kandy-hills",
+   "nearest_stop": "nuwara",
+   "tags": [
+    "calm",
+    "loc"
+   ],
+   "tile": "calm",
+   "what": "A daytime train through tea country, past Gampola, Hatton and Talawakele, to the station for Nuwara Eliya. Guides call it one of the great train rides and a shorter choice than Kandy to Ella.",
+   "duration_hours": 3.5,
+   "best_months": null,
+   "months_source": null,
+   "closed_or_off": null,
+   "effort": "Easy",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": {
+    "usd": null,
+    "source": null,
+    "note": "Reseller train-only ticket about USD 20 (snippet, lakpura). Official tickets open 30 days ahead and sell out fast (snippet)."
+   },
+   "tour": {
+    "typical_usd": 72,
+    "low_usd": 59,
+    "high_usd": 85,
+    "listings": 1,
+    "unit": "per person",
+    "status": "one page opened: \"from $59\", \"tickets start at $85\"; 12-hour private day with Kandy pickup, train, Ramboda Falls, tea factory",
+    "urls": [
+     "https://www.aaa.com/tripcanvas/thing-to-do/nuwara-eliya-from-kandy-by-train-227066P66"
+    ]
+   },
+   "ethics_flag": null,
+   "sources": [
+    "https://www.aaa.com/tripcanvas/thing-to-do/nuwara-eliya-from-kandy-by-train-227066P66",
+    "https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://www.roughguides.com/sri-lanka/sri-lanka-with-kids/",
+    "https://www.aaa.com/tripcanvas/thing-to-do/nuwara-eliya-from-kandy-by-train-227066P66"
+   ],
+   "market_mentions": 2,
+   "snippet_only_sources": [
+    "https://www.tripoto.com/sri-lanka/trips/sri-lanka-honeymoon-itinerary",
+    "https://www.lakpura.com/products/kandy-to-nanu-oya-train-tickets-train-1005-podi-menike"
+   ],
+   "fills": [
+    "slow_travellers",
+    "families_jun_sep"
+   ],
+   "nearby_trips": [
+    "Misty Hills & the Blue Train (4n)",
+    "48 Hours in the Hill Capital (2n)",
+    "Temples, Tea & Calm (12n)"
+   ],
+   "confidence": "medium",
+   "notes": "Opened: Rough Guides kids page (names the ride) and one reseller page. The honeymoon route on Tripoto also uses it (snippet). Typical USD is the middle of 59-85, not a market average. 2nd class has open windows; 1st class windows do not open (snippet). Train time about 3.5 h (snippet).",
+   "score": 6,
+   "rank": 12
+  },
+  {
+   "id": "galle-face-green-sunset",
+   "name_plain": "Galle Face Green sunset and street snacks",
+   "place": "Galle Face Green, Colombo",
+   "region": "west-colombo",
+   "nearest_stop": "colombo",
+   "tags": [
+    "loc",
+    "calm"
+   ],
+   "tile": "loc",
+   "what": "A seafront lawn where families fly kites and eat street food at sunset. A free, easy first or last evening in Colombo.",
+   "duration_hours": 1.5,
+   "best_months": null,
+   "months_source": null,
+   "closed_or_off": null,
+   "effort": "Easy",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": {
+    "usd": null,
+    "source": null,
+    "note": "Cost not sourced."
+   },
+   "tour": null,
+   "ethics_flag": null,
+   "sources": [
+    "https://timeout.com/sri-lanka/things-to-do/27-exciting-ways-to-enjoy-the-best-of-sri-lanka",
+    "https://www.thecommonwanderer.com/blog/sri-lanka-family-itinerary"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://timeout.com/sri-lanka/things-to-do/27-exciting-ways-to-enjoy-the-best-of-sri-lanka",
+    "https://www.thecommonwanderer.com/blog/sri-lanka-family-itinerary"
+   ],
+   "market_mentions": 2,
+   "snippet_only_sources": [],
+   "fills": [
+    "families_jun_sep",
+    "slow_travellers"
+   ],
+   "nearby_trips": [
+    "(Colombo first/last night of most trips)"
+   ],
+   "confidence": "medium",
+   "notes": "Overlaps our Colombo street-food and tuk-tuk tours, so low priority. Pettah market (A, L, O, P) is probably inside them too.",
+   "score": 6,
+   "rank": 13
+  },
+  {
+   "id": "brief-garden-bentota",
+   "name_plain": "Brief Garden: Bevis Bawa's garden near Bentota",
+   "place": "Brief Garden, near Bentota",
+   "region": "south-coast",
+   "nearest_stop": "bentota",
+   "tags": [
+    "calm",
+    "hist"
+   ],
+   "tile": "calm",
+   "what": "An inland garden near Bentota, named as a quiet add-on to the beach stay.",
+   "duration_hours": 1.5,
+   "best_months": null,
+   "months_source": null,
+   "closed_or_off": null,
+   "effort": "Easy",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": {
+    "usd": null,
+    "source": null,
+    "note": "No ticket found."
+   },
+   "tour": null,
+   "ethics_flag": null,
+   "sources": [
+    "https://jetwinghotels.com/islandinsider/travel-spots-10-uncommon-places-and-hidden-attractions-in-sri-lanka/",
+    "https://www.roughguides.com/sri-lanka/things-to-do/"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://www.roughguides.com/sri-lanka/things-to-do/",
+    "https://jetwinghotels.com/islandinsider/travel-spots-10-uncommon-places-and-hidden-attractions-in-sri-lanka/"
+   ],
+   "market_mentions": 2,
+   "snippet_only_sources": [],
+   "fills": [
+    "couples_beach",
+    "slow_travellers"
+   ],
+   "nearby_trips": [
+    "Barefoot South Coast (4n)",
+    "Honeymoon Bliss (9n)"
+   ],
+   "confidence": "low",
+   "notes": "Only two one-line mentions, no details. We already have Lunuganga (the other Bentota garden). May be skipped.",
+   "score": 6,
+   "rank": 14
+  },
+  {
+   "id": "jaffna-fort-keerimalai",
+   "name_plain": "Jaffna Fort and Keerimalai springs",
+   "place": "Jaffna",
+   "region": "north",
+   "nearest_stop": "jaffna",
+   "tags": [
+    "hist",
+    "loc"
+   ],
+   "tile": "hist",
+   "what": "The old Dutch fort in Jaffna, and the sea-side springs at Keerimalai where people bathe. A short, easy history stop to add to the temple day we already have.",
+   "duration_hours": 2.5,
+   "best_months": null,
+   "months_source": null,
+   "closed_or_off": null,
+   "effort": "Easy",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": {
+    "usd": null,
+    "source": null,
+    "note": "No ticket found in opened pages."
+   },
+   "tour": null,
+   "ethics_flag": null,
+   "sources": [
+    "https://jetwinghotels.com/islandinsider/travel-spots-10-uncommon-places-and-hidden-attractions-in-sri-lanka/",
+    "https://timeout.com/sri-lanka/things-to-do/27-exciting-ways-to-enjoy-the-best-of-sri-lanka",
+    "https://www.wanderlustmagazine.com/?p=45020"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://timeout.com/sri-lanka/things-to-do/27-exciting-ways-to-enjoy-the-best-of-sri-lanka",
+    "https://www.wanderlustmagazine.com/?p=45020",
+    "https://jetwinghotels.com/islandinsider/travel-spots-10-uncommon-places-and-hidden-attractions-in-sri-lanka/"
+   ],
+   "market_mentions": 3,
+   "snippet_only_sources": [],
+   "fills": [
+    "east_coast_summer"
+   ],
+   "nearby_trips": [
+    "(Jaffna is not in a current ready trip)"
+   ],
+   "confidence": "medium",
+   "notes": "Fort named by L, M, Q; Keerimalai by M, Q only. Q also names Jaffna Library and Dambakola Patuna. Dress rules not sourced: ask Dulan.",
+   "score": 5,
+   "rank": 15
+  },
+  {
+   "id": "hakgala-nuwara-eliya-gardens",
+   "name_plain": "Hakgala Botanical Garden and Nuwara Eliya hill-station stop",
+   "place": "Hakgala, Nuwara Eliya",
+   "region": "kandy-hills",
+   "nearest_stop": "nuwara",
+   "tags": [
+    "calm",
+    "loc"
+   ],
+   "tile": "calm",
+   "what": "A cool-hill garden with a rose garden, orchid house and a forest trail, about 10 km from Nuwara Eliya. It pairs with the Seetha Amman temple and Ashok Vatika nearby.",
+   "duration_hours": 2,
+   "best_months": [
+    2,
+    3
+   ],
+   "months_source": "search snippet (traveltriangle, holidify): flowers in full bloom Mar-Apr; not opened",
+   "closed_or_off": null,
+   "effort": "Easy",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": {
+    "usd": 10.7,
+    "source": "https://colomboairporttaxi.info/entry-fees-sri-lanka",
+    "note": "LKR 3,540 foreign adult; child 5-12 LKR 1,770 (2026 table, 332.11 LKR per USD). One snippet gives LKR 1,500: conflict, confirm at the gate."
+   },
+   "tour": null,
+   "ethics_flag": null,
+   "sources": [
+    "https://colomboairporttaxi.info/entry-fees-sri-lanka",
+    "https://roughguides.com/sri-lanka/itineraries/10-days-in-sri-lanka-itinerary",
+    "https://www.responsibletravel.com/holidays/honeymoon-ideas/travel-guide/sri-lanka",
+    "https://www.timeout.com/sri-lanka/things-to-do/hakgala-botanical-garden"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://www.responsibletravel.com/holidays/honeymoon-ideas/travel-guide/sri-lanka",
+    "https://roughguides.com/sri-lanka/itineraries/10-days-in-sri-lanka-itinerary",
+    "https://www.timeout.com/sri-lanka/things-to-do/hakgala-botanical-garden"
+   ],
+   "market_mentions": 3,
+   "snippet_only_sources": [
+    "https://jetwinghotels.com/islandinsider/how-to-spend-a-day-at-hakgala-botanical-garden-your-ultimate-visitors-guide/"
+   ],
+   "fills": [
+    "slow_travellers"
+   ],
+   "nearby_trips": [
+    "Misty Hills & the Blue Train (4n)",
+    "Temples, Tea & Calm (12n)"
+   ],
+   "confidence": "medium",
+   "notes": "Named by responsibletravel (honeymoon), Rough Guides 10-day, and Time Out (page has no price or hours). Hours conflict in snippets: 7:30-18:00 vs 8:00-17:30. About 10 km from Nuwara Eliya on the A5 (snippet).",
+   "score": 5,
+   "rank": 16
+  },
+  {
+   "id": "pekoe-trail-day-stage",
+   "name_plain": "Pekoe Trail: one guided walking stage through tea country",
+   "place": "Hill country (Hanthana to Ella)",
+   "region": "kandy-hills",
+   "nearest_stop": "nuwara",
+   "tags": [
+    "adv",
+    "calm"
+   ],
+   "tile": "adv",
+   "what": "A signed walking trail of 22 stages through tea estates and villages. A guest can walk one stage in a day, for example Demodara to Ella, which guides call one of the shortest and most popular.",
+   "duration_hours": 5,
+   "best_months": null,
+   "months_source": null,
+   "closed_or_off": null,
+   "effort": "Moderate",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": {
+    "usd": null,
+    "source": null,
+    "note": "Free so far; a USD 10 per stage pass was planned (Lonely Planet snippet, page blocked 403)."
+   },
+   "tour": {
+    "typical_usd": null,
+    "status": "Intrepid 10-day trip page opened: price section empty"
+   },
+   "ethics_flag": null,
+   "sources": [
+    "https://jetwinghotels.com/islandinsider/travel-spots-10-uncommon-places-and-hidden-attractions-in-sri-lanka/",
+    "https://www.intrepidtravel.com/en/sri-lanka/hike-sri-lankas-pekoe-trail-175323",
+    "https://www.wanderlustmagazine.com/?p=45020"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://www.intrepidtravel.com/en/sri-lanka/hike-sri-lankas-pekoe-trail-175323",
+    "https://www.wanderlustmagazine.com/?p=45020",
+    "https://jetwinghotels.com/islandinsider/travel-spots-10-uncommon-places-and-hidden-attractions-in-sri-lanka/"
+   ],
+   "market_mentions": 3,
+   "snippet_only_sources": [
+    "https://www.lonelyplanet.com/articles/hiking-the-pekoe-trail-sri-lanka",
+    "https://www.exodus.co.uk/trip-notes/TSP/140722"
+   ],
+   "fills": [
+    "slow_travellers"
+   ],
+   "nearby_trips": [
+    "Misty Hills & the Blue Train (4n)"
+   ],
+   "confidence": "medium",
+   "notes": "Stage times from Intrepid snippets: stage 1 about 3 h and 13 km; stage 7 about 5 h; stage 10 about 5 h and 983 m climb; stage 12 about 6 h. Operators differ. Intrepid says 3 to 6 hours of hiking on most days and good fitness. No best months found.",
+   "score": 5,
+   "rank": 17
+  },
+  {
+   "id": "pottuvil-lagoon-safari",
+   "name_plain": "Pottuvil lagoon boat safari at Arugam Bay",
+   "place": "Pottuvil Lagoon, Arugam Bay",
+   "region": "east-coast",
+   "nearest_stop": "arugam",
+   "tags": [
+    "wild",
+    "calm"
+   ],
+   "tile": "wild",
+   "what": "A small-boat trip through mangroves for birds, crocodiles and sometimes elephants. A calm, shaded morning outing in the dry east-coast summer.",
+   "duration_hours": 2.5,
+   "best_months": null,
+   "months_source": null,
+   "closed_or_off": null,
+   "effort": "Easy",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": null,
+   "tour": {
+    "typical_usd": 30,
+    "low_usd": 23,
+    "high_usd": 35,
+    "listings": 3,
+    "unit": "per person (shared); private boat for up to 4 from USD 165 (lakpura)",
+    "status": "snippet: Expedia listings in search results, none opened",
+    "urls": [
+     "https://www.expedia.com/things-to-do/pottuvil-lagoon-eco-tour-mangrove-adventure-in-arugam-bay.a47805379.activity-details",
+     "https://www.expedia.com/things-to-do/pottuvil-lagoon-tour-mangrove-adventure-in-arugam-bay.a50712258.activity-details",
+     "https://www.lakpura.com/products/pottuvil-lagoon-tour"
+    ]
+   },
+   "ethics_flag": "Crocodiles: stay seated, hands in the boat. Choose small paddled boats (a listing says eco-friendly; not verified).",
+   "sources": [
+    "https://jetwinghotels.com/islandinsider/travel-spots-10-uncommon-places-and-hidden-attractions-in-sri-lanka/"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://jetwinghotels.com/islandinsider/travel-spots-10-uncommon-places-and-hidden-attractions-in-sri-lanka/"
+   ],
+   "market_mentions": 1,
+   "snippet_only_sources": [
+    "https://www.expedia.com/things-to-do/pottuvil-lagoon-eco-tour-mangrove-adventure-in-arugam-bay.a47805379.activity-details"
+   ],
+   "fills": [
+    "east_coast_summer",
+    "families_jun_sep"
+   ],
+   "nearby_trips": [
+    "Elephants & Sandcastles (14n)",
+    "Ride the Waves (10n)"
+   ],
+   "confidence": "low",
+   "notes": "Only Jetwing names it in an opened page. Prices are from search snippets (a AU$69 listing left out). Best months not sourced; Arugam Bay is dry in summer (J, opened).",
+   "score": 5,
+   "rank": 18
+  },
+  {
+   "id": "talalla-beach",
+   "name_plain": "Talalla: quiet beach, gentle first surf",
+   "place": "Talalla, near Matara",
+   "region": "south-coast",
+   "nearest_stop": "mirissa",
+   "tags": [
+    "beach",
+    "calm"
+   ],
+   "tile": "beach",
+   "what": "A calm, quiet beach near Matara with gentle waves for a first surf lesson. Rocks at the southern end suit confident swimmers only.",
+   "duration_hours": 3,
+   "best_months": [
+    11,
+    0,
+    1,
+    2,
+    3
+   ],
+   "months_source": "https://www.roughguides.com/sri-lanka/best-beaches/ (Dec-Apr)",
+   "closed_or_off": null,
+   "effort": "Easy",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": null,
+   "tour": null,
+   "ethics_flag": null,
+   "sources": [
+    "https://pickyourtrail.com/blog/hidden-places-in-sri-lanka",
+    "https://www.roughguides.com/sri-lanka/best-beaches/"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://pickyourtrail.com/blog/hidden-places-in-sri-lanka",
+    "https://www.roughguides.com/sri-lanka/best-beaches/"
+   ],
+   "market_mentions": 2,
+   "snippet_only_sources": [],
+   "fills": [
+    "couples_beach"
+   ],
+   "nearby_trips": [
+    "Barefoot South Coast (4n)",
+    "Ride the Waves (10n)"
+   ],
+   "confidence": "medium",
+   "notes": "Pickyourtrail gives Nov-Apr and suggests yoga and sunsets. No prices found.",
+   "score": 4,
+   "rank": 19
+  },
+  {
+   "id": "riverston-hike",
+   "name_plain": "Riverston: quiet hills and waterfalls near the Knuckles",
+   "place": "Riverston, Matale",
+   "region": "kandy-hills",
+   "nearest_stop": "kandy",
+   "tags": [
+    "wild",
+    "calm",
+    "adv"
+   ],
+   "tile": "wild",
+   "what": "A quiet hill area with viewpoints, small waterfalls and short jungle walks. Named as a calmer choice than Ella or Horton Plains.",
+   "duration_hours": 4,
+   "best_months": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "months_source": "https://pickyourtrail.com/blog/hidden-places-in-sri-lanka (Jan-Apr)",
+   "closed_or_off": null,
+   "effort": "Moderate",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": null,
+   "tour": null,
+   "ethics_flag": null,
+   "sources": [
+    "https://pickyourtrail.com/blog/hidden-places-in-sri-lanka",
+    "https://www.outlooktraveller.com/amp/story/experiences/places-of-interest/have-you-checked-out-these-hidden-gems-in-sri-lanka"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://pickyourtrail.com/blog/hidden-places-in-sri-lanka",
+    "https://www.outlooktraveller.com/amp/story/experiences/places-of-interest/have-you-checked-out-these-hidden-gems-in-sri-lanka"
+   ],
+   "market_mentions": 2,
+   "snippet_only_sources": [],
+   "fills": [
+    "slow_travellers"
+   ],
+   "nearby_trips": [
+    "Misty Hills & the Blue Train (4n)",
+    "Temples, Tea & Calm (12n)"
+   ],
+   "confidence": "low",
+   "notes": "Outlook Traveller: about 3.5 h from Colombo by taxi, best reached from Kandy. No prices or tickets found. We already have the Knuckles trek; Riverston is the easy end.",
+   "score": 4,
+   "rank": 20
+  },
+  {
+   "id": "kudumbigala-monastery",
+   "name_plain": "Kudumbigala forest monastery",
+   "place": "Kudumbigala, near Arugam Bay",
+   "region": "east-coast",
+   "nearest_stop": "arugam",
+   "tags": [
+    "hist",
+    "calm",
+    "wild"
+   ],
+   "tile": "hist",
+   "what": "A remote forest hermitage reached from Arugam Bay. A quiet spiritual and nature stop beside our Elephant Rock and Lahugala items.",
+   "duration_hours": 3,
+   "best_months": null,
+   "months_source": null,
+   "closed_or_off": null,
+   "effort": "Moderate",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": null,
+   "tour": null,
+   "ethics_flag": "Active monastery: dress modestly and stay quiet (not sourced; standard).",
+   "sources": [
+    "https://jetwinghotels.com/islandinsider/travel-spots-10-uncommon-places-and-hidden-attractions-in-sri-lanka/",
+    "https://www.roughguides.com/sri-lanka/east/"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://jetwinghotels.com/islandinsider/travel-spots-10-uncommon-places-and-hidden-attractions-in-sri-lanka/",
+    "https://www.roughguides.com/sri-lanka/east/"
+   ],
+   "market_mentions": 2,
+   "snippet_only_sources": [],
+   "fills": [
+    "east_coast_summer"
+   ],
+   "nearby_trips": [
+    "Elephants & Sandcastles (14n)",
+    "Ride the Waves (10n)"
+   ],
+   "confidence": "low",
+   "notes": "Two opened guides name it but give no facts on ticket, climb or hours. Needs a follow-up before it is offered: ask Dulan to check the road and any park entry.",
+   "score": 4,
+   "rank": 21
+  },
+  {
+   "id": "maligawila-buduruwagala-buddhas",
+   "name_plain": "Maligawila and Buduruwagala giant Buddha carvings",
+   "place": "Maligawila (Monaragala) and Buduruwagala (Wellawaya)",
+   "region": "east-coast",
+   "nearest_stop": "arugam",
+   "tags": [
+    "hist",
+    "calm"
+   ],
+   "tile": "hist",
+   "what": "Two remote giant Buddha sites on the road between Arugam Bay and Ella. Maligawila has two standing statues of crystal limestone. Buduruwagala has rock-cut figures.",
+   "duration_hours": 3,
+   "best_months": null,
+   "months_source": null,
+   "closed_or_off": null,
+   "effort": "Easy",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": {
+    "usd": null,
+    "source": null,
+    "note": "Snippets conflict: Maligawila about LKR 500; Buduruwagala free or USD 1-5. Not in the CCF table (opened)."
+   },
+   "tour": null,
+   "ethics_flag": "Active Buddhist sites: modest dress (not sourced; ask Dulan).",
+   "sources": [
+    "https://jetwinghotels.com/islandinsider/travel-spots-10-uncommon-places-and-hidden-attractions-in-sri-lanka/",
+    "https://www.roughguides.com/sri-lanka/east/"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://jetwinghotels.com/islandinsider/travel-spots-10-uncommon-places-and-hidden-attractions-in-sri-lanka/",
+    "https://www.roughguides.com/sri-lanka/east/"
+   ],
+   "market_mentions": 2,
+   "snippet_only_sources": [
+    "https://www.lakpura.com/pages/buduruwagala-buddha-statue",
+    "https://en.wikipedia.org/wiki/Maligawila"
+   ],
+   "fills": [
+    "east_coast_summer"
+   ],
+   "nearby_trips": [
+    "Ride the Waves (10n)",
+    "Wings & Wild (10n)"
+   ],
+   "confidence": "medium",
+   "notes": "Maligawila named by Q and S; Buduruwagala by Q only. Rough Guides: two giant statues restored in 1991 (opened). Hours 8-17 (snippet). Could be an en-route stop on the Arugam Bay to Ella drive.",
+   "score": 4,
+   "rank": 22
+  },
+  {
+   "id": "tea-country-waterfall-stops",
+   "name_plain": "Hatton to Nuwara Eliya road waterfalls: Ramboda, St Clair's, Devon",
+   "place": "Ramboda to Talawakele",
+   "region": "kandy-hills",
+   "nearest_stop": "nuwara",
+   "tags": [
+    "calm",
+    "loc"
+   ],
+   "tile": "calm",
+   "what": "Roadside waterfall viewpoints on the Hatton to Nuwara Eliya road. Easy photo stops between the train and the town.",
+   "duration_hours": 1,
+   "best_months": null,
+   "months_source": null,
+   "closed_or_off": null,
+   "effort": "Easy",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": {
+    "usd": null,
+    "source": null,
+    "note": "No ticket found; viewpoint stops."
+   },
+   "tour": null,
+   "ethics_flag": null,
+   "sources": [
+    "https://timeout.com/sri-lanka/things-to-do/27-exciting-ways-to-enjoy-the-best-of-sri-lanka",
+    "https://www.srilankatailormade.com/jetwing-blogs/hidden-gems-in-sri-lanka-youve-never-heard-of/"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://www.srilankatailormade.com/jetwing-blogs/hidden-gems-in-sri-lanka-youve-never-heard-of/",
+    "https://timeout.com/sri-lanka/things-to-do/27-exciting-ways-to-enjoy-the-best-of-sri-lanka"
+   ],
+   "market_mentions": 2,
+   "snippet_only_sources": [],
+   "fills": [
+    "slow_travellers"
+   ],
+   "nearby_trips": [
+    "Misty Hills & the Blue Train (4n)"
+   ],
+   "confidence": "low",
+   "notes": "Ramboda is named by I and by the AAA train tour. St Clair's and Devon by L, and St Clair's by the Intrepid Pekoe page. No facts on swimming or hours. Better added to the train day than made a new item.",
+   "score": 4,
+   "rank": 23
+  },
+  {
+   "id": "nallur-festival",
+   "name_plain": "Nallur Kandaswamy temple festival, Jaffna",
+   "place": "Nallur, Jaffna",
+   "region": "north",
+   "nearest_stop": "jaffna",
+   "tags": [
+    "loc",
+    "hist"
+   ],
+   "tile": "loc",
+   "what": "A big 25-day Hindu festival for Lord Murugan. Visitors see daily processions, chariots and kavadi dancers, with the big chariot day in early September.",
+   "duration_hours": 3,
+   "best_months": [
+    7,
+    8
+   ],
+   "months_source": "https://www.timeout.com/sri-lanka/things-to-do/nallur-festival-a-magnificent-adoration-of-lord-murugan (16 Aug to 11 Sep; year not stated, page dated 2018)",
+   "closed_or_off": null,
+   "effort": "Easy",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": null,
+   "tour": null,
+   "ethics_flag": "Religious festival, not a show: guests should dress and behave as worshippers do. Crowds are very large. Check the temple trust each year.",
+   "sources": [
+    "https://www.timeout.com/sri-lanka/things-to-do/nallur-festival-a-magnificent-adoration-of-lord-murugan"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://www.timeout.com/sri-lanka/things-to-do/nallur-festival-a-magnificent-adoration-of-lord-murugan"
+   ],
+   "market_mentions": 1,
+   "snippet_only_sources": [
+    "https://srilankatravelpages.com/it/?p=6212",
+    "https://jaffna-recharge.web.app/guides/nallur-festival-guide"
+   ],
+   "fills": [
+    "east_coast_summer"
+   ],
+   "nearby_trips": [
+    "Night of a Thousand Drums (6n, Kandy Perahera) is the nearest festival trip"
+   ],
+   "confidence": "low",
+   "notes": "Dates disagree: Timeout (undated year) 16 Aug-11 Sep; a snippet gives 16 Aug-12 Sep 2026; another says late July to mid-August. The temple is named by L, M, Q, but the festival itself only by Timeout, so mentions = 1.",
+   "score": 3,
+   "rank": 24
+  },
+  {
+   "id": "mulkirigala-rock-temple",
+   "name_plain": "Mulkirigala rock temple: 533 steps past cave shrines",
+   "place": "Mulkirigala, near Dickwella / Tangalle",
+   "region": "south-coast",
+   "nearest_stop": "mirissa",
+   "tags": [
+    "hist",
+    "adv"
+   ],
+   "tile": "hist",
+   "what": "A 200 m rock with cave shrines and old murals up a staircase of 533 steps. The top looks over palm forest and plains. Shoes come off at the base.",
+   "duration_hours": 2,
+   "best_months": null,
+   "months_source": null,
+   "closed_or_off": null,
+   "effort": "Moderate",
+   "kids_ok": true,
+   "min_age": null,
+   "ticket": {
+    "usd": null,
+    "source": null,
+    "note": "Snippets conflict: LKR 200 or 500; one reseller says tickets are guided-only. Not confirmed."
+   },
+   "tour": null,
+   "ethics_flag": "Active Buddhist temple: cover shoulders and knees, remove shoes (Rough Guides: the whole staircase is sacred).",
+   "sources": [
+    "https://roughguides.com/sri-lanka/itineraries/10-days-in-sri-lanka-itinerary"
+   ],
+   "mentioned_in_opened_pages": [
+    "https://roughguides.com/sri-lanka/itineraries/10-days-in-sri-lanka-itinerary"
+   ],
+   "market_mentions": 1,
+   "snippet_only_sources": [
+    "https://www.lakpura.com/products/mulkirigala-rock-temple-entrance-tickets",
+    "https://resplendentceylon.com/experience/explore-mulkirigala"
+   ],
+   "fills": [
+    "slow_travellers"
+   ],
+   "nearby_trips": [
+    "Barefoot South Coast (4n)",
+    "Two Weeks in Paradise (14n)"
+   ],
+   "confidence": "low",
+   "notes": "Only one opened guide names it (Rough Guides 10-day itinerary), plus many search-result listings. Rough Guides advice: go early, stone gets hot, bring socks and water. Hours 6:00-18:00 (snippet). Below the 2-source rule: kept as a carry-over from the benchmark list.",
+   "score": 3,
+   "rank": 25
+  }
+ ]
+}

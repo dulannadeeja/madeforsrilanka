@@ -1,0 +1,296 @@
+[
+ {
+  "id": "T05",
+  "kind": "typical",
+  "mustHaves": [
+   {
+    "item": "a 14 night classic round trip",
+    "verdict": "met",
+    "evidence": "Two Weeks in Paradise, 14 nights, Sigiriya/Kandy/Ella/Yala/Galle"
+   },
+   {
+    "item": "at least 4 beach nights on a coast in season in February",
+    "verdict": "met",
+    "evidence": "Mirissa Day 9-13, 5 beach days, south coast in season Oct-Apr"
+   },
+   {
+    "item": "no more than one early start in the whole trip",
+    "verdict": "met",
+    "evidence": "Only Yala 'leopards at gate opening' is shown as early; no other dawn items included (sunrise items are only add-ons)"
+   },
+   {
+    "item": "Kandy and the hill country",
+    "verdict": "met",
+    "evidence": "Day 4 Kandy, Day 5 Nuwara Eliya, Day 6-7 Ella"
+   }
+  ],
+  "dealBreakersShown": [],
+  "pass": true,
+  "strictPass": true,
+  "homeAnyFits": false,
+  "picksWanted": 2,
+  "picksBad": [
+   "Climb Sri Pada for sunrise (Hard, pre-dawn climb)"
+  ],
+  "couldNotSayHurt": false,
+  "wouldAskQuote": "yes",
+  "topProblem": "Home cards offer only 7, 4 and 10 nights, none 14 with beach, and a Hard Sigiriya climb plus Yala dawn are in the trip for a couple who dislike early starts.",
+  "fixIdea": "Add an 'easy mornings' answer and show start times on days like Yala and Sigiriya."
+ },
+ {
+  "id": "T15",
+  "kind": "typical",
+  "mustHaves": [
+   {
+    "item": "a 10 night trip for 3 adults in one vehicle",
+    "verdict": "met",
+    "evidence": "Ride the Waves, 10 nights, 3 people, USD 1,492 each"
+   },
+   {
+    "item": "a train ride",
+    "verdict": "met",
+    "evidence": "Ride the train (Kandy to Ella) is an add-on on Day 2-3; Nine Arches add-on also offered free"
+   },
+   {
+    "item": "at least 3 beach nights on a coast in season in March",
+    "verdict": "met",
+    "evidence": "Mirissa Day 5-8, 4 nights, south coast in season"
+   },
+   {
+    "item": "an easy pace",
+    "verdict": "notMet",
+    "evidence": "Days 1-9 are all Moderate (rafting, sunrise hike, leopard gate opening, surf); only Day 10 Easy; 5 hotel changes in 10 nights"
+   }
+  ],
+  "dealBreakersShown": [],
+  "pass": false,
+  "strictPass": false,
+  "homeAnyFits": true,
+  "picksWanted": 4,
+  "picksBad": [],
+  "couldNotSayHurt": false,
+  "wouldAskQuote": "maybe",
+  "topProblem": "The planner gave an active rafting, hiking and surf trip (Ride the Waves) to friends who asked for an easy pace.",
+  "fixIdea": "When the guest wants a calm trip, prefer slow trips like Gentle Island over the friends/adventure trip."
+ },
+ {
+  "id": "T25",
+  "kind": "typical",
+  "mustHaves": [
+   {
+    "item": "a 12 night family trip",
+    "verdict": "met",
+    "evidence": "Elephants & Sandcastles set to 12 nights, 4 people, about USD 111 per person per night"
+   },
+   {
+    "item": "a leopard safari",
+    "verdict": "notMet",
+    "evidence": "No Yala or leopard item included or in canAdd on any day; only Minneriya and Udawalawe elephants"
+   },
+   {
+    "item": "the Ella train or another scenic train",
+    "verdict": "met",
+    "evidence": "Day 11-12 Ride the train through tea hills (Kandy to Ella) included"
+   },
+   {
+    "item": "beach nights on the east coast, not south-west, in July",
+    "verdict": "met",
+    "evidence": "Trincomalee Day 4-7, 4 beach days, east coast in season Apr-Sep"
+   }
+  ],
+  "dealBreakersShown": [],
+  "pass": false,
+  "strictPass": false,
+  "homeAnyFits": false,
+  "picksWanted": 4,
+  "picksBad": [],
+  "couldNotSayHurt": false,
+  "wouldAskQuote": "maybe",
+  "topProblem": "The kids' main wish, a leopard safari, is missing from the trip and from its add-ons even though Yala runs in July and is the top Kotiya pick.",
+  "fixIdea": "Make a Yala leopard safari an add-on (or included) when the guest picks wildlife, and tidy the day list that still runs to Day 15 for 12 nights."
+ },
+ {
+  "id": "T35",
+  "kind": "typical",
+  "mustHaves": [
+   {
+    "item": "an 8 night trip",
+    "verdict": "notMet",
+    "evidence": "Trip set to 7 nights (Honeymoon Bliss, 2 nights taken off 9)"
+   },
+   {
+    "item": "Sigiriya or another major sight",
+    "verdict": "met",
+    "evidence": "Day 2 Sigiriya climb included, Kandy Temple of the Tooth"
+   },
+   {
+    "item": "no more than 3 hotel changes",
+    "verdict": "notMet",
+    "evidence": "4 hotel changes in 7 nights"
+   },
+   {
+    "item": "a relaxing end",
+    "verdict": "met",
+    "evidence": "Day 6-8 Mirissa three slow beach days, Galle sunset; south coast in season in October"
+   }
+  ],
+  "dealBreakersShown": [],
+  "pass": false,
+  "strictPass": false,
+  "homeAnyFits": true,
+  "picksWanted": 4,
+  "picksBad": [
+   "Swim in calm turquoise water (Nilaveli, east coast, out of season in October and not on the route)"
+  ],
+  "couldNotSayHurt": true,
+  "wouldAskQuote": "maybe",
+  "topProblem": "Length choices (7 or 10) hid the 8 nights wanted, and the 7-night result has 4 hotel changes against a limit of 3.",
+  "fixIdea": "Allow any night count (or 8) and prefer trips with longer stays when the guest asks for few hotel changes."
+ },
+ {
+  "id": "T45",
+  "kind": "typical",
+  "mustHaves": [
+   {
+    "item": "a 12 night trip",
+    "verdict": "met",
+    "evidence": "Temples, Tea & Calm, 12 nights"
+   },
+   {
+    "item": "culture, tea hills and a safari",
+    "verdict": "met",
+    "evidence": "Dambulla, Kandy, Nuwara Eliya tea; safari only as add-on Find elephants at a wild lake (Kaudulla) Day 2, USD 95"
+   },
+   {
+    "item": "at least 3 beach nights in a beach area in season in April",
+    "verdict": "met",
+    "evidence": "Mirissa Day 10-12, 3 beach days, south coast in season"
+   },
+   {
+    "item": "a medium-effort hike",
+    "verdict": "met",
+    "evidence": "Add-ons on Day 5: World's End (Moderate), Knuckles trek on Day 3-4"
+   }
+  ],
+  "dealBreakersShown": [],
+  "pass": true,
+  "strictPass": true,
+  "homeAnyFits": true,
+  "picksWanted": 4,
+  "picksBad": [],
+  "couldNotSayHurt": false,
+  "wouldAskQuote": "yes",
+  "topProblem": "Safari and hike are only add-ons, and the trip is calm with 3 Ayurveda days, so the active feel they asked for is thin.",
+  "fixIdea": "Put the Kotiya add-ons (World's End, wildlife) into the trip when the guest picked wild and active."
+ },
+ {
+  "id": "H05",
+  "kind": "hard",
+  "mustHaves": [
+   {
+    "item": "at least 5 beach nights in a beach area in season in June (east coast)",
+    "verdict": "notMet",
+    "evidence": "Trincomalee Day 4-7 is only 4 nights (2 nights taken off)"
+   },
+   {
+    "item": "a 10 night trip",
+    "verdict": "met",
+    "evidence": "Sunrise Coast & Ancient Kings set to 10 nights"
+   },
+   {
+    "item": "a safari or culture stop",
+    "verdict": "met",
+    "evidence": "Elephant gathering (flagged not running in June, Kaudulla offered instead), Kandy temple, Sigiriya"
+   },
+   {
+    "item": "a hotel on a beach with a pool",
+    "verdict": "notShown",
+    "evidence": "Hotel type and pool are not shown"
+   }
+  ],
+  "dealBreakersShown": [],
+  "pass": false,
+  "strictPass": false,
+  "homeAnyFits": true,
+  "picksWanted": 4,
+  "picksBad": [],
+  "couldNotSayHurt": false,
+  "wouldAskQuote": "maybe",
+  "topProblem": "Only 4 east coast beach nights after the trip was shortened, and beach nights were trimmed first.",
+  "fixIdea": "When shortening, keep the beach nights the guest chose and cut other stops first."
+ },
+ {
+  "id": "H15",
+  "kind": "hard",
+  "mustHaves": [
+   {
+    "item": "a trip for one person with a fair single price",
+    "verdict": "notMet",
+    "evidence": "1 person price USD 3,190 = about USD 266 per night against a 90 budget; no single-room note"
+   },
+   {
+    "item": "a driver-guide for the whole trip",
+    "verdict": "met",
+    "evidence": "Price line: car, driver-guide and every km"
+   },
+   {
+    "item": "hotels in or close to towns",
+    "verdict": "notShown",
+    "evidence": "Hotel locations not shown; Elpitiya village stay is unclear"
+   },
+   {
+    "item": "safety or women-travel notes",
+    "verdict": "notShown",
+    "evidence": "No safety or women-travel text on the planner screen"
+   }
+  ],
+  "dealBreakersShown": [],
+  "pass": false,
+  "strictPass": false,
+  "homeAnyFits": true,
+  "picksWanted": 3,
+  "picksBad": [
+   "Climb Sri Pada for sunrise (Hard, night climb, not good for a solo woman)"
+  ],
+  "couldNotSayHurt": true,
+  "wouldAskQuote": "no",
+  "topProblem": "The solo price is about three times her budget and the site gives no safety or women-travel information.",
+  "fixIdea": "Show a clear single-traveller price with the reason, and add a short safety and women-travel note."
+ },
+ {
+  "id": "H25",
+  "kind": "hard",
+  "mustHaves": [
+   {
+    "item": "no more than 2 temple or museum visits",
+    "verdict": "met",
+    "evidence": "Dambulla cave temple and Temple of the Tooth are the only two included"
+   },
+   {
+    "item": "a safari",
+    "verdict": "met",
+    "evidence": "Minneriya elephants and Udawalawe elephant safari included"
+   },
+   {
+    "item": "surf, hike or other adventure",
+    "verdict": "met",
+    "evidence": "Ella Rock, Little Adam's Peak and Pigeon Island snorkel offered as add-ons; nothing adventurous included"
+   },
+   {
+    "item": "beach nights on the east coast in July",
+    "verdict": "met",
+    "evidence": "Trincomalee Day 4-7, 4 beach days, in season"
+   }
+  ],
+  "dealBreakersShown": [],
+  "pass": true,
+  "strictPass": true,
+  "homeAnyFits": true,
+  "picksWanted": 5,
+  "picksBad": [],
+  "couldNotSayHurt": false,
+  "wouldAskQuote": "maybe",
+  "topProblem": "Every day is rated Easy, so the teens' adventure is only in add-ons, and the day list still runs to Day 15 for 12 nights.",
+  "fixIdea": "Include a hike or surf day for guests who chose adventure and fix the day count after shortening."
+ }
+]

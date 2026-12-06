@@ -1,4 +1,5 @@
 "use client";
+import { AddPrice } from "@/components/ui/AddPrice";
 import { useMoney } from "@/lib/pricing/useMoney";
 import Image from "next/image";
 import Link from "next/link";
@@ -66,9 +67,9 @@ export function HirePlanner({ data }: { data: HireData }) {
     <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={l} disabled={disabled} className="min-h-[46px] w-full rounded-[14px] bg-tint px-3 disabled:opacity-60 sm:w-auto">
       {data.stops.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
     </select>);
-  const price = () => (
+  const price = (sheet = false) => (
     <div>
-      <h2 className="text-[24px] font-medium tracking-tight">{t("yourPrice")}</h2>
+      {!sheet && <h2 className="text-[24px] font-medium tracking-tight">{t("yourPrice")}</h2>}
       <dl className="mt-2">{p.lines.map((l) => (
         <div key={l.key} className="flex items-start justify-between gap-3 border-b border-line py-3"><dt><span className="block">{label[l.key][0]}</span><small className="text-small text-mute">{label[l.key][1]}</small></dt><dd className="shrink-0 tabular-nums">{formatMoney(l.amount)}</dd></div>))}
       </dl>
@@ -121,7 +122,7 @@ export function HirePlanner({ data }: { data: HireData }) {
                 {near.length > 0 && <div className="grid">{near.map((id) => { const on = adds.includes(id); return (
                   <button key={id} type="button" aria-pressed={on} onClick={() => toggleAdd(r.index, id)} className="flex min-h-[44px] w-full items-center gap-2.5 text-left text-[14.5px]">
                     <span aria-hidden className={`grid size-5 shrink-0 place-items-center rounded-full text-[12px] ${on ? "bg-ink text-white" : "shadow-[inset_0_0_0_1.5px_var(--color-ink)]"}`}>{on ? "✓" : "+"}</span>
-                    <span className="min-w-0 flex-1">{data.things[id]?.name}</span><b className="shrink-0 font-medium tabular-nums">+{formatMoney(experiencePrice(data.prices[id], guests))}</b></button>); })}</div>}
+                    <span className="min-w-0 flex-1">{data.things[id]?.name}</span><span className="shrink-0 font-medium"><AddPrice usd={experiencePrice(data.prices[id], guests)} /></span></button>); })}</div>}
                 {!r.last && <button type="button" onClick={() => removeDay(r.index)} aria-label={t("removeLabel", { n: r.index + 1 })} className="inline-flex min-h-[44px] w-fit items-center underline">{t("remove")}</button>}
               </article>
             );
@@ -151,7 +152,7 @@ export function HirePlanner({ data }: { data: HireData }) {
           <small className="block truncate text-small text-mute">{t("barLine", { price: formatMoney(p.total), guests, days: p.dayCount })}</small></div>
         <button type="button" onClick={() => setSheet(true)} className="inline-flex min-h-[54px] shrink-0 items-center rounded-full bg-lime px-6 text-[17px] font-medium">{t("book")}</button>
       </div>
-      <Sheet open={sheet} onClose={() => setSheet(false)} title={t("yourPrice")}>{price()}</Sheet>
+      <Sheet open={sheet} onClose={() => setSheet(false)} title={t("yourPrice")}>{price(true)}</Sheet>
       <TalkSheet open={talk} onClose={() => setTalk(false)} />
     </div>
   );

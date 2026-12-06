@@ -1,21 +1,22 @@
 import { describe, expect, it } from "vitest";
 import golden from "./match.test-data.json";
 import data from "@/db/seed/mockup-data.json";
-import { matchTrips, SEASONS, type MatchThing, type MatchTrip, type Season } from "./match";
+import { matchTrips, rankTrips, SEASONS, type MatchThing, type MatchTrip, type Season } from "./match";
+import xsea from "@/db/seed/xsea.json";
 import type { Feel } from "./planner";
 
 // Golden answers from the mockup's own engine (kMatch), made by loading it in a browser: every tile pair, group and season.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const D = data as any;
 const trips: MatchTrip[] = D.TRIPS.filter((t: { hide?: number; to?: string }) => !t.hide && !t.to).map((t: { slug: string; n: number; pick?: number; alt?: Record<string, { d: unknown[][] }> }) => {
-  const raw: unknown[][] = t.slug === "the-classic" ? D.STOPS.map((s: { d: string; n: string }, i: number) => [s.d, s.n, "", "", D.CINC[i], D.CADDS[i]])
+  const raw: unknown[][] = t.slug === "the-classic" ? D.STOPS.map((s: { d: string; n: string; e: string }, i: number) => [s.d, s.n, "", s.e, D.CINC[i], D.CADDS[i]])
     : t.alt ? (t.alt.main ?? t.alt.w ?? t.alt.s).d : D.TDAYS[t.slug] ?? [];
   const ft = D.FT[D.TFT[t.slug]];
   return { slug: t.slug, nights: t.n, whoFor: D.TG[t.slug] ?? [], isPick: !!t.pick,
     season: ft ? { great: ft[0], ok: ft[1], okNote: ft[2]?.ok ?? null } : null,
-    days: raw.map((d) => ({ dayLabel: d[0] as string, placeText: d[1] as string, included: (d[4] as string[]) ?? [], addOns: (d[5] as string[]) ?? [] })) };
+    days: raw.map((d) => ({ dayLabel: d[0] as string, placeText: d[1] as string, included: (d[4] as string[]) ?? [], addOns: (d[5] as string[]) ?? [], effort: d[3] as string })) };
 });
-const things: Record<string, MatchThing> = Object.fromEntries(D.EXP.map((x: { id: string; n: string; f: string[] }) => [x.id, { name: x.n, feelings: x.f ?? [] }]));
+const things: Record<string, MatchThing> = Object.fromEntries(D.EXP.map((x: { id: string; n: string; f: string[] }) => [x.id, { name: x.n, feelings: x.f ?? [], months: (xsea.months as Record<string, number[]>)[x.id] ?? null }]));
 type G = { f: Feel[]; w: string; s: string; o: [string, string, [string, string, number][], string][] };
 // The mockup writes the beach line as text; the app keeps it as data and words it from messages.
 const line = (y: ReturnType<typeof matchTrips>[number]["why"][number]) => "coast" in y ? (y.coast > 1 ? `${y.coast} days on the coast · ${y.place}` : `On the coast · ${y.place}`) : y.name;
@@ -26,7 +27,7 @@ describe("trip match matches the mockup", () => {
     const bad: string[] = [];
     for (const g of G) {
       const got = matchTrips({ feel: g.f, who: g.w || null, when: (g.s || null) as Season | null }, trips, things)
-        .map((r) => [r.slug, r.role, r.why.map((y) => [y.day, line(y), y.add ? 1 : 0]), r.note ?? ""]);
+        .map((r) => [r.slug, r.role, r.why.map((y) => [y.day, line(y), y.add ? 1 : 0]), r.note ?? "", r.only ?? null]);
       if (JSON.stringify(got) !== JSON.stringify(g.o)) bad.push(JSON.stringify({ ask: [g.f, g.w, g.s], want: g.o, got }));
     }
     expect(bad.slice(0, 3)).toEqual([]);
@@ -50,5 +51,23 @@ describe("trip match rules", () => {
     const r = matchTrips({ feel: ["beach", "wild"] }, trips, things)[0];
     expect(r.why.length).toBe(2);
     expect("coast" in r.why[0]).toBe(true);
+  });
+  it("rewards focus: a trip that fits on most days beats a mixed trip with the same points (Dulan, 2026-12-05)", () => {
+    const day = (i: number, inc: string[]) => ({ dayLabel: `Day ${i}`, placeText: "Kandy", included: inc, addOns: [] });
+    const T = (slug: string, inc: string[][], isPick = false): MatchTrip => ({ slug, nights: 7, whoFor: [], isPick, season: null, days: inc.map((x, i) => day(i + 1, x)) });
+    const th = { a: { name: "A", feelings: ["wild"] }, b: { name: "B", feelings: ["wild"] }, c: { name: "C", feelings: ["wild"] }, h: { name: "H", feelings: ["hist"] } };
+    const mixed = T("mixed", [["a", "b", "c"], ["h"], ["h"], ["h"], ["h"], ["h"], ["h"]], true), focused = T("focused", [["a"], ["b"], ["c"], ["a"], ["b"], ["c"], []]);
+    expect(matchTrips({ feel: ["wild"] }, [mixed, focused], th)[0].slug).toBe("focused");
+    expect(matchTrips({ feel: [] }, [mixed, focused], th)[0].slug).toBe("mixed"); // no tile: no focus, the pick wins
+  });
+  it("a trip loses 15% for each included thing closed in all the guest's months (Dulan, 2026-12-06)", () => {
+    const T = (slug: string, inc: string[]): MatchTrip => ({ slug, nights: 7, whoFor: [], isPick: false, season: null, days: [{ dayLabel: "Day 1", placeText: "Kandy", included: inc, addOns: [] }] });
+    const th = { park: { name: "Park", feelings: ["wild"], months: [0, 1, 2] }, lake: { name: "Lake", feelings: ["wild"], months: null } };
+    const R = (when: number[]) => rankTrips({ feel: ["wild"], when }, [T("park", ["park"]), T("lake", ["lake"])], th);
+    expect(R([0])[0].score).toBeCloseTo(R([0])[1].score);
+    const off = R([6]), park = off.find((r) => r.T.slug === "park")!, lake = off.find((r) => r.T.slug === "lake")!;
+    expect(park.closed).toEqual(["park"]);
+    expect(park.score).toBeCloseTo(lake.score * 0.85);
+    expect(R([2, 6]).find((r) => r.T.slug === "park")!.closed).toEqual([]); // a chip with one open month: no loss
   });
 });

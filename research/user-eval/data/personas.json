@@ -1,0 +1,1922 @@
+[
+ {
+  "id": "H01",
+  "kind": "hard",
+  "name": "Aiden",
+  "from": "Australia",
+  "group": "solo man 30s, 3 night stopover",
+  "month": null,
+  "nights": 3,
+  "budget": "about 150 USD per person per night excl. flights",
+  "story": "I am flying Sydney to London and can stop for 3 nights. I want to see one famous thing and eat well. I do not want to waste time on the road. I want a hotel near where I land or close to the sights.",
+  "mustHaves": [
+   "a trip of 3 nights",
+   "one major sight such as Sigiriya or Kandy",
+   "no more than 1 hotel change",
+   "no more than 4 hours drive on any day"
+  ],
+  "dealBreakers": [
+   "a trip longer than 4 nights",
+   "a plan with 3 hotel changes"
+  ],
+  "niceToHave": [
+   "a good local meal"
+  ]
+ },
+ {
+  "id": "H02",
+  "kind": "hard",
+  "name": "Wolfgang and Elke",
+  "from": "Germany",
+  "group": "couple 60s retired",
+  "month": 1,
+  "nights": 35,
+  "budget": "about 85 USD per person per night excl. flights",
+  "story": "We are retired and want to spend five weeks away from the winter. We want to live slowly in a few places: hills, a cultural area, and long beach stays. We do not want to pack every two days. We have time and a modest budget.",
+  "mustHaves": [
+   "a stay of about 35 nights",
+   "no more than 6 hotel changes in the whole trip",
+   "at least 10 beach nights on a coast in season in the dry months",
+   "no hard climbs"
+  ],
+  "dealBreakers": [
+   "a plan with a new hotel every 2 nights",
+   "east coast beach in February"
+  ],
+  "niceToHave": [
+   "a week with no driving"
+  ]
+ },
+ {
+  "id": "H03",
+  "kind": "hard",
+  "name": "Fiona, Neil, little Ava and Granddad Bill",
+  "from": "UK",
+  "group": "family: 2 adults, toddler 2, grandfather 74 with walking stick",
+  "month": 3,
+  "nights": 10,
+  "budget": "about 100 USD per person per night excl. flights",
+  "story": "We are three generations from Edinburgh at Easter. Ava is two and Granddad Bill walks with a stick. We want easy days and a calm beach. We cannot do steps or long drives. A car with seat for a child is a must.",
+  "mustHaves": [
+   "a 10 night trip with no steps-heavy sights",
+   "short daily drives (about 2 to 3 hours)",
+   "at least 4 beach nights on a coast in season in April",
+   "hotels with lifts or ground-floor rooms"
+  ],
+  "dealBreakers": [
+   "a hard climb such as Sigiriya Rock without an alternative",
+   "a long drive of 5 hours or more"
+  ],
+  "niceToHave": [
+   "a pool"
+  ]
+ },
+ {
+  "id": "H04",
+  "kind": "hard",
+  "name": "Jenny",
+  "from": "Canada",
+  "group": "woman 45 who uses a wheelchair, with her husband",
+  "month": 1,
+  "nights": 12,
+  "budget": "about 170 USD per person per night excl. flights",
+  "story": "I use a manual wheelchair, and my husband pushes me. We want a trip with step-free hotels and sights. We want to see culture and animals if we can do it with a ramp or jeep. We need honest notes about access.",
+  "mustHaves": [
+   "hotels with step-free rooms",
+   "a vehicle that fits a wheelchair",
+   "sights that are step-free or have a clear alternative",
+   "no climbing sights"
+  ],
+  "dealBreakers": [
+   "a plan with hard climbs for all",
+   "hotels with many steps"
+  ],
+  "niceToHave": [
+   "a safari jeep that works for a wheelchair"
+  ]
+ },
+ {
+  "id": "H05",
+  "kind": "hard",
+  "name": "Hannah and Luke",
+  "from": "UK",
+  "group": "couple 30s",
+  "month": 5,
+  "nights": 10,
+  "budget": "about 120 USD per person per night excl. flights",
+  "story": "We have only June for our holiday. We want beach and sun, and we do not know about monsoon. We want a good beach, not a rainy one. We will go where the weather is best.",
+  "mustHaves": [
+   "at least 5 beach nights in a beach area that is in season in June (east coast)",
+   "a 10 night trip",
+   "a safari or culture stop",
+   "a hotel on a beach with a pool"
+  ],
+  "dealBreakers": [
+   "beach nights on the south-west coast in June",
+   "a trip with no beach"
+  ],
+  "niceToHave": [
+   "snorkelling"
+  ]
+ },
+ {
+  "id": "H06",
+  "kind": "hard",
+  "name": "Martin",
+  "from": "UK",
+  "group": "solo man 55, birdwatcher",
+  "month": 10,
+  "nights": 12,
+  "budget": "about 130 USD per person per night excl. flights",
+  "story": "I am a birder from Norfolk. I want the Sri Lankan endemics: Sinharaja, Horton Plains, and wetlands. I need early starts and a guide who knows birds. Culture is not my interest.",
+  "mustHaves": [
+   "Sinharaja or another rainforest for endemic birds",
+   "Horton Plains or hill-country birding",
+   "a wetland or national park for waterbirds",
+   "early morning bird walks"
+  ],
+  "dealBreakers": [
+   "a trip with no birding time",
+   "a beach-focused plan"
+  ],
+  "niceToHave": [
+   "a naturalist guide"
+  ]
+ },
+ {
+  "id": "H07",
+  "kind": "hard",
+  "name": "Jamie and Ollie",
+  "from": "UK",
+  "group": "2 friends 25, surfers",
+  "month": 5,
+  "nights": 14,
+  "budget": "about 70 USD per person per night excl. flights",
+  "story": "We only care about surf. It is June so we want Arugam Bay. We want a place close to the break and cheap food. We do not need temples.",
+  "mustHaves": [
+   "at least 10 nights at a surf spot in season in June (east coast, Arugam Bay area)",
+   "surfboards or surf lessons available",
+   "a low total price",
+   "no more than 2 hotel changes"
+  ],
+  "dealBreakers": [
+   "surf on the south-west coast in June",
+   "a temple every day"
+  ],
+  "niceToHave": [
+   "a day safari"
+  ]
+ },
+ {
+  "id": "H08",
+  "kind": "hard",
+  "name": "Anna",
+  "from": "Germany",
+  "group": "solo woman 40, Buddhist meditation",
+  "month": null,
+  "nights": 14,
+  "budget": "about 60 USD per person per night excl. flights",
+  "story": "I practise Buddhist meditation and want to spend time in a quiet place. I want a retreat or meditation centre and some visits to important Buddhist sites. I do not want loud tourist places.",
+  "mustHaves": [
+   "a stay at a meditation retreat or centre",
+   "Buddhist sites such as Anuradhapura, Mihintale or Kandy temple",
+   "a quiet pace with long stays",
+   "vegetarian food"
+  ],
+  "dealBreakers": [
+   "a trip full of party beaches",
+   "a new hotel every night"
+  ],
+  "niceToHave": [
+   "a day with a monk teaching"
+  ]
+ },
+ {
+  "id": "H09",
+  "kind": "hard",
+  "name": "Charlotte and George",
+  "from": "UK",
+  "group": "couple 60s, tea lovers",
+  "month": 2,
+  "nights": 9,
+  "budget": "about 140 USD per person per night excl. flights",
+  "story": "We love tea. We want to see how it is grown and made, stay in a tea estate bungalow, and walk through the plantations. Beaches are not important.",
+  "mustHaves": [
+   "at least 4 nights in tea country (Nuwara Eliya, Ella, Haputale area)",
+   "a tea factory visit and a plantation walk",
+   "a stay in a tea estate bungalow or similar",
+   "a scenic train ride"
+  ],
+  "dealBreakers": [
+   "a beach-led plan",
+   "more than 3 nights on the coast"
+  ],
+  "niceToHave": [
+   "a tea tasting"
+  ]
+ },
+ {
+  "id": "H10",
+  "kind": "hard",
+  "name": "Tomás",
+  "from": "Spain",
+  "group": "solo man 33, street food",
+  "month": null,
+  "nights": 8,
+  "budget": "about 80 USD per person per night excl. flights",
+  "story": "I travel to eat. I want street food, markets, kottu, hoppers, and cooking classes. I do not want hotel buffet food. I want to talk to cooks.",
+  "mustHaves": [
+   "a cooking class",
+   "market or street food visits",
+   "local food in several towns",
+   "a stay in Colombo or Kandy for food"
+  ],
+  "dealBreakers": [
+   "only hotel buffet meals",
+   "a beach-only plan"
+  ],
+  "niceToHave": [
+   "a spice garden visit"
+  ]
+ },
+ {
+  "id": "H11",
+  "kind": "hard",
+  "name": "Rod and Gaz",
+  "from": "Australia",
+  "group": "2 friends 50s, cricket fans",
+  "month": null,
+  "nights": 10,
+  "budget": "about 110 USD per person per night excl. flights",
+  "story": "We love cricket. We want to see matches or stadiums: Galle, Kandy Pallekele and Colombo. We want cricket talk with locals and a bit of beach. We will check the match dates.",
+  "mustHaves": [
+   "a visit to a cricket ground such as Galle, Pallekele or Colombo",
+   "a match if one is on at the date",
+   "a beach stay of a few nights",
+   "no more than 4 hotel changes"
+  ],
+  "dealBreakers": [
+   "a plan with no cricket",
+   "a temple every day"
+  ],
+  "niceToHave": [
+   "a game of cricket with local kids"
+  ]
+ },
+ {
+  "id": "H12",
+  "kind": "hard",
+  "name": "Pete",
+  "from": "UK",
+  "group": "solo man 62, train fan",
+  "month": null,
+  "nights": 10,
+  "budget": "about 90 USD per person per night excl. flights",
+  "story": "I love trains. I want the Kandy to Ella line, the coast line to Galle, and other old lines. I want to ride in observation or first class if possible. I do not need the beach much.",
+  "mustHaves": [
+   "at least 3 different train rides",
+   "the Kandy to Ella (Hill Country) train",
+   "the coast train in the south",
+   "train tickets booked in advance"
+  ],
+  "dealBreakers": [
+   "a car-only plan",
+   "only one short train ride"
+  ],
+  "niceToHave": [
+   "a visit to a railway museum"
+  ]
+ },
+ {
+  "id": "H13",
+  "kind": "hard",
+  "name": "Zara and Kai",
+  "from": "Australia",
+  "group": "couple 24 backpackers",
+  "month": null,
+  "nights": 14,
+  "budget": "about 45 USD per person per night excl. flights",
+  "story": "We are students and have a tight budget. We want to see the big sights and a beach. We are ok with simple rooms and buses if that is cheaper. We cannot go above our budget.",
+  "mustHaves": [
+   "a total price of about 1,300 USD per person or less for the whole trip",
+   "simple or budget hotels",
+   "a major sight",
+   "a beach"
+  ],
+  "dealBreakers": [
+   "a total price above about 1,600 USD per person",
+   "luxury hotels"
+  ],
+  "niceToHave": [
+   "a train ride"
+  ]
+ },
+ {
+  "id": "H14",
+  "kind": "hard",
+  "name": "Alexander and Victoria",
+  "from": "UK",
+  "group": "couple 50s, luxury only",
+  "month": 1,
+  "nights": 10,
+  "budget": "about 450 USD per person per night excl. flights",
+  "story": "We only stay at the best hotels. We want private villas, a private chef, and a guide for just us. We do not want a standard tour. We are happy to pay for it.",
+  "mustHaves": [
+   "luxury or top-level hotels at every stop",
+   "private guide and driver",
+   "a private villa or similar",
+   "no group activities"
+  ],
+  "dealBreakers": [
+   "simple or comfort-class hotels",
+   "group tours"
+  ],
+  "niceToHave": [
+   "a private chef dinner"
+  ]
+ },
+ {
+  "id": "H15",
+  "kind": "hard",
+  "name": "Maria",
+  "from": "Italy",
+  "group": "solo woman 31",
+  "month": 3,
+  "nights": 12,
+  "budget": "about 90 USD per person per night excl. flights",
+  "story": "I travel alone and want to feel safe. I want clear plans, a guide I can trust, hotels with good reviews and women-friendly places. I like yoga, culture and the sea. Please do not leave me in a lonely place at night.",
+  "mustHaves": [
+   "a trip for one person with a fair single price",
+   "a driver-guide for the whole trip",
+   "hotels in or close to towns",
+   "safety or women-travel notes"
+  ],
+  "dealBreakers": [
+   "a price for 2 only with no solo option",
+   "isolated hotels far from any town"
+  ],
+  "niceToHave": [
+   "a yoga class"
+  ]
+ },
+ {
+  "id": "H16",
+  "kind": "hard",
+  "name": "Greta",
+  "from": "Netherlands",
+  "group": "couple 30s, both vegan",
+  "month": null,
+  "nights": 12,
+  "budget": "about 100 USD per person per night excl. flights",
+  "story": "We are vegan, no meat, no fish, no dairy. We want to eat well and not be only on rice. We want hotels and restaurants that can cook vegan. We also want culture and nature.",
+  "mustHaves": [
+   "vegan meals possible at all hotels",
+   "a cooking class with vegan food",
+   "a trip of about 12 nights",
+   "culture and nature"
+  ],
+  "dealBreakers": [
+   "hotels that cannot cook vegan",
+   "a plan built around meat or fish dinners"
+  ],
+  "niceToHave": [
+   "a vegan restaurant list"
+  ]
+ },
+ {
+  "id": "H17",
+  "kind": "hard",
+  "name": "Thomas and Rebecca",
+  "from": "Australia",
+  "group": "couple 50s",
+  "month": 7,
+  "nights": 10,
+  "budget": "about 130 USD per person per night excl. flights",
+  "story": "We want to see the Kandy Esala Perahera. We know it is in July or August. We want good seats and a stay in Kandy for several nights. We also want to see the Temple of the Tooth.",
+  "mustHaves": [
+   "a stay in Kandy during the Esala Perahera dates",
+   "a seat or viewing place for the Perahera",
+   "the Temple of the Tooth",
+   "a 10 night trip"
+  ],
+  "dealBreakers": [
+   "a trip that misses the Perahera",
+   "no Kandy stay"
+  ],
+  "niceToHave": [
+   "a mask or drum maker visit"
+  ]
+ },
+ {
+  "id": "H18",
+  "kind": "hard",
+  "name": "Kenji and Yuki",
+  "from": "Japan",
+  "group": "couple 30s",
+  "month": 4,
+  "nights": 8,
+  "budget": "about 140 USD per person per night excl. flights",
+  "story": "We are from Osaka and want to see Vesak in May. We want to see lanterns and temples. We also want to learn from monks. A calm and respectful trip is important.",
+  "mustHaves": [
+   "a stay in or near a city at Vesak time (Colombo, Kandy or Anuradhapura)",
+   "temples and a Buddhist ceremony",
+   "an 8 night trip",
+   "a respectful dress guide"
+  ],
+  "dealBreakers": [
+   "a plan with no Vesak",
+   "a beach-only plan"
+  ],
+  "niceToHave": [
+   "a monk talk"
+  ]
+ },
+ {
+  "id": "H19",
+  "kind": "hard",
+  "name": "Tara and Josh",
+  "from": "Australia",
+  "group": "couple 30s",
+  "month": 11,
+  "nights": 21,
+  "budget": "about 120 USD per person per night excl. flights",
+  "story": "We want Christmas and New Year in Sri Lanka for 3 weeks. We want to find a good beach for the holiday, plus culture and a safari. We know it is busy and we booked early.",
+  "mustHaves": [
+   "a trip of about 21 nights over Christmas and New Year",
+   "at least 7 beach nights on the south or west coast",
+   "a safari",
+   "a hotel booked for Christmas and New Year"
+  ],
+  "dealBreakers": [
+   "east coast beach in December",
+   "no beach for the holidays"
+  ],
+  "niceToHave": [
+   "a festive dinner"
+  ]
+ },
+ {
+  "id": "H20",
+  "kind": "hard",
+  "name": "Paul and Nicola",
+  "from": "UK",
+  "group": "couple 50s, repeat visitors",
+  "month": 1,
+  "nights": 14,
+  "budget": "about 140 USD per person per night excl. flights",
+  "story": "We have been to Sri Lanka twice. We have seen Sigiriya, Kandy and Ella. We want something new: places off the usual path. We do not want the same loop.",
+  "mustHaves": [
+   "no repeat of Sigiriya, Kandy, Ella as main stops",
+   "places off the usual tourist loop",
+   "at least 3 beach nights in season in February",
+   "a trip of about 14 nights"
+  ],
+  "dealBreakers": [
+   "a standard first-timer loop",
+   "visiting Sigiriya, Kandy and Ella again"
+  ],
+  "niceToHave": [
+   "a small local village stay"
+  ]
+ },
+ {
+  "id": "H21",
+  "kind": "hard",
+  "name": "Lukas and Eva",
+  "from": "Switzerland",
+  "group": "couple 40s, no early mornings",
+  "month": 2,
+  "nights": 12,
+  "budget": "about 150 USD per person per night excl. flights",
+  "story": "We are night people. We do not want to get up before 8 am on holiday. We want a trip with late starts and no sunrise tours. We do not mind staying out late.",
+  "mustHaves": [
+   "no start before 8 am on any day",
+   "a trip of about 12 nights",
+   "culture and beach",
+   "no sunrise tours"
+  ],
+  "dealBreakers": [
+   "a pre-dawn start",
+   "a 6 am safari"
+  ],
+  "niceToHave": [
+   "a sunset activity"
+  ]
+ },
+ {
+  "id": "H22",
+  "kind": "hard",
+  "name": "Susan and Peter",
+  "from": "UK",
+  "group": "couple 60s, fear of long drives",
+  "month": 3,
+  "nights": 10,
+  "budget": "about 130 USD per person per night excl. flights",
+  "story": "Peter gets very sick in cars and I do not like long drives. We want short drives and few hotel changes. We can use a train if the trip is easy. We will pay more for a plan with a small number of drives.",
+  "mustHaves": [
+   "no day with more than 3 hours of driving",
+   "no more than 4 hotel changes",
+   "a train ride used instead of a long drive",
+   "a 10 night trip"
+  ],
+  "dealBreakers": [
+   "a drive of 5 hours or more",
+   "a new hotel every night"
+  ],
+  "niceToHave": [
+   "a quiet hotel"
+  ]
+ },
+ {
+  "id": "H23",
+  "kind": "hard",
+  "name": "Lisa and Mark",
+  "from": "UK",
+  "group": "couple 30s, Lisa is 20 weeks pregnant",
+  "month": null,
+  "nights": 9,
+  "budget": "about 130 USD per person per night excl. flights",
+  "story": "I am 20 weeks pregnant and my doctor says travel is fine. I cannot do hard climbs, long rough roads or very hot days. I want an easy trip with good hotels and a beach. I cannot do certain wildlife jeeps on rough roads.",
+  "mustHaves": [
+   "no hard climbs",
+   "no long rough roads",
+   "comfortable hotels with air conditioning",
+   "a beach rest"
+  ],
+  "dealBreakers": [
+   "a hard climb",
+   "a long bumpy jeep ride every day"
+  ],
+  "niceToHave": [
+   "a spa session"
+  ]
+ },
+ {
+  "id": "H24",
+  "kind": "hard",
+  "name": "Raj, Anita and friends",
+  "from": "UK",
+  "group": "8 adults, 4 couples aged 40s",
+  "month": 0,
+  "nights": 12,
+  "budget": "about 100 USD per person per night excl. flights",
+  "story": "We are eight friends from London. We want a private trip, one big van or two cars. We want to eat together, see culture and have beach days. A price for 8 is important.",
+  "mustHaves": [
+   "a private trip for 8 adults with suitable vehicles",
+   "a total price for 8 people shown",
+   "at least 4 beach nights on a coast in season in January",
+   "hotels that can take 8 people (4 rooms) in the same place"
+  ],
+  "dealBreakers": [
+   "a plan for 2 people only",
+   "8 people in a car that is too small"
+  ],
+  "niceToHave": [
+   "a group dinner"
+  ]
+ },
+ {
+  "id": "H25",
+  "kind": "hard",
+  "name": "Chris and Dana",
+  "from": "USA",
+  "group": "family 2 adults + teens 14 and 16",
+  "month": 6,
+  "nights": 12,
+  "budget": "about 120 USD per person per night excl. flights",
+  "story": "Our teenagers hate temples and museums. We want adventure: surf, hike, safari, zip lines, food. We are happy with one temple at most. They need activity or they will complain.",
+  "mustHaves": [
+   "no more than 2 temple or museum visits",
+   "a safari",
+   "surf, hike or other adventure",
+   "beach nights on the east coast in July"
+  ],
+  "dealBreakers": [
+   "a temple every day",
+   "a temple-heavy culture plan"
+  ],
+  "niceToHave": [
+   "a zip line"
+  ]
+ },
+ {
+  "id": "H26",
+  "kind": "hard",
+  "name": "Sven and Mia",
+  "from": "Sweden",
+  "group": "couple 30s, certified divers",
+  "month": 2,
+  "nights": 10,
+  "budget": "about 140 USD per person per night excl. flights",
+  "story": "We are certified divers. We want to dive: wrecks, reefs, maybe Hikkaduwa or Trincomalee. We want dive days in the right season in March. We can plan a bit of culture too.",
+  "mustHaves": [
+   "at least 3 dive days",
+   "diving in a place with good conditions in March",
+   "a dive centre that rents gear",
+   "a beach stay"
+  ],
+  "dealBreakers": [
+   "a trip with no diving",
+   "dive sites out of season in March"
+  ],
+  "niceToHave": [
+   "a wreck dive"
+  ]
+ },
+ {
+  "id": "H27",
+  "kind": "hard",
+  "name": "Rani and Dev",
+  "from": "UK",
+  "group": "couple 40s, Tamil heritage",
+  "month": 7,
+  "nights": 12,
+  "budget": "about 100 USD per person per night excl. flights",
+  "story": "My parents are from Jaffna. We want to visit the north and then the east coast: Jaffna, Nallur temple, Trincomalee and Batticaloa. August is the Nallur festival. We want a trip that is sensitive to history.",
+  "mustHaves": [
+   "a stay in Jaffna",
+   "Nallur Kandaswamy temple",
+   "an east coast beach in August (Trincomalee or Pasikudah)",
+   "a trip of about 12 nights"
+  ],
+  "dealBreakers": [
+   "a plan with no north",
+   "a south-west beach in August"
+  ],
+  "niceToHave": [
+   "a Tamil-speaking guide"
+  ]
+ },
+ {
+  "id": "H28",
+  "kind": "hard",
+  "name": "Vikram and Sita",
+  "from": "India",
+  "group": "couple 40s, Ramayana",
+  "month": null,
+  "nights": 7,
+  "budget": "about 100 USD per person per night excl. flights",
+  "story": "We follow the Ramayana. We want to see the places in Sri Lanka: Sita Amman temple, Ravana Falls, Munneswaram and Koneswaram. We want a respectful, spiritual trip with vegetarian food.",
+  "mustHaves": [
+   "Sita Amman temple (Nuwara Eliya)",
+   "at least 3 other Ramayana sites (Ravana Falls, Munneswaram, Koneswaram, Divurumpola)",
+   "vegetarian food",
+   "a 7 night trip"
+  ],
+  "dealBreakers": [
+   "a beach-led plan",
+   "a plan with no Ramayana sites"
+  ],
+  "niceToHave": [
+   "a temple priest talk"
+  ]
+ },
+ {
+  "id": "H29",
+  "kind": "hard",
+  "name": "Isabella",
+  "from": "Germany",
+  "group": "solo woman 36, photographer",
+  "month": null,
+  "nights": 14,
+  "budget": "about 130 USD per person per night excl. flights",
+  "story": "I am a photographer. I want golden light, markets, fishermen, trains and wildlife. I need slow time at good places, not fast stops. I will wake early for good light.",
+  "mustHaves": [
+   "early morning and sunset time at key places",
+   "at least one wildlife safari",
+   "a train ride",
+   "slow time at a few places"
+  ],
+  "dealBreakers": [
+   "a plan with fast, short photo stops",
+   "a trip with no early mornings"
+  ],
+  "niceToHave": [
+   "stilt fishermen"
+  ]
+ },
+ {
+  "id": "H30",
+  "kind": "hard",
+  "name": "Birgit and Klaus",
+  "from": "Germany",
+  "group": "couple 55",
+  "month": null,
+  "nights": 21,
+  "budget": "about 150 USD per person per night excl. flights",
+  "story": "We want a real Ayurveda cure, not just a massage. We want to stay at an Ayurveda hotel for two weeks with a doctor and a treatment plan. After that we want a little culture. Treatments must be included.",
+  "mustHaves": [
+   "an Ayurveda stay of at least 14 nights",
+   "a doctor consultation and daily treatments included",
+   "vegetarian Ayurvedic meals",
+   "a little culture"
+  ],
+  "dealBreakers": [
+   "only massages with no doctor",
+   "a stay of less than 7 nights"
+  ],
+  "niceToHave": [
+   "a yoga class"
+  ]
+ },
+ {
+  "id": "T01",
+  "kind": "typical",
+  "name": "Margaret and Colin",
+  "from": "UK",
+  "group": "couple 60s",
+  "month": 1,
+  "nights": 14,
+  "budget": "about 130 USD per person per night excl. flights",
+  "story": "We are retired teachers from Bath. We want to escape a grey February. We have seen India and Thailand, and Sri Lanka is next. A perfect trip is old temples, a train ride, some tea hills, then a week by the sea to rest.",
+  "mustHaves": [
+   "a 14 night round trip with culture and hill country",
+   "at least 3 beach nights in a beach area that is in season in February",
+   "the Ella train or another scenic train ride",
+   "no more than 4 hotel changes"
+  ],
+  "dealBreakers": [
+   "any hard climb every day",
+   "beach nights on the east coast in February"
+  ],
+  "niceToHave": [
+   "a tea factory visit"
+  ]
+ },
+ {
+  "id": "T02",
+  "kind": "typical",
+  "name": "Josh and Emily",
+  "from": "UK",
+  "group": "couple 30s",
+  "month": 0,
+  "nights": 10,
+  "budget": "about 120 USD per person per night excl. flights",
+  "story": "We live in Manchester and have 10 days at New Year time off work. First time in Sri Lanka. We want the big sights, an elephant or leopard safari and a few days on a good beach. We do not want to spend the whole time in the car.",
+  "mustHaves": [
+   "Sigiriya or another main cultural site",
+   "a wildlife safari (leopard or elephant)",
+   "at least 3 beach nights on a coast that is in season in January",
+   "a driver-guide for the whole trip"
+  ],
+  "dealBreakers": [
+   "more than 5 hotel changes in 10 nights",
+   "beach nights on the south-west coast in monsoon"
+  ],
+  "niceToHave": [
+   "the Ella train"
+  ]
+ },
+ {
+  "id": "T03",
+  "kind": "typical",
+  "name": "Will and Hattie",
+  "from": "UK",
+  "group": "couple 30s",
+  "month": 2,
+  "nights": 7,
+  "budget": "about 250 USD per person per night excl. flights",
+  "story": "We fly to the Maldives in March and want a week in Sri Lanka first. We want nice hotels and the best bits only: Sigiriya, Kandy, a train ride. We would like the trip to end near the airport so we can fly on.",
+  "mustHaves": [
+   "a 7 night trip with comfortable or luxury hotels",
+   "Sigiriya or a main cultural site",
+   "a scenic train ride",
+   "the trip ends near Colombo airport"
+  ],
+  "dealBreakers": [
+   "basic or simple hotels",
+   "more than 4 hotel changes"
+  ],
+  "niceToHave": [
+   "a tea plantation visit"
+  ]
+ },
+ {
+  "id": "T04",
+  "kind": "typical",
+  "name": "Uwe and Birgitta",
+  "from": "Germany",
+  "group": "couple 50s",
+  "month": 0,
+  "nights": 21,
+  "budget": "about 110 USD per person per night excl. flights",
+  "story": "We are from Stuttgart and have three weeks in January. We want to see everything: culture, hills, wildlife. At the end we want beach days in the south or west, where it is dry in winter. Small hotels with character please.",
+  "mustHaves": [
+   "a trip of about 21 nights",
+   "culture, hill country and at least one safari",
+   "at least 5 beach nights on the south or west coast",
+   "no beach nights on the east coast in January"
+  ],
+  "dealBreakers": [
+   "east coast beach in January rain",
+   "more than 8 hotel changes"
+  ],
+  "niceToHave": [
+   "a German-speaking guide"
+  ]
+ },
+ {
+  "id": "T05",
+  "kind": "typical",
+  "name": "Gerhard and Ingrid",
+  "from": "Germany",
+  "group": "couple 60s",
+  "month": 1,
+  "nights": 14,
+  "budget": "about 100 USD per person per night excl. flights",
+  "story": "We are from Hamburg, both retired. We want a calm classic round trip: Sigiriya, Kandy, tea country, then the beach. We walk well but do not like very early starts. Good food and clean rooms matter to us.",
+  "mustHaves": [
+   "a 14 night classic round trip",
+   "at least 4 beach nights on a coast in season in February",
+   "no more than one early start (before 6 am) in the whole trip",
+   "Kandy and the hill country"
+  ],
+  "dealBreakers": [
+   "a hard climb on most days",
+   "pre-dawn starts on several days"
+  ],
+  "niceToHave": [
+   "a cooking class"
+  ]
+ },
+ {
+  "id": "T06",
+  "kind": "typical",
+  "name": "Lena and Jonas",
+  "from": "Germany",
+  "group": "couple 30s",
+  "month": 2,
+  "nights": 14,
+  "budget": "about 90 USD per person per night excl. flights",
+  "story": "We are from Berlin and travel on a medium budget. We want real life more than hotels: markets, trains, small villages, one good national park. We will finish with some days at the sea. We hate tourist traps.",
+  "mustHaves": [
+   "a 14 night private round trip",
+   "a train ride in the hills",
+   "a national park safari",
+   "at least 3 beach nights on a coast in season in March"
+  ],
+  "dealBreakers": [
+   "a different hotel every night",
+   "only luxury resort stays"
+  ],
+  "niceToHave": [
+   "a village or market visit"
+  ]
+ },
+ {
+  "id": "T07",
+  "kind": "typical",
+  "name": "Stefan and Katrin",
+  "from": "Germany",
+  "group": "family 2 adults + kids 8 and 11",
+  "month": 7,
+  "nights": 14,
+  "budget": "about 100 USD per person per night excl. flights",
+  "story": "We are from Munich and August is our only family holiday. The kids love animals and swimming. We want short drives, pool hotels, elephants and a beach. We know it is monsoon in the south-west in summer, so we need a plan that works.",
+  "mustHaves": [
+   "a 14 night family trip with short daily drives",
+   "an elephant experience or elephant safari",
+   "hotels with a pool",
+   "beach nights only on the east coast, not the south-west, in August"
+  ],
+  "dealBreakers": [
+   "south-west beach nights in August",
+   "more than 4 hours driving on most days"
+  ],
+  "niceToHave": [
+   "a whale-free, kid-friendly activity like a tuk-tuk ride"
+  ]
+ },
+ {
+  "id": "T08",
+  "kind": "typical",
+  "name": "Markus",
+  "from": "Germany",
+  "group": "solo man 40s",
+  "month": 10,
+  "nights": 12,
+  "budget": "about 90 USD per person per night excl. flights",
+  "story": "I am an engineer from Cologne. I travel alone and like history, trains and walking. I want to see ancient cities and the hills. I do not need luxury, only clean rooms and a driver who talks.",
+  "mustHaves": [
+   "a 12 night trip for one person with a fair single price",
+   "ancient cities such as Anuradhapura, Polonnaruwa or Sigiriya",
+   "the Ella train",
+   "a hill-country walk of easy or medium effort"
+  ],
+  "dealBreakers": [
+   "a price that is only given for 2 people with no solo option",
+   "more than 5 hotel changes"
+  ],
+  "niceToHave": [
+   "a day in Colombo"
+  ]
+ },
+ {
+  "id": "T09",
+  "kind": "typical",
+  "name": "Dirk, Anja, Frank and Birgit",
+  "from": "Germany",
+  "group": "2 couples 50s",
+  "month": 3,
+  "nights": 14,
+  "budget": "about 100 USD per person per night excl. flights",
+  "story": "We are two couples from Düsseldorf, old friends. We go in April, after the winter. We want culture, tea hills and a safari, and a few relaxed beach days. We like a pace with a free afternoon now and then.",
+  "mustHaves": [
+   "a 14 night trip for 4 adults in one vehicle",
+   "a safari",
+   "tea hills",
+   "at least 3 beach nights on a coast in season in April"
+  ],
+  "dealBreakers": [
+   "a hard climb on most days",
+   "a temple every day for the whole trip"
+  ],
+  "niceToHave": [
+   "a cooking class"
+  ]
+ },
+ {
+  "id": "T10",
+  "kind": "typical",
+  "name": "Beat and Verena",
+  "from": "Switzerland",
+  "group": "couple 60s retired",
+  "month": 0,
+  "nights": 28,
+  "budget": "about 110 USD per person per night excl. flights",
+  "story": "We are from Bern and want to spend four weeks away from the Swiss winter. We want easy days, not many hotel changes, some Ayurveda, and two good beach weeks. Our knees are fine, but we do not want hard climbs.",
+  "mustHaves": [
+   "a stay of about 28 nights",
+   "long beach stays (at least 10 beach nights) on a coast in season in winter",
+   "an Ayurveda or spa stay of several days",
+   "no hard climbs"
+  ],
+  "dealBreakers": [
+   "a new hotel every 2 nights",
+   "east coast beach in January"
+  ],
+  "niceToHave": [
+   "a week with no driving"
+  ]
+ },
+ {
+  "id": "T11",
+  "kind": "typical",
+  "name": "Nadine and Reto",
+  "from": "Switzerland",
+  "group": "couple 30s",
+  "month": 11,
+  "nights": 12,
+  "budget": "about 150 USD per person per night excl. flights",
+  "story": "We are from Zurich and take the last two weeks of December. We love good design hotels and quiet places. We want culture first, then the sea. Not too many tourists, please.",
+  "mustHaves": [
+   "a 12 night trip with comfortable or boutique hotels",
+   "culture sites such as Sigiriya or Kandy",
+   "at least 4 beach nights on the south or west coast",
+   "a safari"
+  ],
+  "dealBreakers": [
+   "a crowded group-style programme",
+   "east coast beach in December"
+  ],
+  "niceToHave": [
+   "a private pool or boutique hotel"
+  ]
+ },
+ {
+  "id": "T12",
+  "kind": "typical",
+  "name": "Markus and Sabine",
+  "from": "Switzerland",
+  "group": "family 2 adults + kids 6 and 10",
+  "month": 3,
+  "nights": 14,
+  "budget": "about 120 USD per person per night excl. flights",
+  "story": "We have the Easter school holidays. The kids are 6 and 10. We want animals, a train ride, a beach, and not too much temple time. Drives must be short because the little one gets car sick.",
+  "mustHaves": [
+   "a 14 night family trip",
+   "a safari with elephants",
+   "a train ride",
+   "short daily drives (about 3 hours or less on most days)"
+  ],
+  "dealBreakers": [
+   "a long drive of 6 hours or more",
+   "a temple every day"
+  ],
+  "niceToHave": [
+   "a turtle hatchery visit"
+  ]
+ },
+ {
+  "id": "T13",
+  "kind": "typical",
+  "name": "Fleur and Bram",
+  "from": "Netherlands",
+  "group": "family 2 adults + kids 7 and 11",
+  "month": 6,
+  "nights": 16,
+  "budget": "about 100 USD per person per night excl. flights",
+  "story": "We are Dutch and the summer holiday is our time. We want culture the children can enjoy, elephants, a train, and a beach. We have read that the east coast is best in July. We also want a pool where the kids can burn energy.",
+  "mustHaves": [
+   "a trip of about 16 nights",
+   "beach nights on the east coast, not the south-west, in July",
+   "elephants (safari or gathering)",
+   "hotels with a pool"
+  ],
+  "dealBreakers": [
+   "south-west beach in July",
+   "more than 5 hotel changes"
+  ],
+  "niceToHave": [
+   "Kandy cultural show or Perahera-related event"
+  ]
+ },
+ {
+  "id": "T14",
+  "kind": "typical",
+  "name": "Wim and Els",
+  "from": "Netherlands",
+  "group": "couple 50s",
+  "month": 1,
+  "nights": 17,
+  "budget": "about 120 USD per person per night excl. flights",
+  "story": "We are from Utrecht and saw a 17-day Sri Lanka trip at our travel agent. We prefer a private driver instead of a bus group. We want culture, hills, safari and a beach at the end. Half board would be nice but is not a must.",
+  "mustHaves": [
+   "a trip of about 17 nights, private",
+   "culture, hills and a safari",
+   "at least 4 beach nights on a coast in season in February",
+   "a driver-guide"
+  ],
+  "dealBreakers": [
+   "a big group bus tour",
+   "east coast beach in February"
+  ],
+  "niceToHave": [
+   "breakfast and dinner included"
+  ]
+ },
+ {
+  "id": "T15",
+  "kind": "typical",
+  "name": "Marloes, Ine and Femke",
+  "from": "Netherlands",
+  "group": "3 friends women 40s",
+  "month": 2,
+  "nights": 10,
+  "budget": "about 100 USD per person per night excl. flights",
+  "story": "We are three friends from Amsterdam on a girls trip. We want good food, a bit of yoga, markets, and a train ride. We also want to relax at the sea. A safe and friendly guide matters to us.",
+  "mustHaves": [
+   "a 10 night trip for 3 adults in one vehicle",
+   "a train ride",
+   "at least 3 beach nights on a coast in season in March",
+   "an easy pace"
+  ],
+  "dealBreakers": [
+   "early starts every day",
+   "hard climbs"
+  ],
+  "niceToHave": [
+   "a yoga or wellness session"
+  ]
+ },
+ {
+  "id": "T16",
+  "kind": "typical",
+  "name": "Henk and Jolanda",
+  "from": "Netherlands",
+  "group": "couple 60s",
+  "month": 10,
+  "nights": 14,
+  "budget": "about 120 USD per person per night excl. flights",
+  "story": "We are retired and like gardens, tea and nature. We want comfortable hotels, short walks and a calm pace. November is when we travel because it is cheaper. We know it can rain in the hills then.",
+  "mustHaves": [
+   "a 14 night calm trip",
+   "tea country with a plantation or factory visit",
+   "no hard climbs",
+   "no more than 4 hotel changes"
+  ],
+  "dealBreakers": [
+   "hard climbs",
+   "a beach stay on a coast that is rainy in November"
+  ],
+  "niceToHave": [
+   "a botanical garden visit"
+  ]
+ },
+ {
+  "id": "T17",
+  "kind": "typical",
+  "name": "Shelley and Rob",
+  "from": "Australia",
+  "group": "family 2 adults + kids 5 and 8",
+  "month": 11,
+  "nights": 14,
+  "budget": "about 110 USD per person per night excl. flights",
+  "story": "We are from Melbourne and have the summer school holidays. We want a safe and easy family trip: animals, a beach, and a train. We also want a kids-friendly hotel with a pool. Long drives are hard with a 5 year old.",
+  "mustHaves": [
+   "a 14 night family trip",
+   "a safari with elephants",
+   "at least 4 beach nights on a coast in season in December",
+   "short daily drives (about 3 hours or less on most days)"
+  ],
+  "dealBreakers": [
+   "a long drive of 6 hours or more",
+   "east coast beach in December"
+  ],
+  "niceToHave": [
+   "a turtle hatchery"
+  ]
+ },
+ {
+  "id": "T18",
+  "kind": "typical",
+  "name": "Tim and Jen",
+  "from": "Australia",
+  "group": "family 2 adults + teens 13 and 15",
+  "month": 6,
+  "nights": 12,
+  "budget": "about 100 USD per person per night excl. flights",
+  "story": "We have the July school break. The teens like action and food more than museums. We want a safari, a hike that is not too hard, some surf or snorkel, and a train. A fun guide helps.",
+  "mustHaves": [
+   "a 12 night trip with activity for teens",
+   "a safari",
+   "a train ride",
+   "beach nights on the east coast, not the south-west, in July"
+  ],
+  "dealBreakers": [
+   "a temple every day",
+   "south-west beach in July"
+  ],
+  "niceToHave": [
+   "a surf lesson on the east coast"
+  ]
+ },
+ {
+  "id": "T19",
+  "kind": "typical",
+  "name": "Ian and Judy",
+  "from": "Australia",
+  "group": "couple 60s",
+  "month": 3,
+  "nights": 17,
+  "budget": "about 120 USD per person per night excl. flights",
+  "story": "We are from Brisbane and like the Intrepid style but want to be private. We want culture, wildlife and food. April is Sinhala New Year and we would like to see some local life. We can walk but not run.",
+  "mustHaves": [
+   "a trip of about 17 nights, private",
+   "culture, wildlife and local food",
+   "at least 3 beach nights in a beach area that is in season in April",
+   "no hard climbs"
+  ],
+  "dealBreakers": [
+   "a hard climb",
+   "a long drive of 7 hours or more"
+  ],
+  "niceToHave": [
+   "a local New Year experience"
+  ]
+ },
+ {
+  "id": "T20",
+  "kind": "typical",
+  "name": "Ben and Hannah",
+  "from": "Australia",
+  "group": "couple 30s",
+  "month": 9,
+  "nights": 10,
+  "budget": "about 130 USD per person per night excl. flights",
+  "story": "We are from Perth and have 10 days in October. We want a cultural and nature trip, a leopard if we can, and good coffee and food. We do not mind early mornings for wildlife.",
+  "mustHaves": [
+   "a 10 night trip",
+   "a leopard safari",
+   "culture such as Sigiriya or Kandy",
+   "hill country with tea"
+  ],
+  "dealBreakers": [
+   "beach-only trip",
+   "a hotel stay in a beach area with no culture"
+  ],
+  "niceToHave": [
+   "a train ride"
+  ]
+ },
+ {
+  "id": "T21",
+  "kind": "typical",
+  "name": "Sue, Pam, Dee and Lyn",
+  "from": "Australia",
+  "group": "4 friends women 50s",
+  "month": 8,
+  "nights": 12,
+  "budget": "about 100 USD per person per night excl. flights",
+  "story": "We are four friends from Sydney, all over 50. September is our time. We want good food, culture, a few wellness days and a beach. We want comfortable beds and a van with room for our bags.",
+  "mustHaves": [
+   "a 12 night trip for 4 adults in one vehicle",
+   "culture sites",
+   "a spa or Ayurveda session",
+   "a beach on a coast that is in season in September"
+  ],
+  "dealBreakers": [
+   "south-west beach nights in September",
+   "hard climbs"
+  ],
+  "niceToHave": [
+   "a cooking class"
+  ]
+ },
+ {
+  "id": "T22",
+  "kind": "typical",
+  "name": "Chloe",
+  "from": "Australia",
+  "group": "solo woman 28",
+  "month": 1,
+  "nights": 14,
+  "budget": "about 80 USD per person per night excl. flights",
+  "story": "I am a nurse from Adelaide and travelling alone for the first time. I want to see culture and nature and maybe try surfing. I need to feel safe, with a driver I can trust and clear plans each day. I like to meet other travellers a little.",
+  "mustHaves": [
+   "a 14 night trip for one person with a fair single price",
+   "a safe plan with a driver-guide",
+   "a beach with a surf lesson option on a coast in season in February",
+   "a train ride"
+  ],
+  "dealBreakers": [
+   "a price for 2 only with no solo option",
+   "isolated hotels far from any town"
+  ],
+  "niceToHave": [
+   "a yoga class"
+  ]
+ },
+ {
+  "id": "T23",
+  "kind": "typical",
+  "name": "Ned and Leah",
+  "from": "UK",
+  "group": "family 2 adults + kids 3 and 6",
+  "month": 3,
+  "nights": 10,
+  "budget": "about 90 USD per person per night excl. flights",
+  "story": "We have the Easter holidays and a budget. The kids are 3 and 6. We want easy days, a beach with calm water, and animals. We do not want long drives or hard walks.",
+  "mustHaves": [
+   "a 10 night family trip",
+   "at least 4 beach nights on a coast in season in April",
+   "an easy safari or elephant visit",
+   "short daily drives (about 3 hours or less on most days)"
+  ],
+  "dealBreakers": [
+   "a long drive of 6 hours or more",
+   "a hard climb"
+  ],
+  "niceToHave": [
+   "a pool at hotels"
+  ]
+ },
+ {
+  "id": "T24",
+  "kind": "typical",
+  "name": "Priya and Dan",
+  "from": "UK",
+  "group": "family 2 adults + kids 10, 12, 14",
+  "month": 7,
+  "nights": 14,
+  "budget": "about 90 USD per person per night excl. flights",
+  "story": "We are a family of five from Leicester and August is the only time. We want elephants, a beach, and a bit of adventure. We know the monsoon is in the south-west, so we want the east coast for the sea. Prices matter for a family of five.",
+  "mustHaves": [
+   "a 14 night trip for 5 people in one vehicle",
+   "beach nights on the east coast, not the south-west, in August",
+   "elephants",
+   "a total price shown for the whole family"
+  ],
+  "dealBreakers": [
+   "south-west beach in August",
+   "a price shown only per couple"
+  ],
+  "niceToHave": [
+   "the Kandy Esala Perahera if dates match"
+  ]
+ },
+ {
+  "id": "T25",
+  "kind": "typical",
+  "name": "Rachel and Mo",
+  "from": "UK",
+  "group": "family 2 adults + kids 9 and 12",
+  "month": 6,
+  "nights": 12,
+  "budget": "about 110 USD per person per night excl. flights",
+  "story": "We are from Bristol, mixed-heritage family. The kids want to see a leopard and ride the train. We like culture too but not every day. July is our time.",
+  "mustHaves": [
+   "a 12 night family trip",
+   "a leopard safari",
+   "the Ella train or another scenic train",
+   "beach nights on the east coast, not the south-west, in July"
+  ],
+  "dealBreakers": [
+   "a temple every day",
+   "south-west beach in July"
+  ],
+  "niceToHave": [
+   "pool hotels"
+  ]
+ },
+ {
+  "id": "T26",
+  "kind": "typical",
+  "name": "Gareth and Louise",
+  "from": "UK",
+  "group": "family 2 adults + kids 6 and 8",
+  "month": 9,
+  "nights": 10,
+  "budget": "about 110 USD per person per night excl. flights",
+  "story": "We have October half-term. The kids like animals and the sea. We know October is between the monsoons, so we want sensible plans. Short drives please.",
+  "mustHaves": [
+   "a 10 night family trip",
+   "a safari",
+   "at least 3 beach nights on a coast that is suitable in October",
+   "short daily drives (about 3 hours or less on most days)"
+  ],
+  "dealBreakers": [
+   "a long drive of 6 hours or more",
+   "a beach area that is very rough or rainy in October"
+  ],
+  "niceToHave": [
+   "a turtle hatchery"
+  ]
+ },
+ {
+  "id": "T27",
+  "kind": "typical",
+  "name": "Oliver and Poppy",
+  "from": "UK",
+  "group": "honeymoon couple 30s",
+  "month": 0,
+  "nights": 12,
+  "budget": "about 200 USD per person per night excl. flights",
+  "story": "We just got married in London. We want romance: a beautiful beach, nice hotels, a private dinner, and a bit of culture and a train ride. We want a clean and calm trip without rushing.",
+  "mustHaves": [
+   "a 12 night honeymoon trip with comfortable or luxury hotels",
+   "at least 5 beach nights on a coast in season in January",
+   "a scenic train ride",
+   "a romantic touch such as a private dinner or special room"
+  ],
+  "dealBreakers": [
+   "basic hotels",
+   "more than 5 hotel changes"
+  ],
+  "niceToHave": [
+   "a whale watching trip"
+  ]
+ },
+ {
+  "id": "T28",
+  "kind": "typical",
+  "name": "Harry and Beth",
+  "from": "UK",
+  "group": "honeymoon couple 30s",
+  "month": 8,
+  "nights": 10,
+  "budget": "about 180 USD per person per night excl. flights",
+  "story": "We married in August and travel in September. We want a honeymoon in the sun but know the south-west is wet. We want east coast sunsets and culture. Then a few nights of luxury.",
+  "mustHaves": [
+   "a 10 night honeymoon trip",
+   "beach nights on the east coast, not the south-west, in September",
+   "comfortable or luxury hotels",
+   "a romantic touch"
+  ],
+  "dealBreakers": [
+   "south-west beach in September",
+   "basic hotels"
+  ],
+  "niceToHave": [
+   "Sigiriya"
+  ]
+ },
+ {
+  "id": "T29",
+  "kind": "typical",
+  "name": "David and Karen",
+  "from": "UK",
+  "group": "couple 50s",
+  "month": 10,
+  "nights": 12,
+  "budget": "about 130 USD per person per night excl. flights",
+  "story": "We are empty nesters from Leeds. November is our time. We want culture, tea, a safari and a few days at the sea. We understand the weather is mixed.",
+  "mustHaves": [
+   "a 12 night trip",
+   "culture, tea hills and a safari",
+   "at least 3 beach nights on a coast that is suitable in November",
+   "no hard climbs"
+  ],
+  "dealBreakers": [
+   "a hard climb",
+   "a beach on the east coast in November"
+  ],
+  "niceToHave": [
+   "a tea factory visit"
+  ]
+ },
+ {
+  "id": "T30",
+  "kind": "typical",
+  "name": "Ellie, Jack and Sam",
+  "from": "UK",
+  "group": "3 friends 20s",
+  "month": 6,
+  "nights": 10,
+  "budget": "about 70 USD per person per night excl. flights",
+  "story": "We are three friends from Glasgow on a budget. July is our time. We want surf, hiking, beer, and the train. We do not need comfort, only cheap and clean.",
+  "mustHaves": [
+   "a 10 night trip for 3 people in one vehicle",
+   "surf at a spot that is in season in July (east coast)",
+   "the Ella train",
+   "a low total price"
+  ],
+  "dealBreakers": [
+   "luxury-priced hotels",
+   "surf in south-west waters in July"
+  ],
+  "niceToHave": [
+   "a hike with a view"
+  ]
+ },
+ {
+  "id": "T31",
+  "kind": "typical",
+  "name": "Ryan, Mike, Luke and Sam",
+  "from": "UK",
+  "group": "4 friends 30s",
+  "month": 0,
+  "nights": 10,
+  "budget": "about 90 USD per person per night excl. flights",
+  "story": "We are four mates from Birmingham. We want surf, a safari, and a party night or two. We do not want a temple tour. A good driver who is fun is a must.",
+  "mustHaves": [
+   "a 10 night trip for 4 adults in one vehicle",
+   "surf in a place that is in season in January (south coast)",
+   "a safari",
+   "no more than two temple visits"
+  ],
+  "dealBreakers": [
+   "a temple every day",
+   "east coast surf in January"
+  ],
+  "niceToHave": [
+   "a night out in a beach town"
+  ]
+ },
+ {
+  "id": "T32",
+  "kind": "typical",
+  "name": "Tony",
+  "from": "UK",
+  "group": "solo man 35",
+  "month": 9,
+  "nights": 10,
+  "budget": "about 90 USD per person per night excl. flights",
+  "story": "I am a software worker from London who needs a break. I want a calm trip with nature, a few cultural sights and good local food. I walk a lot, so hikes are fine. A fair single price is important.",
+  "mustHaves": [
+   "a 10 night trip for one with a fair single price",
+   "culture sights",
+   "a hike of medium effort",
+   "a safari"
+  ],
+  "dealBreakers": [
+   "a price for 2 only with no solo option",
+   "more than 5 hotel changes"
+  ],
+  "niceToHave": [
+   "a cooking class"
+  ]
+ },
+ {
+  "id": "T33",
+  "kind": "typical",
+  "name": "Barbara and Alan",
+  "from": "UK",
+  "group": "couple 70s",
+  "month": 2,
+  "nights": 14,
+  "budget": "about 140 USD per person per night excl. flights",
+  "story": "We are in our 70s and fit for our age. We want a slow trip with long stays, no hard climbs, and short drives. We like gardens, tea and history. Comfortable hotels with a lift or ground-floor rooms are important.",
+  "mustHaves": [
+   "a 14 night slow trip with no more than 4 hotel changes",
+   "no hard climbs",
+   "short daily drives (about 3 hours or less on most days)",
+   "comfortable hotels"
+  ],
+  "dealBreakers": [
+   "a hard climb",
+   "a new hotel every night"
+  ],
+  "niceToHave": [
+   "a gentle train ride"
+  ]
+ },
+ {
+  "id": "T34",
+  "kind": "typical",
+  "name": "Lucy and Matt",
+  "from": "UK",
+  "group": "couple late 20s",
+  "month": 11,
+  "nights": 14,
+  "budget": "about 150 USD per person per night excl. flights",
+  "story": "We want Christmas in the sun. We have 14 nights over the holidays. We want culture, a safari and a beach week. We know it is busy and pricey then, so we booked early.",
+  "mustHaves": [
+   "a 14 night trip over Christmas",
+   "at least 5 beach nights on a coast in season in December",
+   "a safari",
+   "culture"
+  ],
+  "dealBreakers": [
+   "east coast beach in December",
+   "no hotel in beach area for the Christmas week"
+  ],
+  "niceToHave": [
+   "a festive dinner"
+  ]
+ },
+ {
+  "id": "T35",
+  "kind": "typical",
+  "name": "Phil and Sandra",
+  "from": "UK",
+  "group": "couple 40s",
+  "month": 9,
+  "nights": 8,
+  "budget": "about 140 USD per person per night excl. flights",
+  "story": "We have a week in October half-term but no kids this time. We want a short trip with the best sights. We do not want too many hotel changes. We would like to relax a little at the end.",
+  "mustHaves": [
+   "an 8 night trip",
+   "Sigiriya or another major sight",
+   "no more than 3 hotel changes",
+   "a relaxing end"
+  ],
+  "dealBreakers": [
+   "more than 4 hotel changes",
+   "a long drive of 7 hours or more"
+  ],
+  "niceToHave": [
+   "a train ride"
+  ]
+ },
+ {
+  "id": "T36",
+  "kind": "typical",
+  "name": "Margaux et Julien",
+  "from": "France",
+  "group": "couple 40s",
+  "month": 1,
+  "nights": 15,
+  "budget": "about 120 USD per person per night excl. flights",
+  "story": "We are from Lyon and have two weeks in February. We love food and photos. We want temples, villages, a train ride and then a beach. We would like a guide who speaks a little French if possible.",
+  "mustHaves": [
+   "a trip of about 15 nights",
+   "a train ride",
+   "at least 4 beach nights on a coast in season in February",
+   "local food experiences"
+  ],
+  "dealBreakers": [
+   "east coast beach in February",
+   "only tourist restaurants"
+  ],
+  "niceToHave": [
+   "a French-speaking guide"
+  ]
+ },
+ {
+  "id": "T37",
+  "kind": "typical",
+  "name": "Sophie and Pierre",
+  "from": "France",
+  "group": "family 2 adults + kids 9 and 12",
+  "month": 7,
+  "nights": 14,
+  "budget": "about 110 USD per person per night excl. flights",
+  "story": "We are from Paris and August is our holiday. The kids like animals and the sea. We know August is dry in the east, so we want the east coast beach. We want a pool and not too many temples.",
+  "mustHaves": [
+   "a 14 night family trip",
+   "beach nights on the east coast, not the south-west, in August",
+   "a safari",
+   "hotels with a pool"
+  ],
+  "dealBreakers": [
+   "south-west beach in August",
+   "a temple every day"
+  ],
+  "niceToHave": [
+   "snorkelling"
+  ]
+ },
+ {
+  "id": "T38",
+  "kind": "typical",
+  "name": "Michel and Anne",
+  "from": "France",
+  "group": "couple 60s",
+  "month": 10,
+  "nights": 12,
+  "budget": "about 130 USD per person per night excl. flights",
+  "story": "We are retired and love history and tea. We want to see ancient cities, the hills and the tea gardens. A slow pace and good food. No beach needed.",
+  "mustHaves": [
+   "a 12 night trip with ancient cities",
+   "tea hills",
+   "no hard climbs",
+   "no more than 4 hotel changes"
+  ],
+  "dealBreakers": [
+   "hard climbs",
+   "a beach-only plan"
+  ],
+  "niceToHave": [
+   "a cooking class"
+  ]
+ },
+ {
+  "id": "T39",
+  "kind": "typical",
+  "name": "Giulia and Marco",
+  "from": "Italy",
+  "group": "honeymoon couple 30s",
+  "month": 7,
+  "nights": 10,
+  "budget": "about 160 USD per person per night excl. flights",
+  "story": "We married in July and travel in August, like many Italians. We want sun, romance and good food. We know the south-west is wet, so east coast please. A bit of culture too.",
+  "mustHaves": [
+   "a 10 night honeymoon trip",
+   "beach nights on the east coast, not the south-west, in August",
+   "comfortable or luxury hotels",
+   "a romantic touch"
+  ],
+  "dealBreakers": [
+   "south-west beach in August",
+   "basic hotels"
+  ],
+  "niceToHave": [
+   "Sigiriya"
+  ]
+ },
+ {
+  "id": "T40",
+  "kind": "typical",
+  "name": "Francesca and Luca",
+  "from": "Italy",
+  "group": "family 2 adults + kid 6",
+  "month": 5,
+  "nights": 10,
+  "budget": "about 120 USD per person per night excl. flights",
+  "story": "We are from Milan. We can travel in June because of work. The child is 6 and loves animals. We want elephants, a train, and a beach where the sea is okay in June. We want it easy.",
+  "mustHaves": [
+   "a 10 night family trip",
+   "elephants",
+   "a train ride",
+   "a beach that is in season in June (east coast)"
+  ],
+  "dealBreakers": [
+   "south-west beach in June",
+   "a long drive of 6 hours or more"
+  ],
+  "niceToHave": [
+   "a pool"
+  ]
+ },
+ {
+  "id": "T41",
+  "kind": "typical",
+  "name": "Emily and Jordan",
+  "from": "USA",
+  "group": "couple 30s",
+  "month": 2,
+  "nights": 12,
+  "budget": "about 160 USD per person per night excl. flights",
+  "story": "We are from Austin and have 12 days in March. We want a mix of adventure and relaxing: a safari, a train, and a few beach days. We like boutique hotels and good coffee. We do not want to be rushed.",
+  "mustHaves": [
+   "a 12 night trip with boutique or comfortable hotels",
+   "a safari",
+   "a train ride",
+   "at least 4 beach nights on a coast in season in March"
+  ],
+  "dealBreakers": [
+   "more than 5 hotel changes",
+   "east coast beach in March rainy period"
+  ],
+  "niceToHave": [
+   "a hike with a view"
+  ]
+ },
+ {
+  "id": "T42",
+  "kind": "typical",
+  "name": "Bob and Linda",
+  "from": "Canada",
+  "group": "couple 60s",
+  "month": 2,
+  "nights": 14,
+  "budget": "about 130 USD per person per night excl. flights",
+  "story": "We are from Vancouver and want March sun. We are healthy but slow. We like gardens, history and tea. We would like not to climb many steps.",
+  "mustHaves": [
+   "a 14 night slow trip",
+   "no hard climbs",
+   "tea hills",
+   "at least 3 beach nights on a coast in season in March"
+  ],
+  "dealBreakers": [
+   "a hard climb",
+   "a new hotel every night"
+  ],
+  "niceToHave": [
+   "a botanical garden"
+  ]
+ },
+ {
+  "id": "T43",
+  "kind": "typical",
+  "name": "Anders and Maja",
+  "from": "Sweden",
+  "group": "family 2 adults + kids 8 and 10",
+  "month": 1,
+  "nights": 12,
+  "budget": "about 140 USD per person per night excl. flights",
+  "story": "We are from Gothenburg and have the winter sports holiday in February. We want warm sun, animals and a beach. The kids do not like long car rides. We like simple local food.",
+  "mustHaves": [
+   "a 12 night family trip",
+   "at least 5 beach nights on a coast in season in February",
+   "a safari with elephants",
+   "short daily drives (about 3 hours or less on most days)"
+  ],
+  "dealBreakers": [
+   "a long drive of 6 hours or more",
+   "east coast beach in February"
+  ],
+  "niceToHave": [
+   "a turtle hatchery"
+  ]
+ },
+ {
+  "id": "T44",
+  "kind": "typical",
+  "name": "Lars and Mette",
+  "from": "Denmark",
+  "group": "couple 50s",
+  "month": 0,
+  "nights": 16,
+  "budget": "about 120 USD per person per night excl. flights",
+  "story": "We are from Aarhus and want to get away from the dark January. We want culture, hills, a safari and a long beach stay. We like quiet places.",
+  "mustHaves": [
+   "a trip of about 16 nights",
+   "culture, hills and a safari",
+   "at least 5 beach nights on the south or west coast",
+   "a calm pace"
+  ],
+  "dealBreakers": [
+   "east coast beach in January",
+   "more than 7 hotel changes"
+  ],
+  "niceToHave": [
+   "whale watching"
+  ]
+ },
+ {
+  "id": "T45",
+  "kind": "typical",
+  "name": "Pieter and Lise",
+  "from": "Belgium",
+  "group": "couple 30s",
+  "month": 3,
+  "nights": 12,
+  "budget": "about 120 USD per person per night excl. flights",
+  "story": "We are from Ghent. We have 12 days at Easter time. We want culture, tea hills, a safari and the sea. We like active days but not very hard ones.",
+  "mustHaves": [
+   "a 12 night trip",
+   "culture, tea hills and a safari",
+   "at least 3 beach nights in a beach area in season in April",
+   "a medium-effort hike"
+  ],
+  "dealBreakers": [
+   "a hard climb on most days",
+   "more than 6 hotel changes"
+  ],
+  "niceToHave": [
+   "a train ride"
+  ]
+ },
+ {
+  "id": "T46",
+  "kind": "typical",
+  "name": "Franz and Helga",
+  "from": "Austria",
+  "group": "couple 60s",
+  "month": 10,
+  "nights": 14,
+  "budget": "about 120 USD per person per night excl. flights",
+  "story": "We are from Salzburg and love old cities and nature. We want a gentle trip with a good guide who tells us the history. November is when we are free. We do not need a long beach time.",
+  "mustHaves": [
+   "a 14 night trip with a guide",
+   "ancient cities",
+   "tea hills",
+   "no hard climbs"
+  ],
+  "dealBreakers": [
+   "hard climbs",
+   "a beach-only plan"
+  ],
+  "niceToHave": [
+   "a German-speaking guide"
+  ]
+ },
+ {
+  "id": "T47",
+  "kind": "typical",
+  "name": "Carlos and Ana",
+  "from": "Spain",
+  "group": "couple 30s",
+  "month": 7,
+  "nights": 10,
+  "budget": "about 100 USD per person per night excl. flights",
+  "story": "We are from Madrid and August is our time. We want culture, animals and the sea. We know the south-west is wet, so the east coast. We like local food and a lively atmosphere.",
+  "mustHaves": [
+   "a 10 night trip",
+   "beach nights on the east coast, not the south-west, in August",
+   "a safari or elephant experience",
+   "local food"
+  ],
+  "dealBreakers": [
+   "south-west beach in August",
+   "a temple every day"
+  ],
+  "niceToHave": [
+   "the Kandy Perahera"
+  ]
+ },
+ {
+  "id": "T48",
+  "kind": "typical",
+  "name": "Rohit, Neha and Aarav",
+  "from": "India",
+  "group": "family 2 adults + child 7",
+  "month": 5,
+  "nights": 6,
+  "budget": "about 70 USD per person per night excl. flights",
+  "story": "We are from Bengaluru and have a short break in June. The child is 7. We want a short trip, simple veg food, an easy pace and some animals. We want the price to be fair.",
+  "mustHaves": [
+   "a 6 night trip",
+   "vegetarian food available",
+   "a safari or elephant visit",
+   "short daily drives (about 3 hours or less on most days)"
+  ],
+  "dealBreakers": [
+   "a hard climb",
+   "a beach on the south-west coast in June"
+  ],
+  "niceToHave": [
+   "a train ride"
+  ]
+ },
+ {
+  "id": "T49",
+  "kind": "typical",
+  "name": "Dmitry and Olga",
+  "from": "Russia",
+  "group": "couple 30s",
+  "month": 0,
+  "nights": 14,
+  "budget": "about 90 USD per person per night excl. flights",
+  "story": "We are from Moscow and want to escape winter. We want warm beaches and some sights. We like lazy days, a little culture, and spa. We do not want to change hotels often.",
+  "mustHaves": [
+   "a 14 night trip with long beach stays",
+   "at least 7 beach nights on a coast in season in January",
+   "no more than 4 hotel changes",
+   "a spa or Ayurveda session"
+  ],
+  "dealBreakers": [
+   "east coast beach in January",
+   "a new hotel every 2 nights"
+  ],
+  "niceToHave": [
+   "a safari"
+  ]
+ },
+ {
+  "id": "T50",
+  "kind": "typical",
+  "name": "Neil and Carol",
+  "from": "UK",
+  "group": "couple 40s",
+  "month": 4,
+  "nights": 10,
+  "budget": "about 90 USD per person per night excl. flights",
+  "story": "We are from Cardiff. May is cheap for us. We know it is the start of the south-west monsoon, so we do not insist on the beach there. We want culture, hills, a safari and maybe the east coast sea.",
+  "mustHaves": [
+   "a 10 night trip",
+   "culture and a safari",
+   "beaches only where the sea is in season in May (east coast), not the south-west",
+   "a train ride"
+  ],
+  "dealBreakers": [
+   "a south-west beach stay in May",
+   "a long drive of 7 hours or more"
+  ],
+  "niceToHave": [
+   "tea hills"
+  ]
+ }
+]

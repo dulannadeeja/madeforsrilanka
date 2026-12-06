@@ -33,7 +33,7 @@ function costOf(lines: { cost?: number | null }[], labels: Text[]): Pick<Quote, 
 /** Trip and car-hire prices with our things-to-do costs added (server only), so the add-ons line has a cost. */
 async function withCosts(prices: Record<string, ExperiencePrice>) {
   const c = await getOptionCosts();
-  return Object.fromEntries(Object.entries(prices).map(([id, x]) => [id, { ...x, ...(c[id]?.[0] ?? {}) }]));
+  return Object.fromEntries(Object.entries(prices).map(([id, x]) => [id, { ...x, ...(c.onTrip[id]?.[0] ?? c.dayTrip[id]?.[0] ?? {}) }])); // the same option the catalog priced
 }
 
 /** Today in Sri Lanka (UTC+5:30), plus some days, as YYYY-MM-DD. */
@@ -68,7 +68,11 @@ async function tripQuote(q: URLSearchParams): Promise<Quote | null> {
     summary: [P("Quote.people", { adults: plan.adults, kids, ages: plan.kids.join(", ") }),
       plan.own ? P("Quote.ownHotels") : P("Quote.hotels", { level: P(`Levels.${plan.level}`), rooms: v.rooms }), vehicleText(v.heads),
       ...(plan.fly ? [P("Quote.fly")] : []), ...(plan.mob ? [P("Quote.mob")] : []),
-      ...(plan.lang === "German" ? [P("Quote.german")] : []), ...(plan.style === "Honeymoon" ? [P("Quote.honeymoon")] : [])],
+      ...(plan.lang === "German" ? [P("Quote.german")] : []), ...(plan.style === "Honeymoon" ? [P("Quote.honeymoon")] : []), ...(plan.needs ?? []).map((c) => P(({ stepfree: "Quote.needStepfree", vegan: "Quote.needVegan", pool: "Quote.needPool" } as const)[c])),
+      // Added nights and long days, for the guest and our crew (decisions.md 2026-12-06)
+      ...(Object.keys(v.xn).length ? [P("Quote.addedNights", { list: Object.entries(v.xn).map(([k, n]) => `${t.places[k]?.name ?? k} ${n}`).join(", ") })] : []),
+      ...Object.entries(v.long).map(([i, l]) => P("Quote.longDay", { day: v.rows[+i].dayLabel, hours: Math.round(l.minutes / 30) / 2 })),
+      ...v.order.flatMap((o, i) => o.clashes.map((c) => P("Quote.clash", { name: t.experiences[c.id]?.name ?? c.id, day: v.rows[i].dayLabel })))],
     dateLabel: P("Quote.arrive"), minDate: lkDate(14), date: isoDate(one(q, "from")), tripSlug: t.slug,
     query: `trip=${t.slug}&${planToQuery(plan)}`, own: plan.own, ownStays: plan.own ? Object.entries(v.stay) : [], people: v.heads,
     childSeat: plan.kids.some((a) => a <= 7), backHref: `/trips/${t.slug}?${planToQuery(plan)}`,
@@ -85,7 +89,7 @@ async function dayTripQuote(q: URLSearchParams, hidden = false): Promise<Quote |
   const people = Math.min(12, Math.max(1, Number(one(q, "people")) || 2));
   const pickup = data.pickupZones.includes(one(q, "pickup")) ? one(q, "pickup") : null;
   const total = experiencePrice({ id: x.id, name: x.name, priceFor2Usd: o.priceFor2Usd, extraPersonUsd: o.extraPersonUsd }, people);
-  const oc = d.settings && costModelOn(d.settings) ? (await getOptionCosts())[x.id]?.[x.options.indexOf(o)] : undefined, c = oc ? experienceCost(oc, people) : null;
+  const oc = d.settings && costModelOn(d.settings) ? (await getOptionCosts()).dayTrip[x.id]?.[x.options.indexOf(o)] : undefined, c = oc ? experienceCost(oc, people) : null;
   return {
     kind: "day_trip", title: x.name, lines: [{ label: P("Quote.dayLabel", { name: x.name, option: o.name }), sub: P("Quote.daySub", { people, price: { usd: o.priceFor2Usd }, hasExtra: o.extraPersonUsd ? "yes" : "no", extra: { usd: o.extraPersonUsd ?? 0 } }), amount: total }],
     total, dueNow: total, payInFull: true, summary: [P("Quote.personN", { n: people }), pickup ? P("Quote.pickup", { zone: pickup }) : P("Quote.pickupTell"), ...(o.detail ? [o.detail] : [])],
@@ -128,11 +132,11 @@ async function hireQuote(q: URLSearchParams): Promise<Quote | null> {
 async function hiddenThing(id: string): Promise<Thing | undefined> {
   const db = await getDb(), [x] = await db.select().from(t.experiences).where(and(eq(t.experiences.id, id), eq(t.experiences.status, "hidden")));
   if (!x) return undefined;
-  const opts = await db.select().from(t.experienceOptions).where(eq(t.experienceOptions.experienceId, id)).orderBy(asc(t.experienceOptions.position));
+  const opts = (await db.select().from(t.experienceOptions).where(eq(t.experienceOptions.experienceId, id)).orderBy(asc(t.experienceOptions.position))).filter((o) => !o.onTrip); // day-trip options only
   const s = (await getThings()).settings;
   return { id: x.id, name: x.name, placeLabel: x.placeLabel, region: x.region, timeText: x.timeText, fromPriceUsd: x.fromPriceUsd ?? 0, bestMonths: x.bestMonths,
     effort: x.effort, kids: x.goodWithKids, older: x.goodForOlder, feelings: x.feelings, image: x.image, isDayTrip: x.isDayTrip, popularity: x.popularity, lat: x.lat, lng: x.lng,
-    placePage: null, months: x.months, offNote: x.offNote,
+    placePage: null, months: x.months, peakMonths: x.peakMonths, offNote: x.offNote,
     options: opts.map((o) => optionSelling(o, s)).map((o) => ({ name: o.name, detail: o.detail, priceFor2Usd: o.priceFor2Usd, extraPersonUsd: o.extraPersonUsd })) };
 }
 

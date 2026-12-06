@@ -2,23 +2,38 @@ import { describe, expect, it } from "vitest";
 import golden from "./planner.test-data.json";
 import data from "@/db/seed/mockup-data.json";
 import xsea from "@/db/seed/xsea.json";
+import TKT from "@/db/seed/ticket-prices.json";
 import { maxShorter, type Day } from "@/lib/trips/days";
 import { settings, experiences } from "@/lib/pricing/test-context";
-import { chooseTrip, childAges, nightsDelta, planPrice, steps, thingsFor, type Answers, type PlannerThing, type PlannerTrip } from "./planner";
+import type { MatchThing, MatchTrip } from "./match";
+import { alsoTrips, chooseTrip, paceOf, swapsFor, childAges, nightsDelta, planPrice, steps, thingsFor, type Answers, type PlannerThing, type PlannerTrip } from "./planner";
 
 // Golden answers from the mockup's own planner (kTrip, kND, kDoAll, kPrice), made by loading it in a browser.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const D = data as any;
-type G = { k: Answers & { hol?: number }; trip: string; nd: number; total: number; per: number; do: string[]; ages?: number[]; L?: string[]; inc?: string[]; good?: string[]; steps?: string[] };
+type G = { k: Answers & { hol?: number }; trip: string; also?: string[]; pace?: { stops: number; ones: number; nights: number }; nd: number; total: number; per: number; do: string[]; ages?: number[]; L?: string[]; inc?: string[]; good?: string[]; steps?: string[] };
 const trips: Record<string, PlannerTrip> = {};
 for (const t of D.TRIPS) {
   const raw: unknown[][] = t.slug === "the-classic" ? D.STOPS.map((s: { d: string; n: string; t: string; e: string }, i: number) => [s.d, s.n, s.t, s.e, D.CINC[i], D.CADDS[i]])
     : t.alt ? Object.values<{ d: unknown[][] }>(t.alt)[0].d : D.TDAYS[t.slug] ?? [];
   const days: Day[] = raw.map((d) => ({ dayLabel: d[0] as string, placeText: d[1] as string, title: d[2] as string, effort: d[3] as Day["effort"], included: (d[4] as string[]) ?? [], addOns: (d[5] as string[]) ?? [] }));
   trips[t.slug] = { slug: t.slug, name: t.name, nights: t.n, maxShort: maxShorter(days), stops: "", included: days.flatMap((d) => d.included), adds: days.flatMap((d) => d.addOns),
-    hard: days.filter((d) => d.effort === "Hard").map((d) => d.title), treatment: t.tx ? { label: t.tx[0], perPersonUsd: t.tx[1] } : null };
+    hard: days.filter((d) => d.effort === "Hard").map((d) => d.title),
+    hardInc: [...new Set(days.filter((d) => d.effort === "Hard").flatMap((d) => d.included))].map((id) => { const k = (TKT as unknown as Record<string, number[]>)[id] ?? [0, 0, 0]; return { id, name: id, adultUsd: k[0], childUsd: k[1], groupUsd: k[2] }; }),
+    treatment: t.tx ? { label: t.tx[0], perPersonUsd: t.tx[1] } : null };
 }
 const months = xsea.months as Record<string, number[]>;
+// The match's data, built like match.test.ts (listed trips, their first route; the mockup's 18 things).
+const M = {
+  trips: D.TRIPS.filter((t: { hide?: number; to?: string }) => !t.hide && !t.to).map((t: { slug: string; n: number; pick?: number; alt?: Record<string, { d: unknown[][] }> }): MatchTrip => {
+    const raw: unknown[][] = t.slug === "the-classic" ? D.STOPS.map((s: { d: string; n: string; e: string }, i: number) => [s.d, s.n, "", s.e, D.CINC[i], D.CADDS[i]])
+      : t.alt ? (t.alt.main ?? t.alt.w ?? t.alt.s).d : D.TDAYS[t.slug] ?? [];
+    const ft = D.FT[D.TFT[t.slug]];
+    return { slug: t.slug, nights: t.n, whoFor: D.TG[t.slug] ?? [], isPick: !!t.pick, season: ft ? { great: ft[0], ok: ft[1], okNote: ft[2]?.ok ?? null } : null,
+      days: raw.map((d) => ({ dayLabel: d[0] as string, placeText: d[1] as string, included: (d[4] as string[]) ?? [], addOns: (d[5] as string[]) ?? [], effort: d[3] as string })) };
+  }),
+  things: Object.fromEntries(D.EXP.map((x: { id: string; n: string; f: string[] }) => [x.id, { name: x.n, feelings: x.f ?? [], months: (xsea.months as Record<string, number[]>)[x.id] ?? null }])) as Record<string, MatchThing>,
+};
 const things: Record<string, PlannerThing> = Object.fromEntries(D.EXP.map((x: { id: string; n: string; k?: number; e: string; f: string[]; img: string; t: string }) =>
   [x.id, { id: x.id, name: x.n, kids: !!x.k, effort: x.e, feelings: x.f ?? [], months: months[x.id] ?? null, offNote: null, image: x.img, timeText: x.t }]));
 
@@ -28,8 +43,10 @@ describe("Kotiya planner matches the mockup", () => {
     const bad: string[] = [];
     for (const g of G) {
       const a: Answers = { ...g.k, level: "Boutique", do: g.do };
-      const t = chooseTrip(a, trips), nd = nightsDelta(a, t), p = planPrice(a, t, settings, experiences);
-      if (t.slug !== g.trip || nd !== g.nd || p.total !== g.total || p.perPerson !== g.per) bad.push(JSON.stringify({ k: g.k, want: [g.trip, g.nd, g.total, g.per], got: [t.slug, nd, p.total, p.perPerson] }));
+      const t = chooseTrip(a, trips, M, things), nd = nightsDelta(a, t), p = planPrice(a, t, settings, experiences), also = alsoTrips(a, trips, M, things).map((x) => x.slug);
+      const mt = M.trips.find((x: MatchTrip) => x.slug === t.slug)!, pace = paceOf(mt.days, mt.nights, t.nights + nd);
+      if (g.pace && JSON.stringify(pace) !== JSON.stringify(g.pace)) bad.push(JSON.stringify({ k: g.k, trip: t.slug, want: g.pace, got: pace }));
+      if (t.slug !== g.trip || nd !== g.nd || p.total !== g.total || p.perPerson !== g.per || JSON.stringify(also) !== JSON.stringify(g.also ?? [])) bad.push(JSON.stringify({ k: g.k, want: [g.trip, g.nd, g.total, g.per, g.also], got: [t.slug, nd, p.total, p.perPerson, also] }));
     }
     expect(bad.slice(0, 5)).toEqual([]);
   });
@@ -44,5 +61,30 @@ describe("Kotiya planner matches the mockup", () => {
       if (JSON.stringify(got) !== JSON.stringify(want)) bad.push(JSON.stringify({ k: g.k, trip: g.trip, want, got }));
     }
     expect(bad.slice(0, 3)).toEqual([]);
+  });
+  it("a tapped 'Also good' trip becomes the trip; one that no longer fits is ignored (Dulan, 2026-12-06)", () => {
+    const a: Answers = { who: "solo", mob: 0, mon: 0, len: 10, feel: ["wild"], ayur: false, level: "Boutique", do: [] };
+    const first = chooseTrip(a, trips, M), also = alsoTrips(a, trips, M);
+    expect(also.length).toBe(2);
+    expect(chooseTrip({ ...a, tpick: also[0].slug }, trips, M).slug).toBe(also[0].slug);
+    expect(alsoTrips({ ...a, tpick: also[0].slug }, trips, M).map((x) => x.slug)).toContain(first.slug); // the first trip moves to "Also good"
+    expect(chooseTrip({ ...a, tpick: "no-such-trip" }, trips, M).slug).toBe(first.slug);
+  });
+  it("honeymoon keeps its fixed trip; families never get a trip not for families", () => {
+    expect(chooseTrip({ who: "couple", hm: 1, mob: 0, mon: 0, len: 10, feel: ["wild"] }, trips, M).slug).toBe("honeymoon");
+    for (const mon of [0, 5, 9]) expect(M.trips.find((x: MatchTrip) => x.slug === chooseTrip({ who: "family", kids: "2,1", ages: "5-12", mob: 0, mon, len: 10, feel: ["beach"] }, trips, M).slug)?.whoFor ?? ["families"]).toContain("families");
+  });
+  it("suggests a nearby open thing when an included one is closed (Dulan, 2026-12-06)", () => {
+    const th = (id: string, months: number[] | null): PlannerThing => ({ id, name: id, kids: true, effort: "Easy", feelings: [], months, offNote: null, image: null, timeText: null });
+    const all = { yala: th("yala", [0, 1]), udawalawe: th("udawalawe", null), minneriya: th("minneriya", [6]), kaudulla: th("kaudulla", [6]) };
+    expect(swapsFor(["yala", "minneriya"], all, 9).map((x) => x.id)).toEqual(["udawalawe"]); // Kaudulla is closed too: no swap
+    expect(swapsFor(["tooth"], all, 9)).toEqual([]);
+  });
+  it("counts the stops and one-night stops at the guest's nights (Dulan, 2026-12-06)", () => {
+    const d = [{ dayLabel: "Day 1", placeText: "Airport to Kandy" }, { dayLabel: "Day 2–3", placeText: "Ella" }, { dayLabel: "Day 4–5", placeText: "Mirissa" }, { dayLabel: "Day 6", placeText: "Mirissa to the airport" }]
+      .map((x) => ({ ...x, included: [], addOns: [] }));
+    expect(paceOf(d, 5, 5)).toEqual({ stops: 3, ones: 1, nights: 5 });
+    expect(paceOf(d, 5, 4)).toEqual({ stops: 3, ones: 2, nights: 4 }); // a beach night goes first
+    expect(paceOf(d, 5, 8)).toEqual({ stops: 3, ones: 1, nights: 8 }); // extra nights at the last beach stop
   });
 });

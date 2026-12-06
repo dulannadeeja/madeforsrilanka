@@ -24,7 +24,7 @@ export default async function NotFound() {
       </div>
       <nav aria-label={t("popular")} className="flex flex-wrap justify-center">
         <Link href="/trips" className={link}>{t("trips")}</Link><Link href="/things-to-do" className={link}>{t("things")}</Link>
-        <Link href="/before-you-go" className={link}>{t("beforeYouGo")}</Link><Link href="/crew" className={link}>{t("crew")}</Link>
+        <Link href="/#basics" className={link}>{t("beforeYouGo")}</Link><Link href="/crew" className={link}>{t("crew")}</Link>
       </nav>
       <p className="text-[15px] text-mute">{t("stuck")}</p>
     </section>

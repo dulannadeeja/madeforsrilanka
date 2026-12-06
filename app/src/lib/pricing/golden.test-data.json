@@ -7316,7 +7316,7 @@
      [
       "Extra km",
       0,
-      "about 793 km in all \u00b7 within the 900 km included"
+      "about 794 km in all \u00b7 within the 900 km included"
      ],
      [
       "Expressway tolls",
@@ -7332,7 +7332,7 @@
     "total": 710,
     "per": 355,
     "D": 6,
-    "km": 793
+    "km": 794
    }
   },
   {
@@ -7397,8 +7397,8 @@
      ],
      [
       "Extra km",
-      15,
-      "29 km over 150 km \u00b7 USD 50 per 100 km \u00b7 sample"
+      5,
+      "9 km over 150 km \u00b7 USD 50 per 100 km \u00b7 sample"
      ],
      [
       "Expressway tolls",
@@ -7411,10 +7411,10 @@
       "no nights"
      ]
     ],
-    "total": 120,
-    "per": 60,
+    "total": 110,
+    "per": 55,
     "D": 1,
-    "km": 179
+    "km": 159
    }
   },
   {
@@ -7452,7 +7452,7 @@
      [
       "Extra km",
       0,
-      "about 700 km in all \u00b7 within the 750 km included"
+      "about 673 km in all \u00b7 within the 750 km included"
      ],
      [
       "Expressway tolls",
@@ -7468,7 +7468,7 @@
     "total": 770,
     "per": 154,
     "D": 5,
-    "km": 700
+    "km": 673
    }
   },
   {
@@ -7504,7 +7504,7 @@
      [
       "Extra km",
       0,
-      "about 598 km in all \u00b7 within the 600 km included"
+      "about 547 km in all \u00b7 within the 600 km included"
      ],
      [
       "Expressway tolls",
@@ -7520,7 +7520,7 @@
     "total": 720,
     "per": 90,
     "D": 4,
-    "km": 598
+    "km": 547
    }
   },
   {
@@ -7547,13 +7547,13 @@
     "L": [
      [
       "Car and driver-guide \u00b7 3 days",
-      285,
-      "USD 95 a day \u00b7 150 km a day included \u00b7 sample"
+      289,
+      "USD 95 a day \u00b7 150 km a day included \u00b7 sample \u00b7 total rounded up to the nearest USD 5"
      ],
      [
       "Extra km",
-      100,
-      "200 km over 450 km \u00b7 USD 50 per 100 km \u00b7 sample"
+      136,
+      "272 km over 450 km \u00b7 USD 50 per 100 km \u00b7 sample"
      ],
      [
       "Expressway tolls",
@@ -7566,10 +7566,10 @@
       "2 nights \u00b7 USD 25 a night \u00b7 sample"
      ]
     ],
-    "total": 435,
-    "per": 218,
+    "total": 475,
+    "per": 238,
     "D": 3,
-    "km": 650
+    "km": 722
    }
   },
   {
@@ -7609,7 +7609,7 @@
      [
       "Extra km",
       0,
-      "about 356 km in all \u00b7 within the 450 km included"
+      "about 350 km in all \u00b7 within the 450 km included"
      ],
      [
       "Expressway tolls",
@@ -7630,7 +7630,7 @@
     "total": 475,
     "per": 238,
     "D": 3,
-    "km": 356
+    "km": 350
    }
   },
   {
@@ -7686,7 +7686,7 @@
      [
       "Extra km",
       0,
-      "about 840 km in all \u00b7 within the 1500 km included"
+      "about 834 km in all \u00b7 within the 1500 km included"
      ],
      [
       "Expressway tolls",
@@ -7702,7 +7702,7 @@
     "total": 1185,
     "per": 593,
     "D": 10,
-    "km": 842
+    "km": 834
    },
    "note": "Changed from the mockup (840): the mockup used 139 km for Mirissa\u2192Yala but 141 km for Yala\u2192Mirissa. A road is one length, so 141 km both ways (decided while building step 3). Price unchanged: within the 1,500 km included."
   }
@@ -7896,16 +7896,16 @@
    "a": "airport",
    "b": "sigiriya",
    "leg": [
-    154,
-    178
+    152,
+    230
    ]
   },
   {
    "a": "kandy",
    "b": "ella",
    "leg": [
-    135,
-    163
+    136,
+    330
    ]
   },
   {
@@ -7913,15 +7913,15 @@
    "b": "arugam",
    "leg": [
     133,
-    149
+    190
    ]
   },
   {
    "a": "airport",
    "b": "nuwara",
    "leg": [
-    138,
-    184
+    161,
+    330
    ]
   },
   {
@@ -7929,15 +7929,15 @@
    "b": "yala",
    "leg": [
     162,
-    155
+    200
    ]
   },
   {
    "a": "sigiriya",
    "b": "airport",
    "leg": [
-    154,
-    178
+    152,
+    230
    ]
   }
  ]

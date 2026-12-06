@@ -1,7 +1,7 @@
 /**
  * What the cost model needs about a trip as planned (decisions.md 2026-12-04): its km and the tickets the guest keeps.
  * km = road km between stops (the drive to the airport too) + each activity's km from its stop and back + the road to the beach for extra beach nights.
- * An activity's km is the saved Google Maps km (experiences.km_from_stay); until it is saved, the site's road estimate between the two map points, there and back.
+ * An activity's km is the measured road km there and back (experiences.km_from_stay, OpenStreetMap, decisions.md 2026-12-06); until it is saved, the site's road estimate between the two map points, there and back.
  */
 import type { HotelLevel, TicketPrice, TripCost, VehicleCost } from "@/lib/pricing";
 import { dayPlaces, isDeparture, leg, tripFacts, type Day, type LatLng, type Leg } from "./days";
@@ -26,7 +26,7 @@ export function activityKm(stop: string, a: KmPoint | undefined, coords: Record<
 /** The trip's km, as planned: included activities not removed, extras the guest added, and the beach nights' drive. */
 export function tripKm(days: Day[], o: { data: CostData; adds?: string[]; drop?: string[]; beachNights?: number; east?: boolean }) {
   const { legs, coords, acts } = o.data, adds = o.adds ?? [], drop = o.drop ?? [];
-  let km = tripFacts(days, legs, coords).km;
+  let km = tripFacts(days, legs, coords).km; // with the drive back to the airport, also when the days stop before it (line 3)
   const P = dayPlaces(days);
   days.forEach((d, i) => {
     if (isDeparture(d)) return;
