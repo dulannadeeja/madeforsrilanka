@@ -17,7 +17,7 @@ export type Step = "who" | "hm" | "kids" | "ages" | "size" | "ssize" | "mob" | "
 export type PlannerTrip = { slug: string; name: string; nights: number; maxShort: number; stops: string; included: string[]; adds: string[]; hard: string[]; treatment: { label: string; perPersonUsd: number } | null;
   /** Only with the cost model on (decisions.md 2026-12-04): km and kept tickets of the trip, and the km each extra and the beach nights add. */
   cost?: { km: number; tickets: TicketPrice[]; beachKm: number; addKm: Record<string, number> } };
-export type PlannerThing = { id: string; name: string; kids: boolean; effort: string | null; feelings: string[]; months: number[] | null; offNote: string | null; image: string | null; timeText: string | null };
+export type PlannerThing = { id: string; name: string; place?: string | null; kids: boolean; effort: string | null; feelings: string[]; months: number[] | null; offNote: string | null; image: string | null; timeText: string | null };
 
 /**
  * "Help me choose": the whole holiday with flights → nights in Sri Lanka (1–2 days kept for flights).
@@ -119,6 +119,11 @@ export function nightsDelta(a: Answers, t: PlannerTrip) {
   return d >= 0 ? Math.min(14, d) : -Math.min(-d, t.maxShort);
 }
 
+/** A nearby thing to suggest when an included one is closed (Dulan, 2026-12-06). */
+export const SWAPS: Record<string, string> = { yala: "udawalawe", minneriya: "kaudulla", rafting: "kitulgala-canyoning" };
+/** The open swaps for the closed things in ids, in that month. */
+export const swapsFor = (ids: string[], things: Record<string, PlannerThing>, mon: Answers["mon"]) =>
+  [...new Set(ids.map((id) => SWAPS[id]).filter((id): id is string => !!id && !!things[id] && !isOff(things[id], mon)))].map((id) => things[id]);
 export const isOff = (x: PlannerThing, mon: Answers["mon"]) => typeof mon === "number" && !!x.months && !x.months.includes(mon);
 
 /** "Anything you'd love to do?": things this trip can add that suit the group and month; Kotiya's picks match the feeling. */

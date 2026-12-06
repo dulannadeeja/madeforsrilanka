@@ -1222,6 +1222,7 @@
     "includes": "Car, driver-guide and every km · hotels · tickets and site guides",
     "includesPicked": "Car, driver-guide and every km · hotels · tickets and site guides · things you picked",
     "notRunning": "Not running in {month}: {list}. Your driver-guide plans something else that day.",
+    "swapNote": "Open nearby instead: {list}.",
     "youPicked": "Things you picked",
     "wouldAdd": "I'd add these",
     "ideas": "The ones with + are my ideas for you.",

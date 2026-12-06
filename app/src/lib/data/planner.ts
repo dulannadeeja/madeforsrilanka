@@ -34,7 +34,7 @@ export const getPlannerData = cache(async () => {
         addKm: Object.fromEntries([...new Set(D.flatMap((d) => d.addOns).filter((id) => !hidden.has(id)))].map((id) => [id, tripKm(D, { data, east, adds: [id] }) - base.km])) };
     }
   }
-  const things: Record<string, PlannerThing> = Object.fromEntries(exps.map((x) => [x.id, { id: x.id, name: x.name, kids: x.goodWithKids, effort: x.effort,
+  const things: Record<string, PlannerThing> = Object.fromEntries(exps.map((x) => [x.id, { id: x.id, name: x.name, place: x.placeLabel, kids: x.goodWithKids, effort: x.effort,
     feelings: x.feelings, months: x.months, offNote: x.offNote, image: x.image, timeText: x.timeText }]));
   return { trips, things, match: { trips: match.trips, things: match.things }, settings: catalog.settings, prices: catalog.experiences, vehicles: costModelOn(catalog.settings) ? catalog.costData.vehicles : {} };
 });

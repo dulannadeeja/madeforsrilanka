@@ -20,6 +20,6 @@ export const getMatchData = cache(async () => {
       days: mine.filter((d) => d.variant === v).map((d) => ({ dayLabel: d.dayLabel, placeText: d.placeText, included: d.included, addOns: d.addOns })) });
     info[x.slug] = { name: x.name, nights: x.nights, totalFor2: x.totalFor2.Simple };
   }
-  const things: Record<string, MatchThing> = Object.fromEntries(exps.map((x) => [x.id, { name: x.name, feelings: x.feelings }]));
+  const things: Record<string, MatchThing> = Object.fromEntries(exps.map((x) => [x.id, { name: x.name, feelings: x.feelings, months: x.months }]));
   return { trips, things, info };
 });

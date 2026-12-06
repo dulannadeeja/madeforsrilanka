@@ -2280,7 +2280,9 @@ function kRank(feel,who,when){const has=kmHas,W=[1,.6];
   const fit=ws?fs/ws:0,g=TG[T.slug]||[],wf=!who?1:g.includes(who)?1:who==="families"?0:.5,ft=FT[TFT[T.slug]];
   let sf=1;if(ft){if(when){const m=kmMon(when);sf=m.some(x=>ft[0].includes(x))?1:m.some(x=>ft[1].includes(x))?.7:0}else if(ft[0].length<=2)sf=.6}
   const lf=T.n<5?.8:T.n>16?.85:1;
-  return {T,D,sf,ft,fit,lf,score:(.15+fit)*(.6+.4*focus)*wf*sf*lf*(T.pick?1.05:1)}}).filter(r=>r.score>0).sort((a,b)=>b.score-a.score||a.T.n-b.T.n||(a.T.slug<b.T.slug?-1:1))}
+  /* closed things (Dulan, 2026-12-06): -15% for each included thing that runs in none of the guest's months */
+  const mo=when?kmMon(when):null,closed=mo?[...inc].filter(id=>XSEA[id]&&!XSEA[id].some(m=>mo.includes(m))):[];
+  return {T,D,sf,ft,fit,lf,closed,score:(.15+fit)*(.6+.4*focus)*wf*sf*lf*.85**closed.length*(T.pick?1.05:1)}}).filter(r=>r.score>0).sort((a,b)=>b.score-a.score||a.T.n-b.T.n||(a.T.slug<b.T.slug?-1:1))}
 function kMatch(feel,who,when){const ex=kmEx,has=kmHas,R=kRank(feel,who,when);
  if(!R.length)return [];const b=R[0],ok=r=>!feel.length||r.fit>=b.fit/2,sh=R.find(r=>ok(r)&&r.T.n<=b.T.n-2),lo=R.find(r=>ok(r)&&r.T.n>=b.T.n+2);
  const pick=[[b,"best"],sh&&[sh,"shorter"],lo&&[lo,"longer"]].filter(Boolean);
@@ -2511,6 +2513,8 @@ const XOPT={
  falls:[["Two waterfalls","7 h",160,50],["Three falls + village lunch","9 h",210,65]],
  rafting:[["Grade 2–3 rapids","3 h",90,45]]};
 // months it runs (0 = January). Missing = all year.
+/* a nearby open thing when an included one is closed (Dulan, 2026-12-06) */
+const KSWAP={yala:["udawalawe","Elephant safari at Udawalawe"],minneriya:["kaudulla","Find elephants at a wild lake (Kaudulla National Park)"],rafting:["kitulgala-canyoning","Slide down jungle waterfalls (Kitulgala)"]};
 const XSEA={yala:[0,1,2,3,4,5,6,7,10,11],minneriya:[6,7,8,9],whales:[10,11,0,1,2,3],snorkel:[10,11,0,1,2,3],rafting:[4,5,6,7,8,9,10,11]};
 const XWHY={yala:"The park closes from September to mid-October.",minneriya:"The elephants gather July to October.",whales:"May to November the whales are far out, so we don't run it.",snorkel:"The sea is rough from May to October.",rafting:"January to April the river is too low."};
 // capacity per day: [how many, unit, people in each]
@@ -2960,7 +2964,7 @@ function kResultB(){const k=S.k,n0=kNights(),T=kTrip(),n=T.n,[ad,ch]=kPeople(),p
   <p class="kr-m">${kLabel("feel",k.feel)} · ${k.level} hotels · ${ppl(pp)}${ch?` (${ch} ${ch>1?"children":"child"})`:""}${k.mon!==undefined&&k.mon!=="none"?" · arriving in "+KMON[k.mon]:""}${k.hm?" · honeymoon cake and flowers":""}</p>
   <p class="kr-p num">${usd(p.total)}<small>total · about ${usd(p.per)} each · sample price</small></p>
   <p class="kr-i">${I.tick}Car, driver-guide and every km · hotels · tickets and site guides${(k.do||[]).length?" · things you picked":""}</p>
-  ${(()=>{const {T}=kDoAll(),ids=[...new Set((T.slug==="the-classic"?[...CINC.flat(),...(k.do||[])]:[...(TDAYS[T.slug]||[]).flatMap(d=>d[4]),...(k.do||[])]))].filter(tOff);return ids.length?`<p class="kr-w">${I.no}Not running in ${KMON[k.mon]}: ${ids.map(i=>expBy(i).n).join(", ")}. Your driver-guide plans something else that day.</p>`:""})()}
+  ${(()=>{const {T}=kDoAll(),ids=[...new Set((T.slug==="the-classic"?[...CINC.flat(),...(k.do||[])]:[...(TDAYS[T.slug]||[]).flatMap(d=>d[4]),...(k.do||[])]))].filter(tOff);return ids.length?`<p class="kr-w">${I.no}Not running in ${KMON[k.mon]}: ${ids.map(i=>expBy(i).n).join(", ")}. Your driver-guide plans something else that day.${(()=>{const sw=[...new Set(ids.map(i=>KSWAP[i]).filter(x=>x&&(!XSEA[x[0]]||XSEA[x[0]].includes(k.mon))).map(x=>x[1]))];return sw.length?` Open nearby instead: ${sw.join(", ")}.`:""})()}</p>`:""})()}
   ${kAddsUI()}
   ${ch?'<p class="kr-n">Children count as people for now.</p>':""}
   <div class="kr-b">${k.who==="slow"?`<button class="btn b-ink b-lg" data-done="Opens WhatsApp with this plan attached. A real person from our crew answers.">Talk it over with a real person</button><button class="btn b-ol b-lg" data-sendplan="k">Send me this plan</button><button class="btn b-ol b-lg" data-kgo="trip">See my full trip ${I.chev}</button><button class="btn b-lime b-lg" data-kgo="book">Book with 30% deposit</button>`:`<button class="btn b-ink b-lg" data-kgo="trip">See my full trip ${I.chev}</button><button class="btn b-lime b-lg" data-kgo="book">Book with 30% deposit</button><button class="btn b-ol b-lg" data-sendplan="k">Send me this plan</button><button class="btn b-ol b-lg" data-done="Opens WhatsApp with this plan attached. A real person from our crew answers.">Talk to a real person</button>`}</div>

@@ -16,7 +16,8 @@ export type MatchDay = { dayLabel: string; placeText: string; included: string[]
 export type MatchTrip = { slug: string; nights: number; whoFor: string[]; isPick: boolean;
   /** The trip's season type: great and OK months, and the note for an OK month. null = good all year. */
   season: { great: number[]; ok: number[]; okNote: string | null } | null; days: MatchDay[] };
-export type MatchThing = { name: string; feelings: string[] };
+/** months: the months it runs (0–11); null or missing = all year. */
+export type MatchThing = { name: string; feelings: string[]; months?: readonly number[] | null };
 /** One "why it fits" line: a thing to do on that day, or nights at a beach stop. */
 export type Why = { day: string; add: boolean } & ({ thing: string; name: string } | { coast: number; place: string });
 export type Role = "best" | "shorter" | "longer" | "also";
@@ -61,7 +62,11 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
       else if (ft.great.length <= 2) sf = 0.6;
     }
     const lf = T.nights < 5 ? 0.8 : T.nights > 16 ? 0.85 : 1;
-    return { T, D, sf, fit, lf, score: (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * lf * (T.isPick ? 1.05 : 1) };
+    // Closed things (Dulan, 2026-12-06): -15% for each included thing that runs in none of the guest's months.
+    const mo = when ? monthsOf(when) : null;
+    const closed = mo ? [...inc].filter((id) => { const x = things[id]?.months; return !!x && !x.some((m) => mo.includes(m)); }) : [];
+    const cf = 0.85 ** closed.length;
+    return { T, D, sf, fit, lf, closed, score: (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * lf * cf * (T.isPick ? 1.05 : 1) };
   }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score || a.T.nights - b.T.nights || (a.T.slug < b.T.slug ? -1 : 1));
 }
 
