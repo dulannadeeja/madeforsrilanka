@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { MONTH_IDS, useMonths } from "@/i18n/months";
 import { experiencePrice, get } from "@/lib/pricing";
-import { alsoTrips, chooseTrip, noClimb, paceOf, swapsFor, tooFast, childAges, FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
+import { alsoTrips, chooseTrip, chipAdds, hasSpecial, specials, CLASSIC_LOOP, SPECIALS, SPECIAL_TRIPS, type Special, noClimb, paceOf, swapsFor, tooFast, childAges, FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
   toFeel, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
 import { useKotiya } from "@/lib/useKotiya";
 import type { PlannerData } from "@/lib/data/planner";
@@ -35,7 +35,7 @@ const rowsOf = (tp: PlanT): Partial<Record<Step, Opt[]>> => ({
   hol: HOLIDAYS.map((_, i) => [i, tp(`holiday.h${i as 0 | 1 | 2 | 3 | 4}`)] as Opt),
 });
 const feelLabel = (tp: PlanT, f: Feel[]) => f.map((x) => tp(`feel.${x}.name`)).join(" + ");
-const Q_STEPS = ["who", "mon", "hm", "kids", "ages", "size", "ssize", "mob", "pace", "len", "hol", "feel", "do", "level"] as const;
+const Q_STEPS = ["who", "mon", "hm", "kids", "ages", "size", "ssize", "mob", "pace", "len", "hol", "feel", "sp", "do", "level"] as const;
 const question = (tp: PlanT, s: Step) => ((Q_STEPS as readonly string[]).includes(s) ? tp(`q.${s as (typeof Q_STEPS)[number]}`) : "");
 
 /** What Kotiya says before each question (the mockup's kSay). */
@@ -46,7 +46,8 @@ function say(tp: PlanT, s: Step, a: Answers, month: (m: number) => string): [str
   const pre: Partial<Record<Step, string>> = { hm: tp("say.hm"), kids: tp("say.kids"), ages: tp("say.ages"), size: tp("say.size"), ssize: tp("say.ssize"),
     len: a.mon === "none" ? tp("say.lenNone") : typeof a.mon === "number" ? tp("say.lenMonth", { month: month(a.mon) }) : "", hol: tp("say.hol"),
     feel: a.len === "help" ? tp("say.feelHelp", { n: String(nights(a)) }) : tp("say.feel", { n: String(nights(a)) }),
-    do: a.feel ? tp(a.feel.length > 1 ? "say.doMix" : "say.doOne", { feels: feelLabel(tp, a.feel) }) : "",
+    sp: a.feel ? tp(a.feel.length > 1 ? "say.spMix" : "say.spOne", { feels: feelLabel(tp, a.feel) }) : "",
+    do: a.feel ? (a.sp?.length ? tp("say.spNoted") + " " : "") + tp(a.feel.length > 1 ? "say.doMix" : "say.doOne", { feels: feelLabel(tp, a.feel) }) : "",
     level: a.do?.length ? tp("say.levelPicks") : tp("say.levelNone") };
   return [question(tp, s), pre[s] ?? ""];
 }
@@ -57,7 +58,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const ROWS = rowsOf(tp);
   const formatMoney = useMoney(); // prices in the visitor's currency
   const { answers: saved, save } = useKotiya();
-  const [sel, setSel] = useState<Feel[] | null>(null), [dsel, setDsel] = useState<string[] | null>(null), [psel, setPsel] = useState<Pace[] | null>(null), [talk, setTalk] = useState(false);
+  const [sel, setSel] = useState<Feel[] | null>(null), [dsel, setDsel] = useState<string[] | null>(null), [psel, setPsel] = useState<Pace[] | null>(null), [ssel, setSsel] = useState<Special[] | null>(null), [talk, setTalk] = useState(false);
   const top = useRef<HTMLDivElement>(null), done = useRef(false);
   // Presets from links: group, feelings and month (home "Plan your kind of trip"), a trip's nights (trip page), saved things to do.
   // the dark price bar on phones: lift the "Talk to us" button above it
@@ -78,11 +79,11 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const a = saved, nx = nextStep(a);
   // Home "Plan your kind of trip" feelings, 1 or 2 (older keys in old links are moved to the new tiles).
   const feelPre = [...new Set((preset.feel ?? "").split(",").map(toFeel).filter((f): f is Feel => !!f))].slice(0, 2);
-  const curSel = sel ?? a.feel ?? feelPre, curPace = psel ?? a.pace ?? [];
-  const set = (p: Partial<Answers>) => { save({ ...a, tpick: undefined, ...p }); setSel(null); setDsel(null); setPsel(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
+  const curSel = sel ?? a.feel ?? feelPre, curPace = psel ?? a.pace ?? [], curSp = ssel ?? a.sp ?? [];
+  const set = (p: Partial<Answers>) => { save({ ...a, tpick: undefined, ...p }); setSel(null); setDsel(null); setPsel(null); setSsel(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
   const edit = (s: Step) => { const st = steps(a), i = st.indexOf(s === "hol" ? "len" : s); if (i < 0) return; const n = { ...a }; st.slice(i).forEach((x) => delete n[x]); delete n.tpick; if (s === "len" || s === "hol") delete n.hol; save(n); setSel(null); setDsel(null); };
   const reset = () => { save({}); setSel(null); setDsel(null); };
-  const t = chooseTrip(a, data.trips, data.match), also = alsoTrips(a, data.trips, data.match), T = data.trips[t.slug], nd = nightsDelta(a, t), n0 = nights(a);
+  const t = chooseTrip(a, data.trips, data.match, data.things), also = alsoTrips(a, data.trips, data.match, data.things), T = data.trips[t.slug], nd = nightsDelta(a, t), n0 = nights(a);
   const priced = n0 ? planPrice({ ...a, level: a.level ?? "Boutique" }, t, data.settings, data.prices, data.vehicles) : null;
   const [ad, ch] = people(a), heads = ad + ch;
   const xp = (id: string) => (data.prices[id] ? experiencePrice(data.prices[id], Math.min(8, heads)) : 0);
@@ -91,7 +92,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const [q, pre] = nx ? say(tp, nx, a, months.long) : [tp("q.done"), tp("say.done")];
   const things = thingsFor(a, t, data.things);
   const wantPre = preset.want ? preset.want.split(",").filter((id) => things.list.some((x) => x.id === id)) : [];
-  const curDo = dsel ?? a.do ?? wantPre;
+  const curDo = dsel ?? a.do ?? (wantPre.length ? wantPre : chipAdds(a, t, data.things)); // a ticked "Anything special?" thing starts ticked
 
   const rowBtn = (s: Step, v: string | number, label: string, small?: string) => (
     <button key={String(v)} type="button" onClick={() => set({ [s]: v } as Partial<Answers>)} className="flex min-h-14 w-full items-center justify-between gap-3 rounded-[16px] bg-card px-4 py-3 text-left shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint">
@@ -120,6 +121,14 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
           className={`flex min-h-14 items-center gap-3 rounded-[18px] bg-card px-4 text-left font-semibold ${on ? "shadow-[inset_0_0_0_2px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_var(--color-line)]"}`}>
           <span className="grid size-8 shrink-0 place-items-center rounded-full bg-tint" aria-hidden>{on ? "✓" : ""}</span>{tp(`opt.pace.${k}`)}</button>); })}</div>
       <Button variant="ink" large onClick={() => set({ pace: curPace, mob: curPace.includes("easy") ? 1 : 0 })}>{curPace.length ? tp("continue") : tp("opt.paceNone")} <Icon name="chev" /></Button>
+    </div>);
+  else if (nx === "sp") body = ( // "Anything special?": tick any, or skip (Dulan, 2026-12-06)
+    <div className="grid gap-3">
+      <div className="grid gap-2">{SPECIALS.map((k) => { const on = curSp.includes(k); return (
+        <button key={k} type="button" aria-pressed={on} onClick={() => setSsel(on ? curSp.filter((x) => x !== k) : [...curSp, k])}
+          className={`flex min-h-14 items-center gap-3 rounded-[18px] bg-card px-4 text-left font-semibold ${on ? "shadow-[inset_0_0_0_2px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_var(--color-line)]"}`}>
+          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-tint" aria-hidden>{on ? "✓" : ""}</span>{tp(`opt.sp.${k}`)}</button>); })}</div>
+      <Button variant="ink" large onClick={() => set({ sp: curSp, do: undefined })}>{curSp.length ? tp("continue") : tp("spSkip")} <Icon name="chev" /></Button>
     </div>);
   else if (nx === "feel") body = (
     <div className="grid gap-3">
@@ -184,6 +193,15 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
           {n0 && t.nights !== n0 && <p className="text-mute">{nn === n0 ? tp("setTo", { n: n0, how: nd > 0 ? tp("extraSea", { n: nd }) : tp("fewerRest", { n: -nd }) }) : tp("closest", { n: nn })}</p>}
           <p>{T.stops}</p>
           {also.length > 0 && <p className="text-mute">{tp("alsoGood")}{" "}{also.map((x, i) => <span key={x.slug}>{i > 0 && ", "}<button type="button" onClick={() => save({ ...a, tpick: x.slug, do: [] })} className="min-h-[44px] text-ink underline underline-offset-[3px]">{tp("tripNights", { trip: x.name, n: x.nights })}</button></span>)}</p>}
+          {(() => { // "Anything special?" (Dulan, 2026-12-06)
+            const sp = specials(a), nm = (c: Special) => tp(`opt.sp.${c}`), has = sp.filter((c) => hasSpecial(a, t, c, data.things)), miss = sp.filter((c) => !has.includes(c));
+            const none = miss.filter((c) => !Object.values(data.trips).some((x) => hasSpecial(a, x, c, data.things) || x.slug === SPECIAL_TRIPS[c][0])), ask = miss.filter((c) => !none.includes(c));
+            return <>
+              {has.length > 0 && <p className="text-mute">{tp("spHas", { list: has.map(nm).join(", ") })}</p>}
+              {ask.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("spAsk", { list: ask.map(nm).join(", ") })}</p>}
+              {none.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("spNone", { list: none.map(nm).join(", ") })}</p>}
+              {a.sp?.includes("been") && !CLASSIC_LOOP.includes(t.slug) && <p className="text-mute">{tp("spBeen")}</p>}
+            </>; })()}
           {noClimb(a) && t.hardInc.length > 0 && <p className="text-mute">{tp("noClimb")}</p>}
           {pace && <p className="text-mute">{tp("moves", { n: pace.stops - 1, m: pace.nights })}{tooFast(pace) ? " " + tp("fewerMoves") : ""}</p>}
           {hard.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("oneHard", { list: hard.join(", ") })}</p>}

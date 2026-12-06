@@ -43,7 +43,7 @@ describe("Kotiya planner matches the mockup", () => {
     const bad: string[] = [];
     for (const g of G) {
       const a: Answers = { ...g.k, level: "Boutique", do: g.do };
-      const t = chooseTrip(a, trips, M), nd = nightsDelta(a, t), p = planPrice(a, t, settings, experiences), also = alsoTrips(a, trips, M).map((x) => x.slug);
+      const t = chooseTrip(a, trips, M, things), nd = nightsDelta(a, t), p = planPrice(a, t, settings, experiences), also = alsoTrips(a, trips, M, things).map((x) => x.slug);
       const mt = M.trips.find((x: MatchTrip) => x.slug === t.slug)!, pace = paceOf(mt.days, mt.nights, t.nights + nd);
       if (g.pace && JSON.stringify(pace) !== JSON.stringify(g.pace)) bad.push(JSON.stringify({ k: g.k, trip: t.slug, want: g.pace, got: pace }));
       if (t.slug !== g.trip || nd !== g.nd || p.total !== g.total || p.perPerson !== g.per || JSON.stringify(also) !== JSON.stringify(g.also ?? [])) bad.push(JSON.stringify({ k: g.k, want: [g.trip, g.nd, g.total, g.per, g.also], got: [t.slug, nd, p.total, p.perPerson, also] }));

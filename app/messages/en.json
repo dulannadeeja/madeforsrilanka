@@ -1117,7 +1117,8 @@
       "feel": "What calls you?",
       "do": "Anything you'd love to do?",
       "level": "Which hotels?",
-      "done": "Here's your trip!"
+      "done": "Here's your trip!",
+      "sp": "Anything special?"
     },
     "say": {
       "who": "Ayubowan! I'm Kotiya. A few quick taps and I'll build your trip, with every price. No place names needed.",
@@ -1146,7 +1147,10 @@
       "doOne": "{feels} it is. Pick any. Or skip.",
       "levelPicks": "Lovely picks. Last one.",
       "levelNone": "No problem. Last one.",
-      "done": "Every price is shown. Nothing to pay yet."
+      "done": "Every price is shown. Nothing to pay yet.",
+      "spOne": "{feels} it is. Anything you love most? Tick any, or skip.",
+      "spMix": "{feels}, a nice mix. Anything you love most? Tick any, or skip.",
+      "spNoted": "Noted."
     },
     "opt": {
       "hmYes": "Yes, it is",
@@ -1163,13 +1167,27 @@
       "fivePlus": "5 or more",
       "mob0": "No, we walk fine",
       "mob1": "Yes, keep walking easy",
-      "pace": { "fewer": "Fewer hotel changes", "noclimb": "No hard climbs", "easy": "Easy walking only" },
+      "pace": {
+        "fewer": "Fewer hotel changes",
+        "noclimb": "No hard climbs",
+        "easy": "Easy walking only"
+      },
       "paceNone": "None of these",
       "nights": "{n} nights",
       "weeks": "{n} weeks",
       "help": "Help me choose",
       "slowGood": "Good for a slow pace",
-      "notSure": "Not sure yet"
+      "notSure": "Not sure yet",
+      "sp": {
+        "surf": "Surf",
+        "birds": "Birds",
+        "train": "Train rides",
+        "snorkel": "Snorkelling",
+        "ramayana": "Ramayana places",
+        "diving": "Scuba diving",
+        "north": "The north (Jaffna)",
+        "been": "Been here before"
+      }
     },
     "ayur": "I'd like Ayurveda treatment days",
     "continueWith": "Continue with {feels}",
@@ -1280,7 +1298,12 @@
         "name": "Local life",
         "sub": "Village food and homestays"
       }
-    }
+    },
+    "spHas": "Has your: {list}.",
+    "spAsk": "Not on this trip: {list}. Ask us to add a day.",
+    "spNone": "No ready trip yet for {list}. We plan it with you. Ask us on WhatsApp.",
+    "spBeen": "Been here before? This trip goes beyond the classic loop.",
+    "spSkip": "Skip"
   },
   "Things": {
     "metaTitle": "Things to do in Sri Lanka: day trips with hotel pickup · MadeForSriLanka",

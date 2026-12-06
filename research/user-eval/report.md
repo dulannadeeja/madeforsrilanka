@@ -54,3 +54,14 @@ The same 80 guests were run again. 36 of them would tick something on the new qu
 | Guests with a hotel-change limit whose trip keeps to it | 9 of 20 | 13 of 20 |
 
 Still over the limit: H07 (2), H11 (4), T03 (4), T04 (8), and 3 more by one change. Our trips have many one-night stops; the engine cannot fix that alone.
+
+## After fix 3 (2026-12-06): "Anything special?"
+
+29 of the 80 guests would tick a chip (from their must-haves and story; most often Train rides). Engine check only.
+
+| Check | Before | After |
+| --- | --- | --- |
+| Special wishes the trip has (or Kotiya adds) | 20 of 34 | 29 of 34 |
+
+- Fixed: H06 (birds → Wings & Wild), H07, T22, T30 (surf → Ride the Waves), H28 (Ramayana → In the Footsteps of Sita), H20 (been before → Temples, Tea & Calm), T15, T18, T40.
+- Still missed: H25 and T18 want surf in summer (the east-coast surf at Arugam Bay is on no trip yet); H26 and T03 want scuba diving and H27 the north: no trip has these, so the result now says so honestly.

@@ -15,9 +15,22 @@ export type Answers = {
   tpick?: string;
   /** "How do you like to travel?" (Dulan, 2026-12-06): tick any. Replaces the walking question; "easy" also sets mob 1. */
   pace?: Pace[];
+  /** "Anything special?" (Dulan, 2026-12-06): tick any, or skip. */
+  sp?: Special[];
 };
 export type Pace = "fewer" | "noclimb" | "easy";
-export type Step = "who" | "hm" | "kids" | "ages" | "size" | "ssize" | "mob" | "pace" | "mon" | "len" | "hol" | "feel" | "do" | "level";
+export type Special = "surf" | "birds" | "train" | "snorkel" | "ramayana" | "diving" | "north" | "been";
+/** In this order: the first ticked chip with a trip decides it (Dulan, 2026-12-06). */
+export const SPECIALS: Special[] = ["surf", "birds", "train", "snorkel", "ramayana", "diving", "north", "been"];
+/** Each chip: its specialist trip (or none) and the things that give it, best first. */
+export const SPECIAL_TRIPS: Record<Exclude<Special, "been">, [string | null, string[]]> = {
+  surf: ["surf-chill", ["weligama-surf", "hiriketiya", "arugam-bay-surf"]], birds: ["wildlife-birds", ["bundala", "sinharaja", "anawilundawa-birdwatching"]],
+  train: ["tea-hills-trains", ["train", "coast-train-colombo-galle"]], snorkel: [null, ["snorkel", "pigeon-island-snorkel", "hikkaduwa-snorkel"]],
+  ramayana: ["ramayana-trail", ["ravana-falls"]], diving: [null, ["south-diving"]], north: [null, ["jaffna-city-temples", "jaffna-food"]],
+};
+/** "Been here before": trips built on the classic loop lose 40%. */
+export const CLASSIC_LOOP = ["the-classic", "deep-dive", "full-island", "honeymoon", "family-island"];
+export type Step = "who" | "hm" | "kids" | "ages" | "size" | "ssize" | "mob" | "pace" | "mon" | "len" | "hol" | "feel" | "sp" | "do" | "level";
 export type PlannerTrip = { slug: string; name: string; nights: number; maxShort: number; stops: string; included: string[]; adds: string[]; hard: string[];
   /** Tickets of the things included on Hard days (the Sigiriya climb): taken out for "no hard climbs" (Dulan, 2026-12-06). */
   hardInc: TicketPrice[]; treatment: { label: string; perPersonUsd: number } | null;
@@ -49,7 +62,7 @@ export function steps(a: Answers): Step[] {
   if (a.who === "slow") st.push("ssize");
   st.push("pace", "mon", "len");
   if (a.len === "help") st.push("hol");
-  st.push("feel", "do", "level");
+  st.push("feel", "sp", "do", "level");
   return st;
 }
 export const nextStep = (a: Answers) => steps(a).find((s) => a[s] === undefined) ?? null;
@@ -86,11 +99,11 @@ export const noClimb = (a: Answers) => a.mob === 1 || !!a.pace?.some((x) => x ==
  * (shorter by up to maxShort, or up to 14 beach nights longer); each night added or taken off costs 5% of the score (at most half).
  */
 export function fitsFor(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData) {
-  const n = nights(a);
+  const n = nights(a), been = !!a.sp?.includes("been");
   if (!n) return [];
   return rankTrips({ feel: a.feel ?? [], who: a.who ? MATCH_WHO[a.who] : null, when: typeof a.mon === "number" ? [a.mon] : null, calm: { fewer: fewerMoves(a), noClimb: noClimb(a), nights: n } }, m.trips, m.things)
     .filter((r) => trips[r.T.slug] && n >= r.T.nights - trips[r.T.slug].maxShort && n <= r.T.nights + 14)
-    .map((r) => ({ slug: r.T.slug, nights: r.T.nights, fit: r.fit, s: (r.score / r.lf) * Math.max(0.5, 1 - 0.05 * Math.abs(n - r.T.nights)) }))
+    .map((r) => ({ slug: r.T.slug, nights: r.T.nights, fit: r.fit, s: (r.score / r.lf) * Math.max(0.5, 1 - 0.05 * Math.abs(n - r.T.nights)) * (been && CLASSIC_LOOP.includes(r.T.slug) ? 0.6 : 1) }))
     .sort((x, y) => y.s - x.s || Math.abs(x.nights - n) - Math.abs(y.nights - n) || (x.slug < y.slug ? -1 : 1));
 }
 
@@ -104,13 +117,34 @@ function fixedTrip(a: Answers, trips: Record<string, PlannerTrip>, n: number) {
 }
 
 /** Kotiya's trip: a tapped "Also good" trip, else honeymoon or ayurveda, else the best match that fits the nights. */
-export function chooseTrip(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData): PlannerTrip {
+/** The ticked chips that name things (not "been"), in the fixed order. */
+export const specials = (a: Answers) => SPECIALS.filter((c): c is Exclude<Special, "been"> => c !== "been" && !!a.sp?.includes(c));
+/** A thing Kotiya may add for this guest (the same rules as "Anything you'd love to do?"). */
+function addOk(a: Answers, x: PlannerThing | undefined): x is PlannerThing {
+  const ch = people(a)[1], easyOnly = a.who === "slow" || a.mob === 1;
+  return !!x && (!ch || x.kids) && !isOff(x, a.mon) && !(easyOnly && x.effort !== "Easy") && !(noClimb(a) && x.effort === "Hard");
+}
+const spIn = (t: PlannerTrip, c: Exclude<Special, "been">) => t.slug === SPECIAL_TRIPS[c][0] || SPECIAL_TRIPS[c][1].some((id) => t.included.includes(id));
+const spAdd = (a: Answers, t: PlannerTrip, c: Exclude<Special, "been">, things: Record<string, PlannerThing>) => SPECIAL_TRIPS[c][1].find((id) => t.adds.includes(id) && addOk(a, things[id]));
+export const hasSpecial = (a: Answers, t: PlannerTrip, c: Exclude<Special, "been">, things: Record<string, PlannerThing>) => spIn(t, c) || !!spAdd(a, t, c, things);
+/** The things Kotiya adds for ticked chips the trip does not already have (ticked in "Anything you'd love to do?"). */
+export const chipAdds = (a: Answers, t: PlannerTrip, things: Record<string, PlannerThing>) =>
+  [...new Set(specials(a).filter((c) => !spIn(t, c)).map((c) => spAdd(a, t, c, things)).filter((id): id is string => !!id))];
+
+export function chooseTrip(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData, things: Record<string, PlannerThing> = {}): PlannerTrip {
   const n = nights(a), by = (s: string) => trips[s];
   if (!n) return by("the-classic");
   const L = fitsFor(a, trips, m);
   if (a.tpick && L.some((r) => r.slug === a.tpick)) return by(a.tpick);
   const fx = fixedTrip(a, trips, n);
   if (fx) return fx;
+  // "Anything special?": the specialist trip when within 5 nights, else the best trip that has the thing or can add it.
+  for (const c of specials(a)) {
+    const st = SPECIAL_TRIPS[c][0], r = st ? L.find((x) => x.slug === st) : undefined;
+    if (r && Math.abs(r.nights - n) <= 5) return by(r.slug);
+    const h = L.find((x) => hasSpecial(a, by(x.slug), c, things));
+    if (h) return by(h.slug);
+  }
   if (L.length) return by(L[0].slug);
   const sum = typeof a.mon === "number" && a.mon >= 4 && a.mon <= 8;
   const core = (sum ? ["green-season-east", "summer-island", "summer-family"] : ["the-classic", "deep-dive", "full-island", "grand-island", "winter-sun"]).map(by).filter(Boolean);
@@ -118,8 +152,8 @@ export function chooseTrip(a: Answers, trips: Record<string, PlannerTrip>, m: Ma
 }
 
 /** "Also good for you" (Dulan, 2026-12-06): the next 2 trips of the same list, each at least half as good a fit as the best. */
-export function alsoTrips(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData): PlannerTrip[] {
-  const t = chooseTrip(a, trips, m), L = fitsFor(a, trips, m), b = L[0];
+export function alsoTrips(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData, things: Record<string, PlannerThing> = {}): PlannerTrip[] {
+  const t = chooseTrip(a, trips, m, things), L = fitsFor(a, trips, m), b = L[0];
   if (!b) return [];
   return L.filter((r) => r.slug !== t.slug && (!(a.feel ?? []).length || r.fit >= b.fit / 2)).slice(0, 2).map((r) => trips[r.slug]);
 }
@@ -141,10 +175,9 @@ export const isOff = (x: PlannerThing, mon: Answers["mon"]) => typeof mon === "n
 
 /** "Anything you'd love to do?": things this trip can add that suit the group and month; Kotiya's picks match the feeling. */
 export function thingsFor(a: Answers, t: PlannerTrip, things: Record<string, PlannerThing>) {
-  const ch = people(a)[1], tags = (a.feel ?? []).flatMap((f) => FEEL_TAGS[f] ?? []);
+  const tags = (a.feel ?? []).flatMap((f) => FEEL_TAGS[f] ?? []);
   const score = (x: PlannerThing) => x.feelings.filter((f) => tags.includes(f)).length;
-  const easyOnly = a.who === "slow" || a.mob === 1, nc = noClimb(a);
-  const list = [...new Set(t.adds)].map((id) => things[id]).filter((x): x is PlannerThing => !!x && (!ch || x.kids) && !isOff(x, a.mon) && !(easyOnly && x.effort !== "Easy") && !(nc && x.effort === "Hard"));
+  const list = [...new Set(t.adds)].map((id) => things[id]).filter((x): x is PlannerThing => addOk(a, x));
   const sorted = list.map((x, i) => ({ x, i, s: score(x) })).sort((p, q) => q.s - p.s || p.i - q.i).map((r) => r.x);
   return { list: sorted, included: [...new Set(t.included)].map((id) => things[id]).filter(Boolean), good: sorted.filter((x) => score(x) > 0).slice(0, 2).map((x) => x.id) };
 }

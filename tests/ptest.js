@@ -11,7 +11,7 @@ for(const w of [390,768,1280]){console.log('=== '+w);const p=await b.newPage({vi
  await tap('[data-kans="hm"][data-v="1"]');ok(await ev(()=>/Congratulations/.test(document.querySelector('.kspk-b').textContent)),'Kotiya reacts');
  await tap('[data-kpdone]');await tap('[data-kans="mon"][data-v="2"]');await tap('[data-kans="len"][data-v="help"]');await tap('[data-kans="hol"][data-v="2"]');
  const ps=await ev(()=>document.querySelector('.ks-p').textContent);ok(/USD 2,695/.test(ps)&&/Boutique hotels for now/.test(ps),'price shows after nights: '+ps);
- await tap('[data-kfeel="beach"]');await tap('[data-kfdone]');await tap('[data-kdodone]');await tap('[data-kans="level"][data-v="Boutique"]');
+ await tap('[data-kfeel="beach"]');await tap('[data-kfdone]');await tap('[data-kspdone]');await tap('[data-kdodone]');await tap('[data-kans="level"][data-v="Boutique"]');
  const r=await ev(()=>[document.querySelector('.kr-t').textContent,document.querySelector('.kr-p').textContent,document.querySelector('.ks-p b').textContent]);
  ok(r[0]==='Honeymoon Bliss · 10 nights'&&r[1].startsWith(r[2])&&r[2]==='USD 2,695','result + summary agree: '+r.join(' | '));
  await tap('.ks-r[data-kedit="level"]');ok(await ev(()=>!!document.querySelector('[data-kans="level"]')),'tap summary row to change');
@@ -31,7 +31,7 @@ for(const w of [390,768,1280]){console.log('=== '+w);const p=await b.newPage({vi
  if(w!==768){await p.screenshot({path:'rpframes/pl-'+w+'a.png'})}
  await tap('[data-kpdone]');await tap('[data-kans="mon"][data-v="7"]');await tap('[data-kans="len"][data-v="10"]');await tap('[data-kfeel="wild"]');
  if(w!==768){await p.screenshot({path:'rpframes/pl-'+w+'b.png'})}
- await tap('[data-kfdone]');await tap('[data-kdodone]');await tap('[data-kans="level"][data-v="Simple"]');await p.waitForTimeout(200);
+ await tap('[data-kfdone]');await tap('[data-kspdone]');await tap('[data-kdodone]');await tap('[data-kans="level"][data-v="Simple"]');await p.waitForTimeout(200);
  if(w!==768){await p.screenshot({path:'rpframes/pl-'+w+'c.png'})}
  ok(await ev(()=>document.documentElement.scrollWidth)===w,'no sideways scroll');
  ok(errs.length===0,'no errors '+errs.join('; '));await p.close()}
