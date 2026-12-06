@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useMoney } from "@/lib/pricing/useMoney";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -19,7 +19,7 @@ export type MatchData = { trips: MatchTrip[]; things: Record<string, MatchThing>
  * One button opens /plan with the answers filled in.
  */
 export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
-  const t = useTranslations("PlanKind"), tp = useTranslations("Plan"), formatMoney = useMoney(); // prices in the visitor's currency
+  const t = useTranslations("PlanKind"), fmt = useFormatter(), tp = useTranslations("Plan"), formatMoney = useMoney(); // prices in the visitor's currency
   const [k, setK] = useState<string | null>(null), [fs, setFs] = useState<Feel[]>([]), [when, setWhen] = useState<Season | "none" | null>(null);
   const w = who.find((x) => x.key === k), season = when && when !== "none" ? when : null;
   const results = useMemo(() => (fs.length || k || season ? matchTrips({ feel: fs, who: k, when: season }, data.trips, data.things) : []), [fs, k, season, data]);
@@ -88,6 +88,7 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
             <span className={`justify-self-start text-[14px] font-medium ${r.role === "best" ? "rounded-full bg-lime px-2.5 py-0.5 text-ink" : "text-forest"}`}>{t(`role.${r.role}`)}</span>
             <b className="text-[18px] font-medium leading-tight tracking-[-0.015em]">{t("trip", { name: p.name, nights: p.nights })}</b>
             {r.why.map((y) => <span key={y.day + ("coast" in y ? "c" : y.thing)} className="flex items-start gap-1.5 text-[15px] leading-snug"><Icon name="tick" size={16} className="mt-0.5 shrink-0 text-forest" />{why(y)}</span>)}
+            {r.only && <small className="text-[14px] font-medium text-ink">{t("onlyIn", { months: r.only.map((m) => fmt.dateTime(new Date(2026, m, 1), { month: "long" })).join("–") })}</small>}
             {r.note && <small className="text-[14px] text-mute">{r.note}</small>}
             <span className="text-[14.5px] text-mute tabular-nums">{t("from", { price: formatMoney(p.totalFor2) })}</span>
           </Link>); })}</div>}

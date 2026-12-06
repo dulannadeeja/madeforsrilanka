@@ -2280,9 +2280,11 @@ function kRank(feel,who,when){const has=kmHas,W=[1,.6];
   const fit=ws?fs/ws:0,g=TG[T.slug]||[],wf=!who?1:g.includes(who)?1:who==="families"?0:.5,ft=FT[TFT[T.slug]];
   let sf=1;if(ft){if(when){const m=kmMon(when);sf=m.some(x=>ft[0].includes(x))?1:m.some(x=>ft[1].includes(x))?.7:0}else if(ft[0].length<=2)sf=.6}
   const lf=T.n<5?.8:T.n>16?.85:1;
+  /* short-season trips (Dulan, 2026-12-06): great in only 1-2 months; x0.6 when the guest's time has other months too */
+  const only=ft&&ft[0].length<=2&&(!when||kmMon(when).some(x=>!ft[0].includes(x)))?[...ft[0]]:null,sh=only&&when?.6:1;
   /* closed things (Dulan, 2026-12-06): -15% for each included thing that runs in none of the guest's months */
   const mo=when?kmMon(when):null,closed=mo?[...inc].filter(id=>XSEA[id]&&!XSEA[id].some(m=>mo.includes(m))):[];
-  return {T,D,sf,ft,fit,lf,closed,score:(.15+fit)*(.6+.4*focus)*wf*sf*lf*.85**closed.length*(T.pick?1.05:1)}}).filter(r=>r.score>0).sort((a,b)=>b.score-a.score||a.T.n-b.T.n||(a.T.slug<b.T.slug?-1:1))}
+  return {T,D,sf,ft,fit,lf,closed,only,score:(.15+fit)*(.6+.4*focus)*wf*sf*sh*lf*.85**closed.length*(T.pick?1.05:1)}}).filter(r=>r.score>0).sort((a,b)=>b.score-a.score||a.T.n-b.T.n||(a.T.slug<b.T.slug?-1:1))}
 function kMatch(feel,who,when){const ex=kmEx,has=kmHas,R=kRank(feel,who,when);
  if(!R.length)return [];const b=R[0],ok=r=>!feel.length||r.fit>=b.fit/2,sh=R.find(r=>ok(r)&&r.T.n<=b.T.n-2),lo=R.find(r=>ok(r)&&r.T.n>=b.T.n+2);
  const pick=[[b,"best"],sh&&[sh,"shorter"],lo&&[lo,"longer"]].filter(Boolean);
@@ -2294,7 +2296,7 @@ function kMatch(feel,who,when){const ex=kmEx,has=kmHas,R=kRank(feel,who,when);
   /* why it fits: 2 lines, one for each tile tapped (the first tile fills both when it is alone); no tile: the trip's first 2 included things */
   const per=(feel.length?feel:[""]).map(lines),why=[];
   for(let k=0;why.length<2&&k<6;k++)for(const L of per){const y=L.find(y=>!seen.has(y.id||y.n));if(y&&why.length<2){seen.add(y.id||y.n);why.push({lab:y.lab,n:y.n,pl:y.pl,add:y.add})}}
-  return {slug:r.T.slug,role,why,note:when&&r.sf<1&&r.ft[2]&&r.ft[2].ok||""}})}
+  return {slug:r.T.slug,role,why,note:when&&r.sf<1&&r.ft[2]&&r.ft[2].ok||"",only:r.only}})}
 window.__kmatch=kMatch; /* for the app's check (app/src/lib/match.test-data.json) */
 function kindUI(){const w=WHO.find(x=>x.k===S.kw),f=S.kf[0],wh=KSEASON[S.kwhen]?S.kwhen:"",D=VIBES;
  /* Feel first (Dulan, 2026-12-05): the photos come first; the group and the season are optional. Kotiya shows 3 trips from kMatch as soon as anything is tapped. */
@@ -2305,7 +2307,7 @@ function kindUI(){const w=WHO.find(x=>x.k===S.kw),f=S.kf[0],wh=KSEASON[S.kwhen]?
  <div>${st(2,"Who's coming?","Optional")}<div class="kd-who" role="group" aria-label="Who's coming?">${WHO.map(x=>`<button class="kd-c" data-kw="${x.k}" aria-pressed="${x.k===S.kw}"><span class="kd-cl" aria-hidden="true">${leoGroup(x.k)}</span>${x.t}</button>`).join("")}</div></div>
  <div>${st(3,"When?","Optional")}<div class="kd-who" role="group" aria-label="When?">${[...Object.keys(KSEASON),"x"].map(k=>`<button class="kd-c kd-w" data-kwh="${k}" aria-pressed="${S.kwhen===k}">${k==="x"?"Not sure yet":KSEASON_T[k]}</button>`).join("")}</div></div></div>
  <div class="kd-r" aria-live="polite"><div class="wsay"><span class="wleo wleo-g kanim">${leoGroup(w?w.k:"solo")}</span><p>${say}</p></div>
-  ${R.length?`<div class="kd-ps">${R.map(r=>{const T=tBy(r.slug);return `<a class="kd-p ${r.role}" href="#${T.slug}"><span class="kd-pk">${RL[r.role]}</span><b>${T.name} · ${T.n} nights</b>${r.why.map(y=>`<span class="kd-why">${I.tick}<span>${y.lab} · ${y.n}${y.add?" (add-on)":""}</span></span>`).join("")}${r.note?`<small class="kd-note">${r.note}</small>`:""}<span class="num">from ${usd(tripFrom(T))} for 2 · sample</span></a>`}).join("")}</div>`:""}
+  ${R.length?`<div class="kd-ps">${R.map(r=>{const T=tBy(r.slug);return `<a class="kd-p ${r.role}" href="#${T.slug}"><span class="kd-pk">${RL[r.role]}</span><b>${T.name} · ${T.n} nights</b>${r.why.map(y=>`<span class="kd-why">${I.tick}<span>${y.lab} · ${y.n}${y.add?" (add-on)":""}</span></span>`).join("")}${r.only?`<small class="kd-note">Only in ${r.only.map(m=>KMON[m]).join("–")}</small>`:""}${r.note?`<small class="kd-note">${r.note}</small>`:""}<span class="num">from ${usd(tripFrom(T))} for 2 · sample</span></a>`}).join("")}</div>`:""}
   <button class="btn b-lime" data-kdgo>Plan my trip with Kotiya ${I.chev}</button></div>`}
 /* Kotiya group figures for Who's coming (Dulan, 2026-11-29): one scene per group, built from Kotiya */
 function lp(o,x,y,w){return leo({...o,label:""}).replace("<svg ",`<svg x="${x}" y="${y}" width="${w}" height="${w}" overflow="visible" `)}

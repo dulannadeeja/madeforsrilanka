@@ -27,7 +27,7 @@ describe("trip match matches the mockup", () => {
     const bad: string[] = [];
     for (const g of G) {
       const got = matchTrips({ feel: g.f, who: g.w || null, when: (g.s || null) as Season | null }, trips, things)
-        .map((r) => [r.slug, r.role, r.why.map((y) => [y.day, line(y), y.add ? 1 : 0]), r.note ?? ""]);
+        .map((r) => [r.slug, r.role, r.why.map((y) => [y.day, line(y), y.add ? 1 : 0]), r.note ?? "", r.only ?? null]);
       if (JSON.stringify(got) !== JSON.stringify(g.o)) bad.push(JSON.stringify({ ask: [g.f, g.w, g.s], want: g.o, got }));
     }
     expect(bad.slice(0, 3)).toEqual([]);

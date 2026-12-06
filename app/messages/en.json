@@ -458,6 +458,7 @@
     "sample": "Sample film"
   },
   "PlanKind": {
+    "onlyIn": "Only in {months}",
     "step1": "What calls you?",
     "step1Hint": "Pick 1 or 2.",
     "step2": "Who's coming?",

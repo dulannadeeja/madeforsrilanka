@@ -21,7 +21,8 @@ export type MatchThing = { name: string; feelings: string[]; months?: readonly n
 /** One "why it fits" line: a thing to do on that day, or nights at a beach stop. */
 export type Why = { day: string; add: boolean } & ({ thing: string; name: string } | { coast: number; place: string });
 export type Role = "best" | "shorter" | "longer" | "also";
-export type MatchResult = { slug: string; role: Role; why: Why[]; note: string | null };
+/** only: a short-season trip (great in 1–2 months) shown for a wider time; the card says "Only in …" (Dulan, 2026-12-06). */
+export type MatchResult = { slug: string; role: Role; why: Why[]; note: string | null; only: number[] | null };
 /** feel: 1 or 2 tiles, the first counts more. who: a home group key (friends, couples, families, slow, solo). */
 /** when: a "When?" chip, or a list of months (the planner's arrival month). */
 export type When = Season | readonly number[];
@@ -61,12 +62,15 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
       if (when) { const m = monthsOf(when); sf = m.some((x) => ft.great.includes(x)) ? 1 : m.some((x) => ft.ok.includes(x)) ? 0.7 : 0; }
       else if (ft.great.length <= 2) sf = 0.6;
     }
+    // Short-season trips (Dulan, 2026-12-06): great in only 1–2 months; x0.6 when the guest's time has other months too.
+    const only = ft && ft.great.length <= 2 && (!when || monthsOf(when).some((x) => !ft.great.includes(x))) ? [...ft.great] : null;
+    const sh = only && when ? 0.6 : 1;
     const lf = T.nights < 5 ? 0.8 : T.nights > 16 ? 0.85 : 1;
     // Closed things (Dulan, 2026-12-06): -15% for each included thing that runs in none of the guest's months.
     const mo = when ? monthsOf(when) : null;
     const closed = mo ? [...inc].filter((id) => { const x = things[id]?.months; return !!x && !x.some((m) => mo.includes(m)); }) : [];
     const cf = 0.85 ** closed.length;
-    return { T, D, sf, fit, lf, closed, score: (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * lf * cf * (T.isPick ? 1.05 : 1) };
+    return { T, D, sf, fit, lf, closed, only, score: (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? 1.05 : 1) };
   }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score || a.T.nights - b.T.nights || (a.T.slug < b.T.slug ? -1 : 1));
 }
 
@@ -101,6 +105,6 @@ export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, 
       const y = L.find((x) => !seen.has(x.key));
       if (y && why.length < 2) { seen.add(y.key); const { key: _k, ...w } = y; void _k; why.push(w); }
     }
-    return { slug: r.T.slug, role, why, note: when && r.sf < 1 ? r.T.season?.okNote ?? null : null };
+    return { slug: r.T.slug, role, why, note: when && r.sf < 1 ? r.T.season?.okNote ?? null : null, only: r.only };
   });
 }
