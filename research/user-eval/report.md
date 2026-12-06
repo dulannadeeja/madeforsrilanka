@@ -42,3 +42,15 @@
 - The runner listed each trip's base days, not the days after nights were added or taken off. Judges called this a "display bug"; it is a limit of the runner, not checked in the real trip page.
 - Spot check of 4 deal-breakers: 3 were right; 1 was wrong (T49 "east coast in January": the trip's beach is Mirissa).
 - Hotel prices and some others are samples, so price findings are about the shape (solo pays far more), not exact numbers.
+
+## After fix 1–2 (2026-12-06): "How do you like to travel?"
+
+The same 80 guests were run again. 36 of them would tick something on the new question (from their must-haves and deal-breakers). Engine check only, not judged again.
+
+| Check | Before | After |
+| --- | --- | --- |
+| Guests who want no climbs, but the plan has the hard Sigiriya climb | 6 of 20 | 0 of 20 |
+| The same guests, with a Hard thing in Kotiya's 5 picks | 7 of 20 | 0 of 20 |
+| Guests with a hotel-change limit whose trip keeps to it | 9 of 20 | 13 of 20 |
+
+Still over the limit: H07 (2), H11 (4), T03 (4), T04 (8), and 3 more by one change. Our trips have many one-night stops; the engine cannot fix that alone.
