@@ -176,6 +176,13 @@
       "when": 1796529323632,
       "tag": "0024_wildlife_couples",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796531139183,
+      "tag": "0025_family_island_sigiriya",
+      "breakpoints": true
     }
   ]
 }
