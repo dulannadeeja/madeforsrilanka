@@ -2894,7 +2894,7 @@ function kFits(){const k=S.k,n=kNights();if(!n)return [];const F=k.feel||k.sel||
  return kRank(F,KWHO[k.who]||k.who||"",typeof k.mon==="number"?[k.mon]:"").filter(r=>n>=r.T.n-tMaxShort(r.T)&&n<=r.T.n+14)
   .map(r=>({...r,s:r.score/r.lf*Math.max(.5,1-.05*Math.abs(n-r.T.n))})).sort((a,b)=>b.s-a.s||Math.abs(a.T.n-n)-Math.abs(b.T.n-n)||(a.T.slug<b.T.slug?-1:1))}
 function kFixed(){const k=S.k,n=kNights(),m=k.mon,sum=typeof m==="number"&&m>=4&&m<=8,want=[];
- if(k.ayur&&n>=21)want.push("winter-sun");else if(k.ayur&&!sum&&n>=8&&n<=16)want.push("culture-calm");
+ if(k.ayur&&n>=21)want.push("winter-sun");else if(k.ayur&&!sum&&n>=10&&n<=16)want.push("ayurveda-retreat");else if(k.ayur&&!sum&&n>=8&&n<=9)want.push("culture-calm");
  if(k.hm===1)want.push(sum?"summer-honeymoon":n<=6?"beach-romance":"honeymoon");
  return want.map(tBy).find(t=>t&&Math.abs(t.n-n)<=5)}
 function kTrip(){const k=S.k,n=kNights();if(!n)return tBy("the-classic");
