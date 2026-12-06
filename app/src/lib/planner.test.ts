@@ -5,12 +5,12 @@ import xsea from "@/db/seed/xsea.json";
 import { maxShorter, type Day } from "@/lib/trips/days";
 import { settings, experiences } from "@/lib/pricing/test-context";
 import type { MatchThing, MatchTrip } from "./match";
-import { alsoTrips, chooseTrip, swapsFor, childAges, nightsDelta, planPrice, steps, thingsFor, type Answers, type PlannerThing, type PlannerTrip } from "./planner";
+import { alsoTrips, chooseTrip, paceOf, swapsFor, childAges, nightsDelta, planPrice, steps, thingsFor, type Answers, type PlannerThing, type PlannerTrip } from "./planner";
 
 // Golden answers from the mockup's own planner (kTrip, kND, kDoAll, kPrice), made by loading it in a browser.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const D = data as any;
-type G = { k: Answers & { hol?: number }; trip: string; also?: string[]; nd: number; total: number; per: number; do: string[]; ages?: number[]; L?: string[]; inc?: string[]; good?: string[]; steps?: string[] };
+type G = { k: Answers & { hol?: number }; trip: string; also?: string[]; pace?: { stops: number; ones: number; nights: number }; nd: number; total: number; per: number; do: string[]; ages?: number[]; L?: string[]; inc?: string[]; good?: string[]; steps?: string[] };
 const trips: Record<string, PlannerTrip> = {};
 for (const t of D.TRIPS) {
   const raw: unknown[][] = t.slug === "the-classic" ? D.STOPS.map((s: { d: string; n: string; t: string; e: string }, i: number) => [s.d, s.n, s.t, s.e, D.CINC[i], D.CADDS[i]])
@@ -41,6 +41,8 @@ describe("Kotiya planner matches the mockup", () => {
     for (const g of G) {
       const a: Answers = { ...g.k, level: "Boutique", do: g.do };
       const t = chooseTrip(a, trips, M), nd = nightsDelta(a, t), p = planPrice(a, t, settings, experiences), also = alsoTrips(a, trips, M).map((x) => x.slug);
+      const mt = M.trips.find((x: MatchTrip) => x.slug === t.slug)!, pace = paceOf(mt.days, mt.nights, t.nights + nd);
+      if (g.pace && JSON.stringify(pace) !== JSON.stringify(g.pace)) bad.push(JSON.stringify({ k: g.k, trip: t.slug, want: g.pace, got: pace }));
       if (t.slug !== g.trip || nd !== g.nd || p.total !== g.total || p.perPerson !== g.per || JSON.stringify(also) !== JSON.stringify(g.also ?? [])) bad.push(JSON.stringify({ k: g.k, want: [g.trip, g.nd, g.total, g.per, g.also], got: [t.slug, nd, p.total, p.perPerson, also] }));
     }
     expect(bad.slice(0, 5)).toEqual([]);
@@ -74,5 +76,12 @@ describe("Kotiya planner matches the mockup", () => {
     const all = { yala: th("yala", [0, 1]), udawalawe: th("udawalawe", null), minneriya: th("minneriya", [6]), kaudulla: th("kaudulla", [6]) };
     expect(swapsFor(["yala", "minneriya"], all, 9).map((x) => x.id)).toEqual(["udawalawe"]); // Kaudulla is closed too: no swap
     expect(swapsFor(["tooth"], all, 9)).toEqual([]);
+  });
+  it("counts the stops and one-night stops at the guest's nights (Dulan, 2026-12-06)", () => {
+    const d = [{ dayLabel: "Day 1", placeText: "Airport to Kandy" }, { dayLabel: "Day 2–3", placeText: "Ella" }, { dayLabel: "Day 4–5", placeText: "Mirissa" }, { dayLabel: "Day 6", placeText: "Mirissa to the airport" }]
+      .map((x) => ({ ...x, included: [], addOns: [] }));
+    expect(paceOf(d, 5, 5)).toEqual({ stops: 3, ones: 1, nights: 5 });
+    expect(paceOf(d, 5, 4)).toEqual({ stops: 3, ones: 2, nights: 4 }); // a beach night goes first
+    expect(paceOf(d, 5, 8)).toEqual({ stops: 3, ones: 1, nights: 8 }); // extra nights at the last beach stop
   });
 });

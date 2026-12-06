@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { MONTH_IDS, useMonths } from "@/i18n/months";
 import { experiencePrice, get } from "@/lib/pricing";
-import { alsoTrips, chooseTrip, swapsFor, childAges, FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
+import { alsoTrips, chooseTrip, paceOf, swapsFor, tooFast, childAges, FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
   toFeel, type Answers, type Feel, type Step } from "@/lib/planner";
 import { useKotiya } from "@/lib/useKotiya";
 import type { PlannerData } from "@/lib/data/planner";
@@ -161,7 +161,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     {nx && <div className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 rounded-t-[22px] bg-[#14140F] px-4 pb-[calc(14px+env(safe-area-inset-bottom,0px))] pt-3.5 text-white lg:hidden">{priceLine}</div>}
   </>);
 
-  const nn = t.nights + nd, hard = a.who === "slow" || a.mob === 1 ? t.hard : [];
+  const nn = t.nights + nd, mt = data.match.trips.find((x) => x.slug === T.slug), pace = mt ? paceOf(mt.days, mt.nights, nn) : null, hard = a.who === "slow" || a.mob === 1 ? t.hard : [];
   const offIds = [...new Set([...t.included, ...(a.do ?? [])])].filter((id) => data.things[id] && isOff(data.things[id], a.mon));
   const sug = things.good.filter((id) => !(a.do ?? []).includes(id)).slice(0, 2);
   const query = planQuery({ ...a, level: a.level ?? "Boutique" }, t);
@@ -174,6 +174,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
           {n0 && t.nights !== n0 && <p className="text-mute">{nn === n0 ? tp("setTo", { n: n0, how: nd > 0 ? tp("extraSea", { n: nd }) : tp("fewerRest", { n: -nd }) }) : tp("closest", { n: nn })}</p>}
           <p>{T.stops}</p>
           {also.length > 0 && <p className="text-mute">{tp("alsoGood")}{" "}{also.map((x, i) => <span key={x.slug}>{i > 0 && ", "}<button type="button" onClick={() => save({ ...a, tpick: x.slug, do: [] })} className="min-h-[44px] text-ink underline underline-offset-[3px]">{tp("tripNights", { trip: x.name, n: x.nights })}</button></span>)}</p>}
+          {pace && <p className="text-mute">{tp("moves", { n: pace.stops - 1, m: pace.nights })}{tooFast(pace) ? " " + tp("fewerMoves") : ""}</p>}
           {hard.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("oneHard", { list: hard.join(", ") })}</p>}
           <p className="text-mute">{tp("line", { feels: feelLabel(tp, a.feel ?? []), level: a.level ? tl(a.level) : "", people: tp("opt.people", { n: heads }) })}{ch ? tp("kidsIn", { n: ch }) : ""}{typeof a.mon === "number" ? tp("arriving", { month: months.long(a.mon) }) : ""}{a.hm === 1 ? tp("hmCake") : ""}</p>
           <p className="text-[34px] font-medium tabular-nums">{formatMoney(priced.total)} <small className="text-base font-normal text-mute">{tp("totalEach", { price: formatMoney(priced.perPerson) })}</small></p>

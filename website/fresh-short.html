@@ -2896,9 +2896,16 @@ const KFT={wild:["wild"],beach:["beach"],hist:["hist"],tea:["calm"],adv:["adv"],
    each night added or taken off costs 5% of the score; the home page's length factor does not count here.
    Honeymoon and ayurveda keep their fixed trips (special stays the match can't see) when the nights are within 5. */
 const KWHO={couple:"couples",family:"families"};
-function kFits(){const k=S.k,n=kNights();if(!n)return [];const F=k.feel||k.sel||[];
+/* pace (Dulan, 2026-12-06): nights at each stop when the trip is set to n nights; shorter takes beach nights first, then the longest stay; longer adds to the last beach stop */
+function kPace(T,n){const R=T.slug==="the-classic"?STOPS.map(x=>[x.d,x.n]):(T.alt?(T.alt.main||T.alt.w||T.alt.s).d:T._d0||TDAYS[T.slug]||[]),B=["mirissa","trinco","galle","arugam","hikkaduwa"],order=[],m={};let last="airport";
+ for(const x of R){if(/to the airport/i.test(x[1]))continue;const t=x[1].split(" to ").pop(),h=TPLACE.find(y=>t.includes(y[0])),p=h?h[1]:last;last=p;if(!(p in m)){order.push(p);m[p]=0}m[p]+=dLen(x[0])}
+ for(let k=T.n-n;k>0;k--){let b=null;for(const p of order)if(m[p]>=2&&(!b||(B.includes(p)?100:0)+m[p]>(B.includes(b)?100:0)+m[b]))b=p;if(!b)break;m[b]--}
+ if(n>T.n){const b=[...order].reverse().find(p=>B.includes(p))||"beach";if(!(b in m)){order.push(b);m[b]=0}m[b]+=n-T.n}
+ const st=order.map(p=>m[p]);return {stops:st.length,ones:st.filter(x=>x===1).length,nights:st.reduce((a,x)=>a+x,0)}}
+const kSlowPace=()=>S.k.who==="slow"||(S.k.who==="family"&&!!S.k.ages&&S.k.ages!=="teen");
+function kFits(){const k=S.k,n=kNights();if(!n)return [];const slow=kSlowPace();const F=k.feel||k.sel||[];
  return kRank(F,KWHO[k.who]||k.who||"",typeof k.mon==="number"?[k.mon]:"").filter(r=>n>=r.T.n-tMaxShort(r.T)&&n<=r.T.n+14)
-  .map(r=>({...r,s:r.score/r.lf*Math.max(.5,1-.05*Math.abs(n-r.T.n))})).sort((a,b)=>b.s-a.s||Math.abs(a.T.n-n)-Math.abs(b.T.n-n)||(a.T.slug<b.T.slug?-1:1))}
+  .map(r=>{const pc=kPace(r.T,n);return {...r,s:r.score/r.lf*Math.max(.5,1-.05*Math.abs(n-r.T.n))*(slow&&pc.ones*2>pc.stops?.85:1)}}).sort((a,b)=>b.s-a.s||Math.abs(a.T.n-n)-Math.abs(b.T.n-n)||(a.T.slug<b.T.slug?-1:1))}
 function kFixed(){const k=S.k,n=kNights(),m=k.mon,sum=typeof m==="number"&&m>=4&&m<=8,want=[];
  if(k.ayur&&n>=21)want.push("winter-sun");else if(k.ayur&&!sum&&n>=10&&n<=16)want.push("ayurveda-retreat");else if(k.ayur&&!sum&&n>=8&&n<=9)want.push("culture-calm");
  if(k.hm===1)want.push(sum?"summer-honeymoon":n<=6?"beach-romance":"honeymoon");
@@ -2963,6 +2970,7 @@ function kSum(){const k=S.k,n=kNights(),[ad,ch]=kPeople(),p=kPrice();
 function kResultB(){const k=S.k,n0=kNights(),T=kTrip(),n=T.n,[ad,ch]=kPeople(),pp=ad+ch,p=kPrice();
  const route=T.slug==="the-classic"?STOPS.map(x=>x.n).join(" · "):T.stops.join(" · "),hard=k.who==="slow"||k.mob===1?kHard(T):[];
  return `<div class="kres2"><p class="kr-t">${T.name} · ${n+kND(T)} nights</p>${n!==n0?(()=>{const nd=kND(T);return n+nd===n0?`<p class="kr-why">Set to your ${n0} nights: ${nd>0?`${nd} extra nights by the sea`:`${-nd} fewer rest nights`}.</p>`:`<p class="kr-why">The closest we can make it is ${n+nd} nights. Change it on the trip page.</p>`})():""}<p class="kr-r">${route}</p>${(()=>{const A=kAlso();return A.length?`<p class="kr-alt">Also good for you: ${A.map(t=>`<button class="linkb" data-ktp="${t.slug}">${t.name} · ${t.n} nights</button>`).join(", ")}</p>`:""})()}${hard.length?`<p class="kr-w">${I.no}One hard day: ${hard.join(", ")}. Tell us and we swap it for an easy morning.</p>`:""}
+  ${(()=>{const pc=kPace(T,n+kND(T)),c=pc.stops-1;return `<p class="kr-why">${c?`${c} hotel change${c>1?"s":""} in ${pc.nights} nights.`:`One hotel for all ${pc.nights} nights.`}${pc.ones*2>pc.stops?" Most stops are one night. For fewer moves, ask us to skip a stop, or choose a trip with longer stays.":""}</p>`})()}
   <p class="kr-m">${kLabel("feel",k.feel)} · ${k.level} hotels · ${ppl(pp)}${ch?` (${ch} ${ch>1?"children":"child"})`:""}${k.mon!==undefined&&k.mon!=="none"?" · arriving in "+KMON[k.mon]:""}${k.hm?" · honeymoon cake and flowers":""}</p>
   <p class="kr-p num">${usd(p.total)}<small>total · about ${usd(p.per)} each · sample price</small></p>
   <p class="kr-i">${I.tick}Car, driver-guide and every km · hotels · tickets and site guides${(k.do||[]).length?" · things you picked":""}</p>

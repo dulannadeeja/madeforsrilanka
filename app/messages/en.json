@@ -1224,6 +1224,8 @@
     "includesPicked": "Car, driver-guide and every km · hotels · tickets and site guides · things you picked",
     "notRunning": "Not running in {month}: {list}. Your driver-guide plans something else that day.",
     "swapNote": "Open nearby instead: {list}.",
+    "moves": "{n, plural, =0 {One hotel for all {m} nights.} one {# hotel change in {m} nights.} other {# hotel changes in {m} nights.}}",
+    "fewerMoves": "Most stops are one night. For fewer moves, ask us to skip a stop, or choose a trip with longer stays.",
     "youPicked": "Things you picked",
     "wouldAdd": "I'd add these",
     "ideas": "The ones with + are my ideas for you.",

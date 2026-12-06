@@ -3,6 +3,7 @@
  * A few taps → one ready trip, set to the guest's nights, with things to add and the exact price.
  */
 import { rankTrips, type MatchThing, type MatchTrip } from "@/lib/match";
+import { dayLength, isDeparture, PLACE_WORDS } from "@/lib/trips/days";
 import { priceTrip, type HotelLevel, type PriceSettings, type ExperiencePrice, type TicketPrice, type VehicleCost } from "@/lib/pricing";
 
 export type Who = "friends" | "couple" | "family" | "slow" | "solo";
@@ -67,17 +68,46 @@ export function childAges(a: Answers) {
 export type MatchData = { trips: MatchTrip[]; things: Record<string, MatchThing> };
 const MATCH_WHO: Record<Who, string> = { couple: "couples", family: "families", friends: "friends", slow: "slow", solo: "solo" };
 
+const BEACH_STOPS = ["mirissa", "trinco", "galle", "arugam", "hikkaduwa"];
+/**
+ * Nights at each stop when the trip is set to n nights (Dulan, 2026-12-06; the mockup's kPace). A shorter trip takes nights
+ * off the beach first, then the longest stay; a longer one adds them to the last beach stop (or a new beach stop).
+ */
+export function paceOf(days: MatchTrip["days"], tripNights: number, n: number) {
+  const at = (t: string) => { const p = t.split(" to "); return PLACE_WORDS.find((x) => p[p.length - 1].includes(x[0]))?.[1] ?? null; };
+  const order: string[] = [], m: Record<string, number> = {};
+  let last = "airport";
+  for (const d of days) {
+    if (isDeparture(d)) continue;
+    const p = at(d.placeText) ?? last; last = p;
+    if (!(p in m)) { order.push(p); m[p] = 0; }
+    m[p] += dayLength(d.dayLabel);
+  }
+  for (let k = tripNights - n; k > 0; k--) {
+    let best: string | null = null;
+    for (const p of order) if (m[p] >= 2 && (!best || (BEACH_STOPS.includes(p) ? 100 : 0) + m[p] > (BEACH_STOPS.includes(best) ? 100 : 0) + m[best])) best = p;
+    if (!best) break;
+    m[best]--;
+  }
+  if (n > tripNights) { const b = [...order].reverse().find((p) => BEACH_STOPS.includes(p)) ?? "beach"; if (!(b in m)) { order.push(b); m[b] = 0; } m[b] += n - tripNights; }
+  const stays = order.map((p) => m[p]);
+  return { stops: stays.length, ones: stays.filter((x) => x === 1).length, nights: stays.reduce((a, x) => a + x, 0) };
+}
+/** Pace (Dulan, 2026-12-06): for families with a child under 12 and slow travellers, -15% when more than half the stops are one night. */
+export const wantsSlowPace = (a: Answers) => a.who === "slow" || (a.who === "family" && !!a.ages && a.ages !== "teen");
+export const tooFast = (p: ReturnType<typeof paceOf>) => p.ones * 2 > p.stops;
+
 /**
  * The trips the match ranks for these answers (Dulan, 2026-12-06; the mockup's kFits): the same score as home "Plan your kind of trip"
  * for the guest's month, group and tiles, without its length factor. Only trips that can be set to the guest's nights count
  * (shorter by up to maxShort, or up to 14 beach nights longer); each night added or taken off costs 5% of the score (at most half).
  */
 export function fitsFor(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData) {
-  const n = nights(a);
+  const n = nights(a), slow = wantsSlowPace(a);
   if (!n) return [];
   return rankTrips({ feel: a.feel ?? [], who: a.who ? MATCH_WHO[a.who] : null, when: typeof a.mon === "number" ? [a.mon] : null }, m.trips, m.things)
     .filter((r) => trips[r.T.slug] && n >= r.T.nights - trips[r.T.slug].maxShort && n <= r.T.nights + 14)
-    .map((r) => ({ slug: r.T.slug, nights: r.T.nights, fit: r.fit, s: (r.score / r.lf) * Math.max(0.5, 1 - 0.05 * Math.abs(n - r.T.nights)) }))
+    .map((r) => ({ slug: r.T.slug, nights: r.T.nights, fit: r.fit, s: (r.score / r.lf) * Math.max(0.5, 1 - 0.05 * Math.abs(n - r.T.nights)) * (slow && tooFast(paceOf(r.T.days, r.T.nights, n)) ? 0.85 : 1) }))
     .sort((x, y) => y.s - x.s || Math.abs(x.nights - n) - Math.abs(y.nights - n) || (x.slug < y.slug ? -1 : 1));
 }
 
