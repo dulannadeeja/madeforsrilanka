@@ -26,6 +26,8 @@ export const getPlannerData = cache(async () => {
     const D: Day[] = days.filter((d) => d.tripSlug === tr.slug && d.variant === variant).map((d) => ({ dayLabel: d.dayLabel, placeText: d.placeText, title: d.title, effort: d.effort, included: d.included, addOns: d.addOns }));
     trips[tr.slug] = { slug: tr.slug, name: tr.name, nights: tr.nights, maxShort: maxShorter(D), stops: tr.startStops.join(" · "),
       included: D.flatMap((d) => d.included), adds: D.flatMap((d) => d.addOns).filter((id) => !hidden.has(id)), hard: D.filter((d) => d.effort === "Hard").map((d) => d.title),
+      hardInc: [...new Set(D.filter((d) => d.effort === "Hard").flatMap((d) => d.included))].map((id) => exps.find((x) => x.id === id)).filter((x) => !!x)
+        .map((x) => ({ id: x.id, name: x.name, adultUsd: x.ticketAdultUsd ?? 0, childUsd: x.ticketChildUsd ?? 0, groupUsd: x.ticketGroupUsd ?? 0 })),
       treatment: tr.treatmentLabel ? { label: tr.treatmentLabel, perPersonUsd: tr.treatmentPerPersonUsd ?? 0 } : null,
       image: tr.image, plainLine: tr.plainLine, from: catalog.trips.find((x) => x.slug === tr.slug)?.from.Simple ?? 0 };
     if (costModelOn(catalog.settings)) { // the cost model's km and tickets for this trip, extras and beach nights (decisions.md 2026-12-04)

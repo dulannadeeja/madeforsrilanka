@@ -4,7 +4,7 @@ import { FEEL_TAGS, type Feel, type Who } from "./planner";
 export type PickThing = { id: string; feelings: string[]; months: number[] | null; kids: boolean; effort: string | null; image: string | null; region: string | null; popularity: number; peakMonths?: number[] | null };
 /** Long boat trips on open sea (3–6 h, often choppy): family guides say older children only, so families see them after other matches (Dulan, 2026-12-05). */
 export const FAMILY_LATER = ["whales", "trinco-whales"];
-export type PickAsk = { feel?: Feel[]; who?: Who; mon?: number };
+export type PickAsk = { feel?: Feel[]; who?: Who; mon?: number; noClimb?: boolean };
 
 /**
  * Kotiya's 5 picks (Dulan, 2026-12-05): match first, then the most popular.
@@ -23,7 +23,7 @@ export type PickAsk = { feel?: Feel[]; who?: Who; mon?: number };
 export function pickThings(ask: PickAsk, things: PickThing[], n = 5): PickThing[] {
   const feel = (ask.feel ?? []).slice(0, 2);
   const ok = (x: PickThing) => (ask.mon == null || !x.months || x.months.includes(ask.mon))
-    && (ask.who !== "family" || (x.kids && x.effort !== "Hard")) && (ask.who !== "slow" || x.effort === "Easy");
+    && (ask.who !== "family" || (x.kids && x.effort !== "Hard")) && (ask.who !== "slow" || x.effort === "Easy") && (!ask.noClimb || x.effort !== "Hard");
   const monsoon = (x: PickThing) => ask.mon != null && x.feelings.includes("beach") && !x.peakMonths?.includes(ask.mon)
     && ((["south", "west"].includes(x.region ?? "") && ask.mon >= 4 && ask.mon <= 8) || (x.region === "east" && (ask.mon >= 10 || ask.mon <= 2)));
   const has = (x: PickThing, f: Feel) => FEEL_TAGS[f].some((g) => x.feelings.includes(g));

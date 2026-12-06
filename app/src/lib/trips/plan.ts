@@ -10,7 +10,11 @@ export type Plan = {
   nd: number; // nights changed: > 0 beach nights at the end, < 0 shorter
   mob: boolean; fly: boolean; ayx: boolean; lang: "English" | "German"; up: boolean; adds: string[]; variant: string;
   drop: string[]; // included activities the guest removed (Dulan, 2026-12-04)
+  nc?: boolean; // "No hard climbs" (Dulan, 2026-12-06): each Hard day becomes a rest day, its ticket off the price
 };
+
+/** The day that replaces a Hard day for "No hard climbs" guests (Dulan, 2026-12-06). */
+export const REST_DAY = "A slow day by the pool, with a view of Sigiriya Rock";
 export type Row = Day & { from: string; to: string; stop: number; i: number };
 export const LEVELS: HotelLevel[] = ["Simple", "Boutique", "Luxury"];
 
@@ -29,6 +33,7 @@ export function planFromQuery(t: TripDetail, search: string): Plan {
   const nd = num("nd"); if (Number.isInteger(nd) && nd >= -14 && nd <= 14) p.nd = nd;
   if (q.get("hm") === "1") p.style = "Honeymoon"; else if (p.kids.length) p.style = "Family"; else if (p.adults === 1) p.style = "Solo";
   if (q.get("mob") === "1") p.mob = true;
+  if (q.get("nc") === "1") p.nc = true;
   if (q.get("ayx") === "1" && !t.treatment) p.ayx = true;
   const adds = (q.get("adds") ?? "").split(",").filter((id) => t.prices[id]); if (adds.length) p.adds = adds;
   const rooms = num("rooms"); if (Number.isInteger(rooms) && rooms >= 1 && rooms <= 12) p.rooms = rooms;
@@ -54,6 +59,7 @@ export function planToQuery(p: Plan) {
   if (p.style !== "Couple") q.set("style", p.style);
   if (p.style === "Honeymoon") q.set("hm", "1");
   if (p.mob) q.set("mob", "1");
+  if (p.nc) q.set("nc", "1");
   if (p.fly) q.set("fly", "1");
   if (p.ayx) q.set("ayx", "1");
   if (p.own) q.set("own", "1");
@@ -71,7 +77,7 @@ export function toTripPlan(t: TripDetail, p: Plan, stay: Record<string, number>,
   const r = roomCount(base);
   return { ...base, beachNights: Math.max(0, p.nd), shorterBy: Math.max(0, -p.nd), upgrade4x4: p.up, honeymoon: p.style === "Honeymoon",
     ayurvedaAddon: p.ayx, treatment: t.treatment, ownHotels: p.own, addOnIds: p.adds,
-    removed: p.drop.map((id) => t.tickets?.[id]).filter((k) => k !== undefined), hotelAdjustmentUsd: p.own ? 0 : hotelAdjustment(stay, p.hs, p.level, r, t.settings),
+    removed: p.drop.map((id) => t.tickets?.[id] ?? t.lockedTickets?.[id]).filter((k) => k !== undefined), hotelAdjustmentUsd: p.own ? 0 : hotelAdjustment(stay, p.hs, p.level, r, t.settings),
     // Cost model (decisions.md 2026-12-04): this plan's km and kept tickets
     ...(costModelOn(t.settings) && days ? { cost: tripCost(days, { data: t.costData, adds: p.adds, drop: p.drop, beachNights: Math.max(0, p.nd), east, stay, perStop: p.own ? {} : p.hs }) } : {}) };
 }
@@ -80,7 +86,9 @@ export function derive(t: TripDetail, p: Plan) {
   const route = t.routes.find((r) => r.variant === p.variant) ?? t.routes[0] ?? { variant: "main", label: null, placeIds: [], days: [] };
   const maxShort = maxShorter(route.days);
   const sh = p.nd < 0 ? shorten(route.days, -p.nd) : { days: route.days, changes: [], done: 0 };
-  const days = sh.days, dep = days.length > 0 && isDeparture(days[days.length - 1]);
+  // "No hard climbs": a Hard day becomes a rest day; its included things leave the day and their tickets come off the price.
+  const hardIds = p.nc ? [...new Set(sh.days.filter((d) => d.effort === "Hard").flatMap((d) => d.included))] : [];
+  const days = p.nc ? sh.days.map((d) => (d.effort === "Hard" ? { ...d, title: REST_DAY, effort: "Easy" as const, included: [] } : d)) : sh.days, dep = days.length > 0 && isDeparture(days[days.length - 1]);
   // A removed activity counts only while this route (after any shortening) still includes it.
   const inc = new Set(days.flatMap((d) => d.included));
   if (p.drop.some((id) => !inc.has(id))) p = { ...p, drop: p.drop.filter((id) => inc.has(id)) };
@@ -89,12 +97,13 @@ export function derive(t: TripDetail, p: Plan) {
   const east = t.seasonType === "S" || p.variant === "s";
   const beach = Math.max(0, p.nd);
   const stay = stayNights(days, { beachNights: beach, east, flyOn: p.fly });
-  const tp = toTripPlan(t, p, stay, days, east);
+  const pp = hardIds.length ? { ...p, drop: [...p.drop, ...hardIds] } : p; // for the price only
+  const tp = toTripPlan(t, pp, stay, days, east);
   const price = priceTrip(tp, t.nights, t.settings, t.prices);
   const h = headCount(tp), r = roomCount(tp);
   const nights = t.nights + p.nd;
   /** Per-person price for a whole-trip hotel level (hotels changed one by one are left out). */
-  const levelPrice = (level: HotelLevel) => priceTrip(toTripPlan(t, { ...p, level, hs: {} }, stay, days, east), t.nights, t.settings, t.prices).perPerson;
+  const levelPrice = (level: HotelLevel) => priceTrip(toTripPlan(t, { ...pp, level, hs: {} }, stay, days, east), t.nights, t.settings, t.prices).perPerson;
   const beachExtra = priceTrip(toTripPlan(t, { ...p, nd: 2 }, stayNights(route.days, { beachNights: 2, east, flyOn: p.fly }), route.days, east), t.nights, t.settings, t.prices).total
     - priceTrip(toTripPlan(t, { ...p, nd: 0 }, stayNights(route.days, { east, flyOn: p.fly }), route.days, east), t.nights, t.settings, t.prices).total;
   const addPrice = (id: string) => (t.prices[id] ? experiencePrice(t.prices[id], h) : 0);

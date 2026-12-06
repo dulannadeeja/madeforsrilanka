@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
-import { planFromQuery } from "./plan";
+import { derive, planFromQuery, REST_DAY } from "./plan";
 import { bookedDays, tripMoment } from "./in-trip";
 import { sayEn } from "@/i18n/say";
 
@@ -39,6 +39,14 @@ describe("the guest's trip, day by day", () => {
     expect(bookedDays(t, planFromQuery(t, "adults=2&drop=tooth"), say).some((x) => x.things.includes(name))).toBe(false);
     expect(t.tickets.sigiriya).toBeUndefined(); // locked: the stop exists only for it
     expect(planFromQuery(t, "adults=2&drop=sigiriya").drop).toEqual([]);
+  });
+  it("No hard climbs: the Sigiriya climb day is a rest day, and its ticket is off the price (Dulan, 2026-12-06)", async () => {
+    const t = await trip("the-classic"), base = derive(t, planFromQuery(t, "adults=2")), nc = derive(t, planFromQuery(t, "adults=2&nc=1"));
+    expect(base.rows.some((r) => r.effort === "Hard" && r.included.includes("sigiriya"))).toBe(true);
+    expect(nc.rows.some((r) => r.effort === "Hard" || r.included.includes("sigiriya"))).toBe(false);
+    expect(nc.rows.some((r) => r.title === REST_DAY && r.effort === "Easy")).toBe(true);
+    expect(nc.price.total).toBeLessThan(base.price.total);
+    expect(bookedDays(t, planFromQuery(t, "adults=2&nc=1"), say).some((x) => x.things.includes(t.experiences.sigiriya.name))).toBe(false);
   });
 });
 

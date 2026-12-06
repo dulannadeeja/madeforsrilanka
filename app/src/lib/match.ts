@@ -5,14 +5,14 @@
  * Checked against the mockup: match.test-data.json. Months are 0–11.
  */
 import { FEEL_TAGS, type Feel } from "@/lib/planner";
-import { beachDays } from "@/lib/trips/days";
+import { beachDays, dayLength, isDeparture, PLACE_WORDS } from "@/lib/trips/days";
 
 /** The "When?" chips (Dulan, 2026-12-05). The planner opens on the first month. The words are PlanKind.when.<key> in messages. */
 export const SEASONS = { "dec-mar": [11, 0, 1, 2], "apr-may": [3, 4], "jun-sep": [5, 6, 7, 8], "oct-nov": [9, 10] } as const;
 export type Season = keyof typeof SEASONS;
 export const isSeason = (k: string | null | undefined): k is Season => !!k && k in SEASONS;
 
-export type MatchDay = { dayLabel: string; placeText: string; included: string[]; addOns: string[] };
+export type MatchDay = { dayLabel: string; placeText: string; included: string[]; addOns: string[]; effort?: string };
 export type MatchTrip = { slug: string; nights: number; whoFor: string[]; isPick: boolean;
   /** The trip's season type: great and OK months, and the note for an OK month. null = good all year. */
   season: { great: number[]; ok: number[]; okNote: string | null } | null; days: MatchDay[] };
@@ -26,7 +26,9 @@ export type MatchResult = { slug: string; role: Role; why: Why[]; note: string |
 /** feel: 1 or 2 tiles, the first counts more. who: a home group key (friends, couples, families, slow, solo). */
 /** when: a "When?" chip, or a list of months (the planner's arrival month). */
 export type When = Season | readonly number[];
-export type Ask = { feel: Feel[]; who?: string | null; when?: When | null };
+/** calm (Dulan, 2026-12-06): fewer = -40% for mostly one-night stops at `nights` (default the trip's), noClimb = -40% for a Hard day. */
+export type Calm = { fewer: boolean; noClimb: boolean; nights?: number };
+export type Ask = { feel: Feel[]; who?: string | null; when?: When | null; calm?: Calm | null };
 const monthsOf = (w: When): readonly number[] => (typeof w === "string" ? SEASONS[w] : w);
 
 const WEIGHT = [1, 0.6];
@@ -41,7 +43,7 @@ const inSeason = (place: string, when: When | null | undefined) => {
 const FB = 0.6;
 /** Every trip with its score, best first (score 0 left out: a bad month, or not for families). The mockup's kRank. */
 export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, MatchThing>) {
-  const { feel, who, when } = ask;
+  const { feel, who, when, calm } = ask;
   const has = (id: string, f: Feel) => !!things[id] && things[id].feelings.some((t) => FEEL_TAGS[f].includes(t));
   return trips.map((T) => {
     const D = T.days.map((d) => ({ ...d, coast: beachDays([d]), place: d.placeText.split(" to ").pop() ?? d.placeText }));
@@ -71,14 +73,16 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
     const mo = when ? monthsOf(when) : null;
     const closed = mo ? [...inc].filter((id) => { const x = things[id]?.months; return !!x && !x.some((m) => mo.includes(m)); }) : [];
     const cf = 0.85 ** closed.length;
-    return { T, D, sf, fit, lf, closed, only, score: (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? 1.05 : 1) };
+    const cm = (calm?.fewer && tooFast(paceOf(T.days, T.nights, calm.nights ?? T.nights)) ? 0.6 : 1) * (calm?.noClimb && T.days.some((d) => d.effort === "Hard") ? 0.6 : 1);
+    return { T, D, sf, fit, lf, closed, only, score: cm * (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? 1.05 : 1) };
   }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score || a.T.nights - b.T.nights || (a.T.slug < b.T.slug ? -1 : 1));
 }
 
 export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, MatchThing>): MatchResult[] {
   const { feel, when } = ask;
   const has = (id: string, f: Feel) => !!things[id] && things[id].feelings.some((t) => FEEL_TAGS[f].includes(t));
-  const scored = rankTrips(ask, trips, things);
+  // Home "Slow and easy": fewer moves and no hard climbs (Dulan, 2026-12-06).
+  const scored = rankTrips({ ...ask, calm: ask.who === "slow" ? { fewer: true, noClimb: true } : ask.calm }, trips, things);
   if (!scored.length) return [];
   type R = (typeof scored)[number];
   const b = scored[0], ok = (r: R) => !feel.length || r.fit >= b.fit / 2;
@@ -109,3 +113,31 @@ export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, 
     return { slug: r.T.slug, role, why, note: when && r.sf < 1 ? r.T.season?.okNote ?? null : null, only: r.only };
   });
 }
+
+const BEACH_STOPS = ["mirissa", "trinco", "galle", "arugam", "hikkaduwa"];
+/**
+ * Nights at each stop when the trip is set to n nights (Dulan, 2026-12-06; the mockup's kPace). A shorter trip takes nights
+ * off the beach first, then the longest stay; a longer one adds them to the last beach stop (or a new beach stop).
+ */
+export function paceOf(days: MatchDay[], tripNights: number, n: number) {
+  const at = (t: string) => { const p = t.split(" to "); return PLACE_WORDS.find((x) => p[p.length - 1].includes(x[0]))?.[1] ?? null; };
+  const order: string[] = [], m: Record<string, number> = {};
+  let last = "airport";
+  for (const d of days) {
+    if (isDeparture(d)) continue;
+    const p = at(d.placeText) ?? last; last = p;
+    if (!(p in m)) { order.push(p); m[p] = 0; }
+    m[p] += dayLength(d.dayLabel);
+  }
+  for (let k = tripNights - n; k > 0; k--) {
+    let best: string | null = null;
+    for (const p of order) if (m[p] >= 2 && (!best || (BEACH_STOPS.includes(p) ? 100 : 0) + m[p] > (BEACH_STOPS.includes(best) ? 100 : 0) + m[best])) best = p;
+    if (!best) break;
+    m[best]--;
+  }
+  if (n > tripNights) { const b = [...order].reverse().find((p) => BEACH_STOPS.includes(p)) ?? "beach"; if (!(b in m)) { order.push(b); m[b] = 0; } m[b] += n - tripNights; }
+  const stays = order.map((p) => m[p]);
+  return { stops: stays.length, ones: stays.filter((x) => x === 1).length, nights: stays.reduce((a, x) => a + x, 0) };
+}
+/** More than half the stops are one night. */
+export const tooFast = (p: ReturnType<typeof paceOf>) => p.ones * 2 > p.stops;

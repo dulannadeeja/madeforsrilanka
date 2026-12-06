@@ -26,6 +26,7 @@ export type TripDetail = {
   gentle: { slug: string; name: string } | null; // the trip with no climbs and short drives
   settings: PriceSettings; prices: Record<string, ExperiencePrice>;
   tickets: Record<string, TicketPrice>; // included activities a guest can remove, with their ticket cost
+  lockedTickets?: Record<string, TicketPrice>; // included activities that cannot be removed (the Sigiriya climb); "No hard climbs" takes them off
   costData: CostData; // what the cost model reads (decisions.md 2026-12-04)
 };
 
@@ -77,7 +78,7 @@ export const getTripDetail = cache(async (slug: string): Promise<TripDetail | { 
     slug, name: trip.name, plainName: trip.plainName, plainLine: trip.plainLine, nights: trip.nights, image: trip.image, lead: trip.lead, bestFor: trip.bestFor,
     pickThisIf: trip.pickThisIf, bestMonthsText: trip.bestMonthsText, seasonType: trip.seasonType, isMostLoved: !!loved?.tripSlugs.includes(slug),
     treatment: trip.treatmentLabel ? { label: trip.treatmentLabel, perPersonUsd: trip.treatmentPerPersonUsd ?? 0 } : null,
-    routes: R, places: P, coords, legs: L, hotels: H, experiences: X, similar, gentle: gentle ? { slug: gentle.slug, name: gentle.name } : null, settings: catalog.settings, prices: catalog.experiences, tickets: catalog.tickets, costData: catalog.costData,
+    routes: R, places: P, coords, legs: L, hotels: H, experiences: X, similar, gentle: gentle ? { slug: gentle.slug, name: gentle.name } : null, settings: catalog.settings, prices: catalog.experiences, tickets: catalog.tickets, lockedTickets: catalog.lockedTickets, costData: catalog.costData,
   };
 });
 

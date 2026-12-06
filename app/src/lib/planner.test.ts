@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import golden from "./planner.test-data.json";
 import data from "@/db/seed/mockup-data.json";
 import xsea from "@/db/seed/xsea.json";
+import TKT from "@/db/seed/ticket-prices.json";
 import { maxShorter, type Day } from "@/lib/trips/days";
 import { settings, experiences } from "@/lib/pricing/test-context";
 import type { MatchThing, MatchTrip } from "./match";
@@ -17,17 +18,19 @@ for (const t of D.TRIPS) {
     : t.alt ? Object.values<{ d: unknown[][] }>(t.alt)[0].d : D.TDAYS[t.slug] ?? [];
   const days: Day[] = raw.map((d) => ({ dayLabel: d[0] as string, placeText: d[1] as string, title: d[2] as string, effort: d[3] as Day["effort"], included: (d[4] as string[]) ?? [], addOns: (d[5] as string[]) ?? [] }));
   trips[t.slug] = { slug: t.slug, name: t.name, nights: t.n, maxShort: maxShorter(days), stops: "", included: days.flatMap((d) => d.included), adds: days.flatMap((d) => d.addOns),
-    hard: days.filter((d) => d.effort === "Hard").map((d) => d.title), treatment: t.tx ? { label: t.tx[0], perPersonUsd: t.tx[1] } : null };
+    hard: days.filter((d) => d.effort === "Hard").map((d) => d.title),
+    hardInc: [...new Set(days.filter((d) => d.effort === "Hard").flatMap((d) => d.included))].map((id) => { const k = (TKT as unknown as Record<string, number[]>)[id] ?? [0, 0, 0]; return { id, name: id, adultUsd: k[0], childUsd: k[1], groupUsd: k[2] }; }),
+    treatment: t.tx ? { label: t.tx[0], perPersonUsd: t.tx[1] } : null };
 }
 const months = xsea.months as Record<string, number[]>;
 // The match's data, built like match.test.ts (listed trips, their first route; the mockup's 18 things).
 const M = {
   trips: D.TRIPS.filter((t: { hide?: number; to?: string }) => !t.hide && !t.to).map((t: { slug: string; n: number; pick?: number; alt?: Record<string, { d: unknown[][] }> }): MatchTrip => {
-    const raw: unknown[][] = t.slug === "the-classic" ? D.STOPS.map((s: { d: string; n: string }, i: number) => [s.d, s.n, "", "", D.CINC[i], D.CADDS[i]])
+    const raw: unknown[][] = t.slug === "the-classic" ? D.STOPS.map((s: { d: string; n: string; e: string }, i: number) => [s.d, s.n, "", s.e, D.CINC[i], D.CADDS[i]])
       : t.alt ? (t.alt.main ?? t.alt.w ?? t.alt.s).d : D.TDAYS[t.slug] ?? [];
     const ft = D.FT[D.TFT[t.slug]];
     return { slug: t.slug, nights: t.n, whoFor: D.TG[t.slug] ?? [], isPick: !!t.pick, season: ft ? { great: ft[0], ok: ft[1], okNote: ft[2]?.ok ?? null } : null,
-      days: raw.map((d) => ({ dayLabel: d[0] as string, placeText: d[1] as string, included: (d[4] as string[]) ?? [], addOns: (d[5] as string[]) ?? [] })) };
+      days: raw.map((d) => ({ dayLabel: d[0] as string, placeText: d[1] as string, included: (d[4] as string[]) ?? [], addOns: (d[5] as string[]) ?? [], effort: d[3] as string })) };
   }),
   things: Object.fromEntries(D.EXP.map((x: { id: string; n: string; f: string[] }) => [x.id, { name: x.n, feelings: x.f ?? [], months: (xsea.months as Record<string, number[]>)[x.id] ?? null }])) as Record<string, MatchThing>,
 };

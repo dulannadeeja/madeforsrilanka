@@ -17,7 +17,7 @@ export const getMatchData = cache(async () => {
     const s = x.seasonType ? catalog.seasonTypes[x.seasonType] : null;
     trips.push({ slug: x.slug, nights: x.nights, whoFor: x.whoFor, isPick: x.isPick,
       season: s ? { great: s.greatMonths, ok: s.okMonths, okNote: s.okNote } : null,
-      days: mine.filter((d) => d.variant === v).map((d) => ({ dayLabel: d.dayLabel, placeText: d.placeText, included: d.included, addOns: d.addOns })) });
+      days: mine.filter((d) => d.variant === v).map((d) => ({ dayLabel: d.dayLabel, placeText: d.placeText, included: d.included, addOns: d.addOns, effort: d.effort })) });
     info[x.slug] = { name: x.name, nights: x.nights, totalFor2: x.totalFor2.Simple };
   }
   const things: Record<string, MatchThing> = Object.fromEntries(exps.map((x) => [x.id, { name: x.name, feelings: x.feelings, months: x.months }]));

@@ -43,10 +43,10 @@ export const getCatalog = cache(async () => {
   }
   // Ticket cost of included activities that cost something and are not locked (Dulan, 2026-12-04): these get a "Remove" button on the trip page.
   // Locked: the stop exists only for them (parks, rocks), so removing them would leave a night with no reason.
-  const tickets: Record<string, TicketPrice> = {};
+  const tickets: Record<string, TicketPrice> = {}, lockedTickets: Record<string, TicketPrice> = {};
   for (const x of exps) {
     const k = { id: x.id, name: x.name, adultUsd: x.ticketAdultUsd ?? 0, childUsd: x.ticketChildUsd ?? 0, groupUsd: x.ticketGroupUsd ?? 0 };
-    if (k.adultUsd + k.childUsd + k.groupUsd > 0 && !x.ticketLocked) tickets[x.id] = k;
+    if (k.adultUsd + k.childUsd + k.groupUsd > 0) (x.ticketLocked ? lockedTickets : tickets)[x.id] = k; // locked: only "No hard climbs" takes it off
   }
   const costOn = costModelOn(settings);
   // With the cost model on, "from" prices use the first route's km and tickets (decisions.md 2026-12-04).
@@ -69,5 +69,5 @@ export const getCatalog = cache(async () => {
   const redirects = Object.fromEntries(trips.filter((x) => x.redirectTo).map((x) => [x.slug, x.redirectTo!]));
   const seasonTypes: Record<string, SeasonType> = Object.fromEntries(seasons.map((s) => [s.code, s]));
   const monthNotes: Record<number, string> = Object.fromEntries(notes.map((n) => [n.month, n.note]));
-  return { trips: listed, groups, seasonTypes, monthNotes, settings, experiences, tickets, costData, costs, redirects };
+  return { trips: listed, groups, seasonTypes, monthNotes, settings, experiences, tickets, lockedTickets, costData, costs, redirects };
 });

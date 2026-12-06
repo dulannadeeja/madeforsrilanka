@@ -1111,6 +1111,7 @@
       "size": "How many of you?",
       "ssize": "How many of you?",
       "mob": "Any trouble with walking or stairs?",
+      "pace": "How do you like to travel?",
       "len": "How many nights in Sri Lanka?",
       "hol": "How long is your whole holiday, with flights?",
       "feel": "What calls you?",
@@ -1121,6 +1122,7 @@
     "say": {
       "who": "Ayubowan! I'm Kotiya. A few quick taps and I'll build your trip, with every price. No place names needed.",
       "mob": "One quick one, so I plan the right pace.",
+      "pace": "One quick one, so I plan the right pace. Tick any, or none.",
       "mon": {
         "easy": "Easy walking it is.",
         "honeymoon": "Congratulations!",
@@ -1161,6 +1163,8 @@
       "fivePlus": "5 or more",
       "mob0": "No, we walk fine",
       "mob1": "Yes, keep walking easy",
+      "pace": { "fewer": "Fewer hotel changes", "noclimb": "No hard climbs", "easy": "Easy walking only" },
+      "paceNone": "None of these",
       "nights": "{n} nights",
       "weeks": "{n} weeks",
       "help": "Help me choose",
@@ -1226,6 +1230,7 @@
     "swapNote": "Open nearby instead: {list}.",
     "moves": "{n, plural, =0 {One hotel for all {m} nights.} one {# hotel change in {m} nights.} other {# hotel changes in {m} nights.}}",
     "fewerMoves": "Most stops are one night. For fewer moves, ask us to skip a stop, or choose a trip with longer stays.",
+    "noClimb": "No hard climbs: the Sigiriya climb is taken out, and that day is a slow day by the pool, with a view of Sigiriya Rock. Its ticket is off the price.",
     "youPicked": "Things you picked",
     "wouldAdd": "I'd add these",
     "ideas": "The ones with + are my ideas for you.",

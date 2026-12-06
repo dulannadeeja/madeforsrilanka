@@ -9,7 +9,7 @@ for(const w of [390,768,1280]){console.log('=== '+w);const p=await b.newPage({vi
  await tap('[data-kans="who"][data-v="couple"]');
  ok(await ev(()=>/A couple/.test(document.getElementById('ksum').textContent)),'summary shows who');
  await tap('[data-kans="hm"][data-v="1"]');ok(await ev(()=>/Congratulations/.test(document.querySelector('.kspk-b').textContent)),'Kotiya reacts');
- await tap('[data-kans="mob"][data-v="0"]');await tap('[data-kans="mon"][data-v="2"]');await tap('[data-kans="len"][data-v="help"]');await tap('[data-kans="hol"][data-v="2"]');
+ await tap('[data-kpdone]');await tap('[data-kans="mon"][data-v="2"]');await tap('[data-kans="len"][data-v="help"]');await tap('[data-kans="hol"][data-v="2"]');
  const ps=await ev(()=>document.querySelector('.ks-p').textContent);ok(/USD 2,695/.test(ps)&&/Boutique hotels for now/.test(ps),'price shows after nights: '+ps);
  await tap('[data-kfeel="beach"]');await tap('[data-kfdone]');await tap('[data-kdodone]');await tap('[data-kans="level"][data-v="Boutique"]');
  const r=await ev(()=>[document.querySelector('.kr-t').textContent,document.querySelector('.kr-p').textContent,document.querySelector('.ks-p b').textContent]);
@@ -29,7 +29,7 @@ for(const w of [390,768,1280]){console.log('=== '+w);const p=await b.newPage({vi
  await tap('[data-kans="who"][data-v="family"]');await tap('[data-kans="kids"][data-v="2,2"]');await tap('[data-kans="ages"][data-v="5-12"]');
  ok(await ev(()=>/2 adults, 2 children/.test(document.getElementById('ksum').textContent)),'family in summary');
  if(w!==768){await p.screenshot({path:'rpframes/pl-'+w+'a.png'})}
- await tap('[data-kans="mob"][data-v="0"]');await tap('[data-kans="mon"][data-v="7"]');await tap('[data-kans="len"][data-v="10"]');await tap('[data-kfeel="wild"]');
+ await tap('[data-kpdone]');await tap('[data-kans="mon"][data-v="7"]');await tap('[data-kans="len"][data-v="10"]');await tap('[data-kfeel="wild"]');
  if(w!==768){await p.screenshot({path:'rpframes/pl-'+w+'b.png'})}
  await tap('[data-kfdone]');await tap('[data-kdodone]');await tap('[data-kans="level"][data-v="Simple"]');await p.waitForTimeout(200);
  if(w!==768){await p.screenshot({path:'rpframes/pl-'+w+'c.png'})}

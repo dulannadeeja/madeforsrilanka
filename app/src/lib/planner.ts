@@ -2,8 +2,8 @@
  * Kotiya, the trip planner (website/kotiya-plan.md; the mockup's kSteps, kTrip, kND, kDoAll, kPrice; Dulan 2026-11-28 to 2026-12-01).
  * A few taps → one ready trip, set to the guest's nights, with things to add and the exact price.
  */
-import { rankTrips, type MatchThing, type MatchTrip } from "@/lib/match";
-import { dayLength, isDeparture, PLACE_WORDS } from "@/lib/trips/days";
+import { paceOf, rankTrips, tooFast, type MatchThing, type MatchTrip } from "@/lib/match";
+export { paceOf, tooFast };
 import { priceTrip, type HotelLevel, type PriceSettings, type ExperiencePrice, type TicketPrice, type VehicleCost } from "@/lib/pricing";
 
 export type Who = "friends" | "couple" | "family" | "slow" | "solo";
@@ -13,9 +13,14 @@ export type Answers = {
   mon?: number | "none"; len?: number | "help"; hol?: number; feel?: Feel[]; ayur?: boolean; do?: string[]; level?: HotelLevel;
   /** A trip the guest tapped under "Also good for you"; any changed answer forgets it. */
   tpick?: string;
+  /** "How do you like to travel?" (Dulan, 2026-12-06): tick any. Replaces the walking question; "easy" also sets mob 1. */
+  pace?: Pace[];
 };
-export type Step = "who" | "hm" | "kids" | "ages" | "size" | "ssize" | "mob" | "mon" | "len" | "hol" | "feel" | "do" | "level";
-export type PlannerTrip = { slug: string; name: string; nights: number; maxShort: number; stops: string; included: string[]; adds: string[]; hard: string[]; treatment: { label: string; perPersonUsd: number } | null;
+export type Pace = "fewer" | "noclimb" | "easy";
+export type Step = "who" | "hm" | "kids" | "ages" | "size" | "ssize" | "mob" | "pace" | "mon" | "len" | "hol" | "feel" | "do" | "level";
+export type PlannerTrip = { slug: string; name: string; nights: number; maxShort: number; stops: string; included: string[]; adds: string[]; hard: string[];
+  /** Tickets of the things included on Hard days (the Sigiriya climb): taken out for "no hard climbs" (Dulan, 2026-12-06). */
+  hardInc: TicketPrice[]; treatment: { label: string; perPersonUsd: number } | null;
   /** Only with the cost model on (decisions.md 2026-12-04): km and kept tickets of the trip, and the km each extra and the beach nights add. */
   cost?: { km: number; tickets: TicketPrice[]; beachKm: number; addKm: Record<string, number> } };
 export type PlannerThing = { id: string; name: string; place?: string | null; kids: boolean; effort: string | null; feelings: string[]; months: number[] | null; offNote: string | null; image: string | null; timeText: string | null };
@@ -42,7 +47,7 @@ export function steps(a: Answers): Step[] {
   if (a.who === "family") st.push("kids", "ages");
   if (a.who === "friends") st.push("size");
   if (a.who === "slow") st.push("ssize");
-  st.push("mob", "mon", "len");
+  st.push("pace", "mon", "len");
   if (a.len === "help") st.push("hol");
   st.push("feel", "do", "level");
   return st;
@@ -68,34 +73,12 @@ export function childAges(a: Answers) {
 export type MatchData = { trips: MatchTrip[]; things: Record<string, MatchThing> };
 const MATCH_WHO: Record<Who, string> = { couple: "couples", family: "families", friends: "friends", slow: "slow", solo: "solo" };
 
-const BEACH_STOPS = ["mirissa", "trinco", "galle", "arugam", "hikkaduwa"];
-/**
- * Nights at each stop when the trip is set to n nights (Dulan, 2026-12-06; the mockup's kPace). A shorter trip takes nights
- * off the beach first, then the longest stay; a longer one adds them to the last beach stop (or a new beach stop).
- */
-export function paceOf(days: MatchTrip["days"], tripNights: number, n: number) {
-  const at = (t: string) => { const p = t.split(" to "); return PLACE_WORDS.find((x) => p[p.length - 1].includes(x[0]))?.[1] ?? null; };
-  const order: string[] = [], m: Record<string, number> = {};
-  let last = "airport";
-  for (const d of days) {
-    if (isDeparture(d)) continue;
-    const p = at(d.placeText) ?? last; last = p;
-    if (!(p in m)) { order.push(p); m[p] = 0; }
-    m[p] += dayLength(d.dayLabel);
-  }
-  for (let k = tripNights - n; k > 0; k--) {
-    let best: string | null = null;
-    for (const p of order) if (m[p] >= 2 && (!best || (BEACH_STOPS.includes(p) ? 100 : 0) + m[p] > (BEACH_STOPS.includes(best) ? 100 : 0) + m[best])) best = p;
-    if (!best) break;
-    m[best]--;
-  }
-  if (n > tripNights) { const b = [...order].reverse().find((p) => BEACH_STOPS.includes(p)) ?? "beach"; if (!(b in m)) { order.push(b); m[b] = 0; } m[b] += n - tripNights; }
-  const stays = order.map((p) => m[p]);
-  return { stops: stays.length, ones: stays.filter((x) => x === 1).length, nights: stays.reduce((a, x) => a + x, 0) };
-}
 /** Pace (Dulan, 2026-12-06): for families with a child under 12 and slow travellers, -15% when more than half the stops are one night. */
 export const wantsSlowPace = (a: Answers) => a.who === "slow" || (a.who === "family" && !!a.ages && a.ages !== "teen");
-export const tooFast = (p: ReturnType<typeof paceOf>) => p.ones * 2 > p.stops;
+/** Fewer hotel changes: ticked, or slow travellers and families with a child under 12 (Dulan, 2026-12-06). */
+export const fewerMoves = (a: Answers) => wantsSlowPace(a) || !!a.pace?.includes("fewer");
+/** No hard climbs: ticked, "Easy walking only", or the old walking answer (Dulan, 2026-12-06). */
+export const noClimb = (a: Answers) => a.mob === 1 || !!a.pace?.some((x) => x === "noclimb" || x === "easy");
 
 /**
  * The trips the match ranks for these answers (Dulan, 2026-12-06; the mockup's kFits): the same score as home "Plan your kind of trip"
@@ -103,11 +86,11 @@ export const tooFast = (p: ReturnType<typeof paceOf>) => p.ones * 2 > p.stops;
  * (shorter by up to maxShort, or up to 14 beach nights longer); each night added or taken off costs 5% of the score (at most half).
  */
 export function fitsFor(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData) {
-  const n = nights(a), slow = wantsSlowPace(a);
+  const n = nights(a);
   if (!n) return [];
-  return rankTrips({ feel: a.feel ?? [], who: a.who ? MATCH_WHO[a.who] : null, when: typeof a.mon === "number" ? [a.mon] : null }, m.trips, m.things)
+  return rankTrips({ feel: a.feel ?? [], who: a.who ? MATCH_WHO[a.who] : null, when: typeof a.mon === "number" ? [a.mon] : null, calm: { fewer: fewerMoves(a), noClimb: noClimb(a), nights: n } }, m.trips, m.things)
     .filter((r) => trips[r.T.slug] && n >= r.T.nights - trips[r.T.slug].maxShort && n <= r.T.nights + 14)
-    .map((r) => ({ slug: r.T.slug, nights: r.T.nights, fit: r.fit, s: (r.score / r.lf) * Math.max(0.5, 1 - 0.05 * Math.abs(n - r.T.nights)) * (slow && tooFast(paceOf(r.T.days, r.T.nights, n)) ? 0.85 : 1) }))
+    .map((r) => ({ slug: r.T.slug, nights: r.T.nights, fit: r.fit, s: (r.score / r.lf) * Math.max(0.5, 1 - 0.05 * Math.abs(n - r.T.nights)) }))
     .sort((x, y) => y.s - x.s || Math.abs(x.nights - n) - Math.abs(y.nights - n) || (x.slug < y.slug ? -1 : 1));
 }
 
@@ -160,18 +143,18 @@ export const isOff = (x: PlannerThing, mon: Answers["mon"]) => typeof mon === "n
 export function thingsFor(a: Answers, t: PlannerTrip, things: Record<string, PlannerThing>) {
   const ch = people(a)[1], tags = (a.feel ?? []).flatMap((f) => FEEL_TAGS[f] ?? []);
   const score = (x: PlannerThing) => x.feelings.filter((f) => tags.includes(f)).length;
-  const easyOnly = a.who === "slow" || a.mob === 1;
-  const list = [...new Set(t.adds)].map((id) => things[id]).filter((x): x is PlannerThing => !!x && (!ch || x.kids) && !isOff(x, a.mon) && !(easyOnly && x.effort !== "Easy"));
+  const easyOnly = a.who === "slow" || a.mob === 1, nc = noClimb(a);
+  const list = [...new Set(t.adds)].map((id) => things[id]).filter((x): x is PlannerThing => !!x && (!ch || x.kids) && !isOff(x, a.mon) && !(easyOnly && x.effort !== "Easy") && !(nc && x.effort === "Hard"));
   const sorted = list.map((x, i) => ({ x, i, s: score(x) })).sort((p, q) => q.s - p.s || p.i - q.i).map((r) => r.x);
   return { list: sorted, included: [...new Set(t.included)].map((id) => things[id]).filter(Boolean), good: sorted.filter((x) => score(x) > 0).slice(0, 2).map((x) => x.id) };
 }
 
 /** The price of the chosen trip with every answer applied (the price engine's priceTrip). */
 export function planPrice(a: Answers, t: PlannerTrip, s: PriceSettings, prices: Record<string, ExperiencePrice>, vehicles: Record<string, VehicleCost> = {}) {
-  const [ad] = people(a), nd = nightsDelta(a, t), c = t.cost;
-  const cost = c && { km: c.km + (nd > 0 ? c.beachKm : 0) + (a.do ?? []).reduce((x, id) => x + (c.addKm[id] ?? 0), 0), tickets: c.tickets, vehicles };
+  const [ad] = people(a), nd = nightsDelta(a, t), c = t.cost, drop = noClimb(a) ? t.hardInc : [];
+  const cost = c && { km: c.km + (nd > 0 ? c.beachKm : 0) + (a.do ?? []).reduce((x, id) => x + (c.addKm[id] ?? 0), 0), tickets: c.tickets.filter((k) => !drop.some((x) => x.id === k.id)), vehicles };
   return priceTrip({ ...(cost ? { cost } : {}), adults: ad, childAges: childAges(a), level: a.level ?? "Boutique", beachNights: Math.max(0, nd), shorterBy: Math.max(0, -nd),
-    honeymoon: a.hm === 1, ayurvedaAddon: !!a.ayur && !t.treatment, treatment: t.treatment, addOnIds: a.do ?? [] }, t.nights, s, prices);
+    honeymoon: a.hm === 1, ayurvedaAddon: !!a.ayur && !t.treatment, treatment: t.treatment, addOnIds: a.do ?? [], removed: drop }, t.nights, s, prices);
 }
 
 /** The answers as a trip-page link (/trips/<trip>?…), so "See my full trip" opens the trip set up for the guest. */
@@ -181,6 +164,7 @@ export function planQuery(a: Answers, t: PlannerTrip) {
   if (nd) q.set("nd", String(nd));
   if (a.hm === 1) q.set("hm", "1");
   if (a.mob === 1) q.set("mob", "1");
+  if (noClimb(a) && t.hardInc.length) q.set("nc", "1");
   if (a.ayur && !t.treatment) q.set("ayx", "1");
   if (a.do?.length) q.set("adds", a.do.join(","));
   return q;
