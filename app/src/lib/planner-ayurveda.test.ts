@@ -12,4 +12,12 @@ describe("Ayurveda trips by nights", () => {
     for (const n of [21, 22, 28]) expect(pick(n).slug).toBe("winter-sun");
     for (const n of [17, 20, 21, 22]) { const t = pick(n); expect(t.nights + nightsDelta(ask(n), t)).toBe(n); }
   }, 120_000);
+  it("10 nights: the Retreat at its shortest (13), and a tap on Culture & Calm gives the 10 nights asked", async () => {
+    const D = await getPlannerData(), r = chooseTrip(ask(10), D.trips, D.match, D.things);
+    expect(r.slug).toBe("ayurveda-retreat");
+    expect(r.nights + nightsDelta(ask(10), r)).toBe(r.nights - r.maxShort);
+    const c = chooseTrip({ ...ask(10), tpick: "culture-calm" }, D.trips, D.match, D.things);
+    expect(c.slug).toBe("culture-calm");
+    expect(c.nights + nightsDelta(ask(10), c)).toBe(10);
+  }, 120_000);
 });

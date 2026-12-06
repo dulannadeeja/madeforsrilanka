@@ -1345,7 +1345,9 @@
       "poolAsk": "Need a pool? Tell us, and we check each hotel.",
       "stepfree": "Step-free room: tell us, and we ask each hotel. The car carries a folding wheelchair or walker.",
       "links": "Travelling alone or with children? <safety>Read our safety rules</safety>. More answers in the <faq>FAQ</faq>."
-    }
+    },
+    "cureMin": "This trip needs at least {n} nights ({cure}).",
+    "cureOther": "For {n} nights, see <trip></trip> ({cure})."
   },
   "Things": {
     "metaTitle": "Things to do in Sri Lanka: day trips with hotel pickup · MadeForSriLanka",

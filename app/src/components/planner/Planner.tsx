@@ -230,6 +230,9 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
         <div className="grid gap-2 p-5">
           <p className="text-[26px] font-medium tracking-tight">{tp("tripNights", { trip: T.name, n: nn })}</p>
           {n0 && t.nights !== n0 && <p className="text-mute">{nn === n0 ? tp("setTo", { n: n0, how: nd > 0 ? tp("extraSea", { n: nd }) : tp("fewerRest", { n: -nd }) }) : tp("closest", { n: nn })}</p>}
+          {n0 && t.treatment && nd < 0 && nn !== n0 && (() => { // why a cure trip can't be shorter, and a shorter cure trip (Dulan, 2026-12-06)
+            const o = Object.values(data.trips).find((x) => x.treatment && x.slug !== t.slug && x.nights - x.maxShort <= n0 && n0 <= x.nights + 14);
+            return <p className="text-mute">{tp("cureMin", { n: nn, cure: t.treatment.label })}{o && <> {tp.rich("cureOther", { n: n0, cure: o.treatment!.label, trip: () => <button type="button" onClick={() => save({ ...a, tpick: o.slug, do: chipAdds({ ...a, tpick: o.slug }, o, data.things) })} className="min-h-[44px] text-ink underline underline-offset-2">{o.name}</button> })}</>}</p>; })()}
           <p>{T.stops}</p>
           {also.length > 0 && <p className="text-mute">{tp("alsoGood")}{" "}{also.map((x, i) => <span key={x.slug}>{i > 0 && ", "}<button type="button" onClick={() => save({ ...a, tpick: x.slug, do: chipAdds({ ...a, tpick: x.slug }, data.trips[x.slug], data.things) })} className="min-h-[44px] text-ink underline underline-offset-[3px]">{tp("tripNights", { trip: x.name, n: x.nights })}</button></span>)}</p>}
           {(() => { // "Anything special?" (Dulan, 2026-12-06)
