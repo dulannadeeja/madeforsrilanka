@@ -1,0 +1,44 @@
+# AI guest evaluation: results (2026-12-06)
+
+80 AI guests (50 typical, 30 hard) answered the app's real questions. The app's engines gave each one a planner trip, 3 home cards and 5 Kotiya picks. The real app, opened on a phone screen, showed the same trip for all 80 (0 page errors). 4 independent judges checked each guest's secret must-haves and deal-breakers. Data: `data/`.
+
+## Result: the pass bar is not met
+
+| Group | Pass bar | Pass | Strict pass (every must-have met) | A home card fits | Would ask for a quote (yes / maybe / no) |
+| --- | --- | --- | --- | --- | --- |
+| Typical (50) | 80% | **19 (38%)** | 12 (24%) | 42 (84%) | 19 / 25 / 6 |
+| Hard (30) | 60% | **9 (30%)** | 2 (7%) | 14 (47%) | 5 / 9 / 16 |
+| Deal-breakers | 0 | **26 guests** (about 24 real, see notes) | | | |
+
+- Must-haves: 210 met, 63 not met, 47 "not shown" (the site has no such information).
+- Kotiya's picks: typical guests want 3.8 of 5 on average, hard guests 3.1.
+- Judges agree: a second judge re-judged 8 guests and agreed on pass or fail for all 8 (strict pass differed once).
+
+## The problems, biggest first
+
+| # | Problem | Guests hit | Example |
+| --- | --- | --- | --- |
+| 1 | **Too many hotel changes.** Our main trips move almost every night: Two Weeks in Paradise and Heart of the Island have 7 hotel changes. Couples cannot say "fewer moves"; the pace rule only covers slow travellers and young families. | about 15 | T01, T02, T44, H22, H29 |
+| 2 | **The hard Sigiriya climb for guests who said no hard climbs.** It is in the trip, the best home card or the first pick. Only "trouble with walking" (mob) avoids it; fit guests who just don't want climbs, a pregnant guest and families with a 6–7 year old get it. | about 13 | T19, T21, T29, T42, T48, H04, H23 |
+| 3 | **Interests with no tile.** Surf, birding, trains, diving, cricket, the Ramayana, the north, meditation, repeat visitors. They get the first-timer loop. Where a fitting trip exists (Wings & Wild, Ride the Waves, Ramayana Trail) it is only in "Also good", or not shown. | about 13 | H06, H07, H28, T30, T32 |
+| 4 | **Nights options.** Only 5, 7, 10, 12, 14, 21, 28. Guests wanting 3, 6, 8, 9, 16, 17 or 35 get the nearest, often 2–3 nights off. | about 7 | T14, T19, T35, H01, H02 |
+| 5 | **Solo and budget prices.** Solo guests pay 2–3 times their stated budget per night, with no explanation of single prices. | 6 | T08, T22, T32, H15 |
+| 6 | **Beach season slips through "OK" months.** A May trip ends on the south-west coast (Galle), out of season then. | 2–3 | T50, T44 |
+| 7 | **The second interest gets lost.** Wildlife chosen, but no leopard in the trip; tea chosen, but no tea hills. | 3 | T09, T20 |
+| 8 | **Group sizes.** 3 adults + a toddler is priced as 4 adults + 1 child; 2 friends must pick "3". | 3 | H03, H07, H11 |
+| 9 | **Ayurveda at 21 nights.** The rule says Winter Sun, but Winter Sun is 28 nights (more than 5 away), so the guest gets a trip with no Ayurveda. A code bug. | 1 | H30 |
+| 10 | **Information the site never shows:** pools, step-free rooms, drive hours, vegan food, women-travel safety. | many "not shown" | T07, H04, H15, H16 |
+
+## What works
+
+- The real app always shows what the engines chose: 80 of 80, with no page errors.
+- Home cards: for 84% of typical guests at least one of the 3 cards fits.
+- Seasons: no closed park is shown as the plan without its "Not running" note; beach-in-season rules hold in almost every case.
+- Gentle trips (Culture & Calm, Winter Sun) suit the slow couples they reach.
+
+## Notes on the test
+
+- AI guests only (Dulan's choice). They show where the logic fails, not real feelings of trust.
+- The runner listed each trip's base days, not the days after nights were added or taken off. Judges called this a "display bug"; it is a limit of the runner, not checked in the real trip page.
+- Spot check of 4 deal-breakers: 3 were right; 1 was wrong (T49 "east coast in January": the trip's beach is Mirissa).
+- Hotel prices and some others are samples, so price findings are about the shape (solo pays far more), not exact numbers.
