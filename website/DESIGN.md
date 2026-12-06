@@ -380,3 +380,7 @@ On a trip day, an extra that does not run in every one of the trip's best months
 - **Add a night.** The night line of each trip day ("☾ 1 night in Ella") gets a small outline button under it: "+ Add a night in Ella · USD 120". Once added, the line reads "2 nights in Ella (1 added)" and the button becomes "Remove the added night". Up to 3 added nights per stop. The day labels after it move on by one ("Day 7" becomes "Day 8").
 - **A long day.** When the guest's changes make a day too long, a tint box sits under that day's list, always visible (also when the day is folded, as a line in the day's subtitle: "About 11 h · long day"). Box text: "**This day becomes about 11 h** (5 h 30 of it driving). A good day is up to 10 h." Then one-tap buttons, 44 px, outline: "Add a night in Ella · USD 120" first, then "Take out Ella Rock" for each extra the guest added that day. The guest can still book.
 - Planned days never show the box by themselves.
+
+## Request box on Book (Dulan, 2026-12-06)
+
+After "You" and before "How to pay": a text box, 4 lines tall, the same tint style as the other fields. Label "Anything else you'd like? (optional)", hint under it in 14 px mute: "A thing to do, a place or a hotel we don't show? We check and send you a price within 24 hours. Your price now does not change." My booking shows "Your request: …" with "We reply within 24 hours".

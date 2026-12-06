@@ -32,7 +32,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       <p className="mt-2 text-lead text-mute">{tm("notOpen")}</p>
       <div className="mt-6 rounded-[24px] bg-card p-5"><OpenBookingForm /></div>
     </div>);
-  const { b, g, pays, own } = got, plan = b.plan as { title?: Text; summary?: Text[] }, lines = b.priceLines as { label: Text; sub: Text; amount: number }[], r = await getRender();
+  const { b, g, pays, own, reqs } = got, plan = b.plan as { title?: Text; summary?: Text[] }, lines = b.priceLines as { label: Text; sub: Text; amount: number }[], r = await getRender();
   const due = pays.find((p) => p.status === "pending"), paid = pays.filter((p) => p.status === "paid").reduce((a, p) => a + p.amountUsd, 0);
   const db = await getDb(), places = await db.select().from(t.places).orderBy(asc(t.places.name));
   const name = (id: string) => places.find((p) => p.id === id)?.name ?? id;
@@ -54,6 +54,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         <dl className="mt-3">{lines.map((l, i) => <div key={i} className="flex justify-between gap-3 border-b border-line py-2"><dt>{r(l.label)}</dt><dd className="tabular-nums">{formatMoney(l.amount)}</dd></div>)}
           <div className="flex justify-between gap-3 py-2 font-semibold"><dt>{tm("total")}</dt><dd className="tabular-nums">{formatMoney(b.totalUsd)}</dd></div></dl>
         {b.driverGuideWish && <p className="text-small text-mute">{tg("wish", { wish: b.driverGuideWish })}</p>}
+        {reqs.map((q) => <p key={q.id} className="mt-2 whitespace-pre-line rounded-[14px] bg-tint p-3">{tg("yourRequest", { text: q.text })}</p>)}
         {b.kind === "trip" && b.arrivalDate && b.status !== "cancelled" && <Link href={`/my-booking/${b.ref}/trip?t=${encodeURIComponent(sp.t!)}`}
           className="mt-3 inline-flex min-h-[54px] items-center gap-2 rounded-full bg-ink px-6 text-[17px] font-medium text-white">{tm("dayByDay")} <Icon name="chev" size={16} /></Link>}
       </section>

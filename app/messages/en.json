@@ -1727,7 +1727,10 @@
       "bankLine": "We show our bank details on the next page",
       "country": "Country you live in",
       "rules": "Booking rules",
-      "agree": "I agree to the booking rules and the <terms>booking terms</terms>"
+      "agree": "I agree to the booking rules and the <terms>booking terms</terms>",
+      "request": "Anything else you'd like? (optional)",
+      "requestHint": "A thing to do, a place or a hotel we don't show? We check and send you a price within 24 hours. Your price now does not change.",
+      "yourRequest": "Your request: {text} · We reply within 24 hours."
     }
   },
   "Pay": {
@@ -2192,6 +2195,13 @@
     "callPhone": "Phone: {phone}",
     "callBest": "Best time: {time}",
     "callAnyTime": "any time, 7am–10pm Sri Lanka time",
-    "callRequest": "Request number {id}. Call within our hours, 7am–10pm Sri Lanka time."
+    "callRequest": "Request number {id}. Call within our hours, 7am–10pm Sri Lanka time.",
+    "yourRequest": "Your request: {text}",
+    "requestReply": "We check it and send you a price within 24 hours. Your booking price does not change until you agree.",
+    "requestSubject": "Request with booking {ref}: {name}",
+    "requestHi": "{name} asked for something we don't offer yet",
+    "requestBooking": "Booking {ref}: {title}",
+    "requestContacts": "WhatsApp {wa} · email {email}",
+    "requestTodo": "Check it, then send a price within 24 hours."
   }
 }

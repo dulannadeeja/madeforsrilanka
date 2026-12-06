@@ -312,6 +312,23 @@ export const bookingOwnHotels = pgTable("booking_own_hotels", {
   confirmed: boolean("confirmed").notNull().default(false),
 });
 
+/**
+ * "Anything else you'd like?": a guest asks for something we don't offer yet (Dulan, 2026-12-06).
+ * Its own list, so the crew dashboard (later) can show new ones: new → priced (our crew sent a price) → done.
+ * A request never changes a booking's price by itself.
+ */
+export const guestRequests = pgTable("guest_requests", {
+  id: serial("id").primaryKey(),
+  bookingId: integer("booking_id").references(() => bookings.id, { onDelete: "cascade" }), // null later for requests from other places
+  source: text("source").notNull().default("booking"),
+  text: text("text").notNull(),
+  status: text("status").notNull().default("new"),
+  priceUsd: integer("price_usd"), // what our crew offered, once priced
+  emailed: boolean("emailed").notNull().default(false), // our crew was told by email
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [check("guest_requests_status_check", sql`${t.status} in ('new', 'priced', 'done')`)]);
+
 export const payments = pgTable("payments", {
   id: serial("id").primaryKey(),
   bookingId: integer("booking_id").notNull().references(() => bookings.id),

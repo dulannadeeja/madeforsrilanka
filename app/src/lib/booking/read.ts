@@ -14,6 +14,7 @@ export async function bookingFor(ref: string, token: string | undefined) {
   const [g] = await db.select().from(t.guests).where(eq(t.guests.id, b.guestId));
   const pays = await db.select().from(t.payments).where(eq(t.payments.bookingId, b.id));
   const own = await db.select().from(t.bookingOwnHotels).where(eq(t.bookingOwnHotels.bookingId, b.id));
-  return { b, g, pays, own };
+  const reqs = await db.select().from(t.guestRequests).where(eq(t.guestRequests.bookingId, b.id));
+  return { b, g, pays, own, reqs };
 }
 
