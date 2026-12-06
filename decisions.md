@@ -930,3 +930,8 @@ Based on `trip-page-research.md`. All built on every trip page.
 - 2026-12-05 · Dulan: **things in towns where no trip stays**: keep them as day trips, and also allow a thing of 2 hours or less on a travel day whose drive starts, ends or passes through its town (at most 1 per travel day).
 - 2026-12-05 · Dulan: **draft 3 new trips, hidden until the owner checks them**: Wilpattu and the ancient north-west; east coast family summer (Pasikudah, Gal Oya); a family trip that is great in October–November. Jaffna: not now.
 - 2026-12-05 · Dulan: the travel-day rule placed 0 things (only arrival and departure drives pass Colombo, Bentota or Hikkaduwa), so **make new trips that use those routes**. Drafted: The Slow Coast Road (Colombo 3, Bentota 3, Hikkaduwa 2, Negombo 2), which puts all 15 west and south coast things on a trip. All 4 drafts (`research/gaps/draft-trips.json`) are Proposed; they go on the site only after the owner checks them.
+- 2026-12-06 · Dulan, fixes to the draft trips (`research/gaps/draft-trips.json`):
+  - The Oct–Nov family trip stays **"great"** in October–November, although weather sources disagree (Kandy and the hills often get afternoon showers).
+  - Its name is **Little Trackers** ("Oct–Nov · families, easy days"), not "Puddles & Elephants".
+  - The Slow Coast Road: **Colombo 2 nights, Bentota 4**, Hikkaduwa 2, Negombo 2. Cycling and the coast train stay day trips.
+  - Drive times: where sources disagree, **plan with the longer time**, and mark each new leg "check with our driver". Airport–Wilpattu 5 h 17, Ella–Udawalawe 3 h 29, Gal Oya–Ella 3 h 37.

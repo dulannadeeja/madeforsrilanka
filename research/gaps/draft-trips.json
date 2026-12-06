@@ -334,8 +334,8 @@
   },
   {
    "trip": {
-    "name": "Puddles & Elephants",
-    "slug": "puddles-and-elephants",
+    "name": "Little Trackers",
+    "slug": "little-trackers",
     "n": 10,
     "img": "yala-main",
     "stops": [
@@ -347,8 +347,8 @@
     ],
     "from": null,
     "best": "families who travel in October or November and want elephants with a plan for showers",
-    "lead": "Elephants at the lake and on the plains, a rock palace and a hill city, with indoor plans for showers and a finish in our village.",
-    "sub": "Oct–Nov · elephants, indoor plans for showers",
+    "lead": "Elephants, a rock palace and the tea hills, for families in October and November.",
+    "sub": "Oct–Nov · families, easy days",
     "hide": 1,
     "status": "Proposed"
    },
@@ -502,8 +502,8 @@
     "elpitiya"
    ],
    "tname": [
-    "Puddles & Elephants",
-    "Oct–Nov · elephants, indoor plans for showers"
+    "Little Trackers",
+    "Oct–Nov · families, easy days"
    ],
    "whoFor": [
     "families"
@@ -532,7 +532,8 @@
     "https://www.rome2rio.com/s/Elpitiya/Colombo-Airport",
     "https://www.kuoni.co.uk/inspiration/family-holidays-in-sri-lanka-where-to-go-and-what-to-do/"
    ],
-   "doubts": "WEATHER SOURCES DISAGREE. Rainfall (climatestotravel, mm Oct/Nov): Kandy 305/270, Anuradhapura 260/280, Nuwara Eliya 245/225, Galle 345/285, Colombo 395/365, Trincomalee 215/375, Hambantota 130/220. So only the south-east is dry; the cultural triangle and hills are wet-ish. KimKim says the cultural triangle is wettest Oct–Dec; Rough Guides says it is fairly dry in Nov; Holidify rates the east coast best in Nov. 'Great Oct–Nov' is therefore a Proposed claim based on: Kaudulla elephant gathering runs to Oct or early Nov (Jetwing page: Jul–Oct; Time Travel Turtle: Jul to early Nov), fewer crowds and lower prices (KimKim), Udawalawe open all year and called most reliable park in Oct (search snippet, an operator page, not opened), plus indoor rain plans. The owner may prefer ok instead of great. Yala is NOT in the route: closed Sep 1–Oct 31 in the 2019 notice, other years Sep to mid-Oct, reopening about 1 Nov; dates change each year; check Department of Wildlife Conservation. East coast avoided (Trincomalee 375 mm in Nov). Train Kandy to Ella is NOT used: things data says May and Oct are very rainy and its months are Dec–Apr. Little Adam's Peak is wettest Oct–Dec so not used. Whale watching (Mirissa, Nov–Apr) not used because the south-west rain is heavy in Oct; it could be an add-on for a late-Nov version. Ella to Udawalawe: rome2rio 111 km 1h53m, Wanderlog (snippet) 192 km 3h29m; we use rome2rio. Intrepid page also says some train lines were affected by Cyclone Ditwah; check road and rail status before selling. Sigiriya effort is Moderate in things data (about 1,200 steps)."
+   "doubts": "WEATHER SOURCES DISAGREE. Rainfall (climatestotravel, mm Oct/Nov): Kandy 305/270, Anuradhapura 260/280, Nuwara Eliya 245/225, Galle 345/285, Colombo 395/365, Trincomalee 215/375, Hambantota 130/220. So only the south-east is dry; the cultural triangle and hills are wet-ish. KimKim says the cultural triangle is wettest Oct–Dec; Rough Guides says it is fairly dry in Nov; Holidify rates the east coast best in Nov. 'Great Oct–Nov' is therefore a Proposed claim based on: Kaudulla elephant gathering runs to Oct or early Nov (Jetwing page: Jul–Oct; Time Travel Turtle: Jul to early Nov), fewer crowds and lower prices (KimKim), Udawalawe open all year and called most reliable park in Oct (search snippet, an operator page, not opened), plus indoor rain plans. The owner may prefer ok instead of great. Yala is NOT in the route: closed Sep 1–Oct 31 in the 2019 notice, other years Sep to mid-Oct, reopening about 1 Nov; dates change each year; check Department of Wildlife Conservation. East coast avoided (Trincomalee 375 mm in Nov). Train Kandy to Ella is NOT used: things data says May and Oct are very rainy and its months are Dec–Apr. Little Adam's Peak is wettest Oct–Dec so not used. Whale watching (Mirissa, Nov–Apr) not used because the south-west rain is heavy in Oct; it could be an add-on for a late-Nov version. Ella to Udawalawe: rome2rio 111 km 1h53m, Wanderlog (snippet) 192 km 3h29m; we use rome2rio. Intrepid page also says some train lines were affected by Cyclone Ditwah; check road and rail status before selling. Sigiriya effort is Moderate in things data (about 1,200 steps).",
+   "seasonDecision": "Great in Oct–Nov kept by Dulan, 2026-12-06, although weather sources disagree (see doubts)."
   },
   {
    "trip": {
@@ -574,33 +575,22 @@
      ],
      [
       "lotus-tower",
-      "colombo-national-museum",
-      "colombo-street-food-tour"
+      "colombo-street-food-tour",
+      "colombo-cooking-class"
      ]
     ],
     [
      "Day 3",
-     "Colombo",
-     "Cook a Sri Lankan meal, or ride out of the city",
-     "Easy",
-     [
-      "colombo-cooking-class"
-     ],
-     [
-      "cycling-colombo-countryside",
-      "coast-train-colombo-galle"
-     ]
-    ],
-    [
-     "Day 4",
      "Colombo to Bentota",
      "Down the coast to the lagoon",
      "Easy",
      [],
-     []
+     [
+      "colombo-national-museum"
+     ]
     ],
     [
-     "Day 5",
+     "Day 4",
      "Bentota",
      "A boat on the river among the mangroves",
      "Easy",
@@ -613,9 +603,9 @@
      ]
     ],
     [
-     "Day 6",
+     "Day 5–6",
      "Bentota",
-     "A rest day by the lagoon and the sea",
+     "Rest days by the lagoon and the sea",
      "Easy",
      [],
      []
@@ -731,7 +721,8 @@
     "https://www.rome2rio.com/s/Colombo-Airport/Colombo",
     "https://www.weather2travel.com/sri-lanka/bentota (search snippet: Nov–Dec best months)"
    ],
-   "doubts": "No seller I opened sells exactly this route. Sellers use Colombo 1, Bentota 2–3, Galle 2–3; none puts Hikkaduwa or Negombo at the end as a stay except Layla (an aggregator, snippet only). Three Colombo nights is our choice so the 8 Colombo things fit; sellers give Colombo 1 night, so the owner may cut to 2 and drop the cooking class or cycling. Months: Dec–Mar great from Pickyourtrail and Wikipedia rain data (Jan–Mar driest); April (249 mm) and Nov (346 mm) are ok. Lakpura says Nov–Apr dry, weather2travel names Nov–Dec best, Pickyourtrail says Oct–Nov inter-monsoon. Owner decides. Popularity scores are 0 for cooking class, coast train and cycling, so they only fit as lower add-ons. The coast train is a Colombo to Bentota/Galle ride, not a day out; if taken on Day 3 the driver meets guests at the far station. Lunuganga needs a private tour booked 2 weeks ahead (things data). Kosgoda lies between Bentota and Hikkaduwa; its hatchery has an ethics flag in things data. Bentota water sports are not for under-18s per things data (kids false). Hikkaduwa has only one stay day, so south-diving is the only add-on. Negombo is the airport stay place (TPLACE maps Negombo to airport). Hikkaduwa to Negombo (141 km, 1h51m) assumes the expressway; rome2rio does not say. Rough Guides calls Hikkaduwa past its best; Experience Travel calls it a highlight."
+   "doubts": "No seller I opened sells exactly this route. Sellers use Colombo 1, Bentota 2–3, Galle 2–3; none puts Hikkaduwa or Negombo at the end as a stay except Layla (an aggregator, snippet only). Three Colombo nights is our choice so the 8 Colombo things fit; sellers give Colombo 1 night, so the owner may cut to 2 and drop the cooking class or cycling. Months: Dec–Mar great from Pickyourtrail and Wikipedia rain data (Jan–Mar driest); April (249 mm) and Nov (346 mm) are ok. Lakpura says Nov–Apr dry, weather2travel names Nov–Dec best, Pickyourtrail says Oct–Nov inter-monsoon. Owner decides. Popularity scores are 0 for cooking class, coast train and cycling, so they only fit as lower add-ons. The coast train is a Colombo to Bentota/Galle ride, not a day out; if taken on Day 3 the driver meets guests at the far station. Lunuganga needs a private tour booked 2 weeks ahead (things data). Kosgoda lies between Bentota and Hikkaduwa; its hatchery has an ethics flag in things data. Bentota water sports are not for under-18s per things data (kids false). Hikkaduwa has only one stay day, so south-diving is the only add-on. Negombo is the airport stay place (TPLACE maps Negombo to airport). Hikkaduwa to Negombo (141 km, 1h51m) assumes the expressway; rome2rio does not say. Rough Guides calls Hikkaduwa past its best; Experience Travel calls it a highlight.",
+   "nightsDecision": "Colombo 2, Bentota 4 (Dulan, 2026-12-06). Cycling and the coast train stay day trips."
   }
  ],
  "newPlaces": [
@@ -919,48 +910,60 @@
  "newLegs": {
   "airport|wilpattu": {
    "km": 170,
-   "min": 240,
-   "source": "https://www.lakpura.com/products/wilpattu-and-anuradhapura-from-negombo-2-days (search snippet: 170 km, 4 h); other sources 3 h and 5h17m"
+   "min": 317,
+   "source": "https://www.lakpura.com/products/wilpattu-and-anuradhapura-from-negombo-2-days (search snippet: 170 km, 4 h); other sources 3 h and 5h17m",
+   "minSources": 240,
+   "checkWithDriver": true
   },
   "wilpattu|anuradhapura": {
    "km": 74,
    "min": 167,
-   "source": "https://www.rome2rio.com/s/Anuradhapura/Wilpattu-National-Park (45.8 mi, 2h47m); likely too long, see doubts"
+   "source": "https://www.rome2rio.com/s/Anuradhapura/Wilpattu-National-Park (45.8 mi, 2h47m); likely too long, see doubts",
+   "checkWithDriver": true
   },
   "sigiriya|pasikudah": {
    "km": 125,
    "min": 133,
-   "source": "https://www.rome2rio.com/s/Sigiriya/Passikudah (125.6 km, 2h13m); Lakpura 125 km 2h30m"
+   "source": "https://www.rome2rio.com/s/Sigiriya/Passikudah (125.6 km, 2h13m); Lakpura 125 km 2h30m",
+   "checkWithDriver": true
   },
   "pasikudah|galoya": {
    "km": 98,
    "min": 101,
-   "source": "https://www.rome2rio.com/s/Galoya/Passikudah-Bay (97.9 km, 1h41m, to Galoya Junction)"
+   "source": "https://www.rome2rio.com/s/Galoya/Passikudah-Bay (97.9 km, 1h41m, to Galoya Junction)",
+   "checkWithDriver": true
   },
   "galoya|ella": {
    "km": 121,
-   "min": 145,
-   "source": "https://www.lakpura.com/products/ella-city-to-gal-oya-city-transfer (121 km, 2h25m, search snippet)"
+   "min": 217,
+   "source": "https://www.lakpura.com/products/ella-city-to-gal-oya-city-transfer (121 km, 2h25m, search snippet)",
+   "minSources": 145,
+   "checkWithDriver": true
   },
   "ella|airport": {
    "km": 207,
    "min": 208,
-   "source": "https://www.rome2rio.com/s/Ella/Colombo-Airport (207 km, 3h28m); looks short, check"
+   "source": "https://www.rome2rio.com/s/Ella/Colombo-Airport (207 km, 3h28m); looks short, check",
+   "checkWithDriver": true
   },
   "ella|udawalawe": {
    "km": 111,
-   "min": 113,
-   "source": "https://www.rome2rio.com/s/Udawalawe/Ella (111 km, 1h53m); Wanderlog snippet says 192 km 3h29m"
+   "min": 209,
+   "source": "https://www.rome2rio.com/s/Udawalawe/Ella (111 km, 1h53m); Wanderlog snippet says 192 km 3h29m",
+   "minSources": 113,
+   "checkWithDriver": true
   },
   "udawalawe|elpitiya": {
    "km": 109,
    "min": 160,
-   "source": "https://www.rome2rio.com/s/Udawalawe/Elpitiya (109 km, 2h40m)"
+   "source": "https://www.rome2rio.com/s/Udawalawe/Elpitiya (109 km, 2h40m)",
+   "checkWithDriver": true
   },
   "elpitiya|airport": {
    "km": 121,
    "min": 83,
-   "source": "https://www.rome2rio.com/s/Elpitiya/Colombo-Airport (121 km, 1h23m)"
+   "source": "https://www.rome2rio.com/s/Elpitiya/Colombo-Airport (121 km, 1h23m)",
+   "checkWithDriver": true
   },
   "anuradhapura|sigiriya": "already in LEGS [70,92]",
   "sigiriya|airport": "airport|sigiriya already in LEGS [154,178]",
@@ -969,22 +972,26 @@
   "airport|colombo": {
    "km": 33,
    "min": 26,
-   "source": "https://www.rome2rio.com/s/Colombo-Airport/Colombo (33 km, 26 min)"
+   "source": "https://www.rome2rio.com/s/Colombo-Airport/Colombo (33 km, 26 min)",
+   "checkWithDriver": true
   },
   "colombo|bentota": {
    "km": 64,
    "min": 73,
-   "source": "https://www.rome2rio.com/s/Colombo/Bentota (about 64 km, 1h13m by road; train 1h08m)"
+   "source": "https://www.rome2rio.com/s/Colombo/Bentota (about 64 km, 1h13m by road; train 1h08m)",
+   "checkWithDriver": true
   },
   "bentota|hikkaduwa": {
    "km": 37,
    "min": 36,
-   "source": "https://www.rome2rio.com/s/Bentota/Hikkaduwa (37 km, 36 min)"
+   "source": "https://www.rome2rio.com/s/Bentota/Hikkaduwa (37 km, 36 min)",
+   "checkWithDriver": true
   },
   "hikkaduwa|airport": {
    "km": 141,
    "min": 111,
-   "source": "https://www.rome2rio.com/s/Hikkaduwa/Negombo (141 km, 1h51m; expressway not stated)"
+   "source": "https://www.rome2rio.com/s/Hikkaduwa/Negombo (141 km, 1h51m; expressway not stated)",
+   "checkWithDriver": true
   }
  },
  "newSeasonKeys": {
@@ -1004,5 +1011,6 @@
   "Trip D: hotels (samples) for Colombo, Bentota (none in HOT); Hikkaduwa and the airport/Negombo already have HOT lists.",
   "Trip D: PLC, PNAME, PLL, PIMG entries for colombo and bentota; PLC text for hikkaduwa.",
   "Trip D: re-point things nearest_stop: colombo things to colombo, bentota things (madu-river, kosgoda-turtles, bentota-watersports, lunuganga) to bentota, negombo-lagoon-catamaran to the airport/Negombo place."
- ]
+ ],
+ "driveRule": "Where sources disagree, plan with the longer time; every new leg is marked checkWithDriver (Dulan, 2026-12-06)."
 }

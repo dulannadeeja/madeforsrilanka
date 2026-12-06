@@ -16,5 +16,6 @@ Research only: advice, not decisions (see decisions.md). Made after the market t
 | --- | --- | --- | --- | --- |
 | wilpattu-ancient-northwest | Leopards & Lost Kingdoms | 7 | Jun–Sep | couples, friends, solo, slow |
 | east-bay-family | The Calm Bay & the Elephant Lake | 10 | Jun–Sep | families, couples |
-| puddles-and-elephants | Puddles & Elephants | 10 | Oct–Nov (doubtful: weather sources disagree) | families |
-| west-coast-slow-road | The Slow Coast Road | 10 | Dec–Mar | couples, friends, solo, slow |
+| little-trackers | Little Trackers | 10 | Oct–Nov (kept "great" by Dulan, 2026-12-06; weather sources disagree) | families |
+| west-coast-slow-road | The Slow Coast Road (Colombo 2, Bentota 4, Hikkaduwa 2, Negombo 2) | 10 | Dec–Mar | couples, friends, solo, slow |
+New road legs: where sources disagree the drafts plan with the longer time; every new leg is marked `checkWithDriver` (Dulan, 2026-12-06).
