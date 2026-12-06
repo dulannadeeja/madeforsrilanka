@@ -101,14 +101,19 @@ function Tail({ label, title, line }: { label: string; title: string; line: stri
   return <div className="grid grid-cols-[30px_1fr_auto] items-start gap-2.5 border-b border-line py-4"><span className="mt-2 size-2.5 justify-self-center rounded-full bg-ink" /><span className="grid gap-0.5"><b className="text-[17px] font-semibold">{label}</b><span>{title}</span><small className="text-small text-mute">{line}</small></span><span className="rounded-full bg-tint px-2.5 py-1 text-small">{td("easy")}</span></div>;
 }
 
+/** The drive on the last day: to the airport, or a short one to the airport hotel when flying on. */
+export function homeDrive({ rows, beach, east, plan, t }: Pick<ReturnType<typeof useTrip>, "rows" | "beach" | "east" | "plan" | "t">) {
+  const last = rows[rows.length - 1]?.to ?? "airport";
+  return plan.fly ? { km: 15, minutes: 20 } : leg(beach ? (east ? "trinco" : "mirissa") : last, "airport", t.legs, t.coords);
+}
+
 /** Days 1–3 open to read; "See N more days" shows the rest. Beach nights, the airport night and the flight home come last. */
 export function DayList() {
   const T = useTrip(), { rows, nights, beach, east, plan, departure, t } = T;
   const [all, setAll] = useState(false), td = useTranslations("Trip.Days"), tdr = useTranslations("Drive");
   const show = 3, more = rows.length > show && !all;
   const shown = rows.slice(0, show).reduce((a, r) => a + (dayLength(r.dayLabel) || 1), 0), left = nights + 1 - shown;
-  const last = rows[rows.length - 1]?.to ?? "airport", onward = plan.fly;
-  const home = onward ? { km: 15, minutes: 20 } : leg(beach ? (east ? "trinco" : "mirissa") : last, "airport", t.legs, t.coords);
+  const last = rows[rows.length - 1]?.to ?? "airport", onward = plan.fly, home = homeDrive(T);
   return (
     <div className="rounded-[24px] bg-card px-5 py-1">
       {(more ? rows.slice(0, show) : rows).map((r) => <DayRow key={r.i + r.dayLabel} r={r} />)}

@@ -115,15 +115,20 @@ export function driveTime(minutes: number, say: SayDrive) {
   return say("time", { h: Math.floor(m / 60), m: m % 60 });
 }
 
-/** "Is this trip right for you?": hard days, the longest drive, total km. */
-export function tripFacts(days: Day[], legs: Record<string, Leg>, coords: Record<string, LatLng | null>) {
+/** "Is this trip right for you?": hard days, total km, the longest drive between stops, and the airport drives on arrival and at the end, shown apart (Dulan, 2026-12-06). */
+export function tripFacts(days: Day[], legs: Record<string, Leg>, coords: Record<string, LatLng | null>, { home = true } = {}) {
   let km = 0, longest: { leg: Leg; from: string; to: string } | null = null;
+  const all: { leg: Leg; from: string; to: string }[] = [];
   for (const [a, b] of dayPlaces(days)) {
     if (a === b) continue;
     const L = leg(a, b, legs, coords);
     if (!L) continue;
     km += L.km;
-    if (!longest || L.minutes > longest.leg.minutes) longest = { leg: L, from: a, to: b };
+    all.push({ leg: L, from: a, to: b });
+    if (a !== "airport" && b !== "airport" && (!longest || L.minutes > longest.leg.minutes)) longest = { leg: L, from: a, to: b };
   }
-  return { hard: days.filter((d) => d.effort === "Hard").length, km, longest };
+  const end = all[all.length - 1]?.to; // the guest always drives back: add it when the days stop before the airport
+  if (home && end && end !== "airport") { const L = leg(end, "airport", legs, coords); if (L) { km += L.km; all.push({ leg: L, from: end, to: "airport" }); } }
+  const arrive = all[0]?.from === "airport" ? all[0].leg.minutes : null, last = all[all.length - 1], depart = last?.to === "airport" ? last.leg.minutes : null;
+  return { hard: days.filter((d) => d.effort === "Hard").length, km, longest, arrive, depart };
 }

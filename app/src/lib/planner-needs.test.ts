@@ -22,6 +22,6 @@ describe("needs", () => {
   }, 120_000);
   it("every ready trip knows its longest drive", async () => {
     const D = await getPlannerData();
-    for (const t of Object.values(D.trips)) { expect(t.longest?.minutes ?? 0).toBeGreaterThan(0); expect(t.longest?.from).not.toBe(t.longest?.to); }
+    for (const t of Object.values(D.trips)) { expect((t.longest?.minutes ?? 0) + (t.airport?.arrive ?? 0)).toBeGreaterThan(0); expect(t.longest?.from ?? "").not.toMatch(/Airport/); expect(t.longest?.to ?? "").not.toMatch(/Airport/); }
   }, 120_000);
 });

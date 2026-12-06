@@ -47,6 +47,8 @@ export type PlannerTrip = { slug: string; name: string; nights: number; maxShort
   hardInc: TicketPrice[]; treatment: { label: string; perPersonUsd: number } | null;
   /** The longest drive of the trip, for "Good to know" (Dulan, 2026-12-06). */
   longest?: { from: string; to: string; minutes: number } | null;
+  /** The airport drives on arrival and at the end, shown apart from the longest drive (Dulan, 2026-12-06). */
+  airport?: { arrive: number | null; depart: number | null };
   /** Only with the cost model on (decisions.md 2026-12-04): km and kept tickets of the trip, and the km each extra and the beach nights add. */
   cost?: { km: number; tickets: TicketPrice[]; beachKm: number; addKm: Record<string, number> } };
 export type PlannerThing = { id: string; name: string; place?: string | null; kids: boolean; effort: string | null; feelings: string[]; months: number[] | null; offNote: string | null; image: string | null; timeText: string | null };

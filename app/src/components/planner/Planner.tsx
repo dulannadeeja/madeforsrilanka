@@ -21,6 +21,12 @@ import homeData from "@/content/home-data.json";
 type Opt = [string | number, string, string?];
 type PlanT = ReturnType<typeof useTranslations<"Plan">>;
 const WHO_KEY: Record<string, Answers["who"]> = { friends: "friends", couples: "couple", families: "family", slow: "slow", solo: "solo" };
+const nw = (x: React.ReactNode) => <span className="whitespace-nowrap">{x}</span>;
+/** "Airport drives: about 2 h 30 on arrival and about 6 h 30 at the end." (Dulan, 2026-12-06) */
+export const airLine = (tp: (k: "good.airArrive" | "good.airDepart" | "good.airOne" | "good.airTwo", v?: Record<string, string>) => string, air: { arrive: number | null; depart: number | null } | undefined, time: (m: number) => string) => {
+  const x = [air?.arrive ? tp("good.airArrive", { time: time(air.arrive) }) : "", air?.depart ? tp("good.airDepart", { time: time(air.depart) }) : ""].filter(Boolean);
+  return x.length ? tp(x.length > 1 ? "good.airTwo" : "good.airOne", { list: x.join(" and ") }) : "";
+};
 const isGroup = (s: Step): s is GroupStep => s in GROUP;
 const KIDS = [[2, 1], [2, 2], [2, 3], [1, 1], [1, 2], [4, 1], [4, 2], [6, 1], [6, 2]] as const;
 const AGES = ["u5", "5-12", "teen", "mix"] as const;
@@ -258,7 +264,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
               <h3 className="text-[17px] font-semibold">{tp("good.title")}</h3>
               {nd.length > 0 && <p className="text-mute">{tp("good.told", { list: nd.map((c) => tp(`opt.sp.${c}`).toLowerCase()).join(", ") })}</p>}
               <ul className="grid list-disc gap-1.5 pl-5">
-                {t.longest && <li>{tp.rich("good.drive", { from: t.longest.from, to: t.longest.to, time: driveTime(t.longest.minutes, tdr), nw: (x) => <span className="whitespace-nowrap">{x}</span> })}</li>}
+                {(t.longest || t.airport?.arrive || t.airport?.depart) && <li>{t.longest && <>{tp.rich("good.drive", { from: t.longest.from, to: t.longest.to, time: driveTime(t.longest.minutes, tdr), nw })}{" "}</>}{airLine(tp, t.airport, (m) => driveTime(m, tdr))} {tp("good.stops")}</li>}
                 {li("vegan", tp("good.food"))}
                 {li("pool", tp(`good.pool${a.level ?? "Boutique"}`) + " " + tp("good.poolAsk"))}
                 {li("stepfree", tp("good.stepfree"))}

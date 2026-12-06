@@ -26,7 +26,7 @@ export function activityKm(stop: string, a: KmPoint | undefined, coords: Record<
 /** The trip's km, as planned: included activities not removed, extras the guest added, and the beach nights' drive. */
 export function tripKm(days: Day[], o: { data: CostData; adds?: string[]; drop?: string[]; beachNights?: number; east?: boolean }) {
   const { legs, coords, acts } = o.data, adds = o.adds ?? [], drop = o.drop ?? [];
-  let km = tripFacts(days, legs, coords).km;
+  let km = tripFacts(days, legs, coords, { home: false }).km; // unchanged money rule: only the drives in the days
   const P = dayPlaces(days);
   days.forEach((d, i) => {
     if (isDeparture(d)) return;

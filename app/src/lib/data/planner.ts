@@ -32,7 +32,7 @@ export const getPlannerData = cache(async () => {
       hardInc: [...new Set(D.filter((d) => d.effort === "Hard").flatMap((d) => d.included))].map((id) => exps.find((x) => x.id === id)).filter((x) => !!x)
         .map((x) => ({ id: x.id, name: x.name, adultUsd: x.ticketAdultUsd ?? 0, childUsd: x.ticketChildUsd ?? 0, groupUsd: x.ticketGroupUsd ?? 0 })),
       treatment: tr.treatmentLabel ? { label: tr.treatmentLabel, perPersonUsd: tr.treatmentPerPersonUsd ?? 0 } : null,
-      longest: (({ longest: L }) => (L ? { from: names[L.from] ?? L.from, to: names[L.to] ?? L.to, minutes: L.leg.minutes } : null))(tripFacts(D, legs, coords)),
+      ...(({ longest: L, arrive, depart }) => ({ longest: L ? { from: names[L.from] ?? L.from, to: names[L.to] ?? L.to, minutes: L.leg.minutes } : null, airport: { arrive, depart } }))(tripFacts(D, legs, coords)),
       image: tr.image, plainLine: tr.plainLine, from: catalog.trips.find((x) => x.slug === tr.slug)?.from.Simple ?? 0 };
     if (costModelOn(catalog.settings)) { // the cost model's km and tickets for this trip, extras and beach nights (decisions.md 2026-12-04)
       const data = catalog.costData, east = tr.seasonType === "S", base = tripCost(D, { data, east });

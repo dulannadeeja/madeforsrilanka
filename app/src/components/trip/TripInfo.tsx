@@ -6,6 +6,7 @@ import { get } from "@/lib/pricing";
 import { driveTime, tripFacts } from "@/lib/trips/days";
 import { Icon } from "@/components/ui/Icon";
 import { useTrip, placeName } from "./context";
+import { homeDrive } from "./DayList";
 
 const Card = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => <div className={`rounded-[24px] bg-card p-5 ${className}`}>{children}</div>;
 const H3 = ({ children }: { children: React.ReactNode }) => <h3 className="mb-2 flex items-center gap-2 font-semibold">{children}</h3>;
@@ -14,8 +15,8 @@ const UL = ({ items }: { items: React.ReactNode[] }) => <ul className="grid list
 
 /** "Is this trip right for you?" */
 export function FitBox() {
-  const { t, rows, plan } = useTrip(), ti = useTranslations("Trip.Info"), tdr = useTranslations("Drive");
-  const f = tripFacts(rows, t.legs, t.coords), hardT = rows.filter((d) => d.effort === "Hard").map((d) => d.title);
+  const T = useTrip(), { t, rows, plan } = T, ti = useTranslations("Trip.Info"), tdr = useTranslations("Drive"), tp = useTranslations("Plan.good");
+  const f0 = tripFacts(rows, t.legs, t.coords, { home: false }), home = homeDrive(T), f = { ...f0, km: f0.km + (home?.km ?? 0), depart: plan.fly ? null : (home?.minutes ?? null) }, hardT = rows.filter((d) => d.effort === "Hard").map((d) => d.title);
   return (
     <Card>
       <h2 className="text-[24px] font-medium tracking-tight">{ti("fitTitle")}</h2>
@@ -25,6 +26,9 @@ export function FitBox() {
         <div><b className="text-[26px] font-medium">{ti("km", { km: f.km.toLocaleString("en") })}</b><span className="block text-small text-mute">{ti("byRoad")}</span></div>
       </div>
       <ul className="mt-3 grid list-disc gap-1 pl-5">
+        {(() => { // airport drives apart from the longest drive (Dulan, 2026-12-06)
+          const x = [f.arrive ? tp("airArrive", { time: driveTime(f.arrive, tdr) }) : "", f.depart ? tp("airDepart", { time: driveTime(f.depart, tdr) }) : ""].filter(Boolean);
+          return x.length > 0 && <li>{ti.rich("airport", { b, label: ti(x.length > 1 ? "airTwo" : "airOne"), list: x.join(" and ") })}</li>; })()}
         {t.pickThisIf && <li>{ti.rich("goodIf", { b, text: t.pickThisIf })}</li>}
         {hardT.length ? <li>{ti.rich("hard", { b, list: hardT.slice(0, 3).join(" · "), after: plan.mob ? ti("hardMob") : ti("hardEasier") })}</li> : <li>{ti.rich("noHard", { b })}</li>}
         {t.gentle && t.gentle.slug !== t.slug && f.hard > 1 && <li>{ti.rich("other", { b, name: t.gentle.name, link: (x) => <Link href={`/trips/${t.gentle!.slug}`} className="tap underline">{x}</Link> })}</li>}

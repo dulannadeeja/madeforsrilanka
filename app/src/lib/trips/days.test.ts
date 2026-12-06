@@ -43,6 +43,8 @@ describe("trip days match the mockup", () => {
       expect(f.hard).toBe(g.facts.hard);
       expect(f.km).toBe(g.facts.km);
       expect(f.longest ? [f.longest.from, f.longest.to, f.longest.leg.minutes] : null).toEqual(g.facts.longest);
+      const gf = g.facts as { arrive?: number | null; depart?: number | null };
+      expect([f.arrive, f.depart]).toEqual([gf.arrive, gf.depart]);
     });
   }
 });

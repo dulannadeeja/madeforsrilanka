@@ -818,8 +818,8 @@
     "Info": {
       "fitTitle": "Is this trip right for you?",
       "hardDays": "{n, plural, one {hard day} other {hard days}}",
-      "longest": "longest drive",
-      "longestFrom": "longest drive, {from} to {to}",
+      "longest": "longest drive on the trip",
+      "longestFrom": "longest drive on the trip, {from} to {to}",
       "km": "{km} km",
       "byRoad": "by road, about",
       "goodIf": "<b>Good for you if</b> {text}",
@@ -912,7 +912,10 @@
           "q": "Do you stop at shops?",
           "a": "No. 0 shop stops, unless you ask."
         }
-      }
+      },
+      "airport": "<b>{label}</b> {list}. With stops on the way.",
+      "airOne": "Airport drive:",
+      "airTwo": "Airport drives:"
     },
     "Details": {
       "title": "Details",
@@ -1337,14 +1340,19 @@
     "good": {
       "title": "Good to know",
       "told": "You told us: {list}. We send this with your plan.",
-      "drive": "Longest drive: {from} to {to}, about <nw>{time}</nw>, with stops on the way.",
+      "drive": "Longest drive on the trip: {from} to {to}, about <nw>{time}</nw>.",
       "food": "Vegan or vegetarian food is easy: rice and curry has many vegetable dishes. Tell us about any allergy.",
       "poolSimple": "Simple hotels: a pool where possible.",
       "poolBoutique": "Boutique hotels: most have a pool.",
       "poolLuxury": "Luxury hotels: the best hotel at each stop.",
       "poolAsk": "Need a pool? Tell us, and we check each hotel.",
       "stepfree": "Step-free room: tell us, and we ask each hotel. The car carries a folding wheelchair or walker.",
-      "links": "Travelling alone or with children? <safety>Read our safety rules</safety>. More answers in the <faq>FAQ</faq>."
+      "links": "Travelling alone or with children? <safety>Read our safety rules</safety>. More answers in the <faq>FAQ</faq>.",
+      "airArrive": "about {time} on arrival",
+      "airDepart": "about {time} at the end",
+      "airOne": "Airport drive: {list}.",
+      "airTwo": "Airport drives: {list}.",
+      "stops": "With stops on the way."
     },
     "cureMin": "This trip needs at least {n} nights ({cure}).",
     "cureOther": "For {n} nights, see <trip></trip> ({cure})."
