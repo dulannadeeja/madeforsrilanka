@@ -935,3 +935,4 @@ Based on `trip-page-research.md`. All built on every trip page.
   - Its name is **Little Trackers** ("Oct–Nov · families, easy days"), not "Puddles & Elephants".
   - The Slow Coast Road: **Colombo 2 nights, Bentota 4**, Hikkaduwa 2, Negombo 2. Cycling and the coast train stay day trips.
   - Drive times: where sources disagree, **plan with the longer time**, and mark each new leg "check with our driver". Airport–Wilpattu 5 h 17, Ella–Udawalawe 3 h 29, Gal Oya–Ella 3 h 37.
+- 2026-12-06 · Dulan: the Kosgoda turtle stop on The Slow Coast Road stays in the draft **only if the owner names a hatchery he trusts**; otherwise it is removed before the trip goes live.
