@@ -36,3 +36,19 @@ Judged by a separate agent that did not build the engines (`scores.json`), check
 1. **Clear inclusions per day.** Several competitors exclude entrance fees or don't say (P03, P15–P18).
 2. **Season honesty.** Every trip has great/ok/bad months and the coast follows the month. Most competitors print no season (P01, P05, P13); P19 and P20 put Trincomalee in February.
 3. **Nights and value.** We set any trip to 5–28 nights; no competitor sells 28 nights. Like-for-like per person per night: S01 USD 136 vs 173 (P15), S05 110 vs 234 (P22), S09 112 vs 253 (P13). Our hotel prices are samples.
+
+## After the fixes (2026-12-06)
+
+The 7 fixes Dulan chose are in the app and the mockup. `ours-app-after.json` is the same 30 guests run again (the scorer has not re-scored yet).
+
+| Problem found | After the fix |
+| --- | --- |
+| Christmas trip shown for January/February guests (S02, S20, S26, S28) | Gone; under a wide chip it says "Only in December" |
+| Wildlife couples got culture trips (S18) | Wildlife & Whales first |
+| Ayurveda 14 nights got Culture & Calm (S22) | Ayurveda Retreat |
+| Family trip with Yala closed in October (S09) | Family Island drops; the planner now gives Green Season East (OK month, not great) |
+| Slow couple got 1-night hops (S15) | Culture & Calm (longer stays) |
+| Weak picks (baobab, flamingos, balloon, ritigala) | Gone from all 30; the 2 most famous matches lead. Weak picks while a famous match is left out: 60% → 4% of 2,592 asks |
+| Slow or young-family asks with mostly 1-night stops | 450 → 404 of 1,152 (the 15% loss is mild; most short trips have only 1-night stops) |
+
+Still open: Family Island includes Minneriya, which runs only Jul–Oct, but the trip is for Dec–Apr. The match now lowers it in those months. The trip itself should use Kaudulla or Hurulu in winter (owner to decide). Kandy Perahera no longer shows under the Jun–Sep chip (x0.6), only for July or August in the planner.
