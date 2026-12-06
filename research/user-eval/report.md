@@ -65,3 +65,14 @@ Still over the limit: H07 (2), H11 (4), T03 (4), T04 (8), and 3 more by one chan
 
 - Fixed: H06 (birds → Wings & Wild), H07, T22, T30 (surf → Ride the Waves), H28 (Ramayana → In the Footsteps of Sita), H20 (been before → Temples, Tea & Calm), T15, T18, T40.
 - Still missed: H25 and T18 want surf in summer (the east-coast surf at Arugam Bay is on no trip yet); H26 and T03 want scuba diving and H27 the north: no trip has these, so the result now says so honestly.
+
+## After fix 4 (2026-12-06): any number of nights
+
+Each guest now gives their real nights (3 to 35). Engine check only.
+
+| Check | Before | After |
+| --- | --- | --- |
+| Guests whose trip has exactly the nights they want | 67 of 80 | 80 of 80 |
+| Average nights off | 0.33 | 0 |
+
+Review fixes in the same change: "Has your: …" now counts an added thing only while the guest keeps it ticked; Back and "Start again" clear unsaved ticks; a "want" link and the chip things are both pre-ticked; an "Also good" trip keeps the chip things.

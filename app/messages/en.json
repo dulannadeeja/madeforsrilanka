@@ -1187,7 +1187,9 @@
         "diving": "Scuba diving",
         "north": "The north (Jaffna)",
         "been": "Been here before"
-      }
+      },
+      "otherNights": "Another number",
+      "otherNightsSmall": "3 to 35 nights"
     },
     "ayur": "I'd like Ayurveda treatment days",
     "continueWith": "Continue with {feels}",
@@ -1303,7 +1305,10 @@
     "spAsk": "Not on this trip: {list}. Ask us to add a day.",
     "spNone": "No ready trip yet for {list}. We plan it with you. Ask us on WhatsApp.",
     "spBeen": "Been here before? This trip goes beyond the classic loop.",
-    "spSkip": "Skip"
+    "spSkip": "Skip",
+    "lessNight": "One night less",
+    "moreNight": "One night more",
+    "continueNights": "Continue with {n} nights"
   },
   "Things": {
     "metaTitle": "Things to do in Sri Lanka: day trips with hotel pickup · MadeForSriLanka",

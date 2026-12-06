@@ -126,6 +126,8 @@ function addOk(a: Answers, x: PlannerThing | undefined): x is PlannerThing {
 }
 const spIn = (t: PlannerTrip, c: Exclude<Special, "been">) => t.slug === SPECIAL_TRIPS[c][0] || SPECIAL_TRIPS[c][1].some((id) => t.included.includes(id));
 const spAdd = (a: Answers, t: PlannerTrip, c: Exclude<Special, "been">, things: Record<string, PlannerThing>) => SPECIAL_TRIPS[c][1].find((id) => t.adds.includes(id) && addOk(a, things[id]));
+/** A chip the guest's plan really has: in the trip, or its thing kept in "Anything you'd love to do?". */
+export const specialMet = (a: Answers, t: PlannerTrip, c: Exclude<Special, "been">, things: Record<string, PlannerThing>) => { const id = spAdd(a, t, c, things); return spIn(t, c) || (!!id && !!a.do?.includes(id)); };
 export const hasSpecial = (a: Answers, t: PlannerTrip, c: Exclude<Special, "been">, things: Record<string, PlannerThing>) => spIn(t, c) || !!spAdd(a, t, c, things);
 /** The things Kotiya adds for ticked chips the trip does not already have (ticked in "Anything you'd love to do?"). */
 export const chipAdds = (a: Answers, t: PlannerTrip, things: Record<string, PlannerThing>) =>
