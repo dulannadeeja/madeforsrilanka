@@ -1352,7 +1352,8 @@
       "airDepart": "about {time} at the end",
       "airOne": "Airport drive: {list}.",
       "airTwo": "Airport drives: {list}.",
-      "stops": "With stops on the way."
+      "stops": "With stops on the way.",
+      "both": "{a} and {b}"
     },
     "cureMin": "This trip needs at least {n} nights ({cure}).",
     "cureOther": "For {n} nights, see <trip></trip> ({cure})."
