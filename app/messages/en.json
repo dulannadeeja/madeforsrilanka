@@ -1076,7 +1076,13 @@
       "bookingHere": "<b>Booking here?</b> A village cooking lunch is free. Same price as other sites.",
       "bookDeposit": "Book with a {n}% deposit",
       "depositToday": "Deposit today: {price}. The rest when you arrive.",
-      "pdf": "Download as PDF"
+      "pdf": "Download as PDF",
+      "needs": {
+        "stepfree": "Step-free room",
+        "vegan": "Vegan or vegetarian food",
+        "pool": "Need a pool"
+      },
+      "needsNote": "No extra cost. We ask each hotel and tell you what they say."
     },
     "Stay": {
       "title": "Where you stay",
@@ -1187,7 +1193,10 @@
         "ramayana": "Ramayana places",
         "diving": "Scuba diving",
         "north": "The north (Jaffna)",
-        "been": "Been here before"
+        "been": "Been here before",
+        "stepfree": "Step-free room",
+        "vegan": "Vegan or vegetarian food",
+        "pool": "Need a pool"
       },
       "otherNights": "Another number",
       "otherNightsSmall": "3 to 35 nights",
@@ -1324,7 +1333,19 @@
     "moreOne": "One more: {what}",
     "gMoreKids": "More than {a} adults or {c} children? Message us and we plan it with you.",
     "gMore": "More than {n} people? Message us and we plan it with you.",
-    "continueGroup": "Continue with {label}"
+    "continueGroup": "Continue with {label}",
+    "good": {
+      "title": "Good to know",
+      "told": "You told us: {list}. We send this with your plan.",
+      "drive": "Longest drive: {from} to {to}, about {time}, with stops on the way.",
+      "food": "Vegan or vegetarian food is easy: rice and curry has many vegetable dishes. Tell us about any allergy.",
+      "poolSimple": "Simple hotels: a pool where possible.",
+      "poolBoutique": "Boutique hotels: most have a pool.",
+      "poolLuxury": "Luxury hotels: the best hotel at each stop.",
+      "poolAsk": "Need a pool? Tell us, and we check each hotel.",
+      "stepfree": "Step-free room: tell us, and we ask each hotel. The car carries a folding wheelchair or walker.",
+      "links": "Travelling alone or with children? <safety>Read our safety rules</safety>. More answers in the <faq>FAQ</faq>."
+    }
   },
   "Things": {
     "metaTitle": "Things to do in Sri Lanka: day trips with hotel pickup · MadeForSriLanka",
@@ -2036,7 +2057,10 @@
     "withDate": "{label} · {date}",
     "booking": "Booking",
     "yourBooking": "Your booking",
-    "yourBookingLower": "your booking"
+    "yourBookingLower": "your booking",
+    "needStepfree": "Step-free room: we ask each hotel",
+    "needVegan": "Vegan or vegetarian food",
+    "needPool": "Need a pool: we check each hotel"
   },
   "Lines": {
     "car": "Car, driver-guide and every km",

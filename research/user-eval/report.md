@@ -94,3 +94,7 @@ Problem 7: 3 new draft trips were added to `research/gaps/draft-trips.json` (Two
 ## After fix 9 (2026-12-06): Ayurveda by nights
 
 H30 (21 nights, Ayurveda) now gets Winter Sun shortened to 21 nights: 5 hotel changes, no hard climb, 7 cure days, USD 6,130 (sample). Before: The Long Way Round, 9 changes, a hard climb, 3 Ayurveda days. Guests asking 17–20 nights get the Ayurveda Retreat (10 cure days) with extra beach nights.
+
+## After fix 10 (2026-12-06): Good to know
+
+The planner result now shows a "Good to know" box: the longest drive, food, pools, step-free rooms, and links to Safety and the FAQ. Guests can tick "Step-free room", "Vegan or vegetarian food" or "Need a pool"; this goes with the plan to the trip page and the booking. It answers the drive-hours guests (11), the food guests (5), the step-free guests (4), the pool guests (2) and the safety guests (2) with facts we already have. The trip choice and prices do not change.

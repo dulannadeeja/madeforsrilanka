@@ -1,4 +1,5 @@
 "use client";
+import { NEEDS } from "@/lib/planner";
 import { useMoney } from "@/lib/pricing/useMoney";
 import Image from "next/image";
 import Link from "next/link";
@@ -97,6 +98,10 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
       <Fld>
         <Check checked={P.ayx || !!t.treatment} disabled={!!t.treatment} onChange={(v) => set({ ayx: v })}>{t.treatment ? tk("ayuIn") : tk("ayuAdd", { price: formatMoney(ayu) })}</Check>
         {P.ayx && !t.treatment && <Note>{tk("ayuNote")}</Note>}
+      </Fld>
+      <Fld>{/* needs told in the planner or here (Dulan, 2026-12-06): no price change, the crew asks each hotel */}
+        {NEEDS.map((c) => <Check key={c} checked={!!P.needs?.includes(c)} onChange={(v) => set({ needs: NEEDS.filter((x) => (x === c ? v : !!P.needs?.includes(x))) })}>{tk(`needs.${c}`)}</Check>)}
+        <Note>{tk("needsNote")}</Note>
       </Fld>
       <Fld>
         <ChipGroup label={tk("speaks")} value={P.lang} onChange={(v) => set({ lang: v })} options={(["English", "German"] as const).map((v) => ({ value: v, label: tk(`langs.${v}`) }))} />

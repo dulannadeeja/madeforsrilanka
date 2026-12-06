@@ -16,10 +16,14 @@ export type Answers = {
   /** "How do you like to travel?" (Dulan, 2026-12-06): tick any. Replaces the walking question; "easy" also sets mob 1. */
   pace?: Pace[];
   /** "Anything special?" (Dulan, 2026-12-06): tick any, or skip. */
-  sp?: Special[];
+  sp?: (Special | Need)[];
 };
 export type Pace = "fewer" | "noclimb" | "easy";
 export type Special = "surf" | "birds" | "train" | "snorkel" | "ramayana" | "diving" | "north" | "been";
+/** Needs in "Anything special?" (Dulan, 2026-12-06): they never change the trip; they show in "Good to know" and go with the plan. */
+export type Need = "stepfree" | "vegan" | "pool";
+export const NEEDS: Need[] = ["stepfree", "vegan", "pool"];
+export const needsOf = (a: Answers) => NEEDS.filter((c) => !!a.sp?.includes(c));
 /** In this order: the first ticked chip with a trip decides it (Dulan, 2026-12-06). */
 export const SPECIALS: Special[] = ["surf", "birds", "train", "snorkel", "ramayana", "diving", "north", "been"];
 /** Each chip: its specialist trip (or none) and the things that give it, best first. */
@@ -41,6 +45,8 @@ export type Step = "who" | "hm" | "kids" | "ages" | "size" | "ssize" | "mob" | "
 export type PlannerTrip = { slug: string; name: string; nights: number; maxShort: number; stops: string; included: string[]; adds: string[]; hard: string[];
   /** Tickets of the things included on Hard days (the Sigiriya climb): taken out for "no hard climbs" (Dulan, 2026-12-06). */
   hardInc: TicketPrice[]; treatment: { label: string; perPersonUsd: number } | null;
+  /** The longest drive of the trip, for "Good to know" (Dulan, 2026-12-06). */
+  longest?: { from: string; to: string; minutes: number } | null;
   /** Only with the cost model on (decisions.md 2026-12-04): km and kept tickets of the trip, and the km each extra and the beach nights add. */
   cost?: { km: number; tickets: TicketPrice[]; beachKm: number; addKm: Record<string, number> } };
 export type PlannerThing = { id: string; name: string; place?: string | null; kids: boolean; effort: string | null; feelings: string[]; months: number[] | null; offNote: string | null; image: string | null; timeText: string | null };
@@ -209,5 +215,6 @@ export function planQuery(a: Answers, t: PlannerTrip) {
   if (noClimb(a) && t.hardInc.length) q.set("nc", "1");
   if (a.ayur && !t.treatment) q.set("ayx", "1");
   if (a.do?.length) q.set("adds", a.do.join(","));
+  if (needsOf(a).length) q.set("needs", needsOf(a).join(","));
   return q;
 }

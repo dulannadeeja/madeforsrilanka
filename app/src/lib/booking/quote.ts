@@ -68,7 +68,7 @@ async function tripQuote(q: URLSearchParams): Promise<Quote | null> {
     summary: [P("Quote.people", { adults: plan.adults, kids, ages: plan.kids.join(", ") }),
       plan.own ? P("Quote.ownHotels") : P("Quote.hotels", { level: P(`Levels.${plan.level}`), rooms: v.rooms }), vehicleText(v.heads),
       ...(plan.fly ? [P("Quote.fly")] : []), ...(plan.mob ? [P("Quote.mob")] : []),
-      ...(plan.lang === "German" ? [P("Quote.german")] : []), ...(plan.style === "Honeymoon" ? [P("Quote.honeymoon")] : [])],
+      ...(plan.lang === "German" ? [P("Quote.german")] : []), ...(plan.style === "Honeymoon" ? [P("Quote.honeymoon")] : []), ...(plan.needs ?? []).map((c) => P(({ stepfree: "Quote.needStepfree", vegan: "Quote.needVegan", pool: "Quote.needPool" } as const)[c]))],
     dateLabel: P("Quote.arrive"), minDate: lkDate(14), date: isoDate(one(q, "from")), tripSlug: t.slug,
     query: `trip=${t.slug}&${planToQuery(plan)}`, own: plan.own, ownStays: plan.own ? Object.entries(v.stay) : [], people: v.heads,
     childSeat: plan.kids.some((a) => a <= 7), backHref: `/trips/${t.slug}?${planToQuery(plan)}`,

@@ -3,6 +3,7 @@ import { costModelOn, withMargin, experiencePrice, ticketCost, get, hotelAdjustm
 import { tripCost } from "./cost-info";
 import { dayPlaces, isDeparture, maxShorter, shorten, stayNights, stopNumbers, type Day } from "@/lib/trips/days";
 import type { TripDetail } from "@/lib/data/trip";
+import { NEEDS, type Need } from "@/lib/planner";
 
 export type Style = "Couple" | "Family" | "Honeymoon" | "Friends" | "Solo";
 export type Plan = {
@@ -11,6 +12,7 @@ export type Plan = {
   mob: boolean; fly: boolean; ayx: boolean; lang: "English" | "German"; up: boolean; adds: string[]; variant: string;
   drop: string[]; // included activities the guest removed (Dulan, 2026-12-04)
   nc?: boolean; // "No hard climbs" (Dulan, 2026-12-06): each Hard day becomes a rest day, its ticket off the price
+  needs?: Need[]; // told in the planner (Dulan, 2026-12-06): step-free room, vegan food, a pool. No price change; the crew asks each hotel
 };
 
 /** The day that replaces a Hard day for "No hard climbs" guests (Dulan, 2026-12-06). */
@@ -35,6 +37,7 @@ export function planFromQuery(t: TripDetail, search: string): Plan {
   if (q.get("mob") === "1") p.mob = true;
   if (q.get("nc") === "1") p.nc = true;
   if (q.get("ayx") === "1" && !t.treatment) p.ayx = true;
+  const needs = NEEDS.filter((c) => (q.get("needs") ?? "").split(",").includes(c)); if (needs.length) p.needs = needs;
   const adds = (q.get("adds") ?? "").split(",").filter((id) => t.prices[id]); if (adds.length) p.adds = adds;
   const rooms = num("rooms"); if (Number.isInteger(rooms) && rooms >= 1 && rooms <= 12) p.rooms = rooms;
   if (q.get("own") === "1") p.own = true;
@@ -62,6 +65,7 @@ export function planToQuery(p: Plan) {
   if (p.nc) q.set("nc", "1");
   if (p.fly) q.set("fly", "1");
   if (p.ayx) q.set("ayx", "1");
+  if (p.needs?.length) q.set("needs", p.needs.join(","));
   if (p.own) q.set("own", "1");
   if (p.up) q.set("up", "1");
   if (p.lang !== "English") q.set("lang", p.lang);
