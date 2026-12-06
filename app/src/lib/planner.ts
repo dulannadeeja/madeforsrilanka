@@ -30,6 +30,13 @@ export const SPECIAL_TRIPS: Record<Exclude<Special, "been">, [string | null, str
 };
 /** "Been here before": trips built on the classic loop lose 40%. */
 export const CLASSIC_LOOP = ["the-classic", "deep-dive", "full-island", "honeymoon", "family-island"];
+/** "Another size" counters: [min, max] per counter, and where they start (Dulan, 2026-12-06). 8 adults and 6 children match the trip page. */
+export const GROUP = {
+  kids: { a: [1, 8], c: [1, 6], start: [2, 1] },
+  size: { a: [2, 8], start: [2] },
+  ssize: { a: [2, 8], start: [5] },
+} as const satisfies Record<string, { a: readonly [number, number]; c?: readonly [number, number]; start: readonly number[] }>;
+export type GroupStep = keyof typeof GROUP;
 export type Step = "who" | "hm" | "kids" | "ages" | "size" | "ssize" | "mob" | "pace" | "mon" | "len" | "hol" | "feel" | "sp" | "do" | "level";
 export type PlannerTrip = { slug: string; name: string; nights: number; maxShort: number; stops: string; included: string[]; adds: string[]; hard: string[];
   /** Tickets of the things included on Hard days (the Sigiriya climb): taken out for "no hard climbs" (Dulan, 2026-12-06). */

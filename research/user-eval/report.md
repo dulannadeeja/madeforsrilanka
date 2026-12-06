@@ -84,3 +84,9 @@ No price change (Dulan). Solo guests now read the cost per night (about USD 197 
 ## After fix 6 (2026-12-06): month note in "OK" months
 
 No ranking change (Dulan). T50 (May, wanted the east coast) still gets Heart of the Island, but the result now says "May: some rain is possible this month. For a drier beach in May, ask us to end on the east coast." T44 (January) was a judge mistake: Galle is in season then.
+
+## After fix 8 (2026-12-06): any group size
+
+The group questions now end with "Another size" (− / + counters). H03 can enter 3 adults and 1 child (before: priced as 4 adults and 1 child). H07 and H11 can enter 2 friends (before: had to pick 3). Checked in the mockup test and in the app.
+
+Problem 7: 3 new draft trips were added to `research/gaps/draft-trips.json` (Two Bases, No Rush; Elephants & Tea Mist; Under the Reef). They are hidden until the owner checks them, so the guest results do not change yet.

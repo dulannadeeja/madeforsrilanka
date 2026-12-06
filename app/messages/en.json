@@ -1190,7 +1190,10 @@
         "been": "Been here before"
       },
       "otherNights": "Another number",
-      "otherNightsSmall": "3 to 35 nights"
+      "otherNightsSmall": "3 to 35 nights",
+      "otherSize": "Another size",
+      "otherSizeKids": "Any number of adults and children",
+      "otherSizeSmall": "2 to 8 people"
     },
     "ayur": "I'd like Ayurveda treatment days",
     "continueWith": "Continue with {feels}",
@@ -1313,7 +1316,15 @@
     "soloLine": "Travelling alone: about {night} a night. With a friend: {duo} each.",
     "monthNote": "{month}: {note}.",
     "okRain": "Some rain is possible this month",
-    "eastEnd": "For a drier beach in {month}, ask us to end on the east coast."
+    "eastEnd": "For a drier beach in {month}, ask us to end on the east coast.",
+    "gAdults": "Adults",
+    "gKids": "Children, under 18",
+    "gPeople": "People",
+    "lessOne": "One less: {what}",
+    "moreOne": "One more: {what}",
+    "gMoreKids": "More than {a} adults or {c} children? Message us and we plan it with you.",
+    "gMore": "More than {n} people? Message us and we plan it with you.",
+    "continueGroup": "Continue with {label}"
   },
   "Things": {
     "metaTitle": "Things to do in Sri Lanka: day trips with hotel pickup · MadeForSriLanka",

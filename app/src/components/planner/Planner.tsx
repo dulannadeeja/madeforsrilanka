@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 import { MONTH_IDS, useMonths } from "@/i18n/months";
 import { experiencePrice, get } from "@/lib/pricing";
 import { alsoTrips, chooseTrip, chipAdds, hasSpecial, specialMet, specials, CLASSIC_LOOP, SPECIALS, SPECIAL_TRIPS, type Special, noClimb, paceOf, swapsFor, tooFast, childAges, FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
-  toFeel, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
+  toFeel, GROUP, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
 import { useKotiya } from "@/lib/useKotiya";
 import type { PlannerData } from "@/lib/data/planner";
 import { Icon } from "@/components/ui/Icon";
@@ -20,6 +20,7 @@ import homeData from "@/content/home-data.json";
 type Opt = [string | number, string, string?];
 type PlanT = ReturnType<typeof useTranslations<"Plan">>;
 const WHO_KEY: Record<string, Answers["who"]> = { friends: "friends", couples: "couple", families: "family", slow: "slow", solo: "solo" };
+const isGroup = (s: Step): s is GroupStep => s in GROUP;
 const KIDS = [[2, 1], [2, 2], [2, 3], [1, 1], [1, 2], [4, 1], [4, 2], [6, 1], [6, 2]] as const;
 const AGES = ["u5", "5-12", "teen", "mix"] as const;
 const PACES: Pace[] = ["fewer", "noclimb", "easy"];
@@ -58,7 +59,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const ROWS = rowsOf(tp);
   const formatMoney = useMoney(); // prices in the visitor's currency
   const { answers: saved, save } = useKotiya();
-  const [sel, setSel] = useState<Feel[] | null>(null), [dsel, setDsel] = useState<string[] | null>(null), [psel, setPsel] = useState<Pace[] | null>(null), [ssel, setSsel] = useState<Special[] | null>(null), [lnum, setLnum] = useState<number | null>(null), [talk, setTalk] = useState(false);
+  const [sel, setSel] = useState<Feel[] | null>(null), [dsel, setDsel] = useState<string[] | null>(null), [psel, setPsel] = useState<Pace[] | null>(null), [ssel, setSsel] = useState<Special[] | null>(null), [lnum, setLnum] = useState<number | null>(null), [gn, setGn] = useState<number[] | null>(null), [talk, setTalk] = useState(false);
   const top = useRef<HTMLDivElement>(null), done = useRef(false);
   // Presets from links: group, feelings and month (home "Plan your kind of trip"), a trip's nights (trip page), saved things to do.
   // the dark price bar on phones: lift the "Talk to us" button above it
@@ -80,9 +81,9 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   // Home "Plan your kind of trip" feelings, 1 or 2 (older keys in old links are moved to the new tiles).
   const feelPre = [...new Set((preset.feel ?? "").split(",").map(toFeel).filter((f): f is Feel => !!f))].slice(0, 2);
   const curSel = sel ?? a.feel ?? feelPre, curPace = psel ?? a.pace ?? [], curSp = ssel ?? a.sp ?? [];
-  const set = (p: Partial<Answers>) => { save({ ...a, tpick: undefined, ...p }); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
-  const edit = (s: Step) => { const st = steps(a), i = st.indexOf(s === "hol" ? "len" : s); if (i < 0) return; const n = { ...a }; st.slice(i).forEach((x) => delete n[x]); delete n.tpick; if (s === "len" || s === "hol") delete n.hol; save(n); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); };
-  const reset = () => { save({}); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); };
+  const set = (p: Partial<Answers>) => { save({ ...a, tpick: undefined, ...p }); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
+  const edit = (s: Step) => { const st = steps(a), i = st.indexOf(s === "hol" ? "len" : s); if (i < 0) return; const n = { ...a }; st.slice(i).forEach((x) => delete n[x]); delete n.tpick; if (s === "len" || s === "hol") delete n.hol; save(n); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); };
+  const reset = () => { save({}); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); };
   const t = chooseTrip(a, data.trips, data.match, data.things), also = alsoTrips(a, data.trips, data.match, data.things), T = data.trips[t.slug], nd = nightsDelta(a, t), n0 = nights(a);
   const priced = n0 ? planPrice({ ...a, level: a.level ?? "Boutique" }, t, data.settings, data.prices, data.vehicles) : null;
   const [ad, ch] = people(a), heads = ad + ch;
@@ -175,7 +176,29 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     <button type="button" onClick={() => setLnum(typeof a.len === "number" ? a.len : 10)} className="flex min-h-14 w-full items-center justify-between gap-3 rounded-[16px] bg-card px-4 py-3 text-left shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint">
       <span className="grid"><b className="font-semibold">{tp("opt.otherNights")}</b><small className="text-small text-mute">{tp("opt.otherNightsSmall")}</small></span><Icon name="chev" /></button>
     {rowBtn("len", "help", tp("opt.help"))}</div>;
-  else body = <div className="grid gap-2">{ROWS[nx]!.map(([v, l, s]) => rowBtn(nx, v, l, s))}</div>;
+  else if (isGroup(nx) && gn) { // "Another size": any group up to 8 adults and 6 children (Dulan, 2026-12-06)
+    const L = GROUP[nx], kidsStep = nx === "kids", [ga, gc = 0] = gn;
+    const bump = (i: number, d: number, [lo, hi]: readonly [number, number]) => setGn(gn.map((v, j) => (j === i ? Math.min(hi, Math.max(lo, v + d)) : v)));
+    const counter = (label: string, i: number, v: number, r: readonly [number, number]) => (
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <b className="font-semibold">{label}</b>
+        <div role="group" aria-label={label} className="flex items-center gap-6">
+          <button type="button" aria-label={tp("lessOne", { what: label })} disabled={v <= r[0]} onClick={() => bump(i, -1, r)} className="grid size-14 place-items-center rounded-full bg-card text-[28px] shadow-[inset_0_0_0_1px_var(--color-line)] disabled:opacity-35">−</button>
+          <b aria-live="polite" className="min-w-[2ch] text-center text-[28px] font-medium tabular-nums">{v}</b>
+          <button type="button" aria-label={tp("moreOne", { what: label })} disabled={v >= r[1]} onClick={() => bump(i, 1, r)} className="grid size-14 place-items-center rounded-full bg-card text-[28px] shadow-[inset_0_0_0_1px_var(--color-line)] disabled:opacity-35">+</button>
+        </div>
+      </div>);
+    const label = kidsStep ? tp("opt.kids", { a: ga, c: gc }) : tp("opt.people", { n: ga });
+    body = (
+      <div className="grid gap-4">
+        {kidsStep ? <>{counter(tp("gAdults"), 0, ga, L.a)}{counter(tp("gKids"), 1, gc, GROUP.kids.c)}</> : counter(tp("gPeople"), 0, ga, L.a)}
+        <p className="text-mute">{kidsStep ? tp("gMoreKids", { a: GROUP.kids.a[1], c: GROUP.kids.c[1] }) : tp("gMore", { n: L.a[1] })}</p>
+        <Button variant="ink" large onClick={() => set(kidsStep ? { kids: `${ga},${gc}` } : { [nx]: ga })}>{tp("continueGroup", { label })} <Icon name="chev" /></Button>
+      </div>);
+  }
+  else body = <div className="grid gap-2">{ROWS[nx]!.map(([v, l, s]) => rowBtn(nx, v, l, s))}
+    {isGroup(nx) && <button type="button" onClick={() => setGn([...GROUP[nx].start])} className="flex min-h-14 w-full items-center justify-between gap-3 rounded-[16px] bg-card px-4 py-3 text-left shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint">
+      <span className="grid"><b className="font-semibold">{tp("opt.otherSize")}</b><small className="text-small text-mute">{tp(nx === "kids" ? "opt.otherSizeKids" : "opt.otherSizeSmall")}</small></span><Icon name="chev" /></button>}</div>;
 
   const whoText = a.who === undefined ? "" : a.who === "couple" ? tp(a.hm === 1 ? "who.coupleHm" : "who.couple") : a.who === "family" ? (a.kids ? tp("opt.kids", { a: ad, c: ch }) : tp("who.family"))
     : a.who === "friends" ? (a.size ? tp("who.friendsN", { n: a.size }) : tp("who.friends")) : a.who === "slow" ? (a.ssize ? (a.ssize === 2 ? tp("who.slowTwo") : tp("who.slowN", { n: ad })) : tp("who.slow")) : tp("who.solo");

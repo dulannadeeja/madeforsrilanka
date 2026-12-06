@@ -33,6 +33,14 @@ for(const w of [390,768,1280]){console.log('=== '+w);const p=await b.newPage({vi
  if(w!==768){await p.screenshot({path:'rpframes/pl-'+w+'b.png'})}
  await tap('[data-kfdone]');await tap('[data-kspdone]');await tap('[data-kdodone]');await tap('[data-kans="level"][data-v="Simple"]');await p.waitForTimeout(200);
  if(w!==768){await p.screenshot({path:'rpframes/pl-'+w+'c.png'})}
+ await tap('[data-kreset]');await tap('[data-kans="who"][data-v="friends"]');await tap('[data-kgn="0"]');
+ ok(await ev(()=>/Continue with 2 people/.test(document.querySelector('.kf-go').textContent)),'friends: Another size opens a counter at 2');
+ await tap('[data-kgn="a:-1"]');ok(await ev(()=>/2 people/.test(document.querySelector('.kf-go').textContent)),'friends: counter stops at 2');
+ await tap('.kf-go');ok(await ev(()=>/2 friends/.test(document.getElementById('ksum').textContent)),'2 friends in summary');
+ await tap('.ks-r[data-kedit="who"]');await tap('[data-kans="who"][data-v="family"]');await tap('[data-kgn="0"]');await tap('[data-kgn="a:1"]');
+ ok(await ev(()=>document.querySelector('.kf-go').getAttribute('data-v')==='3,1'),'family: 3 adults, 1 child');
+ await tap('.kf-go');ok(await ev(()=>/3 adults, 1 child/.test(document.getElementById('ksum').textContent)),'3 adults + child in summary');
+ ok(await ev(()=>document.documentElement.scrollWidth)===w,'no sideways scroll after counter');
  ok(await ev(()=>document.documentElement.scrollWidth)===w,'no sideways scroll');
  ok(errs.length===0,'no errors '+errs.join('; '));await p.close()}
 console.log(fails+' failures');await b.close()})();
