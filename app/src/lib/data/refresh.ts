@@ -3,7 +3,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { revalidatePath } from "next/cache";
 
 /**
- * Pages refresh as soon as data changes (step 7.5, decisions.md 2026-12-04). Pages also rebuild every 5 minutes as a safety net.
+ * Pages refresh as soon as data changes (step 7.5, decisions.md 2026-12-04). Pages also rebuild once a day as a safety net (Dulan 2026-12-06: fewer database reads, to stay inside the free Neon plan).
  * `refreshSite()` rebuilds every page on its next visit: call it after changing prices, trips or things to do
  * (today: `npm run refresh`; later: the admin's "Publish"). Booking, payment and My booking pages always read fresh data.
  */

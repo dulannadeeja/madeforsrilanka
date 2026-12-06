@@ -6,7 +6,7 @@ import { getCatalog } from "@/lib/data/catalog";
 import { TripView } from "@/components/trip/TripView";
 import { canonical } from "@/lib/seo/site-map";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 export async function generateStaticParams() { return (await getCatalog()).trips.map((t) => ({ slug: t.slug })); }
 
 /** Trip length for the long title: 2, 3 or 4 weeks, else the days. */

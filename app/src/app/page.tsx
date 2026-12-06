@@ -23,7 +23,7 @@ import { Money } from "@/components/ui/Money";
 import { getTranslations } from "next-intl/server";
 import { canonical } from "@/lib/seo/site-map";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations("Site"))("title"), alternates: canonical("/") };
 }

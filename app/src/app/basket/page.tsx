@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Basket");
   return { title: t("metaTitle"), robots: { index: false } };
 }
-export const revalidate = 300;
+export const revalidate = 86400;
 
 /** The basket (decisions.md 2026-11-29 and 2026-12-03, step 1 of 3): what the visitor picked, priced on the server. Kept in this browser only. */
 export default async function Page() {
