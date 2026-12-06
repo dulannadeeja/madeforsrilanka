@@ -37,7 +37,7 @@ export function SiteHeader() {
     [t("allTrips"), "/trips"], [t("kotiya"), "/plan"], [t("hire"), "/car-hire"],
   ];
   const TODO: [string, string][] = [[t("things"), "/things-to-do"], [t("places"), "/places"]];
-  const GUIDES: [string, string][] = [[t("beforeYouGo"), "/before-you-go"], [t("safetyWhatIf"), "/safety"]];
+  const GUIDES: [string, string][] = [[t("beforeYouGo"), "/#basics"], [t("safetyWhatIf"), "/safety"]];
   const [floating, setFloating] = useState(false);
   const [menu, setMenu] = useState(false);
   const [sub, setSub] = useState<string | null>(null);
@@ -63,7 +63,7 @@ export function SiteHeader() {
           <nav aria-label={t("main")} className="hidden items-center gap-1 lg:flex">
             <Link href="/trips" className={link}>{t("trips")}</Link>
             <Link href="/things-to-do" className={link}>{t("things")}</Link>
-            <Link href="/before-you-go" className={link}>{t("beforeYouGo")}</Link>
+            <Link href="/#basics" className={link}>{t("beforeYouGo")}</Link>
             <Link href="/crew" className={link}>{t("crew")}</Link>
           </nav>
           <div className="flex items-center gap-2">

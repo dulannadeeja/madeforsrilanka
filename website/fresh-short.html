@@ -2107,7 +2107,7 @@ const M={
 const TRIPS=[
  {name:"Quick Taste",slug:"quick-taste",n:5,img:"sigiriya-main",stops:["Airport","Sigiriya","Kandy","Coast"],from:1180,best:"a short first look, or before a beach week"},
  {name:"The Classic",slug:"the-classic",n:7,img:"ella-main",stops:["Airport","Sigiriya","Kandy","Ella","Yala","Galle"],from:1910,best:"a first visit, with the big highlights and no rush",pick:1},
- {name:"Deep Dive",slug:"deep-dive",n:10,img:"yala-main",stops:["All of The Classic","Polonnaruwa","Nuwara Eliya","hidden falls"],from:2640,best:"slower days, more nature and old cities"},
+ {name:"Deep Dive",slug:"deep-dive",n:10,img:"yala-main",stops:["All of First Love","Polonnaruwa","Nuwara Eliya","hidden falls"],from:2640,best:"slower days, more nature and old cities"},
  {name:"The Full Island",slug:"full-island",n:14,img:"mirissa-main",stops:["The whole island","3 beach nights","village stay"],from:3420,best:"seeing it all, with beach days to rest"}];
 const DAY=[["Spot a leopard at sunrise","yala-main","12 h","USD 190 for 1–2"],["Hidden waterfalls by 4×4","suv","7 h","USD 160 for 1–2"],["Meet a blue whale at dawn","mirissa-main","5 h","USD 120 for 1–2"],["Galle Fort at sunset","galle-main","3 h","USD 85 for 1–2"]];
 const STOPS=[
@@ -2638,7 +2638,7 @@ TRIPS.push(
  {name:"South Coast Escape",slug:"south-coast-escape",n:3,img:"beach-sunset",stops:["Our village","Mirissa","Galle"],best:"a short break by the sea",lead:"Three easy days on the south coast: our village, the sea and Galle Fort."},
  {name:"4×4 Adventure",slug:"adventure-4x4",n:6,img:"suv",stops:["Rafting","Ella hikes","Arugam Bay","Yala","Hidden falls"],best:"friends and active travellers",lead:"Rapids, hill hikes, a surf town, leopards and hidden waterfalls, in a private 4×4."});
 TRIPS[0].lead="Sigiriya, Kandy and the south coast in five days. A first look, or a start before a beach week.";
-TRIPS[2].lead="All of The Classic, plus old cities, tea country and hidden falls, with slower days.";
+TRIPS[2].lead="All of First Love, plus old cities, tea country and hidden falls, with slower days.";
 TRIPS[3].lead="The whole island in two weeks: old capitals, the east coast, tea hills, Yala and our village.";
 const TG={"quick-taste":["friends","solo"],"the-classic":["couples","families","friends","solo"],"deep-dive":["slow","couples"],"full-island":["slow","families","couples"],"honeymoon":["couples"],"family-adventure":["families"],"wildlife-whales":["couples","families","friends","solo"],"culture-temples":["slow","solo"],"south-coast-escape":["couples","slow","solo"],"adventure-4x4":["friends","solo"]};
 const TGL=[["all","All"],["couples","Couples"],["families","Families"],["slow","Slow & easy"],["friends","Friends"],["solo","Solo"],["short","Short trips"]];
@@ -3212,9 +3212,9 @@ function home(){steps(0);const pc=price(S.pk),mq=PLACES.map(p=>`<b>${p[0]}${p[2]
  </div></section>
 
  <section class="sec white" id="basics"><div class="wrap basics2">
-  <div><h2 class="h2">Before you fly</h2><p class="lead">The four things guests ask us most. Short answers here, full guides written by us.</p>
+  <div><h2 class="h2">Before you fly</h2><p class="lead">The four things guests ask us most, with short answers.</p>
    <p class="bask">Something else? <button class="blink" data-done="Opens WhatsApp. A real person from our crew answers, not a bot.">Ask us on WhatsApp ${I.chev}</button></p></div>
-  <div class="bqs"><details class="bq" open><summary>Do I need a visa?<i aria-hidden="true"></i></summary><p>Most visitors apply online for an ETA before they fly. Check the official government site for your country.</p><button class="blink" aria-label="Read the visa guide" data-done="The visa guide opens here.">Read the full guide ${I.chev}</button></details><details class="bq"><summary>How do we get around?<i aria-hidden="true"></i></summary><p>Distances look short, but roads are slow. Your driver-guide plans days with real drive times, so you are never rushed.</p><button class="blink" aria-label="Read the getting-around guide" data-done="The getting-around guide opens here.">Read the full guide ${I.chev}</button></details><details class="bq"><summary>When is the best time to go?<i aria-hidden="true"></i></summary><p>Two monsoons hit different coasts. The south and west are best from December to April, the east coast from May to September.</p><button class="blink" aria-label="Read the when-to-go guide" data-done="The when-to-go guide opens here.">Read the full guide ${I.chev}</button></details><details class="bq"><summary>What about money?<i aria-hidden="true"></i></summary><p>The currency is the Sri Lankan rupee. Cards work in most hotels. Carry some cash for small shops and tips.</p><button class="blink" aria-label="Read the money guide" data-done="The money guide opens here.">Read the full guide ${I.chev}</button></details></div>
+  <div class="bqs"><details class="bq" open><summary>Do I need a visa?<i aria-hidden="true"></i></summary><p>Most visitors apply online for an ETA before they fly. Check the official government site for your country.</p></details><details class="bq"><summary>How do we get around?<i aria-hidden="true"></i></summary><p>Distances look short, but roads are slow. Your driver-guide plans days with real drive times, so you are never rushed.</p></details><details class="bq"><summary>When is the best time to go?<i aria-hidden="true"></i></summary><p>Two monsoons hit different coasts. The south and west are best from December to April, the east coast from May to September.</p></details><details class="bq"><summary>What about money?<i aria-hidden="true"></i></summary><p>The currency is the Sri Lankan rupee. Cards work in most hotels. Carry some cash for small shops and tips.</p></details></div>
  </div></section>
 
  ${talkStrip()}<footer class="f"><div class="wrap">

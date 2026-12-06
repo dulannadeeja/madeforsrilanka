@@ -139,7 +139,6 @@
     "plan": "Plan my trip",
     "hire": "Car + driver-guide",
     "beforeYouGo": "Before you go",
-    "guides": "Travel guides",
     "faq": "FAQ",
     "places": "Places to visit",
     "safety": "Safety",
@@ -207,11 +206,6 @@
     "fewer": "One {unit} fewer",
     "more": "One {unit} more",
     "freeWithGuide": "Free with your guide"
-  },
-  "BeforeYouGo": {
-    "title": "Before you go · MadeForSriLanka",
-    "heading": "Before you go",
-    "line": "Travel guides, the FAQ and safety."
   },
   "Home": {
     "kotiya": {
@@ -322,7 +316,7 @@
     },
     "basics": {
       "title": "Before you fly",
-      "lead": "The four things guests ask us most. Short answers here, full guides written by us.",
+      "lead": "The four things guests ask us most, with short answers.",
       "else": "Something else?",
       "ask": "Ask us on WhatsApp",
       "qs": {
@@ -342,8 +336,7 @@
           "q": "What about money?",
           "a": "The currency is the Sri Lankan rupee. Cards work in most hotels. Carry some cash for small shops and tips."
         }
-      },
-      "guide": "Read the full guide"
+      }
     },
     "raptor": {
       "oneDay": "One day",
