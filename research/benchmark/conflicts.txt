@@ -1,0 +1,19 @@
+Counter({'FAMILY-included': 4, 'FAMILY-HARD-DAY': 4, 'PART-SEASON-included': 3, 'OFF-SEASON-add-on': 2, 'SLOW-HARD': 2, 'DRIVE-5-6H': 2, 'OFF-SEASON-included': 1})
+the-classic | main | Day 2 | FAMILY-included | sigiriya kids=True effort=Hard
+the-classic | main | Day 2 | OFF-SEASON-add-on | minneriya runs ['Jul', 'Aug', 'Sep', 'Oct'], trip great ['Dec', 'Jan', 'Feb', 'Mar', 'Apr']
+the-classic | main | Day 2 | FAMILY-HARD-DAY | Climb the palace on a rock
+deep-dive | main | Day 2 | SLOW-HARD | sigiriya
+deep-dive | main | Day 3 | OFF-SEASON-add-on | minneriya runs ['Jul', 'Aug', 'Sep', 'Oct'], trip great ['Dec', 'Jan', 'Feb', 'Mar', 'Apr']
+full-island | main | Day 2 | FAMILY-included | sigiriya kids=True effort=Hard
+full-island | main | Day 2 | FAMILY-HARD-DAY | Climb the palace on a rock
+wildlife-whales | main | Day 3 | DRIVE-5-6H | sigiriya->yala 5h56 (267 km) estimated
+green-season-east | main | Day 2 | FAMILY-included | sigiriya kids=True effort=Hard
+green-season-east | main | Day 2 | FAMILY-HARD-DAY | Climb the palace on a rock
+green-season-east | main | Day 3 | PART-SEASON-included | minneriya not in ['Jun']
+family-island | main | Day 2 | OFF-SEASON-included | minneriya runs ['Jul', 'Aug', 'Sep', 'Oct'], trip great ['Dec', 'Jan', 'Feb', 'Mar', 'Apr']
+grand-island | main | Day 3 | SLOW-HARD | sigiriya
+summer-island | main | Day 3 | PART-SEASON-included | minneriya not in ['Jun']
+summer-family | main | Day 2 | PART-SEASON-included | minneriya not in ['Jun']
+christmas | main | Day 2 | FAMILY-included | sigiriya kids=True effort=Hard
+christmas | main | Day 2 | FAMILY-HARD-DAY | Climb the palace on a rock
+wildlife-birds | main | Day 8–10 | DRIVE-5-6H | yala->sigiriya 5h56 (267 km) estimated
