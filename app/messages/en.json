@@ -987,7 +987,13 @@
       "toAirport": "Drive to the airport for your flight",
       "shortDrive": "Short drive",
       "seeMore": "See {n, plural, one {# more day} other {# more days}}",
-      "sample": "Sample day plan. We fit it around you."
+      "sample": "Sample day plan. We fit it around you.",
+      "added": "({n} added)",
+      "addNight": "Add a night in {place}",
+      "removeNight": "Remove the added night",
+      "long": "<b>This day becomes about {time}</b> ({drive} of it driving). A good day is up to 10 h.",
+      "longSub": "about {time} · long day",
+      "takeOut": "Take out {name}"
     },
     "Map": {
       "mapOf": "Map of {name}",
@@ -2065,7 +2071,9 @@
     "yourBookingLower": "your booking",
     "needStepfree": "Step-free room: we ask each hotel",
     "needVegan": "Vegan or vegetarian food",
-    "needPool": "Need a pool: we check each hotel"
+    "needPool": "Need a pool: we check each hotel",
+    "addedNights": "Added nights: {list}",
+    "longDay": "Long day: {day}, about {hours} h (from the guest's changes)"
   },
   "Lines": {
     "car": "Car, driver-guide and every km",

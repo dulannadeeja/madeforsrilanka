@@ -374,3 +374,9 @@ Ready trips first (Dulan, 2026-11-29): the trips section moved right after the h
 ## Extras out of season (Dulan, 2026-12-06)
 
 On a trip day, an extra that does not run in every one of the trip's best months gets "· Only Jul–Oct" after its price, in ink, medium weight. The guest can still add it. Months read as short runs ("Dec–May").
+
+## Long days and extra nights (Dulan, 2026-12-06)
+
+- **Add a night.** The night line of each trip day ("☾ 1 night in Ella") gets a small outline button under it: "+ Add a night in Ella · USD 120". Once added, the line reads "2 nights in Ella (1 added)" and the button becomes "Remove the added night". Up to 3 added nights per stop. The day labels after it move on by one ("Day 7" becomes "Day 8").
+- **A long day.** When the guest's changes make a day too long, a tint box sits under that day's list, always visible (also when the day is folded, as a line in the day's subtitle: "About 11 h · long day"). Box text: "**This day becomes about 11 h** (5 h 30 of it driving). A good day is up to 10 h." Then one-tap buttons, 44 px, outline: "Add a night in Ella · USD 120" first, then "Take out Ella Rock" for each extra the guest added that day. The guest can still book.
+- Planned days never show the box by themselves.

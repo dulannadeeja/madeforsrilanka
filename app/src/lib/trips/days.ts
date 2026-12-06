@@ -132,3 +132,16 @@ export function tripFacts(days: Day[], legs: Record<string, Leg>, coords: Record
   const arrive = all[0]?.from === "airport" ? all[0].leg.minutes : null, last = all[all.length - 1], depart = last?.to === "airport" ? last.leg.minutes : null;
   return { hard: days.filter((d) => d.effort === "Hard").length, km, longest, arrive, depart };
 }
+
+/** The most nights a guest can add at one stop (Dulan, 2026-12-06). */
+export const MAX_ADDED_NIGHTS = 3;
+/** Add nights at stops ("Add a night in Ella", Dulan 2026-12-06): the first day that ends at each stop gets them; later day labels move on. */
+export function addNights(days: Day[], xn: Record<string, number>) {
+  if (!Object.values(xn).some((n) => n > 0)) return days;
+  const d = days.map((x) => ({ ...x })), dep = d.length > 0 && isDeparture(d[d.length - 1]), st = dep ? d.length - 1 : d.length, P = dayPlaces(d);
+  const len = d.map((x, i) => (i < st ? dayLength(x.dayLabel) || 1 : 1)), done = new Set<string>();
+  for (let i = 0; i < st; i++) { const p = P[i][1]; if (xn[p] > 0 && !done.has(p)) { len[i] += Math.min(MAX_ADDED_NIGHTS, xn[p]); done.add(p); } }
+  let day = 1;
+  d.forEach((x, i) => { const l = len[i]; x.dayLabel = l > 1 ? `Day ${day}–${day + l - 1}` : `Day ${day}`; day += l; });
+  return d;
+}

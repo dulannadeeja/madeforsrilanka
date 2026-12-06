@@ -1,7 +1,8 @@
 /** A trip plan (the guest's choices) → days, stays and the price. Used by the trip page in the browser and by booking on the server. */
 import { costModelOn, withMargin, experiencePrice, ticketCost, get, hotelAdjustment, priceTrip, rooms as roomCount, heads as headCount, type HotelLevel, type TripPlan } from "@/lib/pricing";
 import { tripCost } from "./cost-info";
-import { dayPlaces, isDeparture, maxShorter, shorten, stayNights, stopNumbers, type Day } from "@/lib/trips/days";
+import { addNights, dayPlaces, isDeparture, maxShorter, MAX_ADDED_NIGHTS, shorten, stayNights, stopNumbers, type Day } from "@/lib/trips/days";
+import { dayLoad, longer, type DayLoad, type LoadData } from "@/lib/trips/day-load";
 import type { TripDetail } from "@/lib/data/trip";
 import { NEEDS, type Need } from "@/lib/planner";
 
@@ -12,6 +13,7 @@ export type Plan = {
   mob: boolean; fly: boolean; ayx: boolean; lang: "English" | "German"; up: boolean; adds: string[]; variant: string;
   drop: string[]; // included activities the guest removed (Dulan, 2026-12-04)
   nc?: boolean; // "No hard climbs" (Dulan, 2026-12-06): each Hard day becomes a rest day, its ticket off the price
+  xn?: Record<string, number>; // nights added at stops, e.g. { ella: 1 } ("Add a night in Ella", Dulan 2026-12-06)
   needs?: Need[]; // told in the planner (Dulan, 2026-12-06): step-free room, vegan food, a pool. No price change; the crew asks each hotel
 };
 
@@ -49,6 +51,7 @@ export function planFromQuery(t: TripDetail, search: string): Plan {
   // Removed included activities: only ones with a ticket price that the chosen route includes.
   const inc = new Set((t.routes.find((r) => r.variant === p.variant)?.days ?? []).flatMap((d) => d.included));
   const drop = [...new Set((q.get("drop") ?? "").split(","))].filter((id) => t.tickets?.[id] && inc.has(id)); if (drop.length) p.drop = drop;
+  for (const pair of (q.get("xn") ?? "").split(",")) { const [place, n] = pair.split(":"), k = Number(n); if (place && t.places[place] && Number.isInteger(k) && k >= 1 && k <= MAX_ADDED_NIGHTS) (p.xn ??= {})[place] = k; }
   for (const pair of (q.get("hs") ?? "").split(",")) { const [place, lv] = pair.split(":"); if (place && (LEVELS as string[]).includes(lv)) p.hs[place] = lv as HotelLevel; }
   return p;
 }
@@ -73,13 +76,23 @@ export function planToQuery(p: Plan) {
   if (p.adds.length) q.set("adds", p.adds.join(","));
   if (p.drop.length) q.set("drop", p.drop.join(","));
   const hs = Object.entries(p.hs).map(([k, v]) => `${k}:${v}`).join(","); if (hs) q.set("hs", hs);
+  const xn = Object.entries(p.xn ?? {}).filter(([, n]) => n > 0).map(([k, n]) => `${k}:${n}`).join(","); if (xn) q.set("xn", xn);
   return q;
+}
+
+/** Nights the guest added at stops. */
+export const addedNights = (p: Pick<Plan, "xn">) => Object.values(p.xn ?? {}).reduce((a, n) => a + n, 0);
+
+/** The things a day holds as the plan has it: included ones not removed, and extras the guest added (each on the first day that offers it). */
+function thingsByDay(days: Day[], o: { drop?: string[]; adds?: string[] }) {
+  const seen = new Set<string>();
+  return days.map((d) => [...d.included.filter((id) => !o.drop?.includes(id)), ...d.addOns.filter((id) => o.adds?.includes(id) && !seen.has(id) && (seen.add(id), true))]);
 }
 
 export function toTripPlan(t: TripDetail, p: Plan, stay: Record<string, number>, days?: Day[], east = false): TripPlan {
   const base: TripPlan = { adults: p.adults, childAges: p.kids, rooms: p.rooms ?? undefined, level: p.level };
   const r = roomCount(base);
-  return { ...base, beachNights: Math.max(0, p.nd), shorterBy: Math.max(0, -p.nd), upgrade4x4: p.up, honeymoon: p.style === "Honeymoon",
+  return { ...base, beachNights: Math.max(0, p.nd), shorterBy: Math.max(0, -p.nd), stopNights: addedNights(p), upgrade4x4: p.up, honeymoon: p.style === "Honeymoon",
     ayurvedaAddon: p.ayx, treatment: t.treatment, ownHotels: p.own, addOnIds: p.adds,
     removed: p.drop.map((id) => t.tickets?.[id] ?? t.lockedTickets?.[id]).filter((k) => k !== undefined), hotelAdjustmentUsd: p.own ? 0 : hotelAdjustment(stay, p.hs, p.level, r, t.settings),
     // Cost model (decisions.md 2026-12-04): this plan's km and kept tickets
@@ -92,7 +105,11 @@ export function derive(t: TripDetail, p: Plan) {
   const sh = p.nd < 0 ? shorten(route.days, -p.nd) : { days: route.days, changes: [], done: 0 };
   // "No hard climbs": a Hard day becomes a rest day; its included things leave the day and their tickets come off the price.
   const hardIds = p.nc ? [...new Set(sh.days.filter((d) => d.effort === "Hard").flatMap((d) => d.included))] : [];
-  const days = p.nc ? sh.days.map((d) => (d.effort === "Hard" ? { ...d, title: REST_DAY, effort: "Easy" as const, included: [] } : d)) : sh.days, dep = days.length > 0 && isDeparture(days[days.length - 1]);
+  const ncDays = p.nc ? sh.days.map((d) => (d.effort === "Hard" ? { ...d, title: REST_DAY, effort: "Easy" as const, included: [] } : d)) : sh.days;
+  // Added nights count only at a stop this route sleeps at (Dulan, 2026-12-06).
+  const sleeps = new Set(dayPlaces(ncDays).filter((_, i) => i < ncDays.length - (ncDays.length > 0 && isDeparture(ncDays[ncDays.length - 1]) ? 1 : 0)).map((x) => x[1])); // not the drive to the airport
+  if (p.xn && Object.keys(p.xn).some((k) => !sleeps.has(k) || !(p.xn![k] > 0))) p = { ...p, xn: Object.fromEntries(Object.entries(p.xn).filter(([k, n]) => sleeps.has(k) && n > 0)) };
+  const days = addNights(ncDays, p.xn ?? {}), dep = days.length > 0 && isDeparture(days[days.length - 1]);
   // A removed activity counts only while this route (after any shortening) still includes it.
   const inc = new Set(days.flatMap((d) => d.included));
   if (p.drop.some((id) => !inc.has(id))) p = { ...p, drop: p.drop.filter((id) => inc.has(id)) };
@@ -105,11 +122,20 @@ export function derive(t: TripDetail, p: Plan) {
   const tp = toTripPlan(t, pp, stay, days, east);
   const price = priceTrip(tp, t.nights, t.settings, t.prices);
   const h = headCount(tp), r = roomCount(tp);
-  const nights = t.nights + p.nd;
+  const nights = t.nights + p.nd + addedNights(p);
+  // Day length (decisions.md 2026-12-06): each day as the guest has it, against the same day as we planned it.
+  const ld: LoadData = { legs: t.legs, coords: t.coords, things: t.experiences, points: t.costData?.acts };
+  const plannedP = dayPlaces(route.days), plannedT = thingsByDay(route.days, {}), nowT = thingsByDay(days, { drop: p.drop, adds: p.adds });
+  const long: Record<number, DayLoad & { added: string[] }> = {};
+  rows.forEach((r, i) => {
+    const now = dayLoad(r, nowT[i], ld), pd = route.days[i] ? dayLoad({ dayLabel: route.days[i].dayLabel, from: plannedP[i][0], to: plannedP[i][1] }, plannedT[i], ld) : undefined;
+    if (longer(now, pd)) long[i] = { ...now, added: nowT[i].filter((id) => p.adds.includes(id)) };
+  });
   /** Per-person price for a whole-trip hotel level (hotels changed one by one are left out). */
   const levelPrice = (level: HotelLevel) => priceTrip(toTripPlan(t, { ...pp, level, hs: {} }, stay, days, east), t.nights, t.settings, t.prices).perPerson;
-  const beachExtra = priceTrip(toTripPlan(t, { ...p, nd: 2 }, stayNights(route.days, { beachNights: 2, east, flyOn: p.fly }), route.days, east), t.nights, t.settings, t.prices).total
-    - priceTrip(toTripPlan(t, { ...p, nd: 0 }, stayNights(route.days, { east, flyOn: p.fly }), route.days, east), t.nights, t.settings, t.prices).total;
+  const full = addNights(route.days, p.xn ?? {}); // the beach price is for the full-length trip, with any added nights
+  const beachExtra = priceTrip(toTripPlan(t, { ...p, nd: 2 }, stayNights(full, { beachNights: 2, east, flyOn: p.fly }), full, east), t.nights, t.settings, t.prices).total
+    - priceTrip(toTripPlan(t, { ...p, nd: 0 }, stayNights(full, { east, flyOn: p.fly }), full, east), t.nights, t.settings, t.prices).total;
   const addPrice = (id: string) => (t.prices[id] ? experiencePrice(t.prices[id], h) : 0);
   /** What removing an included activity takes off (0 when it has no ticket price). */
   const dropPrice = (id: string) => {
@@ -118,6 +144,10 @@ export function derive(t: TripDetail, p: Plan) {
     return costModelOn(t.settings) ? withMargin(c, t.settings, "tickets") : c; // with the cost model, the ticket's price includes the tickets margin
   };
   const rate = (l: HotelLevel) => get(t.settings, `hotel.${l}.per_room_night`);
+  const xn = p.xn ?? {};
+  /** What one more night at a stop adds to the total. */
+  const np = new Map<string, number>();
+  const nightPrice = (place: string) => np.get(place) ?? np.set(place, derive(t, { ...p, xn: { ...xn, [place]: (xn[place] ?? 0) + 1 } }).price.total - price.total).get(place)!;
   return { route, rows, departure: dep ? days[days.length - 1] : null, changes: sh.changes, maxShort, east, beach, stay, price, heads: h, rooms: r, nights,
-    levelPrice, beachExtra, addPrice, dropPrice, drop: p.drop, rate, dep };
+    levelPrice, beachExtra, addPrice, dropPrice, drop: p.drop, rate, dep, xn, long, nightPrice };
 }

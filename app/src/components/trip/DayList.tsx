@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { dayLength, driveTime, leg } from "@/lib/trips/days";
+import { dayLength, driveTime, leg, MAX_ADDED_NIGHTS } from "@/lib/trips/days";
 import { monthSpan, offSeasonExtra } from "@/lib/seasons";
 import { useMonths } from "@/i18n/months";
 import { FoldingDay } from "@/components/ui/FoldingDay";
@@ -73,6 +73,36 @@ const nightText = (T: TripCtx, place: string, td: DaysT, tl: (l: "Simple" | "Bou
   return h ? td("hotelLine", { hotel: h, level: tl(lv) }) : "";
 };
 
+const outline = "inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full bg-card px-4 text-left shadow-[inset_0_0_0_1px_var(--color-sand)]";
+/** "Add a night in Ella · +USD 120", or "Remove the added night" (Dulan, 2026-12-06). Only on the first day that sleeps at the stop. */
+function NightButton({ r }: { r: Row }) {
+  const T = useTrip(), td = useTranslations("Trip.Days"), added = T.xn[r.to] ?? 0;
+  if (T.rows.findIndex((x) => x.to === r.to) !== r.i) return null;
+  const setN = (n: number) => T.set({ xn: { ...T.xn, [r.to]: n } });
+  return (
+    <span className="flex flex-wrap gap-2">
+      {added < MAX_ADDED_NIGHTS && <button type="button" onClick={() => setN(added + 1)} className={outline}><span aria-hidden>+</span>{td("addNight", { place: placeName(T.t, r.to) })} <AddPrice usd={T.nightPrice(r.to)} /></button>}
+      {added > 0 && <button type="button" onClick={() => setN(added - 1)} className="inline-flex min-h-[44px] items-center px-1 font-medium underline underline-offset-4">{td("removeNight")}</button>}
+    </span>
+  );
+}
+
+/** "This day becomes about 11 h" with one-tap fixes, when the guest's changes made the day too long (decisions.md 2026-12-06). */
+function LongDay({ r }: { r: Row }) {
+  const T = useTrip(), td = useTranslations("Trip.Days"), tdr = useTranslations("Drive"), l = T.long[r.i];
+  if (!l) return null;
+  const canNight = (T.xn[r.to] ?? 0) < MAX_ADDED_NIGHTS, first = T.rows.findIndex((x) => x.to === r.to);
+  return (
+    <div role="status" className="grid gap-2 rounded-[16px] bg-tint p-3">
+      <p>{td.rich("long", { time: driveTime(l.minutes, tdr), drive: driveTime(l.driving, tdr), b: (c) => <b className="font-semibold">{c}</b> })}</p>
+      <div className="flex flex-wrap gap-2">
+        {canNight && first >= 0 && <button type="button" onClick={() => T.set({ xn: { ...T.xn, [r.to]: (T.xn[r.to] ?? 0) + 1 } })} className={outline}>{td("addNight", { place: placeName(T.t, r.to) })} <AddPrice usd={T.nightPrice(r.to)} /></button>}
+        {l.added.map((id) => <button key={id} type="button" onClick={() => T.set({ adds: T.plan.adds.filter((a) => a !== id) })} className={outline}>{td("takeOut", { name: T.t.experiences[id]?.name ?? id })}</button>)}
+      </div>
+    </div>
+  );
+}
+
 function DayRow({ r }: { r: Row }) {
   const formatMoney = useMoney(); // prices in the visitor's currency
   const T = useTrip(), { t, plan } = T, td = useTranslations("Trip.Days"), tr = useTranslations("Trip"), tl = useTranslations("Levels"), tdr = useTranslations("Drive");
@@ -83,7 +113,7 @@ function DayRow({ r }: { r: Row }) {
   return (
     <div id={`day-${r.i}`} className="scroll-mt-40">
       <FoldingDay number={r.stop || undefined} label={`${r.dayLabel}: ${r.placeText.replace(/ to /g, ", ")}`}
-        subtitle={L ? td("sub", { title: r.title, km: L.km, time: driveTime(L.minutes, tdr) }) : r.title} effort={easier ? td("easyEasier") : r.effort} open={r.i === 0}>
+        subtitle={(L ? td("sub", { title: r.title, km: L.km, time: driveTime(L.minutes, tdr) }) : r.title) + (T.long[r.i] ? " · " + td("longSub", { time: driveTime(T.long[r.i].minutes, tdr) }) : "")} effort={easier ? td("easyEasier") : r.effort} open={r.i === 0}>
         <ol className="grid gap-3">
           <Li dot={k++}><b className="font-semibold">{td("start")}</b><span>{r.i === 0 ? td("pickup") : td("fromHotel", { place: placeName(t, r.from) })}</span>
             {L && <small className="text-small text-mute"><Icon name="car" size={14} className="inline align-[-2px]" /> {td("drive", { time: driveTime(L.minutes, tdr), km: L.km })}{L.passBy ? td("passBy", { place: L.passBy }) : ""}</small>}</Li>
@@ -95,9 +125,10 @@ function DayRow({ r }: { r: Row }) {
               <button type="button" onClick={() => T.openStop(s.key)} className="inline-flex min-h-[44px] w-fit items-center gap-1 font-medium underline underline-offset-4">{tr("seeDetails")} <Icon name="chev" size={16} /></button>
             </Li>
           ); })}
-          <Li dot={<span aria-hidden>☾</span>}><b className="font-semibold">{td.rich("night", { n, place: () => t.places[r.to]?.isPage ? <Link href={`/places/${r.to}`} className="tap underline underline-offset-4">{placeName(t, r.to)}</Link> : placeName(t, r.to) })}</b><small className="text-small text-mute">{nightText(T, r.to, td, tl)}</small></Li>
+          <Li dot={<span aria-hidden>☾</span>}><b className="font-semibold">{td.rich("night", { n, place: () => t.places[r.to]?.isPage ? <Link href={`/places/${r.to}`} className="tap underline underline-offset-4">{placeName(t, r.to)}</Link> : placeName(t, r.to) })}</b><small className="text-small text-mute">{(T.xn[r.to] && T.rows.findIndex((x) => x.to === r.to) === r.i ? td("added", { n: T.xn[r.to] }) + " · " : "") + nightText(T, r.to, td, tl)}</small><NightButton r={r} /></Li>
         </ol>
         <p>🍽 {r.i === 0 ? td("dinner") : r.included.includes("cook") ? td("villageLunch") : td("breakfast")}</p>
+        <LongDay r={r} />
         {alt && <p className="rounded-[16px] bg-tint p-3">{td.rich("easier", { b: (x) => <b>{x}</b>, alt })}</p>}
       </FoldingDay>
     </div>
