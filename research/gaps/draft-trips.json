@@ -726,6 +726,518 @@
    "ownerToCheck": [
     "Day 7 Kosgoda turtles: the owner names a hatchery he trusts (real conservation: no fee to hold or photograph, clean tanks, clear egg source). If he can't, remove the stop before the trip goes live (Dulan, 2026-12-06)."
    ]
+  },
+  {
+   "trip": {
+    "name": "Old Kings & Temple Drums",
+    "slug": "old-kings-temple-drums",
+    "n": 6,
+    "img": "sigiriya-main",
+    "stops": [
+     "Sigiriya",
+     "Polonnaruwa",
+     "Kandy"
+    ],
+    "from": null,
+    "best": "guests with about a week who want temples and history, with no one-night hops",
+    "lead": "A rock palace, an old royal city by bike and the temple of the Tooth in Kandy. Two nights in each place.",
+    "sub": "Jan–Apr, Jul–Sep · rock palace, old city, temple drums",
+    "hide": 1,
+    "status": "Proposed"
+   },
+   "days": [
+    [
+     "Day 1",
+     "Airport to Sigiriya",
+     "Land, then the rock country, with a cave temple on the way",
+     "Easy",
+     [],
+     [
+      "dambulla"
+     ]
+    ],
+    [
+     "Day 2",
+     "Sigiriya",
+     "The palace on a rock, early",
+     "Moderate",
+     [
+      "sigiriya"
+     ],
+     [
+      "pidurangala",
+      "ritigala",
+      "village"
+     ]
+    ],
+    [
+     "Day 3",
+     "Sigiriya to Polonnaruwa",
+     "A short drive to the second old capital",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 4",
+     "Polonnaruwa",
+     "Ruins, statues and a lake, by bike",
+     "Moderate",
+     [
+      "polonnaruwa"
+     ],
+     [
+      "minneriya",
+      "wasgamuwa"
+     ]
+    ],
+    [
+     "Day 5",
+     "Polonnaruwa to Kandy",
+     "Over the hills to the temple city",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 6",
+     "Kandy",
+     "Temple of the Tooth, then the gardens",
+     "Easy",
+     [
+      "tooth"
+     ],
+     [
+      "peradeniya-gardens",
+      "kandy-dance-show",
+      "udawattakele"
+     ]
+    ],
+    [
+     "Day 7",
+     "Kandy to the airport",
+     "Slow morning, then fly",
+     "Easy",
+     [],
+     []
+    ]
+   ],
+   "season": {
+    "key": "A",
+    "ft": null,
+    "note": "Reuse existing key A (great Jan–Apr, Jul–Sep)."
+   },
+   "tft": "A",
+   "troute": [
+    "airport",
+    "sigiriya",
+    "polonnaruwa",
+    "kandy"
+   ],
+   "tname": [
+    "Old Kings & Temple Drums",
+    "Jan–Apr, Jul–Sep · rock palace, old city, temple drums"
+   ],
+   "whoFor": [
+    "couples",
+    "solo",
+    "slow",
+    "friends"
+   ],
+   "tg": [
+    "couples",
+    "solo",
+    "slow"
+   ],
+   "why": "you have about a week and want temples and history, in three bases with two nights each",
+   "group": "Short and special",
+   "theme": [
+    "faith"
+   ],
+   "tbest": "Jan–Apr, Jul–Sep",
+   "sources": [
+    "research/benchmark/theirs.json: P46 Blue Bay (Dambulla 2, Kandy 2, Colombo 2; https://bluebaytravel.co.uk/holidays/sri-lanka/tour/7nts-sri-lanka-private-tour)",
+    "P44 KimKim (Sigiriya 2, Kandy 1, Bentota 1; https://kimkim.com/c/highlights-of-sri-lanka-sigiriya-kandy-bentota-5-days)",
+    "P20 TUI (Anuradhapura 2, Sigiriya 2, Kandy 2; https://www.tui.co.uk/design-your-trip/tour/grand-tour-of-sri-lanka-1)",
+    "P50 KimKim family 7 days (https://www.kimkim.com/c/sri-lanka-for-families-cultural-triangle-south-coast-7-days)",
+    "P14 FantAsia culture (Anuradhapura 1, Habarana 2, Kandy 1; https://fantasiatours.com/viewDetailedItinerary/83)",
+    "https://www.rome2rio.com/s/Kandy/Colombo-Airport",
+    "from our LEGS data: airport|sigiriya, sigiriya|polonnaruwa, polonnaruwa|kandy; PASS: airport|sigiriya via Dambulla",
+    "from our PLC data: Sigiriya, Polonnaruwa best Jan–Sep"
+   ],
+   "doubts": "Sellers mostly use 1-night hops (KimKim Kandy 1, FantAsia Anuradhapura 1, Kandy 1); only TUI, Blue Bay and KimKim Sigiriya use 2. Six nights is our choice for 2+2+2. For a 5-night guest: Sigiriya 3 and Kandy 2, with Polonnaruwa as a day trip (not drafted). Anuradhapura is NOT in this draft (Polonnaruwa chosen because all legs are already in LEGS); the owner may swap. Months reuse key A (Jan–Apr, Jul–Sep). Sources disagree for Oct–Dec: KimKim says the cultural triangle is wettest Oct–Dec, Rough Guides says fairly dry in Nov, Kandy gets 270–305 mm in Oct–Nov. Minneriya is Jul–Oct (old data) or Jul–Aug (new data), Wasgamuwa May–Sep, so those two add-ons are in season only part of the trip's months. Sigiriya effort is Moderate in things data (about 1,200 steps; Hard in the old EXP). Dambulla (2 h) sits on the Day 1 drive (via Dambulla per PASS). Only new leg is Kandy to the airport, one source, checkWithDriver."
+  },
+  {
+   "trip": {
+    "name": "Open Doors",
+    "slug": "open-doors-local-life",
+    "n": 9,
+    "img": "philosophy_tea_train_v2",
+    "stops": [
+     "Sigiriya",
+     "Kandy",
+     "Nuwara Eliya",
+     "Our village"
+    ],
+    "from": null,
+    "best": "guests who want to meet people, cook and pick tea, not only see sights",
+    "lead": "A village walk, temple dance, tea picking with the pluckers and three days in our own village, with a family meal.",
+    "sub": "Dec–Apr · village walks, tea picking, cooking, a home stay",
+    "hide": 1,
+    "status": "Proposed"
+   },
+   "days": [
+    [
+     "Day 1",
+     "Airport to Sigiriya",
+     "Land, then a pool and a nap",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 2",
+     "Sigiriya",
+     "A village walk, a meal cooked at home",
+     "Easy",
+     [
+      "village"
+     ],
+     [
+      "sigiriya",
+      "pidurangala"
+     ]
+    ],
+    [
+     "Day 3",
+     "Sigiriya to Kandy",
+     "Down the spice road, with a garden stop",
+     "Easy",
+     [],
+     [
+      "spice-garden-matale"
+     ]
+    ],
+    [
+     "Day 4",
+     "Kandy",
+     "Temple drums and dance in the evening",
+     "Easy",
+     [
+      "kandy-dance-show"
+     ],
+     [
+      "tooth",
+      "peradeniya-gardens",
+      "udawattakele"
+     ]
+    ],
+    [
+     "Day 5",
+     "Kandy to Nuwara Eliya",
+     "Up through the tea hills, with a tea factory",
+     "Easy",
+     [],
+     [
+      "tea"
+     ]
+    ],
+    [
+     "Day 6",
+     "Nuwara Eliya",
+     "Pick tea leaves with the pluckers",
+     "Easy",
+     [
+      "tea-plucking"
+     ],
+     [
+      "gregory-lake"
+     ]
+    ],
+    [
+     "Day 7",
+     "Nuwara Eliya to Elpitiya",
+     "The long road down to our village",
+     "Easy",
+     [
+      "homestay"
+     ],
+     []
+    ],
+    [
+     "Day 8",
+     "Elpitiya",
+     "Cook lunch with a family in our village",
+     "Easy",
+     [
+      "cook"
+     ],
+     [
+      "sinharaja"
+     ]
+    ],
+    [
+     "Day 9",
+     "Elpitiya",
+     "A slow day: river, falls and tubes",
+     "Easy",
+     [],
+     [
+      "falls",
+      "tube"
+     ]
+    ],
+    [
+     "Day 10",
+     "Elpitiya to the airport",
+     "Slow morning, then fly",
+     "Easy",
+     [],
+     []
+    ]
+   ],
+   "season": {
+    "key": "W",
+    "ft": null,
+    "note": "Reuse existing key W (great Dec–Apr)."
+   },
+   "tft": "W",
+   "troute": [
+    "airport",
+    "sigiriya",
+    "kandy",
+    "nuwara",
+    "elpitiya"
+   ],
+   "tname": [
+    "Open Doors",
+    "Dec–Apr · village walks, tea picking, cooking, a home stay"
+   ],
+   "whoFor": [
+    "couples",
+    "families",
+    "solo",
+    "slow"
+   ],
+   "tg": [
+    "couples",
+    "families",
+    "solo",
+    "slow"
+   ],
+   "why": "you want to meet people, cook and pick tea, and finish in a village home",
+   "group": "By interest",
+   "theme": [
+    "well"
+   ],
+   "tbest": "Dec–Apr",
+   "sources": [
+    "research/benchmark/theirs.json: P06 BTR 'Live Like A Local' (Kandy 2, Ella 2, Udawalawe 1; low intensity, all ages; https://www.tourradar.com/t/316499)",
+    "https://www.kimkim.com/c/a-taste-of-sri-lanka-9-days (curry making in Galle, tea plantation in Nuwara Eliya; search snippet)",
+    "https://www.pelago.com/zh/activity/ppzt4qn5b-village-hamlet--9-day-tour-colombo (village trek, home stay; snippet)",
+    "https://www.tourradar.com/t/158837 (9-day tour with a village segment; snippet, not opened)",
+    "https://www.intrepidtravel.com/de/sri-lanka/premium-sri-lanka-151148 (homecooked food, tea-plantation stay; snippet)",
+    "https://www.rome2rio.com/s/Nuwara-Eliya/Elpitiya",
+    "things-new.json things tagged loc: village, kandy-dance-show, tea-plucking, nine-arches, ella-cooking, stilt-fishermen, koggala-kayak, colombo food things",
+    "from our LEGS data: airport|sigiriya, sigiriya|kandy, kandy|nuwara"
+   ],
+   "doubts": "Local-life things are thin: no market, fishing-village or farm thing exists for this route (stilt-fishermen and koggala-kayak are near Galle, not Elpitiya; Colombo street food and Negombo catamaran are not on the route). Ella and its loc things (nine-arches, ella-cooking) are not used because Nuwara Eliya holds the tea things. Ethics flags in things data: village has bullock-cart rides; spice-garden-matale has selling pressure; tea-plucking asks that pluckers are paid fairly; the owner decides. Nuwara Eliya to Elpitiya is one long day (rome2rio 214 km, 3h30m; one source, checkWithDriver) and the guide's 'low intensity' sellers split it with Ella or Udawalawe; the owner may add a night at Ella. Horton Plains (Jan–Mar) not added. The home stay (14 h) is included on Day 7 as the first night in the village; check it. Months reuse key W. Sellers (BTR, KimKim, Intrepid) do not state months. Add-ons 'sinharaja' is Nov–Mar in things data."
+  },
+  {
+   "trip": {
+    "name": "Rafts, Rocks & Surf",
+    "slug": "rafts-rocks-and-surf",
+    "n": 10,
+    "img": "ella-main",
+    "stops": [
+     "Kitulgala",
+     "Ella",
+     "Udawalawe",
+     "Mirissa"
+    ],
+    "from": null,
+    "best": "families with teenagers who want to do things, not only look",
+    "lead": "Rafting and canyoning on a rainforest river, a hike and a zipline in the hills, a jeep safari and a surf lesson. Two or three nights in each place.",
+    "sub": "Dec–Mar, Easter · rafting, hikes, zipline, safari, surf",
+    "hide": 1,
+    "status": "Proposed"
+   },
+   "days": [
+    [
+     "Day 1",
+     "Airport to Kitulgala",
+     "Land, then to the rainforest river",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 2",
+     "Kitulgala",
+     "White-water rafting on the Kelani river",
+     "Moderate",
+     [
+      "rafting"
+     ],
+     [
+      "kitulgala-canyoning"
+     ]
+    ],
+    [
+     "Day 3",
+     "Kitulgala to Ella",
+     "Up into the hills",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 4",
+     "Ella",
+     "Hike Ella Rock early",
+     "Moderate",
+     [
+      "ella-rock"
+     ],
+     [
+      "nine-arches",
+      "lipton-seat"
+     ]
+    ],
+    [
+     "Day 5",
+     "Ella",
+     "Zipline over the tea, and a short hike up Little Adam's Peak",
+     "Moderate",
+     [
+      "ella-zipline"
+     ],
+     [
+      "adams",
+      "ravana-falls",
+      "ella-cooking"
+     ]
+    ],
+    [
+     "Day 6",
+     "Ella to Udawalawe",
+     "Down to the dry plains",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 7",
+     "Udawalawe",
+     "Jeep safari among the elephants",
+     "Easy",
+     [
+      "udawalawe"
+     ],
+     [
+      "elephant-transit-home"
+     ]
+    ],
+    [
+     "Day 8",
+     "Udawalawe to Mirissa",
+     "Down to the south coast",
+     "Easy",
+     [],
+     []
+    ],
+    [
+     "Day 9",
+     "Mirissa",
+     "A surf lesson, then the beach",
+     "Moderate",
+     [
+      "weligama-surf"
+     ],
+     [
+      "whales",
+      "coconut-tree-hill",
+      "secret-beach"
+     ]
+    ],
+    [
+     "Day 10",
+     "Mirissa",
+     "A free beach day",
+     "Easy",
+     [],
+     [
+      "snorkel"
+     ]
+    ],
+    [
+     "Day 11",
+     "Mirissa to the airport",
+     "Slow morning, then fly",
+     "Easy",
+     [],
+     []
+    ]
+   ],
+   "season": {
+    "key": "G",
+    "ft": [
+     [
+      11,
+      0,
+      1,
+      2
+     ],
+     [
+      3,
+      10
+     ],
+     {
+      "ok": "Some rain is possible this month",
+      "bad": "Rain on the south-west coast and in the hills. Try a Dec–Mar trip"
+     }
+    ]
+   },
+   "tft": "G",
+   "troute": [
+    "airport",
+    "kitulgala",
+    "ella",
+    "udawalawe",
+    "mirissa"
+   ],
+   "tname": [
+    "Rafts, Rocks & Surf",
+    "Dec–Mar, Easter · rafting, hikes, zipline, safari, surf"
+   ],
+   "whoFor": [
+    "families",
+    "friends"
+   ],
+   "tg": [
+    "families",
+    "friends"
+   ],
+   "why": "you travel with teenagers and want rafting, a hike, a zipline, a safari and a surf lesson",
+   "group": "By interest",
+   "theme": [
+    "wild"
+   ],
+   "tbest": "Dec–Mar",
+   "sources": [
+    "https://www.rickshawtravel.co.uk/sri-lanka-with-children/itineraries/sri-lanka-with-teenagers/ (Negombo 1, Polonnaruwa 2, Kandy 2, Kitulgala 1, Ella 2, Udawalawe 1, Weligama 3, Colombo 1; rafting, zipline, safari, surf)",
+    "https://www.rickshawtravel.co.uk/sri-lanka-with-children/itineraries/golden-sands-natural-wonders (2-week family trip suits winter and Easter)",
+    "https://www.kuoni.co.uk/destinations/indian-ocean/sri-lanka/tours/sri-lanka-safari-adventure-and-beach-with-teens/ (teens 12+, a summer trip on the east coast)",
+    "https://www.onthegotours.com/uk/Sri-Lanka-Adventure-for-Teenagers-9-days (teens 12+, Kitulgala rafting and canyoning, Udawalawe; search snippet)",
+    "https://www.kimkim.com/c/sri-lanka-south-coast-family-adventure-10-days (surf lesson for kids 8+)",
+    "https://www.lakpura.com/pages/rafting (rafting season, via search snippet)",
+    "https://www.atlasandboots.com/ella-rock-how-to-hike-it-yourself (Ella Rock months, via search snippet)",
+    "https://www.rome2rio.com/s/Colombo-Airport/Kitulgala",
+    "https://www.rome2rio.com/s/Kitulgala/Ella",
+    "https://www.rome2rio.com/s/Udawalawe/Mirissa",
+    "https://www.rome2rio.com/s/Mirissa/Colombo-Airport"
+   ],
+   "doubts": "UK SUMMER IS NOT SUPPORTED. Kuoni sells teens in summer only on the east coast. Here, May–Sep is the south-west monsoon: Mirissa sea is rough, whales are off, Weligama surf is Oct–Mar in things data, and Ella Rock has leeches in wet months. Rafting sources say May–Dec (Lakpura snippet, a Travelocity listing), SLTDA says Nov–Apr, others say all year; heavy rain can close the river. So great is Dec–Mar and ok is Apr and Oct–Nov. A summer teen trip would need the east coast (not drafted). EASTER: sources support late winter (Rickshaw: family trip suits winter and Easter). Easter 2027 school holidays (about 29 Mar–9 Apr) are from general knowledge, not a source; check. MINIMUM AGES: rafting min 10 in things data (operators say 8–13); canyoning min 7; zipline min 8; Ella Rock listed 5 or 10 (two Lakpura pages) and goodWithKids false; surf lesson 8+ (KimKim); Kuoni and OnTheGo teen trips say 12+. Rafting in things data is Hard, kids false, months May–Dec (old EXP); this trip treats it as Moderate for teens, check with the operator. Ella to Udawalawe uses the LONGER time (Wanderlog 3h29m); the file's existing leg ella|udawalawe says 113 min (rome2rio). Kitulgala to Ella rome2rio 2h12m looks short for hill roads, checkWithDriver. Little Adam's Peak is wettest Oct–Dec and best Feb–Apr. Whale add-on is Nov–Apr (things data). Easter week in Sri Lanka also meets the 13–14 April New Year holidays (HOLI data), when some places close."
   }
  ],
  "newPlaces": [
@@ -866,6 +1378,29 @@
     "status": "Proposed, text is our draft"
    },
    "img": "hero_coast"
+  },
+  {
+   "id": "kitulgala",
+   "name": "Kitulgala",
+   "area": "West hills",
+   "lat": 6.992,
+   "lng": 80.418,
+   "source": "from our OWNTOWN data (kitulgala, 6.992, 80.418)",
+   "plc": {
+    "n": "Kitulgala",
+    "a": "West hills",
+    "what": "A small town on the Kelani river in the rainforest. Rafting and canyoning start here.",
+    "mo": "Best Dec–Mar (rafting May–Dec by some sources)",
+    "dur": "2 nights",
+    "eff": "Moderate",
+    "x": [
+     "rafting",
+     "kitulgala-canyoning"
+    ],
+    "s": [],
+    "status": "Proposed, text is our draft"
+   },
+   "img": "hero_tea_estate"
   }
  ],
  "newTplace": [
@@ -908,6 +1443,10 @@
   [
    "Kosgoda",
    "bentota"
+  ],
+  [
+   "Kitulgala",
+   "kitulgala"
   ]
  ],
  "newLegs": {
@@ -995,12 +1534,49 @@
    "min": 111,
    "source": "https://www.rome2rio.com/s/Hikkaduwa/Negombo (141 km, 1h51m; expressway not stated)",
    "checkWithDriver": true
+  },
+  "kandy|airport": {
+   "km": 101,
+   "min": 106,
+   "source": "https://www.rome2rio.com/s/Kandy/Colombo-Airport (101 km, 1h46m; one source)",
+   "checkWithDriver": true
+  },
+  "nuwara|elpitiya": {
+   "km": 214,
+   "min": 210,
+   "source": "https://www.rome2rio.com/s/Nuwara-Eliya/Elpitiya (214 km, 3h30m; one source)",
+   "checkWithDriver": true
+  },
+  "airport|kitulgala": {
+   "km": 80,
+   "min": 87,
+   "source": "https://www.rome2rio.com/s/Colombo-Airport/Kitulgala (50 mi, 1h27m; one source)",
+   "checkWithDriver": true
+  },
+  "kitulgala|ella": {
+   "km": 124,
+   "min": 132,
+   "source": "https://www.rome2rio.com/s/Kitulgala/Ella (124 km, 2h12m; one source, looks short)",
+   "checkWithDriver": true
+  },
+  "udawalawe|mirissa": {
+   "km": 92,
+   "min": 94,
+   "source": "https://www.rome2rio.com/s/Udawalawe/Mirissa (92 km, 1h34m; one source)",
+   "checkWithDriver": true
+  },
+  "mirissa|airport": {
+   "km": 176,
+   "min": 124,
+   "source": "https://www.rome2rio.com/s/Mirissa/Colombo-Airport (176 km, 2h04m; one source)",
+   "checkWithDriver": true
   }
  },
  "newSeasonKeys": {
   "N": "Wilpattu, Jun–Sep (this file)",
   "O": "Oct–Nov family (this file)",
-  "D": "West coast Dec–Mar (west-coast-slow-road)"
+  "D": "West coast Dec–Mar (west-coast-slow-road)",
+  "G": "Teens, Dec–Mar (rafts-rocks-and-surf)"
  },
  "needs": [
   "Hotels for the 3 new places (Wilpattu, Pasikudah, Gal Oya): none named here; they must be marked samples.",
@@ -1013,7 +1589,12 @@
   "Images are existing samples; real photos needed.",
   "Trip D: hotels (samples) for Colombo, Bentota (none in HOT); Hikkaduwa and the airport/Negombo already have HOT lists.",
   "Trip D: PLC, PNAME, PLL, PIMG entries for colombo and bentota; PLC text for hikkaduwa.",
-  "Trip D: re-point things nearest_stop: colombo things to colombo, bentota things (madu-river, kosgoda-turtles, bentota-watersports, lunuganga) to bentota, negombo-lagoon-catamaran to the airport/Negombo place."
+  "Trip D: re-point things nearest_stop: colombo things to colombo, bentota things (madu-river, kosgoda-turtles, bentota-watersports, lunuganga) to bentota, negombo-lagoon-catamaran to the airport/Negombo place.",
+  "Trip E: no new places; hotels for Polonnaruwa, Sigiriya, Kandy already in HOT. New leg kandy|airport.",
+  "Trip F: no new places; home stay at Elpitiya is a partner guesthouse (HOT). New leg nuwara|elpitiya. Owner decides the ethics flags (bullock cart, spice garden, tea pluckers' pay).",
+  "Trip G: new place kitulgala (hotel samples needed; rainforest lodge); PLC, PNAME, PLL, PIMG for kitulgala; re-point rafting and kitulgala-canyoning (nearest_stop none) to kitulgala; update rafting months (sources disagree).",
+  "Trip G: check the real minimum ages with the rafting, canyoning, zipline and surf operators; plan the Ella to Udawalawe leg with 209 min (longer rule) although the file's ella|udawalawe says 113.",
+  "Trip G: an east-coast teen trip for UK summer (not drafted)."
  ],
  "driveRule": "Where sources disagree, plan with the longer time; every new leg is marked checkWithDriver (Dulan, 2026-12-06)."
 }
