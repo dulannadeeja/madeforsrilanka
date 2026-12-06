@@ -6,6 +6,8 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { dayLength, driveTime, leg } from "@/lib/trips/days";
+import { monthSpan, offSeasonExtra } from "@/lib/seasons";
+import { useMonths } from "@/i18n/months";
 import { FoldingDay } from "@/components/ui/FoldingDay";
 import { Icon } from "@/components/ui/Icon";
 import { useTrip, placeName, type TripCtx } from "./context";
@@ -56,6 +58,12 @@ export function RemoveButton({ id, sheet = false }: { id: string; sheet?: boolea
   return <span className="inline">{on ? td.rich("removed", { price, b: (c) => <b className="whitespace-nowrap font-medium tabular-nums">{c}</b> }) : td("ticketInc")}{btn}</span>;
 }
 
+/** "· Only Jul–Oct" when an extra does not run in every one of the trip's best months (decisions.md 2026-12-06). */
+function OnlyIn({ id }: { id: string }) {
+  const T = useTrip(), td = useTranslations("Trip.Days"), months = useMonths(), off = offSeasonExtra(T.t.experiences[id]?.months, T.t.months);
+  return off ? <b className="font-medium text-ink"> · {td("onlyIn", { months: monthSpan(off, months.short) })}</b> : null;
+}
+
 function Li({ dot, children }: { dot: React.ReactNode; children: React.ReactNode }) {
   return <li className="grid grid-cols-[28px_1fr] gap-3"><span className="grid size-7 place-items-center rounded-full bg-tint text-small font-semibold tabular-nums">{dot}</span><div className="grid gap-0.5">{children}</div></li>;
 }
@@ -82,7 +90,7 @@ function DayRow({ r }: { r: Row }) {
           {stopsOf(T, r, td).map((s) => { const href = placeHref(T, s); return (
             <Li key={s.key} dot={k++}>
               <b className="font-semibold">{href ? <Link href={href} className="tap underline underline-offset-4">{s.name}</Link> : s.name}</b>
-              <small className="text-small text-mute">{s.id && duration(T, s.id) ? duration(T, s.id) + " · " : ""}{s.inc ? <RemoveButton id={s.id!} /> : s.add ? td("notInc", { price: formatMoney(T.addPrice(s.id!)) }) : td("guidePlans")}</small>
+              <small className="text-small text-mute">{s.id && duration(T, s.id) ? duration(T, s.id) + " · " : ""}{s.inc ? <RemoveButton id={s.id!} /> : s.add ? <>{td("notInc", { price: formatMoney(T.addPrice(s.id!)) })}<OnlyIn id={s.id!} /></> : td("guidePlans")}</small>
               {s.add && <AddButton id={s.id!} />}
               <button type="button" onClick={() => T.openStop(s.key)} className="inline-flex min-h-[44px] w-fit items-center gap-1 font-medium underline underline-offset-4">{tr("seeDetails")} <Icon name="chev" size={16} /></button>
             </Li>

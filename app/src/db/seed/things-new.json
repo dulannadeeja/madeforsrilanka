@@ -1295,7 +1295,7 @@
    "region": "kandy",
    "timeText": "4 h",
    "fromPriceUsd": 170,
-   "bestMonths": "Aug",
+   "bestMonths": "Jul–Aug",
    "effort": "Easy",
    "goodWithKids": true,
    "months": [
@@ -1953,7 +1953,7 @@
    "timeText": "5 h",
    "fromPriceUsd": 120,
    "bestMonths": "Jan–Mar",
-   "effort": "Moderate",
+   "effort": "Hard",
    "goodWithKids": false,
    "months": null,
    "offNote": "Upper trail muddy with leeches in wet months.",
@@ -4028,11 +4028,17 @@
    "region": "east",
    "timeText": "3 h",
    "fromPriceUsd": 135,
-   "bestMonths": "All year",
+   "bestMonths": "May–Sep",
    "effort": null,
    "goodWithKids": true,
-   "months": null,
-   "offNote": null,
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "offNote": "Whales are off Trincomalee from about May to September.",
    "lat": 8.566,
    "lng": 81.2324,
    "feelings": [

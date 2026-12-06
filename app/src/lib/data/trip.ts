@@ -4,6 +4,7 @@ import { asc, eq } from "drizzle-orm";
 import * as t from "@/db/schema";
 import { getDb } from "./db";
 import { getCatalog, type TripSummary } from "./catalog";
+import { tripMonths } from "@/lib/seasons";
 import type { CostData } from "@/lib/trips/cost-info";
 import type { Day, Leg, LatLng } from "@/lib/trips/days";
 import type { ExperiencePrice, HotelLevel, PriceSettings, TicketPrice } from "@/lib/pricing";
@@ -12,12 +13,16 @@ export type PlaceInfo = { id: string; name: string; area: string | null; what: s
   bestTimeOfDay: string | null; image: string | null; isPage: boolean; parentId: string | null };
 export type ExpInfo = { id: string; name: string; timeText: string | null; effort: string | null; image: string | null; tip: string | null;
   easierChoice: string | null; placeId: string | null; placeLabel: string;
+  /** The months it runs (0–11); null = all year. */
+  months: number[] | null;
   /** Hidden (experiences.status): still shown and priced on a day that has it, but no new "Add" and no link to its own page. */
   hidden: boolean };
 export type TripRoute = { variant: string; label: string | null; placeIds: string[]; days: Day[] };
 export type TripDetail = {
   slug: string; name: string; plainName: string | null; plainLine: string | null; nights: number; image: string | null; lead: string | null; bestFor: string | null;
   pickThisIf: string | null; bestMonthsText: string | null; seasonType: string | null; isMostLoved: boolean;
+  /** The trip's best months (its season type's great months); null = all year. Extras outside them get "Only …" (decisions.md 2026-12-06). */
+  months: number[] | null;
   treatment: { label: string; perPersonUsd: number } | null;
   routes: TripRoute[];
   places: Record<string, PlaceInfo>; coords: Record<string, LatLng | null>; legs: Record<string, Leg>;
@@ -62,7 +67,7 @@ export const getTripDetail = cache(async (slug: string): Promise<TripDetail | { 
   for (const x of exps) {
     const det = (x.details ?? {}) as { tip?: string };
     X[x.id] = { id: x.id, name: x.name, timeText: x.timeText, effort: x.effort, image: x.image, tip: det.tip ?? null, easierChoice: x.easierChoice,
-      placeId: x.placeId, placeLabel: x.placeLabel, hidden: x.status !== "live" };
+      placeId: x.placeId, placeLabel: x.placeLabel, hidden: x.status !== "live", months: x.months ?? null };
   }
 
   // Similar trips: same group, then same theme, then Most loved (as in the mockup).
@@ -77,6 +82,7 @@ export const getTripDetail = cache(async (slug: string): Promise<TripDetail | { 
   return {
     slug, name: trip.name, plainName: trip.plainName, plainLine: trip.plainLine, nights: trip.nights, image: trip.image, lead: trip.lead, bestFor: trip.bestFor,
     pickThisIf: trip.pickThisIf, bestMonthsText: trip.bestMonthsText, seasonType: trip.seasonType, isMostLoved: !!loved?.tripSlugs.includes(slug),
+    months: tripMonths(trip.seasonType ? catalog.seasonTypes[trip.seasonType] : null),
     treatment: trip.treatmentLabel ? { label: trip.treatmentLabel, perPersonUsd: trip.treatmentPerPersonUsd ?? 0 } : null,
     routes: R, places: P, coords, legs: L, hotels: H, experiences: X, similar, gentle: gentle ? { slug: gentle.slug, name: gentle.name } : null, settings: catalog.settings, prices: catalog.experiences, tickets: catalog.tickets, lockedTickets: catalog.lockedTickets, costData: catalog.costData,
   };

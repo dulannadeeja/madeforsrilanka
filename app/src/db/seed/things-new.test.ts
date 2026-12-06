@@ -67,7 +67,8 @@ describe("84 new things to do", () => {
     const M = NEW.experiences as unknown as { id: string; months: number[] | null; peakMonths: number[] | null }[];
     const arr = (l: number[] | null) => (l ? `ARRAY[${l.join(",")}]::smallint[]` : "NULL");
     const withMonths = M.filter((x) => x.months);
-    expect(withMonths.length).toBe(11);
+    expect(withMonths.length).toBe(12); // + Trincomalee whales May–Sep (decisions.md 2026-12-06, migration 0028)
+    expect(readFileSync(new URL("../migrations/0028_expert_fixes.sql", import.meta.url), "utf8")).toContain(`"months" = ARRAY[4,5,6,7,8]::smallint[]`);
     for (const x of M) if (x.peakMonths) expect(sql, x.id).toContain(`SET "months" = ${arr(x.months)}, "peak_months" = ${arr(x.peakMonths)} WHERE "id" = '${x.id}'`);
   });
   it("park day trips include the jeep, the tickets and the service charge (Dulan, 2026-12-05; migration 0023)", () => {

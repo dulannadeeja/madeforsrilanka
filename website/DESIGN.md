@@ -370,3 +370,7 @@ Kotiya group scenes (Dulan, 2026-11-29), on the Who's coming cards, the open pan
 How do you want to feel? on phones (Dulan, 2026-11-29): less padding, smaller heading, narrower photo cards (about 3 in view), smaller hearts, a slimmer tray (only "Your dream: ..." and the button; the moments line is hidden), and a compact Kotiya card. About 500 px on a 390 px phone (was about 745).
 
 Ready trips first (Dulan, 2026-11-29): the trips section moved right after the hero and is now called "Ready trips". Kotiya says "Book one as it is, or change any stop, day or hotel." Each card has two buttons: "Book this trip" (straight to the deposit step, 2 people, Boutique hotels) and "See or change it" (the trip page). Phones: side by side; computers: stacked. Order: hero, Ready trips, 0 shop stops, crew, Who's coming?, How do you want to feel? + Kotiya card, 4x4, How it works, Where every dollar goes, Real trips, Before you fly.
+
+## Extras out of season (Dulan, 2026-12-06)
+
+On a trip day, an extra that does not run in every one of the trip's best months gets "· Only Jul–Oct" after its price, in ink, medium weight. The guest can still add it. Months read as short runs ("Dec–May").
