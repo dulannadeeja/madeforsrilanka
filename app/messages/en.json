@@ -993,7 +993,12 @@
       "removeNight": "Remove the added night",
       "long": "<b>This day becomes about {time}</b> ({drive} of it driving). A good day is up to 10 h.",
       "longSub": "about {time} · long day",
-      "takeOut": "Take out {name}"
+      "takeOut": "Take out {name}",
+      "slot": "{slot, select, sunrise {Sunrise} morning {Morning} midday {Midday} afternoon {Afternoon} other {Evening}}",
+      "slotDay": "Day {n} · {slot}",
+      "nextMorning": "Next morning · {slot}",
+      "clash": "<b>{name} does not fit this day:</b> {why, select, late {you arrive after the drive, too late for it} hard {the day already has a hard climb} other {{other} is at that time}}.",
+      "clashFull": "<b>{name} does not fit this day:</b> there is no free time left for it."
     },
     "Map": {
       "mapOf": "Map of {name}",
@@ -2076,7 +2081,8 @@
     "needVegan": "Vegan or vegetarian food",
     "needPool": "Need a pool: we check each hotel",
     "addedNights": "Added nights: {list}",
-    "longDay": "Long day: {day}, about {hours} h (from the guest's changes)"
+    "longDay": "Long day: {day}, about {hours} h (from the guest's changes)",
+    "clash": "Does not fit its day: {name} ({day}); we will suggest a change"
   },
   "Lines": {
     "car": "Car, driver-guide and every km",

@@ -86,3 +86,29 @@ describe("add a night at a stop", () => {
     expect(a.nights).toBe(base.nights);
   }, 120_000);
 });
+
+describe("the order of things in a day (step 3)", () => {
+  it("every thing to do has a slot; fixed times are marked", async () => {
+    const S = (await import("@/db/seed/slots.json")).default as Record<string, unknown>;
+    const ids = [...(data.EXP as { id: string }[]).map((x) => x.id), ...(await import("@/db/seed/things-new.json")).default.experiences.map((x: { id: string }) => x.id)];
+    for (const id of ids) expect(S, id).toHaveProperty(id);
+    expect(S.yala).toEqual(["sunrise", "afternoon", 1]);
+    expect(S.tooth).toEqual(["evening", null, 1]);
+  });
+  it("our planned days never clash; days are sorted by slot", async () => {
+    for (const slug of Object.keys(data.TDAYS)) {
+      const t = await trip(slug);
+      if (!t || "redirect" in t) continue;
+      const v = derive(t, firstPlan(t));
+      expect(v.order.flatMap((o) => o.clashes), slug).toEqual([]);
+    }
+  }, 120_000);
+  it("an extra that does not fit says why; a night at that stop makes room", async () => {
+    const t = await trip("tea-hills-trains"), p = firstPlan(t), w = derive(t, { ...p, adds: ["horton-plains"] });
+    const i = w.order.findIndex((o) => o.clashes.length);
+    expect(w.order[i].clashes[0]).toMatchObject({ id: "horton-plains" });
+    const f = derive(t, { ...p, adds: ["horton-plains"], xn: { [w.rows[i].to]: 1 } });
+    expect(f.order.flatMap((o) => o.clashes)).toEqual([]);
+    expect(f.order[i].placed.map((x) => x.id)).toContain("horton-plains");
+  }, 120_000);
+});

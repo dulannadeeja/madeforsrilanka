@@ -71,7 +71,8 @@ async function tripQuote(q: URLSearchParams): Promise<Quote | null> {
       ...(plan.lang === "German" ? [P("Quote.german")] : []), ...(plan.style === "Honeymoon" ? [P("Quote.honeymoon")] : []), ...(plan.needs ?? []).map((c) => P(({ stepfree: "Quote.needStepfree", vegan: "Quote.needVegan", pool: "Quote.needPool" } as const)[c])),
       // Added nights and long days, for the guest and our crew (decisions.md 2026-12-06)
       ...(Object.keys(v.xn).length ? [P("Quote.addedNights", { list: Object.entries(v.xn).map(([k, n]) => `${t.places[k]?.name ?? k} ${n}`).join(", ") })] : []),
-      ...Object.entries(v.long).map(([i, l]) => P("Quote.longDay", { day: v.rows[+i].dayLabel, hours: Math.round(l.minutes / 30) / 2 }))],
+      ...Object.entries(v.long).map(([i, l]) => P("Quote.longDay", { day: v.rows[+i].dayLabel, hours: Math.round(l.minutes / 30) / 2 })),
+      ...v.order.flatMap((o, i) => o.clashes.map((c) => P("Quote.clash", { name: t.experiences[c.id]?.name ?? c.id, day: v.rows[i].dayLabel })))],
     dateLabel: P("Quote.arrive"), minDate: lkDate(14), date: isoDate(one(q, "from")), tripSlug: t.slug,
     query: `trip=${t.slug}&${planToQuery(plan)}`, own: plan.own, ownStays: plan.own ? Object.entries(v.stay) : [], people: v.heads,
     childSeat: plan.kids.some((a) => a <= 7), backHref: `/trips/${t.slug}?${planToQuery(plan)}`,

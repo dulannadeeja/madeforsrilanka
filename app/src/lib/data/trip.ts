@@ -18,7 +18,9 @@ export type ExpInfo = { id: string; name: string; timeText: string | null; effor
   /** Hidden (experiences.status): still shown and priced on a day that has it, but no new "Add" and no link to its own page. */
   hidden: boolean;
   /** The side trip from its nearest stop: that stop and the one-way drive in minutes (OpenStreetMap, decisions.md 2026-12-06). */
-  driveStop: string | null; driveMinutes: number | null };
+  driveStop: string | null; driveMinutes: number | null;
+  /** Its time slot in a day, another slot that works, and a fixed time (decisions.md 2026-12-06). */
+  slot: string | null; slotAlt: string | null; slotFixed: boolean };
 export type TripRoute = { variant: string; label: string | null; placeIds: string[]; days: Day[] };
 export type TripDetail = {
   slug: string; name: string; plainName: string | null; plainLine: string | null; nights: number; image: string | null; lead: string | null; bestFor: string | null;
@@ -69,7 +71,7 @@ export const getTripDetail = cache(async (slug: string): Promise<TripDetail | { 
   for (const x of exps) {
     const det = (x.details ?? {}) as { tip?: string };
     X[x.id] = { id: x.id, name: x.name, timeText: x.timeText, effort: x.effort, image: x.image, tip: det.tip ?? null, easierChoice: x.easierChoice,
-      placeId: x.placeId, placeLabel: x.placeLabel, hidden: x.status !== "live", months: x.months ?? null, driveStop: x.driveStop ?? null, driveMinutes: x.driveMinutes ?? null };
+      placeId: x.placeId, placeLabel: x.placeLabel, hidden: x.status !== "live", months: x.months ?? null, driveStop: x.driveStop ?? null, driveMinutes: x.driveMinutes ?? null, slot: x.slot ?? null, slotAlt: x.slotAlt ?? null, slotFixed: !!x.slotFixed };
   }
 
   // Similar trips: same group, then same theme, then Most loved (as in the mockup).

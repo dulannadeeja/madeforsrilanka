@@ -16,6 +16,7 @@ import POP from "./popularity.json"; // popularity 0-100 for Kotiya's picks (Dul
 import TADD from "./trip-addons.json"; // researched things as add-ons on trip days (Dulan, 2026-12-05)
 import OLDPH from "./old-thing-photos.json"; // example photos for the first 18, replacing AI placeholders (Dulan, 2026-12-05)
 import TICKETS from "./ticket-prices.json"; // sample ticket prices of included activities (Dulan, 2026-12-04)
+import SLOTS from "./slots.json"; // time slot of each thing to do (decisions.md 2026-12-06)
 import ROADS from "./roads.json"; // where each road time came from, and side trips from the nearest stop (OpenStreetMap, decisions.md 2026-12-06)
 const XLL: Record<string, number[]> = xll;
 const XSEA: Record<string, number[]> = xsea.months, XWHY: Record<string, string> = xsea.why;
@@ -46,6 +47,11 @@ export async function seed(db: Db) {
     for (const [id, v] of Object.entries<any>(OLDPH.photos))
       await tx.update(t.experiences).set({ image: v.image, details: { ...(D.EXD[id] ?? {}), ph: v.ph } }).where(eq(t.experiences.id, id));
     for (const [id, p] of Object.entries(POP.scores)) await tx.update(t.experiences).set({ popularity: p }).where(eq(t.experiences.id, id));
+    for (const [id, v] of Object.entries(SLOTS)) {
+      if (!Array.isArray(v)) continue;
+      const [slot, alt, fixed] = v as [string, string | null, number];
+      await tx.update(t.experiences).set({ slot, slotAlt: alt, slotFixed: !!fixed }).where(eq(t.experiences.id, id));
+    }
     for (const [id, v] of Object.entries(ROADS.things)) {
       if (!Array.isArray(v)) continue;
       const [stop, km, min] = v as [string, number, number];

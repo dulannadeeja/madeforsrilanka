@@ -384,3 +384,7 @@ On a trip day, an extra that does not run in every one of the trip's best months
 ## Request box on Book (Dulan, 2026-12-06)
 
 After "You" and before "How to pay": a text box, 4 lines tall, the same tint style as the other fields. Label "Anything else you'd like? (optional)", hint under it in 14 px mute: "A thing to do, a place or a hotel we don't show? We check and send you a price within 24 hours. Your price now does not change." My booking shows "Your request: …" with "We reply within 24 hours".
+
+## Time slots in a day (2026-12-06)
+
+Each thing on a trip day gets a small label above its name: 14 px, semibold, upper case, mute: "SUNRISE", "MORNING", "MIDDAY", "AFTERNOON", "EVENING"; in a stay of several nights "DAY 5 · SUNRISE"; before the next drive "NEXT MORNING · SUNRISE". Things are listed by when they happen; extras not yet added come after, by their slot. No clock times. An extra that does not fit joins the long-day box: "**Ella Rock does not fit this day:** you arrive after the drive, too late for it." with the same buttons.

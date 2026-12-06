@@ -1,0 +1,513 @@
+{
+ "_": "id: [slot, other slot or null, fixed 1/0]. Slots: sunrise (before 7), morning (7-11), midday (11-14), afternoon (14-17), evening (from 17). From each thing's own hint; samples until the owner checks (decisions.md 2026-12-06)",
+ "yala": [
+  "sunrise",
+  "afternoon",
+  1
+ ],
+ "minneriya": [
+  "afternoon",
+  null,
+  0
+ ],
+ "udawalawe": [
+  "sunrise",
+  "afternoon",
+  0
+ ],
+ "whales": [
+  "sunrise",
+  null,
+  1
+ ],
+ "snorkel": [
+  "morning",
+  null,
+  0
+ ],
+ "tube": [
+  "morning",
+  null,
+  0
+ ],
+ "sigiriya": [
+  "morning",
+  null,
+  0
+ ],
+ "dambulla": [
+  "morning",
+  null,
+  0
+ ],
+ "tooth": [
+  "evening",
+  null,
+  1
+ ],
+ "polonnaruwa": [
+  "morning",
+  null,
+  0
+ ],
+ "galle": [
+  "afternoon",
+  null,
+  0
+ ],
+ "train": [
+  "morning",
+  null,
+  1
+ ],
+ "adams": [
+  "sunrise",
+  null,
+  0
+ ],
+ "tea": [
+  "morning",
+  null,
+  0
+ ],
+ "cook": [
+  "morning",
+  null,
+  0
+ ],
+ "homestay": [
+  "afternoon",
+  null,
+  0
+ ],
+ "falls": [
+  "morning",
+  null,
+  0
+ ],
+ "rafting": [
+  "morning",
+  null,
+  0
+ ],
+ "pidurangala": [
+  "sunrise",
+  null,
+  0
+ ],
+ "kaudulla": [
+  "afternoon",
+  null,
+  0
+ ],
+ "hurulu": [
+  "sunrise",
+  null,
+  0
+ ],
+ "anuradhapura": [
+  "sunrise",
+  null,
+  0
+ ],
+ "mihintale": [
+  "sunrise",
+  "evening",
+  0
+ ],
+ "ritigala": [
+  "morning",
+  null,
+  0
+ ],
+ "aukana": [
+  "sunrise",
+  null,
+  0
+ ],
+ "balloon": [
+  "sunrise",
+  null,
+  1
+ ],
+ "village": [
+  "morning",
+  null,
+  0
+ ],
+ "ayurveda": [
+  "afternoon",
+  null,
+  0
+ ],
+ "wasgamuwa": [
+  "sunrise",
+  null,
+  0
+ ],
+ "namal-uyana": [
+  "sunrise",
+  "afternoon",
+  0
+ ],
+ "elephant-ride": [
+  "morning",
+  null,
+  0
+ ],
+ "peradeniya-gardens": [
+  "morning",
+  "afternoon",
+  0
+ ],
+ "kandy-dance-show": [
+  "evening",
+  null,
+  1
+ ],
+ "udawattakele": [
+  "sunrise",
+  null,
+  0
+ ],
+ "spice-garden-matale": [
+  "morning",
+  null,
+  0
+ ],
+ "pinnawala": [
+  "morning",
+  "afternoon",
+  1
+ ],
+ "esala-perahera": [
+  "evening",
+  null,
+  1
+ ],
+ "kitulgala-canyoning": [
+  "morning",
+  null,
+  0
+ ],
+ "knuckles-trek": [
+  "morning",
+  null,
+  0
+ ],
+ "tea-plucking": [
+  "morning",
+  null,
+  0
+ ],
+ "gregory-lake": [
+  "morning",
+  "afternoon",
+  0
+ ],
+ "horton-plains": [
+  "sunrise",
+  "morning",
+  0
+ ],
+ "adams-peak": [
+  "sunrise",
+  null,
+  1
+ ],
+ "nine-arches": [
+  "morning",
+  "afternoon",
+  0
+ ],
+ "ella-rock": [
+  "sunrise",
+  null,
+  0
+ ],
+ "ravana-falls": [
+  "morning",
+  null,
+  0
+ ],
+ "ella-zipline": [
+  "morning",
+  null,
+  0
+ ],
+ "ella-cooking": [
+  "afternoon",
+  null,
+  0
+ ],
+ "lipton-seat": [
+  "sunrise",
+  null,
+  0
+ ],
+ "elephant-transit-home": [
+  "midday",
+  null,
+  0
+ ],
+ "unawatuna-jungle-beach": [
+  "morning",
+  null,
+  0
+ ],
+ "weligama-surf": [
+  "morning",
+  null,
+  0
+ ],
+ "hiriketiya": [
+  "morning",
+  "evening",
+  0
+ ],
+ "coconut-tree-hill": [
+  "sunrise",
+  null,
+  0
+ ],
+ "secret-beach": [
+  "afternoon",
+  null,
+  0
+ ],
+ "stilt-fishermen": [
+  "sunrise",
+  "evening",
+  0
+ ],
+ "koggala-kayak": [
+  "morning",
+  null,
+  0
+ ],
+ "madu-river": [
+  "morning",
+  "afternoon",
+  0
+ ],
+ "kosgoda-turtles": [
+  "afternoon",
+  null,
+  0
+ ],
+ "rekawa-turtle-watch": [
+  "evening",
+  null,
+  1
+ ],
+ "bentota-watersports": [
+  "morning",
+  null,
+  0
+ ],
+ "lunuganga": [
+  "morning",
+  null,
+  0
+ ],
+ "hikkaduwa-snorkel": [
+  "morning",
+  null,
+  0
+ ],
+ "south-diving": [
+  "morning",
+  null,
+  0
+ ],
+ "sinharaja": [
+  "sunrise",
+  null,
+  0
+ ],
+ "bundala": [
+  "sunrise",
+  null,
+  0
+ ],
+ "kataragama": [
+  "evening",
+  null,
+  0
+ ],
+ "unawatuna-nights": [
+  "evening",
+  null,
+  0
+ ],
+ "thalpe-yoga": [
+  "morning",
+  null,
+  0
+ ],
+ "pigeon-island-snorkel": [
+  "morning",
+  null,
+  0
+ ],
+ "trinco-whales": [
+  "sunrise",
+  null,
+  1
+ ],
+ "koneswaram-temple": [
+  "sunrise",
+  "afternoon",
+  0
+ ],
+ "kanniya-hot-springs": [
+  "morning",
+  null,
+  0
+ ],
+ "nilaveli-marble-beach": [
+  "morning",
+  null,
+  0
+ ],
+ "pasikudah-water-sports": [
+  "morning",
+  null,
+  0
+ ],
+ "batticaloa-lagoon": [
+  "evening",
+  null,
+  0
+ ],
+ "arugam-bay-surf": [
+  "morning",
+  null,
+  0
+ ],
+ "kumana-safari": [
+  "sunrise",
+  null,
+  0
+ ],
+ "lahugala-elephants": [
+  "afternoon",
+  null,
+  0
+ ],
+ "elephant-rock-muhudu": [
+  "sunrise",
+  "evening",
+  0
+ ],
+ "gal-oya-boat-safari": [
+  "sunrise",
+  null,
+  0
+ ],
+ "jaffna-city-temples": [
+  "morning",
+  null,
+  0
+ ],
+ "delft-nainativu-islands": [
+  "sunrise",
+  null,
+  0
+ ],
+ "jaffna-food": [
+  "midday",
+  null,
+  0
+ ],
+ "mannar-baobab-adams-bridge": [
+  "morning",
+  null,
+  0
+ ],
+ "vankalai-flamingos": [
+  "sunrise",
+  null,
+  0
+ ],
+ "colombo-tuk-tuk-tour": [
+  "morning",
+  "afternoon",
+  0
+ ],
+ "colombo-street-food-tour": [
+  "afternoon",
+  "evening",
+  0
+ ],
+ "colombo-cooking-class": [
+  "morning",
+  null,
+  0
+ ],
+ "gangaramaya-temple": [
+  "morning",
+  null,
+  0
+ ],
+ "colombo-national-museum": [
+  "morning",
+  null,
+  0
+ ],
+ "lotus-tower": [
+  "afternoon",
+  "evening",
+  0
+ ],
+ "negombo-lagoon-catamaran": [
+  "sunrise",
+  null,
+  0
+ ],
+ "wilpattu-leopard-safari": [
+  "sunrise",
+  "afternoon",
+  0
+ ],
+ "kalpitiya-dolphins": [
+  "sunrise",
+  null,
+  0
+ ],
+ "kalpitiya-kitesurfing": [
+  "morning",
+  null,
+  0
+ ],
+ "anawilundawa-birdwatching": [
+  "sunrise",
+  null,
+  0
+ ],
+ "coast-train-colombo-galle": [
+  "morning",
+  null,
+  0
+ ],
+ "ratnapura-gem-mining": [
+  "morning",
+  null,
+  0
+ ],
+ "yoga-class-lanka": [
+  "sunrise",
+  null,
+  0
+ ],
+ "vesak-lantern-festival": [
+  "evening",
+  null,
+  0
+ ],
+ "cycling-colombo-countryside": [
+  "sunrise",
+  null,
+  0
+ ]
+}

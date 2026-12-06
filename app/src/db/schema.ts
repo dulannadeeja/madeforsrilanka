@@ -98,6 +98,11 @@ export const experiences = pgTable("experiences", {
   // The side trip from its nearest stop (OpenStreetMap, decisions.md 2026-12-06): that stop and the one-way drive in minutes (map x factor + 15%).
   driveStop: text("drive_stop"),
   driveMinutes: integer("drive_minutes"),
+  // Its time slot in a day (sunrise, morning, midday, afternoon, evening), another slot that also works, and whether its time is fixed
+  // (a gate, a boat, a train, a show). From its own hint; samples until the owner checks (decisions.md 2026-12-06).
+  slot: text("slot"),
+  slotAlt: text("slot_alt"),
+  slotFixed: boolean("slot_fixed").notNull().default(false),
   ticketLocked: boolean("ticket_locked").notNull().default(false), // the stop exists only for it (parks, rocks): no Remove button (Dulan, 2026-12-04)
   isSample: boolean("is_sample").notNull().default(true),
 }, (t) => [

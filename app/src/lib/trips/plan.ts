@@ -3,6 +3,7 @@ import { costModelOn, withMargin, experiencePrice, ticketCost, get, hotelAdjustm
 import { tripCost } from "./cost-info";
 import { addNights, dayPlaces, isDeparture, maxShorter, MAX_ADDED_NIGHTS, shorten, stayNights, stopNumbers, type Day } from "@/lib/trips/days";
 import { dayLoad, longer, type DayLoad, type LoadData } from "@/lib/trips/day-load";
+import { orderDay, type Clash, type Placed } from "@/lib/trips/day-order";
 import type { TripDetail } from "@/lib/data/trip";
 import { NEEDS, type Need } from "@/lib/planner";
 
@@ -131,6 +132,11 @@ export function derive(t: TripDetail, p: Plan) {
     const now = dayLoad(r, nowT[i], ld), pd = route.days[i] ? dayLoad({ dayLabel: route.days[i].dayLabel, from: plannedP[i][0], to: plannedP[i][1] }, plannedT[i], ld) : undefined;
     if (longer(now, pd)) long[i] = { ...now, added: nowT[i].filter((id) => p.adds.includes(id)) };
   });
+  // Order of things in each day (decisions.md 2026-12-06): our planned things are trusted; an added extra can clash.
+  const order: { placed: Placed[]; clashes: Clash[] }[] = rows.map((r, i) => {
+    const added = nowT[i].filter((id) => p.adds.includes(id) && !r.included.includes(id));
+    return orderDay(r, nowT[i].filter((id) => !added.includes(id)), added, ld as Parameters<typeof orderDay>[3]);
+  });
   /** Per-person price for a whole-trip hotel level (hotels changed one by one are left out). */
   const levelPrice = (level: HotelLevel) => priceTrip(toTripPlan(t, { ...pp, level, hs: {} }, stay, days, east), t.nights, t.settings, t.prices).perPerson;
   const full = addNights(route.days, p.xn ?? {}); // the beach price is for the full-length trip, with any added nights
@@ -149,5 +155,5 @@ export function derive(t: TripDetail, p: Plan) {
   const np = new Map<string, number>();
   const nightPrice = (place: string) => np.get(place) ?? np.set(place, derive(t, { ...p, xn: { ...xn, [place]: (xn[place] ?? 0) + 1 } }).price.total - price.total).get(place)!;
   return { route, rows, departure: dep ? days[days.length - 1] : null, changes: sh.changes, maxShort, east, beach, stay, price, heads: h, rooms: r, nights,
-    levelPrice, beachExtra, addPrice, dropPrice, drop: p.drop, rate, dep, xn, long, nightPrice };
+    levelPrice, beachExtra, addPrice, dropPrice, drop: p.drop, rate, dep, xn, long, nightPrice, order };
 }
