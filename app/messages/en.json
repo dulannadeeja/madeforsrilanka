@@ -1150,7 +1150,8 @@
       "done": "Every price is shown. Nothing to pay yet.",
       "spOne": "{feels} it is. Anything you love most? Tick any, or skip.",
       "spMix": "{feels}, a nice mix. Anything you love most? Tick any, or skip.",
-      "spNoted": "Noted."
+      "spNoted": "Noted.",
+      "soloCost": "Travelling alone: the car, driver-guide and room cost the same for 1 or 2, so solo trips cost about {price} a night with Simple hotels (sample price)."
     },
     "opt": {
       "hmYes": "Yes, it is",
@@ -1308,7 +1309,8 @@
     "spSkip": "Skip",
     "lessNight": "One night less",
     "moreNight": "One night more",
-    "continueNights": "Continue with {n} nights"
+    "continueNights": "Continue with {n} nights",
+    "soloLine": "Travelling alone: about {night} a night. With a friend: {duo} each."
   },
   "Things": {
     "metaTitle": "Things to do in Sri Lanka: day trips with hotel pickup · MadeForSriLanka",

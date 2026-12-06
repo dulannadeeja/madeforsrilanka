@@ -39,9 +39,9 @@ const Q_STEPS = ["who", "mon", "hm", "kids", "ages", "size", "ssize", "mob", "pa
 const question = (tp: PlanT, s: Step) => ((Q_STEPS as readonly string[]).includes(s) ? tp(`q.${s as (typeof Q_STEPS)[number]}`) : "");
 
 /** What Kotiya says before each question (the mockup's kSay). */
-function say(tp: PlanT, s: Step, a: Answers, month: (m: number) => string): [string, string] {
+function say(tp: PlanT, s: Step, a: Answers, month: (m: number) => string, solo = ""): [string, string] {
   if (s === "who") return [question(tp, s), tp("say.who")];
-  if (s === "mob" || s === "pace") { const w = say(tp, "mon", a, month)[1]; return [question(tp, "pace"), `${w ? w + " " : ""}${tp("say.pace")}`]; }
+  if (s === "mob" || s === "pace") { const w = say(tp, "mon", a, month)[1]; return [question(tp, "pace"), `${w ? w + " " : ""}${a.who === "solo" && solo ? solo + " " : ""}${tp("say.pace")}`]; }
   if (s === "mon") return [question(tp, s), a.mob === 1 ? tp("say.mon.easy") : a.who === "couple" ? (a.hm ? tp("say.mon.honeymoon") : tp("say.mon.couple")) : a.who === "solo" ? tp("say.mon.solo") : a.who === "family" ? tp("say.mon.family") : a.who === "slow" ? tp("say.mon.slow") : tp("say.mon.friends")];
   const pre: Partial<Record<Step, string>> = { hm: tp("say.hm"), kids: tp("say.kids"), ages: tp("say.ages"), size: tp("say.size"), ssize: tp("say.ssize"),
     len: a.mon === "none" ? tp("say.lenNone") : typeof a.mon === "number" ? tp("say.lenMonth", { month: month(a.mon) }) : "", hol: tp("say.hol"),
@@ -89,7 +89,9 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const xp = (id: string) => (data.prices[id] ? experiencePrice(data.prices[id], Math.min(8, heads)) : 0);
   const back = steps(a).filter((s) => a[s] !== undefined).pop();
   const [num, of] = stepNumber(a);
-  const [q, pre] = nx ? say(tp, nx, a, months.long) : [tp("q.done"), tp("say.done")];
+  // Solo prices, said early (Dulan, 2026-12-06): the car, driver-guide and room cost the same for 1 or 2.
+  const classic = data.trips["the-classic"], soloNight = classic ? Math.round(planPrice({ who: "solo", len: classic.nights, level: "Simple", do: [] }, classic, data.settings, data.prices, data.vehicles).total / classic.nights) : 0;
+  const [q, pre] = nx ? say(tp, nx, a, months.long, soloNight ? tp("say.soloCost", { price: formatMoney(soloNight) }) : "") : [tp("q.done"), tp("say.done")];
   const things = thingsFor(a, t, data.things);
   const wantPre = preset.want ? preset.want.split(",").filter((id) => things.list.some((x) => x.id === id)) : [];
   const curDo = dsel ?? a.do ?? [...new Set([...chipAdds(a, t, data.things), ...wantPre])]; // a ticked "Anything special?" thing starts ticked
@@ -220,6 +222,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
           {hard.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("oneHard", { list: hard.join(", ") })}</p>}
           <p className="text-mute">{tp("line", { feels: feelLabel(tp, a.feel ?? []), level: a.level ? tl(a.level) : "", people: tp("opt.people", { n: heads }) })}{ch ? tp("kidsIn", { n: ch }) : ""}{typeof a.mon === "number" ? tp("arriving", { month: months.long(a.mon) }) : ""}{a.hm === 1 ? tp("hmCake") : ""}</p>
           <p className="text-[34px] font-medium tabular-nums">{formatMoney(priced.total)} <small className="text-base font-normal text-mute">{tp("totalEach", { price: formatMoney(priced.perPerson) })}</small></p>
+          {a.who === "solo" && <p className="text-mute">{tp("soloLine", { night: formatMoney(Math.round(priced.total / nn)), duo: formatMoney(planPrice({ ...a, who: "couple", hm: 0, level: a.level ?? "Boutique" }, t, data.settings, data.prices, data.vehicles).perPerson) })}</p>}
           <p className="flex gap-2"><Icon name="tick" className="mt-0.5 shrink-0" />{a.do?.length ? tp("includesPicked") : tp("includes")}</p>
           {offIds.length > 0 && typeof a.mon === "number" && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("notRunning", { month: months.long(a.mon), list: offIds.map((id) => data.things[id].name).join(", ") })}{swaps.length > 0 && " " + tp("swapNote", { list: swaps.map((x) => x.place && !x.name.includes(x.place) ? `${x.name} (${x.place})` : x.name).join(", ") })}</p>}
           {((a.do?.length ?? 0) > 0 || sug.length > 0) && <div className="grid gap-2 rounded-[18px] bg-tint p-3">

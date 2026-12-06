@@ -76,3 +76,7 @@ Each guest now gives their real nights (3 to 35). Engine check only.
 | Average nights off | 0.33 | 0 |
 
 Review fixes in the same change: "Has your: …" now counts an added thing only while the guest keeps it ticked; Back and "Start again" clear unsaved ticks; a "want" link and the chip things are both pre-ticked; an "Also good" trip keeps the chip things.
+
+## After fix 5 (2026-12-06): solo prices said early
+
+No price change (Dulan). Solo guests now read the cost per night (about USD 197 with Simple hotels, sample) right after picking Solo, and the result shows the price a night and the price each with a friend. The 4 solo guests with USD 80–90 budgets would now see the gap at step 2, not at the end.
