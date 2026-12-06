@@ -13,7 +13,7 @@ export type Season = keyof typeof SEASONS;
 export const isSeason = (k: string | null | undefined): k is Season => !!k && k in SEASONS;
 
 export type MatchDay = { dayLabel: string; placeText: string; included: string[]; addOns: string[]; effort?: string };
-export type MatchTrip = { slug: string; nights: number; whoFor: string[]; isPick: boolean;
+export type MatchTrip = { slug: string; nights: number; whoFor: string[]; isPick: boolean; seasonType?: string | null;
   /** The trip's season type: great and OK months, and the note for an OK month. null = good all year. */
   season: { great: number[]; ok: number[]; okNote: string | null } | null; days: MatchDay[] };
 /** months: the months it runs (0–11); null or missing = all year. */

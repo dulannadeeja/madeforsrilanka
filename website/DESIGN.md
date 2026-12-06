@@ -345,6 +345,8 @@ Planner result, "Also good for you" (Dulan, 2026-12-06): under the route line, o
 
 Planner result, pace and closed things (Dulan, 2026-12-06): a muted line "5 hotel changes in 10 nights." (or "One hotel for all N nights."); when more than half the stops are one night it adds "Most stops are one night. For fewer moves, ask us to skip a stop, or choose a trip with longer stays." The "Not running in …" line adds "Open nearby instead: …" when a nearby thing runs that month (Yala → Udawalawe, Minneriya → Kaudulla, rafting → Kitulgala canyoning).
 
+Month note in "OK" months (Dulan, 2026-12-06): the planner result shows a warning line "May: some rain is possible this month." (the trip's own "OK" note) when the month is only OK for the trip; south-west trips in April–October add "For a drier beach in May, ask us to end on the east coast."
+
 Solo prices said early (Dulan, 2026-12-06): after "Solo", Kotiya's next message adds "Travelling alone: the car, driver-guide and room cost the same for 1 or 2, so solo trips cost about USD X a night with Simple hotels (sample price)."; the solo result adds a muted line "Travelling alone: about USD X a night. With a friend: USD Y each."
 
 Any number of nights (Dulan, 2026-12-06): the nights question shows 5, 7, 10, 14 nights, 3 weeks, 4 weeks, then "Another number" (small line "3 to 35 nights") and "Help me choose". "Another number" shows a − / + stepper (56 px round buttons, the number in 28 px, "One night less" / "One night more" for screen readers), starting at 10, from 3 to 35, and a button "Continue with N nights".

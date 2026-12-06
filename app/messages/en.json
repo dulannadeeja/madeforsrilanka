@@ -1310,7 +1310,10 @@
     "lessNight": "One night less",
     "moreNight": "One night more",
     "continueNights": "Continue with {n} nights",
-    "soloLine": "Travelling alone: about {night} a night. With a friend: {duo} each."
+    "soloLine": "Travelling alone: about {night} a night. With a friend: {duo} each.",
+    "monthNote": "{month}: {note}.",
+    "okRain": "Some rain is possible this month",
+    "eastEnd": "For a drier beach in {month}, ask us to end on the east coast."
   },
   "Things": {
     "metaTitle": "Things to do in Sri Lanka: day trips with hotel pickup · MadeForSriLanka",

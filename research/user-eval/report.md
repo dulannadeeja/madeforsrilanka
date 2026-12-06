@@ -80,3 +80,7 @@ Review fixes in the same change: "Has your: …" now counts an added thing only 
 ## After fix 5 (2026-12-06): solo prices said early
 
 No price change (Dulan). Solo guests now read the cost per night (about USD 197 with Simple hotels, sample) right after picking Solo, and the result shows the price a night and the price each with a friend. The 4 solo guests with USD 80–90 budgets would now see the gap at step 2, not at the end.
+
+## After fix 6 (2026-12-06): month note in "OK" months
+
+No ranking change (Dulan). T50 (May, wanted the east coast) still gets Heart of the Island, but the result now says "May: some rain is possible this month. For a drier beach in May, ask us to end on the east coast." T44 (January) was a judge mistake: Galle is in season then.
