@@ -10,7 +10,7 @@ import { PinMap } from "@/components/ui/PinMap";
 import data from "@/content/things-data.json";
 import { canonical } from "@/lib/seo/site-map";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Things");
   return { title: t("metaTitle"), description: t("metaDescription"), alternates: canonical("/things-to-do") };

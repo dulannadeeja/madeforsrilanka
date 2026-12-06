@@ -11,7 +11,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Money } from "@/components/ui/Money";
 import { canonical } from "@/lib/seo/site-map";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 export async function generateStaticParams() { return (await getThings()).areas.map((a) => ({ slug: a.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params, a = (await getThings()).areas.find((z) => z.slug === slug);
