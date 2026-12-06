@@ -48,3 +48,22 @@ body {
 .maplibregl-ctrl-attrib { font-size: 14px; }
 .maplibregl-ctrl-attrib a { display: inline-block; padding-block: 12px; margin-block: -12px; }
 .maplibregl-ctrl-attrib-button { width: 44px !important; height: 44px !important; }
+
+/* Kotiya on the home stage (Dulan, 2026-12-06; DESIGN.md "Kotiya's stage"): calm idle life, a hop on every pick, the line fades up.
+   Transform and opacity only; with reduced motion nothing moves. */
+.kt svg { width: 100%; height: 100%; display: block; overflow: visible; transform-origin: 50% 95%; }
+.kt .kt-head { transform-box: view-box; transform-origin: 100px 132px; animation: kt-bob 3.4s ease-in-out infinite; }
+.kt .kt-eyes { transform-box: fill-box; transform-origin: center; animation: kt-blink 5s infinite; }
+.kt .kt-tail { transform-box: view-box; transform-origin: 140px 180px; animation: kt-tail 2.6s ease-in-out infinite alternate; }
+.kt .kt-wave { transform-box: view-box; transform-origin: 70px 142px; animation: kt-wave 1s ease-in-out infinite; }
+.kt-hop > svg { animation: kt-hop 0.55s cubic-bezier(.2,.7,.1,1); }
+.kt-fade { animation: kt-fade 0.35s cubic-bezier(.2,.7,.1,1) both; }
+@keyframes kt-bob { 0%, 100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(2deg) translateY(-2px); } }
+@keyframes kt-blink { 0%, 90%, 100% { transform: scaleY(1); } 93% { transform: scaleY(.1); } 96% { transform: scaleY(1); } }
+@keyframes kt-tail { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
+@keyframes kt-wave { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(12deg); } }
+@keyframes kt-hop { 0% { transform: scale(1.06,.9); } 30% { transform: translateY(-16%) scale(.96,1.06); } 62% { transform: scale(1.05,.94); } 100% { transform: none; } }
+@keyframes kt-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .kt *, .kt-hop > svg, .kt-fade { animation: none !important; }
+}

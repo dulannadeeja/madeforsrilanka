@@ -92,24 +92,27 @@ export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, 
   if (lo) pick.push([lo, "longer"]);
   for (const r of scored) { if (pick.length >= 3) break; if (ok(r) && !pick.some((p) => p[0] === r)) pick.push([r, "also"]); }
 
+  const used = new Set<string>();
   return pick.map(([r, role]) => {
     // Why it fits: 2 lines, one for each tile tapped (a lone tile fills both); no tile: the trip's first 2 included things.
     const lines = (f: Feel | null) => {
       const L: (Why & { key: string })[] = [];
       if (f === "beach") {
         const d = r.D.filter((x) => x.coast && inSeason(x.place, when)).sort((x, y) => y.coast - x.coast)[0];
-        if (d) L.push({ key: `coast:${d.dayLabel}`, day: d.dayLabel, add: false, coast: d.coast, place: d.place });
+        if (d) L.push({ key: `coast:${d.place}`, day: d.dayLabel, add: false, coast: d.coast, place: d.place });
       }
       for (const d of r.D) for (const [id, add] of [...d.included.map((x) => [x, false] as const), ...d.addOns.map((x) => [x, true] as const)]) {
         if ((!f || has(id, f)) && (f !== "beach" || inSeason(d.place, when)) && (f || !add) && !L.some((y) => y.key === id) && things[id]) L.push({ key: id, day: d.dayLabel, add, thing: id, name: things[id].name });
       }
       return L;
     };
+    // Different lines on each card (Dulan, 2026-12-06): a thing or a coast already shown on a card above is used only when nothing else fits.
     const per = (feel.length ? feel : [null]).map(lines), seen = new Set<string>(), why: Why[] = [];
-    for (let k = 0; why.length < 2 && k < 6; k++) for (const L of per) {
-      const y = L.find((x) => !seen.has(x.key));
+    for (const fresh of [true, false]) for (let k = 0; why.length < 2 && k < 6; k++) for (const L of per) {
+      const y = L.find((x) => !seen.has(x.key) && !(fresh && used.has(x.key)));
       if (y && why.length < 2) { seen.add(y.key); const { key: _k, ...w } = y; void _k; why.push(w); }
     }
+    seen.forEach((x) => used.add(x));
     return { slug: r.T.slug, role, why, note: when && r.sf < 1 ? r.T.season?.okNote ?? null : null, only: r.only };
   });
 }

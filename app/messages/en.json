@@ -473,10 +473,6 @@
       "oct-nov": "Oct–Nov",
       "none": "Not sure yet"
     },
-    "empty": "Tap what calls you. I'll show you trips that fit.",
-    "sayTiles": "{tiles}? Lovely. Here are the trips I'd start with.",
-    "and": "{a} and {b}",
-    "sayWhen": "{season}? Good choice. These trips are at their best then.",
     "role": {
       "best": "Best fit",
       "shorter": "Shorter",
@@ -486,9 +482,48 @@
     "why": "{day} · {what}",
     "addOn": "{name} (add-on)",
     "coast": "{nights, plural, one {On the coast} other {# days on the coast}} · {place}",
-    "trip": "{name} · {nights} nights",
     "from": "from {price} for 2",
-    "plan": "Plan my trip with Kotiya"
+    "plan": "Plan my trip with Kotiya",
+    "kotiya": "Kotiya, our leopard guide",
+    "pickFirst": "Step 1: pick 1 or 2 pictures below.",
+    "results": "{n, plural, one {Here is 1 trip I'd start with.} =2 {Here are 2 trips I'd start with.} other {Here are 3 trips I'd start with. The middle one fits you most.}}",
+    "askBoth": "Want to tell me who is coming, or when?",
+    "askWho": "Want to tell me who is coming?",
+    "askWhen": "Want to tell me when you travel?",
+    "tripsTitle": "Trips that fit",
+    "tripsNote": "Prices are \"from\" prices for 2.",
+    "nights": "{nights} nights",
+    "fromLabel": "from",
+    "for2": "for 2",
+    "say": {
+      "none": "Hello, I'm Kotiya! What calls you? Tap a picture.",
+      "tile": {
+        "wild": "Leopards at sunrise? That's my home. Let's go look.",
+        "beach": "Whales and warm sea! I'll bring my sunglasses.",
+        "hist": "A palace on a rock! The climb is fun.",
+        "tea": "Cool tea hills, high above the clouds. Lovely.",
+        "adv": "Hidden waterfalls! Hold on, the road is bumpy.",
+        "loc": "Rice and curry with a family. My favourite kind of day."
+      },
+      "frag": {
+        "wild": "leopards",
+        "beach": "the sea",
+        "hist": "old kings",
+        "tea": "tea hills",
+        "adv": "waterfalls",
+        "loc": "village food"
+      },
+      "pair0": "{A} and {b}? Great mix. I know trips for both.",
+      "pair1": "Ooh, {a} and {b}. Let me find the right trip.",
+      "pair2": "{A} plus {b}. Good taste! Look at these trips.",
+      "when": {
+        "dec-mar": "December to March? A good time for the south coast beaches.",
+        "apr-may": "April and May? The east coast beaches start their season.",
+        "jun-sep": "June to September? The east coast is the beach side then.",
+        "oct-nov": "October and November? The south coast season is starting.",
+        "none": "Not sure yet? That's fine. I'll show trips for any month."
+      }
+    }
   },
   "Raptor": {
     "chapters": {

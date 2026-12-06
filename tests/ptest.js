@@ -3,9 +3,11 @@ const {chromium}=require('playwright');const U=(process.env.MFSL_URL||'http://lo
 for(const w of [390,768,1280]){console.log('=== '+w);const p=await b.newPage({viewport:{width:w,height:844}});const errs=[];p.on('pageerror',x=>errs.push(x.message));
  const ev=f=>p.evaluate(f);const tap=async s=>{await p.evaluate(s=>document.querySelector(s).click(),s);await p.waitForTimeout(120)};
  await p.goto(U+'#home');await p.waitForTimeout(500);
- ok(await ev(()=>/Plan your kind of trip/.test(document.querySelector('#vibes').textContent)&&!document.querySelector('#vibes .wtrip')),'home Plan your kind of trip: no pick before a group');
- await tap('#vibes [data-kdgo]');await p.waitForTimeout(300);
- ok(await ev(()=>location.hash==='#plan'&&/Who's coming/.test(document.querySelector('.kspk h1').textContent)),'home button with no picks opens planner at the start');
+ ok(await ev(()=>/Plan your kind of trip/.test(document.querySelector('#vibes').textContent)&&!document.querySelector('#vibes .kd-p')&&!document.querySelector('#vibes [data-kdgo]')),'home Kotiya\'s stage: no trips and no button before a pick (Dulan, 2026-12-06)');
+ await tap('#vibes [data-kf="wild"]');ok(await ev(()=>document.querySelectorAll('#vibes .kd-p').length===3&&/Leopards at sunrise/.test(document.querySelector('#vibes .ks-q').textContent)&&!!document.querySelector('#vibes [data-kdgo]')),'a tile: Kotiya\'s line changes, 3 trips and the button show');
+ await tap('#vibes [data-kf="wild"]');
+ await tap('header.top [data-go="plan"]');await p.waitForTimeout(300);
+ ok(await ev(()=>location.hash==='#plan'&&/Who's coming/.test(document.querySelector('.kspk h1').textContent)),'the header button opens the planner at the start');
  await tap('[data-kans="who"][data-v="couple"]');
  ok(await ev(()=>/A couple/.test(document.getElementById('ksum').textContent)),'summary shows who');
  await tap('[data-kans="hm"][data-v="1"]');ok(await ev(()=>/Congratulations/.test(document.querySelector('.kspk-b').textContent)),'Kotiya reacts');
