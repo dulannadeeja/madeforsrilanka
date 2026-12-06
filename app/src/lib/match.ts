@@ -63,7 +63,8 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
       else if (ft.great.length <= 2) sf = 0.6;
     }
     // Short-season trips (Dulan, 2026-12-06): great in only 1–2 months; x0.6 when the guest's time has other months too.
-    const only = ft && ft.great.length <= 2 && (!when || monthsOf(when).some((x) => !ft.great.includes(x))) ? [...ft.great] : null;
+    // Only for a time that has a great month and other months too, so the planner (one month) is unchanged.
+    const only = ft && ft.great.length >= 1 && ft.great.length <= 2 && (!when || (monthsOf(when).some((x) => ft.great.includes(x)) && monthsOf(when).some((x) => !ft.great.includes(x)))) ? [...ft.great] : null;
     const sh = only && when ? 0.6 : 1;
     const lf = T.nights < 5 ? 0.8 : T.nights > 16 ? 0.85 : 1;
     // Closed things (Dulan, 2026-12-06): -15% for each included thing that runs in none of the guest's months.

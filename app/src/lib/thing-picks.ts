@@ -48,7 +48,7 @@ export function pickThings(ask: PickAsk, things: PickThing[], n = 5): PickThing[
     : (() => { const a = bestOf(feel[0]).slice(0, 1); return [...a, ...bestOf(feel[1], a).slice(0, 1)]; })();
   const short = (x: PickThing) => m != null && !!x.months && x.months.length <= 6 && x.months.includes(m) && strong(x);
   const now = seq.filter((x) => !top.includes(x) && short(x) && (!feel.length || matches.includes(x))).slice(0, 2);
-  const others = seq.filter((x) => !top.includes(x) && !now.includes(x)).slice(0, n - top.length - now.length);
+  const others = seq.filter((x) => !top.includes(x) && !now.includes(x)).slice(0, Math.max(0, n - top.length - now.length));
   const chosen = new Set([...now, ...others]);
   return [...top, ...seq.filter((x) => chosen.has(x))].slice(0, n);
 }
