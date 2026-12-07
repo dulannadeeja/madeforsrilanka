@@ -483,18 +483,9 @@
     "addOn": "{name} (add-on)",
     "coast": "{nights, plural, one {On the coast} other {# days on the coast}} · {place}",
     "from": "from {price} for 2",
-    "plan": "Plan my trip with Kotiya",
     "kotiya": "Kotiya, our leopard guide",
-    "pickFirst": "Step 1: pick 1 or 2 pictures below.",
-    "results": "{n, plural, one {Here is 1 trip I'd start with.} =2 {Here are 2 trips I'd start with.} other {Here are 3 trips I'd start with. The middle one fits you most.}}",
-    "askBoth": "Want to tell me who is coming, or when?",
-    "askWho": "Want to tell me who is coming?",
-    "askWhen": "Want to tell me when you travel?",
-    "tripsTitle": "Trips that fit",
-    "tripsNote": "Prices are \"from\" prices for 2.",
     "nights": "{nights} nights",
     "fromLabel": "from",
-    "for2": "for 2",
     "say": {
       "none": "Hello, I'm Kotiya! What calls you? Tap a picture.",
       "tile": {
@@ -523,7 +514,14 @@
         "oct-nov": "October and November? The south coast season is starting.",
         "none": "Not sure yet? That's fine. I'll show trips for any month."
       }
-    }
+    },
+    "stepOf": "Step {n} of 3 · {q}",
+    "ready": "Your trips are ready",
+    "picksTitle": "Kotiya's picks",
+    "picksSub": "{n, plural, one {1 trip that fits.} other {# trips that fit.}} Tap one to see it day by day.",
+    "dot": "Trip {i} of {n}",
+    "forGroup": "{group, select, one {for 1} family {for 2 adults + 1 child} other {for 2}}",
+    "continue": "Continue with Kotiya"
   },
   "Raptor": {
     "chapters": {
