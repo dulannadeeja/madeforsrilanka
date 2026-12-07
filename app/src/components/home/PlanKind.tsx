@@ -77,12 +77,14 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
   const n = !fs.length ? 1 : !k ? 2 : !when ? 3 : 0;
   const label = results.length && !n ? t("ready") : t("stepOf", { n: n || 3, q: t(`step${n || 3}` as "step1") });
 
-  // The card sticks while the section fills the screen: the header hides then. While any of the section is on screen, the pill drops Kotiya.
+  // The header slides away as Kotiya's card reaches it (so it never covers her) and comes back only once the card has left the screen.
+  // While any of the section is on screen, the pill drops Kotiya.
   const box = useRef<HTMLDivElement>(null), guide = useRef<HTMLDivElement>(null), picks = useRef<HTMLDivElement>(null), checkRef = useRef(() => {});
   useEffect(() => {
     const check = () => {
       const b = box.current?.getBoundingClientRect(), g = guide.current?.getBoundingClientRect(), d = document.body.dataset;
-      const stuck = !!b && !!g && b.top <= 4 && b.bottom > g.height + 120, zone = !!b && b.top < innerHeight && b.bottom > 0;
+      const H = document.querySelector("header")?.offsetHeight ?? 0;
+      const stuck = !!b && !!g && b.top <= H && g.bottom > H, zone = !!b && b.top < innerHeight && b.bottom > 0;
       if (stuck) d.kguide = ""; else delete d.kguide;
       if (zone) d.kzone = ""; else delete d.kzone;
     };
@@ -146,10 +148,10 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
       </Link>);
   };
 
-  // No card behind Kotiya (Dulan, 2026-12-07): she and her white bubble sit on the stone page; a full-width stone strip shows only while the card sticks.
+  // No card behind Kotiya (Dulan, 2026-12-07): she and her white bubble sit on the stone page; a full-width stone strip (the same stone as the section, so unseen at rest) stays behind them, so nothing shows through while the card sticks.
   return (
     <div ref={box} className="mt-5 grid gap-3.5 text-left sm:mt-7">
-      <div ref={guide} className="sticky top-0 z-[15] flex items-center gap-3 py-2.5 in-data-[kguide]:bg-page in-data-[kguide]:shadow-[0_0_0_100vmax_var(--color-page)] in-data-[kguide]:[clip-path:inset(0_-100vmax)] min-[860px]:gap-[18px] min-[860px]:py-3.5">
+      <div ref={guide} className="sticky top-0 z-[15] flex items-center gap-3 py-2.5 bg-page shadow-[0_0_0_100vmax_var(--color-page)] [clip-path:inset(0_-100vmax)] min-[860px]:gap-[18px] min-[860px]:py-3.5">
         <span key={hops} role="img" aria-label={t("kotiya")} className={cx("kt block size-24 shrink-0 min-[860px]:size-[132px]", hops > 0 && "kt-hop")} dangerouslySetInnerHTML={{ __html: kotiyaSvg(pose) }} />
         <div className="relative flex-1 rounded-[18px] bg-card px-3.5 py-2.5 before:absolute before:-left-[7px] before:top-1/2 before:size-3.5 before:-translate-y-1/2 before:rotate-45 before:bg-card min-[860px]:px-[22px] min-[860px]:py-4">
           <small className="block text-[14px] text-mute">{label}</small>
