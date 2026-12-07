@@ -13,7 +13,7 @@ import { matchTrips, SEASONS, type MatchResult, type MatchThing, type MatchTrip,
 import { kotiyaSvg, type Pose } from "./kotiya-svg";
 
 type Who = { key: string; title: string; sub: string; say: string };
-export type MatchData = { trips: MatchTrip[]; things: Record<string, MatchThing>; info: Record<string, { name: string; nights: number; totalFor2: number; image: string | null }> };
+export type MatchData = { trips: MatchTrip[]; things: Record<string, MatchThing>; info: Record<string, { name: string; nights: number; totalFor2: number; totalFor1: number; totalForFamily: number; image: string | null }> };
 type When = Season | "none";
 
 // Kotiya's pose for the last pick (DESIGN.md "Kotiya's stage", Dulan 2026-12-06). Props only from DESIGN.md section 5, 5 at most.
@@ -37,16 +37,20 @@ const TILES = FEELS.map(([key]) => key);
 const SIDE: Record<string, number> = { shorter: 0, also: 1, longer: 2 };
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
+// The price shown is for the group picked (Dulan, 2026-12-07): Solo and Slow and easy for 1, Families 2 adults + 1 child (sample age 8), else 2.
+const GROUP_PRICE: Record<string, "one" | "family"> = { solo: "one", slow: "one", families: "family" };
+
 /**
- * "Plan your kind of trip" as Kotiya's stage (Dulan, 2026-12-06; mockup kindUI; DESIGN.md "Kotiya's stage").
- * A big Kotiya whose pose and line follow the last pick, the 3 questions (1–2 "what calls you" photos; group and season optional),
- * then 3 trips from the trip match engine (lib/match.ts) on a podium, Best fit in the middle. On phones a small sticky Kotiya bar
- * shows while the big one is out of view. Kotiya's lines (PlanKind.say) are DRAFT until Dulan checks them.
+ * "Plan your kind of trip", Kotiya leads (Dulan, 2026-12-07; mockup kindUI; DESIGN.md "Kotiya leads").
+ * Kotiya's card (pose and line follow the last pick) sticks to the top while you pick, and the site header hides then;
+ * the 3 questions (1–2 "what calls you" photos; group rows and season optional); then Kotiya's picks: 3 trips from the
+ * trip match engine (lib/match.ts) as tickets, priced for the group picked. Phones swipe them, computers show Best fit in the middle.
+ * While the section is on screen, the "Talk to us" pill drops its Kotiya head (body[data-kzone]). Kotiya's lines (PlanKind.say) are DRAFT.
  */
 export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
   const t = useTranslations("PlanKind"), months = useMonths(), tp = useTranslations("Plan"), formatMoney = useMoney(); // prices in the visitor's currency
   const [k, setK] = useState<string | null>(null), [fs, setFs] = useState<Feel[]>([]), [when, setWhen] = useState<When | null>(null);
-  const [last, setLast] = useState<"tile" | "who" | "when" | null>(null), [hops, setHops] = useState(0);
+  const [last, setLast] = useState<"tile" | "who" | "when" | null>(null), [hops, setHops] = useState(0), [dot, setDot] = useState(0);
   const w = who.find((x) => x.key === k), season = when && when !== "none" ? when : null;
   const results = useMemo(() => (fs.length || k || season ? matchTrips({ feel: fs, who: k, when: season }, data.trips, data.things) : []), [fs, k, season, data]);
   const name = (f: Feel) => tp(`feel.${f}.name`);
@@ -54,7 +58,7 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
   // After a pick is cleared, Kotiya answers the pick still standing.
   const standing = (f: Feel[], g: string | null, s: When | null) => (f.length ? "tile" : g ? "who" : s ? "when" : null);
   const pick = (f: Feel[], g: string | null, s: When | null, mine: "tile" | "who" | "when", on: boolean) => {
-    setFs(f); setK(g); setWhen(s); setLast(on ? mine : standing(f, g, s)); setHops((h) => h + 1);
+    setFs(f); setK(g); setWhen(s); setLast(on ? mine : standing(f, g, s)); setHops((h) => h + 1); setDot(0);
   };
   // 1 or 2 feelings: a third tap drops the oldest.
   const toggle = (x: Feel) => { const on = !fs.includes(x); pick(on ? [...fs, x].slice(-2) : fs.filter((y) => y !== x), k, when, "tile", on); };
@@ -70,125 +74,143 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
   else if (last === "when" && when) { say = t(`say.when.${when}`); key = when === "none" ? "unsure" : "season"; }
   const p = POSE[key] ?? POSE.none, excited = results.length > 0 && p.eyes !== "sleepy" && p.prop !== "shades";
   const pose: Pose = excited ? { ...p, eyes: "wide", mouth: "open" } : p;
-  const sub = results.length
-    ? <><b className="font-medium text-ink">{t("results", { n: results.length })}</b>{!k || !when ? ` ${t(!k && !when ? "askBoth" : !k ? "askWho" : "askWhen")}` : ""}</>
-    : t("pickFirst");
+  const n = !fs.length ? 1 : !k ? 2 : !when ? 3 : 0;
+  const label = results.length && !n ? t("ready") : t("stepOf", { n: n || 3, q: t(`step${n || 3}` as "step1") });
 
-  // Phones: the small Kotiya bar shows while the stage is above the screen and the section is still in view (one Kotiya on screen).
-  const stage = useRef<HTMLDivElement>(null), box = useRef<HTMLDivElement>(null), [bar, setBar] = useState(false);
+  // The card sticks while the section fills the screen: the header hides then. While any of the section is on screen, the pill drops Kotiya.
+  const box = useRef<HTMLDivElement>(null), guide = useRef<HTMLDivElement>(null), picks = useRef<HTMLDivElement>(null), checkRef = useRef(() => {});
   useEffect(() => {
-    const check = () => { const s = stage.current?.getBoundingClientRect(), b = box.current?.getBoundingClientRect(); setBar(!!s && !!b && s.bottom < 100 && b.bottom > 260); };
+    const check = () => {
+      const b = box.current?.getBoundingClientRect(), g = guide.current?.getBoundingClientRect(), d = document.body.dataset;
+      const stuck = !!b && !!g && b.top <= 4 && b.bottom > g.height + 120, zone = !!b && b.top < innerHeight && b.bottom > 0;
+      if (stuck) d.kguide = ""; else delete d.kguide;
+      if (zone) d.kzone = ""; else delete d.kzone;
+    };
+    checkRef.current = check;
     check(); addEventListener("scroll", check, { passive: true }); addEventListener("resize", check);
-    return () => { removeEventListener("scroll", check); removeEventListener("resize", check); };
+    return () => { removeEventListener("scroll", check); removeEventListener("resize", check); delete document.body.dataset.kguide; delete document.body.dataset.kzone; };
   }, []);
-  // One Kotiya on screen (Dulan, 2026-12-07): while the bar shows, the "Talk to us" pill swaps its Kotiya head for a chat icon.
-  useEffect(() => { if (!bar) return; document.body.dataset.kbar = ""; return () => { delete document.body.dataset.kbar; }; }, [bar]);
+  // The section grows or shrinks when the picks come or go: check again.
+  useEffect(() => checkRef.current(), [results.length]);
+  // Phones: the dot of the card in the middle of the row.
+  const onSwipe = () => {
+    const row = picks.current; if (!row) return;
+    const mid = row.scrollLeft + row.clientWidth / 2, cards = [...row.children] as HTMLElement[];
+    setDot(cards.reduce((a, c, i) => (Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) < Math.abs(cards[a].offsetLeft + cards[a].offsetWidth / 2 - mid) ? i : a), 0));
+  };
+  const goDot = (i: number) => {
+    const row = picks.current, c = row?.children[i] as HTMLElement | undefined;
+    if (row && c) row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
 
   const why = (y: Why) => t("why", { day: y.day, what: "coast" in y ? t("coast", { nights: y.coast, place: y.place }) : y.add ? t("addOn", { name: y.name }) : y.name });
   const q = [k && `who=${k}`, fs.length && `feel=${fs.join(",")}`, season && `mon=${SEASONS[season][0]}`].filter(Boolean).join("&");
-  const step = (pill: number) => (fs.length ? [true, !!k, !!when][pill] : false);
-  const current = !fs.length ? 0 : !k ? 1 : !when ? 2 : -1;
-  const chip = (on: boolean) => `inline-flex min-h-11 items-center gap-2 rounded-full text-[15px] font-medium ${on ? "bg-ink text-white" : "bg-page shadow-[inset_0_0_0_1px_var(--color-line)]"}`;
-  const q3 = (label: string, hint: string) => <h3 className="mb-2.5 flex flex-wrap items-baseline gap-x-2 text-[18px] font-medium tracking-[-0.015em]">{label}<small className="text-[14px] font-normal text-mute">{hint}</small></h3>;
+  const group = k ? GROUP_PRICE[k] : undefined;
+  const q3 = (num: number, label: string, hint: string) => (
+    <h3 className="mb-2.5 flex flex-wrap items-baseline gap-x-2 text-[19px] font-medium tracking-[-0.015em]">
+      <span className="grid size-7 shrink-0 place-items-center self-center rounded-full bg-ink text-[14px] text-white">{num}</span>{label}
+      <small className="text-[14px] font-normal text-mute">{hint}</small>
+    </h3>);
   // Group pictures of Kotiya, drawn by the mockup (public/img/kotiya-<key>.svg). Decorative.
   // eslint-disable-next-line @next/next/no-img-element
-  const pic = (x: string) => <img src={`/img/kotiya-${x}.svg`} alt="" className="block size-full" />;
+  const pic = (x: string) => <img src={`/img/kotiya-${x}.svg`} alt="" className="block size-full object-contain" />;
   const best = results.find((r) => r.role === "best") ?? results[0];
   const sides = results.filter((r) => r !== best).sort((a, b) => SIDE[a.role] - SIDE[b.role]);
 
   const card = (r: MatchResult, pos: "best" | 0 | 1, i: number) => {
     const info = data.info[r.slug], big = pos === "best";
     if (!info) return null;
+    const total = group === "one" ? info.totalFor1 : group === "family" ? info.totalForFamily : info.totalFor2;
     return (
       <Link key={r.slug} href={`/trips/${r.slug}`} style={{ animationDelay: `${i * 80}ms` }}
-        className={`kt-fade flex flex-col overflow-hidden rounded-[22px] bg-card hover:shadow-[inset_0_0_0_1.5px_var(--color-ink)] ${big ? "col-span-2 shadow-[inset_0_0_0_2px_var(--color-ink)] hover:shadow-[inset_0_0_0_2px_var(--color-ink)] min-[860px]:col-span-1 min-[860px]:col-start-2 min-[860px]:row-start-1" : `shadow-[inset_0_0_0_1px_var(--color-line)] min-[860px]:row-start-1 ${pos === 0 ? "min-[860px]:col-start-1" : "min-[860px]:col-start-3"}`}`}>
-        <span className={cx("relative block bg-page", big ? "h-[200px] min-[860px]:h-[280px]" : "h-[120px] min-[860px]:h-[170px]")}>
-          {info.image && <Image src={`/img/${info.image}.jpg`} alt="" fill sizes={big ? "(min-width: 860px) 42vw, 100vw" : "(min-width: 860px) 33vw, 50vw"} className="object-cover" />}
-          <span className={`absolute rounded-full font-semibold ${big ? "left-3.5 top-3.5 bg-lime px-4 py-1 text-[16px]" : "left-2.5 top-2.5 bg-card px-3 py-0.5 text-[14px] shadow-[inset_0_0_0_1px_var(--color-ink)]"}`}>{t(`role.${r.role}`)}</span>
+        className={cx("kt-fade relative flex shrink-0 basis-[82%] snap-center flex-col rounded-[22px] bg-card sm:basis-[48%] min-[860px]:basis-auto min-[860px]:row-start-1",
+          big ? "shadow-[inset_0_0_0_2px_var(--color-forest)] min-[860px]:col-start-2 min-[860px]:mb-3.5" : "shadow-[inset_0_0_0_1px_var(--color-line)] hover:shadow-[inset_0_0_0_1.5px_var(--color-ink)]",
+          pos === 0 && "min-[860px]:col-start-1", pos === 1 && "min-[860px]:col-start-3")}>
+        <span className={cx("relative block h-[170px] overflow-hidden rounded-t-[22px] bg-page", big && "min-[860px]:h-[240px]")}>
+          {info.image && <Image src={`/img/${info.image}.jpg`} alt="" fill sizes="(min-width: 860px) 36vw, 82vw" className="object-cover" />}
+          <span className={cx("absolute left-3 top-3 rounded-full px-3 py-0.5 text-[14px] font-semibold shadow-[inset_0_0_0_1px_var(--color-ink)]", big ? "bg-lime" : "bg-card")}>{t(`role.${r.role}`)}</span>
         </span>
-        <span className={`flex flex-1 flex-col ${big ? "gap-3 px-5 pb-5 pt-[18px]" : "gap-2.5 px-3.5 pb-4 pt-3.5"}`}>
-          <b className={`font-semibold leading-tight tracking-[-0.015em] ${big ? "text-[26px] min-[860px]:text-[30px]" : "text-[17px] min-[860px]:text-[19px]"}`}>{info.name}
+        <span aria-hidden className="relative block border-t-2 border-dashed border-line before:absolute before:-left-2 before:-top-[9px] before:size-4 before:rounded-full before:bg-page after:absolute after:-right-2 after:-top-[9px] after:size-4 after:rounded-full after:bg-page" />
+        <span className="flex flex-1 flex-col gap-2.5 px-[18px] pb-4 pt-3.5">
+          <b className={cx("text-[20px] font-semibold leading-tight tracking-[-0.015em]", big && "min-[860px]:text-[26px]")}>{info.name}
             <small className="mt-0.5 block text-[14px] font-normal tracking-normal text-mute">{t("nights", { nights: info.nights })}</small></b>
           {r.why.map((y) => (
-            <span key={y.day + ("coast" in y ? "c" : y.thing)} className={`flex items-start gap-2 leading-snug ${big ? "text-[16px] min-[860px]:text-[17px]" : "text-[14px] min-[860px]:text-[15px]"}`}>
+            <span key={y.day + ("coast" in y ? "c" : y.thing)} className="flex items-start gap-2 text-[15px] leading-snug">
               <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-lime"><Icon name="tick" size={12} /></span>{why(y)}
             </span>))}
           {r.only && <small className="text-[14px] font-medium text-clay">{t("onlyIn", { months: r.only.map((m) => months.long(m)).join("–") })}</small>}
           {r.note && <small className="text-[14px] font-medium text-clay">{r.note}</small>}
-          <span className="mt-auto border-t border-line pt-2.5 text-[14px] text-mute min-[860px]:text-[15px]">{t("fromLabel")}
-            <strong className={`block font-semibold tracking-[-0.02em] text-ink tabular-nums ${big ? "text-[28px] min-[860px]:text-[34px]" : "text-[20px] min-[860px]:text-[22px]"}`}>{formatMoney(info.totalFor2)}</strong>{t("for2")}</span>
+          <span className="mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-0.5 pt-2.5 text-[14px] text-mute">{t("fromLabel")}
+            <strong className="whitespace-nowrap text-[22px] font-semibold tracking-[-0.02em] text-ink tabular-nums">{formatMoney(total)}</strong>{t("forGroup", { group: group ?? "two" })}</span>
         </span>
       </Link>);
   };
 
   return (
     <div ref={box} className="mt-5 grid gap-3.5 text-left sm:mt-7">
-      <div ref={stage} className="grid justify-items-center gap-3.5 rounded-[28px] bg-card px-4 pb-6 pt-5 text-center min-[860px]:grid-cols-[300px_1fr] min-[860px]:items-center min-[860px]:justify-items-stretch min-[860px]:gap-[34px] min-[860px]:px-10 min-[860px]:py-8 min-[860px]:text-left">
-        <div className="relative grid aspect-square w-[min(170px,46vw)] place-items-center rounded-full bg-page after:absolute after:inset-x-[25%] after:bottom-[9%] after:h-[6%] after:rounded-full after:bg-line min-[860px]:w-[300px] min-[860px]:justify-self-center">
-          <span key={hops} role="img" aria-label={t("kotiya")} className={cx("kt relative z-[1] block size-[88%]", hops > 0 && "kt-hop")} dangerouslySetInnerHTML={{ __html: kotiyaSvg(pose) }} />
-        </div>
-        <div className="relative w-full rounded-[24px] bg-page px-5 py-[18px] text-left before:absolute before:left-1/2 before:top-[-10px] before:size-5 before:-translate-x-1/2 before:rotate-45 before:bg-page min-[860px]:rounded-[32px] min-[860px]:px-8 min-[860px]:py-7 min-[860px]:before:left-[-10px] min-[860px]:before:top-1/2 min-[860px]:before:-translate-y-1/2 min-[860px]:before:translate-x-0">
-          <div aria-live="polite"><p key={say} className="kt-fade text-balance text-[clamp(24px,6.4vw,32px)] font-medium leading-[1.2] tracking-[-0.02em]">{say}</p></div>
-          <p className="mt-2.5 text-mute min-[860px]:text-[17px]">{sub}</p>
-          <div aria-hidden className="mt-3 flex flex-wrap gap-2">
-            {[t("step1"), t("step2"), t("step3")].map((s, i) => (
-              <span key={s} className={`rounded-full px-3 py-1 text-[14px] ${current === i ? "bg-ink text-white" : `bg-card shadow-[inset_0_0_0_1px_var(--color-line)] ${step(i) ? "text-ink" : "text-mute"}`}`}>{i + 1} {s}</span>))}
-          </div>
+      <div ref={guide} className="sticky top-0 z-[15] flex items-center gap-3 rounded-[24px] bg-card py-2.5 pl-2 pr-3.5 shadow-[0_10px_28px_-16px_rgb(20_20_15/.35),inset_0_0_0_1px_var(--color-line)] min-[860px]:top-3 min-[860px]:gap-[18px] min-[860px]:py-3.5 min-[860px]:pl-3.5 min-[860px]:pr-[22px]">
+        <span key={hops} role="img" aria-label={t("kotiya")} className={cx("kt block size-24 shrink-0 min-[860px]:size-[132px]", hops > 0 && "kt-hop")} dangerouslySetInnerHTML={{ __html: kotiyaSvg(pose) }} />
+        <div className="relative flex-1 rounded-[18px] bg-page px-3.5 py-2.5 before:absolute before:-left-[7px] before:top-1/2 before:size-3.5 before:-translate-y-1/2 before:rotate-45 before:bg-page min-[860px]:px-[22px] min-[860px]:py-4">
+          <small className="block text-[14px] text-mute">{label}</small>
+          <div aria-live="polite"><p key={say} className="kt-fade mt-0.5 text-[17px] font-medium leading-[1.3] tracking-[-0.01em] min-[860px]:text-[22px]">{say}</p></div>
         </div>
       </div>
 
-      <div aria-hidden className="sticky top-[92px] z-10 h-0 min-[860px]:hidden">
-        <div className={`flex items-center gap-2.5 rounded-[20px] bg-card py-2 pl-2 pr-3 shadow-[0_8px_24px_-12px_rgb(20_20_15/.35),inset_0_0_0_1px_var(--color-line)] transition duration-200 motion-reduce:transition-none ${bar ? "opacity-100" : "pointer-events-none -translate-y-2 opacity-0"}`}>
-          <span className="grid size-14 shrink-0 place-items-center rounded-[16px] bg-page [&>svg]:size-[50px]" dangerouslySetInnerHTML={{ __html: kotiyaSvg(pose, true) }} />
-          <p className="text-[15px] leading-snug">{say}</p>
-        </div>
-      </div>
-
-      <div className="grid gap-[18px] rounded-[24px] bg-card p-4 min-[860px]:grid-cols-2 min-[860px]:gap-x-8 min-[860px]:px-6 min-[860px]:py-[22px]">
-        <div className="min-[860px]:col-span-2">
-          {q3(t("step1"), t("step1Hint"))}
-          <div role="group" aria-label={t("step1")} className="grid grid-cols-3 gap-2 min-[860px]:grid-cols-6 min-[860px]:gap-2.5">
+      <div className="grid gap-[22px] rounded-[24px] bg-card p-4 min-[860px]:px-6 min-[860px]:py-[22px]">
+        <div>
+          {q3(1, t("step1"), t("step1Hint"))}
+          <div role="group" aria-label={t("step1")} className="grid grid-cols-2 gap-2 sm:grid-cols-3 min-[860px]:grid-cols-6 min-[860px]:gap-2.5">
             {FEELS.map(([key, image]) => { const on = fs.includes(key); return (
-              <button key={key} type="button" aria-pressed={on} aria-label={`${name(key)}: ${t(`dream.${key}`)}`} onClick={() => toggle(key)}
-                className={`relative aspect-square overflow-hidden rounded-[16px] bg-[#26261F] text-left text-white transition-transform duration-200 active:scale-[.97] min-[860px]:aspect-[4/5] ${on ? "shadow-[0_0_0_3px_var(--color-ink)]" : ""}`}>
-                <Image src={`/img/${image}.jpg`} alt="" fill sizes="(min-width: 860px) 16vw, 33vw" className="object-cover" />
-                <span className="absolute inset-0 bg-gradient-to-t from-[rgb(20_20_15/.8)] to-transparent to-[62%]" />
+              <button key={key} type="button" aria-pressed={on} onClick={() => toggle(key)}
+                className={cx("relative aspect-[4/5] overflow-hidden rounded-[16px] bg-[#26261F] text-left text-white transition-transform duration-200 active:scale-[.97] motion-reduce:transition-none", on && "shadow-[0_0_0_3px_var(--color-ink)]")}>
+                <Image src={`/img/${image}.jpg`} alt="" fill sizes="(min-width: 860px) 16vw, (min-width: 640px) 33vw, 50vw" className="object-cover" />
+                <span className="absolute inset-0 bg-gradient-to-t from-[rgb(20_20_15/.82)] to-transparent to-60%" />
                 {on && <span aria-hidden className="absolute right-2 top-2 z-[1] grid size-[26px] place-items-center rounded-full bg-lime text-[14px] font-semibold text-ink">✓</span>}
-                <span className="absolute inset-x-2.5 bottom-2 z-[1] grid gap-0.5 min-[860px]:inset-x-3 min-[860px]:bottom-2.5">
-                  <b className="text-[14px] font-medium leading-tight min-[860px]:text-[15px]">{name(key)}</b>
-                  <small className="hidden text-[14px] leading-tight text-[#E8E8DE] min-[860px]:block">{t(`dream.${key}`)}</small>
+                <span className="absolute inset-x-2.5 bottom-2.5 z-[1] grid gap-0.5 min-[860px]:inset-x-3">
+                  <b className="text-[16px] font-medium leading-tight">{name(key)}</b>
+                  <small className="text-[14px] leading-tight text-[#E8E8DE]">{t(`dream.${key}`)}</small>
                 </span>
               </button>); })}
           </div>
         </div>
         <div>
-          {q3(t("step2"), t("step2Hint"))}
-          <div role="group" aria-label={t("step2")} className="flex flex-wrap gap-2">
+          {q3(2, t("step2"), t("step2Hint"))}
+          <div role="group" aria-label={t("step2")} className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-2 min-[860px]:grid-cols-5">
             {who.map((x) => { const on = x.key === k; return (
-              <button key={x.key} type="button" aria-pressed={on} onClick={() => pick(fs, on ? null : x.key, when, "who", !on)} className={`${chip(on)} py-1 pl-1 pr-3.5`}>
-                <span className="block size-9 shrink-0 overflow-hidden rounded-full bg-lime">{pic(x.key)}</span>{x.title}
+              <button key={x.key} type="button" aria-pressed={on} onClick={() => pick(fs, on ? null : x.key, when, "who", !on)}
+                className={cx("flex min-h-[72px] items-center gap-3 rounded-[18px] py-2 pl-2 pr-3.5 text-left min-[860px]:flex-col min-[860px]:items-start min-[860px]:p-3", on ? "bg-[color-mix(in_srgb,var(--color-lime)_22%,#fff)] shadow-[inset_0_0_0_2px_var(--color-ink)]" : "bg-page")}>
+                <span className="block h-14 w-[84px] shrink-0 min-[860px]:h-[84px] min-[860px]:w-full">{pic(x.key)}</span>
+                <span><b className="block text-[17px] font-medium leading-tight">{x.title}</b><small className="block text-[14px] text-mute">{x.sub}</small></span>
               </button>); })}
           </div>
         </div>
         <div>
-          {q3(t("step3"), t("step3Hint"))}
+          {q3(3, t("step3"), t("step3Hint"))}
           <div role="group" aria-label={t("step3")} className="flex flex-wrap gap-2">
             {([...Object.keys(SEASONS), "none"] as When[]).map((x) => { const on = x === when; return (
-              <button key={x} type="button" aria-pressed={on} onClick={() => pick(fs, k, on ? null : x, "when", !on)} className={`${chip(on)} px-4`}>{t(`when.${x}`)}</button>); })}
+              <button key={x} type="button" aria-pressed={on} onClick={() => pick(fs, k, on ? null : x, "when", !on)}
+                className={cx("inline-flex min-h-12 items-center rounded-full px-[18px] text-[16px] font-medium", on ? "bg-ink text-white" : "bg-page")}>{t(`when.${x}`)}</button>); })}
           </div>
         </div>
       </div>
 
       {best && <>
-        <div className="mt-4 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <h3 className="text-[22px] font-semibold tracking-[-0.02em]">{t("tripsTitle")}</h3>
-          <span className="text-[14px] text-mute">{t("tripsNote")}</span>
+        <div className="mt-3.5 flex items-center gap-2.5">
+          <span aria-hidden className="grid size-9 place-items-center rounded-[12px] bg-lime shadow-[inset_0_0_0_2px_var(--color-ink)]"><Icon name="tick" size={18} /></span>
+          <h3 className="text-[22px] font-semibold tracking-[-0.02em]">{t("picksTitle")}</h3>
         </div>
-        <div className="grid grid-cols-2 items-end gap-3 min-[860px]:grid-cols-[1fr_1.25fr_1fr] min-[860px]:gap-[18px]">
+        <p className="-mt-1.5 text-[15px] text-mute">{t("picksSub", { n: results.length })}</p>
+        <div ref={picks} onScroll={onSwipe} className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3.5 pt-2.5 [scrollbar-width:none] min-[860px]:mx-0 min-[860px]:grid min-[860px]:grid-cols-[1fr_1.15fr_1fr] min-[860px]:items-end min-[860px]:gap-[18px] min-[860px]:overflow-visible min-[860px]:px-0 min-[860px]:pb-0">
           {card(best, "best", 0)}
           {sides.map((r, i) => card(r, i ? 1 : 0, i + 1))}
         </div>
-        <div className="mt-3 flex justify-center"><span className="w-full max-w-[440px]"><ButtonLink href={`/plan${q ? `?${q}` : ""}`} full chevron>{t("plan")}</ButtonLink></span></div>
+        {results.length > 1 && (
+          <div role="group" aria-label={t("picksTitle")} className="flex justify-center gap-1 min-[860px]:hidden">
+            {results.map((r, i) => (
+              <button key={r.slug} type="button" aria-label={t("dot", { i: i + 1, n: results.length })} aria-current={i === dot} onClick={() => goDot(i)}
+                className="grid size-11 place-items-center after:size-2.5 after:rounded-full after:bg-sand aria-[current=true]:after:bg-ink" />))}
+          </div>)}
+        <div className="mt-1 flex justify-center"><span className="w-full max-w-[440px]"><ButtonLink href={`/plan${q ? `?${q}` : ""}`} full chevron>{t("continue")}</ButtonLink></span></div>
       </>}
     </div>
   );

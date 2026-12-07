@@ -6,11 +6,11 @@ import { getDb } from "./db";
 import { getCatalog } from "./catalog";
 import type { MatchThing, MatchTrip } from "@/lib/match";
 
-/** What the trip match engine needs (lib/match.ts), sent to the browser once: every listed trip's first route, group, season, "from" price and photo; things to do with their tags. */
+/** What the trip match engine needs (lib/match.ts), sent to the browser once: every listed trip's first route, group, season, "from" price (for 2, 1, and 2 adults + 1 child) and photo; things to do with their tags. */
 export const getMatchData = cache(async () => {
   const db = await getDb();
   const [days, exps, catalog] = await Promise.all([db.select().from(t.tripDays).orderBy(asc(t.tripDays.position)), db.select().from(t.experiences), getCatalog()]);
-  const trips: MatchTrip[] = [], info: Record<string, { name: string; nights: number; totalFor2: number; image: string | null }> = {};
+  const trips: MatchTrip[] = [], info: Record<string, { name: string; nights: number; totalFor2: number; totalFor1: number; totalForFamily: number; image: string | null }> = {};
   for (const x of catalog.trips) {
     if (catalog.redirects[x.slug]) continue;
     const mine = days.filter((d) => d.tripSlug === x.slug), v = ["main", "w", "s"].find((k) => mine.some((d) => d.variant === k));
@@ -18,7 +18,7 @@ export const getMatchData = cache(async () => {
     trips.push({ slug: x.slug, nights: x.nights, whoFor: x.whoFor, isPick: x.isPick,
       season: s ? { great: s.greatMonths, ok: s.okMonths, okNote: s.okNote } : null, seasonType: x.seasonType,
       days: mine.filter((d) => d.variant === v).map((d) => ({ dayLabel: d.dayLabel, placeText: d.placeText, included: d.included, addOns: d.addOns, effort: d.effort })) });
-    info[x.slug] = { name: x.name, nights: x.nights, totalFor2: x.totalFor2.Simple, image: x.image };
+    info[x.slug] = { name: x.name, nights: x.nights, totalFor2: x.totalFor2.Simple, totalFor1: x.totalForGroup.one, totalForFamily: x.totalForGroup.family, image: x.image };
   }
   const things: Record<string, MatchThing> = Object.fromEntries(exps.map((x) => [x.id, { name: x.name, feelings: x.feelings, months: x.months }]));
   return { trips, things, info };
