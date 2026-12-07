@@ -146,11 +146,12 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
       </Link>);
   };
 
+  // No card behind Kotiya (Dulan, 2026-12-07): she and her white bubble sit on the stone page; a full-width stone strip shows only while the card sticks.
   return (
     <div ref={box} className="mt-5 grid gap-3.5 text-left sm:mt-7">
-      <div ref={guide} className="sticky top-0 z-[15] flex items-center gap-3 rounded-[24px] bg-card py-2.5 pl-2 pr-3.5 shadow-[0_10px_28px_-16px_rgb(20_20_15/.35),inset_0_0_0_1px_var(--color-line)] min-[860px]:top-3 min-[860px]:gap-[18px] min-[860px]:py-3.5 min-[860px]:pl-3.5 min-[860px]:pr-[22px]">
+      <div ref={guide} className="sticky top-0 z-[15] flex items-center gap-3 py-2.5 in-data-[kguide]:bg-page in-data-[kguide]:shadow-[0_0_0_100vmax_var(--color-page)] in-data-[kguide]:[clip-path:inset(0_-100vmax)] min-[860px]:gap-[18px] min-[860px]:py-3.5">
         <span key={hops} role="img" aria-label={t("kotiya")} className={cx("kt block size-24 shrink-0 min-[860px]:size-[132px]", hops > 0 && "kt-hop")} dangerouslySetInnerHTML={{ __html: kotiyaSvg(pose) }} />
-        <div className="relative flex-1 rounded-[18px] bg-page px-3.5 py-2.5 before:absolute before:-left-[7px] before:top-1/2 before:size-3.5 before:-translate-y-1/2 before:rotate-45 before:bg-page min-[860px]:px-[22px] min-[860px]:py-4">
+        <div className="relative flex-1 rounded-[18px] bg-card px-3.5 py-2.5 before:absolute before:-left-[7px] before:top-1/2 before:size-3.5 before:-translate-y-1/2 before:rotate-45 before:bg-card min-[860px]:px-[22px] min-[860px]:py-4">
           <small className="block text-[14px] text-mute">{label}</small>
           <div aria-live="polite"><p key={say} className="kt-fade mt-0.5 text-[17px] font-medium leading-[1.3] tracking-[-0.01em] min-[860px]:text-[22px]">{say}</p></div>
         </div>
