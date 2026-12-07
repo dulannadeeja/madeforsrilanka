@@ -517,6 +517,148 @@
     },
     "stepOf": "Step {n} of 3 · {q}",
     "ready": "Your trips are ready",
+    "tripOf": "Trip {i} of {n} · {role}",
+    "explainFallback": "{name}: {nights} nights that fit what you picked.",
+    "explain": {
+      "the-classic": {
+        "best": "First Love is my best fit: Sigiriya, Kandy, the Ella train, a Yala leopard and Galle Fort in 7 nights.",
+        "shorter": "Less time? First Love packs the big sights into 7 nights: Sigiriya, Kandy, the Ella train, Yala, Galle.",
+        "longer": "More time? First Love has 7 nights: Sigiriya, Kandy, two days in Ella, then Yala and Galle Fort.",
+        "also": "Also try First Love. Climb the palace on a rock at Sigiriya, then ride the Ella train through tea hills."
+      },
+      "deep-dive": {
+        "best": "Heart of the Island is my best fit: big sights at a slower pace, with old cities and hidden falls.",
+        "shorter": "Less time? Heart of the Island is 10 nights of big sights, from Polonnaruwa ruins to hidden falls.",
+        "longer": "More time? Heart of the Island has 10 nights, so Polonnaruwa by bike and hidden falls by 4×4 fit in.",
+        "also": "Also look at Heart of the Island. Cycle through old city ruins, then find hidden waterfalls by 4×4."
+      },
+      "full-island": {
+        "best": "Two Weeks in Paradise is my best fit: a full round trip, then five beach days to finish.",
+        "shorter": "Less time? Two Weeks in Paradise is 14 nights: a round trip, then five beach days to rest.",
+        "longer": "More time? Two Weeks in Paradise has 14 nights: two days in Ella, Yala, then five days in Mirissa.",
+        "also": "Also try Two Weeks in Paradise. Old city ruins by bike, tea hills, a leopard, then the beach."
+      },
+      "honeymoon": {
+        "best": "Honeymoon Bliss is my best fit for couples: tea hills first, then three days by the sea in Mirissa.",
+        "shorter": "Less time? Honeymoon Bliss is 9 nights: Sigiriya, Kandy, the Ella train and days in Mirissa.",
+        "longer": "More time? Honeymoon Bliss has 9 nights, with three days in Mirissa to rest after the tea hills.",
+        "also": "Also try Honeymoon Bliss. Ride the Ella train through tea hills, then end at Galle Fort at sunset."
+      },
+      "wildlife-whales": {
+        "best": "Leopards & Whales is my best fit for wildlife: a leopard, elephants and a blue whale in 5 nights.",
+        "shorter": "Less time? Leopards & Whales is only 5 nights: a Yala leopard, Udawalawe elephants, then a whale.",
+        "longer": "More time? Leopards & Whales has 5 nights, enough for Yala, Udawalawe and a blue whale at dawn.",
+        "also": "Also try Leopards & Whales. I know Yala well, so I say: spot a leopard at sunrise!"
+      },
+      "slow-gentle": {
+        "best": "Gentle Island is my best fit for an easy pace: no climbs, short drives and lots of rest.",
+        "shorter": "Less time? Gentle Island is 12 nights with no climbs, short drives and six days in Mirissa.",
+        "longer": "More time? Gentle Island has 12 nights: two days in Kandy, then six days of rest in Mirissa.",
+        "also": "Also try Gentle Island. No climbs, no rush. Tea hills, the Ella train, then a long beach rest."
+      },
+      "green-season-east": {
+        "best": "A Week on the Sunrise Coast is my best fit for June to September: a rock palace and a calm sea.",
+        "shorter": "Less time? A Week on the Sunrise Coast is 8 nights: Sigiriya, Minneriya elephants, Trincomalee, Kandy.",
+        "longer": "More time? A Week on the Sunrise Coast has 8 nights, with three days in Trincomalee by the sea.",
+        "also": "Also try A Week on the Sunrise Coast. Watch a hundred elephants gather, then relax in Trincomalee."
+      },
+      "ramayana-trail": {
+        "best": "In the Footsteps of Sita is my best fit if you love the Ramayana story and its places.",
+        "shorter": "Less time? In the Footsteps of Sita is 7 nights of Ramayana places, with Kandy and the Ella train.",
+        "longer": "More time? In the Footsteps of Sita has 7 nights, with two days in Galle to end the trip.",
+        "also": "Also try In the Footsteps of Sita. See the Ramayana places and ride the Ella train through tea hills."
+      },
+      "tea-hills-trains": {
+        "best": "Misty Hills & the Blue Train is my best fit for a short break in the cool tea hills.",
+        "shorter": "Less time? Misty Hills & the Blue Train is just 4 nights: Kandy, tea country and the Ella train.",
+        "longer": "More time? Misty Hills & the Blue Train has 4 nights: a tea factory tasting, then the Ella train.",
+        "also": "Also try Misty Hills & the Blue Train. Cool tea hills, a tea tasting and a ride on the Ella train."
+      },
+      "beach-romance": {
+        "best": "Barefoot South Coast is my best fit for beach time: Galle Fort, two days in Mirissa, then Elpitiya.",
+        "shorter": "Less time? Barefoot South Coast is 4 nights: Galle Fort at sunset, then two days in Mirissa.",
+        "longer": "More time? Barefoot South Coast has 4 nights: Galle, two days in Mirissa, then Elpitiya.",
+        "also": "Also try Barefoot South Coast. Start at Galle Fort, and you can add hidden waterfalls by 4×4."
+      },
+      "family-island": {
+        "best": "Little Explorers is my best fit for families: easy days, a Yala leopard and turtles to snorkel with.",
+        "shorter": "Less time? Little Explorers is 12 nights: Sigiriya, Dambulla, Kandy, Yala and turtles in Mirissa.",
+        "longer": "More time? Little Explorers has 12 nights: two days in Ella, three in Mirissa, then a cooking day.",
+        "also": "With kids? Little Explorers has turtles to snorkel with and a leopard to spot at Yala."
+      },
+      "surf-chill": {
+        "best": "Ride the Waves is my best fit for surf and action: leopards, hikes and four days in Mirissa.",
+        "shorter": "Less time? Ride the Waves is 10 nights: Ella, a Yala leopard and Mirissa, and you can add surf.",
+        "longer": "More time? Ride the Waves has 10 nights: four days in Mirissa, with surf as an add-on.",
+        "also": "Also try Ride the Waves. You can add white-water rafting at Kitulgala, then hike at Ella."
+      },
+      "kandy-perahera": {
+        "best": "Night of a Thousand Drums is my best fit for July and August: Kandy at festival time, then Minneriya elephants.",
+        "shorter": "Less time? Night of a Thousand Drums is 6 nights: Kandy at festival time, Dambulla and Minneriya elephants.",
+        "longer": "More time? Night of a Thousand Drums has 6 nights: time in Kandy, then Dambulla and Minneriya.",
+        "also": "Also try Night of a Thousand Drums. Kandy in July and August, and you can add the night of elephants."
+      },
+      "kandy-stopover": {
+        "best": "48 Hours in the Hill Capital is my best fit for two nights: Temple of the Tooth and a tea tasting.",
+        "shorter": "Less time? 48 Hours in the Hill Capital is only 2 nights, made for the time between flights.",
+        "longer": "More time? 48 Hours in the Hill Capital gives 2 nights: Temple of the Tooth and a tea tasting.",
+        "also": "Also try 48 Hours in the Hill Capital. Visit the Temple of the Tooth, then taste tea at a factory."
+      },
+      "grand-island": {
+        "best": "The Long Way Round is my best fit for everything, slowly: old cities, tea hills and a beach week.",
+        "shorter": "Less time? The Long Way Round is 21 nights, with old cities, tea hills, Yala and a beach week.",
+        "longer": "More time? The Long Way Round has 21 nights: Anuradhapura, Sigiriya, Polonnaruwa, then a Mirissa beach week.",
+        "also": "Also try The Long Way Round. It has a village homestay night after Yala, and slow days for old cities."
+      },
+      "winter-sun": {
+        "best": "A Month in the Sun is my best fit for four easy weeks: Ayurveda days and two beach weeks.",
+        "shorter": "Less time? A Month in the Sun is 28 nights of easy days, with Ayurveda and two beach weeks.",
+        "longer": "More time? A Month in the Sun has 28 nights: a week in Elpitiya, a week in Mirissa, eight days in Galle.",
+        "also": "Also try A Month in the Sun. Slow weeks in Elpitiya, Mirissa and Galle, with no rush at all."
+      },
+      "ayurveda-retreat": {
+        "best": "Heal & Restore is my best fit for real Ayurveda: 10 treatment days, not just a spa day.",
+        "shorter": "Less time? Heal & Restore is 14 nights, with 10 Ayurveda treatment days, Galle and Mirissa.",
+        "longer": "More time? Heal & Restore has 14 nights: 10 Ayurveda treatment days, plus Galle and two days in Mirissa.",
+        "also": "Also try Heal & Restore. Ten Ayurveda treatment days. Even a leopard needs a rest like that!"
+      },
+      "summer-island": {
+        "best": "Sunrise Coast & Ancient Kings is my best fit for June to September: culture, elephants, a dry beach.",
+        "shorter": "Less time? Sunrise Coast & Ancient Kings is 12 nights: Sigiriya, elephants, Trincomalee, tea hills.",
+        "longer": "More time? Sunrise Coast & Ancient Kings has 12 nights: four days in Trincomalee, then Kandy and Ella.",
+        "also": "Also try Sunrise Coast & Ancient Kings. Elephants at Minneriya, then the Ella train."
+      },
+      "summer-family": {
+        "best": "With kids? Elephants & Sandcastles is my best fit: short drives, elephants and days in Trincomalee.",
+        "shorter": "Less time? Elephants & Sandcastles is 14 nights: Minneriya, Trincomalee, Kandy, Ella, then Udawalawe.",
+        "longer": "More time? Elephants & Sandcastles has 14 nights, with two elephant outings: Minneriya and Udawalawe.",
+        "also": "Also try Elephants & Sandcastles. Two elephant outings and short drives, for June to September."
+      },
+      "summer-honeymoon": {
+        "best": "Honeymoon on the Sunrise Coast is my best fit for June to September: a rock, temples and a calm sea.",
+        "shorter": "Less time? Honeymoon on the Sunrise Coast is 10 nights: Kandy, Dambulla, Sigiriya, then Trincomalee.",
+        "longer": "More time? Honeymoon on the Sunrise Coast has 10 nights, with six days by the sea in Trincomalee.",
+        "also": "Also try Honeymoon on the Sunrise Coast. Temple of the Tooth, a rock palace, then a calm sea."
+      },
+      "christmas": {
+        "best": "Christmas by the Indian Ocean is my best fit for Christmas and New Year in the sun, 20 Dec to 2 Jan.",
+        "shorter": "Less time? Christmas by the Indian Ocean is 12 nights, 20 Dec to 2 Jan, with five days in Mirissa.",
+        "longer": "More time? Christmas by the Indian Ocean has 12 nights: Ella, a Yala leopard, then five days in Mirissa.",
+        "also": "Also try Christmas by the Indian Ocean. Christmas and New Year in the sun, ending at Galle Fort."
+      },
+      "wildlife-birds": {
+        "best": "Wings & Wild is my best fit for wildlife and birds: three days in Yala, plus Udawalawe elephants.",
+        "shorter": "Less time? Wings & Wild is 10 nights: Elpitiya, Udawalawe elephants and Yala leopards.",
+        "longer": "More time? Wings & Wild has 10 nights, with three days in Yala, and you can add flamingos and birds.",
+        "also": "Also try Wings & Wild. Spot a leopard at sunrise in Yala, my home, and add flamingos and birds."
+      },
+      "culture-calm": {
+        "best": "Temples, Tea & Calm is my best fit for an easy pace: temples, the train, Ayurveda days and a calm beach.",
+        "shorter": "Less time? Temples, Tea & Calm is 12 nights: temples, tea hills, the Ella train and Ayurveda days.",
+        "longer": "More time? Temples, Tea & Calm has 12 nights: two days in Kandy, three Ayurveda days, a calm beach.",
+        "also": "Also try Temples, Tea & Calm. Visit the Dambulla caves and taste tea, then slow down at the beach."
+      }
+    },
     "picksTitle": "Kotiya's picks",
     "picksSub": "{n, plural, one {1 trip that fits.} other {# trips that fit.}} Tap one to see it day by day.",
     "dot": "Trip {i} of {n}",

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useMessages, useTranslations } from "next-intl";
 import { useMonths } from "@/i18n/months";
 import { useMoney } from "@/lib/pricing/useMoney";
 import { ButtonLink } from "@/components/ui/Button";
@@ -48,9 +48,11 @@ const GROUP_PRICE: Record<string, "one" | "family"> = { solo: "one", slow: "one"
  * While the section is on screen, the "Talk to us" pill drops its Kotiya head (body[data-kzone]). Kotiya's lines (PlanKind.say) are DRAFT.
  */
 export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
-  const t = useTranslations("PlanKind"), months = useMonths(), tp = useTranslations("Plan"), formatMoney = useMoney(); // prices in the visitor's currency
+  const t = useTranslations("PlanKind"), explain = useMessages().PlanKind.explain, months = useMonths(), tp = useTranslations("Plan"), formatMoney = useMoney(); // prices in the visitor's currency
   const [k, setK] = useState<string | null>(null), [fs, setFs] = useState<Feel[]>([]), [when, setWhen] = useState<When | null>(null);
   const [last, setLast] = useState<"tile" | "who" | "when" | null>(null), [hops, setHops] = useState(0), [dot, setDot] = useState(0);
+  // Kotiya explains a trip card once the picks are on screen (Dulan, 2026-12-07): the card in the middle on phones; on computers the Best fit, then the card pointed at.
+  const [seePicks, setSeePicks] = useState(false), [point, setPoint] = useState<number | null>(null);
   const w = who.find((x) => x.key === k), season = when && when !== "none" ? when : null;
   const results = useMemo(() => (fs.length || k || season ? matchTrips({ feel: fs, who: k, when: season }, data.trips, data.things) : []), [fs, k, season, data]);
   const name = (f: Feel) => tp(`feel.${f}.name`);
@@ -58,7 +60,7 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
   // After a pick is cleared, Kotiya answers the pick still standing.
   const standing = (f: Feel[], g: string | null, s: When | null) => (f.length ? "tile" : g ? "who" : s ? "when" : null);
   const pick = (f: Feel[], g: string | null, s: When | null, mine: "tile" | "who" | "when", on: boolean) => {
-    setFs(f); setK(g); setWhen(s); setLast(on ? mine : standing(f, g, s)); setHops((h) => h + 1); setDot(0);
+    setFs(f); setK(g); setWhen(s); setLast(on ? mine : standing(f, g, s)); setHops((h) => h + 1); setDot(0); setPoint(null);
   };
   // 1 or 2 feelings: a third tap drops the oldest.
   const toggle = (x: Feel) => { const on = !fs.includes(x); pick(on ? [...fs, x].slice(-2) : fs.filter((y) => y !== x), k, when, "tile", on); };
@@ -75,7 +77,15 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
   const p = POSE[key] ?? POSE.none, excited = results.length > 0 && p.eyes !== "sleepy" && p.prop !== "shades";
   const pose: Pose = excited ? { ...p, eyes: "wide", mouth: "open" } : p;
   const n = !fs.length ? 1 : !k ? 2 : !when ? 3 : 0;
-  const label = results.length && !n ? t("ready") : t("stepOf", { n: n || 3, q: t(`step${n || 3}` as "step1") });
+  let label = results.length && !n ? t("ready") : t("stepOf", { n: n || 3, q: t(`step${n || 3}` as "step1") });
+  const best = results.find((r) => r.role === "best") ?? results[0];
+  const sides = results.filter((r) => r !== best).sort((a, b) => SIDE[a.role] - SIDE[b.role]);
+  const shown = best ? [best, ...sides] : [], at = point ?? dot, card0 = seePicks ? shown[at] : undefined;
+  if (card0 && data.info[card0.slug]) {
+    const line = (explain as Record<string, Partial<Record<string, string>>>)[card0.slug]?.[card0.role];
+    say = line ?? t("explainFallback", { name: data.info[card0.slug].name, nights: data.info[card0.slug].nights });
+    label = t("tripOf", { i: at + 1, n: shown.length, role: t(`role.${card0.role}`) });
+  }
 
   // The header slides away as Kotiya's card reaches it (so it never covers her) and comes back only once the card has left the screen.
   // While any of the section is on screen, the pill drops Kotiya.
@@ -87,6 +97,9 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
       const stuck = !!b && !!g && b.top <= H && g.bottom > H, zone = !!b && b.top < innerHeight && b.bottom > 0;
       if (stuck) d.kguide = ""; else delete d.kguide;
       if (zone) d.kzone = ""; else delete d.kzone;
+      // The picks count as on screen once their row reaches the middle of the screen and still shows below Kotiya.
+      const pr = picks.current?.getBoundingClientRect();
+      setSeePicks(!!pr && !!g && pr.top < innerHeight * 0.6 && pr.bottom > g.bottom + 40);
     };
     checkRef.current = check;
     check(); addEventListener("scroll", check, { passive: true }); addEventListener("resize", check);
@@ -97,6 +110,7 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
   // Phones: the dot of the card in the middle of the row.
   const onSwipe = () => {
     const row = picks.current; if (!row) return;
+    setPoint(null);
     const mid = row.scrollLeft + row.clientWidth / 2, cards = [...row.children] as HTMLElement[];
     setDot(cards.reduce((a, c, i) => (Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) < Math.abs(cards[a].offsetLeft + cards[a].offsetWidth / 2 - mid) ? i : a), 0));
   };
@@ -116,15 +130,13 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
   // Group pictures of Kotiya, drawn by the mockup (public/img/kotiya-<key>.svg). Decorative.
   // eslint-disable-next-line @next/next/no-img-element
   const pic = (x: string) => <img src={`/img/kotiya-${x}.svg`} alt="" className="block size-full object-contain" />;
-  const best = results.find((r) => r.role === "best") ?? results[0];
-  const sides = results.filter((r) => r !== best).sort((a, b) => SIDE[a.role] - SIDE[b.role]);
 
   const card = (r: MatchResult, pos: "best" | 0 | 1, i: number) => {
     const info = data.info[r.slug], big = pos === "best";
     if (!info) return null;
     const total = group === "one" ? info.totalFor1 : group === "family" ? info.totalForFamily : info.totalFor2;
     return (
-      <Link key={r.slug} href={`/trips/${r.slug}`} style={{ animationDelay: `${i * 80}ms` }}
+      <Link key={r.slug} href={`/trips/${r.slug}`} style={{ animationDelay: `${i * 80}ms` }} onMouseEnter={() => setPoint(i)} onFocus={() => setPoint(i)}
         className={cx("kt-fade relative flex shrink-0 basis-[82%] snap-center flex-col rounded-[22px] bg-card sm:basis-[48%] min-[860px]:basis-auto min-[860px]:row-start-1",
           big ? "shadow-[inset_0_0_0_2px_var(--color-forest)] min-[860px]:col-start-2 min-[860px]:mb-3.5" : "shadow-[inset_0_0_0_1px_var(--color-line)] hover:shadow-[inset_0_0_0_1.5px_var(--color-ink)]",
           pos === 0 && "min-[860px]:col-start-1", pos === 1 && "min-[860px]:col-start-3")}>
