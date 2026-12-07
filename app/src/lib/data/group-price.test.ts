@@ -19,5 +19,6 @@ describe("group prices on Kotiya's picks", () => {
       const info = m.info[x.slug];
       if (info) expect([info.totalFor1, info.totalFor2, info.totalForFamily]).toEqual([one, two, fam]);
     }
-  });
+    // Reads the whole catalog from the database, like the site-map test: it can take over 5 s on CI.
+  }, 60_000);
 });
