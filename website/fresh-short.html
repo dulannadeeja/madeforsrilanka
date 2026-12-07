@@ -93,7 +93,7 @@
 /* Plan your kind of trip (Dulan, 2026-12-04) */
 .kd{display:grid;gap:14px;margin-top:28px}
 /* Plan your kind of trip, Kotiya leads (Dulan, 2026-12-07; design 2's guide card, tickets and group rows, without its road and milestones) */
-.kg{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:12px;padding:10px 0}body.kguide .kg{background:var(--page);box-shadow:0 0 0 100vmax var(--page);clip-path:inset(0 -100vmax)}
+.kg{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:12px;padding:10px 0}.kg{background:var(--page);box-shadow:0 0 0 100vmax var(--page);clip-path:inset(0 -100vmax)}
 .kg-k{flex:none;width:96px;height:96px}.kg-k>.kanim{display:block;width:100%;height:100%}.kg-k svg{width:100%;height:100%;display:block}
 .kg-b{position:relative;flex:1;background:var(--card);border-radius:18px;padding:10px 14px}
 .kg-b::before{content:"";position:absolute;left:-7px;top:50%;width:14px;height:14px;background:var(--card);transform:translateY(-50%) rotate(45deg)}
@@ -2386,7 +2386,7 @@ function kindUI(){const w=WHO.find(x=>x.k===S.kw),f=S.kf[0],wh=KSEASON[S.kwhen]?
  <div class="kd-go"><button class="btn b-lime" data-kdgo>Continue with Kotiya ${I.chev}</button></div>`:""}`}
 /* Kotiya's card sticks to the top while you pick, and the site's menu bar hides then; the "Talk to us" pill drops its Kotiya head while this section is on screen (Dulan, 2026-12-07): one Kotiya on screen */
 function kBar(){const g=document.getElementById("kguide"),d=document.getElementById("kd");if(!g||!d){document.body.classList.remove("kguide","kzone");return}
- const r=d.getBoundingClientRect(),gr=g.getBoundingClientRect();document.body.classList.toggle("kguide",r.top<=4&&r.bottom>gr.height+120);document.body.classList.toggle("kzone",r.top<innerHeight&&r.bottom>0);
+ const r=d.getBoundingClientRect(),gr=g.getBoundingClientRect(),H=(document.querySelector("header.top")||{}).offsetHeight||0;document.body.classList.toggle("kguide",r.top<=H&&gr.bottom>H);document.body.classList.toggle("kzone",r.top<innerHeight&&r.bottom>0);
  const ps=document.getElementById("kdps");if(ps&&ps.scrollWidth>ps.clientWidth){const c=[...ps.children],x=ps.scrollLeft+ps.clientWidth/2,k=c.reduce((a,e,i)=>Math.abs(e.offsetLeft+e.offsetWidth/2-x)<Math.abs(c[a].offsetLeft+c[a].offsetWidth/2-x)?i:a,0);document.querySelectorAll("[data-kdot]").forEach((b,i)=>b.setAttribute("aria-current",i===k))}}
 addEventListener("scroll",kBar,{passive:true});document.addEventListener("scroll",e=>{if(e.target.id==="kdps")kBar()},{passive:true,capture:true});
 /* Kotiya group figures for Who's coming (Dulan, 2026-11-29): one scene per group, built from Kotiya */
