@@ -81,6 +81,8 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
     check(); addEventListener("scroll", check, { passive: true }); addEventListener("resize", check);
     return () => { removeEventListener("scroll", check); removeEventListener("resize", check); };
   }, []);
+  // One Kotiya on screen (Dulan, 2026-12-07): while the bar shows, the "Talk to us" pill swaps its Kotiya head for a chat icon.
+  useEffect(() => { if (!bar) return; document.body.dataset.kbar = ""; return () => { delete document.body.dataset.kbar; }; }, [bar]);
 
   const why = (y: Why) => t("why", { day: y.day, what: "coast" in y ? t("coast", { nights: y.coast, place: y.place }) : y.add ? t("addOn", { name: y.name }) : y.name });
   const q = [k && `who=${k}`, fs.length && `feel=${fs.join(",")}`, season && `mon=${SEASONS[season][0]}`].filter(Boolean).join("&");

@@ -686,6 +686,8 @@ footer.f{margin-top:110px;background:var(--lime);border-radius:28px 28px 0 0;pad
 .wa .wab svg{width:13px;height:13px}
 .wa .wap{display:none}
 .wa.plain .wak{display:none}
+/* one Kotiya on screen (Dulan, 2026-12-07): while the sticky Kotiya bar shows, the pill shows only its chat icon */
+body.kbar-on .wa .wak>svg{opacity:0}body.kbar-on .wa .wak{background:var(--lime)}body.kbar-on .wa .wab{right:12px;bottom:12px;box-shadow:none}body.kbar-on .wa .wab svg{width:18px;height:18px}
 .wa.plain .wap{display:grid;width:46px;height:46px;place-items:center}
 .wa small{display:block;font-weight:400;font-size:14px;opacity:.75;margin-top:1px}
 @media (prefers-reduced-motion: no-preference){.wa:hover .wak{animation:pop .45s cubic-bezier(.2,.7,.1,1)}}
@@ -2385,7 +2387,7 @@ function kindUI(){const w=WHO.find(x=>x.k===S.kw),f=S.kf[0],wh=KSEASON[S.kwhen]?
  ${R.length?`<div class="kd-h"><h3>Trips that fit</h3><span>Prices are sample "from" prices for 2.</span></div><div class="kd-ps">${[R.find(r=>r.role==="best")||R[0]].map(r=>card(r,"best",0)).join("")}${side.map((r,i)=>card(r,"s"+i,i+1)).join("")}</div>
  <div class="kd-go"><button class="btn b-lime" data-kdgo>Plan my trip with Kotiya ${I.chev}</button></div>`:""}`}
 /* phones: a small sticky Kotiya bar while the big one is out of view (Dulan, 2026-12-06); one Kotiya on screen */
-function kBar(){const st=document.getElementById("kstage"),b=document.getElementById("kbar");if(!st||!b)return;const r=st.getBoundingClientRect(),d=document.getElementById("kd").getBoundingClientRect();b.classList.toggle("on",r.bottom<96&&d.bottom>260)}
+function kBar(){const st=document.getElementById("kstage"),b=document.getElementById("kbar");if(!st||!b){document.body.classList.remove("kbar-on");return}const r=st.getBoundingClientRect(),d=document.getElementById("kd").getBoundingClientRect();const on=r.bottom<96&&d.bottom>260;b.classList.toggle("on",on);document.body.classList.toggle("kbar-on",on)}
 addEventListener("scroll",kBar,{passive:true});
 /* Kotiya group figures for Who's coming (Dulan, 2026-11-29): one scene per group, built from Kotiya */
 function lp(o,x,y,w){return leo({...o,label:""}).replace("<svg ",`<svg x="${x}" y="${y}" width="${w}" height="${w}" overflow="visible" `)}
