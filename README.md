@@ -38,7 +38,7 @@ The repository is the master. The claude.ai pages are copies, refreshed from the
 | Website mockup (design guide for `app/`) | https://claude.ai/artifact/RzetN5orLGRTT1vDfiThbY | `website/fresh-short.html` |
 | Owner interview, 22 Nov (Doc, dated) | https://claude.ai/artifact/95o3PBpmZbbW23Cq7DeCRE | `research/archive/source-of-truth-2026-11-22.md` |
 | Colour palette | https://claude.ai/artifact/JYxf4JC6WNGLP97tu2R3HP | `website/palette.html` |
-| Plan your kind of trip: 3 design directions (2026-12-08) | https://claude.ai/artifact/YANxSQRHxGfKgksWyVrcGR | `website/plan-kind-directions.html` |
+| Plan your kind of trip: 4 design directions, D recommended (2026-12-08) | https://claude.ai/artifact/YANxSQRHxGfKgksWyVrcGR | `website/plan-kind-directions.html` |
 | Typography | https://claude.ai/artifact/UtAZyhMFjYgcBtNvLwim9c | `website/typography.html` |
 | Spacing and components | https://claude.ai/artifact/JrpzQfcTwJAMBf3VhvZgYt | `website/components.html` |
 | Voice and tone | https://claude.ai/artifact/XgPjD8vtnFy2LkuWYBug1r | `website/voice.html` |
