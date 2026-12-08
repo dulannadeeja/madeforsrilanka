@@ -24,9 +24,9 @@ h1{font-size:36px;line-height:1.05;font-weight:500;letter-spacing:-.03em;margin:
 .grid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}.grid>*{min-width:0}
 
 /* ---------- island card ---------- */
-.isle{background:var(--card);border-radius:28px;padding:12px 12px 16px;border:1px solid var(--line)}
-.map{position:relative;height:290px}
-.stage{position:relative;height:260px;aspect-ratio:520/900;margin-left:16px}
+.isle{align-self:start;background:var(--card);border-radius:28px;padding:12px 12px 16px;border:1px solid var(--line)}
+.map{position:relative;height:350px}
+.stage{position:relative;height:326px;aspect-ratio:520/900;margin-left:16px}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
 .ripple{fill:none;stroke:var(--ink);stroke-linejoin:round;animation:breathe 5s ease-in-out infinite}
 .ripple.r2{animation-delay:-2.5s}
@@ -47,7 +47,7 @@ h1{font-size:36px;line-height:1.05;font-weight:500;letter-spacing:-.03em;margin:
 .dot.lit{background:var(--lime);border-color:var(--ink);transform:scale(1)}
 .dot.lit::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--lime);animation:pulse .55s ease-out}
 @keyframes pulse{from{transform:scale(1);opacity:.6}to{transform:scale(1.8);opacity:0}}
-.lab{position:absolute;font-size:14px;line-height:15px;font-weight:500;color:var(--ink);white-space:nowrap;opacity:0;transition:opacity .25s;-webkit-text-stroke:3px #fff;paint-order:stroke fill;pointer-events:none}
+.lab{position:absolute;font-size:14px;line-height:15px;font-weight:500;color:var(--ink);white-space:nowrap;opacity:0;transition:opacity .25s;font-style:normal;font-family:var(--f);-webkit-text-stroke:4px #fff;paint-order:stroke fill;stroke-linejoin:round;pointer-events:none}
 .dot.lit .lab{opacity:1}
 .lab.l{right:calc(100% + 3px);top:50%;transform:translateY(-50%)}
 .lab.r{left:calc(100% + 3px);top:50%;transform:translateY(-50%)}
@@ -227,19 +227,19 @@ h2{font-size:24px;line-height:1.2;font-weight:500;letter-spacing:-.02em;margin:0
 const $=s=>document.querySelector(s);
 const REDUCE=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const px=g=>(g-79.5)*200, py=a=>(10-a)*200;
-const COAST=[[9.83,80.22],[9.66,80.00],[9.00,79.90],[8.23,79.77],[8.03,79.82],[7.20,79.83],[6.93,79.85],[6.42,80.00],[6.03,80.21],[5.92,80.59],[6.12,81.12],[6.37,81.52],[6.84,81.84],[7.72,81.70],[8.58,81.23],[9.27,80.82]].map(([a,g])=>[px(g),py(a)]);
+const COAST=[[9.83,80.22],[9.80,80.05],[9.66,80.00],[9.00,79.90],[8.23,79.77],[8.03,79.82],[7.20,79.83],[6.93,79.85],[6.42,80.00],[6.03,80.21],[5.92,80.59],[6.12,81.12],[6.37,81.52],[6.84,81.84],[7.72,81.70],[8.58,81.23],[9.27,80.82],[9.50,80.25]].map(([a,g])=>[px(g),py(a)]);
 const n=COAST.length,f=v=>v.toFixed(1);
 function seg(i){const p0=COAST[(i-1+n)%n],p1=COAST[i%n],p2=COAST[(i+1)%n],p3=COAST[(i+2)%n];
  return `C${f(p1[0]+(p2[0]-p0[0])/6)} ${f(p1[1]+(p2[1]-p0[1])/6)} ${f(p2[0]-(p3[0]-p1[0])/6)} ${f(p2[1]-(p3[1]-p1[1])/6)} ${f(p2[0])} ${f(p2[1])}`}
 function part(a,b){let d=`M${f(COAST[a][0])} ${f(COAST[a][1])}`;for(let i=a;i<b;i++)d+=seg(i);return d}
 const full=part(0,n)+"Z";
 ["land","coast","rp1","rp2"].forEach(id=>$("#"+id).setAttribute("d",full));
-$("#g-west").setAttribute("d",part(5,10));
-$("#g-east").setAttribute("d",part(11,14));
-$("#g-south").setAttribute("d",part(8,10));
+$("#g-west").setAttribute("d",part(6,11));
+$("#g-east").setAttribute("d",part(12,15));
+$("#g-south").setAttribute("d",part(9,11));
 
 /* places: name, lat, lng, label side */
-const PL={sig:["Sigiriya",7.96,80.76,"r"],kan:["Kandy",7.29,80.63,"r"],nue:["Nuwara Eliya",6.97,80.78,"l wrap2"],ella:["Ella",6.87,81.05,"r"],yala:["Yala",6.37,81.40,"l"],mir:["Mirissa",5.95,80.46,"r"],gal:["Galle",6.03,80.22,"l"],tri:["Trincomalee",8.58,81.22,"l"],aru:["Arugam Bay",6.84,81.83,"t"],anu:["Anuradhapura",8.31,80.40,"r"],neg:["Negombo",7.20,79.83,"l",1],uda:["Udawalawe area",6.47,80.89,"l",1]};
+const PL={sig:["Sigiriya",7.96,80.76,"r"],kan:["Kandy",7.29,80.63,"r"],nue:["Nuwara Eliya",6.97,80.78,"l wrap2"],ella:["Ella",6.87,81.05,"b"],yala:["Yala",6.37,81.40,"l"],mir:["Mirissa",5.95,80.46,"r"],gal:["Galle",6.03,80.22,"l"],tri:["Trincomalee",8.58,81.22,"l"],aru:["Arugam Bay",6.84,81.83,"t"],anu:["Anuradhapura",8.31,80.40,"r"],neg:["Negombo",7.20,79.83,"l",1],uda:["Udawalawe area",6.47,80.89,"l",1]};
 const LIGHT={wild:["yala","sig"],beach:["mir","gal","tri","aru"],hist:["sig","kan","anu"],tea:["nue","ella","kan"],adv:["ella","kan"],loc:["kan","gal"]};
 const ROUTES={"First Love":["neg","sig","kan","ella","yala","gal"],"Leopards & Whales":["neg","uda","yala","mir"],"Two Weeks in Paradise":["neg","sig","kan","nue","ella","yala","mir"]};
 const dotsEl=$("#dots");
