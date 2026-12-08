@@ -25,7 +25,7 @@ h1{font-size:36px;line-height:1.05;font-weight:500;letter-spacing:-.03em;margin:
 
 /* ---------- island card ---------- */
 .isle{background:var(--card);border-radius:28px;padding:12px 12px 16px;border:1px solid var(--line)}
-.map{position:relative;height:300px}
+.map{position:relative;height:290px}
 .stage{position:relative;height:260px;aspect-ratio:520/900;margin-left:16px}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
 .ripple{fill:none;stroke:var(--ink);stroke-linejoin:round;animation:breathe 5s ease-in-out infinite}
@@ -55,8 +55,8 @@ h1{font-size:36px;line-height:1.05;font-weight:500;letter-spacing:-.03em;margin:
 .lab.b{left:50%;top:calc(100% + 1px);transform:translateX(-50%)}
 .lab.wrap2{white-space:normal;width:min-content;text-align:right}
 
-.bubble{position:absolute;top:4px;left:122px;right:4px;background:var(--page);border:1.5px solid var(--ink);border-radius:20px;padding:8px 12px 10px;z-index:3}
-.bubble::after{content:"";position:absolute;right:46px;bottom:-9px;width:14px;height:14px;background:var(--page);border:solid var(--ink);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.bubble{position:relative;margin:2px 2px 16px;background:var(--page);border:1.5px solid var(--ink);border-radius:20px;padding:8px 12px 10px;z-index:3}
+.bubble::after{content:"";position:absolute;right:56px;bottom:-9px;width:14px;height:14px;background:var(--page);border:solid var(--ink);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 .blab{display:block;font-size:14px;line-height:1.3;font-weight:500;color:var(--mute);margin-bottom:2px}
 .bline{margin:0;font-size:15px;line-height:1.35;font-weight:500}
 .bline.swap{animation:kbub .35s ease-out}
@@ -135,7 +135,6 @@ h2{font-size:24px;line-height:1.2;font-weight:500;letter-spacing:-.02em;margin:0
 .cta:hover{background:var(--lime-2)}
 .cta:active{transform:scale(.98)}
 
-@media(max-width:359px){.bubble{left:116px}}
 @media(min-width:720px){
  .cards{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0}
  .card.best{order:0}
@@ -153,7 +152,7 @@ h2{font-size:24px;line-height:1.2;font-weight:500;letter-spacing:-.02em;margin:0
  .isle{position:sticky;top:24px;padding:16px 16px 18px}
  .map{height:clamp(470px,calc(100vh - 250px),620px)}
  .stage{height:calc(100% - 10px);margin-left:48px}
- .bubble{top:6px;left:auto;width:250px;right:4px;padding:10px 14px 12px}
+ .bubble{position:absolute;top:22px;margin:0;width:250px;right:20px;padding:10px 14px 12px}
  .bubble::after{right:60px}
  .bline{font-size:16px}
  .kwrap{width:168px;height:168px;right:0}
@@ -174,6 +173,7 @@ h2{font-size:24px;line-height:1.2;font-weight:500;letter-spacing:-.02em;margin:0
  <p class="lead">Tap what calls you. Kotiya shows trips that fit.</p>
  <div class="grid">
   <section class="isle" aria-label="Sri Lanka, lit up by your picks">
+   <div class="bubble"><span class="blab" id="blab"></span><p class="bline" id="bline" aria-live="polite"></p></div>
    <div class="map">
     <div class="stage" id="stage" role="img" aria-label="Simplified drawing of Sri Lanka">
      <svg viewBox="0 0 520 900" aria-hidden="true" focusable="false">
@@ -189,7 +189,6 @@ h2{font-size:24px;line-height:1.2;font-weight:500;letter-spacing:-.02em;margin:0
      <div class="routebox" id="routebox"><svg viewBox="0 0 520 900" aria-hidden="true"><path class="rt-o" id="rt-o"/><path class="rt-l" id="rt-l"/></svg></div>
      <div id="dots"></div>
     </div>
-    <div class="bubble"><span class="blab" id="blab"></span><p class="bline" id="bline" aria-live="polite"></p></div>
     <div class="kwrap"><div class="ktile"><div class="kanim" id="kanim"></div></div></div>
    </div>
    <p class="cap"><span id="seaCap" class="mute">Pick a time of year to see the coast in season.</span><span id="routeCap"></span><span class="mute">Simplified drawing</span></p>
