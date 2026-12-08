@@ -49,7 +49,7 @@
 | Trip picks | Ticket stubs with notches, "Best fit" stamp | One big feature card with a soft lime glow | Cards that draw their route on the island |
 | Risk | Can feel busy if overdone | Less playful; Kotiya is quieter | The island is a simplified drawing; most work to build |
 
-Mockups: `website/plan-kind-directions.html` (all 3, with a switcher), or each one alone in `website/plan-kind/`. Prices and Kotiya's lines are samples and drafts.
+Mockups: https://claude.ai/artifact/YANxSQRHxGfKgksWyVrcGR (private copy on claude.ai), or `website/plan-kind-directions.html` (all 3, with a switcher), or each one alone in `website/plan-kind/`. Prices and Kotiya's lines are samples and drafts.
 
 ## Next decision (Dulan)
 
