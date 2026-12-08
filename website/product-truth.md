@@ -1,14 +1,16 @@
-# MadeForSriLanka: product truth (current, 2026-12-01)
+# MadeForSriLanka: product truth (current, 2026-12-08)
 
 **Sources:**
 - the owner interview of 2026-11-22 (`research/archive/source-of-truth-2026-11-22.md`)
-- every later decision in `decisions.md`
+- every later decision in `decisions.md` (up to 2026-12-07)
 
-When the two differ, **`decisions.md` wins**. The "Conflicts" table below lists the known differences.
+When the two differ, **`decisions.md` wins**. The "Conflicts" table below lists the known differences. This page is a summary: the full rule is always the dated line in `decisions.md`.
 
 ## What it is
 
 Private Sri Lanka trips run by a small local crew from the south coast (Galle and Elpitiya). Only the guest's own group, with one driver-guide for the whole trip. Every price is shown online before booking.
+
+**The goal now (Dulan, 2026-12-06):** sell our ready trips, with the most important features working well.
 
 ## Audience
 
@@ -17,21 +19,51 @@ Private Sri Lanka trips run by a small local crew from the south coast (Galle an
 | Main | Travellers aged **30–65** (Dulan, 2026-12-01). Couples, families and friends from the UK, Germany, Switzerland, the Netherlands and Australia. Usually on a first visit. They plan months ahead on a laptop and look again on a phone |
 | Second | Tourists already on the south coast, booking a day trip for tomorrow on a phone |
 
+## The live website
+
+| What | Now |
+| --- | --- |
+| Address | https://www.madeforsrilanka.com, built from `app/` on branch `development` (Vercel) |
+| Database | Neon, free plan, **neon-apricot-forest** (since 2026-12-06). Pages rebuild once a day; `npm run refresh` shows a data change at once. Book, payment and My booking always read fresh data |
+| Language | English only. All page text is in `app/messages/en.json`, ready for German later |
+| Emails | Resend: booking, card receipt, "Send me this plan". They start when `RESEND_API_KEY` is set and the domain is verified |
+| Payment | Bank transfer + PayHere (card), **test mode until the company is registered**. PayPal later |
+| Terms and Privacy | `/terms` (version 2026-12-02) and `/privacy` (version 2026-12-03), approved by the owner. A lawyer can check them later |
+
+## What we build now, and what waits (Dulan, 2026-12-06)
+
+| Build now | Not now (no work) |
+| --- | --- |
+| The trip list and trip pages | The cost + margin engine, admin pages |
+| Small trip changes (nights, people, hotel level) | A competitor benchmark |
+| Book → pay → email → My booking | German pages |
+| Day trips (things to do) | Airport transfers |
+| Car with driver-guide by the day | New trips or changes to the trips |
+| The Kotiya planner as it is (real bugs only) | New things to do, photos for the 10 things with none |
+| Terms, privacy, contact, a site that works on a phone | More planner tuning |
+
 ## What we sell now (on the website)
 
 | Product | Status | Notes |
 | --- | --- | --- |
-| **Ready round trips** (23) | Live in the mockup | A plain, search-friendly name first, then the feeling name + a plain line, e.g. "1-Week Sri Lanka Tour with Driver-Guide" / "First Love · 7 nights · 8 days" (Dulan, 2026-12-03). 5 "Most loved". Groups: Dec–Apr round trips, Jun–Sep east coast, By interest, Short and special |
-| **Change any trip** | Live | Nights, people and children with ages, rooms, hotel per stop (Simple / Boutique / Luxury), **"I'll book my own hotels"**, add-ons per day, Flying on, easy walking |
-| **Things to do / day trips** | Live | Priced activities; can be booked as a day trip or added to a trip |
-| **Car + driver-guide by the day** | Live (`#car-hire`) | Day rate with 150 km a day included, tolls included, own hotels, a route of night stops, fair daily limits |
-| **Place pages** (22) | Live (`#place/…`) | 12 main stops + 10 famous sights |
+| **Ready round trips** (23) | Live | A plain, search-friendly name first, then the feeling name + a plain line, e.g. "1-Week Sri Lanka Tour with Driver-Guide" / "First Love · 7 nights · 8 days" (Dulan, 2026-12-03). The whole card opens the trip; no "See this trip" button. 5 "Most loved" |
+| **Change a ready trip** | Live | 3 levels (Dulan, 2026-12-06), see "How much a guest can change" below |
+| **Basket** | Live | Trips and things in one basket, one checkout, one booking, one payment |
+| **Things to do / day trips** (102) | Live | 18 first ones + 84 from research (2026-12-05). Prices of the 84 are samples. Example photos from Wikimedia Commons, credited; 10 things have no photo yet. Off-route things are day trips with pickup from their town. Many are also add-ons on trip days, with a lower "On your trip" price |
+| **Car + driver-guide by the day** | Live | From 1 day (paid in full). Day rate with 150 km a day included, tolls included, own hotels, a route of night stops |
+| **Place pages** (22) | Live | 12 main stops + 10 famous sights. Areas now include "Colombo and the west coast", "Jaffna and the north" and "The east coast" |
+| **Kotiya planner** | Live | Asks what calls you, who is coming, when, nights, how you like to travel, and "Anything special?". Uses the trip match (see below) |
+| **Your trip** (in-trip page) | Live | Opens from My booking: days to go, "Day X of N", today's plan, all days. Day plans are samples |
+| Draft trips (10) | **Hidden**, status Proposed | In `research/gaps/draft-trips.json`. They go on the site only after the owner checks them |
 | Airport transfers | **Later**, only as an extra on trips (Dulan, 2026-12-01) | The owner interview planned fixed prices by zone; on hold |
 | Map pins with a price per km | **Not now** (Dulan, 2026-12-01) | |
-| Night-out rides, village homestays | From the owner interview; **not on the site yet** | The footer has a homestay link placeholder |
-| Maldives packages | **Never** (Dulan, 2026-12-01) | |
+| Night-out rides, village homestays | From the owner interview; **not on the site yet** | Homestay page skipped for now (2026-12-03) |
+| Maldives packages, flights, small-group tours | **Never** | Island to Island (Sri Lanka + Maldives) is hidden |
+| The north (Jaffna) as a trip | **Not now** | Jaffna things exist only as day trips |
 
-## Current trips (sample prices from, per person, 2 people, Simple hotels)
+## Current trips (23 live)
+
+Names as guests see them (feeling name, nights).
 
 | Group | Trips |
 | --- | --- |
@@ -39,30 +71,95 @@ Private Sri Lanka trips run by a small local crew from the south coast (Galle an
 | Dec–Apr round trips | First Love 7n · Heart of the Island 10n · Two Weeks in Paradise 14n · The Long Way Round 21n · A Month in the Sun 28n |
 | Jun–Sep, east coast | Sunrise Coast & Ancient Kings 12n · Elephants & Sandcastles 14n · Honeymoon on the Sunrise Coast 10n · A Week on the Sunrise Coast 8n |
 | By interest | Honeymoon Bliss 9n · Temples, Tea & Calm 12n · Little Explorers 12n · Heal & Restore 14n · Ride the Waves 10n · Wings & Wild 10n · Leopards & Whales 5n · Gentle Island 12n · Christmas by the Indian Ocean 12n |
-| Short and special | 48 Hours in the Hill Capital 2n · Misty Hills & the Blue Train 4n · Barefoot South Coast 4n · Night of a Thousand Drums 6n |
+| Short and special | 48 Hours in the Hill Capital 2n · Misty Hills & the Blue Train 4n · Barefoot South Coast 4n · Night of a Thousand Drums 6n · In the Footsteps of Sita 7n |
+
+Trip facts changed since 2026-12-01:
+
+| Trip or thing | Now |
+| --- | --- |
+| Little Explorers (Dec–Apr families) | No Minneriya. Day 2 is Sigiriya Rock, included. Elephants come from Yala, Udawalawe as the add-on (2026-12-06) |
+| Leopards & Whales | Also for couples. Whales at dawn on Day 6, then the airport |
+| The Ella train | Starts at **Nanu Oya** since the 2025 cyclone. We drive guests there; same day, same price. Change back when Kandy reopens |
+| A Month in the Sun | The planner does not pick it in May–Sep |
+| Road times | Every road measured on OpenStreetMap (105 roads), with hill and coast factors and a +15% buffer. Each road uses the longer of the old and new time. 23 roads are a driver's estimate the owner may correct |
+| Six fact fixes | Trincomalee whales May–Sep; Kandy Perahera Jul–Aug; Ella Rock is Hard; Yala often closes about 4–6 weeks in Sep–Oct; First Love Day 3 is "Evening drums at the Temple of the Tooth" |
+
+## How much a guest can change (Dulan, 2026-12-06)
+
+| Level | What |
+| --- | --- |
+| 1. Alone, online, priced at once | Who is coming, children's ages, rooms; hotel level for the trip or one stop, or own hotels; a shorter trip; beach nights at the end (up to 14); **+ Add a night** at any stop (up to 3 each); the extras offered on that day; removing an included ticket (not parks and rocks); easy walking, no hard climbs; car upgrade, flying on, German guide, needs |
+| 2. Through our crew | The order of stops; swap, remove or add a stop; a thing not on that day's list; a named hotel; special dates; any change after booking; **things we don't offer yet** (request box on Book) |
+| 3. Never | Self-drive or no driver-guide; flights, the Maldives, group tours; the north (not now); driving after 8 pm except to the airport |
+
+**Day checks on the trip page:**
+- A day is too long when it is over 10 hours, or over 6 hours of driving. It warns only when the guest's changes make it so. Fixes are taps: "Add a night in …" or "Take out …".
+- Each thing has a time slot (sunrise, morning, midday, afternoon, evening, or a fixed time). Days show rough slots, not clock times. Slots are samples.
+- An extra out of its season shows a month warning ("Only Jul–Oct"). The guest can still add it.
+- "Longest drive on the trip" and "Airport drives" are shown apart. The drive back to the airport is always counted.
+
+## How Kotiya picks trips and things
+
+| Where | How it works now |
+| --- | --- |
+| Home "Plan your kind of trip" | 3 questions: **What calls you?** (6 tiles: Wildlife, Beaches, Temples and kings, Tea hills, Adventure, Local life), **Who's coming?**, **When?**. Then 3 trips as tickets (Best fit, Shorter, Longer). The price is for the group picked. Kotiya explains the trip card in view. She sticks to the top only while the questions pass, then scrolls with her picks. The button says "Continue with Kotiya" |
+| Planner | Uses the same trip match, plus nights, "How do you like to travel?" (Fewer hotel changes · No hard climbs · Easy walking only) and "Anything special?" (Surf, Birds, Train rides, Snorkelling, Ramayana places, Scuba diving, The north, Been here before, and 3 need chips). Any nights 3–35, any group size ("Another size"). A "Good to know" box. Solo prices said early |
+| Ayurveda by nights | 8–9 Temples, Tea & Calm · 10–20 Heal & Restore · 21+ A Month in the Sun (Dec–Apr only) |
+| Things to do "Kotiya's picks" | 5 picks: the most popular matches, famous first; up to 2 "only now" things; no monsoon-coast beach things. A chip bar shows what is remembered (saved only on this device), with "Clear" |
 
 ## Money rules shown on the site
 
 | Rule | |
 | --- | --- |
-| Trips | 30% deposit, rest on arrival. Book at least 14 days ahead. Quotes hold for 7 days |
+| Prices | The prices on the site are **real** (Dulan for the owner, 2026-12-02). Still samples: the 84 new things to do, ticket prices, hotel names and photos, driver-guide names, day plans, bank details |
+| Trips | 30% deposit, rest on arrival. Book at least 14 days ahead |
+| Basket checkout | Pay now = 30% of the round trip and the extras on its days, plus day trips in full |
+| Quotes | A sent plan holds its price for 7 days. Booking that exact plan in 7 days pays **the held price, even if today's price is lower** (Dulan, 2026-12-05). A changed plan or a late booking uses today's price and says "The price changed from X to Y" |
 | Cancelling a trip | 30+ days before: full refund minus payment fees. 15–29 days: half the deposit is kept. Under 15 days or no-show: the deposit is kept |
 | Date change | One free move, until 30 days before, to a date within 12 months (price differences apply) |
 | If we cancel | Full refund or a free date change |
 | Day trips and 1-day car hire | Paid in full; free cancellation until 24 hours before |
 | Driving | A day is up to 10 hours, with about 6 hours of driving at most. No driving after 8 pm, except to the airport |
+| Extra nights | Priced like any other night: car, driver-guide and the hotel at that stop's level |
 | Children | Under 2 free; ages 2–11 half-price tickets; 12+ adult tickets. Children pay only their hotel share and tickets |
-| Removing an included activity | On the trip page, "Remove" takes its ticket cost for the group off the tickets line (never below 0); "Put back" undoes it. Parks and rocks (Yala, Udawalawe, Minneriya, Sigiriya, Polonnaruwa) can't be removed: the stop exists for them. Ticket prices are SAMPLES until Dulan checks them (decisions.md 2026-12-04) |
+| Removing an included activity | "Remove" takes its full ticket cost for the group off the tickets line (ticket and site guide together; never below 0). Parks and rocks (Yala, Udawalawe, Minneriya, Sigiriya, Polonnaruwa) can't be removed. Tickets stay one fixed amount per trip (USD 110 per adult, ages 2–11 half) until the owner confirms real ticket prices |
+| Request box on Book | "Anything else you'd like?" Our crew sends a price within 24 hours. **A request never changes the price online** |
 | Rounding | Totals are rounded up to the nearest USD 5, inside the car line (never a separate fee) |
 | Currency | USD, EUR, GBP, AUD shown; charged in USD |
+| Saved bookings | Always keep their agreed price. Their words are built in the viewer's language |
 
 ## Brand
 
 - **Name:** MadeForSriLanka. **Headline:** "Sri Lanka without the tourist traps."
+- **Hero lead:** "Your group, your own driver-guide, our local crew." **Ticks:** "Your pace, your places, your hotels" · "Watch the price as you plan" · "Change your mind on the road" (2026-12-04).
 - **Words:** "driver-guide" (not "driver") with guests. Never name car models.
-- **Mascot:** Kotiya, a friendly leopard. The planner button is "Plan my trip with Kotiya".
-- **Not said:** "best", awards, a licence until it is issued, sustainability, fake reviews.
-- **Promises:** no commission stops; the same driver-guide for the whole trip; change the plan as you go; 24/7 help during the trip.
+- **Mascot:** Kotiya, a friendly leopard. The planner button is "Plan my trip with Kotiya". Only one Kotiya on screen at a time. Her new lines are **drafts** until Dulan checks them.
+- **Not said:** "best", awards, a licence until it is issued, sustainability, fake reviews, ratings or popularity scores.
+- **Promises:** no commission stops ("0 shop stops. Not one, ever."); the same driver-guide for the whole trip; change the plan as you go; 24/7 help during the trip.
+
+## What still stops a real sale
+
+Only the owner can give these:
+
+1. Real bank details
+2. Card payment (PayHere, after the company is registered)
+3. The company registration and licence lines
+4. Crew names and photos
+5. Real hotel names
+
+## Open for the owner
+
+| Topic | What is needed |
+| --- | --- |
+| Real costs | Guide pay per day, the driver-guide's stay per night (sample USD 25), vehicle day and km rates, hotel costs per level, the margin for each kind |
+| Tickets | Real ticket prices; then fixed amount or added up per trip, and any margin |
+| Waterfalls 4×4 day, homestay | What each costs us; does the homestay replace that night's hotel |
+| Things to do | Prices of the 84 new things (samples); which ones we can run; the 23 with an ethics flag |
+| Draft trips (10) | Check each one before it goes live. Kosgoda turtle stop (The Slow Coast Road) only if the owner names a hatchery he trusts |
+| Road times and slots | Correct any of the 23 estimated roads; check the time slots of things to do |
+| Hotels | Real hotels (example hotel locations are measured again when they come) |
+| Words | Kotiya's new lines, above all the season lines |
+| Other facts | The "Talk to us" phone number, reviews, the SLTDA licence number, the Ayurveda partner, a bird guide, German-speaking driver-guides, hero video rights, the Kotiya name check |
 
 ## Conflicts between the owner interview (2026-11-22) and later decisions
 
@@ -72,6 +169,7 @@ Private Sri Lanka trips run by a small local crew from the south coast (Galle an
 | Airport transfers | A product with zone prices | Later, only as an extra | Confirmed by Dulan (owner), 2026-12-01 |
 | Driving limit | About 8 hours of driving a day | **All trips and car hire:** 10-hour day, about 6 h of driving, no driving after 8 pm except to the airport (Dulan, 2026-12-01) | Confirmed by Dulan (owner), 2026-12-01 |
 | Driver-guide's stay (own hotels, car hire) | Room LKR 3,000 + meals LKR 1,500 a night (cost) | Sample USD 25 a night shown | Rule confirmed; the real amount is still needed |
-| Round tours | 4 packages | 23 ready trips | Done by Dulan's catalogue decisions |
-| Vibes | 6 vibes lead everything | Trips are grouped by season, interest and "Who's coming?" | Done by Dulan's later decisions |
+| Round tours | 4 packages | 23 ready trips (+ 10 hidden drafts) | Done by Dulan's catalogue decisions |
+| Vibes | 6 vibes lead everything | 6 "What calls you" tiles (Wildlife, Beaches, Temples and kings, Tea hills, Adventure, Local life), from what visitors search for (Dulan, 2026-12-04) | Done by Dulan's later decisions |
 | Hotel levels | (not named) | Simple / Boutique / Luxury | — |
+| Big decisions | Need all 3 partners | Dulan records decisions as an owner partner | Noted in `decisions.md` 2026-12-01 |
