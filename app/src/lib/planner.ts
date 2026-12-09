@@ -59,7 +59,7 @@ export type PlannerThing = { id: string; name: string; place?: string | null; ki
  */
 export const HOLIDAYS = [5, 7, 10, 19, 28] as const;
 /** What calls you (Dulan, 2026-12-04): the 6 tiles and their photos, in order. The words are Plan.feel.<id>.name and .sub in messages. */
-export const FEELS: [Feel, string][] = [["wild", "yala-main"], ["beach", "mirissa-main"], ["hist", "sigiriya-main"], ["tea", "hero_tea_estate"], ["adv", "suv"], ["loc", "kandy-main"]];
+export const FEELS: [Feel, string][] = [["wild", "yala-main"], ["beach", "feel-beach-hiriketiya-surf"], ["hist", "feel-sigiriya-sunset"], ["tea", "feel-tea-gregory-lake"], ["adv", "feel-adventure-ella-zipline"], ["loc", "feel-local-cooking"]];
 /** Older keys (saved answers, old links) → the new tiles: calm → tea hills, romantic and nights out → beaches. */
 export const OLD_FEEL: Record<string, Feel> = { calm: "tea", rom: "beach", soc: "beach", nights: "beach", night: "beach" };
 const ALL_FEELS = new Set<string>(FEELS.map(([f]) => f));
