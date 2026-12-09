@@ -77,3 +77,17 @@ const KPICKS=[
  {role:"Best fit",name:"First Love",plain:"1-Week Sri Lanka Tour with Driver-Guide",n:7,img:"sigiriya-main",why:["Day 2 · Climb the palace on a rock","Day 5 · A leopard safari in Yala"],from:1910},
  {role:"Longer",name:"Two Weeks in Paradise",plain:"2-Week Sri Lanka Tour with Beach Days",n:14,img:"mirissa-main",why:["Day 6 · Yala at sunrise","Day 9–13 · 5 days on the coast · Mirissa"],from:3420}];
 const KFOR={solo:"for 1",slow:"for 1",couples:"for 2",friends:"for 2",families:"for 2 adults + 1 child"};
+
+/* Kotiya group scenes, copied exactly from fresh-short.html (lp, leoGroup), 2026-12-09 */
+function lp(o,x,y,w){return leo({...o,label:""}).replace("<svg ",`<svg x="${x}" y="${y}" width="${w}" height="${w}" overflow="visible" `)}
+function leoGroup(k){const I2="#14140F",LI="#BEFF50";let b="";
+ if(k==="friends")b=lp({eyes:"happy",mouth:"open",prop:"phones"},-6,58,132)+lp({eyes:"happy",mouth:"open",prop:"hat"},174,58,132)+lp({eyes:"wide",mouth:"open"},78,30,150)
+  +`<path class="g-sp" d="M40 34 l4 -10 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 z" fill="${LI}" stroke="${I2}" stroke-width="2.5"/><path class="g-sp g-sp2" d="M262 26 l3 -8 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 z" fill="${LI}" stroke="${I2}" stroke-width="2.5"/>`;
+ if(k==="couples")b=lp({eyes:"happy",mouth:"smile",tilt:9},22,40,160)+lp({eyes:"happy",mouth:"smile",prop:"flower",tilt:-9},118,40,160)
+  +`<path class="g-heart" d="M150 34 C150 22 132 18 128 32 C124 46 150 58 150 58 C150 58 176 46 172 32 C168 18 150 22 150 34 Z" fill="#E0463B" stroke="${I2}" stroke-width="3"/>`;
+ if(k==="families")b=lp({eyes:"happy",mouth:"smile"},-4,30,160)+lp({eyes:"happy",mouth:"smile",prop:"bino"},144,30,160)+lp({eyes:"wide",mouth:"open"},96,98,104);
+ if(k==="slow")b=lp({eyes:"happy",mouth:"smile",prop:"shades"},60,26,174)
+  +`<g class="g-tea"><path d="M226 156 h40 v18 a14 14 0 0 1 -14 14 h-12 a14 14 0 0 1 -14 -14 z" fill="#fff" stroke="${I2}" stroke-width="3"/><path d="M266 162 q12 0 10 10 q-2 8 -10 6" fill="none" stroke="${I2}" stroke-width="3"/><path class="g-steam" d="M238 146 q-6 -10 0 -18 q6 -8 0 -18 M252 146 q-6 -10 0 -18 q6 -8 0 -18" fill="none" stroke="${I2}" stroke-width="2.5" stroke-linecap="round" opacity=".55"/></g>`;
+ if(k==="solo")b=`<rect x="64" y="118" width="40" height="58" rx="12" fill="#2F4A2A" stroke="${I2}" stroke-width="3"/><rect x="70" y="140" width="28" height="16" rx="5" fill="#3E6137" stroke="${I2}" stroke-width="2"/>`+lp({eyes:"happy",mouth:"open",prop:"hat"},62,26,174)
+  +`<path d="M120 160 L112 200 M180 160 L188 200" stroke="#2F4A2A" stroke-width="7" stroke-linecap="round"/><g class="g-pin"><path d="M248 60 c-14 0 -22 10 -22 22 c0 16 22 36 22 36 s22 -20 22 -36 c0 -12 -8 -22 -22 -22 z" fill="${LI}" stroke="${I2}" stroke-width="3"/><circle cx="248" cy="82" r="7" fill="${I2}"/></g>`;
+ return `<svg class="lgrp" viewBox="0 0 300 200" role="img" aria-hidden="true">${b}</svg>`}
