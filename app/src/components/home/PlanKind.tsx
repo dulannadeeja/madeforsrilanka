@@ -35,8 +35,8 @@ const POSE: Record<string, Pose> = {
 };
 const TILES = FEELS.map(([key]) => key);
 const SIDE: Record<string, number> = { shorter: 0, also: 1, longer: 2 };
-// Laptops and bigger (Dulan, 2026-12-09): 1024 px+ with a mouse or trackpad; the same query as the `lap` variant in globals.css. iPads (touch) are not laptops.
-const LAP = "(min-width:1024px) and (hover:hover) and (pointer:fine)";
+// The 2-column layout follows the width, not the device (Dulan, 2026-12-09): 900 px and up, touch or mouse; the same query as the `lap` variant in globals.css.
+const LAP = "(min-width:900px)";
 const useLaptop = () => useSyncExternalStore(
   (cb) => { const m = matchMedia(LAP); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); },
   () => matchMedia(LAP).matches, () => false);
@@ -180,14 +180,14 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
       <aside aria-label={t("kotiya")} className="sticky top-[104px] hidden lap:col-start-1 lap:row-start-1 lap:block">
         <div className="flex min-h-11 items-center gap-3.5 text-[14px] text-mute">{lapLabel}
           <span aria-hidden className="flex gap-1.5">{[fs.length > 0, !!k, when !== null].map((d, i) => <i key={i} className={cx("size-2 rounded-full transition-colors duration-200", d ? "bg-ink" : "bg-sand")} />)}</span></div>
-        <div aria-live="polite" className="mt-4 min-h-[4.6em]"><p key={say} className="kt-fade text-[36px] font-medium leading-[1.12] tracking-[-0.02em] min-[1180px]:text-[40px]">{say}</p></div>
+        <div aria-live="polite" className="mt-4 min-h-[4.6em]"><p key={say} className="kt-fade text-[30px] font-medium leading-[1.12] tracking-[-0.02em] min-[1024px]:text-[36px] min-[1180px]:text-[40px]">{say}</p></div>
         <div className="relative ml-1 mt-7 w-[180px]">
           <span key={hops} role="img" aria-label={t("kotiya")} className={cx("kt block size-[180px]", hops > 0 && "kt-hop")} dangerouslySetInnerHTML={{ __html: kotiyaSvg(pose) }} />
           <span aria-hidden className="absolute inset-x-[10%] -bottom-2.5 -z-10 h-7 rounded-full bg-tint shadow-[inset_0_0_0_1px_var(--color-line)]" />
         </div>
         {best && <a href="#picks" className="mt-9 inline-flex min-h-11 items-center text-[16px] font-medium underline decoration-lime decoration-[3px] underline-offset-[5px]">{t("seePicks")}</a>}
       </aside>
-      <div ref={guide} className="lap:hidden sticky top-0 z-[15] flex items-center gap-3 py-2.5 bg-page shadow-[0_0_0_100vmax_var(--color-page)] [clip-path:inset(0_-100vmax)] min-[860px]:gap-[18px] min-[860px]:py-3.5">
+      <div ref={guide} className="lap:hidden sticky [@media(max-height:599px)]:static top-0 z-[15] flex items-center gap-3 py-2.5 bg-page shadow-[0_0_0_100vmax_var(--color-page)] [clip-path:inset(0_-100vmax)] min-[860px]:gap-[18px] min-[860px]:py-3.5">
         <span key={hops} role="img" aria-label={t("kotiya")} className={cx("kt block size-24 shrink-0 min-[860px]:size-[132px]", hops > 0 && "kt-hop")} dangerouslySetInnerHTML={{ __html: kotiyaSvg(pose) }} />
         <div className="relative flex-1 rounded-[18px] bg-card px-3.5 py-2.5 before:absolute before:-left-[7px] before:top-1/2 before:size-3.5 before:-translate-y-1/2 before:rotate-45 before:bg-card min-[860px]:px-[22px] min-[860px]:py-4">
           <small className="block text-[14px] text-mute">{label}</small>
@@ -198,16 +198,16 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
       <div className="grid gap-[22px] rounded-[24px] bg-card p-4 min-[860px]:px-6 min-[860px]:py-[22px] lap:col-start-2 lap:row-start-1 lap:gap-[72px] lap:rounded-none lap:bg-transparent lap:p-0">
         <div>
           {q3(1, t("step1"), t("step1Hint"))}
-          <div role="group" aria-label={t("step1")} className="grid grid-cols-2 gap-2 sm:grid-cols-3 min-[860px]:grid-cols-6 min-[860px]:gap-2.5 lap:mt-[22px] lap:grid-cols-3 lap:gap-3">
+          <div role="group" aria-label={t("step1")} className="grid grid-cols-2 gap-2 min-[600px]:grid-cols-[repeat(3,minmax(0,220px))] min-[600px]:justify-center min-[600px]:gap-2.5 lap:mt-[22px] lap:justify-start lap:gap-3">
             {FEELS.map(([key, image]) => { const on = fs.includes(key); return (
               <button key={key} type="button" aria-pressed={on} onClick={() => toggle(key)}
-                className={cx("relative aspect-[4/5] overflow-hidden rounded-[16px] bg-[#26261F] text-left text-white transition-transform duration-200 active:scale-[.97] motion-reduce:transition-none", on && "shadow-[0_0_0_3px_var(--color-ink)]")}>
-                <Image src={`/img/${image}.jpg`} alt="" fill sizes="(min-width: 860px) 16vw, (min-width: 640px) 33vw, 50vw" className="object-cover" />
+                className={cx("relative aspect-[4/5] overflow-hidden rounded-[16px] min-[600px]:max-[900px]:aspect-square bg-[#26261F] text-left text-white transition-transform duration-200 active:scale-[.97] motion-reduce:transition-none", on && "shadow-[0_0_0_3px_var(--color-ink)]")}>
+                <Image src={`/img/${image}.jpg`} alt="" fill sizes="(min-width: 600px) 220px, 50vw" className="object-cover" />
                 <span className="absolute inset-0 bg-gradient-to-t from-[rgb(20_20_15/.82)] to-transparent to-60%" />
                 {on && <span aria-hidden className="absolute right-2 top-2 z-[1] grid size-[26px] place-items-center rounded-full bg-lime text-[14px] font-semibold text-ink">✓</span>}
                 <span className="absolute inset-x-2.5 bottom-2.5 z-[1] grid gap-0.5 min-[860px]:inset-x-3">
                   <b className="text-[16px] font-medium leading-tight">{name(key)}</b>
-                  <small className="text-[14px] leading-tight text-[#E8E8DE]">{t(`dream.${key}`)}</small>
+                  <small className="text-[14px] leading-tight text-[#E8E8DE] min-[600px]:max-[900px]:hidden">{t(`dream.${key}`)}</small>
                 </span>
               </button>); })}
           </div>
@@ -225,7 +225,7 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
         </div>
         <div>
           {q3(3, t("step3"), t("step3Hint"))}
-          <div aria-hidden className="mt-[22px] hidden grid-cols-[repeat(12,minmax(44px,1fr))] gap-0.5 overflow-x-auto [scrollbar-width:none] lap:grid">
+          <div aria-hidden className="mt-[22px] hidden grid-cols-[repeat(12,minmax(0,1fr))] gap-0.5 overflow-x-auto [scrollbar-width:none] lap:grid">
             {Array.from({ length: 12 }, (_, m) => (
               <span key={m} className={cx("grid h-11 place-items-center rounded-[14px] text-[14px] font-medium transition-colors duration-300 motion-reduce:transition-none", season && (SEASONS[season] as readonly number[]).includes(m) ? "bg-lime text-ink" : "bg-tint text-mute")}>{months.short(m).charAt(0)}</span>))}
           </div>
