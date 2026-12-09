@@ -1,6 +1,6 @@
 "use client";
 import { useSyncExternalStore } from "react";
-import { toFeel, type Answers, type Feel } from "./planner";
+import type { Answers } from "./planner";
 
 /** Kotiya's answers, kept in this browser only, so a guest can continue later ("Continue planning · 3 of 8"). */
 export const KOTIYA_KEY = "mfsl-kotiya";
@@ -10,14 +10,7 @@ const read = () => { try { return localStorage.getItem(KOTIYA_KEY) ?? "{}"; } ca
 export const parseAnswers = (raw: string): Answers => {
   try {
     const v = JSON.parse(raw);
-    if (!v || typeof v !== "object") return {};
-    // Answers saved before 2026-12-04 use the old feelings (calm, rom, soc): move them to the new tiles.
-    if (Array.isArray(v.feel)) v.feel = [...new Set((v.feel as string[]).map(toFeel).filter((f): f is Feel => !!f))];
-    // Answers saved before 2026-12-06 have the walking question only: it becomes "How do you like to travel?".
-    if (v.pace === undefined && (v.mob === 0 || v.mob === 1)) v.pace = v.mob === 1 ? ["easy"] : [];
-    // Plans finished before "Anything special?" (2026-12-06) had no wishes: keep showing their result.
-    if (v.sp === undefined && (v.do !== undefined || v.level !== undefined)) v.sp = [];
-    return v;
+    return v && typeof v === "object" && !Array.isArray(v) ? (v as Answers) : {};
   } catch { return {}; }
 };
 

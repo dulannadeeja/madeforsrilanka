@@ -4,12 +4,12 @@ import { useMoney } from "@/lib/pricing/useMoney";
 import Image from "next/image";
 import Link from "next/link";
 import { driveTime } from "@/lib/trips/days";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { MONTH_IDS, useMonths } from "@/i18n/months";
 import { experiencePrice, get } from "@/lib/pricing";
 import { alsoTrips, chooseTrip, chipAdds, hasSpecial, specialMet, specials, CLASSIC_LOOP, SPECIALS, SPECIAL_TRIPS, NEEDS, needsOf, type Special, type Need, noClimb, paceOf, swapsFor, tooFast, childAges, FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
-  toFeel, GROUP, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
+  toFeel, GROUP, AGES, PACES, cleanAnswers, todayOf, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
 import { useKotiya } from "@/lib/useKotiya";
 import type { PlannerData } from "@/lib/data/planner";
 import { Icon } from "@/components/ui/Icon";
@@ -29,8 +29,6 @@ export const airLine = (tp: (k: "good.airArrive" | "good.airDepart" | "good.airO
 };
 const isGroup = (s: Step): s is GroupStep => s in GROUP;
 const KIDS = [[2, 1], [2, 2], [2, 3], [1, 1], [1, 2], [4, 1], [4, 2], [6, 1], [6, 2]] as const;
-const AGES = ["u5", "5-12", "teen", "mix"] as const;
-const PACES: Pace[] = ["fewer", "noclimb", "easy"];
 /** The answer buttons of the simple steps (value, label). */
 const rowsOf = (tp: PlanT): Partial<Record<Step, Opt[]>> => ({
   hm: [[1, tp("opt.hmYes")], [0, tp("opt.hmNo")]],
@@ -65,7 +63,14 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const tp = useTranslations("Plan"), tl = useTranslations("Levels"), tdr = useTranslations("Drive"), months = useMonths();
   const ROWS = rowsOf(tp);
   const formatMoney = useMoney(); // prices in the visitor's currency
-  const { answers: saved, save } = useKotiya();
+  const { answers: raw, save, raw: rawText } = useKotiya();
+  // An answer that no longer exists today is dropped, so Kotiya asks that question again (Dulan, 2026-12-09).
+  const today = useMemo(() => todayOf(data.trips), [data.trips]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- rawText stands for the saved answers
+  const saved = useMemo(() => cleanAnswers(raw, today), [rawText, today]);
+  // Keep the cleaned answers once they are read from this browser.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- rawText stands for the saved answers
+  useEffect(() => { if (JSON.stringify(saved) !== JSON.stringify(raw)) save(saved); }, [rawText, today]);
   const [sel, setSel] = useState<Feel[] | null>(null), [dsel, setDsel] = useState<string[] | null>(null), [psel, setPsel] = useState<Pace[] | null>(null), [ssel, setSsel] = useState<(Special | Need)[] | null>(null), [lnum, setLnum] = useState<number | null>(null), [gn, setGn] = useState<number[] | null>(null), [talk, setTalk] = useState(false);
   const top = useRef<HTMLDivElement>(null), done = useRef(false);
   // Presets from links: group, feelings and month (home "Plan your kind of trip"), a trip's nights (trip page), saved things to do.
