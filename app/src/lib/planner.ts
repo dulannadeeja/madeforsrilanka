@@ -65,11 +65,9 @@ export type PlannerThing = { id: string; name: string; place?: string | null; ki
 export const HOLIDAYS = [5, 7, 10, 19, 28] as const;
 /** What calls you (Dulan, 2026-12-04): the 6 tiles and their photos, in order. The words are Plan.feel.<id>.name and .sub in messages. */
 export const FEELS: [Feel, string][] = [["wild", "yala-main"], ["beach", "feel-beach-hiriketiya-surf"], ["hist", "feel-sigiriya-sunset"], ["tea", "feel-tea-gregory-lake"], ["adv", "feel-adventure-ella-zipline"], ["loc", "feel-local-cooking"]];
-/** Older keys (saved answers, old links) → the new tiles: calm → tea hills, romantic and nights out → beaches. */
-export const OLD_FEEL: Record<string, Feel> = { calm: "tea", rom: "beach", soc: "beach", nights: "beach", night: "beach" };
 const ALL_FEELS = new Set<string>(FEELS.map(([f]) => f));
-/** Any feeling key → a current one, or undefined. */
-export const toFeel = (k: string): Feel | undefined => (ALL_FEELS.has(k) ? (k as Feel) : OLD_FEEL[k]);
+/** A feeling key from a link → the tile, or undefined. */
+export const toFeel = (k: string): Feel | undefined => (ALL_FEELS.has(k) ? (k as Feel) : undefined);
 /** Tiles → the tags on things to do (also the Things to do filter). */
 export const FEEL_TAGS: Record<Feel, string[]> = { wild: ["wild"], beach: ["beach"], hist: ["hist"], tea: ["calm"], adv: ["adv"], loc: ["loc"] };
 /** Every answer Kotiya can save today (for cleanAnswers). */
