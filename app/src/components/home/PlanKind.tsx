@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useMessages, useTranslations } from "next-intl";
 import { useMonths } from "@/i18n/months";
 import { useMoney } from "@/lib/pricing/useMoney";
@@ -35,6 +35,11 @@ const POSE: Record<string, Pose> = {
 };
 const TILES = FEELS.map(([key]) => key);
 const SIDE: Record<string, number> = { shorter: 0, also: 1, longer: 2 };
+// Laptops and bigger (Dulan, 2026-12-09): 1024 px+ with a mouse or trackpad; the same query as the `lap` variant in globals.css. iPads (touch) are not laptops.
+const LAP = "(min-width:1024px) and (hover:hover) and (pointer:fine)";
+const useLaptop = () => useSyncExternalStore(
+  (cb) => { const m = matchMedia(LAP); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); },
+  () => matchMedia(LAP).matches, () => false);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // The price shown is for the group picked (Dulan, 2026-12-07): Solo and Slow and easy for 1, Families 2 adults + 1 child (sample age 8), else 2.
@@ -45,7 +50,7 @@ const GROUP_PRICE: Record<string, "one" | "family"> = { solo: "one", slow: "one"
  * Kotiya's card (pose and line follow the last pick) sticks to the top while you pick, and the site header hides then;
  * the 3 questions (1–2 "what calls you" photos; group rows and season optional); then Kotiya's picks: 3 trips from the
  * trip match engine (lib/match.ts) as tickets, priced for the group picked. Phones swipe them, computers show Best fit in the middle.
- * While the section is on screen, the "Talk to us" pill drops its Kotiya head (body[data-kzone]). Kotiya's lines (PlanKind.say) are DRAFT.
+ * Laptops (Dulan, 2026-12-09): see the `lap` blocks. While the section is on screen, the "Talk to us" pill drops its Kotiya head (body[data-kzone]). Kotiya's lines (PlanKind.say) are DRAFT.
  */
 export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
   const t = useTranslations("PlanKind"), explain = useMessages().PlanKind.explain, months = useMonths(), tp = useTranslations("Plan"), formatMoney = useMoney(); // prices in the visitor's currency
@@ -53,6 +58,7 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
   const [last, setLast] = useState<"tile" | "who" | "when" | null>(null), [hops, setHops] = useState(0), [dot, setDot] = useState(0);
   // Kotiya explains a trip card once the picks are on screen (Dulan, 2026-12-07): the card in the middle on phones; on computers the Best fit, then the card pointed at.
   const [seePicks, setSeePicks] = useState(false), [point, setPoint] = useState<number | null>(null);
+  const lap = useLaptop();
   const w = who.find((x) => x.key === k), season = when && when !== "none" ? when : null;
   const results = useMemo(() => (fs.length || k || season ? matchTrips({ feel: fs, who: k, when: season }, data.trips, data.things) : []), [fs, k, season, data]);
   const name = (f: Feel) => tp(`feel.${f}.name`);
@@ -80,31 +86,33 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
   let label = results.length && !n ? t("ready") : t("stepOf", { n: n || 3, q: t(`step${n || 3}` as "step1") });
   const best = results.find((r) => r.role === "best") ?? results[0];
   const sides = results.filter((r) => r !== best).sort((a, b) => SIDE[a.role] - SIDE[b.role]);
-  const shown = best ? [best, ...sides] : [], at = point ?? dot, card0 = seePicks ? shown[at] : undefined;
+  const shown = best ? [best, ...sides] : [], at = point ?? dot, card0 = seePicks && !lap ? shown[at] : undefined; // laptops: Kotiya does not explain each card
   if (card0 && data.info[card0.slug]) {
     const line = (explain as Record<string, Partial<Record<string, string>>>)[card0.slug]?.[card0.role];
     say = line ?? t("explainFallback", { name: data.info[card0.slug].name, nights: data.info[card0.slug].nights });
     label = t("tripOf", { i: at + 1, n: shown.length, role: t(`role.${card0.role}`) });
   }
 
-  // The header slides away as Kotiya's card reaches it (so it never covers her) and comes back only once the card has left the screen.
+  // Phones and tablets: the header slides away for the whole section, from its top to its end (Dulan, 2026-12-09), so it never covers Kotiya.
   // While any of the section is on screen, the pill drops Kotiya.
   const box = useRef<HTMLDivElement>(null), guide = useRef<HTMLDivElement>(null), picks = useRef<HTMLDivElement>(null), checkRef = useRef(() => {});
   useEffect(() => {
     const check = () => {
       const b = box.current?.getBoundingClientRect(), g = guide.current?.getBoundingClientRect(), d = document.body.dataset;
+      const sec = (box.current?.closest("section") ?? box.current)?.getBoundingClientRect();
       const H = document.querySelector("header")?.offsetHeight ?? 0;
-      const stuck = !!b && !!g && b.top <= H && g.bottom > H, zone = !!b && b.top < innerHeight && b.bottom > 0;
+      // Laptops have no sticky top card: the header stays (Dulan, 2026-12-09).
+      const stuck = !lap && !!sec && sec.top <= H && sec.bottom > H, zone = !!b && b.top < innerHeight && b.bottom > 0;
       if (stuck) d.kguide = ""; else delete d.kguide;
       if (zone) d.kzone = ""; else delete d.kzone;
       // The picks count as on screen once their row reaches the middle of the screen and still shows below Kotiya.
       const pr = picks.current?.getBoundingClientRect();
-      setSeePicks(!!pr && !!g && pr.top < innerHeight * 0.6 && pr.bottom > g.bottom + 40);
+      setSeePicks(!lap && !!pr && !!g && pr.top < innerHeight * 0.6 && pr.bottom > g.bottom + 40);
     };
     checkRef.current = check;
     check(); addEventListener("scroll", check, { passive: true }); addEventListener("resize", check);
     return () => { removeEventListener("scroll", check); removeEventListener("resize", check); delete document.body.dataset.kguide; delete document.body.dataset.kzone; };
-  }, []);
+  }, [lap]);
   // The section grows or shrinks when the picks come or go: check again.
   useEffect(() => checkRef.current(), [results.length]);
   // Phones: the dot of the card in the middle of the row.
@@ -123,9 +131,10 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
   const q = [k && `who=${k}`, fs.length && `feel=${fs.join(",")}`, season && `mon=${SEASONS[season][0]}`].filter(Boolean).join("&");
   const group = k ? GROUP_PRICE[k] : undefined;
   const q3 = (num: number, label: string, hint: string) => (
-    <h3 className="mb-2.5 flex flex-wrap items-baseline gap-x-2 text-[19px] font-medium tracking-[-0.015em]">
-      <span className="grid size-7 shrink-0 place-items-center self-center rounded-full bg-ink text-[14px] text-white">{num}</span>{label}
-      <small className="text-[14px] font-normal text-mute">{hint}</small>
+    <h3 className="mb-2.5 flex flex-wrap items-baseline gap-x-2 text-[19px] font-medium tracking-[-0.015em] lap:mb-1.5 lap:gap-x-3 lap:text-[28px] lap:tracking-[-0.02em]">
+      <span className="grid size-7 shrink-0 place-items-center self-center rounded-full bg-ink text-[14px] text-white lap:hidden">{num}</span>
+      <span aria-hidden className="hidden text-[14px] font-medium tracking-normal text-mute lap:inline">{`0${num}`}</span>{label}
+      <small className="text-[14px] font-normal text-mute lap:text-[16px]">{hint}</small>
     </h3>);
   // Group pictures of Kotiya, drawn by the mockup (public/img/kotiya-<key>.svg). Decorative.
   // eslint-disable-next-line @next/next/no-img-element
@@ -164,8 +173,19 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
   return (
     <div ref={box} className="mt-5 grid gap-3.5 text-left sm:mt-7">
       {/* Kotiya sticks only while the questions pass under her (Dulan, 2026-12-07): this box ends with them, so she then scrolls with her picks as one page. */}
-      <div className="grid gap-3.5">
-      <div ref={guide} className="sticky top-0 z-[15] flex items-center gap-3 py-2.5 bg-page shadow-[0_0_0_100vmax_var(--color-page)] [clip-path:inset(0_-100vmax)] min-[860px]:gap-[18px] min-[860px]:py-3.5">
+      <div className="grid gap-3.5 lap:grid-cols-[4fr_8fr] lap:items-start lap:gap-x-[clamp(40px,5.6vw,72px)] lap:gap-y-0 min-[1180px]:lap:grid-cols-[5fr_7fr]">
+      {/* Laptops and bigger (Dulan, 2026-12-09; mockup e-by-screen.html, direction B): Kotiya's column stays put on the left while the questions scroll. */}
+      <aside aria-label={t("kotiya")} className="sticky top-[104px] hidden lap:col-start-1 lap:row-start-1 lap:block">
+        <div className="flex min-h-6 items-center gap-3.5 text-[14px] text-mute">{label}
+          <span aria-hidden className="flex gap-1.5">{[fs.length > 0, !!k, when !== null].map((d, i) => <i key={i} className={cx("size-2 rounded-full transition-colors duration-200", d ? "bg-ink" : "bg-sand")} />)}</span></div>
+        <div aria-live="polite" className="mt-4 min-h-[4.6em]"><p key={say} className="kt-fade text-[36px] font-medium leading-[1.12] tracking-[-0.02em] min-[1180px]:text-[40px]">{say}</p></div>
+        <div className="relative ml-1 mt-7 w-[180px]">
+          <span key={hops} role="img" aria-label={t("kotiya")} className={cx("kt block size-[180px]", hops > 0 && "kt-hop")} dangerouslySetInnerHTML={{ __html: kotiyaSvg(pose) }} />
+          <span aria-hidden className="absolute inset-x-[10%] -bottom-2.5 -z-10 h-7 rounded-full bg-tint shadow-[inset_0_0_0_1px_var(--color-line)]" />
+        </div>
+        {best && <a href="#picks" className="mt-9 inline-flex min-h-11 items-center text-[16px] font-medium underline decoration-lime decoration-[3px] underline-offset-[5px]">{t("seePicks")}</a>}
+      </aside>
+      <div ref={guide} className="lap:hidden sticky top-0 z-[15] flex items-center gap-3 py-2.5 bg-page shadow-[0_0_0_100vmax_var(--color-page)] [clip-path:inset(0_-100vmax)] min-[860px]:gap-[18px] min-[860px]:py-3.5">
         <span key={hops} role="img" aria-label={t("kotiya")} className={cx("kt block size-24 shrink-0 min-[860px]:size-[132px]", hops > 0 && "kt-hop")} dangerouslySetInnerHTML={{ __html: kotiyaSvg(pose) }} />
         <div className="relative flex-1 rounded-[18px] bg-card px-3.5 py-2.5 before:absolute before:-left-[7px] before:top-1/2 before:size-3.5 before:-translate-y-1/2 before:rotate-45 before:bg-card min-[860px]:px-[22px] min-[860px]:py-4">
           <small className="block text-[14px] text-mute">{label}</small>
@@ -173,10 +193,10 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
         </div>
       </div>
 
-      <div className="grid gap-[22px] rounded-[24px] bg-card p-4 min-[860px]:px-6 min-[860px]:py-[22px]">
+      <div className="grid gap-[22px] rounded-[24px] bg-card p-4 min-[860px]:px-6 min-[860px]:py-[22px] lap:col-start-2 lap:row-start-1 lap:gap-[72px] lap:rounded-none lap:bg-transparent lap:p-0">
         <div>
           {q3(1, t("step1"), t("step1Hint"))}
-          <div role="group" aria-label={t("step1")} className="grid grid-cols-2 gap-2 sm:grid-cols-3 min-[860px]:grid-cols-6 min-[860px]:gap-2.5">
+          <div role="group" aria-label={t("step1")} className="grid grid-cols-2 gap-2 sm:grid-cols-3 min-[860px]:grid-cols-6 min-[860px]:gap-2.5 lap:mt-[22px] lap:grid-cols-3 lap:gap-3">
             {FEELS.map(([key, image]) => { const on = fs.includes(key); return (
               <button key={key} type="button" aria-pressed={on} onClick={() => toggle(key)}
                 className={cx("relative aspect-[4/5] overflow-hidden rounded-[16px] bg-[#26261F] text-left text-white transition-transform duration-200 active:scale-[.97] motion-reduce:transition-none", on && "shadow-[0_0_0_3px_var(--color-ink)]")}>
@@ -192,33 +212,37 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
         </div>
         <div>
           {q3(2, t("step2"), t("step2Hint"))}
-          <div role="group" aria-label={t("step2")} className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-2 min-[860px]:grid-cols-5">
+          <div role="group" aria-label={t("step2")} className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-2 min-[860px]:grid-cols-5 lap:mt-[22px] lap:grid-cols-1 lap:gap-2.5">
             {who.map((x) => { const on = x.key === k; return (
               <button key={x.key} type="button" aria-pressed={on} onClick={() => pick(fs, on ? null : x.key, when, "who", !on)}
-                className={cx("flex min-h-[72px] items-center gap-3 rounded-[18px] py-2 pl-2 pr-3.5 text-left min-[860px]:flex-col min-[860px]:items-start min-[860px]:p-3", on ? "bg-[color-mix(in_srgb,var(--color-lime)_22%,#fff)] shadow-[inset_0_0_0_2px_var(--color-ink)]" : "bg-page")}>
-                <span className="block h-14 w-[84px] shrink-0 min-[860px]:h-[84px] min-[860px]:w-full">{pic(x.key)}</span>
-                <span><b className="block text-[17px] font-medium leading-tight">{x.title}</b><small className="block text-[14px] text-mute">{x.sub}</small></span>
+                className={cx("flex min-h-[72px] items-center gap-3 rounded-[18px] py-2 pl-2 pr-3.5 text-left min-[860px]:flex-col min-[860px]:items-start min-[860px]:p-3 lap:min-h-[84px] lap:flex-row lap:items-center lap:gap-5 lap:py-2.5 lap:pl-2.5 lap:pr-5", on ? "bg-[color-mix(in_srgb,var(--color-lime)_22%,#fff)] shadow-[inset_0_0_0_2px_var(--color-ink)]" : "bg-page lap:bg-card lap:shadow-[inset_0_0_0_1px_var(--color-line)] lap:hover:shadow-[inset_0_0_0_1.5px_var(--color-sand)]")}>
+                <span className="block h-14 w-[84px] shrink-0 min-[860px]:h-[84px] min-[860px]:w-full lap:h-16 lap:w-24 lap:rounded-[10px] lap:bg-tint">{pic(x.key)}</span>
+                <span><b className="block text-[17px] font-medium leading-tight lap:text-[19px]">{x.title}</b><small className="block text-[14px] text-mute lap:mt-[3px] lap:text-[15.5px]">{x.sub}</small></span>
               </button>); })}
           </div>
         </div>
         <div>
           {q3(3, t("step3"), t("step3Hint"))}
-          <div role="group" aria-label={t("step3")} className="flex flex-wrap gap-2">
+          <div aria-hidden className="mt-[22px] hidden grid-cols-[repeat(12,minmax(44px,1fr))] gap-0.5 overflow-x-auto [scrollbar-width:none] lap:grid">
+            {Array.from({ length: 12 }, (_, m) => (
+              <span key={m} className={cx("grid h-11 place-items-center rounded-[14px] text-[14px] font-medium transition-colors duration-300 motion-reduce:transition-none", season && (SEASONS[season] as readonly number[]).includes(m) ? "bg-lime text-ink" : "bg-tint text-mute")}>{months.short(m).charAt(0)}</span>))}
+          </div>
+          <div role="group" aria-label={t("step3")} className="flex flex-wrap gap-2 lap:mt-4 lap:gap-2.5">
             {([...Object.keys(SEASONS), "none"] as When[]).map((x) => { const on = x === when; return (
               <button key={x} type="button" aria-pressed={on} onClick={() => pick(fs, k, on ? null : x, "when", !on)}
-                className={cx("inline-flex min-h-12 items-center rounded-full px-[18px] text-[16px] font-medium", on ? "bg-ink text-white" : "bg-page")}>{t(`when.${x}`)}</button>); })}
+                className={cx("inline-flex min-h-12 items-center rounded-full px-[18px] text-[16px] font-medium lap:px-[22px]", on ? "bg-ink text-white" : "bg-page lap:bg-card lap:shadow-[inset_0_0_0_1.5px_var(--color-sand)] lap:hover:bg-tint")}>{t(`when.${x}`)}</button>); })}
           </div>
         </div>
       </div>
       </div>
 
-      {best && <>
+      {best && <div id="picks" className="grid scroll-mt-28 gap-3.5 lap:mt-14 lap:border-t lap:border-line lap:pt-14">
         <div className="mt-3.5 flex items-center gap-2.5">
           <span aria-hidden className="grid size-9 place-items-center rounded-[12px] bg-lime shadow-[inset_0_0_0_2px_var(--color-ink)]"><Icon name="tick" size={18} /></span>
-          <h3 className="text-[22px] font-semibold tracking-[-0.02em]">{t("picksTitle")}</h3>
+          <h3 className="text-[22px] font-semibold tracking-[-0.02em] lap:text-[32px] lap:font-medium">{t("picksTitle")}</h3>
         </div>
-        <p className="-mt-1.5 text-[15px] text-mute">{t("picksSub", { n: results.length })}</p>
-        <div ref={picks} onScroll={onSwipe} className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3.5 pt-2.5 [scrollbar-width:none] min-[860px]:mx-0 min-[860px]:grid min-[860px]:grid-cols-[1fr_1.15fr_1fr] min-[860px]:items-end min-[860px]:gap-[18px] min-[860px]:overflow-visible min-[860px]:px-0 min-[860px]:pb-0">
+        <p className="-mt-1.5 text-[15px] text-mute lap:text-[17px]">{t("picksSub", { n: results.length })}</p>
+        <div ref={picks} onScroll={onSwipe} className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3.5 pt-2.5 [scrollbar-width:none] min-[860px]:mx-0 min-[860px]:grid min-[860px]:grid-cols-[1fr_1.15fr_1fr] min-[860px]:items-end min-[860px]:gap-[18px] min-[860px]:overflow-visible min-[860px]:px-0 min-[860px]:pb-0 lap:gap-[22px] lap:pt-6">
           {card(best, "best", 0)}
           {sides.map((r, i) => card(r, i ? 1 : 0, i + 1))}
         </div>
@@ -228,8 +252,8 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
               <button key={r.slug} type="button" aria-label={t("dot", { i: i + 1, n: results.length })} aria-current={i === dot} onClick={() => goDot(i)}
                 className="grid size-11 place-items-center after:size-2.5 after:rounded-full after:bg-sand aria-[current=true]:after:bg-ink" />))}
           </div>)}
-        <div className="mt-1 flex justify-center"><span className="w-full max-w-[440px]"><ButtonLink href={`/plan${q ? `?${q}` : ""}`} full chevron>{t("continue")}</ButtonLink></span></div>
-      </>}
+        <div className="mt-1 flex justify-center lap:mt-6"><span className="w-full max-w-[440px]"><ButtonLink href={`/plan${q ? `?${q}` : ""}`} full chevron>{t("continue")}</ButtonLink></span></div>
+      </div>}
     </div>
   );
 }
