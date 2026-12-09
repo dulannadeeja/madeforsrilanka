@@ -71,7 +71,9 @@ body {
 .kt .kt-turn { transform-box: view-box; transform-origin: 100px 132px; transform: rotate(var(--kturn, 0deg)); transition: transform .4s ease-out; }
 .kt .kt-gaze { transform: translate(var(--kgx, 0px), var(--kgy, 0px)); transition: transform .3s ease-out; }
 .kt .kt-mouth-alt, .kt .kt-hi, .kt .kt-spk { opacity: 0; }
-.kt-waving .kt-hi { opacity: 1; }
+.kt-waving .kt-hi, .kt-waved .kt-hi { opacity: 1; }
+/* After the wave the hand stays up, still (Dulan, 2026-12-09). */
+.kt-waved:not(.kt-waving) .kt-hi .kt-wave { animation: none; }
 .kt-talking .kt-mouth { animation: kt-m1 .28s steps(1) infinite; }
 .kt-talking .kt-mouth-alt { animation: kt-m2 .28s steps(1) infinite; }
 .kt .kt-pop { transform-box: fill-box; transform-origin: 50% 60%; animation: kt-pop .35s cubic-bezier(.34,1.56,.64,1) both; }
