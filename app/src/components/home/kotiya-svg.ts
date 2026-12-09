@@ -45,9 +45,17 @@ const PROP: Record<Prop, string> = {
 const ON_HEAD: Prop[] = ["shades", "flower", "hat"];
 const SPARK = `<path d="M34 40 l4 -10 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 z" fill="${LIME}" stroke="${INK}" stroke-width="2"/><path d="M160 26 l3 -7 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 z" fill="${LIME}" stroke="${INK}" stroke-width="2"/>`;
 
+// Lively Kotiya (Dulan, 2026-12-09): where a new prop sits (for its sparkles), and the 4 lime sparkles that fade out around it.
+const AT: Record<Prop, [number, number]> = { think: [128, 136], wave: [40, 100], bino: [100, 160], shades: [100, 86], flower: [146, 52], hat: [100, 34], food: [100, 170] };
+const sparks = (k: Prop) => ([[-30, -18], [30, -22], [-26, 20], [32, 18]] as const).map(([dx, dy], i) =>
+  `<g transform="translate(${AT[k][0] + dx / 2.5} ${AT[k][1] + dy / 2.5})"><path class="kt-spk" style="--dx:${dx}px;--dy:${dy}px;animation-delay:${i * 40}ms" d="M0 -6 l2 4 l4 2 l-4 2 l-2 4 l-2 -4 l-4 -2 l4 -2 z" fill="${LIME}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/></g>`).join("");
+// The mouth has a second shape for talking: the two swap every ~140 ms with CSS only (no re-render).
+const talkAlt = (t: Mouth): Mouth => (t === "open" ? "smile" : "open");
+
 /** The whole Kotiya (200×200), or only the head (`head`). Wide eyes add 2 lime sparkles. Decorative: the caller labels it. */
-export function kotiyaSvg(p: Pose, head = false) {
+export function kotiyaSvg(p: Pose, head = false, pop = false) {
   const up = !!p.prop && ON_HEAD.includes(p.prop);
+  const prop = (k: Prop) => `<g class="kt-prop${pop && k === p.prop ? " kt-pop" : ""}">${PROP[k]}</g>${pop && k === p.prop ? sparks(k) : ""}`;
   return `<svg viewBox="${head ? "24 16 152 152" : "0 0 200 200"}" aria-hidden="true" focusable="false">
 <path d="M58 196 C54 150 70 128 100 128 C130 128 146 150 142 196 Z" fill="${OCH}"/>
 <path d="M80 196 C80 164 88 148 100 148 C112 148 120 164 120 196 Z" fill="${CRE}"/>
@@ -55,15 +63,15 @@ export function kotiyaSvg(p: Pose, head = false) {
 ${rosette(66, 170, 5) + rosette(134, 166, 5) + rosette(70, 148, 4) + rosette(162, 150, 3.5)}
 <ellipse cx="80" cy="192" rx="13" ry="8" fill="${OCH}" stroke="${INK}" stroke-width="3"/><ellipse cx="120" cy="192" rx="13" ry="8" fill="${OCH}" stroke="${INK}" stroke-width="3"/>
 <path d="M70 132 Q100 146 130 132 L120 156 Q100 150 80 156 Z" fill="${LIME}"/><path d="M100 146 l-10 22 l18 -6 z" fill="${LIME}"/>
-<g class="kt-head"><g transform="rotate(${p.tilt} 100 100)">
+<g class="kt-head"><g transform="rotate(${p.tilt} 100 100)"><g class="kt-turn">
 <circle cx="58" cy="50" r="17" fill="${OCH}"/><circle cx="142" cy="50" r="17" fill="${OCH}"/><circle cx="58" cy="52" r="8" fill="${INK}"/><circle cx="142" cy="52" r="8" fill="${INK}"/>
 <path d="M100 34 C140 34 160 58 160 88 C160 120 134 138 100 138 C66 138 40 120 40 88 C40 58 60 34 100 34 Z" fill="${OCH}"/>
 <ellipse cx="100" cy="112" rx="30" ry="21" fill="${CRE}"/>
 ${rosette(84, 52, 4.5) + rosette(112, 50, 4.5) + rosette(100, 64, 3.5) + rosette(56, 96, 4) + rosette(144, 96, 4) + rosette(62, 72, 3.5) + rosette(140, 72, 3.5)}
-<g class="kt-eyes">${eyes(p.eyes)}</g>
+<g class="kt-eyes"><g class="kt-gaze">${eyes(p.eyes)}</g></g>
 <path d="M93 101 h14 q-7 9 -7 9 q0 0 -7 -9 z" fill="${INK}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
-${mouth(p.mouth)}
+<g class="kt-mouth">${mouth(p.mouth)}</g><g class="kt-mouth-alt">${mouth(talkAlt(p.mouth))}</g>
 <path d="M70 110 l-16 -3 M70 116 l-16 2 M130 110 l16 -3 M130 116 l16 2" stroke="${INK}" stroke-width="2" stroke-linecap="round" opacity=".55"/>
 ${p.eyes === "wide" ? SPARK : ""}${p.eyes === "sleepy" ? `<text x="150" y="40" font-weight="600" font-size="18" fill="${INK}">z</text><text x="164" y="26" font-weight="600" font-size="13" fill="${INK}">z</text>` : ""}
-${up ? PROP[p.prop!] : ""}</g></g>${!up && p.prop ? PROP[p.prop] : ""}${p.low ? PROP[p.low] : ""}</svg>`;
+${up ? prop(p.prop!) : ""}</g></g></g>${!up && p.prop ? prop(p.prop) : ""}${p.low ? PROP[p.low] : ""}${!head && p.low !== "wave" && p.prop !== "wave" ? `<g class="kt-hi">${PROP.wave}</g>` : ""}</svg>`;
 }

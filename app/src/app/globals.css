@@ -67,6 +67,40 @@ body {
 @keyframes kt-wave { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(12deg); } }
 @keyframes kt-hop { 0% { transform: scale(1.06,.9); } 30% { transform: translateY(-16%) scale(.96,1.06); } 62% { transform: scale(1.05,.94); } 100% { transform: none; } }
 @keyframes kt-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* Lively Kotiya (Dulan, 2026-12-09; DESIGN.md "Lively Kotiya"): talking, prop pop, looking, reactions. Transform and opacity only. */
+.kt .kt-turn { transform-box: view-box; transform-origin: 100px 132px; transform: rotate(var(--kturn, 0deg)); transition: transform .4s ease-out; }
+.kt .kt-gaze { transform: translate(var(--kgx, 0px), var(--kgy, 0px)); transition: transform .3s ease-out; }
+.kt .kt-mouth-alt, .kt .kt-hi, .kt .kt-spk { opacity: 0; }
+.kt-waving .kt-hi { opacity: 1; }
+.kt-talking .kt-mouth { animation: kt-m1 .28s steps(1) infinite; }
+.kt-talking .kt-mouth-alt { animation: kt-m2 .28s steps(1) infinite; }
+.kt .kt-pop { transform-box: fill-box; transform-origin: 50% 60%; animation: kt-pop .35s cubic-bezier(.34,1.56,.64,1) both; }
+.kt .kt-spk { transform-box: fill-box; transform-origin: center; animation: kt-spk .7s ease-out both; }
+.kt-w { display: inline-block; animation: kt-word .24s cubic-bezier(.2,.7,.1,1) both; }
+.kt-r-jump, .kt-r-dance, .kt-r-sway { transform-origin: 50% 95%; }
+.kt-r-jump { animation: kt-jump .7s cubic-bezier(.2,.7,.1,1); }
+.kt-r-dance { animation: kt-dance 1.2s ease-in-out; }
+.kt-r-sway { animation: kt-sway 2s ease-in-out; }
+.kt-heart { position: absolute; left: 50%; top: 42%; width: 22px; height: 20px; margin-left: -11px; opacity: 0; animation: kt-heart 1.4s ease-out both; }
+.kt-confetti { position: absolute; left: 50%; top: 42%; width: 8px; height: 12px; margin: -6px 0 0 -4px; opacity: 0; animation: kt-conf .9s cubic-bezier(.15,.7,.3,1) both; }
+.kt-c-lime { background: #BEFF50; box-shadow: inset 0 0 0 1px #14140F; }
+.kt-c-ink { background: #14140F; }
+.kt-c-round { width: 9px; height: 9px; margin: -4px 0 0 -4px; border-radius: 50%; }
+.kt-tick { animation: kt-tickpop .5s .25s cubic-bezier(.34,1.56,.64,1) both; }
+.kt-tick-spk { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3px 0 0 -3px; background: #BEFF50; box-shadow: 0 0 0 1px #14140F; transform: rotate(45deg); opacity: 0; animation: kt-tickspk .7s ease-out both; }
+@keyframes kt-m1 { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes kt-m2 { 0% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes kt-word { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes kt-pop { from { transform: scale(.6); opacity: .2; } to { transform: scale(1); opacity: 1; } }
+@keyframes kt-spk { 0% { opacity: 0; transform: translate(0, 0) scale(.3); } 30% { opacity: 1; transform: translate(calc(var(--dx) * .4), calc(var(--dy) * .4)) scale(1); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.5); } }
+@keyframes kt-jump { 0% { transform: scale(1.05,.92); } 35% { transform: translateY(-22%) scale(.96,1.05); } 65% { transform: scale(1.05,.93); } 82% { transform: translateY(-6%); } 100% { transform: none; } }
+@keyframes kt-dance { 0%, 100% { transform: none; } 12% { transform: translateX(-8%) rotate(-7deg); } 25% { transform: translateX(8%) rotate(7deg); } 37% { transform: translateY(-10%) rotate(-5deg); } 50% { transform: translateX(-8%) rotate(7deg); } 62% { transform: translateX(8%) rotate(-7deg); } 75% { transform: translateY(-10%) rotate(5deg); } 88% { transform: rotate(-3deg); } }
+@keyframes kt-sway { 0%, 100% { transform: none; } 25% { transform: translateX(-5%) rotate(-5deg); } 75% { transform: translateX(5%) rotate(5deg); } }
+@keyframes kt-heart { 0% { opacity: 0; transform: translate(0, 0) scale(.5); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--hx), -90px) scale(1.1); } }
+@keyframes kt-conf { 0% { opacity: 1; transform: translate(0, 0) scale(.5) rotate(0); } 45% { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(var(--cr)); } 100% { opacity: 0; transform: translate(calc(var(--dx) * 1.15), calc(var(--dy) + 70px)) rotate(calc(var(--cr) * 2)); } }
+@keyframes kt-tickpop { 0% { transform: scale(1); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
+@keyframes kt-tickspk { 0% { opacity: 0; transform: translate(0, 0) rotate(45deg) scale(.4); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(45deg) scale(.8); } }
 @media (prefers-reduced-motion: reduce) {
-  .kt *, .kt-hop > svg, .kt-fade { animation: none !important; }
+  .kt *, .kt-hop > svg, .kt-fade, .kt-w, .kt-tick, .kt-tick-spk { animation: none !important; transition: none !important; }
+  .kt-tick-spk { display: none; }
 }
