@@ -663,7 +663,8 @@
     "picksSub": "{n, plural, one {1 trip that fits.} other {# trips that fit.}} Tap one to see it day by day.",
     "dot": "Trip {i} of {n}",
     "forGroup": "{group, select, one {for 1} family {for 2 adults + 1 child} other {for 2}}",
-    "continue": "Continue with Kotiya"
+    "continue": "Plan my trip with Kotiya",
+    "seePicks": "See Kotiya's picks ↓"
   },
   "Raptor": {
     "chapters": {

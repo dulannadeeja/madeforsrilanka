@@ -4,6 +4,17 @@ const {chromium,devices}=require('playwright');(async()=>{const b=await chromium
 for(const dev of ['iPhone 13',null]){const ctx=await b.newContext(dev?devices[dev]:{viewport:{width:1280,height:800}});const p=await ctx.newPage();p.on('pageerror',x=>e.push(x.message));
  await p.goto(U+'#home');await p.waitForTimeout(800);
  await p.evaluate(()=>{document.querySelector('#vibes').scrollIntoView();document.querySelector('#vibes [data-kf="wild"]').click()});await p.waitForTimeout(500);
+ if(!dev){ // laptop: the stage sticks 32 px under the header, the header never hides, no #kguide
+  const bad=[];let stuck=0;const t0=await p.evaluate(()=>document.querySelector('.kd-top').getBoundingClientRect().top+scrollY);
+  for(let y=t0-300;y<t0+900;y+=60){await p.evaluate(y=>scrollTo(0,y),y);await p.waitForTimeout(250);
+   const r=await p.evaluate(()=>{const hd=document.querySelector('header.top'),h=hd.getBoundingClientRect(),s=document.querySelector('.kd-stage').getBoundingClientRect(),q=document.querySelector('.kd-l').getBoundingClientRect();return {sh:s.height,hv:getComputedStyle(hd).visibility!=='hidden'&&h.bottom>0,hb:h.bottom,st:s.top,qt:q.top,qb:q.bottom,g:!!document.getElementById('kguide'),k:document.body.classList.contains('kguide')}});
+   if(!r.hv||r.g||r.k)bad.push('header/guide at '+y);if(r.qt<r.hb&&r.qb>r.hb+32+r.sh+20){stuck++;if(Math.abs(r.st-(r.hb+32))>2)bad.push('stage not at header+32 at '+y+': '+JSON.stringify(r))}}
+  const ok=!bad.length&&stuck>3;if(!ok)fail=1;console.log(`${ok?'ok  ':'FAIL'} laptop: header stays, no sticky card, Kotiya's column sticks under it (${stuck} steps) ${bad.slice(0,3).join('; ')}`);await ctx.close();continue}
+ {const hid=[];const v0=await p.evaluate(()=>{const v=document.querySelector('#vibes');return [v.getBoundingClientRect().top+scrollY,v.getBoundingClientRect().height]});
+  for(let y=v0[0]-600;y<v0[0]+v0[1]+400;y+=40){await p.evaluate(y=>scrollTo(0,y),y);await p.waitForTimeout(280);
+   const r=await p.evaluate(()=>{const hd=document.querySelector('header.top'),H=hd.offsetHeight,v=document.querySelector('#vibes').getBoundingClientRect();return {hidden:getComputedStyle(hd).visibility==='hidden',inside:v.top<=H-2&&v.bottom>H+2,outside:v.top>H+2||v.bottom<H-2}});
+   if(r.inside&&!r.hidden)hid.push('shown inside at '+(y-v0[0]));if(r.outside&&r.hidden)hid.push('hidden outside at '+(y-v0[0]))}
+  const ok=!hid.length;if(!ok)fail=1;console.log(`${ok?'ok  ':'FAIL'} ${dev}: the menu bar is hidden for the whole section and shown before and after ${hid.slice(0,3).join('; ')}`)}
  const top=await p.evaluate(()=>document.querySelector('#vibes').getBoundingClientRect().top+scrollY-900);const bad=[];
  for(let y=top;y<top+4500;y+=20){await p.evaluate(y=>scrollTo(0,y),y);await p.waitForTimeout(300);
   const r=await p.evaluate(()=>{const hd=document.querySelector('header.top'),h=hd.getBoundingClientRect(),g=document.querySelector('#kguide').getBoundingClientRect();

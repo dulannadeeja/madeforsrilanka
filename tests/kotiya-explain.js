@@ -5,6 +5,11 @@ const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fail=1};
 for(const dev of ['iPhone 13',null]){const ctx=await b.newContext(dev?devices[dev]:{viewport:{width:1280,height:800}});const p=await ctx.newPage();p.on('pageerror',x=>e.push(x.message));const ev=f=>p.evaluate(f);const w=dev||'desktop';
  await p.goto(U+'#home');await p.waitForTimeout(800);
  await ev(()=>{document.querySelector('#vibes').scrollIntoView();document.querySelector('#vibes [data-kf="wild"]').click()});await p.waitForTimeout(400);
+ if(!dev){ // laptop (Dulan, 2026-12-09): her column has ended above the picks, so she does not explain the cards; one Kotiya only
+  const q0=await ev(()=>document.querySelector('.kd-say').textContent);await ev(()=>{const r=document.getElementById('kdps').getBoundingClientRect();scrollBy(0,r.top-innerHeight*.4)});await p.hover('#kdps .kd-p:nth-child(2)');await p.waitForTimeout(400);
+  ok(await ev(()=>document.querySelector('.kd-say').textContent)===q0,`${w}: laptop, pointing at a card does not change her line`);
+  ok(await ev(()=>[...document.querySelectorAll('#vibes .kanim')].filter(s=>s.getBoundingClientRect().width>0).length)===1,`${w}: laptop, exactly one Kotiya visible`);
+  await ctx.close();continue}
  const before=await ev(()=>document.querySelector('.kg-q').textContent);
  await ev(()=>{const r=document.getElementById('kdps').getBoundingClientRect();scrollBy(0,r.top-innerHeight*.4)});await p.waitForTimeout(400);
  const s=await ev(()=>{const c=document.querySelector('#kdps .kd-p');return {lab:document.querySelector('.kg-s').textContent,say:document.querySelector('.kg-q').textContent,name:c.dataset.name,role:c.dataset.role}});

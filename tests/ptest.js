@@ -4,7 +4,7 @@ for(const w of [390,768,1280]){console.log('=== '+w);const p=await b.newPage({vi
  const ev=f=>p.evaluate(f);const tap=async s=>{await p.evaluate(s=>document.querySelector(s).click(),s);await p.waitForTimeout(120)};
  await p.goto(U+'#home');await p.waitForTimeout(500);
  ok(await ev(()=>/Plan your kind of trip/.test(document.querySelector('#vibes').textContent)&&!document.querySelector('#vibes .kd-p')&&!document.querySelector('#vibes [data-kdgo]')),'home Kotiya\'s stage: no trips and no button before a pick (Dulan, 2026-12-07)');
- await tap('#vibes [data-kf="wild"]');ok(await ev(()=>document.querySelectorAll('#vibes .kd-p').length===3&&/Leopards at sunrise/.test(document.querySelector('#vibes .kg-q').textContent)&&/Continue with Kotiya/.test(document.querySelector('#vibes [data-kdgo]').textContent)),'a tile: Kotiya\'s line changes, 3 picks and "Continue with Kotiya" show');
+ await tap('#vibes [data-kf="wild"]');ok(await ev(()=>document.querySelectorAll('#vibes .kd-p').length===3&&/Leopards at sunrise/.test((document.querySelector('#vibes .kg-q')||document.querySelector('#vibes .kd-say')).textContent)&&/Plan my trip with Kotiya/.test(document.querySelector('#vibes [data-kdgo]').textContent)),'a tile: Kotiya\'s line changes, 3 picks and "Plan my trip with Kotiya" show');
  await tap('#vibes [data-kf="wild"]');
  await tap('header.top [data-go="plan"]');await p.waitForTimeout(300);
  ok(await ev(()=>location.hash==='#plan'&&/Who's coming/.test(document.querySelector('.kspk h1').textContent)),'the header button opens the planner at the start');

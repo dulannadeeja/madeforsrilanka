@@ -53,7 +53,7 @@ export function SiteHeader() {
     return () => document.removeEventListener("keydown", k);
   }, [menu]);
   const link = "flex min-h-[44px] items-center rounded-full px-3 text-base hover:bg-tint";
-  // Hides while Kotiya's card on home "Plan your kind of trip" sticks to the top (body[data-kguide], Dulan 2026-12-07).
+  // Hides on phones and tablets while home "Plan your kind of trip" passes under it, from its top to its end (body[data-kguide], Dulan 2026-12-09).
   return (
     <header className="sticky top-0 z-40 px-0 pt-[env(safe-area-inset-top,0px)] transition-[transform,visibility] duration-300 motion-reduce:transition-none in-data-[kguide]:invisible in-data-[kguide]:-translate-y-[130%]">
       <div className={cx("mx-auto max-w-[1280px] px-4 transition-[padding] duration-300", floating ? "py-3" : "py-6 lg:py-3.5")}>

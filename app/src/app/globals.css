@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Laptops and bigger: 1024 px+ with a mouse or trackpad (Dulan, 2026-12-09). iPads, also in landscape, are touch: not laptops. */
+@custom-variant lap (@media (min-width: 1024px) and (hover: hover) and (pointer: fine));
+
 /* Design tokens from website/DESIGN.md (Fresh). Change DESIGN.md first, then here. */
 @theme {
   --color-page: #F5F5EB;
