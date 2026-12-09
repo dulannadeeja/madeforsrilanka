@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const Sec = ({ id, white, children }: { id?: string; white?: boolean; children: React.ReactNode }) => (
   <section id={id} className={white ? "bg-card py-14 md:py-20" : "py-14 md:py-20"}><div className="mx-auto max-w-[1280px] px-4">{children}</div></section>
 );
-const H2 = ({ children, center }: { children: React.ReactNode; center?: boolean }) => <h2 className={`text-[clamp(30px,4.2vw,48px)] font-medium leading-[1.05] tracking-[-0.03em] ${center ? "text-center" : ""}`}>{children}</h2>;
+const H2 = ({ children, center, className = "" }: { children: React.ReactNode; center?: boolean; className?: string }) => <h2 className={`text-[clamp(30px,4.2vw,48px)] font-medium leading-[1.05] tracking-[-0.03em] ${center ? "text-center" : ""} ${className}`}>{children}</h2>;
 /** The big "Plan my trip with Kotiya" button (mockup .kmain), in the hero and under How it works. */
 const KotiyaButton = ({ title, sub }: { title: string; sub: string }) => (
   <Link href="/plan" className="inline-flex min-h-16 max-w-full items-center gap-3 rounded-full bg-lime py-2.5 pl-2.5 pr-5 text-left">
@@ -85,7 +85,7 @@ export default async function Home() {
       </Sec>
 
       {/* 3 Plan your kind of trip (was Who's coming + How do you want to feel) */}
-      <Sec id="vibes"><H2 center>{t("kind.title")}</H2><p className="mx-auto mt-2 max-w-[62ch] text-center text-mute">{t("kind.sub")}</p><PlanKind who={homeData.who} data={match} /></Sec>
+      <Sec id="vibes">{/* Laptops: title and line left, in line with Kotiya's column (Dulan, 2026-12-09) */}<H2 center className="lap:text-left">{t("kind.title")}</H2><p className="mx-auto mt-2 max-w-[62ch] text-center text-mute lap:mx-0 lap:text-left">{t("kind.sub")}</p><PlanKind who={homeData.who} data={match} /></Sec>
 
       {/* 4 Why us */}
       <Sec id="why" white>

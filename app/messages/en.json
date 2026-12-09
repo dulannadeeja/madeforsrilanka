@@ -516,6 +516,7 @@
       }
     },
     "stepOf": "Step {n} of 3 · {q}",
+    "stepShort": "Step {n} of 3",
     "ready": "Your trips are ready",
     "tripOf": "Trip {i} of {n} · {role}",
     "explainFallback": "{name}: {nights} nights that fit what you picked.",

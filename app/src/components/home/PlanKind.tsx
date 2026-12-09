@@ -84,6 +84,8 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
   const pose: Pose = excited ? { ...p, eyes: "wide", mouth: "open" } : p;
   const n = !fs.length ? 1 : !k ? 2 : !when ? 3 : 0;
   let label = results.length && !n ? t("ready") : t("stepOf", { n: n || 3, q: t(`step${n || 3}` as "step1") });
+  // Laptops show all 3 questions at once, so the label does not repeat the question (Dulan, 2026-12-09).
+  const lapLabel = results.length && !n ? t("ready") : t("stepShort", { n: n || 3 });
   const best = results.find((r) => r.role === "best") ?? results[0];
   const sides = results.filter((r) => r !== best).sort((a, b) => SIDE[a.role] - SIDE[b.role]);
   const shown = best ? [best, ...sides] : [], at = point ?? dot, card0 = seePicks && !lap ? shown[at] : undefined; // laptops: Kotiya does not explain each card
@@ -171,12 +173,12 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
 
   // No card behind Kotiya (Dulan, 2026-12-07): she and her white bubble sit on the stone page; a full-width stone strip (the same stone as the section, so unseen at rest) stays behind them, so nothing shows through while the card sticks.
   return (
-    <div ref={box} className="mt-5 grid gap-3.5 text-left sm:mt-7">
+    <div ref={box} className="mt-5 grid gap-3.5 text-left sm:mt-7 lap:mt-12">
       {/* Kotiya sticks only while the questions pass under her (Dulan, 2026-12-07): this box ends with them, so she then scrolls with her picks as one page. */}
       <div className="grid gap-3.5 lap:grid-cols-[4fr_8fr] lap:items-start lap:gap-x-[clamp(40px,5.6vw,72px)] lap:gap-y-0 min-[1180px]:lap:grid-cols-[5fr_7fr]">
       {/* Laptops and bigger (Dulan, 2026-12-09; mockup e-by-screen.html, direction B): Kotiya's column stays put on the left while the questions scroll. */}
       <aside aria-label={t("kotiya")} className="sticky top-[104px] hidden lap:col-start-1 lap:row-start-1 lap:block">
-        <div className="flex min-h-6 items-center gap-3.5 text-[14px] text-mute">{label}
+        <div className="flex min-h-11 items-center gap-3.5 text-[14px] text-mute">{lapLabel}
           <span aria-hidden className="flex gap-1.5">{[fs.length > 0, !!k, when !== null].map((d, i) => <i key={i} className={cx("size-2 rounded-full transition-colors duration-200", d ? "bg-ink" : "bg-sand")} />)}</span></div>
         <div aria-live="polite" className="mt-4 min-h-[4.6em]"><p key={say} className="kt-fade text-[36px] font-medium leading-[1.12] tracking-[-0.02em] min-[1180px]:text-[40px]">{say}</p></div>
         <div className="relative ml-1 mt-7 w-[180px]">
