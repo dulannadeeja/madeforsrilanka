@@ -76,7 +76,7 @@ export function KotiyaFigure({ pose, hops, active, cue, say, label, className }:
     }
     const kind = cue.kind; if (!kind) return;
     const cls = ANIM[kind]; if (cls) { void a.offsetWidth; a.setAttribute("class", `size-full ${cls}`); later(() => a.setAttribute("class", "size-full"), 1000); }
-    if (kind === "solo" || kind === "hello") { r.classList.add("kt-waving"); later(() => r.classList.remove("kt-waving"), 1900); }
+    if (kind === "solo" || kind === "hello") { r.classList.add("kt-waving", "kt-waved"); later(() => r.classList.remove("kt-waving"), 1900); }
     const node = (c: string, st: Record<string, string>, html?: string) => { const e = document.createElement("span"); e.className = c; Object.entries(st).forEach(([k, v]) => e.style.setProperty(k, v)); if (html) e.innerHTML = html; f.append(e); };
     if (kind === "couples") {
       const n = 2 + Math.round(Math.random());
