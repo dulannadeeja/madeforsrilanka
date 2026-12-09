@@ -1,8 +1,10 @@
 // Once Kotiya's picks are on screen she explains the card in view (Dulan, 2026-12-07): the middle card on phones (it changes as you swipe),
 // on computers the Best fit, then the card under the mouse. Scrolling back up brings back her line for the last pick.
-const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const U=process.env.MFSL_URL||'http://localhost:8811/website/fresh-short.html';const e=[];let fail=0;
+const {chromium,devices}=require('playwright');/* By width, not device (Dulan, 2026-12-09): one column under 900 px, the 2-column layout from 900 px, touch or mouse */
+const CFGS=[['iPhone 13',{one:1,c:devices['iPhone 13']}],['tablet 820 touch',{one:1,c:{viewport:{width:820,height:1180},hasTouch:true,isMobile:true}}],['laptop 1280 mouse',{c:{viewport:{width:1280,height:800}}}],['iPad 1180 touch',{c:{viewport:{width:1180,height:820},hasTouch:true,isMobile:true}}],['900 mouse',{c:{viewport:{width:900,height:700}}}]];
+(async()=>{const b=await chromium.launch();const U=process.env.MFSL_URL||'http://localhost:8811/website/fresh-short.html';const e=[];let fail=0;
 const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)fail=1};
-for(const dev of ['iPhone 13',null]){const ctx=await b.newContext(dev?devices[dev]:{viewport:{width:1280,height:800}});const p=await ctx.newPage();p.on('pageerror',x=>e.push(x.message));const ev=f=>p.evaluate(f);const w=dev||'desktop';
+for(const [name,cf] of CFGS){const dev=cf.one?name:null;const ctx=await b.newContext(cf.c);const p=await ctx.newPage();p.on('pageerror',x=>e.push(x.message));const ev=f=>p.evaluate(f);const w=name;
  await p.goto(U+'#home');await p.waitForTimeout(800);
  await ev(()=>{document.querySelector('#vibes').scrollIntoView();document.querySelector('#vibes [data-kf="wild"]').click()});await p.waitForTimeout(400);
  if(!dev){ // laptop (Dulan, 2026-12-09): her column has ended above the picks, so she does not explain the cards; one Kotiya only

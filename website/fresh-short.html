@@ -133,8 +133,9 @@ body.kguide header.top{transform:translateY(-130%);visibility:hidden}header.top{
 .kd-hs{margin:-6px 0 0;color:var(--mute);font-size:15px}
 .kd-ps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 16px 14px;margin:0 -16px;scrollbar-width:none}.kd-ps::-webkit-scrollbar{display:none}
 .kd-p{flex:0 0 82%;scroll-snap-align:center;position:relative;background:var(--card);border-radius:22px;display:flex;flex-direction:column;color:var(--ink);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);animation:ksfade .4s cubic-bezier(.2,.7,.1,1) both}
-.kd-p:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}.kd-p:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.kd-p:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .kd-p.best{box-shadow:inset 0 0 0 2px var(--forest)}
+@media (hover:hover){.kd-p:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}}
 .kd-ph{position:relative;height:170px;border-radius:22px 22px 0 0;overflow:hidden;background:var(--page)}.kd-ph img{width:100%;height:100%;object-fit:cover;display:block}
 .kd-pk{position:absolute;left:12px;top:12px;font-size:14px;font-weight:600;padding:3px 12px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--ink)}
 .kd-p.best .kd-pk{background:var(--lime)}
@@ -149,20 +150,23 @@ body.kguide header.top{transform:translateY(-130%);visibility:hidden}header.top{
 @media(min-width:860px){
  .kg{padding:14px 0;gap:18px}.kg-k{width:132px;height:132px}.kg-b{padding:16px 22px}.kg-q{font-size:22px}
  .kd-l{padding:22px 24px}
- .kd-feel{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.kd-t{left:12px;right:10px;bottom:10px}.kd-t b{font-size:16px}
+ .kd-t{left:12px;right:10px;bottom:10px}.kd-t b{font-size:16px}
  .kd-g{grid-template-columns:repeat(5,minmax(0,1fr))}.kd-gr{flex-direction:column;align-items:flex-start;padding:12px}.kd-gr .kd-gp{width:100%;height:84px}
  .kd-ps{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:18px;overflow:visible;padding:10px 0 0;margin:0}
  .kd-p{flex:none}.kd-p.best{grid-column:2;grid-row:1;margin-bottom:14px}.kd-p.s0{grid-column:1;grid-row:1}.kd-p.s1{grid-column:3;grid-row:1}
  .kd-p.best .kd-ph{height:240px}.kd-p.best b{font-size:26px}.kd-dots{display:none}}
-@media(min-width:600px) and (max-width:859px){.kd-feel{grid-template-columns:repeat(3,minmax(0,1fr))}.kd-p{flex-basis:48%}}
+@media(min-width:600px) and (max-width:859px){.kd-p{flex-basis:48%}}
+/* By width, not device (Dulan, 2026-12-09): 600-899 px = one column, feeling cards 3 across, square, name only, at most 220 px wide, row centred */
+@media (min-width:600px){.kd-feel{grid-template-columns:repeat(3,minmax(0,220px));justify-content:center;gap:10px}.kd-f{aspect-ratio:1}.kd-t small{display:none}}
+/* screens shorter than 600 px (a phone sideways): Kotiya's card does not stick */
+@media (max-height:599px){.kg{position:static}}
 /* Price on one line, the last line of the card; main button 52 px; samples labelled once under the cards (Dulan, 2026-12-09) */
 .kd-pr{flex-wrap:nowrap;white-space:nowrap}
 #app #vibes .kd-go .btn{min-height:52px;font-size:17px}
 .kd-fn{margin:10px 0 0;text-align:center;font-size:14px;color:var(--mute)}
 .kd-n2,.kd-rib,.kd-stage{display:none}
-/* Laptops and bigger (Dulan, 2026-12-09): "By screen size", direction B. Phones and tablets keep everything above.
-   Needs a mouse or trackpad (iPads in landscape stay on the phone layout). */
-@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+/* 2-column layout from 900 px wide, touch or mouse (Dulan, 2026-12-09, DESIGN.md "By width, not device"): direction B. Below 900 px everything above applies. */
+@media (min-width:900px){
  .kd-top{grid-template-columns:4fr 8fr;gap:clamp(40px,5.6vw,72px);align-items:start;margin-top:20px}
  /* the title and its line sit left, in line with Kotiya's column (Dulan, 2026-12-09) */
  #vibes .center{text-align:left}#vibes .center .lead{margin-left:0}
@@ -180,12 +184,11 @@ body.kguide header.top{transform:translateY(-130%);visibility:hidden}header.top{
  .kd-st i{display:none}
  .kd-n2{display:inline;font-style:normal;font-size:14px;font-weight:500;color:var(--mute);letter-spacing:0}
  .kd-st small{font-size:16px;letter-spacing:0}
- .kd-feel{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
- .kd-f{aspect-ratio:4/5}.kd-t{left:14px;right:12px;bottom:14px}
+ .kd-feel{grid-template-columns:repeat(3,minmax(0,220px));justify-content:start;gap:12px;margin-top:22px}
+ .kd-f{aspect-ratio:4/5}.kd-t small{display:block}.kd-t{left:14px;right:12px;bottom:14px}
  .kd-g{grid-template-columns:1fr;gap:10px;margin-top:22px}
  .kd-gr{flex-direction:row;align-items:center;gap:20px;min-height:84px;padding:10px 20px 10px 10px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
  .kd-gr .kd-gp{width:96px;height:64px;border-radius:14px;overflow:hidden;background:var(--tint)}
- .kd-gr:hover{box-shadow:inset 0 0 0 1.5px var(--sand)}
  .kd-gr[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink);background:color-mix(in srgb,var(--lime) 22%,var(--card))}
  .kd-gr b{font-size:19px}.kd-gr small{font-size:15.5px;margin-top:3px}
  .kd-rib{display:block;margin-top:22px;overflow-x:auto;scrollbar-width:none}.kd-rib::-webkit-scrollbar{display:none}
@@ -194,16 +197,17 @@ body.kguide header.top{transform:translateY(-130%);visibility:hidden}header.top{
  .kd-mo span::before{content:"";position:absolute;inset:0;border-radius:14px;background:var(--lime);opacity:0;transition:opacity .3s;z-index:-1}
  .kd-mo span.on{color:var(--ink)}.kd-mo span.on::before{opacity:1}
  .kd-who{gap:10px;margin-top:16px}
- #app #vibes .kd-c{min-height:48px;padding:4px 22px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--sand)}.kd-c:hover{background:var(--tint)}
+ #app #vibes .kd-c{min-height:48px;padding:4px 22px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--sand)}
  .kd-c[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
  .kd-h{margin-top:74px;padding-top:56px;border-top:1px solid var(--line);scroll-margin-top:calc(var(--khh,76px) + 16px)}
  .kd-h h3{font-size:32px;font-weight:500}.kd-hs{font-size:17px}
  .kd-ps{gap:22px;padding-top:24px}
  .kd-go{margin-top:30px}
 }
-@media (min-width:1024px) and (max-width:1179px) and (hover:hover) and (pointer:fine){.kd-say{font-size:36px}}
-@media (min-width:1180px) and (hover:hover) and (pointer:fine){.kd-top{grid-template-columns:5fr 7fr}.kd-say{font-size:40px}}
-@media (min-width:1024px) and (hover:hover) and (pointer:fine) and (max-height:700px){.kd-say{font-size:30px;min-height:3.4em}.kd-k2{width:130px;margin-top:18px}.kd-k2 .kanim{width:130px;height:130px}.kd-see{margin-top:24px}}
+@media (min-width:900px) and (max-width:1023px){.kd-say{font-size:30px}}
+@media (min-width:1180px){.kd-top{grid-template-columns:5fr 7fr}.kd-say{font-size:40px}}
+@media (min-width:900px) and (hover:hover){.kd-gr:hover{box-shadow:inset 0 0 0 1.5px var(--sand)}.kd-gr[aria-pressed=true]:hover{box-shadow:inset 0 0 0 2px var(--ink)}#app #vibes .kd-c:not([aria-pressed=true]):hover{background:var(--tint)}}
+@media (min-width:900px) and (max-height:700px){.kd-say{font-size:30px;min-height:3.4em}.kd-k2{width:130px;margin-top:18px}.kd-k2 .kanim{width:130px;height:130px}.kd-see{margin-top:24px}}
 @media(prefers-reduced-motion:reduce){.kg-q,.kd-say .ln,.kd-mo span::before,.kd-p,.r-hop>svg,.kanim .lk-wave{animation:none}.kd-f,header.top{transition:none}.kd-ps{scroll-behavior:auto}}
 /* Remove an included activity (Dulan, 2026-12-04) */
 .tdropw b{font-weight:500;white-space:nowrap}
@@ -2415,8 +2419,8 @@ function kSayPose(){const l=S.klast||null;
 /* The trip price for the group picked (Dulan, 2026-12-07): solo and slow and easy for 1, families 2 adults + 1 child (sample age 8), else 2 */
 const KGRP={solo:{people:1,style:"Solo"},slow:{people:1,style:"Solo"},families:{people:2,kids:[8],style:"Family"}};
 const KGRP_T={solo:"for 1",slow:"for 1",families:"for 2 adults + 1 child"};
-/* Laptops and bigger (Dulan, 2026-12-09, DESIGN.md "By screen size"): same rule as the CSS below */
-const LAPM=matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)");
+/* 2-column layout from 900 px wide, touch or mouse (Dulan, 2026-12-09, DESIGN.md "By width, not device"): same rule as the CSS above */
+const LAPM=matchMedia("(min-width:900px)");
 LAPM.addEventListener("change",()=>{const d=document.getElementById("kd");if(d){d.innerHTML=kindUI();kBar()}});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ksee]");if(b){const h=document.querySelector("#kd .kd-h");h&&h.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})}});
 function kindUI(){const w=WHO.find(x=>x.k===S.kw),f=S.kf[0],wh=KSEASON[S.kwhen]?S.kwhen:"",D=VIBES;
@@ -2451,7 +2455,7 @@ function kBar(){const g=document.getElementById("kguide"),d=document.getElementB
  if(d&&LAPM.matches){document.body.classList.remove("kguide");const r=d.getBoundingClientRect();document.body.classList.toggle("kzone",r.top<innerHeight&&r.bottom>0);d.style.setProperty("--khh",((document.querySelector("header.top")||{}).offsetHeight||0)+"px");return}
  if(!g||!d){document.body.classList.remove("kguide","kzone");return}
  const r=d.getBoundingClientRect(),gr=g.getBoundingClientRect(),H=(document.querySelector("header.top")||{}).offsetHeight||0;const vs=(document.getElementById("vibes")||d).getBoundingClientRect();/* phones and tablets (Dulan, 2026-12-09): the header hides for the whole section, from its top reaching the header to its end passing above it */document.body.classList.toggle("kguide",vs.top<=H&&vs.bottom>H);document.body.classList.toggle("kzone",r.top<innerHeight&&r.bottom>0);
- const ps=document.getElementById("kdps");let k=0;if(ps&&ps.scrollWidth>ps.clientWidth){const c=[...ps.children],x=ps.scrollLeft+ps.clientWidth/2;k=c.reduce((a,e,i)=>Math.abs(e.offsetLeft+e.offsetWidth/2-x)<Math.abs(c[a].offsetLeft+c[a].offsetWidth/2-x)?i:a,0);document.querySelectorAll("[data-kdot]").forEach((b,i)=>b.setAttribute("aria-current",i===k))}
+ const ps=document.getElementById("kdps");let k=0;if(ps&&ps.scrollWidth>ps.clientWidth){const c=[...ps.children],x=ps.scrollLeft+ps.clientWidth/2;k=ps.scrollLeft<4?0:c.reduce((a,e,i)=>Math.abs(e.offsetLeft+e.offsetWidth/2-x)<Math.abs(c[a].offsetLeft+c[a].offsetWidth/2-x)?i:a,0);/* at the start of a wide swipe row (tablet), card 1 */document.querySelectorAll("[data-kdot]").forEach((b,i)=>b.setAttribute("aria-current",i===k))}
  kExplain(g,ps,k)}
 addEventListener("scroll",kBar,{passive:true});document.addEventListener("scroll",e=>{if(e.target.id==="kdps"){S.kpoint=null;kBar()}},{passive:true,capture:true});
 ["mouseover","focusin"].forEach(ev=>document.addEventListener(ev,e=>{const c=e.target.closest&&e.target.closest("#kdps .kd-p");if(c&&S.kpoint!==+c.dataset.kpi){S.kpoint=+c.dataset.kpi;kBar()}}));

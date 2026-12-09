@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');const U=(process.env.MFSL_URL||'http://localhost:8811/website/fresh-short.html')+'';
 (async()=>{const b=await chromium.launch();let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
-for(const w of [390,768,1280]){console.log('=== '+w);const p=await b.newPage({viewport:{width:w,height:844}});const errs=[];p.on('pageerror',x=>errs.push(x.message));
+for(const w of [390,768,900,1280]){console.log('=== '+w);const p=await b.newPage({viewport:{width:w,height:844}});const errs=[];p.on('pageerror',x=>errs.push(x.message));
  const ev=f=>p.evaluate(f);const tap=async s=>{await p.evaluate(s=>document.querySelector(s).click(),s);await p.waitForTimeout(120)};
  await p.goto(U+'#home');await p.waitForTimeout(500);
  ok(await ev(()=>/Plan your kind of trip/.test(document.querySelector('#vibes').textContent)&&!document.querySelector('#vibes .kd-p')&&!document.querySelector('#vibes [data-kdgo]')),'home Kotiya\'s stage: no trips and no button before a pick (Dulan, 2026-12-07)');
