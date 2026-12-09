@@ -3,6 +3,8 @@
 Chosen by Dulan on 2026-11-22. Base look: Perk (perk.com). Added ideas from Ceylon Shen Tours, Look Lanka, BookLanka and The Pekoe Trail.
 Not chosen: Spice (index.html), Luxe (luxe.html), Collage (collage.html). Kept only as records.
 
+**This file is the design system, and the only one (Dulan, 2026-12-09).** There are no mockups any more: a design change is written here first, then built straight into `app/`. Older lines below that point to a mockup file (`fresh-short.html`, `plan-kind/…`) are history; those files are in git history only.
+
 ## Latest changes (2026-11-30 to 2026-12-01; these replace older lines below where they differ)
 - **Sizes (easy for 30–65; Dulan, 2026-12-01):** reading text 16 px, no text under 14 px (except the map's © credit), every button and link at least 44 px tall. Trip cards are compact on phones (photo 170 px, no "Starts with" line).
 - **Compare trips on phones (Dulan, 2026-12-04):** each row shows its label on its own line, then one column per trip, so 2 or 3 trips fit without sideways scrolling. The compare bar's lime button may wrap to two lines; it and "Clear" always stay inside the dark bar.

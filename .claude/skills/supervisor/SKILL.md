@@ -48,8 +48,8 @@ Rules for sending:
 
 ## 5. Join, verify, ship (supervisor)
 
-- Follow the project's change order (here: `decisions.md` → `website/DESIGN.md` → `website/fresh-short.html` → `app/`).
-- Run the project checks before saying "done" (here: `npm run check` in `app/`, `tests/run-all.sh` with a local server). Report real results, including failures.
+- Follow the project's change order (here: `decisions.md` → `website/DESIGN.md` → `app/`; no mockups, Dulan 2026-12-09).
+- Run the project checks before saying "done" (here: `npm run check` and `npm run build` in `app/`, and a look at the built pages). Report real results, including failures.
 - For code, send `code-reviewer` (Sonnet) when the change is large or touches money, booking or security. The agent that wrote the code never reviews it. Skip review only when the owner asks to save usage, and say so.
 - Commit in the project format, push to the working branch, and open a pull request only when the owner says yes.
 
