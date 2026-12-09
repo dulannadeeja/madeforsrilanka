@@ -112,9 +112,6 @@ h1{margin:0;font-weight:500;letter-spacing:-.03em;line-height:1.04;font-size:cla
 .pr{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;color:var(--mute);font-size:14px}
 .pr strong{color:var(--ink);font-weight:600;font-size:22px;letter-spacing:-.02em;white-space:nowrap}
 .nav{display:flex;justify-content:center;align-items:center;gap:8px}
-.nav>button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;display:grid;place-items:center;padding:0}
-.nav>button[aria-disabled=true]{opacity:.35;cursor:default}
-.nav svg{width:18px;height:18px}
 .dots{display:flex}
 .dots button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0}
 .dots i{display:block;width:10px;height:10px;border-radius:50%;background:var(--sand);transition:transform .2s}
@@ -269,9 +266,8 @@ h1{margin:0;font-weight:500;letter-spacing:-.03em;line-height:1.04;font-size:cla
     <p class="pk-s">3 trips that fit. Tap one to see it day by day.</p>
     <div class="tks" id="tks"></div>
     <div class="nav" id="nav">
-      <button type="button" id="prev" aria-label="Previous trip"><svg viewBox="0 0 24 24" fill="none" stroke="#14140F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="dots" id="dots"></div>
-      <button type="button" id="next" aria-label="Next trip"><svg viewBox="0 0 24 24" fill="none" stroke="#14140F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      
     </div>
     <div class="go"><a class="cta" href="#">Plan my trip with Kotiya <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
     <p class="fnote">Sample trips and sample prices for this mockup.</p>
@@ -317,7 +313,7 @@ var tks=$("#tks");
 KPICKS.forEach(function(p,i){
   var best=p.role==="Best fit",a=document.createElement("a");
   a.className="tk"+(best?" best":"");a.href="#";a.dataset.i=i;a.style.setProperty("--i",i);a.style.setProperty("--o",best?-1:i);
-  a.innerHTML='<span class="tph"><img src="../img/'+p.img+'.jpg" alt="" width="400" height="250" loading="lazy"><span class="tpk">'+p.role+'</span></span><span class="cut" aria-hidden="true"></span><span class="tpb"><b>'+p.name+'<small>'+p.n+' nights</small></b>'+p.why.map(function(t){return '<span class="why"><i aria-hidden="true">'+TICK+'</i><span>'+t+'</span></span>'}).join("")+'<span class="pr">from <strong>USD '+p.from.toLocaleString("en-US")+'</strong> <span class="for">for 2</span> <span>· sample price</span></span></span>';
+  a.innerHTML='<span class="tph"><img src="../img/'+p.img+'.jpg" alt="" width="400" height="250" loading="lazy"><span class="tpk">'+p.role+'</span></span><span class="cut" aria-hidden="true"></span><span class="tpb"><b>'+p.name+'<small>'+p.n+' nights</small></b>'+p.why.map(function(t){return '<span class="why"><i aria-hidden="true">'+TICK+'</i><span>'+t+'</span></span>'}).join("")+'<span class="pr">from <strong>USD '+p.from.toLocaleString("en-US")+'</strong> <span class="for">for 2</span></span></span>';
   a.addEventListener("click",function(e){e.preventDefault()});
   a.addEventListener("mouseenter",function(){S.hov=i;setExp()});
   a.addEventListener("focusin",function(){S.hov=i;setExp()});
@@ -396,16 +392,14 @@ function setExp(){
 }
 var io=new IntersectionObserver(function(es){S.mid=es[es.length-1].isIntersecting;setExp()},{rootMargin:"-50% 0px -50% 0px"});
 
-/* ---- phone swipe row: dots + prev/next ---- */
+/* ---- phone swipe row: dots (like the live site) ---- */
 function gut(){return parseFloat(getComputedStyle(tks).paddingLeft)||0}
 function nearest(){var tl=tks.getBoundingClientRect().left+gut(),o=ordered(),i=0,d=1e9;o.forEach(function(c,k){var dd=Math.abs(c.getBoundingClientRect().left-tl);if(dd<d){d=dd;i=k}});return i}
 function nav(){var i=nearest(),o=ordered();
   document.querySelectorAll("#dots button").forEach(function(e,k){e.classList.toggle("on",k===i)});
-  $("#prev").setAttribute("aria-disabled",i===0);$("#next").setAttribute("aria-disabled",i===o.length-1)}
+}
 function scrollTo_(el){tks.scrollTo({left:el.offsetLeft-gut(),behavior:reduce?"auto":"smooth"})}
-function go(dir){var o=ordered();scrollTo_(o[Math.max(0,Math.min(o.length-1,nearest()+dir))])}
 function relabelDots(){var o=ordered();document.querySelectorAll("#dots button").forEach(function(b,k){b.onclick=function(){scrollTo_(o[k])};b.setAttribute("aria-label","Show trip "+(k+1))})}
-$("#prev").onclick=function(){go(-1)};$("#next").onclick=function(){go(1)};
 tks.addEventListener("scroll",function(){requestAnimationFrame(function(){nav();if(S.mid&&!lap.matches&&!grid.matches)setExp()})},{passive:true});
 addEventListener("resize",function(){relabelDots();nav();setExp()});
 lap.addEventListener("change",function(){lastPose="";lastWhere="";S.exp=-1;draw(false)});
