@@ -10,7 +10,8 @@ import { Icon } from "@/components/ui/Icon";
 import { cx } from "@/components/ui/cx";
 import { FEELS, type Feel } from "@/lib/planner";
 import { matchTrips, SEASONS, type MatchResult, type MatchThing, type MatchTrip, type Season, type Why } from "@/lib/match";
-import { kotiyaSvg, type Pose } from "./kotiya-svg";
+import type { Pose } from "./kotiya-svg";
+import { KotiyaFigure, NO_CUE, TalkLine, type Cue, type Reaction } from "./KotiyaFigure";
 
 type Who = { key: string; title: string; sub: string; say: string };
 export type MatchData = { trips: MatchTrip[]; things: Record<string, MatchThing>; info: Record<string, { name: string; nights: number; totalFor2: number; totalFor1: number; totalForFamily: number; image: string | null }> };
@@ -43,6 +44,7 @@ const useLaptop = () => useSyncExternalStore(
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // The price shown is for the group picked (Dulan, 2026-12-07): Solo and Slow and easy for 1, Families 2 adults + 1 child (sample age 8), else 2.
+const GROUP_REACTION: Record<string, Reaction> = { couples: "couples", friends: "friends", families: "families", slow: "slow", solo: "solo" };
 const GROUP_PRICE: Record<string, "one" | "family"> = { solo: "one", slow: "one", families: "family" };
 
 /**
@@ -59,17 +61,25 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
   // Kotiya explains a trip card once the picks are on screen (Dulan, 2026-12-07): the card in the middle on phones; on computers the Best fit, then the card pointed at.
   const [seePicks, setSeePicks] = useState(false), [point, setPoint] = useState<number | null>(null);
   const lap = useLaptop();
+  // Lively Kotiya (Dulan, 2026-12-09): a cue per pick (where it was tapped, and a reaction); one hello when the section first shows; one sparkle on the picks tick.
+  const [cue, setCue] = useState<Cue>(NO_CUE), [spark, setSpark] = useState(false), cueN = useRef(0), sparked = useRef(false);
   const w = who.find((x) => x.key === k), season = when && when !== "none" ? when : null;
   const results = useMemo(() => (fs.length || k || season ? matchTrips({ feel: fs, who: k, when: season }, data.trips, data.things) : []), [fs, k, season, data]);
   const name = (f: Feel) => tp(`feel.${f}.name`);
 
   // After a pick is cleared, Kotiya answers the pick still standing.
   const standing = (f: Feel[], g: string | null, s: When | null) => (f.length ? "tile" : g ? "who" : s ? "when" : null);
-  const pick = (f: Feel[], g: string | null, s: When | null, mine: "tile" | "who" | "when", on: boolean) => {
+  const pick = (f: Feel[], g: string | null, s: When | null, mine: "tile" | "who" | "when", on: boolean, el?: HTMLElement) => {
     setFs(f); setK(g); setWhen(s); setLast(on ? mine : standing(f, g, s)); setHops((h) => h + 1); setDot(0); setPoint(null);
+    // The pick that makes the trips appear plays "Trips ready"; a group pick plays its own reaction; a new pick replaces the last reaction.
+    const had = !!(fs.length || k || season), will = !!(f.length || g || (s && s !== "none"));
+    const kind: Reaction | null = !had && will ? "ready" : on && mine === "who" && g && g in GROUP_REACTION ? GROUP_REACTION[g] : null;
+    const r = el?.getBoundingClientRect();
+    setCue({ id: ++cueN.current, kind, x: r ? r.left + r.width / 2 : null, y: r ? r.top + r.height / 2 : null });
+    if (kind === "ready" && !sparked.current) { sparked.current = true; setSpark(true); }
   };
   // 1 or 2 feelings: a third tap drops the oldest.
-  const toggle = (x: Feel) => { const on = !fs.includes(x); pick(on ? [...fs, x].slice(-2) : fs.filter((y) => y !== x), k, when, "tile", on); };
+  const toggle = (x: Feel, el: HTMLElement) => { const on = !fs.includes(x); pick(on ? [...fs, x].slice(-2) : fs.filter((y) => y !== x), k, when, "tile", on, el); };
 
   let say = t("say.none"), key = "none";
   if (last === "tile" && fs.length) {
@@ -115,6 +125,12 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
     check(); addEventListener("scroll", check, { passive: true }); addEventListener("resize", check);
     return () => { removeEventListener("scroll", check); removeEventListener("resize", check); delete document.body.dataset.kguide; delete document.body.dataset.kzone; };
   }, [lap]);
+  // Hello wave, once, the first time the section comes on screen.
+  useEffect(() => {
+    const el = box.current; if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); setCue((c) => (c.id === 0 ? { id: ++cueN.current, kind: "hello", x: null, y: null } : c)); } }, { threshold: 0.3 });
+    io.observe(el); return () => io.disconnect();
+  }, []);
   // The section grows or shrinks when the picks come or go: check again.
   useEffect(() => checkRef.current(), [results.length]);
   // Phones: the dot of the card in the middle of the row.
@@ -180,18 +196,18 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
       <aside aria-label={t("kotiya")} className="sticky top-[104px] hidden lap:col-start-1 lap:row-start-1 lap:block">
         <div className="flex min-h-11 items-center gap-3.5 text-[14px] text-mute">{lapLabel}
           <span aria-hidden className="flex gap-1.5">{[fs.length > 0, !!k, when !== null].map((d, i) => <i key={i} className={cx("size-2 rounded-full transition-colors duration-200", d ? "bg-ink" : "bg-sand")} />)}</span></div>
-        <div aria-live="polite" className="mt-4 min-h-[4.6em]"><p key={say} className="kt-fade text-[30px] font-medium leading-[1.12] tracking-[-0.02em] min-[1024px]:text-[36px] min-[1180px]:text-[40px]">{say}</p></div>
+        <div aria-live="polite" className="mt-4 min-h-[4.6em]"><TalkLine key={say} text={say} className="text-[30px] font-medium leading-[1.12] tracking-[-0.02em] min-[1024px]:text-[36px] min-[1180px]:text-[40px]" /></div>
         <div className="relative ml-1 mt-7 w-[180px]">
-          <span key={hops} role="img" aria-label={t("kotiya")} className={cx("kt block size-[180px]", hops > 0 && "kt-hop")} dangerouslySetInnerHTML={{ __html: kotiyaSvg(pose) }} />
+          <KotiyaFigure pose={pose} hops={hops} active={lap} cue={cue} say={say} label={t("kotiya")} className="size-[180px]" />
           <span aria-hidden className="absolute inset-x-[10%] -bottom-2.5 -z-10 h-7 rounded-full bg-tint shadow-[inset_0_0_0_1px_var(--color-line)]" />
         </div>
         {best && <a href="#picks" className="mt-9 inline-flex min-h-11 items-center text-[16px] font-medium underline decoration-lime decoration-[3px] underline-offset-[5px]">{t("seePicks")}</a>}
       </aside>
       <div ref={guide} className="lap:hidden sticky [@media(max-height:599px)]:static top-0 z-[15] flex items-center gap-3 py-2.5 bg-page shadow-[0_0_0_100vmax_var(--color-page)] [clip-path:inset(0_-100vmax)] min-[860px]:gap-[18px] min-[860px]:py-3.5">
-        <span key={hops} role="img" aria-label={t("kotiya")} className={cx("kt block size-24 shrink-0 min-[860px]:size-[132px]", hops > 0 && "kt-hop")} dangerouslySetInnerHTML={{ __html: kotiyaSvg(pose) }} />
+        <KotiyaFigure pose={pose} hops={hops} active={!lap} cue={cue} say={say} label={t("kotiya")} className="size-24 shrink-0 min-[860px]:size-[132px]" />
         <div className="relative flex-1 rounded-[18px] bg-card px-3.5 py-2.5 before:absolute before:-left-[7px] before:top-1/2 before:size-3.5 before:-translate-y-1/2 before:rotate-45 before:bg-card min-[860px]:px-[22px] min-[860px]:py-4">
           <small className="block text-[14px] text-mute">{label}</small>
-          <div aria-live="polite"><p key={say} className="kt-fade mt-0.5 text-[17px] font-medium leading-[1.3] tracking-[-0.01em] min-[860px]:text-[22px]">{say}</p></div>
+          <div aria-live="polite"><TalkLine key={say} text={say} className="mt-0.5 text-[17px] font-medium leading-[1.3] tracking-[-0.01em] min-[860px]:text-[22px]" /></div>
         </div>
       </div>
 
@@ -200,7 +216,7 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
           {q3(1, t("step1"), t("step1Hint"))}
           <div role="group" aria-label={t("step1")} className="grid grid-cols-2 gap-2 min-[600px]:grid-cols-[repeat(3,minmax(0,220px))] min-[600px]:justify-center min-[600px]:gap-2.5 lap:mt-[22px] lap:justify-start lap:gap-3">
             {FEELS.map(([key, image]) => { const on = fs.includes(key); return (
-              <button key={key} type="button" aria-pressed={on} onClick={() => toggle(key)}
+              <button key={key} type="button" aria-pressed={on} onClick={(e) => toggle(key, e.currentTarget)}
                 className={cx("relative aspect-[4/5] overflow-hidden rounded-[16px] min-[600px]:max-[900px]:aspect-square bg-[#26261F] text-left text-white transition-transform duration-200 active:scale-[.97] motion-reduce:transition-none", on && "shadow-[0_0_0_3px_var(--color-ink)]")}>
                 <Image src={`/img/${image}.jpg`} alt="" fill sizes="(min-width: 600px) 220px, 50vw" className="object-cover" />
                 <span className="absolute inset-0 bg-gradient-to-t from-[rgb(20_20_15/.82)] to-transparent to-60%" />
@@ -216,7 +232,7 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
           {q3(2, t("step2"), t("step2Hint"))}
           <div role="group" aria-label={t("step2")} className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-2 min-[860px]:grid-cols-5 lap:mt-[22px] lap:grid-cols-1 lap:gap-2.5">
             {who.map((x) => { const on = x.key === k; return (
-              <button key={x.key} type="button" aria-pressed={on} onClick={() => pick(fs, on ? null : x.key, when, "who", !on)}
+              <button key={x.key} type="button" aria-pressed={on} onClick={(e) => pick(fs, on ? null : x.key, when, "who", !on, e.currentTarget)}
                 className={cx("flex min-h-[72px] items-center gap-3 rounded-[18px] py-2 pl-2 pr-3.5 text-left min-[860px]:flex-col min-[860px]:items-start min-[860px]:p-3 lap:min-h-[84px] lap:flex-row lap:items-center lap:gap-5 lap:py-2.5 lap:pl-2.5 lap:pr-5", on ? "bg-[color-mix(in_srgb,var(--color-lime)_22%,#fff)] shadow-[inset_0_0_0_2px_var(--color-ink)]" : "bg-page lap:bg-card lap:shadow-[inset_0_0_0_1px_var(--color-line)] lap:hover:shadow-[inset_0_0_0_1.5px_var(--color-sand)]")}>
                 <span className="block h-14 w-[84px] shrink-0 min-[860px]:h-[84px] min-[860px]:w-full lap:h-16 lap:w-24 lap:rounded-[10px] lap:bg-tint">{pic(x.key)}</span>
                 <span><b className="block text-[17px] font-medium leading-tight lap:text-[19px]">{x.title}</b><small className="block text-[14px] text-mute lap:mt-[3px] lap:text-[15.5px]">{x.sub}</small></span>
@@ -231,7 +247,7 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
           </div>
           <div role="group" aria-label={t("step3")} className="flex flex-wrap gap-2 lap:mt-4 lap:gap-2.5">
             {([...Object.keys(SEASONS), "none"] as When[]).map((x) => { const on = x === when; return (
-              <button key={x} type="button" aria-pressed={on} onClick={() => pick(fs, k, on ? null : x, "when", !on)}
+              <button key={x} type="button" aria-pressed={on} onClick={(e) => pick(fs, k, on ? null : x, "when", !on, e.currentTarget)}
                 className={cx("inline-flex min-h-12 items-center rounded-full px-[18px] text-[16px] font-medium lap:px-[22px]", on ? "bg-ink text-white" : "bg-page lap:bg-card lap:shadow-[inset_0_0_0_1.5px_var(--color-sand)] lap:hover:bg-tint")}>{t(`when.${x}`)}</button>); })}
           </div>
         </div>
@@ -240,7 +256,8 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
 
       {best && <div id="picks" className="grid scroll-mt-28 gap-3.5 lap:mt-14 lap:border-t lap:border-line lap:pt-14">
         <div className="mt-3.5 flex items-center gap-2.5">
-          <span aria-hidden className="grid size-9 place-items-center rounded-[12px] bg-lime shadow-[inset_0_0_0_2px_var(--color-ink)]"><Icon name="tick" size={18} /></span>
+          <span aria-hidden className={cx("relative grid size-9 place-items-center rounded-[12px] bg-lime shadow-[inset_0_0_0_2px_var(--color-ink)]", spark && "kt-tick")}><Icon name="tick" size={18} />
+            {spark && [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y], i) => <i key={i} className="kt-tick-spk" style={{ "--dx": `${x * 22}px`, "--dy": `${y * 20}px`, animationDelay: `${300 + i * 60}ms` } as React.CSSProperties} />)}</span>
           <h3 className="text-[22px] font-semibold tracking-[-0.02em] lap:text-[32px] lap:font-medium">{t("picksTitle")}</h3>
         </div>
         <p className="-mt-1.5 text-[15px] text-mute lap:text-[17px]">{t("picksSub", { n: results.length })}</p>
