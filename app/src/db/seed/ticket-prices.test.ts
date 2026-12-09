@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import data from "./mockup-data.json";
 import TICKETS from "./ticket-prices.json";
 
-/** Sample ticket prices of included activities (Dulan, 2026-12-04): one list for the seed, the live-database migration and the mockup. */
+/** Sample ticket prices of included activities (Dulan, 2026-12-04): one list for the seed and the live-database migration (the mockup was removed, Dulan 2026-12-09). */
 const list = Object.entries(TICKETS).filter(([k]) => !k.startsWith("_")) as [string, number[]][];
 const locked = TICKETS._locked; // parks and rocks: the stop exists only for them, no Remove button (Dulan, 2026-12-04)
 
@@ -22,12 +22,5 @@ describe("ticket prices of included activities", () => {
     for (const [id, [a, c, g]] of list)
       expect(sql).toContain(`SET "ticket_adult_usd" = ${a}, "ticket_child_usd" = ${c}, "ticket_group_usd" = ${g} WHERE "id" = '${id}'`);
     expect(lockSql).toContain(`SET "ticket_locked" = true WHERE "id" IN (${locked.map((x) => `'${x}'`).join(", ")})`);
-  });
-  it("the mockup uses the same prices", () => {
-    const html = readFileSync(new URL("../../../../website/fresh-short.html", import.meta.url), "utf8");
-    const tkt = JSON.parse(html.match(/const TKT=(\{[^}]*\})/)![1].replace(/(\w+):/g, '"$1":')) as Record<string, number[]>;
-    for (const [id, v] of list) expect(tkt[id], id).toEqual(v);
-    for (const [id, v] of Object.entries(tkt)) if (v.some((n) => n)) expect(TICKETS, id).toHaveProperty(id);
-    expect(JSON.parse(html.match(/const TKTLOCK=(\[[^\]]*\])/)![1])).toEqual(locked);
   });
 });
