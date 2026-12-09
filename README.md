@@ -4,22 +4,19 @@ The website design for MadeForSriLanka: private Sri Lanka round trips with one d
 
 ## What is here
 
+We keep only the design system and the real website (Dulan, 2026-12-09). There are no mockups; old ones are in git history.
+
 | Path | What |
 | --- | --- |
-| [website/fresh-short.html](website/fresh-short.html) | **The current website mockup** (trips, trip pages, planner, booking) |
-| [website/DESIGN.md](website/DESIGN.md) | The design system: colours, type, navigation (locked), logo, mascot, voice, photos, maps |
+| [app/](app/) | **The real website** (Next.js). Its rules: [app/AGENTS.md](app/AGENTS.md) |
+| [website/DESIGN.md](website/DESIGN.md) | **The design system**: colours, type, navigation (locked), logo, mascot, voice, photos, maps, every section's rules |
 | [decisions.md](decisions.md) | Every decision, with dates |
-| [website/catalogue-plan.md](website/catalogue-plan.md), [website/kotiya-plan.md](website/kotiya-plan.md) | The trip catalogue plan and the Kotiya planner plan |
-| `website/*.html` (other) | Design system pages, hero and planner studies. `fresh.html` is the earlier mockup |
-| `website/img/`, `website/vid/`, `website/map/` | Sample photos, the hero videos, real map data (OpenStreetMap) |
+| [website/product-truth.md](website/product-truth.md) | **The current state in one page**: what we sell, trips, money rules, conflicts |
+| `website/*-plan.md`, [website/brief.md](website/brief.md) | The plan for each feature, with Dulan's answers |
 | `logo/` | Logo, favicons, the download zip and the build scripts |
-| `maps/` | Real map demo; `maps/source/` has the scripts that made the map data |
+| `maps/` | Map demo; `maps/source/` has the scripts that made the map data |
 | `research/` | Dated research: competitors, visitor tests, the expert audit, the owner interview of 22 Nov (`research/archive/`) |
 | `seo/` | Search-word reports, data and tools |
-| `tests/` | Browser checks for the website (`tests/run-all.sh`) |
-| [website/product-truth.md](website/product-truth.md) | **The current state in one page**: what we sell, trips, money rules, conflicts |
-| `website/*-plan.md` | The plan for each feature, with Dulan's answers |
-| `website/archive/` | Old design directions (Spice, Luxe, Collage, the first mockup) |
 | `.claude/agents/seo-specialist.md` | The SEO agent |
 
 ## The website
@@ -31,39 +28,17 @@ The website design for MadeForSriLanka: private Sri Lanka round trips with one d
 
 ## Live copies (claude.ai)
 
-The repository is the master. The claude.ai pages are copies, refreshed from these files.
-
 | Page | Link | File |
 | --- | --- | --- |
-| Website mockup (design guide for `app/`) | https://claude.ai/artifact/RzetN5orLGRTT1vDfiThbY | `website/fresh-short.html` |
 | Owner interview, 22 Nov (Doc, dated) | https://claude.ai/artifact/95o3PBpmZbbW23Cq7DeCRE | `research/archive/source-of-truth-2026-11-22.md` |
-| Colour palette | https://claude.ai/artifact/JYxf4JC6WNGLP97tu2R3HP | `website/palette.html` |
-| Plan your kind of trip: 5 design directions, E is Dulan's choice (2026-12-09) | https://claude.ai/artifact/YANxSQRHxGfKgksWyVrcGR | `website/plan-kind-directions.html` |
-| Typography | https://claude.ai/artifact/UtAZyhMFjYgcBtNvLwim9c | `website/typography.html` |
-| Spacing and components | https://claude.ai/artifact/JrpzQfcTwJAMBf3VhvZgYt | `website/components.html` |
-| Voice and tone | https://claude.ai/artifact/XgPjD8vtnFy2LkuWYBug1r | `website/voice.html` |
-| Photography | https://claude.ai/artifact/4vp88Z6cyLrxht2BS2YXzr | `website/photography.html` |
-| Icons | https://claude.ai/artifact/Ba7aYZPiaF1T3Qgrc8k6FT | `website/icons.html` |
-| Motion | https://claude.ai/artifact/HkdvJnaoh7QovToSq1W9c3 | `website/motion.html` |
-| Travel guides | https://claude.ai/artifact/Lu4EVJR15PdDf2mwtbGTmd | `website/guides.html` |
 | Maps | https://claude.ai/artifact/GEPwzf6kD41fF747iFUvkJ | `maps/design.html` |
 | Real route maps | https://claude.ai/artifact/YVpucgZWeL3jK53jzwtaAU | `maps/index.html` |
-| Hero directions / proposal | https://claude.ai/artifact/CcgGtjgWxdqKV78RmZR7vp · https://claude.ai/artifact/9p4vv8f8TjJ3VkFK1s4tnT | `website/hero-directions.html`, `website/hero-proposal.html` |
-| Kotiya planner directions | https://claude.ai/artifact/AZbqNMvXBHi7FMyazWnsD6 | `website/planner-directions.html` |
-| Real trips directions | https://claude.ai/artifact/3axNc7zTkDXZXdm11fiNiy | `website/real-trips.html` |
-| Phone menu options | https://claude.ai/artifact/3mE29wpx1TnbsqfXTXmdEK | `website/mobilemenu.html` |
 
-**Older studies, kept on claude.ai only as records:** Hero Ideas, Font Choice Mockups, Kotiya Mascot Studies, Kotiya Logo Studies, Route Maps Without Redrawing, Spice, Luxe, Collage. The chosen results are in `website/DESIGN.md`, `logo/` and `maps/`. Spice, Luxe and Collage are also in `website/archive/`.
+**Old mockup pages on claude.ai** (the website mockup, palette, typography, components, voice, photography, icons, motion, guides, hero, planner, real trips, phone menu and "Plan your kind of trip" directions) are records only. Their files were removed on 2026-12-09 and they are no longer updated. The design system is `website/DESIGN.md`; the real website is the source of how things look.
 
-## How to open the pages
+## How to see the website locally
 
-Pages with a map need a small local web server, because browsers block map files opened straight from disk:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open http://localhost:8000/website/fresh-short.html.
+Inside `app/`: `npm ci`, then `npm run dev` and open http://localhost:3000 (see `app/AGENTS.md`).
 
 ## SEO agent: connectors
 

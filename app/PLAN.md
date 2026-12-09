@@ -1,7 +1,7 @@
 # Real website: plan (2026-12-01)
 
 The design and every rule come from:
-- `website/fresh-short.html` (the mockup)
+- (the mockup `website/fresh-short.html` was the guide until 2026-12-09; it is now removed, in git history)
 - `website/DESIGN.md`
 - `website/product-truth.md`
 - `decisions.md`
@@ -67,7 +67,7 @@ Goal: admins change trips, days, things to do, tickets, hotels, guide pay and ve
 
 ## Rules for building
 
-- The mockup is the guide for looks and wording; `decisions.md` wins on rules.
+- `website/DESIGN.md` is the guide for looks and wording; `decisions.md` wins on rules. There is no mockup any more (Dulan, 2026-12-09).
 - Samples stay labelled until real data replaces them in the admin.
 - Never name car models. No claims without proof. No Maldives.
 - Each step is one branch and one pull request into `development`. Dulan merges.
