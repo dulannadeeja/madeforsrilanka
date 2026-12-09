@@ -59,8 +59,8 @@ export function kotiyaSvg(p: Pose, head = false, pop = false) {
   return `<svg viewBox="${head ? "24 16 152 152" : "0 0 200 200"}" aria-hidden="true" focusable="false">
 <path d="M58 196 C54 150 70 128 100 128 C130 128 146 150 142 196 Z" fill="${OCH}"/>
 <path d="M80 196 C80 164 88 148 100 148 C112 148 120 164 120 196 Z" fill="${CRE}"/>
-<path class="kt-tail" d="M140 186 C172 186 182 160 168 140 C160 128 150 136 158 146 C166 158 156 172 140 170" fill="${OCH}"/>
-${rosette(66, 170, 5) + rosette(134, 166, 5) + rosette(70, 148, 4) + rosette(162, 150, 3.5)}
+<g class="kt-tail"><path d="M140 186 C172 186 182 160 168 140 C160 128 150 136 158 146 C166 158 156 172 140 170" fill="${OCH}"/>${rosette(162, 150, 3.5)}</g>
+${rosette(66, 170, 5) + rosette(134, 166, 5) + rosette(70, 148, 4)}
 <ellipse cx="80" cy="192" rx="13" ry="8" fill="${OCH}" stroke="${INK}" stroke-width="3"/><ellipse cx="120" cy="192" rx="13" ry="8" fill="${OCH}" stroke="${INK}" stroke-width="3"/>
 <path d="M70 132 Q100 146 130 132 L120 156 Q100 150 80 156 Z" fill="${LIME}"/><path d="M100 146 l-10 22 l18 -6 z" fill="${LIME}"/>
 <g class="kt-head"><g transform="rotate(${p.tilt} 100 100)"><g class="kt-turn">
