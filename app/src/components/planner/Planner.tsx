@@ -108,7 +108,8 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   };
   const clear = () => { setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); };
   const edit = (s: Step) => { clear(); setEditing(s === "hol" ? "len" : s);
-    if (s === "len" && typeof a.len === "number" && !ROWS.len!.some(([v]) => v === a.len)) setLnum(a.len); };
+    if (s === "len" && typeof a.len === "number" && !ROWS.len!.some(([v]) => v === a.len)) setLnum(a.len);
+    requestAnimationFrame(() => { if (innerWidth < 1024) top.current?.scrollIntoView({ block: "start" }); }); };
   // Back: while looking at a question from "Your trip so far", go back to the trip, nothing changed; otherwise take the last answer back.
   const goBack = (s: Step) => { clear(); if (editing) { setEditing(null); return; }
     const k: Step = s === "hol" ? "len" : s, n = { ...a }; delete n[k]; delete n.tpick; if (k === "len") delete n.hol; save(n); };
@@ -243,14 +244,17 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     : a.who === "friends" ? (a.size ? tp("who.friendsN", { n: a.size }) : tp("who.friends")) : a.who === "slow" ? (a.ssize ? (a.ssize === 2 ? tp("who.slowTwo") : tp("who.slowN", { n: ad })) : tp("who.slow")) : tp("who.solo");
   const rows: [Step, string, string][] = [["who", tp("row.who"), whoText], ["mon", tp("row.mon"), a.mon === undefined ? "" : a.mon === "none" ? tp("opt.notSure") : months.long(a.mon)], ["len", tp("row.len"), n0 ? tp("opt.nights", { n: n0 }) : ""],
     ["feel", tp("row.feel"), a.feel ? (a.ayur ? tp("feelAyur", { feels: feelLabel(tp, a.feel) }) : feelLabel(tp, a.feel)) : ""], ["do", tp("row.do"), a.do === undefined ? "" : a.do.length ? tp("picked", { n: a.do.length }) : tp("nothingExtra")], ["level", tp("row.level"), a.level ? tl(a.level) : ""]];
+  // The answer rows: dark in the side panel on computers, light on the finished trip on phones (Dulan, 2026-12-10).
+  const rowList = (dark: boolean) => rows.map(([s, l, v]) => (
+    <button key={s} type="button" disabled={!v} onClick={() => edit(s)} aria-label={v ? tp("change", { what: l.toLowerCase(), value: v }) : undefined}
+      className={`flex min-h-[44px] items-center justify-between gap-3 border-b text-left text-[14.5px] ${dark ? "border-white/15" : "border-line last:border-b-0"}`}>
+      <span className={dark ? "text-white/70" : "text-mute"}>{l}</span><span className="flex items-center gap-1.5"><b className="font-semibold">{v || "–"}</b>{!dark && <Icon name="chev" size={16} />}</span></button>));
   const priceLine = <><span className="text-[14px] text-white/70">{priced ? (a.level ? tp("total") : tp("withBoutique")) : tp("priceLater")}</span><b className="text-[22px] font-medium tabular-nums text-lime">{priced ? formatMoney(priced.total) : "–"}</b></>;
   // mockup: a dark panel beside the questions on computers; on phones only a dark price bar at the bottom
   const summary = (<>
     <aside aria-label={tp("soFar")} className={`hidden rounded-[24px] bg-[#14140F] p-5 text-white lg:sticky lg:top-24 ${nx ? "lg:block" : "lg:block"}`}>
       <h2 className="text-[17px] font-semibold">{tp("soFar")}</h2>
-      <div className="mt-2 grid">{rows.map(([s, l, v]) => (
-        <button key={s} type="button" disabled={!v} onClick={() => edit(s)} aria-label={v ? tp("change", { what: l.toLowerCase(), value: v }) : undefined}
-          className="flex min-h-[44px] items-center justify-between gap-3 border-b border-white/15 text-left text-[14.5px]"><span className="text-white/70">{l}</span><b className="font-semibold">{v || "–"}</b></button>))}</div>
+      <div className="mt-2 grid">{rowList(true)}</div>
       <p className="mt-3 flex items-baseline justify-between gap-3">{priceLine}</p>
     </aside>
     {nx && <div className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 rounded-t-[22px] bg-[#14140F] px-4 pb-[calc(14px+env(safe-area-inset-bottom,0px))] pt-3.5 text-white lg:hidden">{priceLine}</div>}
@@ -288,6 +292,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
           {pace && <p className="text-mute">{tp("moves", { n: pace.stops - 1, m: pace.nights })}{tooFast(pace) ? " " + tp("fewerMoves") : ""}</p>}
           {hard.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("oneHard", { list: hard.join(", ") })}</p>}
           <p className="text-mute">{tp("line", { feels: feelLabel(tp, a.feel ?? []), level: a.level ? tl(a.level) : "", people: tp("opt.people", { n: heads }) })}{ch ? tp("kidsIn", { n: ch }) : ""}{typeof a.mon === "number" ? tp("arriving", { month: months.long(a.mon) }) : ""}{a.hm === 1 ? tp("hmCake") : ""}</p>
+          <div aria-label={tp("soFar")} role="group" className="grid rounded-[16px] bg-tint px-4 py-2 lg:hidden"><h2 className="pt-1.5 text-[17px] font-semibold">{tp("soFar")}</h2>{rowList(false)}</div>
           <p className="text-[34px] font-medium tabular-nums">{formatMoney(priced.total)} <small className="text-base font-normal text-mute">{tp("totalEach", { price: formatMoney(priced.perPerson) })}</small></p>
           {a.who === "solo" && <p className="text-mute">{tp("soloLine", { night: formatMoney(Math.round(priced.total / nn)), duo: formatMoney(planPrice({ ...a, who: "couple", hm: 0, level: a.level ?? "Boutique" }, t, data.settings, data.prices, data.vehicles).perPerson) })}</p>}
           {(() => { // "Good to know" (Dulan, 2026-12-06): facts we have; the needs the guest ticked are in bold
