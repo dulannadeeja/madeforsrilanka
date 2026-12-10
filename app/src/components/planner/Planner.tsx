@@ -79,6 +79,8 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   // Presets from links: group, feelings and month (home "Plan your kind of trip"), a trip's nights (trip page), saved things to do.
   // the dark price bar on phones: lift the "Talk to us" button above it
   const planning = !!nextStep(saved);
+  // No floating "Talk to us" pill on the planner on phones: it covered answers and the price (Dulan, 2026-12-10).
+  useEffect(() => { document.body.dataset.notalk = ""; return () => { delete document.body.dataset.notalk; }; }, []);
   useEffect(() => { if (!planning) return; document.body.dataset.bar = ""; return () => { delete document.body.dataset.bar; }; }, [planning]);
   useEffect(() => {
     if (done.current) return; done.current = true;

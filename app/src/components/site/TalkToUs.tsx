@@ -56,7 +56,7 @@ export function TalkButton() {
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} aria-label={t("pill")}
-        className="fixed bottom-[calc(18px+env(safe-area-inset-bottom,0px))] in-data-[bar]:bottom-[calc(96px+env(safe-area-inset-bottom,0px))] lg:in-data-[bar]:bottom-[calc(18px+env(safe-area-inset-bottom,0px))] in-data-[barall]:bottom-[calc(96px+env(safe-area-inset-bottom,0px))] lg:in-data-[barall]:bottom-[calc(96px+env(safe-area-inset-bottom,0px))] right-4 z-30 print:hidden flex min-h-14 items-center gap-2.5 rounded-full bg-ink py-1.5 pl-1.5 pr-5 font-semibold text-white shadow-[0_14px_30px_rgba(20,20,15,.25)]">
+        className="fixed bottom-[calc(18px+env(safe-area-inset-bottom,0px))] in-data-[bar]:bottom-[calc(96px+env(safe-area-inset-bottom,0px))] lg:in-data-[bar]:bottom-[calc(18px+env(safe-area-inset-bottom,0px))] in-data-[barall]:bottom-[calc(96px+env(safe-area-inset-bottom,0px))] lg:in-data-[barall]:bottom-[calc(96px+env(safe-area-inset-bottom,0px))] right-4 z-30 print:hidden max-lg:in-data-[notalk]:hidden flex min-h-14 items-center gap-2.5 rounded-full bg-ink py-1.5 pl-1.5 pr-5 font-semibold text-white shadow-[0_14px_30px_rgba(20,20,15,.25)]">
         {/* One Kotiya on screen (Dulan, 2026-12-07): while home "Plan your kind of trip" is on screen (body[data-kzone]), a chat icon replaces the head. */}
         <span className="grid size-[46px] place-items-center rounded-full bg-lime text-ink">
           <Image src="/img/kotiya-head.svg" alt="" width={36} height={36} className="in-data-[kzone]:hidden" />
