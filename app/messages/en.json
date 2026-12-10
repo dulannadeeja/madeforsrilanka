@@ -1463,6 +1463,8 @@
     "step1": "Step 1",
     "stepOf": "Step {num} of {of}",
     "changing": "Changing",
+    "lastQ": "Last question",
+    "nLeft": "{n} left",
     "done": "Done",
     "kotiyaAlt": "Kotiya, our leopard guide",
     "ends": "Ends with your trip and every price. No sign-up.",
