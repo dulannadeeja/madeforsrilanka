@@ -72,6 +72,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   // eslint-disable-next-line react-hooks/exhaustive-deps -- rawText stands for the saved answers
   useEffect(() => { if (JSON.stringify(saved) !== JSON.stringify(raw)) save(saved); }, [rawText, today]);
   const [sel, setSel] = useState<Feel[] | null>(null), [dsel, setDsel] = useState<string[] | null>(null), [psel, setPsel] = useState<Pace[] | null>(null), [ssel, setSsel] = useState<(Special | Need)[] | null>(null), [lnum, setLnum] = useState<number | null>(null), [gn, setGn] = useState<number[] | null>(null), [talk, setTalk] = useState(false);
+  const [editing, setEditing] = useState<{ step: Step; old: Answers } | null>(null);
   const top = useRef<HTMLDivElement>(null), done = useRef(false);
   // Presets from links: group, feelings and month (home "Plan your kind of trip"), a trip's nights (trip page), saved things to do.
   // the dark price bar on phones: lift the "Talk to us" button above it
@@ -93,9 +94,29 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   // Home "Plan your kind of trip" feelings, 1 or 2 (older keys in old links are moved to the new tiles).
   const feelPre = [...new Set((preset.feel ?? "").split(",").map(toFeel).filter((f): f is Feel => !!f))].slice(0, 2);
   const curSel = sel ?? a.feel ?? feelPre, curPace = psel ?? a.pace ?? [], curSp = ssel ?? a.sp ?? [];
-  const set = (p: Partial<Answers>) => { save({ ...a, tpick: undefined, ...p }); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
-  const edit = (s: Step) => { const st = steps(a), i = st.indexOf(s === "hol" ? "len" : s); if (i < 0) return; const n = { ...a }; st.slice(i).forEach((x) => delete n[x]); delete n.tpick; if (s === "len" || s === "hol") delete n.hol; save(n); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); };
-  const reset = () => { save({}); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); };
+  const set = (p: Partial<Answers>) => { save(keepExtras({ ...a, tpick: undefined, ...p }, p)); setEditing(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
+  // Change one answer from "Your trip so far" (Dulan, 2026-12-10): only that question is asked, with the old answer marked,
+  // then straight back to the trip. Answers that depend on it go too: a group's follow-up questions, the holiday length.
+  const drop = (s: Step) => { const k: Step = s === "hol" ? "len" : s, n = { ...a }; delete n[k]; delete n.tpick;
+    if (k === "len") delete n.hol;
+    if (k === "who") (["hm", "kids", "ages", "size", "ssize"] as const).forEach((x) => delete n[x]);
+    return [k, n] as const; };
+  const clear = () => { setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); };
+  const edit = (s: Step) => { const [k, n] = drop(s); clear(); save(n); setEditing({ step: k, old: a });
+    if (k === "feel") setSel(a.feel ?? null); else if (k === "pace") setPsel(a.pace ?? null); else if (k === "sp") setSsel(a.sp ?? null); else if (k === "do") setDsel(a.do ?? null);
+    else if (k === "len" && typeof a.len === "number" && !ROWS.len!.some(([v]) => v === a.len)) setLnum(a.len); };
+  // Back: while changing one answer, keep the old one; otherwise take the last answer back.
+  const goBack = (s: Step) => { if (editing) { save(editing.old); setEditing(null); clear(); return; } const [, n] = drop(s); clear(); save(n); };
+  // Is this the answer the guest had before changing it? (marked with a ring)
+  const was = (s: Step, v: unknown) => editing?.step === s && editing.old[s] === v;
+  // A changed answer can change the trip: extras the new trip does not offer are asked again.
+  const keepExtras = (n: Answers, p: Partial<Answers>) => {
+    if (!n.do?.length || "do" in p) return n;
+    const ids = new Set(thingsFor(n, chooseTrip(n, data.trips, data.match, data.things), data.things).list.map((x) => x.id));
+    if (n.do.every((id) => ids.has(id))) return n;
+    const m = { ...n }; delete m.do; return m;
+  };
+  const reset = () => { save({}); clear(); setEditing(null); };
   const t = chooseTrip(a, data.trips, data.match, data.things), also = alsoTrips(a, data.trips, data.match, data.things), T = data.trips[t.slug], nd = nightsDelta(a, t), n0 = nights(a);
   const priced = n0 ? planPrice({ ...a, level: a.level ?? "Boutique" }, t, data.settings, data.prices, data.vehicles) : null;
   const [ad, ch] = people(a), heads = ad + ch;
@@ -110,7 +131,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const curDo = dsel ?? a.do ?? [...new Set([...chipAdds(a, t, data.things), ...wantPre])]; // a ticked "Anything special?" thing starts ticked
 
   const rowBtn = (s: Step, v: string | number, label: string, small?: string) => (
-    <button key={String(v)} type="button" onClick={() => set({ [s]: v } as Partial<Answers>)} className="flex min-h-14 w-full items-center justify-between gap-3 rounded-[16px] bg-card px-4 py-3 text-left shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint">
+    <button key={String(v)} type="button" aria-current={was(s, v) || undefined} onClick={() => set({ [s]: v } as Partial<Answers>)} className={`flex min-h-14 w-full items-center justify-between gap-3 rounded-[16px] bg-card px-4 py-3 text-left hover:bg-tint ${was(s, v) ? "shadow-[inset_0_0_0_2px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_var(--color-line)]"}`}>
       <span className="grid"><b className="font-semibold">{label}</b>{small && <small className="text-small text-mute">{small}</small>}</span><Icon name="chev" />
     </button>);
 
@@ -119,15 +140,15 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   else if (nx === "who") body = (
     // mockup: five picture tiles with Kotiya's group pictures (like Who's coming? on the home page)
     <div className="grid grid-cols-5 gap-1.5 sm:gap-2.5">{homeData.who.map((w) => (
-      <button key={w.key} type="button" onClick={() => set({ who: WHO_KEY[w.key] })} className="grid min-w-0 content-start justify-items-center gap-1 rounded-[14px] bg-card p-1 pb-2 text-center shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint sm:rounded-[22px] sm:p-3.5">
+      <button key={w.key} type="button" aria-current={was("who", WHO_KEY[w.key]) || undefined} onClick={() => set({ who: WHO_KEY[w.key] })} className={`grid min-w-0 content-start justify-items-center gap-1 rounded-[14px] bg-card p-1 pb-2 text-center hover:bg-tint sm:rounded-[22px] sm:p-3.5 ${was("who", WHO_KEY[w.key]) ? "shadow-[inset_0_0_0_2px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_var(--color-line)]"}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <span className="block w-full max-w-[120px] rounded-[10px] bg-lime sm:rounded-[14px]"><img src={`/img/kotiya-${w.key}.svg`} alt="" className="block h-auto w-full" /></span>
         <b className="text-[14px] font-normal leading-tight sm:text-[18px]">{w.title}</b><small className="hidden text-[14px] text-mute sm:block">{w.sub}</small>
       </button>))}</div>);
   else if (nx === "mon") body = (
     <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-      {MONTH_IDS.map((m, i) => <button key={m} type="button" onClick={() => set({ mon: i })} className="min-h-12 rounded-[14px] bg-card font-semibold shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint">{months.short(i)}</button>)}
-      <button type="button" onClick={() => set({ mon: "none" })} className="col-span-3 min-h-12 rounded-[14px] bg-card font-semibold shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint sm:col-span-4">{tp("opt.notSure")}</button>
+      {MONTH_IDS.map((m, i) => <button key={m} type="button" aria-current={was("mon", i) || undefined} onClick={() => set({ mon: i })} className={`min-h-12 rounded-[14px] bg-card font-semibold hover:bg-tint ${was("mon", i) ? "shadow-[inset_0_0_0_2px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_var(--color-line)]"}`}>{months.short(i)}</button>)}
+      <button type="button" aria-current={was("mon", "none") || undefined} onClick={() => set({ mon: "none" })} className={`col-span-3 min-h-12 rounded-[14px] bg-card font-semibold hover:bg-tint sm:col-span-4 ${was("mon", "none") ? "shadow-[inset_0_0_0_2px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_var(--color-line)]"}`}>{tp("opt.notSure")}</button>
     </div>);
   else if (nx === "pace") body = ( // "How do you like to travel?": tick any, or none (Dulan, 2026-12-06)
     <div className="grid gap-3">
@@ -301,7 +322,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     <div ref={top} className="mx-auto grid max-w-[1180px] scroll-mt-24 grid-cols-[minmax(0,1fr)] gap-5 px-4 pb-24 pt-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
       <div className="grid gap-4">
         <div className="flex items-center gap-3">
-          {back ? <button type="button" onClick={() => edit(back)} className="inline-flex min-h-[44px] items-center gap-1 font-medium"><Icon name="back" size={18} /> {tp("back")}</button>
+          {back ? <button type="button" onClick={() => goBack(back)} className="inline-flex min-h-[44px] items-center gap-1 font-medium"><Icon name="back" size={18} /> {tp("back")}</button>
             : <Link href="/" className="inline-flex min-h-[44px] items-center gap-1 font-medium"><Icon name="back" size={18} /> {tp("home")}</Link>}
           <div className="h-2 flex-1 overflow-hidden rounded-full bg-tint" aria-hidden><i className="block h-full bg-ink transition-[width]" style={{ width: `${nx ? ((num - 1) / of) * 100 : 100}%` }} /></div>
           <span className="text-small font-semibold tabular-nums">{nx ? (a.who === undefined ? tp("step1") : tp("stepOf", { num, of })) : tp("done")}</span>
