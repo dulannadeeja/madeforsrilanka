@@ -72,7 +72,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   // eslint-disable-next-line react-hooks/exhaustive-deps -- rawText stands for the saved answers
   useEffect(() => { if (JSON.stringify(saved) !== JSON.stringify(raw)) save(saved); }, [rawText, today]);
   const [sel, setSel] = useState<Feel[] | null>(null), [dsel, setDsel] = useState<string[] | null>(null), [psel, setPsel] = useState<Pace[] | null>(null), [ssel, setSsel] = useState<(Special | Need)[] | null>(null), [lnum, setLnum] = useState<number | null>(null), [gn, setGn] = useState<number[] | null>(null), [talk, setTalk] = useState(false);
-  const [editing, setEditing] = useState<{ step: Step; old: Answers } | null>(null);
+  const [editing, setEditing] = useState<Step | null>(null);
   const top = useRef<HTMLDivElement>(null), done = useRef(false);
   // Presets from links: group, feelings and month (home "Plan your kind of trip"), a trip's nights (trip page), saved things to do.
   // the dark price bar on phones: lift the "Talk to us" button above it
@@ -90,25 +90,28 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     if (changed) save(a);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const a = saved, nx = nextStep(a);
+  // Tapping a row in "Your trip so far" only opens that question; the answer changes only when the guest picks (Dulan, 2026-12-10).
+  const a = saved, nx = editing ?? nextStep(a);
   // Home "Plan your kind of trip" feelings, 1 or 2 (older keys in old links are moved to the new tiles).
   const feelPre = [...new Set((preset.feel ?? "").split(",").map(toFeel).filter((f): f is Feel => !!f))].slice(0, 2);
   const curSel = sel ?? a.feel ?? feelPre, curPace = psel ?? a.pace ?? [], curSp = ssel ?? a.sp ?? [];
-  const set = (p: Partial<Answers>) => { save(keepExtras({ ...a, tpick: undefined, ...p }, p)); setEditing(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
-  // Change one answer from "Your trip so far" (Dulan, 2026-12-10): only that question is asked, with the old answer marked,
-  // then straight back to the trip. Answers that depend on it go too: a group's follow-up questions, the holiday length.
-  const drop = (s: Step) => { const k: Step = s === "hol" ? "len" : s, n = { ...a }; delete n[k]; delete n.tpick;
-    if (k === "len") delete n.hol;
-    if (k === "who") (["hm", "kids", "ages", "size", "ssize"] as const).forEach((x) => delete n[x]);
-    return [k, n] as const; };
+  const set = (p: Partial<Answers>) => { save(keepExtras(withDeps({ ...a, tpick: undefined, ...p }, p), p)); setEditing(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
+  // Change one answer from "Your trip so far" (Dulan, 2026-12-10): tapping a row only opens that question, with the
+  // current answer marked; nothing is removed. A new pick changes that answer; answers that depend on it are asked next:
+  // a new group's follow-up questions, the holiday length for "Help me choose".
+  const withDeps = (n: Answers, p: Partial<Answers>) => {
+    if ("who" in p && p.who !== a.who) (["hm", "kids", "ages", "size", "ssize"] as const).forEach((x) => delete n[x]);
+    if ("len" in p && p.len !== "help") delete n.hol;
+    return n;
+  };
   const clear = () => { setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); };
-  const edit = (s: Step) => { const [k, n] = drop(s); clear(); save(n); setEditing({ step: k, old: a });
-    if (k === "feel") setSel(a.feel ?? null); else if (k === "pace") setPsel(a.pace ?? null); else if (k === "sp") setSsel(a.sp ?? null); else if (k === "do") setDsel(a.do ?? null);
-    else if (k === "len" && typeof a.len === "number" && !ROWS.len!.some(([v]) => v === a.len)) setLnum(a.len); };
-  // Back: while changing one answer, keep the old one; otherwise take the last answer back.
-  const goBack = (s: Step) => { if (editing) { save(editing.old); setEditing(null); clear(); return; } const [, n] = drop(s); clear(); save(n); };
+  const edit = (s: Step) => { clear(); setEditing(s === "hol" ? "len" : s);
+    if (s === "len" && typeof a.len === "number" && !ROWS.len!.some(([v]) => v === a.len)) setLnum(a.len); };
+  // Back: while looking at a question from "Your trip so far", go back to the trip, nothing changed; otherwise take the last answer back.
+  const goBack = (s: Step) => { clear(); if (editing) { setEditing(null); return; }
+    const k: Step = s === "hol" ? "len" : s, n = { ...a }; delete n[k]; delete n.tpick; if (k === "len") delete n.hol; save(n); };
   // Is this the answer the guest had before changing it? (marked with a ring)
-  const was = (s: Step, v: unknown) => editing?.step === s && editing.old[s] === v;
+  const was = (s: Step, v: unknown) => editing === s && a[s] === v;
   // A changed answer can change the trip: extras the new trip does not offer are asked again.
   const keepExtras = (n: Answers, p: Partial<Answers>) => {
     if (!n.do?.length || "do" in p) return n;
@@ -122,7 +125,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const [ad, ch] = people(a), heads = ad + ch;
   const xp = (id: string) => (data.prices[id] ? experiencePrice(data.prices[id], Math.min(8, heads)) : 0);
   const back = steps(a).filter((s) => a[s] !== undefined).pop();
-  const [num, of] = stepNumber(a);
+  const [num, of] = editing ? [steps(a).indexOf(editing) + 1, steps(a).length] : stepNumber(a);
   // Solo prices, said early (Dulan, 2026-12-06): the car, driver-guide and room cost the same for 1 or 2.
   const classic = data.trips["the-classic"], soloNight = classic ? Math.round(planPrice({ who: "solo", len: classic.nights, level: "Simple", do: [] }, classic, data.settings, data.prices, data.vehicles).total / classic.nights) : 0;
   const [q, pre] = nx ? say(tp, nx, a, months.long, soloNight ? tp("say.soloCost", { price: formatMoney(soloNight) }) : "") : [tp("q.done"), tp("say.done")];
