@@ -4,7 +4,7 @@ import { useMoney } from "@/lib/pricing/useMoney";
 import Image from "next/image";
 import Link from "next/link";
 import { driveTime } from "@/lib/trips/days";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { MONTH_IDS, useMonths } from "@/i18n/months";
 import { experiencePrice, get } from "@/lib/pricing";
@@ -27,6 +27,7 @@ export const airLine = (tp: (k: "good.airArrive" | "good.airDepart" | "good.airO
   const x = [air?.arrive ? tp("good.airArrive", { time: time(air.arrive) }) : "", air?.depart ? tp("good.airDepart", { time: time(air.depart) }) : ""].filter(Boolean);
   return x.length ? tp(x.length > 1 ? "good.airTwo" : "good.airOne", { list: x.length > 1 ? tp("good.both", { a: x[0], b: x[1] }) : x[0] }) : "";
 };
+const noSub = () => () => {};
 const isGroup = (s: Step): s is GroupStep => s in GROUP;
 const KIDS = [[2, 1], [2, 2], [2, 3], [1, 1], [1, 2], [4, 1], [4, 2], [6, 1], [6, 2]] as const;
 /** The answer buttons of the simple steps (value, label). */
@@ -64,6 +65,8 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const ROWS = rowsOf(tp);
   const formatMoney = useMoney(); // prices in the visitor's currency
   const { answers: raw, save, raw: rawText } = useKotiya();
+  // Until this browser's saved answers are read, show no question, so "Who's coming?" does not flash on a reload (Dulan, 2026-12-10).
+  const ready = useSyncExternalStore(noSub, () => true, () => false);
   // An answer that no longer exists today is dropped, so Kotiya asks that question again (Dulan, 2026-12-09).
   const today = useMemo(() => todayOf(data.trips), [data.trips]);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- rawText stands for the saved answers
@@ -355,7 +358,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     </div>);
 
   return (
-    <div ref={top} className="mx-auto grid max-w-[1180px] scroll-mt-24 grid-cols-[minmax(0,1fr)] gap-5 px-4 pb-24 pt-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+    <div ref={top} className={`${ready ? "" : "invisible"} mx-auto grid max-w-[1180px] scroll-mt-24 grid-cols-[minmax(0,1fr)] gap-5 px-4 pb-24 pt-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start`}>
       <div className="grid gap-4">
         <div className="flex items-center gap-3">
           {back ? <button type="button" onClick={() => goBack(back)} className="inline-flex min-h-[44px] items-center gap-1 font-medium"><Icon name="back" size={18} /> {tp("back")}</button>
