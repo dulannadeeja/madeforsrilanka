@@ -2,7 +2,7 @@
  * Kotiya, the trip planner (website/kotiya-plan.md; the mockup's kSteps, kTrip, kND, kDoAll, kPrice; Dulan 2026-11-28 to 2026-12-01).
  * A few taps → one ready trip, set to the guest's nights, with things to add and the exact price.
  */
-import { paceOf, rankTrips, tooFast, type MatchThing, type MatchTrip } from "@/lib/match";
+import { groupCalm, HONEYMOON_ONLY, paceOf, rankTrips, tooFast, tripAllowed, type MatchThing, type MatchTrip } from "@/lib/match";
 export { paceOf, tooFast };
 import { priceTrip, type HotelLevel, type PriceSettings, type ExperiencePrice, type TicketPrice, type VehicleCost } from "@/lib/pricing";
 
@@ -35,6 +35,9 @@ export const SPECIAL_TRIPS: Record<Exclude<Special, "been">, [string | null, str
 /** Trips the planner picks by name (checked against the data in planner-names.test.ts). Ayurveda by nights: 21+, 10–20, 8–9. */
 export const AYUR_TRIPS = { long: "winter-sun", mid: "ayurveda-retreat", short: "culture-calm" } as const;
 export const HONEYMOON_TRIPS = { summer: "summer-honeymoon", short: "beach-romance", main: "honeymoon" } as const;
+export { HONEYMOON_ONLY };
+/** The match's trip rule (tripAllowed in match.ts, the same on home, Dulan 2026-12-10) for these answers. */
+const allowed = (a: Answers, t: PlannerTrip | undefined) => !!t && tripAllowed(t, { hm: a.hm === 1, ayur: !!a.ayur });
 /** The trips a stretched or shortened plan starts from, in summer (May–Sep) and the rest of the year. */
 export const CORE_TRIPS = { summer: ["green-season-east", "summer-island", "summer-family"], main: ["the-classic", "deep-dive", "full-island", "grand-island", "winter-sun"] } as const;
 /** "Been here before": trips built on the classic loop lose 40%. */
@@ -143,12 +146,13 @@ export function childAges(a: Answers) {
 export type MatchData = { trips: MatchTrip[]; things: Record<string, MatchThing> };
 const MATCH_WHO: Record<Who, string> = { couple: "couples", family: "families", friends: "friends", slow: "slow", solo: "solo" };
 
-/** Pace (Dulan, 2026-12-06): for families with a child under 12 and slow travellers, -15% when more than half the stops are one night. */
-export const wantsSlowPace = (a: Answers) => a.who === "slow" || (a.who === "family" && !!a.ages && a.ages !== "teen");
+/** Pace by group, the same as home (groupCalm in match.ts, Dulan 2026-12-10): a child under 12 unless the ages say teens. */
+/** The old walking answer (mob) counts as answered. */
+const calmOf = (a: Answers) => groupCalm(a.who ? MATCH_WHO[a.who] : null, { young: a.ages ? a.ages !== "teen" : undefined, pace: a.pace ?? (a.mob !== undefined ? [] : undefined) });
 /** Fewer hotel changes: ticked, or slow travellers and families with a child under 12 (Dulan, 2026-12-06). */
-export const fewerMoves = (a: Answers) => wantsSlowPace(a) || !!a.pace?.includes("fewer");
-/** No hard climbs: ticked, "Easy walking only", or the old walking answer (Dulan, 2026-12-06). */
-export const noClimb = (a: Answers) => a.mob === 1 || !!a.pace?.some((x) => x === "noclimb" || x === "easy");
+export const fewerMoves = (a: Answers) => calmOf(a).fewer;
+/** No hard climbs: ticked, "Easy walking only", the old walking answer, or a slow traveller before the pace question (Dulan, 2026-12-06). */
+export const noClimb = (a: Answers) => a.mob === 1 || calmOf(a).noClimb;
 
 /**
  * The trips the match ranks for these answers (Dulan, 2026-12-06; the mockup's kFits): the same score as home "Plan your kind of trip"
@@ -158,8 +162,9 @@ export const noClimb = (a: Answers) => a.mob === 1 || !!a.pace?.some((x) => x ==
 export function fitsFor(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData) {
   const n = nights(a), been = !!a.sp?.includes("been");
   if (!n) return [];
-  return rankTrips({ feel: a.feel ?? [], who: a.who ? MATCH_WHO[a.who] : null, when: typeof a.mon === "number" ? [a.mon] : null, calm: { fewer: fewerMoves(a), noClimb: noClimb(a), nights: n } }, m.trips, m.things)
-    .filter((r) => trips[r.T.slug] && n >= r.T.nights - trips[r.T.slug].maxShort && n <= r.T.nights + 14)
+  return rankTrips({ feel: a.feel ?? [], who: a.who ? MATCH_WHO[a.who] : null, when: typeof a.mon === "number" ? [a.mon] : null, calm: { fewer: fewerMoves(a), noClimb: noClimb(a), nights: n }, hm: a.hm === 1, ayur: !!a.ayur }, m.trips, m.things)
+    .filter((r) => !!trips[r.T.slug])
+    .filter((r) => n >= r.T.nights - trips[r.T.slug].maxShort && n <= r.T.nights + 14)
     .map((r) => ({ slug: r.T.slug, nights: r.T.nights, fit: r.fit, s: (r.score / r.lf) * Math.max(0.5, 1 - 0.05 * Math.abs(n - r.T.nights)) * (been && CLASSIC_LOOP.includes(r.T.slug) ? 0.6 : 1) }))
     .sort((x, y) => y.s - x.s || Math.abs(x.nights - n) - Math.abs(y.nights - n) || (x.slug < y.slug ? -1 : 1));
 }
@@ -206,7 +211,7 @@ export function chooseTrip(a: Answers, trips: Record<string, PlannerTrip>, m: Ma
   }
   if (L.length) return by(L[0].slug);
   const sum = typeof a.mon === "number" && a.mon >= 4 && a.mon <= 8;
-  const core = (sum ? CORE_TRIPS.summer : CORE_TRIPS.main).map(by).filter(Boolean);
+  const core = (sum ? CORE_TRIPS.summer : CORE_TRIPS.main).map(by).filter((t) => allowed(a, t));
   return core.reduce((x, y) => (Math.abs(y.nights - n) < Math.abs(x.nights - n) ? y : x));
 }
 
@@ -261,4 +266,31 @@ export function planQuery(a: Answers, t: PlannerTrip) {
   if (a.do?.length) q.set("adds", a.do.join(","));
   if (needsOf(a).length) q.set("needs", needsOf(a).join(","));
   return q;
+}
+
+/**
+ * A new pick changes only that answer (Dulan, 2026-12-10): a new group's follow-up questions and the holiday length
+ * ("Help me choose") are asked again, and extras the new trip does not offer are asked again.
+ */
+export function applyPick(a: Answers, p: Partial<Answers>, trips: Record<string, PlannerTrip>, m: MatchData, things: Record<string, PlannerThing>): Answers {
+  const n: Answers = { ...a, tpick: undefined, ...p };
+  if ("who" in p && p.who !== a.who) (["hm", "kids", "ages", "size", "ssize"] as const).forEach((x) => delete n[x]);
+  if ("len" in p && p.len !== "help") delete n.hol;
+  if (!n.do?.length || "do" in p) return n;
+  const ids = new Set(thingsFor(n, chooseTrip(n, trips, m, things), things).list.map((x) => x.id));
+  if (!n.do.every((id) => ids.has(id))) delete n.do;
+  return n;
+}
+
+/**
+ * The plan Back puts back after a change from "Your trip so far" that asks new questions (Dulan, 2026-12-10): the plan
+ * from before the first such change, kept until every answer is in again.
+ */
+export const undoAfter = (editing: boolean, undo: Answers | null, before: Answers, after: Answers): Answers | null =>
+  !nextStep(after) ? null : editing ? (undo ?? before) : undo;
+
+/** A tapped "Also good" trip keeps the extras it also offers, plus its "Anything special?" ones (Dulan, 2026-12-10). */
+export function pickTripAnswers(a: Answers, slug: string, trips: Record<string, PlannerTrip>, things: Record<string, PlannerThing>): Answers {
+  const n = { ...a, tpick: slug }, t = trips[slug], ids = new Set(thingsFor(n, t, things).list.map((x) => x.id));
+  return { ...n, do: [...new Set([...(a.do ?? []).filter((id) => ids.has(id)), ...chipAdds(n, t, things)])] };
 }

@@ -22,3 +22,14 @@ describe("group prices on Kotiya's picks", () => {
     // Reads the whole catalog from the database, like the site-map test: it can take over 5 s on CI.
   }, 60_000);
 });
+
+// One engine (Dulan, 2026-12-10): home and the planner read the same match data, and it marks the Ayurveda trips, so both hide them unless ticked.
+describe("match data for home and the planner", () => {
+  it("marks every trip with Ayurveda treatments", async () => {
+    const [c, m] = await Promise.all([getCatalog(), getMatchData()]);
+    const marked = m.trips.filter((x) => x.treatment).map((x) => x.slug).sort();
+    expect(marked.length).toBeGreaterThan(0);
+    expect(marked).toEqual(c.trips.filter((x) => x.treatment && m.trips.some((y) => y.slug === x.slug)).map((x) => x.slug).sort());
+    expect(marked).toContain("ayurveda-retreat");
+  }, 60_000);
+});

@@ -146,7 +146,7 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
   };
 
   const why = (y: Why) => t("why", { day: y.day, what: "coast" in y ? t("coast", { nights: y.coast, place: y.place }) : y.add ? t("addOn", { name: y.name }) : y.name });
-  const q = [k && `who=${k}`, fs.length && `feel=${fs.join(",")}`, season && `mon=${SEASONS[season][0]}`].filter(Boolean).join("&");
+  const q = [k && `who=${k}`, fs.length && `feel=${fs.join(",")}`].filter(Boolean).join("&");
   const group = k ? GROUP_PRICE[k] : undefined;
   const q3 = (num: number, label: string, hint: string) => (
     <h3 className="mb-2.5 flex flex-wrap items-baseline gap-x-2 text-[19px] font-medium tracking-[-0.015em] lap:mb-1.5 lap:gap-x-3 lap:text-[28px] lap:tracking-[-0.02em]">

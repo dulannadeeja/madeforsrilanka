@@ -13,6 +13,8 @@ export const parseAnswers = (raw: string): Answers => {
     return v && typeof v === "object" && !Array.isArray(v) ? (v as Answers) : {};
   } catch { return {}; }
 };
+/** The answers saved in this browser now (also during the first render after a page load, when the hook still shows "{}"). */
+export const readAnswers = (): Answers => parseAnswers(read());
 
 export function useKotiya() {
   const raw = useSyncExternalStore(subscribe, read, () => "{}");
