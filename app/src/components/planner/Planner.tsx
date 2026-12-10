@@ -125,7 +125,8 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const [ad, ch] = people(a), heads = ad + ch;
   const xp = (id: string) => (data.prices[id] ? experiencePrice(data.prices[id], Math.min(8, heads)) : 0);
   const back = steps(a).filter((s) => a[s] !== undefined).pop();
-  const [num, of] = editing ? [steps(a).indexOf(editing) + 1, steps(a).length] : stepNumber(a);
+  // The bar always shows the real progress (full once every answer is in), also while a question is open from the card (Dulan, 2026-12-10).
+  const [num, of] = stepNumber(a), left = nextStep(a);
   // Solo prices, said early (Dulan, 2026-12-06): the car, driver-guide and room cost the same for 1 or 2.
   const classic = data.trips["the-classic"], soloNight = classic ? Math.round(planPrice({ who: "solo", len: classic.nights, level: "Simple", do: [] }, classic, data.settings, data.prices, data.vehicles).total / classic.nights) : 0;
   const [q, pre] = nx ? say(tp, nx, a, months.long, soloNight ? tp("say.soloCost", { price: formatMoney(soloNight) }) : "") : [tp("q.done"), tp("say.done")];
@@ -327,8 +328,8 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
         <div className="flex items-center gap-3">
           {back ? <button type="button" onClick={() => goBack(back)} className="inline-flex min-h-[44px] items-center gap-1 font-medium"><Icon name="back" size={18} /> {tp("back")}</button>
             : <Link href="/" className="inline-flex min-h-[44px] items-center gap-1 font-medium"><Icon name="back" size={18} /> {tp("home")}</Link>}
-          <div className="h-2 flex-1 overflow-hidden rounded-full bg-tint" aria-hidden><i className="block h-full bg-ink transition-[width]" style={{ width: `${nx ? ((num - 1) / of) * 100 : 100}%` }} /></div>
-          <span className="text-small font-semibold tabular-nums">{nx ? (a.who === undefined ? tp("step1") : tp("stepOf", { num, of })) : tp("done")}</span>
+          <div className="h-2 flex-1 overflow-hidden rounded-full bg-tint" aria-hidden><i className="block h-full bg-ink transition-[width]" style={{ width: `${left ? ((num - 1) / of) * 100 : 100}%` }} /></div>
+          <span className="text-small font-semibold tabular-nums">{editing ? tp("changing") : nx ? (a.who === undefined ? tp("step1") : tp("stepOf", { num, of })) : tp("done")}</span>
         </div>
         {/* mockup: Kotiya in a lime box, the question in a speech bubble */}
         <div className="flex items-center gap-2.5 sm:gap-3.5">
