@@ -8,7 +8,7 @@ import { useMoney } from "@/lib/pricing/useMoney";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { cx } from "@/components/ui/cx";
-import { FEELS, type Feel } from "@/lib/planner";
+import { MAX_FEELS, TRIP_FEELS, type Feel } from "@/lib/planner";
 import { matchTrips, SEASONS, type MatchResult, type MatchThing, type MatchTrip, type Season, type Why } from "@/lib/match";
 import type { Pose } from "./kotiya-svg";
 import { KotiyaFigure, NO_CUE, TalkLine, type Cue, type Reaction } from "./KotiyaFigure";
@@ -28,13 +28,15 @@ const POSE: Record<string, Pose> = {
   loc: { eyes: "happy", mouth: "open", prop: "food", tilt: 4 },
   friends: { eyes: "wide", mouth: "open", prop: "shades", tilt: 6 },
   couples: { eyes: "happy", mouth: "smile", prop: "flower", tilt: -6 },
+  honeymoon: { eyes: "happy", mouth: "open", prop: "flower", tilt: 6 },
+  ayur: { eyes: "sleepy", mouth: "smile", prop: "flower", tilt: 4 },
   families: { eyes: "open", mouth: "open", prop: "bino", tilt: 5 },
   slow: { eyes: "sleepy", mouth: "smile", tilt: -3 },
   solo: { eyes: "look", mouth: "smile", prop: "hat", tilt: 4 },
   season: { eyes: "happy", mouth: "open", tilt: -4 },
   unsure: { eyes: "look", mouth: "flat", prop: "think", tilt: -8 },
 };
-const TILES = FEELS.map(([key]) => key);
+const TILES = TRIP_FEELS.map(([key]) => key);
 const SIDE: Record<string, number> = { shorter: 0, also: 1, longer: 2 };
 // The 2-column layout follows the width, not the device (Dulan, 2026-12-09): 900 px and up, touch or mouse; the same query as the `lap` variant in globals.css.
 const LAP = "(min-width:900px)";
@@ -44,7 +46,7 @@ const useLaptop = () => useSyncExternalStore(
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // The price shown is for the group picked (Dulan, 2026-12-07): Solo and Slow and easy for 1, Families 2 adults + 1 child (sample age 8), else 2.
-const GROUP_REACTION: Record<string, Reaction> = { couples: "couples", friends: "friends", families: "families", slow: "slow", solo: "solo" };
+const GROUP_REACTION: Record<string, Reaction> = { couples: "couples", honeymoon: "couples", friends: "friends", families: "families", slow: "slow", solo: "solo" };
 const GROUP_PRICE: Record<string, "one" | "family"> = { solo: "one", slow: "one", families: "family" };
 
 /**
@@ -79,11 +81,15 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
     if (kind === "ready" && !sparked.current) { sparked.current = true; setSpark(true); }
   };
   // 1 or 2 feelings: a third tap drops the oldest.
-  const toggle = (x: Feel, el: HTMLElement) => { const on = !fs.includes(x); pick(on ? [...fs, x].slice(-2) : fs.filter((y) => y !== x), k, when, "tile", on, el); };
+  const toggle = (x: Feel, el: HTMLElement) => { const on = !fs.includes(x); pick(on ? [...fs, x].slice(-MAX_FEELS) : fs.filter((y) => y !== x), k, when, "tile", on, el); };
 
   let say = t("say.none"), key = "none";
   if (last === "tile" && fs.length) {
-    if (fs.length === 2) {
+    if (fs.length === 3) {
+      // Three feelings (Dulan, 2026-12-10), in tile order.
+      const [a, b, c] = [...fs].sort((x, y) => TILES.indexOf(x) - TILES.indexOf(y));
+      say = t("say.three", { A: cap(t(`say.frag.${a}`)), b: t(`say.frag.${b}`), c: t(`say.frag.${c}`) });
+    } else if (fs.length === 2) {
       const [a, b] = [...fs].sort((x, y) => TILES.indexOf(x) - TILES.indexOf(y));
       say = t(`say.pair${(TILES.indexOf(a) * 3 + TILES.indexOf(b)) % 3}` as "say.pair0", { A: cap(t(`say.frag.${a}`)), a: t(`say.frag.${a}`), b: t(`say.frag.${b}`) });
     } else say = t(`say.tile.${fs[0]}`);
@@ -145,7 +151,7 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
     if (row && c) row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
-  const why = (y: Why) => t("why", { day: y.day, what: "coast" in y ? t("coast", { nights: y.coast, place: y.place }) : y.add ? t("addOn", { name: y.name }) : y.name });
+  const why = (y: Why) => t("why", { day: y.day, what: "coast" in y ? t("coast", { nights: y.coast, place: y.place }) : "treat" in y ? t("treat") : y.add ? t("addOn", { name: y.name }) : y.name });
   const q = [k && `who=${k}`, fs.length && `feel=${fs.join(",")}`].filter(Boolean).join("&");
   const group = k ? GROUP_PRICE[k] : undefined;
   const q3 = (num: number, label: string, hint: string) => (
@@ -176,7 +182,7 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
           <b className={cx("text-[20px] font-semibold leading-tight tracking-[-0.015em]", big && "min-[860px]:text-[26px]")}>{info.name}
             <small className="mt-0.5 block text-[14px] font-normal tracking-normal text-mute">{t("nights", { nights: info.nights })}</small></b>
           {r.why.map((y) => (
-            <span key={y.day + ("coast" in y ? "c" : y.thing)} className="flex items-start gap-2 text-[15px] leading-snug">
+            <span key={y.day + ("coast" in y ? "c" : "treat" in y ? "t" : y.thing)} className="flex items-start gap-2 text-[15px] leading-snug">
               <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-lime"><Icon name="tick" size={12} /></span>{why(y)}
             </span>))}
           {r.only && <small className="text-[14px] font-medium text-clay">{t("onlyIn", { months: r.only.map((m) => months.long(m)).join("–") })}</small>}
@@ -215,10 +221,12 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
         <div>
           {q3(1, t("step1"), t("step1Hint"))}
           <div role="group" aria-label={t("step1")} className="grid grid-cols-2 gap-2 min-[600px]:grid-cols-[repeat(3,minmax(0,220px))] min-[600px]:justify-center min-[600px]:gap-2.5 lap:mt-[22px] lap:justify-start lap:gap-3">
-            {FEELS.map(([key, image]) => { const on = fs.includes(key); return (
+            {TRIP_FEELS.map(([key, image]) => { const on = fs.includes(key), wide = key === "ayur"; return (
               <button key={key} type="button" aria-pressed={on} onClick={(e) => toggle(key, e.currentTarget)}
-                className={cx("relative aspect-[4/5] overflow-hidden rounded-[16px] min-[600px]:max-[900px]:aspect-square bg-[#26261F] text-left text-white transition-transform duration-200 active:scale-[.97] motion-reduce:transition-none", on && "shadow-[0_0_0_3px_var(--color-ink)]")}>
-                <Image src={`/img/${image}.jpg`} alt="" fill sizes="(min-width: 600px) 220px, 50vw" className="object-cover" />
+                className={cx("relative overflow-hidden rounded-[16px] bg-[#26261F]",
+                  // Ayurveda, the 7th tile, takes the whole last row (Dulan, 2026-12-10): about as tall as the others.
+                  wide ? "col-span-2 aspect-[8/5] min-[600px]:col-span-3 min-[600px]:aspect-[3/1] lap:aspect-[12/5]" : "aspect-[4/5] min-[600px]:max-[900px]:aspect-square", " text-left text-white transition-transform duration-200 active:scale-[.97] motion-reduce:transition-none", on && "shadow-[0_0_0_3px_var(--color-ink)]")}>
+                <Image src={`/img/${image}.jpg`} alt="" fill sizes={wide ? "(min-width: 600px) 680px, 100vw" : "(min-width: 600px) 220px, 50vw"} className="object-cover" />
                 <span className="absolute inset-0 bg-gradient-to-t from-[rgb(20_20_15/.82)] to-transparent to-60%" />
                 {on && <span aria-hidden className="absolute right-2 top-2 z-[1] grid size-[26px] place-items-center rounded-full bg-lime text-[14px] font-semibold text-ink">✓</span>}
                 <span className="absolute inset-x-2.5 bottom-2.5 z-[1] grid gap-0.5 min-[860px]:inset-x-3">
@@ -230,7 +238,7 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
         </div>
         <div>
           {q3(2, t("step2"), t("step2Hint"))}
-          <div role="group" aria-label={t("step2")} className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-2 min-[860px]:grid-cols-5 lap:mt-[22px] lap:grid-cols-1 lap:gap-2.5">
+          <div role="group" aria-label={t("step2")} className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-2 min-[860px]:grid-cols-6 lap:mt-[22px] lap:grid-cols-1 lap:gap-2.5">
             {who.map((x) => { const on = x.key === k; return (
               <button key={x.key} type="button" aria-pressed={on} onClick={(e) => pick(fs, on ? null : x.key, when, "who", !on, e.currentTarget)}
                 className={cx("flex min-h-[72px] items-center gap-3 rounded-[18px] py-2 pl-2 pr-3.5 text-left min-[860px]:flex-col min-[860px]:items-start min-[860px]:p-3 lap:min-h-[84px] lap:flex-row lap:items-center lap:gap-5 lap:py-2.5 lap:pl-2.5 lap:pr-5", on ? "bg-[color-mix(in_srgb,var(--color-lime)_22%,#fff)] shadow-[inset_0_0_0_2px_var(--color-ink)]" : "bg-page lap:bg-card lap:shadow-[inset_0_0_0_1px_var(--color-line)] lap:hover:shadow-[inset_0_0_0_1.5px_var(--color-sand)]")}>

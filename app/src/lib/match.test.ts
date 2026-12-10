@@ -14,12 +14,12 @@ const trips: MatchTrip[] = D.TRIPS.filter((t: { hide?: number; to?: string }) =>
   const ft = D.FT[D.TFT[t.slug]];
   return { slug: t.slug, nights: t.n, whoFor: D.TG[t.slug] ?? [], isPick: !!t.pick, treatment: !!(t as { tx?: unknown }).tx,
     season: ft ? { great: ft[0], ok: ft[1], okNote: ft[2]?.ok ?? null } : null,
-    days: raw.map((d) => ({ dayLabel: d[0] as string, placeText: d[1] as string, included: (d[4] as string[]) ?? [], addOns: (d[5] as string[]) ?? [], effort: d[3] as string })) };
+    days: raw.map((d) => ({ dayLabel: d[0] as string, placeText: d[1] as string, included: (d[4] as string[]) ?? [], addOns: (d[5] as string[]) ?? [], effort: d[3] as string, treat: /treatment|Ayurveda/i.test(d[2] as string) })) };
 });
 const things: Record<string, MatchThing> = Object.fromEntries(D.EXP.map((x: { id: string; n: string; f: string[] }) => [x.id, { name: x.n, feelings: x.f ?? [], months: (xsea.months as Record<string, number[]>)[x.id] ?? null }]));
 type G = { f: Feel[]; w: string; s: string; o: [string, string, [string, string, number][], string][] };
 // The mockup writes the beach line as text; the app keeps it as data and words it from messages.
-const line = (y: ReturnType<typeof matchTrips>[number]["why"][number]) => "coast" in y ? (y.coast > 1 ? `${y.coast} days on the coast · ${y.place}` : `On the coast · ${y.place}`) : y.name;
+const line = (y: ReturnType<typeof matchTrips>[number]["why"][number]) => "coast" in y ? (y.coast > 1 ? `${y.coast} days on the coast · ${y.place}` : `On the coast · ${y.place}`) : "treat" in y ? "Ayurveda treatments" : y.name;
 
 // The answer sets still compared with the mockup (of 1,109).
 const SAME = 611;
