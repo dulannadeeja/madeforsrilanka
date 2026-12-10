@@ -10,7 +10,7 @@ import { MONTH_IDS, useMonths } from "@/i18n/months";
 import { experiencePrice, get } from "@/lib/pricing";
 import { alsoTrips, chooseTrip, chipAdds, hasSpecial, specialMet, specials, CLASSIC_LOOP, SPECIALS, SPECIAL_TRIPS, NEEDS, needsOf, type Special, type Need, noClimb, paceOf, swapsFor, tooFast, childAges, FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
   toFeel, GROUP, AGES, PACES, cleanAnswers, todayOf, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
-import { useKotiya } from "@/lib/useKotiya";
+import { readAnswers, useKotiya } from "@/lib/useKotiya";
 import type { PlannerData } from "@/lib/data/planner";
 import { Icon } from "@/components/ui/Icon";
 import { Button, ButtonLink } from "@/components/ui/Button";
@@ -80,7 +80,9 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   useEffect(() => { if (!planning) return; document.body.dataset.bar = ""; return () => { delete document.body.dataset.bar; }; }, [planning]);
   useEffect(() => {
     if (done.current) return; done.current = true;
-    const a: Answers = { ...saved }, who = preset.who && WHO_KEY[preset.who];
+    // Read this browser's saved plan now: on a page load the first render still shows no answers, and a link
+    // only fills answers that are empty; it never replaces a saved plan (Dulan, 2026-12-10).
+    const a: Answers = cleanAnswers(readAnswers(), today), who = preset.who && WHO_KEY[preset.who];
     let changed = false;
     if (who && a.who === undefined) { a.who = who; changed = true; }
     if (preset.trip && a.len === undefined && data.trips[preset.trip]) { a.len = data.trips[preset.trip].nights; changed = true; }
