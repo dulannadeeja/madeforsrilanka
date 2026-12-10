@@ -74,7 +74,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const [sel, setSel] = useState<Feel[] | null>(null), [dsel, setDsel] = useState<string[] | null>(null), [psel, setPsel] = useState<Pace[] | null>(null), [ssel, setSsel] = useState<(Special | Need)[] | null>(null), [lnum, setLnum] = useState<number | null>(null), [gn, setGn] = useState<number[] | null>(null), [talk, setTalk] = useState(false);
   const [editing, setEditing] = useState<Step | null>(null), [dropped, setDropped] = useState<Feel | null>(null);
   // The plan before a change from "Your trip so far" that asks new questions: Back puts it back (Dulan, 2026-12-10).
-  const [undo, setUndo] = useState<Answers | null>(null);
+  const [undo, setUndo] = useState<Answers | null>(null), [asel, setAsel] = useState<boolean | null>(null);
   const top = useRef<HTMLDivElement>(null), done = useRef(false), qh = useRef<HTMLHeadingElement>(null), moved = useRef(false);
   // Presets from links: group, feelings and month (home "Plan your kind of trip"), a trip's nights (trip page), saved things to do.
   // the dark price bar on phones: lift the "Talk to us" button above it
@@ -101,11 +101,11 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const a = saved, nx = editing ?? nextStep(a);
   // Home "Plan your kind of trip" feelings, 1 or 2 (older keys in old links are moved to the new tiles).
   const feelPre = [...new Set((preset.feel ?? "").split(",").map(toFeel).filter((f): f is Feel => !!f))].slice(0, 2);
-  const curSel = sel ?? a.feel ?? feelPre, curPace = psel ?? a.pace ?? [], curSp = ssel ?? a.sp ?? [];
+  const curAyur = asel ?? !!a.ayur, curSel = sel ?? a.feel ?? feelPre, curPace = psel ?? a.pace ?? [], curSp = ssel ?? a.sp ?? [];
   // "Help me choose" again asks the holiday length again, the old one marked (Dulan, 2026-12-10).
   const set = (p: Partial<Answers>) => { moved.current = true; const n = keepExtras(withDeps({ ...a, tpick: undefined, ...p }, p), p); save(n);
     if (editing) setUndo(nextStep(n) ? a : null); else if (!nextStep(n)) setUndo(null);
-    setEditing(editing && p.len === "help" && a.hol !== undefined ? "hol" : null); setDropped(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
+    setEditing(editing && p.len === "help" && a.hol !== undefined ? "hol" : null); setDropped(null); setAsel(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
   // Change one answer from "Your trip so far" (Dulan, 2026-12-10): tapping a row only opens that question, with the
   // current answer marked; nothing is removed. A new pick changes that answer; answers that depend on it are asked next:
   // a new group's follow-up questions, the holiday length for "Help me choose".
@@ -114,7 +114,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     if ("len" in p && p.len !== "help") delete n.hol;
     return n;
   };
-  const clear = () => { setDropped(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); };
+  const clear = () => { setDropped(null); setAsel(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); };
   const edit = (s: Step) => { moved.current = true; clear(); setEditing(s === "hol" ? "len" : s);
     if (s === "len" && typeof a.len === "number" && !ROWS.len!.some(([v]) => v === a.len)) setLnum(a.len);
     requestAnimationFrame(() => { if (innerWidth < 1024) top.current?.scrollIntoView({ block: "start" }); }); };
@@ -198,9 +198,10 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
         </button>); })}</div>
       {/* a third feeling takes off the first one, and says so (Dulan, 2026-12-10) */}
       <p aria-live="polite" className="text-mute empty:hidden">{dropped && tp("feelSwap", { feel: tp(`feel.${dropped}.name`) })}</p>
-      <button type="button" aria-pressed={!!a.ayur} onClick={() => save({ ...a, tpick: undefined, ayur: !a.ayur })} className={`inline-flex min-h-[46px] w-fit items-center gap-2 rounded-full px-4 ${a.ayur ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>
-        <span aria-hidden>{a.ayur ? "✓" : "+"}</span>{tp("ayur")}</button>
-      <Button variant="ink" large disabled={!curSel.length} onClick={() => set({ feel: curSel })} className="disabled:opacity-50">{curSel.length ? tp("continueWith", { feels: feelLabel(tp, curSel) }) : tp("pickOne")} <Icon name="chev" /></Button>
+      {/* Ayurveda is saved with the feelings on Continue, so Back undoes it (Dulan, 2026-12-10) */}
+      <button type="button" aria-pressed={curAyur} onClick={() => setAsel(!curAyur)} className={`inline-flex min-h-[46px] w-fit items-center gap-2 rounded-full px-4 ${curAyur ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>
+        <span aria-hidden>{curAyur ? "✓" : "+"}</span>{tp("ayur")}</button>
+      <Button variant="ink" large disabled={!curSel.length} onClick={() => set({ feel: curSel, ayur: curAyur })} className="disabled:opacity-50">{curSel.length ? tp("continueWith", { feels: feelLabel(tp, curSel) }) : tp("pickOne")} <Icon name="chev" /></Button>
     </div>);
   else if (nx === "do") { const sum = things.list.filter((x) => curDo.includes(x.id)).reduce((s, x) => s + xp(x.id), 0); body = (
     <div className="grid gap-3">
