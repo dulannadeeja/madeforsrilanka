@@ -197,7 +197,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
         <button key={k} type="button" aria-pressed={on} onClick={() => { setSel(on ? curSel.filter((x) => x !== k) : [...curSel, k].slice(-2)); setDropped(!on && curSel.length >= 2 ? curSel[0] : null); }}
           className={`relative grid min-h-[120px] items-end overflow-hidden rounded-[18px] p-3 text-left text-white ${on ? "ring-4 ring-ink" : ""}`}>
           <Image src={`/img/${img}.jpg`} alt="" fill sizes="(min-width: 640px) 200px, 45vw" className="object-cover" />
-          <span className="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent" />
+          <span className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/50 to-transparent" />
           {on && <span className="absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-lime text-ink" aria-hidden>✓</span>}
           <span className="relative grid"><b className="font-semibold">{tp(`feel.${k}.name`)}</b><small className="text-small">{tp(`feel.${k}.sub`)}</small></span>
         </button>); })}</div>
@@ -269,9 +269,9 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     ["feel", tp("row.feel"), a.feel ? (a.ayur ? tp("feelAyur", { feels: feelLabel(tp, a.feel) }) : feelLabel(tp, a.feel)) : ""], ["sp", tp("row.sp"), many(a.sp, (k) => tp(`opt.sp.${k}`))], ["do", tp("row.do"), a.do === undefined ? "" : a.do.length ? tp("picked", { n: a.do.length }) : tp("nothingExtra")], ["level", tp("row.level"), a.level ? tl(a.level) : ""]];
   // The answer rows: dark in the side panel on computers, light on the finished trip on phones (Dulan, 2026-12-10).
   const rowList = (dark: boolean) => rows.map(([s, l, v]) => (
-    <button key={s} type="button" disabled={!v} onClick={() => edit(s)} aria-label={v ? tp("change", { what: l.toLowerCase(), value: v }) : undefined}
-      className={`flex min-h-[44px] items-center justify-between gap-3 border-b text-left text-[14.5px] ${dark ? "border-white/15" : "border-line last:border-b-0"}`}>
-      <span className={dark ? "text-white/70" : "text-mute"}>{l}</span><span className="flex items-center gap-1.5"><b className="font-semibold">{v || "–"}</b>{!dark && <Icon name="chev" size={16} />}</span></button>));
+    <button key={s} type="button" disabled={!v} onClick={() => edit(s)}
+      className={`flex min-h-[44px] items-center justify-between gap-3 border-b text-left text-[14.5px] ${dark ? "border-white/15 [--focus:white]" : "border-line last:border-b-0"}`}>
+      <span className={dark ? "text-white/70" : "text-mute"}>{l} </span><span className="flex items-center gap-1.5"><b className="font-semibold">{v || "–"}</b>{v && <span className="sr-only">{tp("change")}</span>}{!dark && <Icon name="chev" size={16} />}</span></button>));
   const priceLine = <><span className="text-[14px] text-white/70">{priced ? (a.level ? tp("total") : tp("withBoutique")) : tp("priceLater")}</span><b className="text-[22px] font-medium tabular-nums text-lime">{priced ? formatMoney(priced.total) : "–"}</b></>;
   // mockup: a dark panel beside the questions on computers; on phones only a dark price bar at the bottom
   const summary = (<>
