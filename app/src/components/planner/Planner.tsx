@@ -186,7 +186,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
         <button key={k} type="button" aria-pressed={on} onClick={() => setSsel(on ? curSp.filter((x) => x !== k) : [...curSp, k])}
           className={`flex min-h-14 items-center gap-3 rounded-[18px] bg-card px-4 text-left font-semibold ${on ? "shadow-[inset_0_0_0_2px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_var(--color-line)]"}`}>
           <span className="grid size-8 shrink-0 place-items-center rounded-full bg-tint" aria-hidden>{on ? "✓" : ""}</span>{tp(`opt.sp.${k}`)}</button>); })}</div>
-      <Button variant="ink" large onClick={() => set({ sp: curSp, do: undefined })}>{curSp.length ? tp("continue") : tp("spSkip")} <Icon name="chev" /></Button>
+      <Button variant="ink" large onClick={() => set(editing && JSON.stringify(curSp) === JSON.stringify(a.sp) ? { sp: curSp } : { sp: curSp, do: undefined })}>{curSp.length ? tp("continue") : tp("spSkip")} <Icon name="chev" /></Button>
     </div>);
   else if (nx === "feel") body = (
     <div className="grid gap-3">
@@ -260,8 +260,10 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
 
   const whoText = a.who === undefined ? "" : a.who === "couple" ? tp(a.hm === 1 ? "who.coupleHm" : "who.couple") : a.who === "family" ? (a.kids ? tp("opt.kids", { a: ad, c: ch }) : tp("who.family"))
     : a.who === "friends" ? (a.size ? tp("who.friendsN", { n: a.size }) : tp("who.friends")) : a.who === "slow" ? (a.ssize ? (a.ssize === 2 ? tp("who.slowTwo") : tp("who.slowN", { n: ad })) : tp("who.slow")) : tp("who.solo");
-  const rows: [Step, string, string][] = [["who", tp("row.who"), whoText], ["mon", tp("row.mon"), a.mon === undefined ? "" : a.mon === "none" ? tp("opt.notSure") : months.long(a.mon)], ["len", tp("row.len"), n0 ? tp("opt.nights", { n: n0 }) : ""],
-    ["feel", tp("row.feel"), a.feel ? (a.ayur ? tp("feelAyur", { feels: feelLabel(tp, a.feel) }) : feelLabel(tp, a.feel)) : ""], ["do", tp("row.do"), a.do === undefined ? "" : a.do.length ? tp("picked", { n: a.do.length }) : tp("nothingExtra")], ["level", tp("row.level"), a.level ? tl(a.level) : ""]];
+  // "Travel style" and "Special" rows (Dulan, 2026-12-10): one pick by name, more as "2 picked", none as "None".
+  const many = <K extends string>(v: K[] | undefined, name: (k: K) => string) => (v === undefined ? "" : v.length === 1 ? name(v[0]) : v.length ? tp("picked", { n: v.length }) : tp("rowNone"));
+  const rows: [Step, string, string][] = [["who", tp("row.who"), whoText], ["pace", tp("row.pace"), many(a.pace, (k) => tp(`opt.pace.${k}`))], ["mon", tp("row.mon"), a.mon === undefined ? "" : a.mon === "none" ? tp("opt.notSure") : months.long(a.mon)], ["len", tp("row.len"), n0 ? tp("opt.nights", { n: n0 }) : ""],
+    ["feel", tp("row.feel"), a.feel ? (a.ayur ? tp("feelAyur", { feels: feelLabel(tp, a.feel) }) : feelLabel(tp, a.feel)) : ""], ["sp", tp("row.sp"), many(a.sp, (k) => tp(`opt.sp.${k}`))], ["do", tp("row.do"), a.do === undefined ? "" : a.do.length ? tp("picked", { n: a.do.length }) : tp("nothingExtra")], ["level", tp("row.level"), a.level ? tl(a.level) : ""]];
   // The answer rows: dark in the side panel on computers, light on the finished trip on phones (Dulan, 2026-12-10).
   const rowList = (dark: boolean) => rows.map(([s, l, v]) => (
     <button key={s} type="button" disabled={!v} onClick={() => edit(s)} aria-label={v ? tp("change", { what: l.toLowerCase(), value: v }) : undefined}
