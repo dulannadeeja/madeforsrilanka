@@ -1401,8 +1401,7 @@
     "addN": "Add {n} · +{price}",
     "skip": "Skip, maybe later",
     "continue": "Continue",
-    "levelSimple": "clean 3-star, pool where possible · about {price} a room a night",
-    "levelAbout": "about {price}",
+    "levelLine": "{note} · about {price} a room a night",
     "who": {
       "couple": "A couple",
       "coupleHm": "A couple, honeymoon",

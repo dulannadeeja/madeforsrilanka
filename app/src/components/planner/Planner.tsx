@@ -60,7 +60,7 @@ function say(tp: PlanT, s: Step, a: Answers, month: (m: number) => string, solo 
 
 /** Kotiya, the trip planner (website/kotiya-plan.md; mockup #plan): one question at a time, then one ready trip with every price. No sign-up. */
 export function Planner({ data, preset }: { data: PlannerData; preset: { who?: string; feel?: string; trip?: string; want?: string; mon?: string } }) {
-  const tp = useTranslations("Plan"), tl = useTranslations("Levels"), tdr = useTranslations("Drive"), months = useMonths();
+  const tp = useTranslations("Plan"), tl = useTranslations("Levels"), tk = useTranslations("Trip.Make"), tdr = useTranslations("Drive"), months = useMonths();
   const ROWS = rowsOf(tp);
   const formatMoney = useMoney(); // prices in the visitor's currency
   const { answers: raw, save, raw: rawText } = useKotiya();
@@ -223,7 +223,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
       <Button variant="ink" large onClick={() => set({ do: curDo })}>{curDo.length ? tp("addN", { n: curDo.length, price: formatMoney(sum) }) : things.list.length ? tp("skip") : tp("continue")} <Icon name="chev" /></Button>
     </div>); }
   else if (nx === "level") body = <div className="grid gap-2">{(["Simple", "Boutique", "Luxury"] as const).map((l) =>
-    rowBtn("level", l, tl(l), l === "Simple" ? tp("levelSimple", { price: formatMoney(get(data.settings, "hotel.Simple.per_room_night")) }) : tp("levelAbout", { price: formatMoney(get(data.settings, `hotel.${l}.per_room_night`)) })))}</div>;
+    rowBtn("level", l, tl(l), tp("levelLine", { note: tk(`levelNote.${l}`).replace(/\.$/, ""), price: formatMoney(get(data.settings, `hotel.${l}.per_room_night`)) })))}</div>;
   else if (nx === "len" && lnum !== null) body = ( // any number of nights, 3–35 (Dulan, 2026-12-06)
     <div className="grid gap-4">
       <div role="group" aria-label={tp("q.len")} className="flex items-center justify-center gap-6">
