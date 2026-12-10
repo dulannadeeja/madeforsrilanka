@@ -69,6 +69,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const formatMoney = useMoney(); // prices in the visitor's currency
   const { answers: raw, save, raw: rawText } = useKotiya();
   // Until this browser's saved answers are read, show no question, so "Who's coming?" does not flash on a reload (Dulan, 2026-12-10).
+  // The class hides only when plan/page.tsx found a saved plan (`.kwait`).
   const ready = useSyncExternalStore(noSub, () => true, () => false);
   // An answer that no longer exists today is dropped, so Kotiya asks that question again (Dulan, 2026-12-09).
   const today = useMemo(() => todayOf(data.trips), [data.trips]);
@@ -351,7 +352,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     </div>);
 
   return (
-    <div ref={top} className={`${ready ? "" : "invisible"} mx-auto grid max-w-[1180px] scroll-mt-24 grid-cols-[minmax(0,1fr)] gap-5 px-4 pb-24 pt-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start`}>
+    <div ref={top} className={`${ready ? "" : "kwait"} mx-auto grid max-w-[1180px] scroll-mt-24 grid-cols-[minmax(0,1fr)] gap-5 px-4 pb-24 pt-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start`}>
       <div className="grid gap-4">
         <div className="flex items-center gap-3">
           {back ? <button type="button" onClick={() => goBack(back)} className="inline-flex min-h-[44px] items-center gap-1 font-medium"><Icon name="back" size={18} /> {tp("back")}</button>
