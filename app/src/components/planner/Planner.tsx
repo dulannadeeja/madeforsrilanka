@@ -210,7 +210,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     </div>);
   else if (nx === "do") { const sum = things.list.filter((x) => curDo.includes(x.id)).reduce((s, x) => s + xp(x.id), 0); body = (
     <div className="grid gap-3">
-      {things.included.length > 0 && <p className="flex gap-2"><Icon name="tick" className="mt-0.5 shrink-0" /><span>{tp.rich("already", { b: (x) => <b>{x}</b>, trip: T.name, list: things.included.map((x) => x.name).join(", ") })}</span></p>}
+      {things.included.length > 0 && <p className="flex gap-2"><Icon name="tick" className="mt-0.5 shrink-0" /><span>{tp.rich("already", { b: (x) => <b>{x}</b>, list: things.included.map((x) => x.name).join(", ") })}</span></p>}
       {!things.list.length && <p>{a.who === "slow" ? tp("slowNothing") : tp("nothing")}</p>}
       <div className="grid gap-2 sm:grid-cols-2">{things.list.map((x) => { const on = curDo.includes(x.id); return (
         <button key={x.id} type="button" aria-pressed={on} onClick={() => setDsel(on ? curDo.filter((y) => y !== x.id) : [...curDo, x.id])}

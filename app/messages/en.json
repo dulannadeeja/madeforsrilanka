@@ -1393,7 +1393,7 @@
     "continueWith": "Continue with {feels}",
     "pickOne": "Pick one or two",
     "feelSwap": "Two at most, so I took off {feel}.",
-    "already": "<b>Already in {trip}:</b> {list}",
+    "already": "<b>Already included:</b> {list}",
     "slowNothing": "The gentle highlights are already in your trip. Nothing extra to add.",
     "nothing": "Nothing extra fits this trip and month. Your trip already has the best of it.",
     "kotiyaPick": "Kotiya's pick",
@@ -1438,8 +1438,8 @@
     "tripNights": "{trip} · {n} nights",
     "alsoGood": "Also good for you:",
     "setTo": "Set to your {n} nights: {how}.",
-    "extraSea": "{n} extra nights by the sea",
-    "fewerRest": "{n} fewer rest nights",
+    "extraSea": "{n, plural, one {# extra night} other {# extra nights}} by the sea",
+    "fewerRest": "{n, plural, one {# fewer rest night} other {# fewer rest nights}}",
     "closest": "The closest we can make it is {n} nights. Change it on the trip page.",
     "oneHard": "One hard day: {list}. Tell us and we swap it for an easy morning.",
     "line": "{feels} · {level} hotels · {people}",
@@ -1507,7 +1507,7 @@
         "sub": "Village food and homestays"
       }
     },
-    "spHas": "Has your: {list}.",
+    "spHas": "This trip has: {list}.",
     "spAsk": "Not on this trip: {list}. Ask us to add a day.",
     "spNone": "No ready trip yet for {list}. We plan it with you. Ask us on WhatsApp.",
     "spBeen": "Been here before? This trip goes beyond the classic loop.",
