@@ -9,7 +9,7 @@ import { useTranslations } from "next-intl";
 import { MONTH_IDS, useMonths } from "@/i18n/months";
 import { experiencePrice, get } from "@/lib/pricing";
 import { alsoTrips, chooseTrip, chipAdds, hasSpecial, specialMet, specials, CLASSIC_LOOP, SPECIALS, SPECIAL_TRIPS, NEEDS, needsOf, type Special, type Need, noClimb, paceOf, swapsFor, tooFast, childAges, FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
-  toFeel, GROUP, AGES, PACES, cleanAnswers, todayOf, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
+  toFeel, GROUP, AGES, PACES, cleanAnswers, todayOf, applyPick, undoAfter, pickTripAnswers, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
 import { readAnswers, useKotiya } from "@/lib/useKotiya";
 import type { PlannerData } from "@/lib/data/planner";
 import { Icon } from "@/components/ui/Icon";
@@ -28,6 +28,9 @@ export const airLine = (tp: (k: "good.airArrive" | "good.airDepart" | "good.airO
   return x.length ? tp(x.length > 1 ? "good.airTwo" : "good.airOne", { list: x.length > 1 ? tp("good.both", { a: x[0], b: x[1] }) : x[0] }) : "";
 };
 const noSub = () => () => {};
+// The plan Back puts back is kept in this tab, so a reload in the middle of a change keeps it (Dulan, 2026-12-10).
+const UNDO_KEY = "mfsl-kotiya-undo";
+const readUndo = (): Answers | null => { try { const v = typeof window === "undefined" ? null : sessionStorage.getItem(UNDO_KEY); return v ? (JSON.parse(v) as Answers) : null; } catch { return null; } };
 const isGroup = (s: Step): s is GroupStep => s in GROUP;
 const KIDS = [[2, 1], [2, 2], [2, 3], [1, 1], [1, 2], [4, 1], [4, 2], [6, 1], [6, 2]] as const;
 /** The answer buttons of the simple steps (value, label). */
@@ -77,7 +80,8 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const [sel, setSel] = useState<Feel[] | null>(null), [dsel, setDsel] = useState<string[] | null>(null), [psel, setPsel] = useState<Pace[] | null>(null), [ssel, setSsel] = useState<(Special | Need)[] | null>(null), [lnum, setLnum] = useState<number | null>(null), [gn, setGn] = useState<number[] | null>(null), [talk, setTalk] = useState(false);
   const [editing, setEditing] = useState<Step | null>(null), [dropped, setDropped] = useState<Feel | null>(null);
   // The plan before a change from "Your trip so far" that asks new questions: Back puts it back (Dulan, 2026-12-10).
-  const [undo, setUndo] = useState<Answers | null>(null), [asel, setAsel] = useState<boolean | null>(null);
+  const [undo, setUndoState] = useState<Answers | null>(readUndo), [asel, setAsel] = useState<boolean | null>(null);
+  const setUndo = (u: Answers | null) => { setUndoState(u); try { if (u) sessionStorage.setItem(UNDO_KEY, JSON.stringify(u)); else sessionStorage.removeItem(UNDO_KEY); } catch { /* private mode: kept on this page only */ } };
   const top = useRef<HTMLDivElement>(null), done = useRef(false), qh = useRef<HTMLHeadingElement>(null), moved = useRef(false);
   // Presets from links: group, feelings and month (home "Plan your kind of trip"), a trip's nights (trip page), saved things to do.
   // the dark price bar on phones: lift the "Talk to us" button above it
@@ -108,37 +112,24 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const feelPre = [...new Set((preset.feel ?? "").split(",").map(toFeel).filter((f): f is Feel => !!f))].slice(0, 2);
   const curAyur = asel ?? !!a.ayur, curSel = sel ?? a.feel ?? feelPre, curPace = psel ?? a.pace ?? [], curSp = ssel ?? a.sp ?? [];
   // "Help me choose" again asks the holiday length again, the old one marked (Dulan, 2026-12-10).
-  const set = (p: Partial<Answers>) => { moved.current = true; const n = keepExtras(withDeps({ ...a, tpick: undefined, ...p }, p), p); save(n);
-    if (editing) setUndo(nextStep(n) ? a : null); else if (!nextStep(n)) setUndo(null);
+  const set = (p: Partial<Answers>) => { moved.current = true; const n = applyPick(a, p, data.trips, data.match, data.things); save(n);
+    setUndo(undoAfter(!!editing, undo, a, n));
     setEditing(editing && p.len === "help" && a.hol !== undefined ? "hol" : null); setDropped(null); setAsel(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
   // Change one answer from "Your trip so far" (Dulan, 2026-12-10): tapping a row only opens that question, with the
   // current answer marked; nothing is removed. A new pick changes that answer; answers that depend on it are asked next:
   // a new group's follow-up questions, the holiday length for "Help me choose".
-  const withDeps = (n: Answers, p: Partial<Answers>) => {
-    if ("who" in p && p.who !== a.who) (["hm", "kids", "ages", "size", "ssize"] as const).forEach((x) => delete n[x]);
-    if ("len" in p && p.len !== "help") delete n.hol;
-    return n;
-  };
   const clear = () => { setDropped(null); setAsel(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); };
   const edit = (s: Step) => { moved.current = true; clear(); setEditing(s === "hol" ? "len" : s);
     if (s === "len" && typeof a.len === "number" && !ROWS.len!.some(([v]) => v === a.len)) setLnum(a.len);
     requestAnimationFrame(() => { if (innerWidth < 1024) top.current?.scrollIntoView({ block: "start" }); }); };
   // Back: while looking at a question from "Your trip so far", go back to the trip, nothing changed; otherwise take the last answer back.
   const goBack = (s: Step) => { moved.current = true; clear(); if (editing) { setEditing(null); return; }
-    if (undo) { save(undo); setUndo(null); return; }
+    if (undo && nextStep(a)) { save(undo); setUndo(null); return; }
     const k: Step = s === "hol" ? "len" : s, n = { ...a }; delete n[k]; delete n.tpick; if (k === "len") delete n.hol; save(n); };
   // Is this the answer the guest had before changing it? (marked with a ring)
   const was = (s: Step, v: unknown) => editing === s && a[s] === v;
-  // A changed answer can change the trip: extras the new trip does not offer are asked again.
-  const keepExtras = (n: Answers, p: Partial<Answers>) => {
-    if (!n.do?.length || "do" in p) return n;
-    const ids = new Set(thingsFor(n, chooseTrip(n, data.trips, data.match, data.things), data.things).list.map((x) => x.id));
-    if (n.do.every((id) => ids.has(id))) return n;
-    const m = { ...n }; delete m.do; return m;
-  };
   // A tapped "Also good" trip keeps the extras it also offers, plus its "Anything special?" ones (Dulan, 2026-12-10).
-  const pickTrip = (slug: string) => { const n = { ...a, tpick: slug }, T2 = data.trips[slug], ids = new Set(thingsFor(n, T2, data.things).list.map((x) => x.id));
-    save({ ...n, do: [...new Set([...(a.do ?? []).filter((id) => ids.has(id)), ...chipAdds(n, T2, data.things)])] }); };
+  const pickTrip = (slug: string) => save(pickTripAnswers(a, slug, data.trips, data.things));
   // "Ask us on WhatsApp" and "Message us" open the "Talk to us" sheet (Dulan, 2026-12-10).
   const talkLink = (x: React.ReactNode) => <button type="button" onClick={() => setTalk(true)} className="inline-flex min-h-[44px] items-center text-ink underline underline-offset-2">{x}</button>;
   const reset = () => { moved.current = true; save({}); clear(); setEditing(null); setUndo(null); };

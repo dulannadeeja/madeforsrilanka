@@ -267,3 +267,30 @@ export function planQuery(a: Answers, t: PlannerTrip) {
   if (needsOf(a).length) q.set("needs", needsOf(a).join(","));
   return q;
 }
+
+/**
+ * A new pick changes only that answer (Dulan, 2026-12-10): a new group's follow-up questions and the holiday length
+ * ("Help me choose") are asked again, and extras the new trip does not offer are asked again.
+ */
+export function applyPick(a: Answers, p: Partial<Answers>, trips: Record<string, PlannerTrip>, m: MatchData, things: Record<string, PlannerThing>): Answers {
+  const n: Answers = { ...a, tpick: undefined, ...p };
+  if ("who" in p && p.who !== a.who) (["hm", "kids", "ages", "size", "ssize"] as const).forEach((x) => delete n[x]);
+  if ("len" in p && p.len !== "help") delete n.hol;
+  if (!n.do?.length || "do" in p) return n;
+  const ids = new Set(thingsFor(n, chooseTrip(n, trips, m, things), things).list.map((x) => x.id));
+  if (!n.do.every((id) => ids.has(id))) delete n.do;
+  return n;
+}
+
+/**
+ * The plan Back puts back after a change from "Your trip so far" that asks new questions (Dulan, 2026-12-10): the plan
+ * from before the first such change, kept until every answer is in again.
+ */
+export const undoAfter = (editing: boolean, undo: Answers | null, before: Answers, after: Answers): Answers | null =>
+  !nextStep(after) ? null : editing ? (undo ?? before) : undo;
+
+/** A tapped "Also good" trip keeps the extras it also offers, plus its "Anything special?" ones (Dulan, 2026-12-10). */
+export function pickTripAnswers(a: Answers, slug: string, trips: Record<string, PlannerTrip>, things: Record<string, PlannerThing>): Answers {
+  const n = { ...a, tpick: slug }, t = trips[slug], ids = new Set(thingsFor(n, t, things).list.map((x) => x.id));
+  return { ...n, do: [...new Set([...(a.do ?? []).filter((id) => ids.has(id)), ...chipAdds(n, t, things)])] };
+}
