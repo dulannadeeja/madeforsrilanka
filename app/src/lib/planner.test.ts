@@ -5,8 +5,8 @@ import xsea from "@/db/seed/xsea.json";
 import TKT from "@/db/seed/ticket-prices.json";
 import { maxShorter, type Day } from "@/lib/trips/days";
 import { settings, experiences } from "@/lib/pricing/test-context";
-import type { MatchThing, MatchTrip } from "./match";
-import { alsoTrips, chooseTrip, paceOf, swapsFor, childAges, nightsDelta, planPrice, steps, thingsFor, type Answers, type PlannerThing, type PlannerTrip } from "./planner";
+import { groupCalm, matchTrips, SEASONS, tripAllowed, type MatchThing, type MatchTrip } from "./match";
+import { type Feel, alsoTrips, applyPick, chooseTrip, HONEYMOON_ONLY, nextStep, pickTripAnswers, undoAfter, paceOf, swapsFor, childAges, nightsDelta, planPrice, steps, thingsFor, type Answers, type PlannerThing, type PlannerTrip } from "./planner";
 
 // Golden answers from the mockup's own planner (kTrip, kND, kDoAll, kPrice), made by loading it in a browser.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -29,7 +29,7 @@ const M = {
     const raw: unknown[][] = t.slug === "the-classic" ? D.STOPS.map((s: { d: string; n: string; e: string }, i: number) => [s.d, s.n, "", s.e, D.CINC[i], D.CADDS[i]])
       : t.alt ? (t.alt.main ?? t.alt.w ?? t.alt.s).d : D.TDAYS[t.slug] ?? [];
     const ft = D.FT[D.TFT[t.slug]];
-    return { slug: t.slug, nights: t.n, whoFor: D.TG[t.slug] ?? [], isPick: !!t.pick, season: ft ? { great: ft[0], ok: ft[1], okNote: ft[2]?.ok ?? null } : null,
+    return { slug: t.slug, nights: t.n, whoFor: D.TG[t.slug] ?? [], isPick: !!t.pick, treatment: !!(t as { tx?: unknown }).tx, season: ft ? { great: ft[0], ok: ft[1], okNote: ft[2]?.ok ?? null } : null,
       days: raw.map((d) => ({ dayLabel: d[0] as string, placeText: d[1] as string, included: (d[4] as string[]) ?? [], addOns: (d[5] as string[]) ?? [], effort: d[3] as string })) };
   }),
   things: Object.fromEntries(D.EXP.map((x: { id: string; n: string; f: string[] }) => [x.id, { name: x.n, feelings: x.f ?? [], months: (xsea.months as Record<string, number[]>)[x.id] ?? null }])) as Record<string, MatchThing>,
@@ -41,14 +41,29 @@ describe("Kotiya planner matches the mockup", () => {
   const G = golden as unknown as G[];
   it(`chooses the same trip, nights and price (${G.length} answer sets)`, () => {
     const bad: string[] = [];
+    let changed = 0;
     for (const g of G) {
       const a: Answers = { ...g.k, level: "Boutique", do: g.do };
+      // Changed on purpose (Dulan, 2026-12-10): Ayurveda trips only with Ayurveda ticked, honeymoon trips only for a honeymoon.
+      const off = (s: string) => (!a.ayur && !!trips[s]?.treatment) || (a.hm !== 1 && HONEYMOON_ONLY.includes(s));
+      if (off(g.trip) || (g.also ?? []).some(off)) { changed++; continue; }
       const t = chooseTrip(a, trips, M, things), nd = nightsDelta(a, t), p = planPrice(a, t, settings, experiences), also = alsoTrips(a, trips, M, things).map((x) => x.slug);
       const mt = M.trips.find((x: MatchTrip) => x.slug === t.slug)!, pace = paceOf(mt.days, mt.nights, t.nights + nd);
       if (g.pace && JSON.stringify(pace) !== JSON.stringify(g.pace)) bad.push(JSON.stringify({ k: g.k, trip: t.slug, want: g.pace, got: pace }));
       if (t.slug !== g.trip || nd !== g.nd || p.total !== g.total || p.perPerson !== g.per || JSON.stringify(also) !== JSON.stringify(g.also ?? [])) bad.push(JSON.stringify({ k: g.k, want: [g.trip, g.nd, g.total, g.per, g.also], got: [t.slug, nd, p.total, p.perPerson, also] }));
     }
     expect(bad.slice(0, 5)).toEqual([]);
+    // 444 of the sets had an Ayurveda or honeymoon trip the guest did not choose; any other change is a failure.
+    expect(changed).toBe(444);
+  });
+  it("offers Ayurveda trips only with Ayurveda ticked, and honeymoon trips only for a honeymoon (Dulan, 2026-12-10)", () => {
+    for (const g of G) {
+      const a: Answers = { ...g.k, level: "Boutique", do: g.do };
+      for (const t of [chooseTrip(a, trips, M, things), ...alsoTrips(a, trips, M, things)]) {
+        if (!a.ayur) expect(t.treatment, `${t.slug} for ${JSON.stringify(g.k)}`).toBeNull();
+        if (a.hm !== 1) expect(HONEYMOON_ONLY, `${t.slug} for ${JSON.stringify(g.k)}`).not.toContain(t.slug);
+      }
+    }
   });
   it("offers the same things to add, picks and steps", () => {
     const bad: string[] = [];
@@ -86,5 +101,85 @@ describe("Kotiya planner matches the mockup", () => {
     expect(paceOf(d, 5, 5)).toEqual({ stops: 3, ones: 1, nights: 5 });
     expect(paceOf(d, 5, 4)).toEqual({ stops: 3, ones: 2, nights: 4 }); // a beach night goes first
     expect(paceOf(d, 5, 8)).toEqual({ stops: 3, ones: 1, nights: 8 }); // extra nights at the last beach stop
+  });
+});
+
+// Changing answers from "Your trip so far" (Dulan, 2026-12-10).
+describe("changing one answer", () => {
+  const full: Answers = { who: "couple", hm: 0, pace: [], mon: 1, len: 10, feel: ["beach"], sp: [], do: [], level: "Boutique" };
+  it("a new pick changes only that answer", () => {
+    expect(applyPick(full, { mon: 2 }, trips, M, things)).toMatchObject({ ...full, mon: 2 });
+    expect(nextStep(applyPick(full, { level: "Luxury" }, trips, M, things))).toBeNull();
+  });
+  it("a new group asks its follow-up questions; the same group keeps them", () => {
+    const fam = applyPick(full, { who: "family" }, trips, M, things);
+    expect(fam.hm).toBeUndefined();
+    expect(nextStep(fam)).toBe("kids");
+    expect(applyPick(full, { who: "couple" }, trips, M, things).hm).toBe(0);
+  });
+  it("nights as a number drop the holiday length; 'Help me choose' keeps it", () => {
+    const help: Answers = { ...full, len: "help", hol: 2 };
+    expect(applyPick(help, { len: 14 }, trips, M, things).hol).toBeUndefined();
+    expect(applyPick(help, { len: "help" }, trips, M, things).hol).toBe(2);
+  });
+  it("extras the new trip does not offer are asked again; offered ones stay", () => {
+    const t = chooseTrip(full, trips, M, things), id = thingsFor(full, t, things).list[0].id, picked = { ...full, do: [id] };
+    expect(applyPick(picked, { level: "Luxury" }, trips, M, things).do).toEqual([id]);
+    expect(applyPick({ ...full, do: ["no-such-thing"] }, { mon: 2 }, trips, M, things).do).toBeUndefined();
+  });
+  it("Back after changes that ask new questions puts back the plan from before the first change", () => {
+    const fam = applyPick(full, { who: "family" }, trips, M, things);
+    const u1 = undoAfter(true, null, full, fam);
+    expect(u1).toEqual(full);
+    const longer = applyPick(fam, { len: 14 }, trips, M, things);
+    expect(undoAfter(true, u1, fam, longer)).toEqual(full); // a second change keeps the first plan
+    const kids = applyPick(longer, { kids: "2,1" }, trips, M, things);
+    expect(undoAfter(false, u1, longer, kids)).toEqual(full); // still questions left
+    const done = { ...kids, ages: "5-12" as const };
+    expect(undoAfter(false, u1, kids, done)).toBeNull(); // every answer in: nothing to put back
+    expect(undoAfter(true, null, full, applyPick(full, { mon: 3 }, trips, M, things))).toBeNull();
+  });
+  it("a tapped 'Also good' trip keeps the extras it also offers", () => {
+    const also = alsoTrips(full, trips, M, things)[0], ids = thingsFor({ ...full, tpick: also.slug }, also, things).list.map((x) => x.id);
+    const picked = { ...full, do: [ids[0], "no-such-thing"] };
+    const n = pickTripAnswers(picked, also.slug, trips, things);
+    expect(n.tpick).toBe(also.slug);
+    expect(n.do).toContain(ids[0]);
+    expect(n.do).not.toContain("no-such-thing");
+  });
+});
+
+// One engine (Dulan, 2026-12-10): home "Plan your kind of trip" and the planner give the same trip for the same answers.
+describe("one engine with home", () => {
+  const F: Feel[] = ["wild", "beach", "hist", "tea", "adv", "loc"];
+  const feels: Feel[][] = [[], ...F.map((f) => [f]), ...F.flatMap((x) => F.filter((y) => y !== x).map((y) => [x, y]))];
+  const GROUPS: [Answers["who"] | undefined, string | null, Partial<Answers>][] = [[undefined, null, {}], ["couple", "couples", { hm: 0 }],
+    ["family", "families", { kids: "2,1", ages: "5-12" }], ["friends", "friends", { size: 2 }], ["slow", "slow", { ssize: 2 }], ["solo", "solo", {}]];
+  // The planner knows the nights: it may pick a shorter trip stretched with beach nights (fewer hotel changes), so those may differ (Dulan, 2026-12-10).
+  it("the planner picks home's best fit when the guest takes its nights", () => {
+    let n = 0; const other: string[] = [];
+    for (const fs of feels) for (const [who, home, extra] of GROUPS) for (let mon = 0; mon < 12; mon++) {
+      if (!fs.length && !who) continue;
+      const best = matchTrips({ feel: fs, who: home, when: [mon] }, M.trips, M.things)[0];
+      if (!best) continue;
+      const len = trips[best.slug].nights, t = chooseTrip({ who, mon, len, ...(fs.length ? { feel: fs } : {}), ...extra }, trips, M, things);
+      n++;
+      if (t.slug !== best.slug) { other.push(`${fs.join("+")} ${who} ${mon}: ${best.slug} → ${t.slug}`); expect(t.nights, other.at(-1)).toBeLessThan(len); }
+    }
+    expect(n).toBe(2652);
+    expect(other.length).toBe(52);
+  });
+  it("home shows no Ayurveda or honeymoon-only trip, like the planner", () => {
+    const off = M.trips.filter((t: MatchTrip) => !tripAllowed(t, {})).map((t: MatchTrip) => t.slug);
+    expect(off).toEqual(expect.arrayContaining(["honeymoon", "summer-honeymoon", "ayurveda-retreat"]));
+    for (const fs of feels) for (const [, home] of GROUPS) for (const s of Object.values(SEASONS))
+      for (const r of matchTrips({ feel: fs, who: home, when: s }, M.trips, M.things)) expect(off, `${fs} ${home}`).not.toContain(r.slug);
+  });
+  it("pace by group is the same on home and in the planner", () => {
+    expect(groupCalm("families")).toEqual({ fewer: true, noClimb: false });
+    expect(groupCalm("families", { young: false })).toEqual({ fewer: false, noClimb: false });
+    expect(groupCalm("slow")).toEqual({ fewer: true, noClimb: true }); // before the pace question, as on home
+    expect(groupCalm("slow", { pace: [] })).toEqual({ fewer: true, noClimb: false });
+    expect(groupCalm("couples", { pace: ["easy"] })).toEqual({ fewer: false, noClimb: true });
   });
 });

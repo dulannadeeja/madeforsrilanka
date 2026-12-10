@@ -4,13 +4,13 @@ import { useMoney } from "@/lib/pricing/useMoney";
 import Image from "next/image";
 import Link from "next/link";
 import { driveTime } from "@/lib/trips/days";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { MONTH_IDS, useMonths } from "@/i18n/months";
 import { experiencePrice, get } from "@/lib/pricing";
 import { alsoTrips, chooseTrip, chipAdds, hasSpecial, specialMet, specials, CLASSIC_LOOP, SPECIALS, SPECIAL_TRIPS, NEEDS, needsOf, type Special, type Need, noClimb, paceOf, swapsFor, tooFast, childAges, FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
-  toFeel, GROUP, AGES, PACES, cleanAnswers, todayOf, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
-import { useKotiya } from "@/lib/useKotiya";
+  toFeel, GROUP, AGES, PACES, cleanAnswers, todayOf, applyPick, undoAfter, pickTripAnswers, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
+import { readAnswers, useKotiya } from "@/lib/useKotiya";
 import type { PlannerData } from "@/lib/data/planner";
 import { Icon } from "@/components/ui/Icon";
 import { Button, ButtonLink } from "@/components/ui/Button";
@@ -27,6 +27,10 @@ export const airLine = (tp: (k: "good.airArrive" | "good.airDepart" | "good.airO
   const x = [air?.arrive ? tp("good.airArrive", { time: time(air.arrive) }) : "", air?.depart ? tp("good.airDepart", { time: time(air.depart) }) : ""].filter(Boolean);
   return x.length ? tp(x.length > 1 ? "good.airTwo" : "good.airOne", { list: x.length > 1 ? tp("good.both", { a: x[0], b: x[1] }) : x[0] }) : "";
 };
+const noSub = () => () => {};
+// The plan Back puts back is kept in this tab, so a reload in the middle of a change keeps it (Dulan, 2026-12-10).
+const UNDO_KEY = "mfsl-kotiya-undo";
+const readUndo = (): Answers | null => { try { const v = typeof window === "undefined" ? null : sessionStorage.getItem(UNDO_KEY); return v ? (JSON.parse(v) as Answers) : null; } catch { return null; } };
 const isGroup = (s: Step): s is GroupStep => s in GROUP;
 const KIDS = [[2, 1], [2, 2], [2, 3], [1, 1], [1, 2], [4, 1], [4, 2], [6, 1], [6, 2]] as const;
 /** The answer buttons of the simple steps (value, label). */
@@ -60,10 +64,13 @@ function say(tp: PlanT, s: Step, a: Answers, month: (m: number) => string, solo 
 
 /** Kotiya, the trip planner (website/kotiya-plan.md; mockup #plan): one question at a time, then one ready trip with every price. No sign-up. */
 export function Planner({ data, preset }: { data: PlannerData; preset: { who?: string; feel?: string; trip?: string; want?: string; mon?: string } }) {
-  const tp = useTranslations("Plan"), tl = useTranslations("Levels"), tdr = useTranslations("Drive"), months = useMonths();
+  const tp = useTranslations("Plan"), tl = useTranslations("Levels"), tk = useTranslations("Trip.Make"), tdr = useTranslations("Drive"), months = useMonths();
   const ROWS = rowsOf(tp);
   const formatMoney = useMoney(); // prices in the visitor's currency
   const { answers: raw, save, raw: rawText } = useKotiya();
+  // Until this browser's saved answers are read, show no question, so "Who's coming?" does not flash on a reload (Dulan, 2026-12-10).
+  // The class hides only when plan/page.tsx found a saved plan (`.kwait`).
+  const ready = useSyncExternalStore(noSub, () => true, () => false);
   // An answer that no longer exists today is dropped, so Kotiya asks that question again (Dulan, 2026-12-09).
   const today = useMemo(() => todayOf(data.trips), [data.trips]);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- rawText stands for the saved answers
@@ -72,15 +79,22 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   // eslint-disable-next-line react-hooks/exhaustive-deps -- rawText stands for the saved answers
   useEffect(() => { if (JSON.stringify(saved) !== JSON.stringify(raw)) save(saved); }, [rawText, today]);
   const [sel, setSel] = useState<Feel[] | null>(null), [dsel, setDsel] = useState<string[] | null>(null), [psel, setPsel] = useState<Pace[] | null>(null), [ssel, setSsel] = useState<(Special | Need)[] | null>(null), [lnum, setLnum] = useState<number | null>(null), [gn, setGn] = useState<number[] | null>(null), [talk, setTalk] = useState(false);
-  const [editing, setEditing] = useState<{ step: Step; old: Answers } | null>(null);
-  const top = useRef<HTMLDivElement>(null), done = useRef(false);
+  const [editing, setEditing] = useState<Step | null>(null), [dropped, setDropped] = useState<Feel | null>(null);
+  // The plan before a change from "Your trip so far" that asks new questions: Back puts it back (Dulan, 2026-12-10).
+  const [undo, setUndoState] = useState<Answers | null>(readUndo), [asel, setAsel] = useState<boolean | null>(null);
+  const setUndo = (u: Answers | null) => { setUndoState(u); try { if (u) sessionStorage.setItem(UNDO_KEY, JSON.stringify(u)); else sessionStorage.removeItem(UNDO_KEY); } catch { /* private mode: kept on this page only */ } };
+  const top = useRef<HTMLDivElement>(null), done = useRef(false), qh = useRef<HTMLHeadingElement>(null), moved = useRef(false);
   // Presets from links: group, feelings and month (home "Plan your kind of trip"), a trip's nights (trip page), saved things to do.
   // the dark price bar on phones: lift the "Talk to us" button above it
   const planning = !!nextStep(saved);
+  // No floating "Talk to us" pill on the planner on phones: it covered answers and the price (Dulan, 2026-12-10).
+  useEffect(() => { document.body.dataset.notalk = ""; return () => { delete document.body.dataset.notalk; }; }, []);
   useEffect(() => { if (!planning) return; document.body.dataset.bar = ""; return () => { delete document.body.dataset.bar; }; }, [planning]);
   useEffect(() => {
     if (done.current) return; done.current = true;
-    const a: Answers = { ...saved }, who = preset.who && WHO_KEY[preset.who];
+    // Read this browser's saved plan now: on a page load the first render still shows no answers, and a link
+    // only fills answers that are empty; it never replaces a saved plan (Dulan, 2026-12-10).
+    const a: Answers = cleanAnswers(readAnswers(), today), who = preset.who && WHO_KEY[preset.who];
     let changed = false;
     if (who && a.who === undefined) { a.who = who; changed = true; }
     if (preset.trip && a.len === undefined && data.trips[preset.trip]) { a.len = data.trips[preset.trip].nights; changed = true; }
@@ -90,39 +104,47 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     if (changed) save(a);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const a = saved, nx = nextStep(a);
+  // After each answer, Back, a row tap or Start again, focus goes to the new question, so keyboards go on from there and
+  // screen readers read it (Dulan, 2026-12-10). Not on page load.
+  useEffect(() => { if (moved.current) { moved.current = false; qh.current?.focus(); } });
+  // Tapping a row in "Your trip so far" only opens that question; the answer changes only when the guest picks (Dulan, 2026-12-10).
+  const a = saved, nx = editing ?? nextStep(a);
   // Home "Plan your kind of trip" feelings, 1 or 2 (older keys in old links are moved to the new tiles).
   const feelPre = [...new Set((preset.feel ?? "").split(",").map(toFeel).filter((f): f is Feel => !!f))].slice(0, 2);
-  const curSel = sel ?? a.feel ?? feelPre, curPace = psel ?? a.pace ?? [], curSp = ssel ?? a.sp ?? [];
-  const set = (p: Partial<Answers>) => { save(keepExtras({ ...a, tpick: undefined, ...p }, p)); setEditing(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
-  // Change one answer from "Your trip so far" (Dulan, 2026-12-10): only that question is asked, with the old answer marked,
-  // then straight back to the trip. Answers that depend on it go too: a group's follow-up questions, the holiday length.
-  const drop = (s: Step) => { const k: Step = s === "hol" ? "len" : s, n = { ...a }; delete n[k]; delete n.tpick;
-    if (k === "len") delete n.hol;
-    if (k === "who") (["hm", "kids", "ages", "size", "ssize"] as const).forEach((x) => delete n[x]);
-    return [k, n] as const; };
-  const clear = () => { setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); };
-  const edit = (s: Step) => { const [k, n] = drop(s); clear(); save(n); setEditing({ step: k, old: a });
-    if (k === "feel") setSel(a.feel ?? null); else if (k === "pace") setPsel(a.pace ?? null); else if (k === "sp") setSsel(a.sp ?? null); else if (k === "do") setDsel(a.do ?? null);
-    else if (k === "len" && typeof a.len === "number" && !ROWS.len!.some(([v]) => v === a.len)) setLnum(a.len); };
-  // Back: while changing one answer, keep the old one; otherwise take the last answer back.
-  const goBack = (s: Step) => { if (editing) { save(editing.old); setEditing(null); clear(); return; } const [, n] = drop(s); clear(); save(n); };
+  const curAyur = asel ?? !!a.ayur, curSel = sel ?? a.feel ?? feelPre, curPace = psel ?? a.pace ?? [], curSp = ssel ?? a.sp ?? [];
+  // "Help me choose" again asks the holiday length again, the old one marked (Dulan, 2026-12-10).
+  const set = (p: Partial<Answers>) => { moved.current = true; const n = applyPick(a, p, data.trips, data.match, data.things); save(n);
+    setUndo(undoAfter(!!editing, undo, a, n));
+    setEditing(editing && p.len === "help" && a.hol !== undefined ? "hol" : null); setDropped(null); setAsel(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
+  // Change one answer from "Your trip so far" (Dulan, 2026-12-10): tapping a row only opens that question, with the
+  // current answer marked; nothing is removed. A new pick changes that answer; answers that depend on it are asked next:
+  // a new group's follow-up questions, the holiday length for "Help me choose".
+  const clear = () => { setDropped(null); setAsel(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); };
+  const edit = (s: Step) => { moved.current = true; clear(); setEditing(s === "hol" ? "len" : s);
+    if (s === "len" && typeof a.len === "number" && !ROWS.len!.some(([v]) => v === a.len)) setLnum(a.len);
+    requestAnimationFrame(() => { if (innerWidth < 1024) top.current?.scrollIntoView({ block: "start" }); }); };
+  // Back: while looking at a question from "Your trip so far", go back to the trip, nothing changed; otherwise take the last answer back.
+  const goBack = (s: Step) => { moved.current = true; clear(); if (editing) { setEditing(null); return; }
+    if (undo && nextStep(a)) { save(undo); setUndo(null); return; }
+    const k: Step = s === "hol" ? "len" : s, n = { ...a }; delete n[k]; delete n.tpick; if (k === "len") delete n.hol; save(n); };
   // Is this the answer the guest had before changing it? (marked with a ring)
-  const was = (s: Step, v: unknown) => editing?.step === s && editing.old[s] === v;
-  // A changed answer can change the trip: extras the new trip does not offer are asked again.
-  const keepExtras = (n: Answers, p: Partial<Answers>) => {
-    if (!n.do?.length || "do" in p) return n;
-    const ids = new Set(thingsFor(n, chooseTrip(n, data.trips, data.match, data.things), data.things).list.map((x) => x.id));
-    if (n.do.every((id) => ids.has(id))) return n;
-    const m = { ...n }; delete m.do; return m;
-  };
-  const reset = () => { save({}); clear(); setEditing(null); };
+  const was = (s: Step, v: unknown) => editing === s && a[s] === v;
+  // A tapped "Also good" trip keeps the extras it also offers, plus its "Anything special?" ones (Dulan, 2026-12-10).
+  const pickTrip = (slug: string) => save(pickTripAnswers(a, slug, data.trips, data.things));
+  // "Ask us on WhatsApp" and "Message us" open the "Talk to us" sheet (Dulan, 2026-12-10).
+  const talkLink = (x: React.ReactNode) => <button type="button" onClick={() => setTalk(true)} className="inline-flex min-h-[44px] items-center text-ink underline underline-offset-2">{x}</button>;
+  const reset = () => { moved.current = true; save({}); clear(); setEditing(null); setUndo(null); };
   const t = chooseTrip(a, data.trips, data.match, data.things), also = alsoTrips(a, data.trips, data.match, data.things), T = data.trips[t.slug], nd = nightsDelta(a, t), n0 = nights(a);
   const priced = n0 ? planPrice({ ...a, level: a.level ?? "Boutique" }, t, data.settings, data.prices, data.vehicles) : null;
   const [ad, ch] = people(a), heads = ad + ch;
   const xp = (id: string) => (data.prices[id] ? experiencePrice(data.prices[id], Math.min(8, heads)) : 0);
   const back = steps(a).filter((s) => a[s] !== undefined).pop();
-  const [num, of] = stepNumber(a);
+  // The bar always shows the real progress (full once every answer is in), also while a question is open from the card (Dulan, 2026-12-10).
+  const [num, of] = stepNumber(a), left = nextStep(a);
+  // The last missing answer says "Last question"; when answers were given out of order (a changed group asks its
+  // follow-up question), "n left" instead of a step number that would not match (Dulan, 2026-12-10).
+  const missing = steps(a).filter((s) => a[s] === undefined).length;
+  const stepLabel = missing === 1 ? tp("lastQ") : left && steps(a).indexOf(left) !== num - 1 ? tp("nLeft", { n: missing }) : tp("stepOf", { num, of });
   // Solo prices, said early (Dulan, 2026-12-06): the car, driver-guide and room cost the same for 1 or 2.
   const classic = data.trips["the-classic"], soloNight = classic ? Math.round(planPrice({ who: "solo", len: classic.nights, level: "Simple", do: [] }, classic, data.settings, data.prices, data.vehicles).total / classic.nights) : 0;
   const [q, pre] = nx ? say(tp, nx, a, months.long, soloNight ? tp("say.soloCost", { price: formatMoney(soloNight) }) : "") : [tp("q.done"), tp("say.done")];
@@ -164,25 +186,28 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
         <button key={k} type="button" aria-pressed={on} onClick={() => setSsel(on ? curSp.filter((x) => x !== k) : [...curSp, k])}
           className={`flex min-h-14 items-center gap-3 rounded-[18px] bg-card px-4 text-left font-semibold ${on ? "shadow-[inset_0_0_0_2px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_var(--color-line)]"}`}>
           <span className="grid size-8 shrink-0 place-items-center rounded-full bg-tint" aria-hidden>{on ? "✓" : ""}</span>{tp(`opt.sp.${k}`)}</button>); })}</div>
-      <Button variant="ink" large onClick={() => set({ sp: curSp, do: undefined })}>{curSp.length ? tp("continue") : tp("spSkip")} <Icon name="chev" /></Button>
+      <Button variant="ink" large onClick={() => set(editing && JSON.stringify(curSp) === JSON.stringify(a.sp) ? { sp: curSp } : { sp: curSp, do: undefined })}>{curSp.length ? tp("continue") : tp("spSkip")} <Icon name="chev" /></Button>
     </div>);
   else if (nx === "feel") body = (
     <div className="grid gap-3">
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{FEELS.map(([k, img]) => { const on = curSel.includes(k); return (
-        <button key={k} type="button" aria-pressed={on} onClick={() => setSel(on ? curSel.filter((x) => x !== k) : [...curSel, k].slice(-2))}
+        <button key={k} type="button" aria-pressed={on} onClick={() => { setSel(on ? curSel.filter((x) => x !== k) : [...curSel, k].slice(-2)); setDropped(!on && curSel.length >= 2 ? curSel[0] : null); }}
           className={`relative grid min-h-[120px] items-end overflow-hidden rounded-[18px] p-3 text-left text-white ${on ? "ring-4 ring-ink" : ""}`}>
           <Image src={`/img/${img}.jpg`} alt="" fill sizes="(min-width: 640px) 200px, 45vw" className="object-cover" />
-          <span className="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent" />
+          <span className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/50 to-transparent" />
           {on && <span className="absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-lime text-ink" aria-hidden>✓</span>}
           <span className="relative grid"><b className="font-semibold">{tp(`feel.${k}.name`)}</b><small className="text-small">{tp(`feel.${k}.sub`)}</small></span>
         </button>); })}</div>
-      <button type="button" aria-pressed={!!a.ayur} onClick={() => save({ ...a, tpick: undefined, ayur: !a.ayur })} className={`inline-flex min-h-[46px] w-fit items-center gap-2 rounded-full px-4 ${a.ayur ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>
-        <span aria-hidden>{a.ayur ? "✓" : "+"}</span>{tp("ayur")}</button>
-      <Button variant="ink" large disabled={!curSel.length} onClick={() => set({ feel: curSel })} className="disabled:opacity-50">{curSel.length ? tp("continueWith", { feels: feelLabel(tp, curSel) }) : tp("pickOne")} <Icon name="chev" /></Button>
+      {/* a third feeling takes off the first one, and says so (Dulan, 2026-12-10) */}
+      <p aria-live="polite" className="text-mute empty:hidden">{dropped && tp("feelSwap", { feel: tp(`feel.${dropped}.name`) })}</p>
+      {/* Ayurveda is saved with the feelings on Continue, so Back undoes it (Dulan, 2026-12-10) */}
+      <button type="button" aria-pressed={curAyur} onClick={() => setAsel(!curAyur)} className={`inline-flex min-h-[46px] w-fit items-center gap-2 rounded-full px-4 ${curAyur ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>
+        <span aria-hidden>{curAyur ? "✓" : "+"}</span>{tp("ayur")}</button>
+      <Button variant="ink" large disabled={!curSel.length} onClick={() => set({ feel: curSel, ayur: curAyur })} className="disabled:opacity-50">{curSel.length ? tp("continueWith", { feels: feelLabel(tp, curSel) }) : tp("pickOne")} <Icon name="chev" /></Button>
     </div>);
   else if (nx === "do") { const sum = things.list.filter((x) => curDo.includes(x.id)).reduce((s, x) => s + xp(x.id), 0); body = (
     <div className="grid gap-3">
-      {things.included.length > 0 && <p className="flex gap-2"><Icon name="tick" className="mt-0.5 shrink-0" /><span>{tp.rich("already", { b: (x) => <b>{x}</b>, trip: T.name, list: things.included.map((x) => x.name).join(", ") })}</span></p>}
+      {things.included.length > 0 && <p className="flex gap-2"><Icon name="tick" className="mt-0.5 shrink-0" /><span>{tp.rich("already", { b: (x) => <b>{x}</b>, list: things.included.map((x) => x.name).join(", ") })}</span></p>}
       {!things.list.length && <p>{a.who === "slow" ? tp("slowNothing") : tp("nothing")}</p>}
       <div className="grid gap-2 sm:grid-cols-2">{things.list.map((x) => { const on = curDo.includes(x.id); return (
         <button key={x.id} type="button" aria-pressed={on} onClick={() => setDsel(on ? curDo.filter((y) => y !== x.id) : [...curDo, x.id])}
@@ -195,7 +220,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
       <Button variant="ink" large onClick={() => set({ do: curDo })}>{curDo.length ? tp("addN", { n: curDo.length, price: formatMoney(sum) }) : things.list.length ? tp("skip") : tp("continue")} <Icon name="chev" /></Button>
     </div>); }
   else if (nx === "level") body = <div className="grid gap-2">{(["Simple", "Boutique", "Luxury"] as const).map((l) =>
-    rowBtn("level", l, tl(l), l === "Simple" ? tp("levelSimple", { price: formatMoney(get(data.settings, "hotel.Simple.per_room_night")) }) : tp("levelAbout", { price: formatMoney(get(data.settings, `hotel.${l}.per_room_night`)) })))}</div>;
+    rowBtn("level", l, tl(l), tp("levelLine", { note: tk(`levelNote.${l}`).replace(/\.$/, ""), price: formatMoney(get(data.settings, `hotel.${l}.per_room_night`)) })))}</div>;
   else if (nx === "len" && lnum !== null) body = ( // any number of nights, 3–35 (Dulan, 2026-12-06)
     <div className="grid gap-4">
       <div role="group" aria-label={tp("q.len")} className="flex items-center justify-center gap-6">
@@ -206,7 +231,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
       <Button variant="ink" large onClick={() => set({ len: lnum, hol: undefined })}>{tp("continueNights", { n: lnum })} <Icon name="chev" /></Button>
     </div>);
   else if (nx === "len") body = <div className="grid gap-2">{ROWS.len!.filter(([v]) => v !== "help").map(([v, l, s]) => rowBtn("len", v, l, s ?? (a.who === "slow" && (v === 10 || v === 14) ? tp("opt.slowGood") : undefined)))}
-    <button type="button" onClick={() => setLnum(typeof a.len === "number" ? a.len : 10)} className="flex min-h-14 w-full items-center justify-between gap-3 rounded-[16px] bg-card px-4 py-3 text-left shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint">
+    <button type="button" onClick={() => { moved.current = true; setLnum(typeof a.len === "number" ? a.len : 10); }} className="flex min-h-14 w-full items-center justify-between gap-3 rounded-[16px] bg-card px-4 py-3 text-left shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint">
       <span className="grid"><b className="font-semibold">{tp("opt.otherNights")}</b><small className="text-small text-mute">{tp("opt.otherNightsSmall")}</small></span><Icon name="chev" /></button>
     {rowBtn("len", "help", tp("opt.help"))}</div>;
   else if (isGroup(nx) && gn) { // "Another size": any group up to 8 adults and 6 children (Dulan, 2026-12-06)
@@ -225,26 +250,31 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     body = (
       <div className="grid gap-4">
         {kidsStep ? <>{counter(tp("gAdults"), 0, ga, L.a)}{counter(tp("gKids"), 1, gc, GROUP.kids.c)}</> : counter(tp("gPeople"), 0, ga, L.a)}
-        <p className="text-mute">{kidsStep ? tp("gMoreKids", { a: GROUP.kids.a[1], c: GROUP.kids.c[1] }) : tp("gMore", { n: L.a[1] })}</p>
+        <p className="text-mute">{kidsStep ? tp.rich("gMoreKids", { a: GROUP.kids.a[1], c: GROUP.kids.c[1], talk: talkLink }) : tp.rich("gMore", { n: L.a[1], talk: talkLink })}</p>
         <Button variant="ink" large onClick={() => set(kidsStep ? { kids: `${ga},${gc}` } : { [nx]: ga })}>{tp("continueGroup", { label })} <Icon name="chev" /></Button>
       </div>);
   }
   else body = <div className="grid gap-2">{ROWS[nx]!.map(([v, l, s]) => rowBtn(nx, v, l, s))}
-    {isGroup(nx) && <button type="button" onClick={() => setGn([...GROUP[nx].start])} className="flex min-h-14 w-full items-center justify-between gap-3 rounded-[16px] bg-card px-4 py-3 text-left shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint">
+    {isGroup(nx) && <button type="button" onClick={() => { moved.current = true; setGn([...GROUP[nx].start]); }} className="flex min-h-14 w-full items-center justify-between gap-3 rounded-[16px] bg-card px-4 py-3 text-left shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint">
       <span className="grid"><b className="font-semibold">{tp("opt.otherSize")}</b><small className="text-small text-mute">{tp(nx === "kids" ? "opt.otherSizeKids" : "opt.otherSizeSmall")}</small></span><Icon name="chev" /></button>}</div>;
 
   const whoText = a.who === undefined ? "" : a.who === "couple" ? tp(a.hm === 1 ? "who.coupleHm" : "who.couple") : a.who === "family" ? (a.kids ? tp("opt.kids", { a: ad, c: ch }) : tp("who.family"))
     : a.who === "friends" ? (a.size ? tp("who.friendsN", { n: a.size }) : tp("who.friends")) : a.who === "slow" ? (a.ssize ? (a.ssize === 2 ? tp("who.slowTwo") : tp("who.slowN", { n: ad })) : tp("who.slow")) : tp("who.solo");
-  const rows: [Step, string, string][] = [["who", tp("row.who"), whoText], ["mon", tp("row.mon"), a.mon === undefined ? "" : a.mon === "none" ? tp("opt.notSure") : months.long(a.mon)], ["len", tp("row.len"), n0 ? tp("opt.nights", { n: n0 }) : ""],
-    ["feel", tp("row.feel"), a.feel ? (a.ayur ? tp("feelAyur", { feels: feelLabel(tp, a.feel) }) : feelLabel(tp, a.feel)) : ""], ["do", tp("row.do"), a.do === undefined ? "" : a.do.length ? tp("picked", { n: a.do.length }) : tp("nothingExtra")], ["level", tp("row.level"), a.level ? tl(a.level) : ""]];
+  // "Travel style" and "Special" rows (Dulan, 2026-12-10): one pick by name, more as "2 picked", none as "None".
+  const many = <K extends string>(v: K[] | undefined, name: (k: K) => string) => (v === undefined ? "" : v.length === 1 ? name(v[0]) : v.length ? tp("picked", { n: v.length }) : tp("rowNone"));
+  const rows: [Step, string, string][] = [["who", tp("row.who"), whoText], ["pace", tp("row.pace"), many(a.pace, (k) => tp(`opt.pace.${k}`))], ["mon", tp("row.mon"), a.mon === undefined ? "" : a.mon === "none" ? tp("opt.notSure") : months.long(a.mon)], ["len", tp("row.len"), n0 ? tp("opt.nights", { n: n0 }) : ""],
+    ["feel", tp("row.feel"), a.feel ? (a.ayur ? tp("feelAyur", { feels: feelLabel(tp, a.feel) }) : feelLabel(tp, a.feel)) : ""], ["sp", tp("row.sp"), many(a.sp, (k) => tp(`opt.sp.${k}`))], ["do", tp("row.do"), a.do === undefined ? "" : a.do.length ? tp("picked", { n: a.do.length }) : tp("nothingExtra")], ["level", tp("row.level"), a.level ? tl(a.level) : ""]];
+  // The answer rows: dark in the side panel on computers, light on the finished trip on phones (Dulan, 2026-12-10).
+  const rowList = (dark: boolean) => rows.map(([s, l, v]) => (
+    <button key={s} type="button" disabled={!v} onClick={() => edit(s)}
+      className={`flex min-h-[44px] items-center justify-between gap-3 border-b text-left text-[14.5px] ${dark ? "border-white/15 [--focus:white]" : "border-line last:border-b-0"}`}>
+      <span className={dark ? "text-white/70" : "text-mute"}>{l} </span><span className="flex items-center gap-1.5"><b className="font-semibold">{v || "–"}</b>{v && <span className="sr-only">{tp("change")}</span>}{!dark && <Icon name="chev" size={16} />}</span></button>));
   const priceLine = <><span className="text-[14px] text-white/70">{priced ? (a.level ? tp("total") : tp("withBoutique")) : tp("priceLater")}</span><b className="text-[22px] font-medium tabular-nums text-lime">{priced ? formatMoney(priced.total) : "–"}</b></>;
   // mockup: a dark panel beside the questions on computers; on phones only a dark price bar at the bottom
   const summary = (<>
     <aside aria-label={tp("soFar")} className={`hidden rounded-[24px] bg-[#14140F] p-5 text-white lg:sticky lg:top-24 ${nx ? "lg:block" : "lg:block"}`}>
       <h2 className="text-[17px] font-semibold">{tp("soFar")}</h2>
-      <div className="mt-2 grid">{rows.map(([s, l, v]) => (
-        <button key={s} type="button" disabled={!v} onClick={() => edit(s)} aria-label={v ? tp("change", { what: l.toLowerCase(), value: v }) : undefined}
-          className="flex min-h-[44px] items-center justify-between gap-3 border-b border-white/15 text-left text-[14.5px]"><span className="text-white/70">{l}</span><b className="font-semibold">{v || "–"}</b></button>))}</div>
+      <div className="mt-2 grid">{rowList(true)}</div>
       <p className="mt-3 flex items-baseline justify-between gap-3">{priceLine}</p>
     </aside>
     {nx && <div className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 rounded-t-[22px] bg-[#14140F] px-4 pb-[calc(14px+env(safe-area-inset-bottom,0px))] pt-3.5 text-white lg:hidden">{priceLine}</div>}
@@ -264,16 +294,16 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
           {n0 && t.nights !== n0 && <p className="text-mute">{nn === n0 ? tp("setTo", { n: n0, how: nd > 0 ? tp("extraSea", { n: nd }) : tp("fewerRest", { n: -nd }) }) : tp("closest", { n: nn })}</p>}
           {n0 && t.treatment && nd < 0 && nn !== n0 && (() => { // why a cure trip can't be shorter, and a shorter cure trip (Dulan, 2026-12-06)
             const o = Object.values(data.trips).find((x) => x.treatment && x.slug !== t.slug && x.nights - x.maxShort <= n0 && n0 <= x.nights + 14);
-            return <p className="text-mute">{tp("cureMin", { n: nn, cure: t.treatment.label })}{o && <> {tp.rich("cureOther", { n: n0, cure: o.treatment!.label, trip: () => <button type="button" onClick={() => save({ ...a, tpick: o.slug, do: chipAdds({ ...a, tpick: o.slug }, o, data.things) })} className="min-h-[44px] text-ink underline underline-offset-2">{o.name}</button> })}</>}</p>; })()}
+            return <p className="text-mute">{tp("cureMin", { n: nn, cure: t.treatment.label })}{o && <> {tp.rich("cureOther", { n: n0, cure: o.treatment!.label, trip: () => <button type="button" onClick={() => pickTrip(o.slug)} className="min-h-[44px] text-ink underline underline-offset-2">{o.name}</button> })}</>}</p>; })()}
           <p>{T.stops}</p>
-          {also.length > 0 && <p className="text-mute">{tp("alsoGood")}{" "}{also.map((x, i) => <span key={x.slug}>{i > 0 && ", "}<button type="button" onClick={() => save({ ...a, tpick: x.slug, do: chipAdds({ ...a, tpick: x.slug }, data.trips[x.slug], data.things) })} className="min-h-[44px] text-ink underline underline-offset-[3px]">{tp("tripNights", { trip: x.name, n: x.nights })}</button></span>)}</p>}
+          {also.length > 0 && <p className="text-mute">{tp("alsoGood")}{" "}{also.map((x, i) => <span key={x.slug}>{i > 0 && ", "}<button type="button" onClick={() => pickTrip(x.slug)} className="min-h-[44px] text-ink underline underline-offset-[3px]">{tp("tripNights", { trip: x.name, n: x.nights })}</button></span>)}</p>}
           {(() => { // "Anything special?" (Dulan, 2026-12-06)
             const sp = specials(a), nm = (c: Special) => tp(`opt.sp.${c}`), has = sp.filter((c) => specialMet(a, t, c, data.things)), miss = sp.filter((c) => !has.includes(c));
             const none = miss.filter((c) => !Object.values(data.trips).some((x) => hasSpecial(a, x, c, data.things) || x.slug === SPECIAL_TRIPS[c][0])), ask = miss.filter((c) => !none.includes(c));
             return <>
               {has.length > 0 && <p className="text-mute">{tp("spHas", { list: has.map(nm).join(", ") })}</p>}
               {ask.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("spAsk", { list: ask.map(nm).join(", ") })}</p>}
-              {none.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("spNone", { list: none.map(nm).join(", ") })}</p>}
+              {none.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp.rich("spNone", { list: none.map(nm).join(", "), talk: talkLink })}</p>}
               {a.sp?.includes("been") && !CLASSIC_LOOP.includes(t.slug) && <p className="text-mute">{tp("spBeen")}</p>}
             </>; })()}
           {typeof a.mon === "number" && mt?.season?.ok.includes(a.mon) && ( // the month note in an "OK" month (Dulan, 2026-12-06)
@@ -282,6 +312,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
           {pace && <p className="text-mute">{tp("moves", { n: pace.stops - 1, m: pace.nights })}{tooFast(pace) ? " " + tp("fewerMoves") : ""}</p>}
           {hard.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("oneHard", { list: hard.join(", ") })}</p>}
           <p className="text-mute">{tp("line", { feels: feelLabel(tp, a.feel ?? []), level: a.level ? tl(a.level) : "", people: tp("opt.people", { n: heads }) })}{ch ? tp("kidsIn", { n: ch }) : ""}{typeof a.mon === "number" ? tp("arriving", { month: months.long(a.mon) }) : ""}{a.hm === 1 ? tp("hmCake") : ""}</p>
+          <div aria-label={tp("soFar")} role="group" className="grid rounded-[16px] bg-tint px-4 py-2 lg:hidden"><h2 className="pt-1.5 text-[17px] font-semibold">{tp("soFar")}</h2>{rowList(false)}</div>
           <p className="text-[34px] font-medium tabular-nums">{formatMoney(priced.total)} <small className="text-base font-normal text-mute">{tp("totalEach", { price: formatMoney(priced.perPerson) })}</small></p>
           {a.who === "solo" && <p className="text-mute">{tp("soloLine", { night: formatMoney(Math.round(priced.total / nn)), duo: formatMoney(planPrice({ ...a, who: "couple", hm: 0, level: a.level ?? "Boutique" }, t, data.settings, data.prices, data.vehicles).perPerson) })}</p>}
           {(() => { // "Good to know" (Dulan, 2026-12-06): facts we have; the needs the guest ticked are in bold
@@ -304,6 +335,8 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
               <button key={id} type="button" aria-pressed={on} onClick={() => save({ ...a, do: on ? (a.do ?? []).filter((x) => x !== id) : [...(a.do ?? []), id] })}
                 className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-left ${on ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>
                 <span aria-hidden>{on ? "✓" : "+"}</span>{data.things[id]?.name} <AddPrice usd={xp(id)} /></button>); })}</div>
+            {/* phones: the total right under the extras, as it changes (Dulan, 2026-12-10) */}
+            <p aria-live="polite" className="font-semibold tabular-nums lg:hidden">{tp("totalNow", { price: formatMoney(priced.total) })}</p>
             {(a.do?.length ?? 0) > 0 && sug.length > 0 && <p className="text-small text-mute">{tp("ideas")}</p>}
           </div>}
           {ch > 0 && <p className="text-small text-mute">{tp("childAges", { ages: childAges(a).join(", ") })}</p>}
@@ -319,20 +352,20 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     </div>);
 
   return (
-    <div ref={top} className="mx-auto grid max-w-[1180px] scroll-mt-24 grid-cols-[minmax(0,1fr)] gap-5 px-4 pb-24 pt-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+    <div ref={top} className={`${ready ? "" : "kwait"} mx-auto grid max-w-[1180px] scroll-mt-24 grid-cols-[minmax(0,1fr)] gap-5 px-4 pb-24 pt-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start`}>
       <div className="grid gap-4">
         <div className="flex items-center gap-3">
           {back ? <button type="button" onClick={() => goBack(back)} className="inline-flex min-h-[44px] items-center gap-1 font-medium"><Icon name="back" size={18} /> {tp("back")}</button>
             : <Link href="/" className="inline-flex min-h-[44px] items-center gap-1 font-medium"><Icon name="back" size={18} /> {tp("home")}</Link>}
-          <div className="h-2 flex-1 overflow-hidden rounded-full bg-tint" aria-hidden><i className="block h-full bg-ink transition-[width]" style={{ width: `${nx ? ((num - 1) / of) * 100 : 100}%` }} /></div>
-          <span className="text-small font-semibold tabular-nums">{nx ? (a.who === undefined ? tp("step1") : tp("stepOf", { num, of })) : tp("done")}</span>
+          <div className="h-2 flex-1 overflow-hidden rounded-full bg-tint" aria-hidden><i className="block h-full bg-ink transition-[width]" style={{ width: `${left ? ((num - 1) / of) * 100 : 100}%` }} /></div>
+          <span className="text-small font-semibold tabular-nums">{editing ? tp("changing") : nx ? (a.who === undefined ? tp("step1") : stepLabel) : tp("done")}</span>
         </div>
         {/* mockup: Kotiya in a lime box, the question in a speech bubble */}
         <div className="flex items-center gap-2.5 sm:gap-3.5">
           <span className="w-[72px] shrink-0 rounded-[18px] bg-lime p-1 sm:w-[104px] sm:rounded-[22px] sm:p-1.5"><Image src="/img/kotiya.svg" alt={tp("kotiyaAlt")} width={96} height={96} className="h-auto w-full motion-safe:animate-[bounce_1s_ease-out_1]" key={nx ?? "done"} /></span>
-          <div className="min-w-0 flex-1 rounded-[22px_22px_22px_6px] bg-page px-3.5 py-3 sm:px-5 sm:py-4">{pre && <p className="text-[14.5px] text-mute sm:text-[15px]">{pre}</p>}<h1 className="text-[clamp(22px,3.2vw,34px)] font-medium leading-tight tracking-tight">{q}</h1></div>
+          <div className="min-w-0 flex-1 rounded-[22px_22px_22px_6px] bg-page px-3.5 py-3 sm:px-5 sm:py-4">{pre && <p className="text-[14.5px] text-mute sm:text-[15px]">{pre}</p>}<h1 ref={qh} tabIndex={-1} className="text-[clamp(22px,3.2vw,34px)] font-medium leading-tight tracking-tight focus:outline-none">{q}</h1></div>
         </div>
-        <div aria-live="polite">{body}{result}</div>
+        <div>{body}{result}</div>
         {nx && <p className="text-center text-small text-mute">{tp("ends")}</p>}
       </div>
       {summary}

@@ -38,7 +38,8 @@ body {
   font: 400 17px/1.55 var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
-:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+/* --focus: a dark area sets it to white so the ring shows there (Dulan, 2026-12-10) */
+:focus-visible { outline: 3px solid var(--focus, var(--color-ink)); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
