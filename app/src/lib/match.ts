@@ -1,7 +1,8 @@
 /**
  * Trip match (decisions.md 2026-12-05; the mockup's kMatch): scores every listed trip from its own days (things to do and their
  * feeling tags, nights at a beach stop), the group and the season, and returns the best fit plus a shorter and a longer trip,
- * each with 2 "why it fits" lines. Used by home "Plan your kind of trip"; the planner ranks with rankTrips (planner.ts chooseTrip).
+ * each with 2 "why it fits" lines. One engine (Dulan, 2026-12-10): home "Plan your kind of trip" and the planner (planner.ts fitsFor) both rank
+ * with rankTrips, with the same trip rule (tripAllowed) and the same pace by group (groupCalm), so the same answers give the same trip.
  * Checked against the mockup: match.test-data.json. Months are 0–11.
  */
 import { FEEL_TAGS, type Feel } from "@/lib/planner";
@@ -14,6 +15,8 @@ export const isSeason = (k: string | null | undefined): k is Season => !!k && k 
 
 export type MatchDay = { dayLabel: string; placeText: string; included: string[]; addOns: string[]; effort?: string };
 export type MatchTrip = { slug: string; nights: number; whoFor: string[]; isPick: boolean; seasonType?: string | null;
+  /** The trip has Ayurveda treatments: shown only when Ayurveda is ticked (tripAllowed). */
+  treatment?: boolean;
   /** The trip's season type: great and OK months, and the note for an OK month. null = good all year. */
   season: { great: number[]; ok: number[]; okNote: string | null } | null; days: MatchDay[] };
 /** months: the months it runs (0–11); null or missing = all year. */
@@ -28,7 +31,20 @@ export type MatchResult = { slug: string; role: Role; why: Why[]; note: string |
 export type When = Season | readonly number[];
 /** calm (Dulan, 2026-12-06): fewer = -40% for mostly one-night stops at `nights` (default the trip's), noClimb = -40% for a Hard day. */
 export type Calm = { fewer: boolean; noClimb: boolean; nights?: number };
-export type Ask = { feel: Feel[]; who?: string | null; when?: When | null; calm?: Calm | null };
+/** hm: a honeymoon; ayur: Ayurveda ticked (tripAllowed). Home asks neither, so both are off there. */
+export type Ask = { feel: Feel[]; who?: string | null; when?: When | null; calm?: Calm | null; hm?: boolean; ayur?: boolean };
+/** Trips only for honeymooners ("Barefoot South Coast", the short one, suits anyone) (Dulan, 2026-12-10). */
+export const HONEYMOON_ONLY: readonly string[] = ["honeymoon", "summer-honeymoon"];
+/** Ayurveda trips only when Ayurveda is ticked, honeymoon trips only for a honeymoon: on home and in the planner (Dulan, 2026-12-10). */
+export const tripAllowed = (t: { slug: string; treatment?: unknown }, ask: { hm?: boolean; ayur?: boolean }) =>
+  (!!ask.ayur || !t.treatment) && (!!ask.hm || !HONEYMOON_ONLY.includes(t.slug));
+/** Pace by group (Dulan, 2026-12-06), the same on home and in the planner: slow travellers and families with a child under 12
+ * get fewer hotel changes; "How do you like to travel?" (pace) adds to it. Not answered yet: slow travellers also get no hard climbs
+ * (home has no pace question). young: a child under 12 (home's family price is for a child of 8). */
+export function groupCalm(who: string | null | undefined, o: { young?: boolean; pace?: readonly string[] | null } = {}): Calm {
+  const p = o.pace ?? (who === "slow" ? ["noclimb"] : []);
+  return { fewer: who === "slow" || (who === "families" && (o.young ?? true)) || p.includes("fewer"), noClimb: p.includes("noclimb") || p.includes("easy") };
+}
 const monthsOf = (w: When): readonly number[] => (typeof w === "string" ? SEASONS[w] : w);
 
 const WEIGHT = [1, 0.6];
@@ -45,7 +61,7 @@ const FB = 0.6;
 export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, MatchThing>) {
   const { feel, who, when, calm } = ask;
   const has = (id: string, f: Feel) => !!things[id] && things[id].feelings.some((t) => FEEL_TAGS[f].includes(t));
-  return trips.map((T) => {
+  return trips.filter((T) => tripAllowed(T, ask)).map((T) => {
     const D = T.days.map((d) => ({ ...d, coast: beachDays([d]), place: d.placeText.split(" to ").pop() ?? d.placeText }));
     const inc = new Set(D.flatMap((d) => d.included)), all = new Set([...inc, ...D.flatMap((d) => d.addOns)]);
     let fs = 0, ws = 0;
@@ -81,8 +97,8 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
 export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, MatchThing>): MatchResult[] {
   const { feel, when } = ask;
   const has = (id: string, f: Feel) => !!things[id] && things[id].feelings.some((t) => FEEL_TAGS[f].includes(t));
-  // Home "Slow and easy": fewer moves and no hard climbs (Dulan, 2026-12-06).
-  const scored = rankTrips({ ...ask, calm: ask.who === "slow" ? { fewer: true, noClimb: true } : ask.calm }, trips, things);
+  // Pace by group (groupCalm): home "Slow and easy" gets fewer moves and no hard climbs, families fewer moves.
+  const scored = rankTrips({ ...ask, calm: ask.calm ?? groupCalm(ask.who) }, trips, things);
   if (!scored.length) return [];
   type R = (typeof scored)[number];
   const b = scored[0], ok = (r: R) => !feel.length || r.fit >= b.fit / 2;
