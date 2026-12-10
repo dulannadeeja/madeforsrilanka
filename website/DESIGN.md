@@ -158,6 +158,7 @@ Final. Change only if Dulan asks.
 **Computers (960 px and wider)**
 - Bar: full logo 38 px tall, page links, Plan my trip (lime pill), always visible.
 - At the top: flat stone bar, 14 px above and below. After 24 px of scrolling: floating stone bar, 28 px corners, hairline edge, soft shadow, 8 px inside.
+- **Same height (Dulan, 2026-12-10):** the floating bar takes exactly the height of the flat bar (74 px on computers, 92 px on phones), with less space around it. A height change moved the page near 24 px and made it jump up and down by itself.
 
 **Phones and tablets (under 960 px)**
 - Top of the page: full logo (28 px; 25 px at 375 px or less; 21 px at 340 px or less; 38 px on tablets) + menu button. No Plan my trip in the bar, because the hero has its own big button.
