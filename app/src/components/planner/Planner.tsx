@@ -97,7 +97,8 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   // Home "Plan your kind of trip" feelings, 1 or 2 (older keys in old links are moved to the new tiles).
   const feelPre = [...new Set((preset.feel ?? "").split(",").map(toFeel).filter((f): f is Feel => !!f))].slice(0, 2);
   const curSel = sel ?? a.feel ?? feelPre, curPace = psel ?? a.pace ?? [], curSp = ssel ?? a.sp ?? [];
-  const set = (p: Partial<Answers>) => { save(keepExtras(withDeps({ ...a, tpick: undefined, ...p }, p), p)); setEditing(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
+  // "Help me choose" again asks the holiday length again, the old one marked (Dulan, 2026-12-10).
+  const set = (p: Partial<Answers>) => { save(keepExtras(withDeps({ ...a, tpick: undefined, ...p }, p), p)); setEditing(editing && p.len === "help" && a.hol !== undefined ? "hol" : null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
   // Change one answer from "Your trip so far" (Dulan, 2026-12-10): tapping a row only opens that question, with the
   // current answer marked; nothing is removed. A new pick changes that answer; answers that depend on it are asked next:
   // a new group's follow-up questions, the holiday length for "Help me choose".
