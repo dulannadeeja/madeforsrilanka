@@ -6,7 +6,7 @@ import TKT from "@/db/seed/ticket-prices.json";
 import { maxShorter, type Day } from "@/lib/trips/days";
 import { settings, experiences } from "@/lib/pricing/test-context";
 import type { MatchThing, MatchTrip } from "./match";
-import { alsoTrips, chooseTrip, paceOf, swapsFor, childAges, nightsDelta, planPrice, steps, thingsFor, type Answers, type PlannerThing, type PlannerTrip } from "./planner";
+import { alsoTrips, chooseTrip, HONEYMOON_ONLY, paceOf, swapsFor, childAges, nightsDelta, planPrice, steps, thingsFor, type Answers, type PlannerThing, type PlannerTrip } from "./planner";
 
 // Golden answers from the mockup's own planner (kTrip, kND, kDoAll, kPrice), made by loading it in a browser.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -41,14 +41,28 @@ describe("Kotiya planner matches the mockup", () => {
   const G = golden as unknown as G[];
   it(`chooses the same trip, nights and price (${G.length} answer sets)`, () => {
     const bad: string[] = [];
+    let changed = 0;
     for (const g of G) {
       const a: Answers = { ...g.k, level: "Boutique", do: g.do };
+      // Changed on purpose (Dulan, 2026-12-10): Ayurveda trips only with Ayurveda ticked, honeymoon trips only for a honeymoon.
+      const off = (s: string) => (!a.ayur && !!trips[s]?.treatment) || (a.hm !== 1 && HONEYMOON_ONLY.includes(s));
+      if (off(g.trip) || (g.also ?? []).some(off)) { changed++; continue; }
       const t = chooseTrip(a, trips, M, things), nd = nightsDelta(a, t), p = planPrice(a, t, settings, experiences), also = alsoTrips(a, trips, M, things).map((x) => x.slug);
       const mt = M.trips.find((x: MatchTrip) => x.slug === t.slug)!, pace = paceOf(mt.days, mt.nights, t.nights + nd);
       if (g.pace && JSON.stringify(pace) !== JSON.stringify(g.pace)) bad.push(JSON.stringify({ k: g.k, trip: t.slug, want: g.pace, got: pace }));
       if (t.slug !== g.trip || nd !== g.nd || p.total !== g.total || p.perPerson !== g.per || JSON.stringify(also) !== JSON.stringify(g.also ?? [])) bad.push(JSON.stringify({ k: g.k, want: [g.trip, g.nd, g.total, g.per, g.also], got: [t.slug, nd, p.total, p.perPerson, also] }));
     }
     expect(bad.slice(0, 5)).toEqual([]);
+    expect(changed).toBeLessThan(G.length / 2);
+  });
+  it("offers Ayurveda trips only with Ayurveda ticked, and honeymoon trips only for a honeymoon (Dulan, 2026-12-10)", () => {
+    for (const g of G) {
+      const a: Answers = { ...g.k, level: "Boutique", do: g.do };
+      for (const t of [chooseTrip(a, trips, M, things), ...alsoTrips(a, trips, M, things)]) {
+        if (!a.ayur) expect(t.treatment, `${t.slug} for ${JSON.stringify(g.k)}`).toBeNull();
+        if (a.hm !== 1) expect(HONEYMOON_ONLY, `${t.slug} for ${JSON.stringify(g.k)}`).not.toContain(t.slug);
+      }
+    }
   });
   it("offers the same things to add, picks and steps", () => {
     const bad: string[] = [];

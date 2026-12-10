@@ -35,6 +35,10 @@ export const SPECIAL_TRIPS: Record<Exclude<Special, "been">, [string | null, str
 /** Trips the planner picks by name (checked against the data in planner-names.test.ts). Ayurveda by nights: 21+, 10–20, 8–9. */
 export const AYUR_TRIPS = { long: "winter-sun", mid: "ayurveda-retreat", short: "culture-calm" } as const;
 export const HONEYMOON_TRIPS = { summer: "summer-honeymoon", short: "beach-romance", main: "honeymoon" } as const;
+/** Trips only for honeymooners ("Barefoot South Coast", the short one, suits anyone) (Dulan, 2026-12-10). */
+export const HONEYMOON_ONLY: readonly string[] = [HONEYMOON_TRIPS.main, HONEYMOON_TRIPS.summer];
+/** Ayurveda trips (with treatments) only when Ayurveda is ticked; honeymoon trips only for a honeymoon (Dulan, 2026-12-10). */
+const allowed = (a: Answers, t: PlannerTrip | undefined) => !!t && (!!a.ayur || !t.treatment) && (a.hm === 1 || !HONEYMOON_ONLY.includes(t.slug));
 /** The trips a stretched or shortened plan starts from, in summer (May–Sep) and the rest of the year. */
 export const CORE_TRIPS = { summer: ["green-season-east", "summer-island", "summer-family"], main: ["the-classic", "deep-dive", "full-island", "grand-island", "winter-sun"] } as const;
 /** "Been here before": trips built on the classic loop lose 40%. */
@@ -159,7 +163,8 @@ export function fitsFor(a: Answers, trips: Record<string, PlannerTrip>, m: Match
   const n = nights(a), been = !!a.sp?.includes("been");
   if (!n) return [];
   return rankTrips({ feel: a.feel ?? [], who: a.who ? MATCH_WHO[a.who] : null, when: typeof a.mon === "number" ? [a.mon] : null, calm: { fewer: fewerMoves(a), noClimb: noClimb(a), nights: n } }, m.trips, m.things)
-    .filter((r) => trips[r.T.slug] && n >= r.T.nights - trips[r.T.slug].maxShort && n <= r.T.nights + 14)
+    .filter((r) => allowed(a, trips[r.T.slug]))
+    .filter((r) => n >= r.T.nights - trips[r.T.slug].maxShort && n <= r.T.nights + 14)
     .map((r) => ({ slug: r.T.slug, nights: r.T.nights, fit: r.fit, s: (r.score / r.lf) * Math.max(0.5, 1 - 0.05 * Math.abs(n - r.T.nights)) * (been && CLASSIC_LOOP.includes(r.T.slug) ? 0.6 : 1) }))
     .sort((x, y) => y.s - x.s || Math.abs(x.nights - n) - Math.abs(y.nights - n) || (x.slug < y.slug ? -1 : 1));
 }
@@ -206,7 +211,7 @@ export function chooseTrip(a: Answers, trips: Record<string, PlannerTrip>, m: Ma
   }
   if (L.length) return by(L[0].slug);
   const sum = typeof a.mon === "number" && a.mon >= 4 && a.mon <= 8;
-  const core = (sum ? CORE_TRIPS.summer : CORE_TRIPS.main).map(by).filter(Boolean);
+  const core = (sum ? CORE_TRIPS.summer : CORE_TRIPS.main).map(by).filter((t) => allowed(a, t));
   return core.reduce((x, y) => (Math.abs(y.nights - n) < Math.abs(x.nights - n) ? y : x));
 }
 
