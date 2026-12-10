@@ -139,6 +139,8 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   // A tapped "Also good" trip keeps the extras it also offers, plus its "Anything special?" ones (Dulan, 2026-12-10).
   const pickTrip = (slug: string) => { const n = { ...a, tpick: slug }, T2 = data.trips[slug], ids = new Set(thingsFor(n, T2, data.things).list.map((x) => x.id));
     save({ ...n, do: [...new Set([...(a.do ?? []).filter((id) => ids.has(id)), ...chipAdds(n, T2, data.things)])] }); };
+  // "Ask us on WhatsApp" and "Message us" open the "Talk to us" sheet (Dulan, 2026-12-10).
+  const talkLink = (x: React.ReactNode) => <button type="button" onClick={() => setTalk(true)} className="inline-flex min-h-[44px] items-center text-ink underline underline-offset-2">{x}</button>;
   const reset = () => { moved.current = true; save({}); clear(); setEditing(null); setUndo(null); };
   const t = chooseTrip(a, data.trips, data.match, data.things), also = alsoTrips(a, data.trips, data.match, data.things), T = data.trips[t.slug], nd = nightsDelta(a, t), n0 = nights(a);
   const priced = n0 ? planPrice({ ...a, level: a.level ?? "Boutique" }, t, data.settings, data.prices, data.vehicles) : null;
@@ -256,7 +258,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     body = (
       <div className="grid gap-4">
         {kidsStep ? <>{counter(tp("gAdults"), 0, ga, L.a)}{counter(tp("gKids"), 1, gc, GROUP.kids.c)}</> : counter(tp("gPeople"), 0, ga, L.a)}
-        <p className="text-mute">{kidsStep ? tp("gMoreKids", { a: GROUP.kids.a[1], c: GROUP.kids.c[1] }) : tp("gMore", { n: L.a[1] })}</p>
+        <p className="text-mute">{kidsStep ? tp.rich("gMoreKids", { a: GROUP.kids.a[1], c: GROUP.kids.c[1], talk: talkLink }) : tp.rich("gMore", { n: L.a[1], talk: talkLink })}</p>
         <Button variant="ink" large onClick={() => set(kidsStep ? { kids: `${ga},${gc}` } : { [nx]: ga })}>{tp("continueGroup", { label })} <Icon name="chev" /></Button>
       </div>);
   }
@@ -309,7 +311,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
             return <>
               {has.length > 0 && <p className="text-mute">{tp("spHas", { list: has.map(nm).join(", ") })}</p>}
               {ask.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("spAsk", { list: ask.map(nm).join(", ") })}</p>}
-              {none.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("spNone", { list: none.map(nm).join(", ") })}</p>}
+              {none.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp.rich("spNone", { list: none.map(nm).join(", "), talk: talkLink })}</p>}
               {a.sp?.includes("been") && !CLASSIC_LOOP.includes(t.slug) && <p className="text-mute">{tp("spBeen")}</p>}
             </>; })()}
           {typeof a.mon === "number" && mt?.season?.ok.includes(a.mon) && ( // the month note in an "OK" month (Dulan, 2026-12-06)
