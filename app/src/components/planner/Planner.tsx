@@ -73,6 +73,8 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   useEffect(() => { if (JSON.stringify(saved) !== JSON.stringify(raw)) save(saved); }, [rawText, today]);
   const [sel, setSel] = useState<Feel[] | null>(null), [dsel, setDsel] = useState<string[] | null>(null), [psel, setPsel] = useState<Pace[] | null>(null), [ssel, setSsel] = useState<(Special | Need)[] | null>(null), [lnum, setLnum] = useState<number | null>(null), [gn, setGn] = useState<number[] | null>(null), [talk, setTalk] = useState(false);
   const [editing, setEditing] = useState<Step | null>(null), [dropped, setDropped] = useState<Feel | null>(null);
+  // The plan before a change from "Your trip so far" that asks new questions: Back puts it back (Dulan, 2026-12-10).
+  const [undo, setUndo] = useState<Answers | null>(null);
   const top = useRef<HTMLDivElement>(null), done = useRef(false);
   // Presets from links: group, feelings and month (home "Plan your kind of trip"), a trip's nights (trip page), saved things to do.
   // the dark price bar on phones: lift the "Talk to us" button above it
@@ -98,7 +100,9 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const feelPre = [...new Set((preset.feel ?? "").split(",").map(toFeel).filter((f): f is Feel => !!f))].slice(0, 2);
   const curSel = sel ?? a.feel ?? feelPre, curPace = psel ?? a.pace ?? [], curSp = ssel ?? a.sp ?? [];
   // "Help me choose" again asks the holiday length again, the old one marked (Dulan, 2026-12-10).
-  const set = (p: Partial<Answers>) => { save(keepExtras(withDeps({ ...a, tpick: undefined, ...p }, p), p)); setEditing(editing && p.len === "help" && a.hol !== undefined ? "hol" : null); setDropped(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
+  const set = (p: Partial<Answers>) => { const n = keepExtras(withDeps({ ...a, tpick: undefined, ...p }, p), p); save(n);
+    if (editing) setUndo(nextStep(n) ? a : null); else if (!nextStep(n)) setUndo(null);
+    setEditing(editing && p.len === "help" && a.hol !== undefined ? "hol" : null); setDropped(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
   // Change one answer from "Your trip so far" (Dulan, 2026-12-10): tapping a row only opens that question, with the
   // current answer marked; nothing is removed. A new pick changes that answer; answers that depend on it are asked next:
   // a new group's follow-up questions, the holiday length for "Help me choose".
@@ -113,6 +117,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     requestAnimationFrame(() => { if (innerWidth < 1024) top.current?.scrollIntoView({ block: "start" }); }); };
   // Back: while looking at a question from "Your trip so far", go back to the trip, nothing changed; otherwise take the last answer back.
   const goBack = (s: Step) => { clear(); if (editing) { setEditing(null); return; }
+    if (undo) { save(undo); setUndo(null); return; }
     const k: Step = s === "hol" ? "len" : s, n = { ...a }; delete n[k]; delete n.tpick; if (k === "len") delete n.hol; save(n); };
   // Is this the answer the guest had before changing it? (marked with a ring)
   const was = (s: Step, v: unknown) => editing === s && a[s] === v;
@@ -123,7 +128,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     if (n.do.every((id) => ids.has(id))) return n;
     const m = { ...n }; delete m.do; return m;
   };
-  const reset = () => { save({}); clear(); setEditing(null); };
+  const reset = () => { save({}); clear(); setEditing(null); setUndo(null); };
   const t = chooseTrip(a, data.trips, data.match, data.things), also = alsoTrips(a, data.trips, data.match, data.things), T = data.trips[t.slug], nd = nightsDelta(a, t), n0 = nights(a);
   const priced = n0 ? planPrice({ ...a, level: a.level ?? "Boutique" }, t, data.settings, data.prices, data.vehicles) : null;
   const [ad, ch] = people(a), heads = ad + ch;
