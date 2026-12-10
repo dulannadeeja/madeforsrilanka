@@ -6,7 +6,7 @@ import TKT from "@/db/seed/ticket-prices.json";
 import { maxShorter, type Day } from "@/lib/trips/days";
 import { settings, experiences } from "@/lib/pricing/test-context";
 import type { MatchThing, MatchTrip } from "./match";
-import { alsoTrips, chooseTrip, HONEYMOON_ONLY, paceOf, swapsFor, childAges, nightsDelta, planPrice, steps, thingsFor, type Answers, type PlannerThing, type PlannerTrip } from "./planner";
+import { alsoTrips, applyPick, chooseTrip, HONEYMOON_ONLY, nextStep, pickTripAnswers, undoAfter, paceOf, swapsFor, childAges, nightsDelta, planPrice, steps, thingsFor, type Answers, type PlannerThing, type PlannerTrip } from "./planner";
 
 // Golden answers from the mockup's own planner (kTrip, kND, kDoAll, kPrice), made by loading it in a browser.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -53,7 +53,8 @@ describe("Kotiya planner matches the mockup", () => {
       if (t.slug !== g.trip || nd !== g.nd || p.total !== g.total || p.perPerson !== g.per || JSON.stringify(also) !== JSON.stringify(g.also ?? [])) bad.push(JSON.stringify({ k: g.k, want: [g.trip, g.nd, g.total, g.per, g.also], got: [t.slug, nd, p.total, p.perPerson, also] }));
     }
     expect(bad.slice(0, 5)).toEqual([]);
-    expect(changed).toBeLessThan(G.length / 2);
+    // 444 of the sets had an Ayurveda or honeymoon trip the guest did not choose; any other change is a failure.
+    expect(changed).toBe(444);
   });
   it("offers Ayurveda trips only with Ayurveda ticked, and honeymoon trips only for a honeymoon (Dulan, 2026-12-10)", () => {
     for (const g of G) {
@@ -100,5 +101,50 @@ describe("Kotiya planner matches the mockup", () => {
     expect(paceOf(d, 5, 5)).toEqual({ stops: 3, ones: 1, nights: 5 });
     expect(paceOf(d, 5, 4)).toEqual({ stops: 3, ones: 2, nights: 4 }); // a beach night goes first
     expect(paceOf(d, 5, 8)).toEqual({ stops: 3, ones: 1, nights: 8 }); // extra nights at the last beach stop
+  });
+});
+
+// Changing answers from "Your trip so far" (Dulan, 2026-12-10).
+describe("changing one answer", () => {
+  const full: Answers = { who: "couple", hm: 0, pace: [], mon: 1, len: 10, feel: ["beach"], sp: [], do: [], level: "Boutique" };
+  it("a new pick changes only that answer", () => {
+    expect(applyPick(full, { mon: 2 }, trips, M, things)).toMatchObject({ ...full, mon: 2 });
+    expect(nextStep(applyPick(full, { level: "Luxury" }, trips, M, things))).toBeNull();
+  });
+  it("a new group asks its follow-up questions; the same group keeps them", () => {
+    const fam = applyPick(full, { who: "family" }, trips, M, things);
+    expect(fam.hm).toBeUndefined();
+    expect(nextStep(fam)).toBe("kids");
+    expect(applyPick(full, { who: "couple" }, trips, M, things).hm).toBe(0);
+  });
+  it("nights as a number drop the holiday length; 'Help me choose' keeps it", () => {
+    const help: Answers = { ...full, len: "help", hol: 2 };
+    expect(applyPick(help, { len: 14 }, trips, M, things).hol).toBeUndefined();
+    expect(applyPick(help, { len: "help" }, trips, M, things).hol).toBe(2);
+  });
+  it("extras the new trip does not offer are asked again; offered ones stay", () => {
+    const t = chooseTrip(full, trips, M, things), id = thingsFor(full, t, things).list[0].id, picked = { ...full, do: [id] };
+    expect(applyPick(picked, { level: "Luxury" }, trips, M, things).do).toEqual([id]);
+    expect(applyPick({ ...full, do: ["no-such-thing"] }, { mon: 2 }, trips, M, things).do).toBeUndefined();
+  });
+  it("Back after changes that ask new questions puts back the plan from before the first change", () => {
+    const fam = applyPick(full, { who: "family" }, trips, M, things);
+    const u1 = undoAfter(true, null, full, fam);
+    expect(u1).toEqual(full);
+    const longer = applyPick(fam, { len: 14 }, trips, M, things);
+    expect(undoAfter(true, u1, fam, longer)).toEqual(full); // a second change keeps the first plan
+    const kids = applyPick(longer, { kids: "2,1" }, trips, M, things);
+    expect(undoAfter(false, u1, longer, kids)).toEqual(full); // still questions left
+    const done = { ...kids, ages: "5-12" as const };
+    expect(undoAfter(false, u1, kids, done)).toBeNull(); // every answer in: nothing to put back
+    expect(undoAfter(true, null, full, applyPick(full, { mon: 3 }, trips, M, things))).toBeNull();
+  });
+  it("a tapped 'Also good' trip keeps the extras it also offers", () => {
+    const also = alsoTrips(full, trips, M, things)[0], ids = thingsFor({ ...full, tpick: also.slug }, also, things).list.map((x) => x.id);
+    const picked = { ...full, do: [ids[0], "no-such-thing"] };
+    const n = pickTripAnswers(picked, also.slug, trips, things);
+    expect(n.tpick).toBe(also.slug);
+    expect(n.do).toContain(ids[0]);
+    expect(n.do).not.toContain("no-such-thing");
   });
 });
