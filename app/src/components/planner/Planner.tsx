@@ -338,6 +338,8 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
               <button key={id} type="button" aria-pressed={on} onClick={() => save({ ...a, do: on ? (a.do ?? []).filter((x) => x !== id) : [...(a.do ?? []), id] })}
                 className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-left ${on ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>
                 <span aria-hidden>{on ? "✓" : "+"}</span>{data.things[id]?.name} <AddPrice usd={xp(id)} /></button>); })}</div>
+            {/* phones: the total right under the extras, as it changes (Dulan, 2026-12-10) */}
+            <p aria-live="polite" className="font-semibold tabular-nums lg:hidden">{tp("totalNow", { price: formatMoney(priced.total) })}</p>
             {(a.do?.length ?? 0) > 0 && sug.length > 0 && <p className="text-small text-mute">{tp("ideas")}</p>}
           </div>}
           {ch > 0 && <p className="text-small text-mute">{tp("childAges", { ages: childAges(a).join(", ") })}</p>}

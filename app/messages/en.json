@@ -1428,6 +1428,7 @@
     "picked": "{n} picked",
     "nothingExtra": "Nothing extra",
     "rowNone": "None",
+    "totalNow": "Your total now: {price}",
     "total": "Total",
     "withBoutique": "With Boutique hotels for now",
     "priceLater": "Price shows when you pick nights",
