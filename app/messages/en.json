@@ -1392,6 +1392,7 @@
     "ayur": "I'd like Ayurveda treatment days",
     "continueWith": "Continue with {feels}",
     "pickOne": "Pick one or two",
+    "feelSwap": "Two at most, so I took off {feel}.",
     "already": "<b>Already in {trip}:</b> {list}",
     "slowNothing": "The gentle highlights are already in your trip. Nothing extra to add.",
     "nothing": "Nothing extra fits this trip and month. Your trip already has the best of it.",
