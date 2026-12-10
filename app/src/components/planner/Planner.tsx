@@ -231,7 +231,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
       <Button variant="ink" large onClick={() => set({ len: lnum, hol: undefined })}>{tp("continueNights", { n: lnum })} <Icon name="chev" /></Button>
     </div>);
   else if (nx === "len") body = <div className="grid gap-2">{ROWS.len!.filter(([v]) => v !== "help").map(([v, l, s]) => rowBtn("len", v, l, s ?? (a.who === "slow" && (v === 10 || v === 14) ? tp("opt.slowGood") : undefined)))}
-    <button type="button" onClick={() => setLnum(typeof a.len === "number" ? a.len : 10)} className="flex min-h-14 w-full items-center justify-between gap-3 rounded-[16px] bg-card px-4 py-3 text-left shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint">
+    <button type="button" onClick={() => { moved.current = true; setLnum(typeof a.len === "number" ? a.len : 10); }} className="flex min-h-14 w-full items-center justify-between gap-3 rounded-[16px] bg-card px-4 py-3 text-left shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint">
       <span className="grid"><b className="font-semibold">{tp("opt.otherNights")}</b><small className="text-small text-mute">{tp("opt.otherNightsSmall")}</small></span><Icon name="chev" /></button>
     {rowBtn("len", "help", tp("opt.help"))}</div>;
   else if (isGroup(nx) && gn) { // "Another size": any group up to 8 adults and 6 children (Dulan, 2026-12-06)
@@ -255,7 +255,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
       </div>);
   }
   else body = <div className="grid gap-2">{ROWS[nx]!.map(([v, l, s]) => rowBtn(nx, v, l, s))}
-    {isGroup(nx) && <button type="button" onClick={() => setGn([...GROUP[nx].start])} className="flex min-h-14 w-full items-center justify-between gap-3 rounded-[16px] bg-card px-4 py-3 text-left shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint">
+    {isGroup(nx) && <button type="button" onClick={() => { moved.current = true; setGn([...GROUP[nx].start]); }} className="flex min-h-14 w-full items-center justify-between gap-3 rounded-[16px] bg-card px-4 py-3 text-left shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint">
       <span className="grid"><b className="font-semibold">{tp("opt.otherSize")}</b><small className="text-small text-mute">{tp(nx === "kids" ? "opt.otherSizeKids" : "opt.otherSizeSmall")}</small></span><Icon name="chev" /></button>}</div>;
 
   const whoText = a.who === undefined ? "" : a.who === "couple" ? tp(a.hm === 1 ? "who.coupleHm" : "who.couple") : a.who === "family" ? (a.kids ? tp("opt.kids", { a: ad, c: ch }) : tp("who.family"))
