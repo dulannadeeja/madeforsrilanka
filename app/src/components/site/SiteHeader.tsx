@@ -53,12 +53,10 @@ export function SiteHeader() {
     return () => document.removeEventListener("keydown", k);
   }, [menu]);
   const link = "flex min-h-[44px] items-center rounded-full px-3 text-base hover:bg-tint";
-  // Floating keeps the same height as flat (92 px phones, 74 px computers): a height change moved the page, which
-  // flipped floating back and forth near 24 px (Dulan, 2026-12-10).
   // Hides on phones and tablets while home "Plan your kind of trip" passes under it, from its top to its end (body[data-kguide], Dulan 2026-12-09).
   return (
     <header className="sticky top-0 z-40 px-0 pt-[env(safe-area-inset-top,0px)] transition-[transform,visibility] duration-300 motion-reduce:transition-none in-data-[kguide]:invisible in-data-[kguide]:-translate-y-[130%]">
-      <div className={cx("mx-auto max-w-[1280px] px-4 transition-[padding] duration-300", floating ? "py-[15px] lg:py-1.5" : "py-6 lg:py-3.5")}>
+      <div className={cx("mx-auto max-w-[1280px] px-4 transition-[padding] duration-300", floating ? "py-3" : "py-6 lg:py-3.5")}>
         <div className={cx("flex items-center justify-between gap-3 rounded-[28px] transition duration-300", (floating || menu) && "bg-card py-2 pl-5 pr-2 shadow-[0_0_0_1px_var(--color-line),0_10px_30px_rgba(25,25,15,.08)] -mx-3")}>
           <Link href="/" aria-label={t("home")} className="flex min-h-[44px] items-center">
             <Image src="/logo.svg" alt="MadeForSriLanka" width={260} height={38} priority className={cx("h-[28px] w-auto transition-all lg:h-[38px]", floating && "h-[22px] lg:h-[38px]")} />
