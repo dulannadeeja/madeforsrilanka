@@ -75,7 +75,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const [editing, setEditing] = useState<Step | null>(null), [dropped, setDropped] = useState<Feel | null>(null);
   // The plan before a change from "Your trip so far" that asks new questions: Back puts it back (Dulan, 2026-12-10).
   const [undo, setUndo] = useState<Answers | null>(null);
-  const top = useRef<HTMLDivElement>(null), done = useRef(false);
+  const top = useRef<HTMLDivElement>(null), done = useRef(false), qh = useRef<HTMLHeadingElement>(null), moved = useRef(false);
   // Presets from links: group, feelings and month (home "Plan your kind of trip"), a trip's nights (trip page), saved things to do.
   // the dark price bar on phones: lift the "Talk to us" button above it
   const planning = !!nextStep(saved);
@@ -94,13 +94,16 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     if (changed) save(a);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // After each answer, Back, a row tap or Start again, focus goes to the new question, so keyboards go on from there and
+  // screen readers read it (Dulan, 2026-12-10). Not on page load.
+  useEffect(() => { if (moved.current) { moved.current = false; qh.current?.focus(); } });
   // Tapping a row in "Your trip so far" only opens that question; the answer changes only when the guest picks (Dulan, 2026-12-10).
   const a = saved, nx = editing ?? nextStep(a);
   // Home "Plan your kind of trip" feelings, 1 or 2 (older keys in old links are moved to the new tiles).
   const feelPre = [...new Set((preset.feel ?? "").split(",").map(toFeel).filter((f): f is Feel => !!f))].slice(0, 2);
   const curSel = sel ?? a.feel ?? feelPre, curPace = psel ?? a.pace ?? [], curSp = ssel ?? a.sp ?? [];
   // "Help me choose" again asks the holiday length again, the old one marked (Dulan, 2026-12-10).
-  const set = (p: Partial<Answers>) => { const n = keepExtras(withDeps({ ...a, tpick: undefined, ...p }, p), p); save(n);
+  const set = (p: Partial<Answers>) => { moved.current = true; const n = keepExtras(withDeps({ ...a, tpick: undefined, ...p }, p), p); save(n);
     if (editing) setUndo(nextStep(n) ? a : null); else if (!nextStep(n)) setUndo(null);
     setEditing(editing && p.len === "help" && a.hol !== undefined ? "hol" : null); setDropped(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
   // Change one answer from "Your trip so far" (Dulan, 2026-12-10): tapping a row only opens that question, with the
@@ -112,11 +115,11 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     return n;
   };
   const clear = () => { setDropped(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); };
-  const edit = (s: Step) => { clear(); setEditing(s === "hol" ? "len" : s);
+  const edit = (s: Step) => { moved.current = true; clear(); setEditing(s === "hol" ? "len" : s);
     if (s === "len" && typeof a.len === "number" && !ROWS.len!.some(([v]) => v === a.len)) setLnum(a.len);
     requestAnimationFrame(() => { if (innerWidth < 1024) top.current?.scrollIntoView({ block: "start" }); }); };
   // Back: while looking at a question from "Your trip so far", go back to the trip, nothing changed; otherwise take the last answer back.
-  const goBack = (s: Step) => { clear(); if (editing) { setEditing(null); return; }
+  const goBack = (s: Step) => { moved.current = true; clear(); if (editing) { setEditing(null); return; }
     if (undo) { save(undo); setUndo(null); return; }
     const k: Step = s === "hol" ? "len" : s, n = { ...a }; delete n[k]; delete n.tpick; if (k === "len") delete n.hol; save(n); };
   // Is this the answer the guest had before changing it? (marked with a ring)
@@ -128,7 +131,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     if (n.do.every((id) => ids.has(id))) return n;
     const m = { ...n }; delete m.do; return m;
   };
-  const reset = () => { save({}); clear(); setEditing(null); setUndo(null); };
+  const reset = () => { moved.current = true; save({}); clear(); setEditing(null); setUndo(null); };
   const t = chooseTrip(a, data.trips, data.match, data.things), also = alsoTrips(a, data.trips, data.match, data.things), T = data.trips[t.slug], nd = nightsDelta(a, t), n0 = nights(a);
   const priced = n0 ? planPrice({ ...a, level: a.level ?? "Boutique" }, t, data.settings, data.prices, data.vehicles) : null;
   const [ad, ch] = people(a), heads = ad + ch;
@@ -353,9 +356,9 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
         {/* mockup: Kotiya in a lime box, the question in a speech bubble */}
         <div className="flex items-center gap-2.5 sm:gap-3.5">
           <span className="w-[72px] shrink-0 rounded-[18px] bg-lime p-1 sm:w-[104px] sm:rounded-[22px] sm:p-1.5"><Image src="/img/kotiya.svg" alt={tp("kotiyaAlt")} width={96} height={96} className="h-auto w-full motion-safe:animate-[bounce_1s_ease-out_1]" key={nx ?? "done"} /></span>
-          <div className="min-w-0 flex-1 rounded-[22px_22px_22px_6px] bg-page px-3.5 py-3 sm:px-5 sm:py-4">{pre && <p className="text-[14.5px] text-mute sm:text-[15px]">{pre}</p>}<h1 className="text-[clamp(22px,3.2vw,34px)] font-medium leading-tight tracking-tight">{q}</h1></div>
+          <div className="min-w-0 flex-1 rounded-[22px_22px_22px_6px] bg-page px-3.5 py-3 sm:px-5 sm:py-4">{pre && <p className="text-[14.5px] text-mute sm:text-[15px]">{pre}</p>}<h1 ref={qh} tabIndex={-1} className="text-[clamp(22px,3.2vw,34px)] font-medium leading-tight tracking-tight focus:outline-none">{q}</h1></div>
         </div>
-        <div aria-live="polite">{body}{result}</div>
+        <div>{body}{result}</div>
         {nx && <p className="text-center text-small text-mute">{tp("ends")}</p>}
       </div>
       {summary}
