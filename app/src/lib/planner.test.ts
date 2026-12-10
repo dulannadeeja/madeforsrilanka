@@ -183,7 +183,7 @@ describe("one engine with home", () => {
     expect(wrong).toEqual([]);
     expect(n).toBe(ENGINE_SETS);
     expect(other.length).toBe(ENGINE_OTHER);
-  });
+  }, 30_000); // 7,128 answer sets: about 6 s on GitHub's test machine
   it("home shows Ayurveda trips only with the Ayurveda tile, honeymoon-only trips only to Honeymooners, like the planner", () => {
     expect(M.trips.filter((t: MatchTrip) => !tripAllowed(t, {})).map((t: MatchTrip) => t.slug)).toEqual(expect.arrayContaining(["honeymoon", "summer-honeymoon", "ayurveda-retreat"]));
     for (const fs of feels) for (const [, home] of GROUPS) for (const s of Object.values(SEASONS))
