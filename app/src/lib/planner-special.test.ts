@@ -4,7 +4,7 @@ import { chipAdds, chooseTrip, hasSpecial, CLASSIC_LOOP, type Answers } from "@/
 
 // "Anything special?" (Dulan, 2026-12-06), on the real trips and things.
 describe("Anything special?", () => {
-  const ask = (len: number, sp: Answers["sp"]): Answers => ({ who: "couple", hm: 0, pace: [], mob: 0, mon: 1, len, feel: ["hist"], sp, level: "Boutique" });
+  const ask = (len: number, sp: Answers["sp"]): Answers => ({ who: "couple", pace: [], mob: 0, mon: 1, len, feel: ["hist"], sp, level: "Boutique" });
   it("the specialist trip wins within 5 nights; further away, the best trip that can add the thing, with it added", async () => {
     const D = await getPlannerData(), pick = (a: Answers) => chooseTrip(a, D.trips, D.match, D.things);
     expect(pick(ask(14, ["surf"])).slug).toBe("surf-chill");

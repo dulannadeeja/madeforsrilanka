@@ -225,6 +225,34 @@
       "when": 1796580605908,
       "tag": "0031_thing_slots",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796962787559,
+      "tag": "0032_slow_trip_routes",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796968641009,
+      "tag": "0033_real_season_months",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796968815054,
+      "tag": "0034_who_for_groups",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1796969216215,
+      "tag": "0035_sandcastles_wording",
+      "breakpoints": true
     }
   ]
 }

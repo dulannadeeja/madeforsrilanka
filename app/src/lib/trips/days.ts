@@ -66,7 +66,8 @@ export function stayNights(days: Day[], o: { beachNights?: number; east?: boolea
   return m;
 }
 
-const isTreatment = (d: Day) => /treatment|Ayurveda/i.test(d.title);
+/** An Ayurveda treatment day (its title says so). */
+export const isTreatment = (d: Pick<Day, "title">) => /treatment|Ayurveda/i.test(d.title);
 /** How many nights a trip can lose: one from each stop with 2+ nights (not treatment days). */
 export function maxShorter(days: Day[]) {
   const st = days.length && isDeparture(days[days.length - 1]) ? days.slice(0, -1) : days;
