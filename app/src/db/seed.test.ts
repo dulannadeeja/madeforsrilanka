@@ -16,9 +16,9 @@ beforeAll(async () => {
 }, 60_000);
 
 describe("database + sample data", () => {
-  it("has the 23 listed trips, 7 hidden ones and the right names", async () => {
+  it("has the 24 listed trips, 7 hidden ones and the right names", async () => { // 24 with Misty Hills & Sea Breeze (decisions.md 2026-12-11)
     const all = await db.select().from(t.trips);
-    expect(all.filter((x) => !x.isHidden).length).toBe(23);
+    expect(all.filter((x) => !x.isHidden).length).toBe(24);
     expect(all.filter((x) => x.isHidden).length).toBe(7);
     const fl = all.find((x) => x.slug === "the-classic")!;
     expect(fl.name).toBe("First Love");
