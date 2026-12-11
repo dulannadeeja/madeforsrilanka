@@ -1,7 +1,7 @@
 /** A trip plan (the guest's choices) → days, stays and the price. Used by the trip page in the browser and by booking on the server. */
 import { costModelOn, withMargin, experiencePrice, ticketCost, get, hotelAdjustment, peakNights, priceTrip, rooms as roomCount, heads as headCount, type HotelLevel, type TripPlan } from "@/lib/pricing";
 import { tripCost, tripTickets } from "./cost-info";
-import { addNights, dayPlaces, isDeparture, maxShorter, MAX_ADDED_NIGHTS, shorten, stayNights, stopNumbers, type Day } from "@/lib/trips/days";
+import { addNights, beachPlan, dayPlaces, isDeparture, maxShorter, MAX_ADDED_NIGHTS, shorten, stayNights, stopNumbers, type Day } from "@/lib/trips/days";
 import { dayLoad, longer, type DayLoad, type LoadData } from "@/lib/trips/day-load";
 import { orderDay, type Clash, type Placed } from "@/lib/trips/day-order";
 import type { TripDetail } from "@/lib/data/trip";
@@ -13,6 +13,7 @@ export type Plan = {
   nd: number; // nights changed: > 0 beach nights at the end, < 0 shorter
   mob: boolean; fly: boolean; ayx: boolean; lang: "English" | "German"; up: boolean; adds: string[]; variant: string;
   drop: string[]; // included activities the guest removed (Dulan, 2026-12-04)
+  kb?: boolean; // keep beach nights (Beaches or Surf picked in Kotiya, Dulan 2026-12-11): a shorter trip takes nights off other stops first
   nc?: boolean; // "No hard climbs" (Dulan, 2026-12-06): each Hard day becomes a rest day, its ticket off the price
   xn?: Record<string, number>; // nights added at stops, e.g. { ella: 1 } ("Add a night in Ella", Dulan 2026-12-06)
   needs?: Need[]; // told in the planner (Dulan, 2026-12-06): step-free room, vegan food, a pool. No price change; the crew asks each hotel
@@ -39,6 +40,7 @@ export function planFromQuery(t: TripDetail, search: string): Plan {
   if (q.get("hm") === "1") p.style = "Honeymoon"; else if (p.kids.length) p.style = "Family"; else if (p.adults === 1) p.style = "Solo";
   if (q.get("mob") === "1") p.mob = true;
   if (q.get("nc") === "1") p.nc = true;
+  if (q.get("kb") === "1") p.kb = true;
   if (q.get("ayx") === "1" && !t.treatment) p.ayx = true;
   const needs = NEEDS.filter((c) => (q.get("needs") ?? "").split(",").includes(c)); if (needs.length) p.needs = needs;
   const adds = (q.get("adds") ?? "").split(",").filter((id) => t.prices[id]); if (adds.length) p.adds = adds;
@@ -67,6 +69,7 @@ export function planToQuery(p: Plan) {
   if (p.style === "Honeymoon") q.set("hm", "1");
   if (p.mob) q.set("mob", "1");
   if (p.nc) q.set("nc", "1");
+  if (p.kb) q.set("kb", "1");
   if (p.fly) q.set("fly", "1");
   if (p.ayx) q.set("ayx", "1");
   if (p.needs?.length) q.set("needs", p.needs.join(","));
@@ -106,7 +109,7 @@ export function toTripPlan(t: TripDetail, p: Plan, stay: Record<string, number>,
 export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   const route = t.routes.find((r) => r.variant === p.variant) ?? t.routes[0] ?? { variant: "main", label: null, placeIds: [], days: [] };
   const maxShort = maxShorter(route.days);
-  const sh = p.nd < 0 ? shorten(route.days, -p.nd) : { days: route.days, changes: [], done: 0 };
+  const sh = p.nd < 0 ? shorten(route.days, -p.nd, { keepBeach: p.kb }) : { days: route.days, changes: [], done: 0 };
   // "No hard climbs": a Hard day becomes a rest day; its included things leave the day and their tickets come off the price.
   const hardIds = p.nc ? [...new Set(sh.days.filter((d) => d.effort === "Hard").flatMap((d) => d.included))] : [];
   const ncDays = p.nc ? sh.days.map((d) => (d.effort === "Hard" ? { ...d, title: REST_DAY, effort: "Easy" as const, included: [] } : d)) : sh.days;
@@ -122,6 +125,8 @@ export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   const east = t.seasonType === "S" || p.variant === "s";
   const beach = Math.max(0, p.nd);
   const stay = stayNights(days, { beachNights: beach, east, flyOn: p.fly });
+  /** Extra beach nights by place, in order (at most 6 in one beach hotel, Dulan 2026-12-11). */
+  const beachParts = beach > 0 ? beachPlan(stayNights(days), beach, east) : [];
   const pp = hardIds.length ? { ...p, drop: [...p.drop, ...hardIds] } : p; // for the price only
   const tp = toTripPlan(t, pp, stay, days, east, peakNights(arrival, t.nights + p.nd + addedNights(p)));
   const price = priceTrip(tp, t.nights, t.settings, t.prices);
@@ -157,6 +162,6 @@ export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   /** What one more night at a stop adds to the total. */
   const np = new Map<string, number>();
   const nightPrice = (place: string) => np.get(place) ?? np.set(place, derive(t, { ...p, xn: { ...xn, [place]: (xn[place] ?? 0) + 1 } }).price.total - price.total).get(place)!;
-  return { route, rows, departure: dep ? days[days.length - 1] : null, changes: sh.changes, maxShort, east, beach, stay, price, heads: h, rooms: r, nights,
+  return { route, rows, departure: dep ? days[days.length - 1] : null, changes: sh.changes, maxShort, east, beach, beachParts, stay, price, heads: h, rooms: r, nights,
     levelPrice, beachExtra, addPrice, dropPrice, drop: p.drop, rate, dep, xn, long, nightPrice, order };
 }

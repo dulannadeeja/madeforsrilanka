@@ -5,6 +5,7 @@
 import { groupCalm, HONEYMOON_ONLY, paceOf, rankTrips, tooFast, tripAllowed, type MatchThing, type MatchTrip } from "@/lib/match";
 export { paceOf, tooFast };
 import { priceTrip, type HotelLevel, type PriceSettings, type ExperiencePrice, type TicketPrice, type VehicleCost } from "@/lib/pricing";
+import { spreadNights } from "@/lib/trips/days";
 
 /** "honeymoon": Honeymooners, a group of its own (Dulan, 2026-12-10; replaces the couple's honeymoon question). */
 export type Who = "friends" | "couple" | "honeymoon" | "family" | "slow" | "solo";
@@ -55,7 +56,9 @@ export const GROUP = {
 } as const satisfies Record<string, { a: readonly [number, number]; c?: readonly [number, number]; start: readonly number[] }>;
 export type GroupStep = keyof typeof GROUP;
 export type Step = "who" | "kids" | "ages" | "size" | "ssize" | "mob" | "pace" | "mon" | "len" | "hol" | "feel" | "sp" | "do" | "level";
-export type PlannerTrip = { slug: string; name: string; nights: number; maxShort: number; stops: string; included: string[]; adds: string[]; hard: string[];
+export type PlannerTrip = { slug: string; name: string; nights: number; maxShort: number; stops: string;
+  /** Nights at each stop of the first route, in trip order: where extra nights go (spreadNights, Dulan 2026-12-11). */
+  stays?: [string, number][]; included: string[]; adds: string[]; hard: string[];
   /** Tickets of the things included on Hard days (the Sigiriya climb): taken out for "no hard climbs" (Dulan, 2026-12-06). */
   hardInc: TicketPrice[];
   /** Tickets of the included activities (first route), at our cost: the tickets line (decisions.md 2026-12-11). */
@@ -162,6 +165,8 @@ const calmOf = (a: Answers) => groupCalm(a.who ? MATCH_WHO[a.who] : null, { youn
 export const fewerMoves = (a: Answers) => calmOf(a).fewer;
 /** No hard climbs: ticked, "Easy walking only", the old walking answer, or a slow traveller before the pace question (Dulan, 2026-12-06). */
 export const noClimb = (a: Answers) => a.mob === 1 || calmOf(a).noClimb;
+/** Keep beach nights (Dulan, 2026-12-11): Beaches or Surf picked, so a shorter trip takes nights off other stops first. The trip page gets kb=1; the guest can still change everything. */
+export const keepBeach = (a: Answers) => !!a.feel?.includes("beach") || !!a.sp?.includes("surf");
 
 /**
  * The trips the match ranks for these answers (Dulan, 2026-12-06; the mockup's kFits): the same score as home "Plan your kind of trip"
@@ -170,7 +175,7 @@ export const noClimb = (a: Answers) => a.mob === 1 || calmOf(a).noClimb;
  */
 /** Every trip the match scores for these answers at n nights (score 0 left out: not for this group, or a bad month). */
 const ranked = (a: Answers, m: MatchData, n: number) =>
-  rankTrips({ feel: a.feel ?? [], who: a.who ? MATCH_WHO[a.who] : null, when: typeof a.mon === "number" ? [a.mon] : null, calm: { fewer: fewerMoves(a), noClimb: noClimb(a), nights: n } }, m.trips, m.things);
+  rankTrips({ feel: a.feel ?? [], who: a.who ? MATCH_WHO[a.who] : null, when: typeof a.mon === "number" ? [a.mon] : null, calm: { fewer: fewerMoves(a), noClimb: noClimb(a), nights: n, keepBeach: keepBeach(a) } }, m.trips, m.things);
 export function fitsFor(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData) {
   const n = nights(a), been = !!a.sp?.includes("been");
   if (!n) return [];
@@ -244,6 +249,16 @@ export function nightsDelta(a: Answers, t: PlannerTrip) {
   const d = n - t.nights;
   return d >= 0 ? Math.min(14, d) : -Math.min(-d, t.maxShort);
 }
+/**
+ * Where the nights change goes (Dulan, 2026-12-11): nd = beach nights (> 0) or nights taken off (< 0); xn = nights added at the trip's stops.
+ * Beaches or Surf picked: all extra nights by the sea. Otherwise at the trip's own stops first (up to 3 each), the rest by the sea.
+ */
+export function nightsSplit(a: Answers, t: PlannerTrip): { nd: number; xn: Record<string, number> } {
+  const d = nightsDelta(a, t);
+  if (d <= 0 || keepBeach(a) || !t.stays) return { nd: d, xn: {} };
+  const { xn, left } = spreadNights(t.stays, d);
+  return { nd: left, xn };
+}
 
 /** A nearby thing to suggest when an included one is closed (Dulan, 2026-12-06). */
 // The first one open in the guest's month is offered. Minneriya: Kaudulla (Aug–Dec), else Hurulu, which has elephants all year (Dulan, 2026-12-11).
@@ -264,21 +279,23 @@ export function thingsFor(a: Answers, t: PlannerTrip, things: Record<string, Pla
 
 /** The price of the chosen trip with every answer applied (the price engine's priceTrip). */
 export function planPrice(a: Answers, t: PlannerTrip, s: PriceSettings, prices: Record<string, ExperiencePrice>, vehicles: Record<string, VehicleCost> = {}) {
-  const [ad] = people(a), nd = nightsDelta(a, t), c = t.cost, drop = noClimb(a) ? t.hardInc : [];
+  const [ad] = people(a), { nd, xn } = nightsSplit(a, t), c = t.cost, drop = noClimb(a) ? t.hardInc : [], stopNights = Object.values(xn).reduce((x, k) => x + k, 0);
   const cost = c && { km: c.km + (nd > 0 ? c.beachKm : 0) + (a.do ?? []).reduce((x, id) => x + (c.addKm[id] ?? 0), 0), tickets: c.tickets.filter((k) => !drop.some((x) => x.id === k.id)), vehicles };
-  return priceTrip({ ...(cost ? { cost } : {}), adults: ad, childAges: childAges(a), level: a.level ?? "Boutique", beachNights: Math.max(0, nd), shorterBy: Math.max(0, -nd),
+  return priceTrip({ ...(cost ? { cost } : {}), adults: ad, childAges: childAges(a), level: a.level ?? "Boutique", beachNights: Math.max(0, nd), shorterBy: Math.max(0, -nd), stopNights,
     tickets: (t.tickets ?? []).filter((k) => !drop.some((x) => x.id === k.id)),
     honeymoon: isHoneymoon(a), ayurvedaAddon: wantsAyur(a) && !t.treatment, treatment: t.treatment, addOnIds: a.do ?? [], removed: drop }, t.nights, s, prices);
 }
 
 /** The answers as a trip-page link (/trips/<trip>?…), so "See my full trip" opens the trip set up for the guest. */
 export function planQuery(a: Answers, t: PlannerTrip) {
-  const [ad] = people(a), ages = childAges(a), nd = nightsDelta(a, t), q = new URLSearchParams({ adults: String(ad), level: a.level ?? "Boutique" });
+  const [ad] = people(a), ages = childAges(a), { nd, xn } = nightsSplit(a, t), q = new URLSearchParams({ adults: String(ad), level: a.level ?? "Boutique" });
   if (ages.length) q.set("ages", ages.join(","));
   if (nd) q.set("nd", String(nd));
+  const x = Object.entries(xn).map(([p, k]) => `${p}:${k}`).join(","); if (x) q.set("xn", x);
   if (isHoneymoon(a)) q.set("hm", "1");
   if (a.mob === 1) q.set("mob", "1");
   if (noClimb(a) && t.hardInc.length) q.set("nc", "1");
+  if (keepBeach(a) && nd < 0) q.set("kb", "1");
   if (wantsAyur(a) && !t.treatment) q.set("ayx", "1");
   if (a.do?.length) q.set("adds", a.do.join(","));
   if (needsOf(a).length) q.set("needs", needsOf(a).join(","));

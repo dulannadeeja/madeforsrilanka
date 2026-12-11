@@ -123,6 +123,7 @@ Trip facts changed since 2026-12-01:
 | Day trips and 1-day car hire | Paid in full; free cancellation until 24 hours before |
 | Driving | A day is up to 10 hours, with about 6 hours of driving at most. No driving after 8 pm, except to the airport |
 | Extra nights | Priced like any other night: car, driver-guide and the hotel at that stop's level |
+| Beach nights (2026-12-11) | At most 6 nights in one beach hotel, then a second beach the trip has not stayed at (south: Mirissa, Galle, Hikkaduwa; east: Trincomalee, Arugam Bay). Kotiya: Beaches or Surf picked → a shorter trip keeps its beach nights and extra nights go by the sea; otherwise extra nights go to the trip's own stops first (up to 3 each). The trip page stays free |
 | Children | Tickets: under 6 free; ages 6–11 child price; 12+ adult price (2026-12-11). Children pay only their hotel share and tickets |
 | Tickets (2026-12-11) | Added up per included activity the guest keeps, at our cost (no markup). Ticket prices are samples. No ticket price yet: waterfalls, Adam's Peak (USD 0, no entry fee, sample) |
 | Christmas–New Year (2026-12-11) | Hotel nights from 20 Dec to 5 Jan cost +50% (SAMPLE %, one for all levels). Added at Book from the arrival date; the trip page and Kotiya show a note |

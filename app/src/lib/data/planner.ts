@@ -5,7 +5,7 @@ import * as t from "@/db/schema";
 import { getDb } from "./db";
 import { getCatalog } from "./catalog";
 import { getMatchData } from "./match";
-import { maxShorter, tripFacts, type Day, type Leg, type LatLng } from "@/lib/trips/days";
+import { maxShorter, stayNights, tripFacts, type Day, type Leg, type LatLng } from "@/lib/trips/days";
 import { tripCost, tripKm } from "@/lib/trips/cost-info";
 import { costModelOn } from "@/lib/pricing";
 import type { PlannerThing, PlannerTrip } from "@/lib/planner";
@@ -27,7 +27,7 @@ export const getPlannerData = cache(async () => {
     if (tr.redirectTo || tr.isHidden) continue;
     const variant = routes.filter((r) => r.tripSlug === tr.slug).sort((a, b) => order.indexOf(a.variant) - order.indexOf(b.variant))[0]?.variant ?? "main";
     const D: Day[] = days.filter((d) => d.tripSlug === tr.slug && d.variant === variant).map((d) => ({ dayLabel: d.dayLabel, placeText: d.placeText, title: d.title, effort: d.effort, included: d.included, addOns: d.addOns }));
-    trips[tr.slug] = { slug: tr.slug, name: tr.name, nights: tr.nights, maxShort: maxShorter(D), stops: tr.startStops.join(" · "),
+    trips[tr.slug] = { slug: tr.slug, name: tr.name, nights: tr.nights, maxShort: maxShorter(D), stays: Object.entries(stayNights(D)), stops: tr.startStops.join(" · "),
       included: D.flatMap((d) => d.included), adds: D.flatMap((d) => d.addOns).filter((id) => !hidden.has(id)), hard: D.filter((d) => d.effort === "Hard").map((d) => d.title),
       hardInc: [...new Set(D.filter((d) => d.effort === "Hard").flatMap((d) => d.included))].map((id) => exps.find((x) => x.id === id)).filter((x) => !!x)
         .map((x) => ({ id: x.id, name: x.name, adultUsd: x.ticketAdultUsd ?? 0, childUsd: x.ticketChildUsd ?? 0, groupUsd: x.ticketGroupUsd ?? 0 })),
