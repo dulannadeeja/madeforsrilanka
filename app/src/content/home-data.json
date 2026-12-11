@@ -13,6 +13,12 @@
       "say": "In love? Yes! Sunsets, dinner on the sand, misty mornings."
     },
     {
+      "key": "honeymoon",
+      "title": "Honeymooners",
+      "sub": "Just married? Romance all the way",
+      "say": "Just married? Congratulations! Sunsets, flowers and dinner on the sand."
+    },
+    {
       "key": "families",
       "title": "Families",
       "sub": "Nature, wildlife, culture",

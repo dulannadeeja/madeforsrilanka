@@ -5,9 +5,13 @@ import xsea from "@/db/seed/xsea.json";
 import TKT from "@/db/seed/ticket-prices.json";
 import { maxShorter, type Day } from "@/lib/trips/days";
 import { settings, experiences } from "@/lib/pricing/test-context";
-import { groupCalm, matchTrips, SEASONS, tripAllowed, type MatchThing, type MatchTrip } from "./match";
-import { type Feel, alsoTrips, applyPick, chooseTrip, HONEYMOON_ONLY, nextStep, pickTripAnswers, undoAfter, paceOf, swapsFor, childAges, nightsDelta, planPrice, steps, thingsFor, type Answers, type PlannerThing, type PlannerTrip } from "./planner";
+import { fixedBest, groupCalm, matchTrips, SEASONS, tripAllowed, type MatchThing, type MatchTrip } from "./match";
+import { type Feel, cleanAnswers, todayOf, people, isHoneymoon, wantsAyur, alsoTrips, applyPick, chooseTrip, HONEYMOON_ONLY, nextStep, pickTripAnswers, undoAfter, paceOf, swapsFor, childAges, nightsDelta, planPrice, steps, thingsFor, type Answers, type PlannerThing, type PlannerTrip } from "./planner";
 
+// The mockup asked "Is this your honeymoon?" (hm) and had an Ayurveda tick box (ayur); now Honeymooners is a group and
+// Ayurveda a feeling tile (Dulan, 2026-12-10).
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const conv = (k: any): Answers => { const { hm, ayur, ...a } = k; if (a.who === "couple" && hm === 1) a.who = "honeymoon"; if (ayur) a.feel = [...(a.feel ?? []), "ayur"]; return a; };
 // Golden answers from the mockup's own planner (kTrip, kND, kDoAll, kPrice), made by loading it in a browser.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const D = data as any;
@@ -30,55 +34,66 @@ const M = {
       : t.alt ? (t.alt.main ?? t.alt.w ?? t.alt.s).d : D.TDAYS[t.slug] ?? [];
     const ft = D.FT[D.TFT[t.slug]];
     return { slug: t.slug, nights: t.n, whoFor: D.TG[t.slug] ?? [], isPick: !!t.pick, treatment: !!(t as { tx?: unknown }).tx, season: ft ? { great: ft[0], ok: ft[1], okNote: ft[2]?.ok ?? null } : null,
-      days: raw.map((d) => ({ dayLabel: d[0] as string, placeText: d[1] as string, included: (d[4] as string[]) ?? [], addOns: (d[5] as string[]) ?? [], effort: d[3] as string })) };
+      days: raw.map((d) => ({ dayLabel: d[0] as string, placeText: d[1] as string, included: (d[4] as string[]) ?? [], addOns: (d[5] as string[]) ?? [], effort: d[3] as string, treat: /treatment|Ayurveda/i.test(d[2] as string) })) };
   }),
   things: Object.fromEntries(D.EXP.map((x: { id: string; n: string; f: string[] }) => [x.id, { name: x.n, feelings: x.f ?? [], months: (xsea.months as Record<string, number[]>)[x.id] ?? null }])) as Record<string, MatchThing>,
 };
 const things: Record<string, PlannerThing> = Object.fromEntries(D.EXP.map((x: { id: string; n: string; k?: number; e: string; f: string[]; img: string; t: string }) =>
   [x.id, { id: x.id, name: x.n, kids: !!x.k, effort: x.e, feelings: x.f ?? [], months: months[x.id] ?? null, offNote: null, image: x.img, timeText: x.t }]));
 
+// Sets compared with the mockup that changed on purpose (see the comments in the test).
+const CHANGED = 292, NEW_ASK = 1307, REBUILT_SETS = 166;
+// Rebuilt on purpose (Dulan, 2026-12-11, final review): slower routes for 2 trips and the new Misty Hills & Sea Breeze.
+const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze"];
 describe("Kotiya planner matches the mockup", () => {
   const G = golden as unknown as G[];
   it(`chooses the same trip, nights and price (${G.length} answer sets)`, () => {
     const bad: string[] = [];
-    let changed = 0;
+    let changed = 0, newAsk = 0, rebuilt = 0;
     for (const g of G) {
-      const a: Answers = { ...g.k, level: "Boutique", do: g.do };
+      const a: Answers = { ...conv(g.k), level: "Boutique", do: g.do };
+      // Changed on purpose (Dulan, 2026-12-10): Ayurveda is now a feeling tile and Honeymooners a group, so those sets score differently
+      // (checked in "Ayurveda tile and Honeymooners" below).
+      if (wantsAyur(a) || isHoneymoon(a)) { newAsk++; continue; }
       // Changed on purpose (Dulan, 2026-12-10): Ayurveda trips only with Ayurveda ticked, honeymoon trips only for a honeymoon.
-      const off = (s: string) => (!a.ayur && !!trips[s]?.treatment) || (a.hm !== 1 && HONEYMOON_ONLY.includes(s));
+      const off = (s: string) => (!wantsAyur(a) && !!trips[s]?.treatment) || (!isHoneymoon(a) && HONEYMOON_ONLY.includes(s));
       if (off(g.trip) || (g.also ?? []).some(off)) { changed++; continue; }
       const t = chooseTrip(a, trips, M, things), nd = nightsDelta(a, t), p = planPrice(a, t, settings, experiences), also = alsoTrips(a, trips, M, things).map((x) => x.slug);
+      if ([g.trip, ...(g.also ?? []), t.slug, ...also].some((s) => REBUILT.includes(s))) { rebuilt++; continue; }
       const mt = M.trips.find((x: MatchTrip) => x.slug === t.slug)!, pace = paceOf(mt.days, mt.nights, t.nights + nd);
       if (g.pace && JSON.stringify(pace) !== JSON.stringify(g.pace)) bad.push(JSON.stringify({ k: g.k, trip: t.slug, want: g.pace, got: pace }));
       if (t.slug !== g.trip || nd !== g.nd || p.total !== g.total || p.perPerson !== g.per || JSON.stringify(also) !== JSON.stringify(g.also ?? [])) bad.push(JSON.stringify({ k: g.k, want: [g.trip, g.nd, g.total, g.per, g.also], got: [t.slug, nd, p.total, p.perPerson, also] }));
     }
     expect(bad.slice(0, 5)).toEqual([]);
     // 444 of the sets had an Ayurveda or honeymoon trip the guest did not choose; any other change is a failure.
-    expect(changed).toBe(444);
+    expect(changed).toBe(CHANGED);
+    expect(newAsk).toBe(NEW_ASK);
+    expect(rebuilt).toBe(REBUILT_SETS);
   });
   it("offers Ayurveda trips only with Ayurveda ticked, and honeymoon trips only for a honeymoon (Dulan, 2026-12-10)", () => {
     for (const g of G) {
-      const a: Answers = { ...g.k, level: "Boutique", do: g.do };
+      const a: Answers = { ...conv(g.k), level: "Boutique", do: g.do };
       for (const t of [chooseTrip(a, trips, M, things), ...alsoTrips(a, trips, M, things)]) {
-        if (!a.ayur) expect(t.treatment, `${t.slug} for ${JSON.stringify(g.k)}`).toBeNull();
-        if (a.hm !== 1) expect(HONEYMOON_ONLY, `${t.slug} for ${JSON.stringify(g.k)}`).not.toContain(t.slug);
+        if (!wantsAyur(a)) expect(t.treatment, `${t.slug} for ${JSON.stringify(g.k)}`).toBeNull();
+        if (!isHoneymoon(a)) expect(HONEYMOON_ONLY, `${t.slug} for ${JSON.stringify(g.k)}`).not.toContain(t.slug);
       }
     }
   });
   it("offers the same things to add, picks and steps", () => {
     const bad: string[] = [];
     for (const g of (golden as unknown as G[]).filter((x) => x.L)) {
-      const a: Answers = { ...g.k, level: "Boutique" }, t = trips[g.trip];
+      const a: Answers = { ...conv(g.k), level: "Boutique" }, t = trips[g.trip];
       if (t.slug === "surf-chill") continue; // the mockup loads this two-route trip's days only once its page is opened
+      if (REBUILT.includes(t.slug)) continue; // new days on purpose (Dulan, 2026-12-11)
       const r = thingsFor(a, t, things);
       const got = { L: r.list.map((x) => x.id), inc: r.included.map((x) => x.id), good: r.good, ages: childAges(a), steps: steps(a) };
-      const want = { L: g.L, inc: g.inc, good: g.good, ages: g.ages, steps: g.steps };
+      const want = { L: g.L, inc: g.inc, good: g.good, ages: g.ages, steps: g.steps?.filter((x) => x !== "hm") }; // no honeymoon question: Honeymooners is a group (Dulan, 2026-12-10)
       if (JSON.stringify(got) !== JSON.stringify(want)) bad.push(JSON.stringify({ k: g.k, trip: g.trip, want, got }));
     }
     expect(bad.slice(0, 3)).toEqual([]);
   });
   it("a tapped 'Also good' trip becomes the trip; one that no longer fits is ignored (Dulan, 2026-12-06)", () => {
-    const a: Answers = { who: "solo", mob: 0, mon: 0, len: 10, feel: ["wild"], ayur: false, level: "Boutique", do: [] };
+    const a: Answers = { who: "solo", mob: 0, mon: 0, len: 10, feel: ["wild"], level: "Boutique", do: [] };
     const first = chooseTrip(a, trips, M), also = alsoTrips(a, trips, M);
     expect(also.length).toBe(2);
     expect(chooseTrip({ ...a, tpick: also[0].slug }, trips, M).slug).toBe(also[0].slug);
@@ -86,7 +101,7 @@ describe("Kotiya planner matches the mockup", () => {
     expect(chooseTrip({ ...a, tpick: "no-such-trip" }, trips, M).slug).toBe(first.slug);
   });
   it("honeymoon keeps its fixed trip; families never get a trip not for families", () => {
-    expect(chooseTrip({ who: "couple", hm: 1, mob: 0, mon: 0, len: 10, feel: ["wild"] }, trips, M).slug).toBe("honeymoon");
+    expect(chooseTrip({ who: "honeymoon", mob: 0, mon: 0, len: 10, feel: ["wild"] }, trips, M).slug).toBe("honeymoon");
     for (const mon of [0, 5, 9]) expect(M.trips.find((x: MatchTrip) => x.slug === chooseTrip({ who: "family", kids: "2,1", ages: "5-12", mob: 0, mon, len: 10, feel: ["beach"] }, trips, M).slug)?.whoFor ?? ["families"]).toContain("families");
   });
   it("suggests a nearby open thing when an included one is closed (Dulan, 2026-12-06)", () => {
@@ -94,6 +109,10 @@ describe("Kotiya planner matches the mockup", () => {
     const all = { yala: th("yala", [0, 1]), udawalawe: th("udawalawe", null), minneriya: th("minneriya", [6]), kaudulla: th("kaudulla", [6]) };
     expect(swapsFor(["yala", "minneriya"], all, 9).map((x) => x.id)).toEqual(["udawalawe"]); // Kaudulla is closed too: no swap
     expect(swapsFor(["tooth"], all, 9)).toEqual([]);
+    // Minneriya closed: Kaudulla when it is open, else Hurulu (Dulan, 2026-12-11)
+    const more = { ...all, kaudulla: th("kaudulla", [7, 8, 9, 10, 11]), hurulu: th("hurulu", null) };
+    expect(swapsFor(["minneriya"], more, 5).map((x) => x.id)).toEqual(["hurulu"]);
+    expect(swapsFor(["minneriya"], more, 10).map((x) => x.id)).toEqual(["kaudulla"]);
   });
   it("counts the stops and one-night stops at the guest's nights (Dulan, 2026-12-06)", () => {
     const d = [{ dayLabel: "Day 1", placeText: "Airport to Kandy" }, { dayLabel: "Day 2–3", placeText: "Ella" }, { dayLabel: "Day 4–5", placeText: "Mirissa" }, { dayLabel: "Day 6", placeText: "Mirissa to the airport" }]
@@ -106,16 +125,17 @@ describe("Kotiya planner matches the mockup", () => {
 
 // Changing answers from "Your trip so far" (Dulan, 2026-12-10).
 describe("changing one answer", () => {
-  const full: Answers = { who: "couple", hm: 0, pace: [], mon: 1, len: 10, feel: ["beach"], sp: [], do: [], level: "Boutique" };
+  const full: Answers = { who: "couple", pace: [], mon: 1, len: 10, feel: ["beach"], sp: [], do: [], level: "Boutique" };
   it("a new pick changes only that answer", () => {
     expect(applyPick(full, { mon: 2 }, trips, M, things)).toMatchObject({ ...full, mon: 2 });
     expect(nextStep(applyPick(full, { level: "Luxury" }, trips, M, things))).toBeNull();
   });
   it("a new group asks its follow-up questions; the same group keeps them", () => {
     const fam = applyPick(full, { who: "family" }, trips, M, things);
-    expect(fam.hm).toBeUndefined();
     expect(nextStep(fam)).toBe("kids");
-    expect(applyPick(full, { who: "couple" }, trips, M, things).hm).toBe(0);
+    const kids = { ...fam, kids: "2,1", ages: "5-12" as const };
+    expect(applyPick(kids, { who: "family" }, trips, M, things)).toMatchObject({ kids: "2,1", ages: "5-12" });
+    expect(applyPick(kids, { who: "honeymoon" }, trips, M, things).kids).toBeUndefined();
   });
   it("nights as a number drop the holiday length; 'Help me choose' keeps it", () => {
     const help: Answers = { ...full, len: "help", hol: 2 };
@@ -149,31 +169,38 @@ describe("changing one answer", () => {
   });
 });
 
+const ENGINE_SETS = 7128, ENGINE_OTHER = 93; // 93 since the slower routes (2026-12-11)
 // One engine (Dulan, 2026-12-10): home "Plan your kind of trip" and the planner give the same trip for the same answers.
 describe("one engine with home", () => {
-  const F: Feel[] = ["wild", "beach", "hist", "tea", "adv", "loc"];
-  const feels: Feel[][] = [[], ...F.map((f) => [f]), ...F.flatMap((x) => F.filter((y) => y !== x).map((y) => [x, y]))];
-  const GROUPS: [Answers["who"] | undefined, string | null, Partial<Answers>][] = [[undefined, null, {}], ["couple", "couples", { hm: 0 }],
+  const F: Feel[] = ["wild", "beach", "hist", "tea", "adv", "loc", "ayur"];
+  // No tile, 1, 2 and 3 tiles (up to 3, Dulan 2026-12-10); 3 tiles in tile order, as the order of the first 2 is already tested.
+  const feels: Feel[][] = [[], ...F.map((f) => [f]), ...F.flatMap((x) => F.filter((y) => y !== x).map((y) => [x, y])),
+    ...F.flatMap((x, i) => F.slice(i + 1).flatMap((y, j) => F.slice(i + j + 2).map((z) => [x, y, z])))];
+  const GROUPS: [Answers["who"] | undefined, string | null, Partial<Answers>][] = [[undefined, null, {}], ["couple", "couples", {}], ["honeymoon", "honeymoon", {}],
     ["family", "families", { kids: "2,1", ages: "5-12" }], ["friends", "friends", { size: 2 }], ["slow", "slow", { ssize: 2 }], ["solo", "solo", {}]];
   // The planner knows the nights: it may pick a shorter trip stretched with beach nights (fewer hotel changes), so those may differ (Dulan, 2026-12-10).
   it("the planner picks home's best fit when the guest takes its nights", () => {
-    let n = 0; const other: string[] = [];
+    let n = 0; const other: string[] = [], wrong: string[] = [];
     for (const fs of feels) for (const [who, home, extra] of GROUPS) for (let mon = 0; mon < 12; mon++) {
       if (!fs.length && !who) continue;
       const best = matchTrips({ feel: fs, who: home, when: [mon] }, M.trips, M.things)[0];
       if (!best) continue;
       const len = trips[best.slug].nights, t = chooseTrip({ who, mon, len, ...(fs.length ? { feel: fs } : {}), ...extra }, trips, M, things);
       n++;
-      if (t.slug !== best.slug) { other.push(`${fs.join("+")} ${who} ${mon}: ${best.slug} → ${t.slug}`); expect(t.nights, other.at(-1)).toBeLessThan(len); }
+      if (t.slug !== best.slug) { other.push(`${fs.join("+")} ${who} ${mon}: ${best.slug} → ${t.slug}`); if (t.nights >= len) wrong.push(other.at(-1)!); }
     }
-    expect(n).toBe(2652);
-    expect(other.length).toBe(52);
+    expect(wrong).toEqual([]);
+    expect(n).toBe(ENGINE_SETS);
+    expect(other.length).toBe(ENGINE_OTHER);
   });
-  it("home shows no Ayurveda or honeymoon-only trip, like the planner", () => {
-    const off = M.trips.filter((t: MatchTrip) => !tripAllowed(t, {})).map((t: MatchTrip) => t.slug);
-    expect(off).toEqual(expect.arrayContaining(["honeymoon", "summer-honeymoon", "ayurveda-retreat"]));
+  it("home shows Ayurveda trips only with the Ayurveda tile, honeymoon-only trips only to Honeymooners, like the planner", () => {
+    expect(M.trips.filter((t: MatchTrip) => !tripAllowed(t, {})).map((t: MatchTrip) => t.slug)).toEqual(expect.arrayContaining(["honeymoon", "summer-honeymoon", "ayurveda-retreat"]));
     for (const fs of feels) for (const [, home] of GROUPS) for (const s of Object.values(SEASONS))
-      for (const r of matchTrips({ feel: fs, who: home, when: s }, M.trips, M.things)) expect(off, `${fs} ${home}`).not.toContain(r.slug);
+      for (const r of matchTrips({ feel: fs, who: home, when: s }, M.trips, M.things)) {
+        const t = M.trips.find((x: MatchTrip) => x.slug === r.slug)!;
+        if (!fs.includes("ayur")) expect(t.treatment, `${fs} ${home} ${r.slug}`).toBeFalsy();
+        if (home !== "honeymoon") expect(HONEYMOON_ONLY, `${fs} ${home}`).not.toContain(r.slug);
+      }
   });
   it("pace by group is the same on home and in the planner", () => {
     expect(groupCalm("families")).toEqual({ fewer: true, noClimb: false });
@@ -181,5 +208,43 @@ describe("one engine with home", () => {
     expect(groupCalm("slow")).toEqual({ fewer: true, noClimb: true }); // before the pace question, as on home
     expect(groupCalm("slow", { pace: [] })).toEqual({ fewer: true, noClimb: false });
     expect(groupCalm("couples", { pace: ["easy"] })).toEqual({ fewer: false, noClimb: true });
+  });
+});
+
+// Ayurveda as a feeling tile, Honeymooners as a group, up to 3 tiles (Dulan, 2026-12-10).
+describe("Ayurveda tile and Honeymooners", () => {
+  const ask = (x: Partial<Answers>): Answers => ({ who: "couple", pace: [], mon: 1, len: 14, feel: ["beach"], ...x });
+  it("the Ayurveda tile picks the Ayurveda trip by nights; without it, no Ayurveda trip", () => {
+    expect(chooseTrip(ask({ feel: ["beach", "ayur"] }), trips, M, things).slug).toBe("ayurveda-retreat");
+    expect(chooseTrip(ask({ feel: ["beach", "ayur"], len: 9 }), trips, M, things).slug).toBe("culture-calm");
+    expect(chooseTrip(ask({}), trips, M, things).treatment).toBeNull();
+  });
+  it("families get no Ayurveda Retreat (not a family trip), on home and in the planner", () => {
+    const fam = ask({ who: "family", kids: "2,1", ages: "5-12", feel: ["beach", "ayur"] });
+    expect(chooseTrip(fam, trips, M, things).slug).not.toBe("ayurveda-retreat");
+    expect(matchTrips({ feel: ["beach", "ayur"], who: "families", when: [1] }, M.trips, M.things).map((r) => r.slug)).not.toContain("ayurveda-retreat");
+  });
+  it("Honeymooners get the honeymoon trip, the summer one in summer; Couples never do", () => {
+    expect(chooseTrip(ask({ who: "honeymoon", len: 10 }), trips, M, things).slug).toBe("honeymoon");
+    expect(chooseTrip(ask({ who: "honeymoon", len: 10, mon: 6 }), trips, M, things).slug).toBe("summer-honeymoon");
+    expect(matchTrips({ feel: ["beach"], who: "honeymoon", when: [1] }, M.trips, M.things)[0].slug).toBe("honeymoon");
+    expect(fixedBest({ feel: ["beach"], who: "couples", when: [1] })).toBeNull();
+    expect(people({ who: "honeymoon" })).toEqual([2, 0]);
+    expect(steps({ who: "honeymoon" })).not.toContain("kids");
+  });
+  it("Ayurveda goes before the honeymoon trip, outside summer", () => {
+    expect(fixedBest({ feel: ["ayur"], who: "honeymoon", when: [1] })).toBe("ayurveda-retreat");
+    expect(fixedBest({ feel: ["ayur"], who: "honeymoon", when: [6] })).toBe("summer-honeymoon");
+  });
+  it("a third tile counts, the first most; a fourth is not kept", () => {
+    const two = matchTrips({ feel: ["hist", "tea"], who: "couples", when: [1] }, M.trips, M.things)[0].slug;
+    const changes = (["wild", "beach", "adv", "loc"] as Feel[]).filter((f) => matchTrips({ feel: ["hist", "tea", f], who: "couples", when: [1] }, M.trips, M.things)[0].slug !== two);
+    expect(changes.length).toBeGreaterThan(0);
+    expect(cleanAnswers({ feel: ["wild", "beach", "hist"] }, todayOf(trips)).feel).toHaveLength(3);
+    expect(cleanAnswers({ feel: ["wild", "beach", "hist", "tea"] }, todayOf(trips)).feel).toBeUndefined();
+  });
+  it("why it fits names the treatment days for the Ayurveda tile", () => {
+    const r = matchTrips({ feel: ["ayur"], who: "couples", when: [1] }, M.trips, M.things)[0];
+    expect(r.why.some((y) => "treat" in y)).toBe(true);
   });
 });
