@@ -42,7 +42,8 @@ describe("days on our trips", () => {
     }
   }, 120_000);
   it("an extra that makes a day too long warns with the extra to take out, and a night at that stop clears it", async () => {
-    const t = await trip("tea-hills-trains"), p = firstPlan(t), v = derive(t, p);
+    // Ramayana Trail: a 1-night Nuwara Eliya day (Misty Hills has none since 2026-12-11).
+    const t = await trip("ramayana-trail"), p = firstPlan(t), v = derive(t, p);
     const ids = [...new Set(v.rows.flatMap((r) => r.addOns))].filter((id) => t.prices[id]);
     const id = ids.find((x) => Object.keys(derive(t, { ...p, adds: [x] }).long).length)!;
     expect(id).toBeTruthy();
@@ -69,7 +70,7 @@ describe("add a night at a stop", () => {
     const one = derive(t, { ...p, xn: { ella: 1 } }), beach = derive(t, { ...p, nd: 1 });
     expect(one.nights).toBe(base.nights + 1);
     expect(one.price.total).toBe(beach.price.total);
-    expect(one.nightPrice("kandy")).toBe(beach.price.total - base.price.total);
+    expect(base.nightPrice("kandy")).toBe(beach.price.total - base.price.total); // the first added night (a second one can round USD 5 apart)
     expect(one.stay.ella).toBe((base.stay.ella ?? 0) + 1);
     const q = planToQuery({ ...p, xn: { ella: 1 } });
     expect(q.get("xn")).toBe("ella:1");
@@ -104,7 +105,8 @@ describe("the order of things in a day (step 3)", () => {
     }
   }, 120_000);
   it("an extra that does not fit says why; a night at that stop makes room", async () => {
-    const t = await trip("tea-hills-trains"), p = firstPlan(t), w = derive(t, { ...p, adds: ["horton-plains"] });
+    // Ramayana Trail: a 1-night Nuwara Eliya day (Misty Hills has none since 2026-12-11).
+    const t = await trip("ramayana-trail"), p = firstPlan(t), w = derive(t, { ...p, adds: ["horton-plains"] });
     const i = w.order.findIndex((o) => o.clashes.length);
     expect(w.order[i].clashes[0]).toMatchObject({ id: "horton-plains" });
     const f = derive(t, { ...p, adds: ["horton-plains"], xn: { [w.rows[i].to]: 1 } });

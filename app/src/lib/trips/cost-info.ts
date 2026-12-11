@@ -42,10 +42,14 @@ export function tripKm(days: Day[], o: { data: CostData; adds?: string[]; drop?:
   return Math.max(0, km);
 }
 
+/** The ticket costs of the included activities a plan keeps (not removed; the drive to the airport has none): the tickets line (decisions.md 2026-12-11). */
+export function tripTickets(days: Day[], tickets: Record<string, TicketPrice>, drop: string[] = []) {
+  return [...new Set(days.filter((d) => !isDeparture(d)).flatMap((d) => d.included))].filter((id) => !drop.includes(id)).map((id) => tickets[id]).filter((k): k is TicketPrice => !!k);
+}
+
 /** The TripCost for priceTrip. */
 export function tripCost(days: Day[], o: { data: CostData; adds?: string[]; drop?: string[]; beachNights?: number; east?: boolean;
   stay?: Record<string, number>; perStop?: Record<string, HotelLevel> }): TripCost {
-  const drop = o.drop ?? [], kept = [...new Set(days.filter((d) => !isDeparture(d)).flatMap((d) => d.included))].filter((id) => !drop.includes(id));
-  return { km: tripKm(days, o), tickets: kept.map((id) => o.data.tickets[id]).filter((k): k is TicketPrice => !!k), vehicles: o.data.vehicles,
+  return { km: tripKm(days, o), tickets: tripTickets(days, o.data.tickets, o.drop), vehicles: o.data.vehicles,
     stay: o.stay, perStop: o.perStop };
 }

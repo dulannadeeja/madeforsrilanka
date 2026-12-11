@@ -6,7 +6,7 @@ import { getDb } from "./db";
 import { costModelOn, optionSelling, priceTrip, settingsFromRows, type HotelLevel, type ExperiencePrice, type TicketPrice, type TripCost } from "@/lib/pricing";
 import type { SeasonType } from "@/lib/seasons";
 import { beachDays, hardDays, type Day } from "@/lib/trips/days";
-import { tripCost } from "@/lib/trips/cost-info";
+import { tripCost, tripTickets } from "@/lib/trips/cost-info";
 import { getCostData } from "./cost";
 
 export type TripSummary = {
@@ -55,8 +55,11 @@ export const getCatalog = cache(async () => {
   // With the cost model on, "from" prices use the first route's km and tickets (decisions.md 2026-12-04).
   const asDays = (slug: string): Day[] => firstRoute(slug).map((d) => ({ dayLabel: d.dayLabel, placeText: d.placeText, title: d.title, effort: d.effort, included: d.included, addOns: d.addOns, note: d.note }));
   const costs: Record<string, TripCost> = costOn ? Object.fromEntries(trips.map((tr) => [tr.slug, tripCost(asDays(tr.slug), { data: costData, east: tr.seasonType === "S" })])) : {};
+  // Tickets of each trip's included activities (first route), at our cost (decisions.md 2026-12-11).
+  const allTickets = { ...tickets, ...lockedTickets };
+  const tripTicketsOf: Record<string, TicketPrice[]> = Object.fromEntries(trips.map((tr) => [tr.slug, tripTickets(asDays(tr.slug), allTickets)]));
   const price = (tr: typeof trips[number], level: HotelLevel, own = false, adults = 2, childAges: number[] = []) =>
-    priceTrip({ adults, childAges, level, ownHotels: own, treatment: tr.treatmentLabel ? { label: tr.treatmentLabel, perPersonUsd: tr.treatmentPerPersonUsd ?? 0 } : null,
+    priceTrip({ adults, childAges, level, ownHotels: own, tickets: tripTicketsOf[tr.slug], treatment: tr.treatmentLabel ? { label: tr.treatmentLabel, perPersonUsd: tr.treatmentPerPersonUsd ?? 0 } : null,
       ...(costOn ? { cost: costs[tr.slug] } : {}) }, tr.nights, settings);
   const listed: TripSummary[] = trips.filter((x) => !x.isHidden).map((x) => {
     const p = { Simple: price(x, "Simple"), Boutique: price(x, "Boutique"), Luxury: price(x, "Luxury") };
@@ -74,5 +77,5 @@ export const getCatalog = cache(async () => {
   const redirects = Object.fromEntries(trips.filter((x) => x.redirectTo).map((x) => [x.slug, x.redirectTo!]));
   const seasonTypes: Record<string, SeasonType> = Object.fromEntries(seasons.map((s) => [s.code, s]));
   const monthNotes: Record<number, string> = Object.fromEntries(notes.map((n) => [n.month, n.note]));
-  return { trips: listed, groups, seasonTypes, monthNotes, settings, experiences, tickets, lockedTickets, costData, costs, redirects };
+  return { trips: listed, groups, seasonTypes, monthNotes, settings, experiences, tickets, lockedTickets, costData, costs, tripTickets: tripTicketsOf, redirects };
 });

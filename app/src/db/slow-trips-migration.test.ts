@@ -1,0 +1,27 @@
+import { it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { PGlite } from "@electric-sql/pglite";
+import { drizzle } from "drizzle-orm/pglite";
+import { migrate } from "drizzle-orm/pglite/migrator";
+
+import * as t from "./schema";
+import { seed } from "./seed/seed";
+// Migration 0032 (slow trips, decisions.md 2026-12-11) must match the seed, on a new and on a filled database.
+it("0032 on a filled database gives the same rows as the seed", async () => {
+  const pg = new PGlite(), db = drizzle(pg, { schema: t });
+  await migrate(db, { migrationsFolder: "src/db/migrations" }); // fresh: 0032 must be a no-op
+  await seed(db);
+  const snap = async () => JSON.stringify([
+    (await pg.query(`SELECT slug,name,plain_name,plain_line,nights,image,pick_this_if,lead,best_for,season_type,best_months_text,start_stops,who_for,themes,is_hidden FROM trips WHERE slug IN ('tea-hills-trains','deep-dive','hills-sea-breeze') ORDER BY slug`)).rows,
+    (await pg.query(`SELECT trip_slug,variant,position,day_label,place_text,title,effort,included,add_ons,note FROM trip_days WHERE trip_slug IN ('tea-hills-trains','deep-dive','hills-sea-breeze') ORDER BY 1,2,3`)).rows,
+    (await pg.query(`SELECT * FROM trip_routes WHERE trip_slug IN ('tea-hills-trains','deep-dive','hills-sea-breeze') ORDER BY 1,2`)).rows,
+    (await pg.query(`SELECT name,trip_slugs FROM trip_groups ORDER BY position`)).rows]);
+  const before = await snap();
+  // Simulate the live database: the new trip does not exist yet, the old rows are there.
+  await pg.exec(`DELETE FROM trips WHERE slug='hills-sea-breeze'`);
+  const file = readFileSync("src/db/migrations/0032_slow_trip_routes.sql", "utf8");
+  for (const s of file.split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
+  const after = await snap();
+  expect(after).toBe(before);
+
+}, 60_000);

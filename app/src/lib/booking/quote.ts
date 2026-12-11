@@ -59,7 +59,10 @@ export async function quote(search: string, o: { hidden?: boolean } = {}): Promi
 async function tripQuote(q: URLSearchParams): Promise<Quote | null> {
   const t = await getTripDetail(one(q, "trip"));
   if (!t || "redirect" in t) return null;
-  const plan = planFromQuery(t, q.toString()), s = t.settings, v = derive(costModelOn(s) ? { ...t, prices: await withCosts(t.prices) } : t, plan);
+  // The arrival date (Book) prices its Christmas–New Year hotel nights (decisions.md 2026-12-11); `pk` keeps their number in a saved booking's link.
+  const arrival = isoDate(one(q, "from")), plan = planFromQuery(t, q.toString()), s = t.settings;
+  const v = derive(costModelOn(s) ? { ...t, prices: await withCosts(t.prices) } : t, plan, arrival);
+  const pk = v.price.lines.find((l) => l.key === "hotels")?.peakNights ?? 0;
   const o = { heads: v.heads, up: plan.up, level: plan.level, changed: Object.keys(plan.hs).length, kids: plan.kids.length, stayRate: driverStayRate(s) };
   const lines = v.price.lines.map((l) => { const [label, sub] = lineText(l, o); return { label, sub, amount: l.amount }; });
   const kids = plan.kids.length;
@@ -74,7 +77,8 @@ async function tripQuote(q: URLSearchParams): Promise<Quote | null> {
       ...Object.entries(v.long).map(([i, l]) => P("Quote.longDay", { day: v.rows[+i].dayLabel, hours: Math.round(l.minutes / 30) / 2 })),
       ...v.order.flatMap((o, i) => o.clashes.map((c) => P("Quote.clash", { name: t.experiences[c.id]?.name ?? c.id, day: v.rows[i].dayLabel })))],
     dateLabel: P("Quote.arrive"), minDate: lkDate(14), date: isoDate(one(q, "from")), tripSlug: t.slug,
-    query: `trip=${t.slug}&${planToQuery(plan)}`, own: plan.own, ownStays: plan.own ? Object.entries(v.stay) : [], people: v.heads,
+    // A plan with Christmas nights is another plan, so a price held without them doesn't apply (hold.ts compares the query).
+    query: `trip=${t.slug}&${planToQuery(plan)}${pk ? `&pk=${pk}` : ""}`, own: plan.own, ownStays: plan.own ? Object.entries(v.stay) : [], people: v.heads,
     childSeat: plan.kids.some((a) => a <= 7), backHref: `/trips/${t.slug}?${planToQuery(plan)}`,
     ...costOf(v.price.lines, lines.map((l) => l.label)),
   };

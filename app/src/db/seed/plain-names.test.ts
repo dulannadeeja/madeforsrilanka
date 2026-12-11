@@ -17,7 +17,8 @@ describe("plain trip names", () => {
     expect(Object.values(names).filter((n) => `${n} | MadeForSriLanka`.length > 60)).toEqual([]);
   });
   it("the migration fills the live database with the same names", () => {
-    const sql = readFileSync(new URL("../migrations/0008_trip_plain_names.sql", import.meta.url), "utf8");
+    // 0032 renames Heart of the Island (11 nights) and adds Misty Hills & Sea Breeze (decisions.md 2026-12-11).
+    const sql = ["0008_trip_plain_names", "0032_slow_trip_routes"].map((f) => readFileSync(new URL(`../migrations/${f}.sql`, import.meta.url), "utf8")).join("\n");
     for (const [slug, n] of Object.entries(names)) expect(sql).toContain(`SET "plain_name" = '${n.replace(/'/g, "''")}' WHERE "slug" = '${slug}'`);
   });
   it("the phone menu uses the same names", () => {
