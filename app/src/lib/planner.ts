@@ -6,6 +6,7 @@ import { groupCalm, HONEYMOON_ONLY, paceOf, rankTrips, tooFast, tripAllowed, typ
 export { paceOf, tooFast };
 import { priceTrip, type HotelLevel, type PriceSettings, type ExperiencePrice, type TicketPrice, type VehicleCost } from "@/lib/pricing";
 import { planLonger, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
+import { beachKm, type PlannerCost } from "@/lib/trips/cost-info";
 
 /** "honeymoon": Honeymooners, a group of its own (Dulan, 2026-12-10; replaces the couple's honeymoon question). */
 export type Who = "friends" | "couple" | "honeymoon" | "family" | "slow" | "solo";
@@ -69,8 +70,8 @@ export type PlannerTrip = { slug: string; name: string; nights: number; maxShort
   longest?: { from: string; to: string; minutes: number } | null;
   /** The airport drives on arrival and at the end, shown apart from the longest drive (Dulan, 2026-12-06). */
   airport?: { arrive: number | null; depart: number | null };
-  /** Only with the cost model on (decisions.md 2026-12-04): km and kept tickets of the trip, and the km each extra and the beach nights add. */
-  cost?: { km: number; tickets: TicketPrice[]; beachKm: number; addKm: Record<string, number> } };
+  /** Only with the cost model on (decisions.md 2026-12-04): km and kept tickets of the trip, the km each extra adds, and the roads the beach nights take. */
+  cost?: PlannerCost };
 export type PlannerThing = { id: string; name: string; place?: string | null; kids: boolean; effort: string | null; feelings: string[]; months: number[] | null; offNote: string | null; image: string | null; timeText: string | null; popularity: number };
 
 /**
@@ -177,8 +178,9 @@ export const kotiyaAsk = (a: Answers, t: PlannerTrip, withTicks = true): LikeAsk
   const k = likeAsk(a, withTicks);
   return { ...k, ticks: k.ticks.filter((id) => t.adds.includes(id)), drop: noClimb(a) ? t.hardInc.map((x) => x.id) : [] };
 };
-/** How many nights Kotiya can take off this trip for this guest: stays of 2+ nights whose things still fit (Dulan, 2026-12-11). */
-export const canCut = (a: Answers, t: PlannerTrip) => (t.stays ? planShorter(t.stays, t.nights, kotiyaAsk(a, t, false)).done : t.maxShort);
+/** How many nights Kotiya can take off this trip for this guest: stays of 2+ nights whose things still fit (Dulan, 2026-12-11).
+ * The same ask as kotiyaNights (the ticks the trip offers), so a trip offered at the guest's nights really reaches them; the ranking score stays tiles only (call 2). */
+export const canCut = (a: Answers, t: PlannerTrip) => (t.stays ? planShorter(t.stays, t.nights, kotiyaAsk(a, t)).done : t.maxShort);
 
 /**
  * The trips the match ranks for these answers (Dulan, 2026-12-06; the mockup's kFits): the same score as home "Plan your kind of trip"
@@ -298,10 +300,18 @@ export function thingsFor(a: Answers, t: PlannerTrip, things: Record<string, Pla
   return { list: sorted, included: [...new Set(t.included)].map((id) => things[id]).filter(Boolean), good: sorted.filter((x) => score(x) > 0).slice(0, 2).map((x) => x.id) };
 }
 
+/** The km Kotiya's beach nights add: the same beachPlan as the trip page, from the nights at each place after Kotiya's xn and cut
+ * (a beach already full goes on to the next one, Dulan 2026-12-11). */
+function beachKmOf(t: PlannerTrip, c: PlannerCost, nd: number, xn: Record<string, number>, cut: Record<number, number>) {
+  const own: Record<string, number> = { ...xn };
+  for (const s of t.stays ?? []) own[s.place] = (own[s.place] ?? 0) + s.nights - (cut[s.day] ?? 0);
+  return beachKm(own, c.beach.last, nd, c.beach.east, (x, y) => c.beach.legs[x + "|" + y] ?? 0);
+}
+
 /** The price of the chosen trip with every answer applied (the price engine's priceTrip). */
 export function planPrice(a: Answers, t: PlannerTrip, s: PriceSettings, prices: Record<string, ExperiencePrice>, vehicles: Record<string, VehicleCost> = {}) {
   const [ad] = people(a), { nd, xn, cut } = kotiyaNights(a, t), c = t.cost, drop = noClimb(a) ? t.hardInc : [], stopNights = sum(xn);
-  const cost = c && { km: c.km + (nd > 0 ? c.beachKm : 0) + (a.do ?? []).reduce((x, id) => x + (c.addKm[id] ?? 0), 0), tickets: c.tickets.filter((k) => !drop.some((x) => x.id === k.id)), vehicles };
+  const cost = c && { km: c.km + (nd > 0 ? beachKmOf(t, c, nd, xn, cut) : 0) + (a.do ?? []).reduce((x, id) => x + (c.addKm[id] ?? 0), 0), tickets: c.tickets.filter((k) => !drop.some((x) => x.id === k.id)), vehicles };
   return priceTrip({ ...(cost ? { cost } : {}), adults: ad, childAges: childAges(a), level: a.level ?? "Boutique", beachNights: Math.max(0, nd), shorterBy: Math.max(0, -nd) + sum(cut), stopNights,
     tickets: (t.tickets ?? []).filter((k) => !drop.some((x) => x.id === k.id)),
     honeymoon: isHoneymoon(a), ayurvedaAddon: wantsAyur(a) && !t.treatment, treatment: t.treatment, addOnIds: a.do ?? [], removed: drop }, t.nights, s, prices);

@@ -128,6 +128,8 @@ export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   // Kotiya's cut first, then the guest's own - (shorten) on what is left (Dulan, 2026-12-11).
   const ct = cutNights(route.days, p.cut ?? {}), cutDone = ct.done, maxShort = maxShorter(ct.days);
   const sh = p.nd < 0 ? shorten(ct.days, -p.nd, { keepBeach: p.kb }) : { days: ct.days, changes: [], done: 0 };
+  // Nights and price follow the nights really taken off, never the nd asked: a hand-made link can't book a trip too short (Dulan, 2026-12-11).
+  if (p.nd < 0 && sh.done < -p.nd) p = { ...p, nd: -sh.done };
   // "No hard climbs": a Hard day becomes a rest day; its included things leave the day and their tickets come off the price.
   const hardIds = p.nc ? [...new Set(sh.days.filter((d) => d.effort === "Hard").flatMap((d) => d.included))] : [];
   const ncDays = p.nc ? sh.days.map((d) => (d.effort === "Hard" ? { ...d, title: REST_DAY, effort: "Easy" as const, included: [] } : d)) : sh.days;

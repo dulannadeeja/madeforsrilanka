@@ -8,7 +8,7 @@ import { buildStays } from "@/lib/trips/liking";
 import POP from "@/db/seed/popularity.json";
 import { settings, experiences } from "@/lib/pricing/test-context";
 import { fixedBest, groupCalm, matchTrips, SEASONS, tripAllowed, type MatchThing, type MatchTrip } from "./match";
-import { type Feel, cleanAnswers, todayOf, people, isHoneymoon, wantsAyur, alsoTrips, applyPick, chooseTrip, HONEYMOON_ONLY, kotiyaAsk, nights, nextStep, pickTripAnswers, undoAfter, paceOf, swapsFor, childAges, nightsDelta, planPrice, steps, thingsFor, type Answers, type PlannerThing, type PlannerTrip } from "./planner";
+import { type Feel, cleanAnswers, todayOf, people, isHoneymoon, wantsAyur, alsoTrips, applyPick, chooseTrip, fitsFor, HONEYMOON_ONLY, kotiyaAsk, nights, nextStep, pickTripAnswers, undoAfter, paceOf, swapsFor, childAges, nightsDelta, planPrice, steps, thingsFor, type Answers, type PlannerThing, type PlannerTrip } from "./planner";
 
 // The mockup asked "Is this your honeymoon?" (hm) and had an Ayurveda tick box (ayur); now Honeymooners is a group and
 // Ayurveda a feeling tile (Dulan, 2026-12-10).
@@ -59,6 +59,9 @@ const CHANGED = 292, NEW_ASK = 1307, REBUILT_SETS = 326; // rebuilt trips (166) 
 // Nights by liking (Dulan, 2026-12-11): [all, only the pace count, the same trip with other nights or price, another trip].
 // Was SPREAD_SETS 471 (412 only the pace count, 59 another trip) with PR #103's spread.
 const LIKING_SETS = [405, 311, 0, 94];
+// Golden sets whose chosen trip is not in fitsFor's list, so its plan stops short of the nights (fix round 2, Dulan 2026-12-11):
+// ayurveda-retreat at 10 or 12 nights (its own night range), and the closest core trip when nothing fits (the-classic 3, culture-calm 8).
+const NIGHTS_OUTSIDE = 154;
 // Rebuilt on purpose (Dulan, 2026-12-11, final review): slower routes for 2 trips and the new Misty Hills & Sea Breeze.
 const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze"];
 // Groups added or removed on purpose (Dulan, 2026-12-11, who-for check, migration 0034).
@@ -100,6 +103,20 @@ describe("Kotiya planner matches the mockup", () => {
     expect(newAsk).toBe(NEW_ASK);
     expect(rebuilt).toBe(REBUILT_SETS);
     expect([likePace + likeNights + likeTrip, likePace, likeNights, likeTrip]).toEqual(LIKING_SETS);
+  });
+  it(`the chosen trip's plan gives exactly the asked nights when the trip is offered at them (fix round 2, Dulan 2026-12-11)`, () => {
+    // fitsFor and canCut use the same ask as kotiyaNights (the ticks the trip offers), so a trip in the list always reaches the nights.
+    // The others are not in fitsFor's list: Ayurveda trips by their own night ranges, or the closest core trip when nothing fits (counted).
+    const bad: string[] = []; let outside = 0;
+    for (const g of G) {
+      const a: Answers = { ...conv(g.k), level: "Boutique", do: g.do }, n = nights(a);
+      if (!n) continue;
+      const t = chooseTrip(a, trips, M, things);
+      if (nightsDelta(a, t) === n - t.nights) continue;
+      if (fitsFor(a, trips, M).some((r) => r.slug === t.slug)) bad.push(`${t.slug} ${t.nights}→${n}: ${nightsDelta(a, t)} ${JSON.stringify(g.k)}`); else outside++;
+    }
+    expect(bad).toEqual([]);
+    expect(outside).toBe(NIGHTS_OUTSIDE);
   });
   it("offers Ayurveda trips only with Ayurveda ticked, and honeymoon trips only for a honeymoon (Dulan, 2026-12-10)", () => {
     for (const g of G) {

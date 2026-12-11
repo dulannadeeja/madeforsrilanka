@@ -95,6 +95,7 @@ export type Longer = { xn: Record<string, number>; nd: number; sug: Record<strin
  */
 export function planLonger(stays: Stay[], extra: number, ask: LikeAsk, o: { east?: boolean; beachLike?: number } = {}): Longer {
   const xn: Record<string, number> = {}, sug: Record<string, string[]> = {};
+  extra = Math.max(0, extra); // never fewer nights: shorter is planShorter's job
   if (!knowsLikes(ask)) return { xn, nd: extra, sug };
   // The beach tail (spec 1): the Beaches tile (or Surf), plus the popularity of the liked add-ons the trip offers at the beach
   // its first night goes to (beachPlan: a beach already at 6 nights is skipped, and a new beach's add-ons are not known).

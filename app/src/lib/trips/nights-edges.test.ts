@@ -7,7 +7,7 @@ import { priceTrip } from "@/lib/pricing";
 import { BEACH, MAX_ADDED_NIGHTS, MAX_BEACH_STAY, addNights, cutNights, dayPlaces, isDeparture, maxShorter, stayNights } from "./days";
 import { beachTailLike, buildStays, fitsWith, planLonger, planShorter, stayLiking, thingValue, type LikeAsk, type Stay, type StayThing } from "./liking";
 import { derive, planFromQuery, planToQuery, toTripPlan } from "./plan";
-import { tripCost, tripKm } from "./cost-info";
+import { plannerCost } from "./cost-info";
 
 // Edge tests for "nights by liking" (spec docs/superpowers/specs/2026-12-11-nights-by-liking-design.md; Dulan, 2026-12-11):
 // the things a real guest could meet that the feature tests do not pin.
@@ -119,10 +119,8 @@ describe("6. toTripPlan's 7th argument (nights Kotiya cut)", () => {
 describe("7. the cost-model price path (cost model on in memory only, sample costs from the test database)", () => {
   /** The trip with the cost model on, its PlannerTrip.cost built as data/planner.ts builds it. */
   const withCost = (slug: string) => {
-    const on = { ...D.settings, "pricing.cost_model": 1 }, td: TripDetail = { ...TD[slug], settings: on }, days = td.routes[0].days, data = td.costData, east = !!D.trips[slug].east;
-    const base = tripCost(days, { data, east }), t0 = D.trips[slug];
-    const t: PlannerTrip = { ...t0, cost: { km: base.km, tickets: base.tickets, beachKm: tripKm(days, { data, east, beachNights: 1 }) - base.km,
-      addKm: Object.fromEntries([...new Set(t0.adds)].map((id) => [id, tripKm(days, { data, east, adds: [id] }) - base.km])) } };
+    const on = { ...D.settings, "pricing.cost_model": 1 }, td: TripDetail = { ...TD[slug], settings: on }, days = td.routes[0].days, t0 = D.trips[slug];
+    const t: PlannerTrip = { ...t0, cost: plannerCost(days, { data: td.costData, east: !!t0.east, adds: t0.adds }) };
     return { t, td, on };
   };
   it("the sample data has vehicles, and the model is really on", () => {
@@ -149,8 +147,9 @@ describe("7. the cost-model price path (cost model on in memory only, sample cos
       expect(d.price.total).toBe(p.total);
     });
   }
-  // Failing edges (real bugs): planPrice adds the km of ONE beach night at the trip's first beach (PlannerTrip.cost.beachKm), but the trip
-  // page drives the real beachPlan: a second beach when the first is full (>6 nights), or when Kotiya's xn has already filled the first.
+  // Were bugs (fixed 2026-12-11, fix round 2): planPrice added the km of ONE beach night at the trip's first beach, but the trip page
+  // drives the real beachPlan: a second beach when the first is full (>6 nights), or when Kotiya's xn has already filled the first.
+  // planPrice now drives the same beachPlan (PlannerTrip.cost.beach, cost-info beachKm).
   const BUGS: [string, string, number, Feel[]][] = [["beach nights past 6 go to a second beach (the-classic +9, Beaches)", "the-classic", 16, ["beach"]],
     ["Kotiya's xn fills Mirissa to 6, the beach night moves to a second beach (full-island +4, Beaches + Wildlife)", "full-island", 18, ["beach", "wild"]]];
   it("the bug cases really send beach nights to a second beach", () => {
@@ -161,9 +160,17 @@ describe("7. the cost-model price path (cost model on in memory only, sample cos
       expect(d.nights, slug).toBe(p.nights);
     }
   });
-  for (const [label, slug, len, feel] of BUGS) it.fails(`BUG planPrice equals the trip page: ${label}`, () => {
+  for (const [label, slug, len, feel] of BUGS) it(`planPrice equals the trip page: ${label}`, () => {
     const { d, p } = check(slug, len, feel);
     expect(d.price.total).toBe(p.total);
+  });
+  it("planPrice equals the trip page on every trip, +1 to +14 nights, for beach guests (the second beach included)", () => {
+    const bad: string[] = [];
+    for (const slug of Object.keys(D.trips)) for (const feel of [["beach"], ["beach", "wild"], ["tea", "beach"], []] as Feel[][]) for (let x = 1; x <= 14; x++) {
+      const { d, p } = check(slug, D.trips[slug].nights + x, feel);
+      if (d.price.total !== p.total || d.nights !== p.nights) bad.push(`${slug} +${x} ${feel}: page ${d.price.total}/${d.nights}, Kotiya ${p.total}/${p.nights}`);
+    }
+    expect(bad).toEqual([]);
   });
 });
 
@@ -212,20 +219,49 @@ describe("8. junk in the plan link", () => {
       }
     }
   });
-  // Failing edge (real bug, already on development before this feature): derive counts the nights and the price from the nd ASKED
+  // Was a bug (already on development before this feature; fixed 2026-12-11, fix round 2): derive counted the nights and the price from the nd ASKED
   // (t.nights + nd, shorterBy = -nd + cutDone), not from what shorten could really take off. A hand-made link (Book prices the link on the
   // server with derive) gets a trip of fewer, even negative, nights at a lower price. With Kotiya's cut, nd = -maxShort of the full trip
-  // already goes one night too deep.
-  for (const slug of ["the-classic", "grand-island", "slow-gentle"]) it.fails(`BUG ${slug}: nights and price never below the shortest allowed plan, for over-deep nd`, () => {
-    const td = TD[slug], low = derive(td, planFromQuery(td, `adults=2&nd=-${maxShorter(td.routes[0].days)}`));
-    for (const j of DEEP(td)) {
-      const d = derive(td, planFromQuery(td, "adults=2&" + j));
-      expect(d.nights, `${slug} ${j}: nights`).toBeGreaterThanOrEqual(floor(td));
-      expect(d.price.total, `${slug} ${j}: price`).toBeGreaterThanOrEqual(low.price.total);
+  // already goes one night too deep. derive now counts the nights shorten really took off.
+  it("every trip: nights and price never below the shortest allowed plan, for over-deep nd", () => {
+    for (const [slug, td] of Object.entries(TD)) {
+      const low = derive(td, planFromQuery(td, `adults=2&nd=-${Math.min(14, maxShorter(td.routes[0].days))}`)); // a link reads nd down to -14 (winter-sun can lose more)
+      for (const j of DEEP(td)) {
+        const d = derive(td, planFromQuery(td, "adults=2&" + j));
+        expect(d.nights, `${slug} ${j}: nights`).toBeGreaterThanOrEqual(floor(td));
+        expect(d.price.total, `${slug} ${j}: price`).toBeGreaterThanOrEqual(low.price.total);
+      }
     }
   });
 });
 
+
+describe("8b. an over-deep nd, with and without Kotiya's cut (fix round 2, 2026-12-11)", () => {
+  it("prices exactly as the nights really taken off: the same as a link asking for just those", () => {
+    for (const td of Object.values(TD)) {
+      const i = td.routes[0].days.findIndex((d) => /–/.test(d.dayLabel) && !isDeparture(d) && !/treatment|Ayurveda/i.test(d.title)), m = maxShorter(td.routes[0].days);
+      for (const j of ["nd=-14", `nd=-${m + 1}`, ...(i >= 0 ? [`cut=${i}:1&nd=-${m}`, `cut=${i}:1&nd=-14`, `cut=${i}:1&nd=-14&xn=ella:3`] : [])]) {
+        const p = planFromQuery(td, "adults=2&" + j), d = derive(td, p), nd = d.nights - td.nights + d.cutDone - sum(d.xn);
+        expect(nd, `${td.slug} ${j}`).toBeGreaterThanOrEqual(-m);
+        expect(d.cutDone - nd, `${td.slug} ${j}: never more off than the trip can lose`).toBeLessThanOrEqual(m);
+        const exact = derive(td, { ...p, nd });
+        expect([d.nights, d.price.total], `${td.slug} ${j}`).toEqual([exact.nights, exact.price.total]);
+      }
+    }
+  });
+});
+
+describe("8c. canCut agrees with kotiyaNights (fix round 2, Dulan 2026-12-11)", () => {
+  it("a trip offered at k nights fewer (k <= canCut) is cut by exactly k, with any one tick, and one not offered stops short", () => {
+    let lowered = 0;
+    for (const t of Object.values(D.trips)) for (const feel of [undefined, ["wild"], ["beach"], ["tea", "hist"]] as (Feel[] | undefined)[]) for (const tick of [null, ...new Set(t.adds)]) {
+      const a = ask(t, t.nights, feel, { do: tick ? [tick] : [] }), c = canCut(a, t);
+      if (c < canCut({ ...a, do: [] }, t)) lowered++;
+      for (let k = 1; k <= t.maxShort + 1; k++) expect(nightsDelta({ ...a, len: t.nights - k }, t) === -k, `${t.slug} ${feel} tick ${tick} -${k} (canCut ${c})`).toBe(k <= c);
+    }
+    expect(lowered).toBeGreaterThan(0); // a tick that does not fit in fewer nights really blocks a cut somewhere
+  });
+});
 
 describe("9. no tiles and no ticks: today's beach rule (builder's call 1)", () => {
   it("every night by the sea on every trip, also with only Surf or only the Ayurveda tile", () => {
@@ -276,6 +312,10 @@ describe("10. never remove a stop", () => {
 });
 
 describe("11. extra nights cap", () => {
+  it("planLonger with a negative or zero extra adds nothing and gives nd 0, liked or not (fix round 2, 2026-12-11)", () => {
+    for (const t of Object.values(D.trips)) for (const a of [A([]), A(["wild"]), A(["beach"], [t.adds[0] ?? "x"])]) for (const extra of [-3, -1, 0])
+      expect(planLonger(t.stays!, extra, a, { east: t.east }), `${t.slug} ${extra}`).toEqual({ xn: {}, nd: 0, sug: {} });
+  });
   it("xn in the link: at most 3 per stop; addNights caps a bigger number", () => {
     const td = TD["the-classic"];
     expect(planFromQuery(td, "xn=ella:4").xn).toBeUndefined();

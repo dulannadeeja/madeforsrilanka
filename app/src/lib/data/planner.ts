@@ -8,7 +8,7 @@ import { getMatchData } from "./match";
 import { maxShorter, tripFacts, type Day, type Leg, type LatLng } from "@/lib/trips/days";
 import { buildStays } from "@/lib/trips/liking";
 import type { LoadData } from "@/lib/trips/day-load";
-import { tripCost, tripKm } from "@/lib/trips/cost-info";
+import { plannerCost } from "@/lib/trips/cost-info";
 import { costModelOn } from "@/lib/pricing";
 import type { PlannerThing, PlannerTrip } from "@/lib/planner";
 
@@ -39,9 +39,7 @@ export const getPlannerData = cache(async () => {
       ...(({ longest: L, arrive, depart }) => ({ longest: L ? { from: names[L.from] ?? L.from, to: names[L.to] ?? L.to, minutes: L.leg.minutes } : null, airport: { arrive, depart } }))(tripFacts(D, legs, coords)),
       image: tr.image, plainLine: tr.plainLine, from: catalog.trips.find((x) => x.slug === tr.slug)?.from.Simple ?? 0 };
     if (costModelOn(catalog.settings)) { // the cost model's km and tickets for this trip, extras and beach nights (decisions.md 2026-12-04)
-      const data = catalog.costData, east = tr.seasonType === "S", base = tripCost(D, { data, east });
-      trips[tr.slug].cost = { km: base.km, tickets: base.tickets, beachKm: tripKm(D, { data, east, beachNights: 1 }) - base.km,
-        addKm: Object.fromEntries([...new Set(D.flatMap((d) => d.addOns).filter((id) => !hidden.has(id)))].map((id) => [id, tripKm(D, { data, east, adds: [id] }) - base.km])) };
+      trips[tr.slug].cost = plannerCost(D, { data: catalog.costData, east: tr.seasonType === "S", adds: D.flatMap((d) => d.addOns).filter((id) => !hidden.has(id)) });
     }
   }
   const things: Record<string, PlannerThing> = Object.fromEntries(exps.map((x) => [x.id, { id: x.id, name: x.name, place: x.placeLabel, kids: x.goodWithKids, effort: x.effort,
