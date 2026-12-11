@@ -244,10 +244,11 @@ export function nightsDelta(a: Answers, t: PlannerTrip) {
 }
 
 /** A nearby thing to suggest when an included one is closed (Dulan, 2026-12-06). */
-export const SWAPS: Record<string, string> = { yala: "udawalawe", minneriya: "kaudulla", rafting: "kitulgala-canyoning" };
+// The first one open in the guest's month is offered. Minneriya: Kaudulla (Aug–Dec), else Hurulu, which has elephants all year (Dulan, 2026-12-11).
+export const SWAPS: Record<string, string[]> = { yala: ["udawalawe"], minneriya: ["kaudulla", "hurulu"], rafting: ["kitulgala-canyoning"] };
 /** The open swaps for the closed things in ids, in that month. */
 export const swapsFor = (ids: string[], things: Record<string, PlannerThing>, mon: Answers["mon"]) =>
-  [...new Set(ids.map((id) => SWAPS[id]).filter((id): id is string => !!id && !!things[id] && !isOff(things[id], mon)))].map((id) => things[id]);
+  [...new Set(ids.map((id) => (SWAPS[id] ?? []).find((s) => !!things[s] && !isOff(things[s], mon))).filter((id): id is string => !!id))].map((id) => things[id]);
 export const isOff = (x: PlannerThing, mon: Answers["mon"]) => typeof mon === "number" && !!x.months && !x.months.includes(mon);
 
 /** "Anything you'd love to do?": things this trip can add that suit the group and month; Kotiya's picks match the feeling. */

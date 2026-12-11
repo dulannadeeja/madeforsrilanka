@@ -109,6 +109,10 @@ describe("Kotiya planner matches the mockup", () => {
     const all = { yala: th("yala", [0, 1]), udawalawe: th("udawalawe", null), minneriya: th("minneriya", [6]), kaudulla: th("kaudulla", [6]) };
     expect(swapsFor(["yala", "minneriya"], all, 9).map((x) => x.id)).toEqual(["udawalawe"]); // Kaudulla is closed too: no swap
     expect(swapsFor(["tooth"], all, 9)).toEqual([]);
+    // Minneriya closed: Kaudulla when it is open, else Hurulu (Dulan, 2026-12-11)
+    const more = { ...all, kaudulla: th("kaudulla", [7, 8, 9, 10, 11]), hurulu: th("hurulu", null) };
+    expect(swapsFor(["minneriya"], more, 5).map((x) => x.id)).toEqual(["hurulu"]);
+    expect(swapsFor(["minneriya"], more, 10).map((x) => x.id)).toEqual(["kaudulla"]);
   });
   it("counts the stops and one-night stops at the guest's nights (Dulan, 2026-12-06)", () => {
     const d = [{ dayLabel: "Day 1", placeText: "Airport to Kandy" }, { dayLabel: "Day 2–3", placeText: "Ella" }, { dayLabel: "Day 4–5", placeText: "Mirissa" }, { dayLabel: "Day 6", placeText: "Mirissa to the airport" }]

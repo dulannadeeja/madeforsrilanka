@@ -83,6 +83,7 @@ Trip facts changed since 2026-12-01:
 | A Month in the Sun | The planner does not pick it in May–Sep |
 | Road times | Every road measured on OpenStreetMap (105 roads), with hill and coast factors and a +15% buffer. Each road uses the longer of the old and new time. 23 roads are a driver's estimate the owner may correct |
 | Slower routes (2026-12-11) | Misty Hills & the Blue Train: Kandy 2, Ella 2 nights. Heart of the Island: 11 nights, 5 hotels. New: Misty Hills & Sea Breeze (Kandy 2, Ella 2, Galle 2) |
+| Real seasons (2026-12-11) | Kaudulla runs Aug–Dec; Kalpitiya kitesurfing not in April or November. A closed Minneriya suggests Kaudulla, else Hurulu |
 | Six fact fixes | Trincomalee whales May–Sep; Kandy Perahera Jul–Aug; Ella Rock is Hard; Yala often closes about 4–6 weeks in Sep–Oct; First Love Day 3 is "Evening drums at the Temple of the Tooth" |
 
 ## How much a guest can change (Dulan, 2026-12-06)
