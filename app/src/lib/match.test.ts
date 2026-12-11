@@ -21,9 +21,13 @@ type G = { f: Feel[]; w: string; s: string; o: [string, string, [string, string,
 // The mockup writes the beach line as text; the app keeps it as data and words it from messages.
 const line = (y: ReturnType<typeof matchTrips>[number]["why"][number]) => "coast" in y ? (y.coast > 1 ? `${y.coast} days on the coast · ${y.place}` : `On the coast · ${y.place}`) : "treat" in y ? "Ayurveda treatments" : y.name;
 
-// The answer sets still compared with the mockup (of 1,109; 230 rebuilt on 2026-12-11).
-const SAME = 381, REBUILT_SETS = 230;
+// The answer sets still compared with the mockup (of 1,109; 400 changed on purpose on 2026-12-11).
+const SAME = 211, REBUILT_SETS = 400; // rebuilt trips (230) and changed groups (2026-12-11)
 const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze"];
+// Groups added or removed on purpose (Dulan, 2026-12-11, who-for check, migration 0034).
+const REGROUPED: Record<string, string[]> = { "summer-family": ["couples", "slow"], "full-island": ["friends"], "ramayana-trail": ["couples", "friends", "solo", "slow"],
+  "beach-romance": ["slow"], "surf-chill": ["couples"], "kandy-perahera": ["slow", "solo"], "kandy-stopover": ["slow", "friends"], christmas: ["friends"] };
+
 describe("trip match matches the mockup", () => {
   const G = golden as unknown as G[];
   it(`gives the same 3 trips, roles, why lines and notes (${G.length} answer sets)`, () => {
@@ -37,7 +41,8 @@ describe("trip match matches the mockup", () => {
       const got = matchTrips({ feel: g.f, who: g.w || null, when: (g.s || null) as Season | null }, trips, things)
         .map((r) => [r.slug, r.role, r.why.map((y) => [y.day, line(y), y.add ? 1 : 0]), r.note ?? "", r.only ?? null]);
       // Changed on purpose (Dulan, 2026-12-11, final review): slower routes for 2 trips and the new Misty Hills & Sea Breeze.
-      if ([...g.o, ...got].some((o) => REBUILT.includes(o[0] as string))) { rebuilt++; continue; }
+      const grp = g.w === "honeymoon" ? "couples" : g.w;
+      if ([...g.o, ...got].some((o) => REBUILT.includes(o[0] as string) || REGROUPED[o[0] as string]?.includes(grp))) { rebuilt++; continue; }
       same++;
       if (JSON.stringify(got) !== JSON.stringify(g.o)) bad.push(JSON.stringify({ ask: [g.f, g.w, g.s], want: g.o, got }));
     }
