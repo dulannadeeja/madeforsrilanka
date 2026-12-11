@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getPlannerData } from "@/lib/data/planner";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
 import { quote } from "@/lib/booking/quote";
-import { applyPick, cleanAnswers, kotiyaNights, planPrice, planQuery, toggleDo, todayOf, type Answers, type PlannerTrip } from "@/lib/planner";
+import { applyPick, cleanAnswers, kotiyaNights, pickTripAnswers, planPrice, planQuery, toggleDo, todayOf, type Answers, type PlannerTrip } from "@/lib/planner";
 import { derive, planFromQuery } from "./plan";
 
 // Kotiya's "Your extra day" Add (final review, finding 1; Dulan 2026-12-11): adding the suggestion keeps the plan that suggested it.
@@ -56,4 +56,29 @@ describe("Kotiya's extra-day Add", () => {
     expect(cleanAnswers({ ...s, took: "x" as unknown as string[] }, today).took).toBeUndefined();
     expect(cleanAnswers({ ...s, took: [id, "gone"] }, today).took).toEqual([id]);
   }, 60_000);
+
+  it("after a change of nights, feelings, extras or trip, a taken suggestion is a normal tick again (re-review ruling, Dulan 2026-12-11)", async () => {
+    const D = await getPlannerData();
+    let checked = 0;
+    for (const t of Object.values(D.trips)) for (const feel of [["tea"], ["wild"], ["hist"], ["beach", "tea"]] as Answers["feel"][]) {
+      const a = ask(t, 2, feel);
+      for (const ids of Object.values(kotiyaNights(a, t, D.things).sug)) {
+        const id = ids[0], b = toggleDo(a, id, true), tick = toggleDo(a, id);
+        for (const m of [1, 2, 3, 4]) {
+          if (t.nights - m < 3) continue;
+          const len = t.nights - m, at = `${t.slug} ${feel} took ${id} -${m}`, s = applyPick(b, { len }, D.trips, D.match, D.things);
+          expect(s.took, at).toBeUndefined();
+          if (s.do) expect(s.do, at).toContain(id); // (a length that picks another trip asks the extras again)
+          expect(kotiyaNights(s, t, D.things), at).toEqual(kotiyaNights(applyPick(tick, { len }, D.trips, D.match, D.things), t, D.things));
+          checked++;
+        }
+        for (const p of [{ feel: ["wild"] }, { do: b.do }, { hol: 0 }] as Partial<Answers>[]) expect(applyPick(b, p, D.trips, D.match, D.things).took, `${t.slug} ${Object.keys(p)}`).toBeUndefined();
+        const lv = applyPick(b, { level: "Luxury" }, D.trips, D.match, D.things); // the hotel level never re-plans the nights
+        expect(lv.took, t.slug).toEqual(lv.do ? [id] : undefined); // (unless the trip it gives no longer offers the extras)
+        const other = Object.values(D.trips).find((x) => x.slug !== t.slug)!;
+        expect(pickTripAnswers(b, other.slug, D.trips, D.things).took, t.slug).toBeUndefined();
+      }
+    }
+    expect(checked).toBeGreaterThan(100);
+  }, 600_000);
 });

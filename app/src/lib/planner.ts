@@ -367,6 +367,9 @@ export function planQuery(a: Answers, t: PlannerTrip, things?: Record<string, Pl
  */
 export function applyPick(a: Answers, p: Partial<Answers>, trips: Record<string, PlannerTrip>, m: MatchData, things: Record<string, PlannerThing>): Answers {
   const n: Answers = { ...a, tpick: undefined, ...p };
+  // A taken extra-day suggestion becomes a normal tick once the nights, feelings or extras are answered again (Dulan, 2026-12-11):
+  // its stop then keeps its "must still fit" protection on later cuts. Only the Add tap itself (nothing else changed) skips the re-plan.
+  if (n.took && (["len", "hol", "feel", "do"] as const).some((k) => k in p)) delete n.took;
   if ("who" in p && p.who !== a.who) (["kids", "ages", "size", "ssize"] as const).forEach((x) => delete n[x]);
   if ("len" in p && p.len !== "help") delete n.hol;
   if (!n.do?.length || "do" in p) return tookInDo(n);
@@ -385,5 +388,7 @@ export const undoAfter = (editing: boolean, undo: Answers | null, before: Answer
 /** A tapped "Also good" trip keeps the extras it also offers, plus its "Anything special?" ones (Dulan, 2026-12-10). */
 export function pickTripAnswers(a: Answers, slug: string, trips: Record<string, PlannerTrip>, things: Record<string, PlannerThing>): Answers {
   const n = { ...a, tpick: slug }, t = trips[slug], ids = new Set(thingsFor(n, t, things).list.map((x) => x.id));
-  return tookInDo({ ...n, do: [...new Set([...(a.do ?? []).filter((id) => ids.has(id)), ...chipAdds(n, t, things)])] });
+  const r: Answers = { ...n, do: [...new Set([...(a.do ?? []).filter((id) => ids.has(id)), ...chipAdds(n, t, things)])] };
+  delete r.took; // a new trip: a taken suggestion becomes a normal tick (Dulan, 2026-12-11)
+  return r;
 }
