@@ -21,8 +21,9 @@ type G = { f: Feel[]; w: string; s: string; o: [string, string, [string, string,
 // The mockup writes the beach line as text; the app keeps it as data and words it from messages.
 const line = (y: ReturnType<typeof matchTrips>[number]["why"][number]) => "coast" in y ? (y.coast > 1 ? `${y.coast} days on the coast · ${y.place}` : `On the coast · ${y.place}`) : "treat" in y ? "Ayurveda treatments" : y.name;
 
-// The answer sets still compared with the mockup (of 1,109).
-const SAME = 611;
+// The answer sets still compared with the mockup (of 1,109; 230 rebuilt on 2026-12-11).
+const SAME = 381, REBUILT_SETS = 230;
+const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze"];
 describe("trip match matches the mockup", () => {
   const G = golden as unknown as G[];
   it(`gives the same 3 trips, roles, why lines and notes (${G.length} answer sets)`, () => {
@@ -30,16 +31,19 @@ describe("trip match matches the mockup", () => {
     // Changed on purpose since the mockup (Dulan, 2026-12-10, one engine with the planner): Ayurveda and honeymoon-only trips are
     // no longer shown, and families get fewer hotel changes. Those sets are checked in "one engine" below.
     const off = new Set(trips.filter((t) => !tripAllowed(t, {})).map((t) => t.slug));
-    let same = 0;
+    let same = 0, rebuilt = 0;
     for (const g of G) {
       if (g.w === "families" || g.o.some((o) => off.has(o[0]))) continue;
-      same++;
       const got = matchTrips({ feel: g.f, who: g.w || null, when: (g.s || null) as Season | null }, trips, things)
         .map((r) => [r.slug, r.role, r.why.map((y) => [y.day, line(y), y.add ? 1 : 0]), r.note ?? "", r.only ?? null]);
+      // Changed on purpose (Dulan, 2026-12-11, final review): slower routes for 2 trips and the new Misty Hills & Sea Breeze.
+      if ([...g.o, ...got].some((o) => REBUILT.includes(o[0] as string))) { rebuilt++; continue; }
+      same++;
       if (JSON.stringify(got) !== JSON.stringify(g.o)) bad.push(JSON.stringify({ ask: [g.f, g.w, g.s], want: g.o, got }));
     }
     expect(bad.slice(0, 3)).toEqual([]);
     expect(same).toBe(SAME);
+    expect(rebuilt).toBe(REBUILT_SETS);
   });
 });
 

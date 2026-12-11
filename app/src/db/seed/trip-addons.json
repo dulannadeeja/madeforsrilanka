@@ -30,35 +30,14 @@
      "pidurangala",
      "kaudulla"
     ],
-    "2": [
-     "pasikudah-water-sports",
-     "wasgamuwa"
-    ],
     "3": [
      "peradeniya-gardens",
      "kandy-dance-show",
-     "pinnawala"
+     "udawattakele"
     ],
     "4": [
-     "adams-peak",
-     "horton-plains",
-     "tea-plucking"
-    ],
-    "5": [
-     "ella-rock",
-     "nine-arches"
-    ],
-    "6": [
-     "kataragama",
-     "bundala"
-    ],
-    "7": [
-     "sinharaja"
-    ],
-    "8": [
-     "unawatuna-jungle-beach",
-     "stilt-fishermen",
-     "koggala-kayak"
+     "nine-arches",
+     "ravana-falls"
     ]
    }
   },
@@ -231,13 +210,13 @@
   "tea-hills-trains": {
    "main": {
     "1": [
-     "adams-peak",
-     "horton-plains",
-     "tea-plucking"
+     "peradeniya-gardens",
+     "kandy-dance-show",
+     "udawattakele"
     ],
     "2": [
-     "ella-rock",
-     "nine-arches"
+     "nine-arches",
+     "ravana-falls"
     ]
    }
   },
@@ -646,6 +625,24 @@
      "coconut-tree-hill",
      "secret-beach",
      "rekawa-turtle-watch"
+    ]
+   }
+  },
+  "hills-sea-breeze": {
+   "main": {
+    "1": [
+     "peradeniya-gardens",
+     "kandy-dance-show",
+     "udawattakele"
+    ],
+    "2": [
+     "nine-arches",
+     "ravana-falls"
+    ],
+    "3": [
+     "stilt-fishermen",
+     "thalpe-yoga",
+     "koggala-kayak"
     ]
    }
   }

@@ -61,17 +61,17 @@ Private Sri Lanka trips run by a small local crew from the south coast (Galle an
 | Maldives packages, flights, small-group tours | **Never** | Island to Island (Sri Lanka + Maldives) is hidden |
 | The north (Jaffna) as a trip | **Not now** | Jaffna things exist only as day trips |
 
-## Current trips (23 live)
+## Current trips (24 live)
 
 Names as guests see them (feeling name, nights).
 
 | Group | Trips |
 | --- | --- |
-| Most loved | First Love 7n · Two Weeks in Paradise 14n · Heart of the Island 10n · Little Explorers 12n (summer: Elephants & Sandcastles) · The Long Way Round 21n |
-| Dec–Apr round trips | First Love 7n · Heart of the Island 10n · Two Weeks in Paradise 14n · The Long Way Round 21n · A Month in the Sun 28n |
+| Most loved | First Love 7n · Two Weeks in Paradise 14n · Heart of the Island 11n · Little Explorers 12n (summer: Elephants & Sandcastles) · The Long Way Round 21n |
+| Dec–Apr round trips | First Love 7n · Heart of the Island 11n · Two Weeks in Paradise 14n · The Long Way Round 21n · A Month in the Sun 28n |
 | Jun–Sep, east coast | Sunrise Coast & Ancient Kings 12n · Elephants & Sandcastles 14n · Honeymoon on the Sunrise Coast 10n · A Week on the Sunrise Coast 8n |
 | By interest | Honeymoon Bliss 9n · Temples, Tea & Calm 12n · Little Explorers 12n · Heal & Restore 14n · Ride the Waves 10n · Wings & Wild 10n · Leopards & Whales 5n · Gentle Island 12n · Christmas by the Indian Ocean 12n |
-| Short and special | 48 Hours in the Hill Capital 2n · Misty Hills & the Blue Train 4n · Barefoot South Coast 4n · Night of a Thousand Drums 6n · In the Footsteps of Sita 7n |
+| Short and special | 48 Hours in the Hill Capital 2n · Misty Hills & the Blue Train 4n · Misty Hills & Sea Breeze 6n · Barefoot South Coast 4n · Night of a Thousand Drums 6n · In the Footsteps of Sita 7n |
 
 Trip facts changed since 2026-12-01:
 
@@ -82,6 +82,7 @@ Trip facts changed since 2026-12-01:
 | The Ella train | Starts at **Nanu Oya** since the 2025 cyclone. We drive guests there; same day, same price. Change back when Kandy reopens |
 | A Month in the Sun | The planner does not pick it in May–Sep |
 | Road times | Every road measured on OpenStreetMap (105 roads), with hill and coast factors and a +15% buffer. Each road uses the longer of the old and new time. 23 roads are a driver's estimate the owner may correct |
+| Slower routes (2026-12-11) | Misty Hills & the Blue Train: Kandy 2, Ella 2 nights. Heart of the Island: 11 nights, 5 hotels. New: Misty Hills & Sea Breeze (Kandy 2, Ella 2, Galle 2) |
 | Six fact fixes | Trincomalee whales May–Sep; Kandy Perahera Jul–Aug; Ella Rock is Hard; Yala often closes about 4–6 weeks in Sep–Oct; First Love Day 3 is "Evening drums at the Temple of the Tooth" |
 
 ## How much a guest can change (Dulan, 2026-12-06)

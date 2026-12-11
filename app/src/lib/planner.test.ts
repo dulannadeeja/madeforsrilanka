@@ -42,12 +42,14 @@ const things: Record<string, PlannerThing> = Object.fromEntries(D.EXP.map((x: { 
   [x.id, { id: x.id, name: x.n, kids: !!x.k, effort: x.e, feelings: x.f ?? [], months: months[x.id] ?? null, offNote: null, image: x.img, timeText: x.t }]));
 
 // Sets compared with the mockup that changed on purpose (see the comments in the test).
-const CHANGED = 292, NEW_ASK = 1307;
+const CHANGED = 292, NEW_ASK = 1307, REBUILT_SETS = 166;
+// Rebuilt on purpose (Dulan, 2026-12-11, final review): slower routes for 2 trips and the new Misty Hills & Sea Breeze.
+const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze"];
 describe("Kotiya planner matches the mockup", () => {
   const G = golden as unknown as G[];
   it(`chooses the same trip, nights and price (${G.length} answer sets)`, () => {
     const bad: string[] = [];
-    let changed = 0, newAsk = 0;
+    let changed = 0, newAsk = 0, rebuilt = 0;
     for (const g of G) {
       const a: Answers = { ...conv(g.k), level: "Boutique", do: g.do };
       // Changed on purpose (Dulan, 2026-12-10): Ayurveda is now a feeling tile and Honeymooners a group, so those sets score differently
@@ -57,6 +59,7 @@ describe("Kotiya planner matches the mockup", () => {
       const off = (s: string) => (!wantsAyur(a) && !!trips[s]?.treatment) || (!isHoneymoon(a) && HONEYMOON_ONLY.includes(s));
       if (off(g.trip) || (g.also ?? []).some(off)) { changed++; continue; }
       const t = chooseTrip(a, trips, M, things), nd = nightsDelta(a, t), p = planPrice(a, t, settings, experiences), also = alsoTrips(a, trips, M, things).map((x) => x.slug);
+      if ([g.trip, ...(g.also ?? []), t.slug, ...also].some((s) => REBUILT.includes(s))) { rebuilt++; continue; }
       const mt = M.trips.find((x: MatchTrip) => x.slug === t.slug)!, pace = paceOf(mt.days, mt.nights, t.nights + nd);
       if (g.pace && JSON.stringify(pace) !== JSON.stringify(g.pace)) bad.push(JSON.stringify({ k: g.k, trip: t.slug, want: g.pace, got: pace }));
       if (t.slug !== g.trip || nd !== g.nd || p.total !== g.total || p.perPerson !== g.per || JSON.stringify(also) !== JSON.stringify(g.also ?? [])) bad.push(JSON.stringify({ k: g.k, want: [g.trip, g.nd, g.total, g.per, g.also], got: [t.slug, nd, p.total, p.perPerson, also] }));
@@ -65,6 +68,7 @@ describe("Kotiya planner matches the mockup", () => {
     // 444 of the sets had an Ayurveda or honeymoon trip the guest did not choose; any other change is a failure.
     expect(changed).toBe(CHANGED);
     expect(newAsk).toBe(NEW_ASK);
+    expect(rebuilt).toBe(REBUILT_SETS);
   });
   it("offers Ayurveda trips only with Ayurveda ticked, and honeymoon trips only for a honeymoon (Dulan, 2026-12-10)", () => {
     for (const g of G) {
@@ -80,6 +84,7 @@ describe("Kotiya planner matches the mockup", () => {
     for (const g of (golden as unknown as G[]).filter((x) => x.L)) {
       const a: Answers = { ...conv(g.k), level: "Boutique" }, t = trips[g.trip];
       if (t.slug === "surf-chill") continue; // the mockup loads this two-route trip's days only once its page is opened
+      if (REBUILT.includes(t.slug)) continue; // new days on purpose (Dulan, 2026-12-11)
       const r = thingsFor(a, t, things);
       const got = { L: r.list.map((x) => x.id), inc: r.included.map((x) => x.id), good: r.good, ages: childAges(a), steps: steps(a) };
       const want = { L: g.L, inc: g.inc, good: g.good, ages: g.ages, steps: g.steps?.filter((x) => x !== "hm") }; // no honeymoon question: Honeymooners is a group (Dulan, 2026-12-10)
@@ -160,7 +165,7 @@ describe("changing one answer", () => {
   });
 });
 
-const ENGINE_SETS = 7128, ENGINE_OTHER = 100;
+const ENGINE_SETS = 7128, ENGINE_OTHER = 93; // 93 since the slower routes (2026-12-11)
 // One engine (Dulan, 2026-12-10): home "Plan your kind of trip" and the planner give the same trip for the same answers.
 describe("one engine with home", () => {
   const F: Feel[] = ["wild", "beach", "hist", "tea", "adv", "loc", "ayur"];

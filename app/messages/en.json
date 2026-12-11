@@ -29,7 +29,7 @@
     "germanSoon": "German pages are coming",
     "tripNames": {
       "the-classic": "1-Week Sri Lanka Tour with Driver-Guide",
-      "deep-dive": "11-Day Sri Lanka Tour: Old Cities & Hills",
+      "deep-dive": "12-Day Sri Lanka Tour: Old Cities & Hills",
       "full-island": "2-Week Sri Lanka Tour with Beach Days",
       "grand-island": "3-Week Sri Lanka Tour with Beach Week"
     },
@@ -534,8 +534,8 @@
       },
       "deep-dive": {
         "best": "Heart of the Island is my best fit: big sights at a slower pace, with old cities and hidden falls.",
-        "shorter": "Less time? Heart of the Island is 10 nights of big sights, from Polonnaruwa ruins to hidden falls.",
-        "longer": "More time? Heart of the Island has 10 nights, so Polonnaruwa by bike and hidden falls by 4×4 fit in.",
+        "shorter": "Less time? Heart of the Island is 11 nights of big sights, from Polonnaruwa ruins to hidden falls.",
+        "longer": "More time? Heart of the Island has 11 nights, so Polonnaruwa by bike and hidden falls by 4×4 fit in.",
         "also": "Also look at Heart of the Island. Cycle through old city ruins, then find hidden waterfalls by 4×4."
       },
       "full-island": {
@@ -579,6 +579,12 @@
         "shorter": "Less time? Misty Hills & the Blue Train is just 4 nights: Kandy, tea country and the Ella train.",
         "longer": "More time? Misty Hills & the Blue Train has 4 nights: a tea factory tasting, then the Ella train.",
         "also": "Also try Misty Hills & the Blue Train. Cool tea hills, a tea tasting and a ride on the Ella train."
+      },
+      "hills-sea-breeze": {
+        "best": "Misty Hills & Sea Breeze is my best fit: cool tea hills, the Ella train, then two quiet nights at Galle Fort.",
+        "shorter": "Less time? Misty Hills & Sea Breeze is 6 nights: Kandy, the Ella train and Galle Fort.",
+        "longer": "More time? Misty Hills & Sea Breeze has 6 nights and only 3 hotels: hills first, then the sea.",
+        "also": "Also try Misty Hills & Sea Breeze. The Ella train through tea hills, then sunset on the Galle Fort walls."
       },
       "beach-romance": {
         "best": "Barefoot South Coast is my best fit for beach time: Galle Fort, two days in Mirissa, then Elpitiya.",

@@ -6,7 +6,10 @@ import { beachDays, hardDays, type Day } from "./days";
 // [beach days, hard days] per trip, read from the mockup's compare sheet (website/fresh-short.html) in a browser.
 // One change: the mockup counts Surf & chill from an older day list (9 beach days). The site counts the route
 // the trip page shows (winter: Mirissa 4 nights + Galle 1 night = 5), so the compare sheet matches the trip page.
-const G = { ...(golden as unknown as Record<string, [number, number]>), "surf-chill": [5, 0] as [number, number] };
+// Slow trips (decisions.md 2026-12-11): Heart of the Island no longer sleeps in Galle (a day trip from Elpitiya), Misty Hills
+// no longer ends in Galle, and the new Misty Hills & Sea Breeze has 2 nights at Galle.
+const G = { ...(golden as unknown as Record<string, [number, number]>), "surf-chill": [5, 0] as [number, number],
+  "deep-dive": [0, 1] as [number, number], "tea-hills-trains": [0, 0] as [number, number], "hills-sea-breeze": [2, 0] as [number, number] };
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const D = data as any;
 // The main route's days, built the same way as the seed.
