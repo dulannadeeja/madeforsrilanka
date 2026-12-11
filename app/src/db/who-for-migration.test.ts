@@ -14,4 +14,11 @@ describe("who-for lists", () => {
   it("uses only the 5 trip groups (Honeymooners count as couples)", () => {
     for (const [slug, g] of Object.entries(TG)) for (const x of g) expect(["couples", "families", "friends", "slow", "solo"], slug).toContain(x);
   });
+  it("0035 gives Elephants & Sandcastles the seed's softer lines (Dulan, 2026-12-11)", () => {
+    const D = data as unknown as { TWHY: Record<string, string>; TNAME: Record<string, string[]>; TRIPS: { slug: string; best: string; lead: string }[] };
+    const t = D.TRIPS.find((x) => x.slug === "summer-family")!, q = (x: string) => x.replace(/'/g, "''");
+    const sql35 = readFileSync(new URL("./migrations/0035_sandcastles_wording.sql", import.meta.url), "utf8");
+    expect(sql35).toContain(`SET "pick_this_if" = '${q(D.TWHY["summer-family"])}', "best_for" = '${q(t.best)}', "lead" = '${q(t.lead)}', "plain_line" = '${q(D.TNAME["summer-family"][1])}' WHERE "slug" = 'summer-family'`);
+    expect(D.TWHY["summer-family"]).toContain("or simply want easy days");
+  });
 });
