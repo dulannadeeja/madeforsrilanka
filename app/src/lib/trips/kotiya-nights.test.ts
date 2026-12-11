@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { getPlannerData } from "@/lib/data/planner";
+import { getPlannerData, plannerWire } from "@/lib/data/planner";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
 import { kotiyaAsk, kotiyaNights, nightsDelta, paceOf, planPrice, planQuery, type Answers, type PlannerTrip } from "@/lib/planner";
 import { sayEn } from "@/i18n/say";
 import { BEACH, beachPlan, cutNights, dayLength, isTreatment, maxShorter, shorten, type Day } from "./days";
 import expert from "./expert-nights.test-data.json";
-import { planShorter } from "./liking";
+import { fullStays, planShorter } from "./liking";
 import { derive, planFromQuery, planToQuery } from "./plan";
 import { bookedDays } from "./in-trip";
 
@@ -236,4 +236,15 @@ describe("local expert cases", () => {
     expect(misses.length, misses.join("\n")).toBe(EXPERT_MISSES);
     expect(forcedCuts.length, forcedCuts.join("\n")).toBe(EXPERT_FORCED);
   }, 120_000);
+});
+
+describe("what the page sends to the browser", () => {
+  it("stays come back whole from things, and the match has only trips and things", async () => {
+    const d = await getPlannerData(), w = plannerWire(d);
+    expect(Object.keys(d.match).sort()).toEqual(["things", "trips"]);
+    for (const [k, t] of Object.entries(w.trips)) {
+      expect(JSON.stringify(t.stays)).not.toContain("popularity");
+      expect(t.stays && fullStays(t.stays, w.things)).toEqual(d.trips[k].stays);
+    }
+  }, 60_000);
 });

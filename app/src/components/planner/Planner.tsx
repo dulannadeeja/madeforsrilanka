@@ -11,7 +11,8 @@ import { experiencePrice, get, PEAK_NOTE_MONTHS } from "@/lib/pricing";
 import { alsoTrips, chooseTrip, chipAdds, hasSpecial, specialMet, specials, CLASSIC_LOOP, SPECIALS, SPECIAL_TRIPS, NEEDS, needsOf, type Special, type Need, noClimb, kotiyaAsk, kotiyaNights, nightsNote, canCut, paceOf, swapsFor, tooFast, childAges, TRIP_FEELS, MAX_FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
   toFeel, GROUP, AGES, PACES, cleanAnswers, todayOf, applyPick, undoAfter, pickTripAnswers, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
 import { readAnswers, useKotiya } from "@/lib/useKotiya";
-import type { PlannerData } from "@/lib/data/planner";
+import type { PlannerData, PlannerWire } from "@/lib/data/planner";
+import { fullStays } from "@/lib/trips/liking";
 import { Icon } from "@/components/ui/Icon";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { TalkSheet } from "@/components/site/TalkToUs";
@@ -62,7 +63,9 @@ function say(tp: PlanT, s: Step, a: Answers, month: (m: number) => string, solo 
 }
 
 /** Kotiya, the trip planner (website/kotiya-plan.md; mockup #plan): one question at a time, then one ready trip with every price. No sign-up. */
-export function Planner({ data, preset }: { data: PlannerData; preset: { who?: string; feel?: string; trip?: string; want?: string; mon?: string } }) {
+export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: string; feel?: string; trip?: string; want?: string; mon?: string } }) {
+  // The page sends each stay's things without feelings and popularity (smaller); they come back from `things` here.
+  const data: PlannerData = useMemo(() => ({ ...wire, trips: Object.fromEntries(Object.entries(wire.trips).map(([k, t]) => [k, { ...t, stays: t.stays && fullStays(t.stays, wire.things) }])) }), [wire]);
   const tp = useTranslations("Plan"), tl = useTranslations("Levels"), tk = useTranslations("Trip.Make"), tdr = useTranslations("Drive"), months = useMonths();
   const ROWS = rowsOf(tp);
   const formatMoney = useMoney(); // prices in the visitor's currency

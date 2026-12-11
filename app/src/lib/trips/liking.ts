@@ -33,6 +33,13 @@ export function buildStays(days: Day[], things: Record<string, StayThingInfo | u
   return stays;
 }
 
+/** A stay as sent to the browser: its things without `feelings` and `popularity`, which Kotiya's `things` already has (smaller page). */
+export type SlimStay = Omit<Stay, "things"> & { things: Omit<StayThing, "feelings" | "popularity">[] };
+export const slimStays = (stays: Stay[]): SlimStay[] => stays.map((s) => ({ ...s, things: s.things.map(({ feelings: _f, popularity: _p, ...x }) => x) }));
+/** The stays back with each thing's feelings and popularity, looked up in `things` (the same values buildStays used). */
+export const fullStays = (stays: SlimStay[], things: Record<string, { feelings: string[]; popularity: number } | undefined>): Stay[] =>
+  stays.map((s) => ({ ...s, things: s.things.map((x) => ({ ...x, feelings: things[x.id]?.feelings ?? [], popularity: things[x.id]?.popularity ?? 0 })) }));
+
 const WEIGHT = [1, 0.6, 0.4], TICKED = 3, POPULAR = 0.5;
 
 /** One thing's value: 3 if ticked, else the weight of the first tile that matches it, plus a little for popularity. */

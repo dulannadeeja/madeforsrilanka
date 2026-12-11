@@ -6,7 +6,7 @@ import { getDb } from "./db";
 import { getCatalog } from "./catalog";
 import { getMatchData } from "./match";
 import { maxShorter, tripFacts, type Day, type Leg, type LatLng } from "@/lib/trips/days";
-import { buildStays } from "@/lib/trips/liking";
+import { buildStays, slimStays, type SlimStay } from "@/lib/trips/liking";
 import type { LoadData } from "@/lib/trips/day-load";
 import { plannerCost } from "@/lib/trips/cost-info";
 import { costModelOn } from "@/lib/pricing";
@@ -45,5 +45,10 @@ export const getPlannerData = cache(async () => {
   const things: Record<string, PlannerThing> = Object.fromEntries(exps.map((x) => [x.id, { id: x.id, name: x.name, place: x.placeLabel, kids: x.goodWithKids, effort: x.effort,
     feelings: x.feelings, months: x.months, offNote: x.offNote, image: x.image, timeText: x.timeText, popularity: x.popularity }]));
   const stayPlaces = Object.fromEntries(Object.values(trips).flatMap((x) => (x.stays ?? []).map((st) => [st.place, names[st.place] ?? st.place] as const))); // names for "more nights in …" (Dulan, 2026-12-11)
-  return { trips, things, stayPlaces, match, settings: catalog.settings, prices: catalog.experiences, vehicles: costModelOn(catalog.settings) ? catalog.costData.vehicles : {} };
+  return { trips, things, stayPlaces, match: { trips: match.trips, things: match.things }, settings: catalog.settings, prices: catalog.experiences, vehicles: costModelOn(catalog.settings) ? catalog.costData.vehicles : {} };
 });
+
+/** What the page sends to the browser (smaller): each stay's things without the feelings and popularity `things` already has. */
+export type PlannerWire = Omit<PlannerData, "trips"> & { trips: Record<string, Omit<PlannerData["trips"][string], "stays"> & { stays?: SlimStay[] }> };
+export const plannerWire = (d: PlannerData): PlannerWire =>
+  ({ ...d, trips: Object.fromEntries(Object.entries(d.trips).map(([k, t]) => [k, { ...t, stays: t.stays && slimStays(t.stays) }])) });
