@@ -47,7 +47,10 @@ describe("researched things as trip add-ons", () => {
   it("the live database gets the same add-ons and prices (migration 0022)", () => {
     const sql = readFileSync(new URL("../migrations/0022_thing_trip_addons.sql", import.meta.url), "utf8");
     for (const o of O.filter((y) => y.onTrip)) expect(sql, o.experienceId).toContain(`SELECT '${o.experienceId}', ${o.position}, 'On your trip'`);
+    // Trips rebuilt in migration 0032 (decisions.md 2026-12-11) get their add-ons there, with the day's own add-ons first.
+    const sql32 = readFileSync(new URL("../migrations/0032_slow_trip_routes.sql", import.meta.url), "utf8"), REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze"];
     for (const [slug, vs] of Object.entries(A)) for (const [v, ps] of Object.entries(vs)) for (const [p, ids] of Object.entries(ps))
-      expect(sql, `${slug} ${p}`).toContain(`unnest(ARRAY[${ids.map((i) => `'${i}'`).join(",")}]::text[]) WITH ORDINALITY u(x, n) WHERE NOT x = ANY("add_ons") ORDER BY n) WHERE "trip_slug" = '${slug}' AND "variant" = '${v}' AND "position" = ${p};`);
+      if (REBUILT.includes(slug)) expect(sql32, `${slug} ${p}`).toContain(`ARRAY[${[...(daysOf(slug, v)[+p][5] as string[]), ...ids].map((i) => `'${i}'`).join(",")}]::text[])`);
+      else expect(sql, `${slug} ${p}`).toContain(`unnest(ARRAY[${ids.map((i) => `'${i}'`).join(",")}]::text[]) WITH ORDINALITY u(x, n) WHERE NOT x = ANY("add_ons") ORDER BY n) WHERE "trip_slug" = '${slug}' AND "variant" = '${v}' AND "position" = ${p};`);
   });
 });

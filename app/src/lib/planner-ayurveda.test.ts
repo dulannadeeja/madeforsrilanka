@@ -4,7 +4,7 @@ import { chooseTrip, nightsDelta, type Answers } from "@/lib/planner";
 
 // Ayurveda night ranges (Dulan, 2026-12-06), on the real trips.
 describe("Ayurveda trips by nights", () => {
-  const ask = (len: number, mon = 1): Answers => ({ who: "couple", hm: 0, pace: [], mob: 0, mon, len, feel: ["loc", "hist"], ayur: true, level: "Boutique" });
+  const ask = (len: number, mon = 1): Answers => ({ who: "couple", pace: [], mob: 0, mon, len, feel: ["loc", "hist", "ayur"], level: "Boutique" });
   it("8–9 Culture & Calm, 10–20 the Ayurveda Retreat, 21+ Winter Sun, at the nights asked", async () => {
     const D = await getPlannerData(), pick = (n: number) => chooseTrip(ask(n), D.trips, D.match, D.things);
     expect(pick(9).slug).toBe("culture-calm");

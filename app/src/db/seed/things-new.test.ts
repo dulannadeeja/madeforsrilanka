@@ -67,9 +67,12 @@ describe("84 new things to do", () => {
     const M = NEW.experiences as unknown as { id: string; months: number[] | null; peakMonths: number[] | null }[];
     const arr = (l: number[] | null) => (l ? `ARRAY[${l.join(",")}]::smallint[]` : "NULL");
     const withMonths = M.filter((x) => x.months);
-    expect(withMonths.length).toBe(12); // + Trincomalee whales May–Sep (decisions.md 2026-12-06, migration 0028)
+    expect(withMonths.length).toBe(14); // + Trincomalee whales May–Sep (decisions.md 2026-12-06, migration 0028); + Kaudulla and Kalpitiya kitesurfing (2026-12-11, migration 0033)
+    const sql33 = readFileSync(new URL("../migrations/0033_real_season_months.sql", import.meta.url), "utf8");
+    const LATER = ["kaudulla", "kalpitiya-kitesurfing"];
+    for (const x of M.filter((y) => LATER.includes(y.id))) expect(sql33, x.id).toContain(`SET "months" = ${arr(x.months)}, "off_note" = '${(x as unknown as { offNote: string }).offNote}' WHERE "id" = '${x.id}'`);
     expect(readFileSync(new URL("../migrations/0028_expert_fixes.sql", import.meta.url), "utf8")).toContain(`"months" = ARRAY[4,5,6,7,8]::smallint[]`);
-    for (const x of M) if (x.peakMonths) expect(sql, x.id).toContain(`SET "months" = ${arr(x.months)}, "peak_months" = ${arr(x.peakMonths)} WHERE "id" = '${x.id}'`);
+    for (const x of M) if (x.peakMonths && !LATER.includes(x.id)) expect(sql, x.id).toContain(`SET "months" = ${arr(x.months)}, "peak_months" = ${arr(x.peakMonths)} WHERE "id" = '${x.id}'`);
   });
   it("park day trips include the jeep, the tickets and the service charge (Dulan, 2026-12-05; migration 0023)", () => {
     const sql = readFileSync(new URL("../migrations/0023_park_prices.sql", import.meta.url), "utf8");
