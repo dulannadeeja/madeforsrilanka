@@ -223,7 +223,11 @@ describe("local expert cases", () => {
       const gets = (p: string) => (k.xn[p] ?? 0) > 0 || (p === "beach" ? k.nd > 0 : BEACH.includes(p) && sea.includes(p));
       const cutAt = (p: string) => t.stays!.some((s) => s.place === p && (k.cut[s.day] ?? 0) > 0);
       // A keep stop cut only because nothing else could be cut (most need the expert's merged stays) is a miss, not a failure.
-      const forced = planShorter(t.stays!.filter((s) => !c.keep.includes(s.place)), -c.change, kotiyaAsk(a, t)).done < -c.change;
+      const others = planShorter(t.stays!.filter((s) => !c.keep.includes(s.place)), -c.change, kotiyaAsk(a, t)).done;
+      const forced = others < -c.change;
+      // Every night cut at a keep stop must be needed: no more than the nights the other stays could not give up.
+      const keepCuts = t.stays!.filter((s) => c.keep.includes(s.place)).reduce((n, s) => n + (k.cut[s.day] ?? 0), 0);
+      if (forced && keepCuts > -c.change - others) hard.push(`${c.id}: ${keepCuts} keep nights cut, only ${-c.change - others} needed`);
       for (const p of c.keep) if (cutAt(p)) (forced ? forcedCuts : hard).push(`${c.id}: cut at ${p}${forced ? " (nothing else can be cut)" : ""}`);
       for (const p of c.never) if (gets(p)) hard.push(`${c.id}: night at ${p}`);
       if (c.change > 0 && c.get.length && !c.get.some(gets)) misses.push(`${c.id}: ${JSON.stringify({ xn: k.xn, nd: k.nd })}`);
