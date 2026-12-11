@@ -14,7 +14,7 @@ import { Icon } from "@/components/ui/Icon";
 import { TalkSheet } from "@/components/site/TalkToUs";
 import { SendPlan } from "@/components/booking/SendPlan";
 import { useTrip } from "./context";
-import { addedNights, LEVELS, planToQuery, type Style } from "./usePlan";
+import { LEVELS, planToQuery, type Style } from "./usePlan";
 import { AddTripButton } from "@/components/basket/BasketButtons";
 import { lineText, vehicleText } from "@/lib/trips/lines";
 
@@ -51,7 +51,7 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
   const [talk, setTalk] = useState(false), r = useRender(formatMoney);
   const tr = useTranslations("Trip"), tk = useTranslations("Trip.Make"), tl = useTranslations("Levels");
   const setStyle = (s: Style) => set(s === "Solo" ? { style: s, adults: 1, kids: [], rooms: null } : s === "Couple" || s === "Honeymoon" ? { style: s, adults: Math.max(2, P.adults) } : { style: s });
-  const added = addedNights(P), setNd = (nd: number) => set({ nd: Math.max(-maxShort, Math.min(14, nd)) });
+  const setNd = (nd: number) => set({ nd: Math.max(-maxShort, Math.min(14, nd)) });
   const ayu = get(t.settings, "extra.ayurveda_per_person_day") * 3 * P.adults;
   return (
     <div>
@@ -81,7 +81,7 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
           <Note>{tk(`levelNote.${P.level}`)}</Note></>}
       </Fld>
       <Fld>
-        <Stepper label={tk("nights")} unit={tk("nightUnit")} hint={P.nd < 0 ? tk("fewer", { n: -P.nd }) : P.nd > 0 ? tk("bySea", { n: P.nd }) : undefined} value={nights} min={t.nights - maxShort + added} max={t.nights + 14 + added} onChange={(v) => setNd(v - t.nights - added)} />
+        <Stepper label={tk("nights")} unit={tk("nightUnit")} hint={P.nd < 0 ? tk("fewer", { n: -P.nd }) : P.nd > 0 ? tk("bySea", { n: P.nd }) : undefined} value={nights} min={nights - P.nd - maxShort} max={nights - P.nd + 14} onChange={(v) => setNd(v - (nights - P.nd))} />
         {changes.length > 0 && <Note>{tk("shorter", { list: changes.map((c) => tk("change", { place: c.place, from: c.from, to: c.to })).join(", ") })}</Note>}
         <Check checked={P.nd > 0} onChange={(v) => setNd(v ? 2 : 0)}>{tk("beach", { price: formatMoney(beachExtra) })}</Check>
         <div role="group" aria-label={tk("beachGroup")} className="flex flex-wrap gap-2">
