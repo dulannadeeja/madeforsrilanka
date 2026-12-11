@@ -4,7 +4,7 @@
  * An activity's km is the measured road km there and back (experiences.km_from_stay, OpenStreetMap, decisions.md 2026-12-06); until it is saved, the site's road estimate between the two map points, there and back.
  */
 import type { HotelLevel, TicketPrice, TripCost, VehicleCost } from "@/lib/pricing";
-import { dayPlaces, isDeparture, leg, tripFacts, type Day, type LatLng, type Leg } from "./days";
+import { beachPlan, dayPlaces, isDeparture, leg, stayNights, tripFacts, type Day, type LatLng, type Leg } from "./days";
 
 export type KmPoint = { lat: number | null; lng: number | null; kmFromStay: number | null };
 /** Everything the cost model reads from the database, for any trip. */
@@ -35,17 +35,24 @@ export function tripKm(days: Day[], o: { data: CostData; adds?: string[]; drop?:
     for (const id of d.addOns) if (adds.includes(id)) km += activityKm(stop, acts[id], coords);
   });
   if (o.beachNights) {
-    const st = days.filter((d) => !isDeparture(d)), last = st.length ? dayPlaces(days)[st.length - 1][1] : "airport", beach = o.east ? "trinco" : "mirissa";
+    const st = days.filter((d) => !isDeparture(d)), last = st.length ? dayPlaces(days)[st.length - 1][1] : "airport";
     const k = (a: string, b: string) => (a === b ? 0 : (leg(a, b, legs, coords)?.km ?? 0));
-    if (last !== beach) km += k(last, beach) + k(beach, "airport") - k(last, "airport");
+    // To each beach in turn (at most 6 nights in one, Dulan 2026-12-11), then to the airport from the last one.
+    let at = last;
+    for (const [b] of beachPlan(stayNights(days), o.beachNights, o.east)) { km += k(at, b); at = b; }
+    km += k(at, "airport") - k(last, "airport");
   }
   return Math.max(0, km);
+}
+
+/** The ticket costs of the included activities a plan keeps (not removed; the drive to the airport has none): the tickets line (decisions.md 2026-12-11). */
+export function tripTickets(days: Day[], tickets: Record<string, TicketPrice>, drop: string[] = []) {
+  return [...new Set(days.filter((d) => !isDeparture(d)).flatMap((d) => d.included))].filter((id) => !drop.includes(id)).map((id) => tickets[id]).filter((k): k is TicketPrice => !!k);
 }
 
 /** The TripCost for priceTrip. */
 export function tripCost(days: Day[], o: { data: CostData; adds?: string[]; drop?: string[]; beachNights?: number; east?: boolean;
   stay?: Record<string, number>; perStop?: Record<string, HotelLevel> }): TripCost {
-  const drop = o.drop ?? [], kept = [...new Set(days.filter((d) => !isDeparture(d)).flatMap((d) => d.included))].filter((id) => !drop.includes(id));
-  return { km: tripKm(days, o), tickets: kept.map((id) => o.data.tickets[id]).filter((k): k is TicketPrice => !!k), vehicles: o.data.vehicles,
+  return { km: tripKm(days, o), tickets: tripTickets(days, o.data.tickets, o.drop), vehicles: o.data.vehicles,
     stay: o.stay, perStop: o.perStop };
 }

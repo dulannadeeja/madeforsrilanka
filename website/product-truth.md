@@ -61,17 +61,17 @@ Private Sri Lanka trips run by a small local crew from the south coast (Galle an
 | Maldives packages, flights, small-group tours | **Never** | Island to Island (Sri Lanka + Maldives) is hidden |
 | The north (Jaffna) as a trip | **Not now** | Jaffna things exist only as day trips |
 
-## Current trips (23 live)
+## Current trips (24 live)
 
 Names as guests see them (feeling name, nights).
 
 | Group | Trips |
 | --- | --- |
-| Most loved | First Love 7n · Two Weeks in Paradise 14n · Heart of the Island 10n · Little Explorers 12n (summer: Elephants & Sandcastles) · The Long Way Round 21n |
-| Dec–Apr round trips | First Love 7n · Heart of the Island 10n · Two Weeks in Paradise 14n · The Long Way Round 21n · A Month in the Sun 28n |
+| Most loved | First Love 7n · Two Weeks in Paradise 14n · Heart of the Island 11n · Little Explorers 12n (summer: Elephants & Sandcastles) · The Long Way Round 21n |
+| Dec–Apr round trips | First Love 7n · Heart of the Island 11n · Two Weeks in Paradise 14n · The Long Way Round 21n · A Month in the Sun 28n |
 | Jun–Sep, east coast | Sunrise Coast & Ancient Kings 12n · Elephants & Sandcastles 14n · Honeymoon on the Sunrise Coast 10n · A Week on the Sunrise Coast 8n |
 | By interest | Honeymoon Bliss 9n · Temples, Tea & Calm 12n · Little Explorers 12n · Heal & Restore 14n · Ride the Waves 10n · Wings & Wild 10n · Leopards & Whales 5n · Gentle Island 12n · Christmas by the Indian Ocean 12n |
-| Short and special | 48 Hours in the Hill Capital 2n · Misty Hills & the Blue Train 4n · Barefoot South Coast 4n · Night of a Thousand Drums 6n · In the Footsteps of Sita 7n |
+| Short and special | 48 Hours in the Hill Capital 2n · Misty Hills & the Blue Train 4n · Misty Hills & Sea Breeze 6n · Barefoot South Coast 4n · Night of a Thousand Drums 6n · In the Footsteps of Sita 7n |
 
 Trip facts changed since 2026-12-01:
 
@@ -82,6 +82,8 @@ Trip facts changed since 2026-12-01:
 | The Ella train | Starts at **Nanu Oya** since the 2025 cyclone. We drive guests there; same day, same price. Change back when Kandy reopens |
 | A Month in the Sun | The planner does not pick it in May–Sep |
 | Road times | Every road measured on OpenStreetMap (105 roads), with hill and coast factors and a +15% buffer. Each road uses the longer of the old and new time. 23 roads are a driver's estimate the owner may correct |
+| Slower routes (2026-12-11) | Misty Hills & the Blue Train: Kandy 2, Ella 2 nights. Heart of the Island: 11 nights, 5 hotels. New: Misty Hills & Sea Breeze (Kandy 2, Ella 2, Galle 2) |
+| Real seasons (2026-12-11) | Kaudulla runs Aug–Dec; Kalpitiya kitesurfing not in April or November. A closed Minneriya suggests Kaudulla, else Hurulu |
 | Six fact fixes | Trincomalee whales May–Sep; Kandy Perahera Jul–Aug; Ella Rock is Hard; Yala often closes about 4–6 weeks in Sep–Oct; First Love Day 3 is "Evening drums at the Temple of the Tooth" |
 
 ## How much a guest can change (Dulan, 2026-12-06)
@@ -121,8 +123,11 @@ Trip facts changed since 2026-12-01:
 | Day trips and 1-day car hire | Paid in full; free cancellation until 24 hours before |
 | Driving | A day is up to 10 hours, with about 6 hours of driving at most. No driving after 8 pm, except to the airport |
 | Extra nights | Priced like any other night: car, driver-guide and the hotel at that stop's level |
-| Children | Under 2 free; ages 2–11 half-price tickets; 12+ adult tickets. Children pay only their hotel share and tickets |
-| Removing an included activity | "Remove" takes its full ticket cost for the group off the tickets line (ticket and site guide together; never below 0). Parks and rocks (Yala, Udawalawe, Minneriya, Sigiriya, Polonnaruwa) can't be removed. Tickets stay one fixed amount per trip (USD 110 per adult, ages 2–11 half) until the owner confirms real ticket prices |
+| Beach nights (2026-12-11) | At most 6 nights in one beach hotel, then a second beach the trip has not stayed at (south: Mirissa, Galle, Hikkaduwa; east: Trincomalee, Arugam Bay). Kotiya: Beaches or Surf picked → a shorter trip keeps its beach nights and extra nights go by the sea; otherwise extra nights go to the trip's own stops first (up to 3 each). The trip page stays free |
+| Children | Tickets: under 6 free; ages 6–11 child price; 12+ adult price (2026-12-11). Children pay only their hotel share and tickets |
+| Tickets (2026-12-11) | Added up per included activity the guest keeps, at our cost (no markup). Ticket prices are samples. No ticket price yet: waterfalls, Adam's Peak (USD 0, no entry fee, sample) |
+| Christmas–New Year (2026-12-11) | Hotel nights from 20 Dec to 5 Jan cost +50% (SAMPLE %, one for all levels). Added at Book from the arrival date; the trip page and Kotiya show a note |
+| Removing an included activity | "Remove" takes its full ticket cost for the group off the tickets line (ticket and site guide together; never below 0). Parks and rocks (Yala, Udawalawe, Minneriya, Sigiriya, Polonnaruwa) can't be removed. |
 | Request box on Book | "Anything else you'd like?" Our crew sends a price within 24 hours. **A request never changes the price online** |
 | Rounding | Totals are rounded up to the nearest USD 5, inside the car line (never a separate fee) |
 | Currency | USD, EUR, GBP, AUD shown; charged in USD |
@@ -152,7 +157,8 @@ Only the owner can give these:
 | Topic | What is needed |
 | --- | --- |
 | Real costs | Guide pay per day, the driver-guide's stay per night (sample USD 25), vehicle day and km rates, hotel costs per level, the margin for each kind |
-| Tickets | Real ticket prices; then fixed amount or added up per trip, and any margin |
+| Tickets | Real ticket prices per activity (added up per trip since 2026-12-11) |
+| Christmas–New Year | The real % on hotel nights from 20 Dec to 5 Jan (sample +50%) |
 | Waterfalls 4×4 day, homestay | What each costs us; does the homestay replace that night's hotel |
 | Things to do | Prices of the 84 new things (samples); which ones we can run; the 23 with an ethics flag |
 | Draft trips (10) | Check each one before it goes live. Kosgoda turtle stop (The Slow Coast Road) only if the owner names a hatchery he trusts |

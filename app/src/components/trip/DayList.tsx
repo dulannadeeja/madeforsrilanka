@@ -157,14 +157,14 @@ function Tail({ label, title, line }: { label: string; title: string; line: stri
 }
 
 /** The drive on the last day: to the airport, or a short one to the airport hotel when flying on. */
-export function homeDrive({ rows, beach, east, plan, t }: Pick<ReturnType<typeof useTrip>, "rows" | "beach" | "east" | "plan" | "t">) {
-  const last = rows[rows.length - 1]?.to ?? "airport";
-  return plan.fly ? { km: 15, minutes: 20 } : leg(beach ? (east ? "trinco" : "mirissa") : last, "airport", t.legs, t.coords);
+export function homeDrive({ rows, beachParts, plan, t }: Pick<ReturnType<typeof useTrip>, "rows" | "beachParts" | "plan" | "t">) {
+  const last = beachParts[beachParts.length - 1]?.[0] ?? rows[rows.length - 1]?.to ?? "airport";
+  return plan.fly ? { km: 15, minutes: 20 } : leg(last, "airport", t.legs, t.coords);
 }
 
 /** Days 1–3 open to read; "See N more days" shows the rest. Beach nights, the airport night and the flight home come last. */
 export function DayList() {
-  const T = useTrip(), { rows, nights, beach, east, plan, departure, t } = T;
+  const T = useTrip(), { rows, nights, beach, beachParts, east, plan, departure, t } = T;
   const [all, setAll] = useState(false), td = useTranslations("Trip.Days"), tdr = useTranslations("Drive");
   const show = 3, more = rows.length > show && !all;
   const shown = rows.slice(0, show).reduce((a, r) => a + (dayLength(r.dayLabel) || 1), 0), left = nights + 1 - shown;
@@ -173,7 +173,12 @@ export function DayList() {
     <div className="rounded-[24px] bg-card px-5 py-1">
       {(more ? rows.slice(0, show) : rows).map((r) => <DayRow key={r.i + r.dayLabel} r={r} />)}
       {!more && <>
-        {beach > 0 && <Tail label={td("beachLabel", { range: `${nights - beach + 1}${beach > 1 ? "–" + nights : ""}` })} title={td("beachTitle", { n: beach })} line={td("withBreakfast", { text: east ? td("east") : td("south") })} />}
+        {/* Extra beach nights: at most 6 in one beach hotel, then a second beach (Dulan, 2026-12-11) */}
+        {beachParts.map(([place, n], i) => {
+          const first = nights - beach + 1 + beachParts.slice(0, i).reduce((a, x) => a + x[1], 0), range = `${first}${n > 1 ? "–" + (first + n - 1) : ""}`;
+          return <Tail key={place} label={td(i ? "beachLabel2" : "beachLabel", { range })} title={beachParts.length > 1 ? td("beachStay", { n, place: placeName(t, place) }) : td("beachTitle", { n })}
+            line={td("withBreakfast", { text: i ? td("beachMove", { from: placeName(t, beachParts[i - 1][0]) }) : beachParts.length > 1 ? td("beachFirst") : east ? td("east") : td("south") })} />;
+        })}
         {onward && <Tail label={td("airportLabel", { n: nights })} title={td("airportTitle")} line={td("airportLine", { from: beach ? td("theBeach") : placeName(t, last) })} />}
         <Tail label={td("lastLabel", { n: nights + 1, what: onward ? td("flyOn") : td("flyHome") })} title={onward ? td("onward") : departure?.title ?? td("toAirport")}
           line={td("withBreakfast", { text: home ? td("drive", { time: driveTime(home.minutes, tdr), km: home.km }) : td("shortDrive") })} />

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRender } from "@/i18n/useRender";
-import { depositUsd, driverStayRate, get } from "@/lib/pricing";
+import { depositUsd, driverStayRate, get, PEAK_NOTE_MONTHS } from "@/lib/pricing";
 import { Stepper } from "@/components/ui/Stepper";
 import { ChipGroup } from "@/components/ui/Chip";
 import { Button, ButtonLink } from "@/components/ui/Button";
@@ -31,6 +31,8 @@ export function PriceLines() {
       </dl>
       <div className="mt-3 flex items-center justify-between rounded-[16px] bg-lime px-4 py-3 text-[22px] font-medium"><span>{tk("total")}</span><span className="tabular-nums" data-total>{formatMoney(price.total)}</span></div>
       <p className="mt-2 text-small text-mute">{tk("aboutPP", { price: formatMoney(price.perPerson) })}</p>
+      {/* Christmas–New Year hotel nights are priced at Book, from the arrival date (decisions.md 2026-12-11) */}
+      {!plan.own && (!t.months || PEAK_NOTE_MONTHS.some((m) => t.months!.includes(m))) && <p className="mt-1 text-small text-mute">{tk("xmasNote")}</p>}
     </div>
   );
 }

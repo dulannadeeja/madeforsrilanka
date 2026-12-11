@@ -15,7 +15,7 @@ export const PLACE_WORDS: [string, string][] = [
   ["Mirissa", "mirissa"], ["Elpitiya", "elpitiya"], ["Galle", "galle"],
 ];
 /** Places where a shorter trip takes a night off first. */
-const BEACH = ["mirissa", "trinco", "galle", "arugam", "hikkaduwa"];
+export const BEACH = ["mirissa", "trinco", "galle", "arugam", "hikkaduwa"];
 
 const word = (t: string) => PLACE_WORDS.find((x) => t.includes(x[0]))?.[1] ?? null;
 export const placeOf = (t: string) => (/airport/i.test(t) ? "airport" : word(t));
@@ -56,29 +56,71 @@ export function stopNumbers(route: string[], days: Pick<Day, "placeText">[]) {
   });
 }
 
-/** Nights at each stop, in trip order. Beach nights go to the south (or the east coast); "flying on" moves the last night to the airport. */
+/** The most nights in one beach hotel; more go to a second beach (Dulan, 2026-12-11). */
+export const MAX_BEACH_STAY = 6;
+/** Beaches for extra nights, in order: the south coast, or the east coast in its season. */
+export const BEACH_ORDER = { south: ["mirissa", "galle", "hikkaduwa"], east: ["trinco", "arugam"] } as const;
+/**
+ * Where extra beach nights go (Dulan, 2026-12-11): the first beach fills up to 6 nights, counting the trip's own nights there,
+ * then the next beach (one the trip has not slept at first). A new beach gets at least 2 nights (one moves over from the beach before), and what is left goes to the last one.
+ */
+export function beachPlan(own: Record<string, number>, extra: number, east = false): [string, number][] {
+  // A second beach the trip has not slept at comes first (no going back to a beach already left).
+  const all = east ? BEACH_ORDER.east : BEACH_ORDER.south, rest = all.slice(1), parts: [string, number][] = [];
+  const order = [all[0], ...rest.filter((b) => !own[b]), ...rest.filter((b) => own[b])];
+  let left = extra;
+  for (const [i, b] of order.entries()) {
+    if (left <= 0) break;
+    const n = i === order.length - 1 ? left : Math.min(left, Math.max(0, MAX_BEACH_STAY - (own[b] ?? 0)));
+    if (n > 0) parts.push([b, n]);
+    left -= n;
+  }
+  const L = parts.length;
+  if (L > 1 && parts[L - 1][1] === 1) { parts[L - 2][1]--; parts[L - 1][1]++; }
+  return parts.filter((x) => x[1] > 0);
+}
+
+/**
+ * Extra nights spread on the trip (Dulan, 2026-12-11): for a guest who did not pick Beaches or Surf, Kotiya adds the extra nights at the
+ * trip's own stops (not the airport, not a beach), the shortest stays first, one night each per round, at most 3 per stop. `left` go to the beach.
+ */
+export function spreadNights(stays: [string, number][], extra: number) {
+  const s = stays.filter(([p]) => p !== "airport" && !BEACH.includes(p)).map(([p, n], i) => ({ p, n, i })).sort((a, b) => a.n - b.n || a.i - b.i);
+  const xn: Record<string, number> = {};
+  let left = extra;
+  for (let r = 0; r < MAX_ADDED_NIGHTS && left > 0; r++) for (const { p } of s) if (left > 0) { xn[p] = (xn[p] ?? 0) + 1; left--; }
+  return { xn, left };
+}
+
+/** Nights at each stop, in trip order. Beach nights go to the south (or the east coast), 6 at most in one place; "flying on" moves the last night to the airport. */
 export function stayNights(days: Day[], o: { beachNights?: number; east?: boolean; flyOn?: boolean } = {}) {
   const m: Record<string, number> = {}, add = (p: string, n: number) => { if (p && n > 0) m[p] = (m[p] ?? 0) + n; };
   const st = days.length && isDeparture(days[days.length - 1]) ? days.slice(0, -1) : days, P = dayPlaces(days);
   st.forEach((d, j) => add(P[j][1], dayLength(d.dayLabel)));
-  if (o.beachNights) add(o.east ? "trinco" : "mirissa", o.beachNights);
-  if (o.flyOn) { const k = Object.keys(m), l = k[k.length - 1]; if (l) { m[l]--; if (!m[l]) delete m[l]; } add("airport", 1); }
+  const parts = o.beachNights ? beachPlan(m, o.beachNights, o.east) : [];
+  for (const [b, n] of parts) add(b, n);
+  // Flying on: the last night moves from the last place slept, the last beach when there are beach nights (they come at the end).
+  if (o.flyOn) { const k = Object.keys(m), l = parts.length ? parts[parts.length - 1][0] : k[k.length - 1]; if (l) { m[l]--; if (!m[l]) delete m[l]; } add("airport", 1); }
   return m;
 }
 
-const isTreatment = (d: Day) => /treatment|Ayurveda/i.test(d.title);
+/** An Ayurveda treatment day (its title says so). */
+export const isTreatment = (d: Pick<Day, "title">) => /treatment|Ayurveda/i.test(d.title);
 /** How many nights a trip can lose: one from each stop with 2+ nights (not treatment days). */
 export function maxShorter(days: Day[]) {
   const st = days.length && isDeparture(days[days.length - 1]) ? days.slice(0, -1) : days;
   return st.filter((d) => !isTreatment(d)).reduce((a, d) => a + Math.max(0, dayLength(d.dayLabel) - 1), 0);
 }
 
-/** Take k nights off: beach stops first, then the longest stays. Key sights stay. Returns the new days and what changed. */
-export function shorten(days: Day[], k: number) {
+/**
+ * Take k nights off: beach stops first, then the longest stays. Key sights stay. Returns the new days and what changed.
+ * keepBeach (Beaches or Surf picked in Kotiya, Dulan 2026-12-11): beach nights go last.
+ */
+export function shorten(days: Day[], k: number, { keepBeach = false } = {}) {
   const d = days.map((x) => ({ ...x })), dep = d.length > 0 && isDeparture(d[d.length - 1]), st = dep ? d.length - 1 : d.length;
   const changes: { place: string; from: number; to: number; i: number }[] = [];
   const at = (i: number) => { const p = d[i].placeText.split(" to "); return word(p[p.length - 1]) ?? ""; };
-  const score = (i: number) => (BEACH.includes(at(i)) ? 100 : 0) + dayLength(d[i].dayLabel);
+  const score = (i: number) => (BEACH.includes(at(i)) ? (keepBeach ? -100 : 100) : 0) + dayLength(d[i].dayLabel);
   let left = k;
   while (left > 0) {
     let best = -1;

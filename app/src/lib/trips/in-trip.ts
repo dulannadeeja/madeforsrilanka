@@ -24,10 +24,13 @@ export function bookedDays(t: TripDetail, plan: Plan, say: SayInTrip): TripDayLi
     const things = [...r.included.filter((id) => !v.drop.includes(id)), ...r.addOns.filter((id) => plan.adds.includes(id))].map(exp);
     L.push({ first: s[0], last: s[1], label: r.dayLabel, place: name(r.to), title: r.title, effort: r.effort, things, note: r.note ?? null });
   }
-  if (v.beach > 0) {
-    const first = v.nights - v.beach + 1;
-    L.push({ first, last: v.nights, label: v.beach > 1 ? say("days", { first, last: v.nights }) : say("day", { n: first }), place: say(v.east ? "eastCoast" : "southCoast"),
-      title: say("seaNights", { n: v.beach }), effort: "Easy", things: [], note: null });
+  // Extra beach nights, one line per beach (at most 6 nights in one, Dulan 2026-12-11).
+  let first = v.nights - v.beach + 1;
+  for (const [place, n] of v.beachParts) {
+    const last = first + n - 1;
+    L.push({ first, last, label: n > 1 ? say("days", { first, last }) : say("day", { n: first }), place: v.beachParts.length > 1 ? name(place) : say(v.east ? "eastCoast" : "southCoast"),
+      title: say("seaNights", { n }), effort: "Easy", things: [], note: null });
+    first = last + 1;
   }
   // The last day is always the drive to the airport (as on the trip page).
   const fly = v.nights + 1;

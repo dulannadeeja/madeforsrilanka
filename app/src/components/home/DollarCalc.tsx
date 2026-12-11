@@ -3,7 +3,7 @@ import { useMoney } from "@/lib/pricing/useMoney";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRender } from "@/i18n/useRender";
-import { driverStayRate, priceTrip, type HotelLevel, type PriceSettings, type TripCost } from "@/lib/pricing";
+import { driverStayRate, priceTrip, type HotelLevel, type PriceSettings, type TicketPrice, type TripCost } from "@/lib/pricing";
 
 import { lineText } from "@/lib/trips/lines";
 import { ButtonLink } from "@/components/ui/Button";
@@ -18,12 +18,12 @@ const Chips = <T extends string>({ label, value, set, opts }: { label: string; v
   </div>);
 
 /** "Where every dollar goes" (mockup #dollar): the lead trip, live from the price engine. Controls left, the ruled price panel right. */
-export function DollarCalc({ settings, trip, tripHref, nights = 7, cost }: { settings: PriceSettings; trip: string; tripHref: string; nights?: number; cost?: TripCost }) {
+export function DollarCalc({ settings, trip, tripHref, nights = 7, cost, tickets }: { settings: PriceSettings; trip: string; tripHref: string; nights?: number; cost?: TripCost; tickets?: TicketPrice[] }) {
   const formatMoney = useMoney(); // prices in the visitor's currency
   const t = useTranslations("DollarCalc"), tl = useTranslations("Levels"), r = useRender(formatMoney);
   const [people, setPeople] = useState("2");
   const [level, setLevel] = useState<HotelLevel>("Simple");
-  const p = priceTrip({ adults: Number(people), level, cost }, nights, settings); // cost: the lead trip's km and tickets when the cost model is on
+  const p = priceTrip({ adults: Number(people), level, cost, tickets }, nights, settings); // cost: the lead trip's km and tickets when the cost model is on
   const sum = p.lines.reduce((a, l) => a + l.amount, 0);
   const o = { heads: p.heads, up: false, level, changed: 0, kids: 0, stayRate: driverStayRate(settings) };
   return (
