@@ -35,7 +35,7 @@ export function buildStays(days: Day[], things: Record<string, StayThingInfo | u
 
 /** A stay as sent to the browser: its things without `feelings` and `popularity`, which Kotiya's `things` already has (smaller page). */
 export type SlimStay = Omit<Stay, "things"> & { things: Omit<StayThing, "feelings" | "popularity">[] };
-export const slimStays = (stays: Stay[]): SlimStay[] => stays.map((s) => ({ ...s, things: s.things.map(({ feelings: _f, popularity: _p, ...x }) => x) }));
+export const slimStays = (stays: Stay[]): SlimStay[] => stays.map((s) => ({ ...s, things: s.things.map((x) => ({ id: x.id, total: x.total, drive: x.drive, slot: x.slot, slotFixed: x.slotFixed, included: x.included })) }));
 /** The stays back with each thing's feelings and popularity, looked up in `things` (the same values buildStays used). */
 export const fullStays = (stays: SlimStay[], things: Record<string, { feelings: string[]; popularity: number } | undefined>): Stay[] =>
   stays.map((s) => ({ ...s, things: s.things.map((x) => ({ ...x, feelings: things[x.id]?.feelings ?? [], popularity: things[x.id]?.popularity ?? 0 })) }));
