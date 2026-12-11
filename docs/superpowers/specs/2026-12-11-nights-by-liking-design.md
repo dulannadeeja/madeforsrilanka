@@ -91,7 +91,7 @@ Result: a list of nights to take off per stop.
 
 - Kotiya's link carries the exact plan: added nights as `xn=ella:1,kandy:1` (exists), beach nights as `nd=N` (exists), and cut nights per stop as a new `cut=sigiriya:1` (read by `planFromQuery` into `Plan.cut`; `derive` applies it instead of `shorten` when present).
 - Suggestions: `sug=ella:little-adams-peak` (new, `Plan.sug`). The trip page shows on that stop's extra day: "Your extra day: Little Adam's Peak hike · Add + USD …". Tapping Add adds it to `adds` as any extra.
-- The trip page's own controls work as today. Once the guest changes the nights with + / −, Kotiya's `cut` and `sug` are dropped and today's rules apply (`shorten`, beach nights). `xn` stays (they are normal added nights).
+- ~~The trip page's own controls work as today. Once the guest changes the nights with + / −, Kotiya's `cut` and `sug` are dropped and today's rules apply (`shorten`, beach nights). `xn` stays (they are normal added nights).~~ Replaced by builder's call 4 below: + and − work on top of Kotiya's plan; only a route change drops `cut` and `sug`.
 - `kb=1` from PR #103 is no longer needed (the beach liking does its job); old links with it still read harmlessly.
 
 ### 5. Kotiya's screen
