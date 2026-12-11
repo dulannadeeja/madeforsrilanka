@@ -5,6 +5,7 @@
  */
 import { FEEL_TAGS, type Feel } from "@/lib/planner";
 import { DAY_LIMIT, DRIVE_LIMIT } from "./day-load";
+import { BEACH, MAX_ADDED_NIGHTS } from "./days";
 
 /** A thing at a stay: `total`/`drive` are minutes from `thingLoad`; `included` false = an add-on. */
 export type StayThing = { id: string; feelings: string[]; popularity: number; total: number; drive: number; slot: string | null; slotFixed: boolean; included: boolean };
@@ -54,4 +55,65 @@ export function fitsWith(s: Stay, nights: number, ask: LikeAsk) {
   if (!now.over) return true;
   const planned = spread(s, things, Math.max(s.nights, 1));
   return planned.over && now.minutes <= planned.minutes && now.driving <= planned.driving;
+}
+
+/** The beach tail's liking: the Beaches tile's weight (1, 0.6, 0.4), or 1 for Surf; else 0 (Dulan, 2026-12-11). */
+export function beachTailLike(ask: LikeAsk) {
+  const i = ask.feel.indexOf("beach" as Feel);
+  return Math.max(i >= 0 ? WEIGHT[i] ?? 0 : 0, ask.sp?.includes("surf") ? 1 : 0);
+}
+
+/** A thing's value without the popularity bonus: does the guest like it at all? */
+const liked = (x: StayThing, ask: LikeAsk) => thingValue(x, ask) - POPULAR * x.popularity / 100;
+
+export type Longer = { xn: Record<string, number>; nd: number; sug: Record<string, string[]> };
+
+/**
+ * Where extra nights go (Kotiya; Dulan, 2026-12-11): each night to the stay (or the beach tail) with the biggest gain =
+ * its liking + its best add-on not yet ticked or suggested; at most MAX_ADDED_NIGHTS per place; popularity alone never
+ * makes a stay a candidate. Nothing liked (or nothing left) = the beach, as today. The chosen add-on is that night's suggestion.
+ */
+export function planLonger(stays: Stay[], extra: number, ask: LikeAsk, o: { east?: boolean; beachLike?: number } = {}): Longer {
+  const xn: Record<string, number> = {}, sug: Record<string, string[]> = {};
+  if (!knowsLikes(ask)) return { xn, nd: extra, sug };
+  const tail = beachTailLike(ask) + (o.beachLike ?? 0);
+  const best = (s: Stay) => s.things.filter((x) => !x.included && !ask.ticks.includes(x.id) && !(sug[s.place] ?? []).includes(x.id)).reduce<StayThing | null>((b, x) => (!b || thingValue(x, ask) > thingValue(b, ask) ? x : b), null);
+  const canGet = (s: Stay) => s.place !== "airport" && !s.treatment && (xn[s.place] ?? 0) < MAX_ADDED_NIGHTS;
+  let nd = 0;
+  for (let n = 0; n < extra; n++) {
+    let pick: Stay | null = null, gain = 0;
+    for (const s of stays) {
+      if (!canGet(s)) continue;
+      const add = best(s);
+      if (!(counted(s, ask).some((x) => liked(x, ask) > 0) || (add && liked(add, ask) > 0))) continue;
+      const g = stayLiking(s, ask) + (add ? thingValue(add, ask) : 0);
+      if (g > gain) { pick = s; gain = g; }
+    }
+    if (!pick || (tail > 0 && tail > gain)) { nd++; continue; }
+    xn[pick.place] = (xn[pick.place] ?? 0) + 1;
+    const add = best(pick);
+    if (add) (sug[pick.place] ??= []).push(add.id);
+  }
+  return { xn, nd, sug };
+}
+
+export type Shorter = { cut: Record<number, number>; done: number };
+
+/**
+ * Which nights to take off (Kotiya; Dulan, 2026-12-11): the least-liked stay with 2+ nights first (ties as `shorten`:
+ * beach, then the longest stay, then trip order), only if its things still fit in one night fewer. Never a treatment stay.
+ * `cut` is keyed by the stay's route day; `done` < k when the trip cannot be that short.
+ */
+export function planShorter(stays: Stay[], k: number, ask: LikeAsk): Shorter {
+  const cut: Record<number, number> = {};
+  const left = (s: Stay) => s.nights - (cut[s.day] ?? 0);
+  let done = 0;
+  for (let n = 0; n < k; n++) {
+    const order = stays.map((s, i) => ({ s, i, v: stayLiking(s, ask) })).filter(({ s }) => !s.treatment && left(s) >= 2)
+      .sort((a, b) => a.v - b.v || +BEACH.includes(b.s.place) - +BEACH.includes(a.s.place) || left(b.s) - left(a.s) || a.i - b.i);
+    const hit = order.find(({ s }) => fitsWith(s, left(s) - 1, ask));
+    if (!hit) break;
+    cut[hit.s.day] = (cut[hit.s.day] ?? 0) + 1; done++;
+  }
+  return { cut, done };
 }

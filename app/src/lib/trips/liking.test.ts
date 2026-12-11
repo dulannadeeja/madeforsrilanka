@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fitsWith, knowsLikes, stayLiking, thingValue, type LikeAsk, type Stay, type StayThing } from "./liking";
+import { beachTailLike, fitsWith, knowsLikes, planLonger, planShorter, stayLiking, thingValue, type LikeAsk, type Stay, type StayThing } from "./liking";
 
 // Liking scores and the "still fits" check (Dulan, 2026-12-11).
 const T = (id: string, o: Partial<StayThing> = {}): StayThing => ({ id, feelings: [], popularity: 0, total: 120, drive: 0, slot: null, slotFixed: false, included: true, ...o });
@@ -55,4 +55,98 @@ describe("fitsWith", () => {
     expect(fitsWith(s, 1, ask())).toBe(false);
   });
   it("never fits in no nights", () => expect(fitsWith(S([]), 0, ask())).toBe(false));
+});
+
+describe("beachTailLike", () => {
+  it("Beaches tile weight, surf counts 1, else 0", () => {
+    expect(beachTailLike(ask({ feel: ["beach"] }))).toBe(1);
+    expect(beachTailLike(ask({ feel: ["wild", "beach"] }))).toBe(0.6);
+    expect(beachTailLike(ask({ feel: ["wild", "tea", "beach"] }))).toBe(0.4);
+    expect(beachTailLike(ask({ feel: ["wild"], sp: ["surf"] }))).toBe(1);
+    expect(beachTailLike(ask({ feel: ["wild"] }))).toBe(0);
+  });
+});
+
+describe("planLonger", () => {
+  const tea = (id: string, o: Partial<StayThing> = {}) => T(id, { feelings: ["calm", "tea"], ...o });
+  const route = () => [
+    S([T("k-in")], { day: 1, place: "kandy", nights: 1 }),
+    S([T("e-in")], { day: 2, place: "ella", nights: 2 }),
+    S([T("y-in", { feelings: ["wild"] })], { day: 4, place: "yala", nights: 1 }),
+  ];
+  const withTea = () => {
+    const r = route();
+    r[0].things.push(tea("k-tea1", { included: false, popularity: 50 }), tea("k-tea2", { included: false, popularity: 10 }));
+    r[1].things.push(tea("e-tea1", { included: false, popularity: 90 }), tea("e-tea2", { included: false, popularity: 20 }));
+    return r;
+  };
+  it("no tiles, no ticks: all to the beach", () => expect(planLonger(route(), 3, ask())).toEqual({ xn: {}, nd: 3, sug: {} }));
+  it("tea hills guest: nights go to the tea stops, one add-on each, no repeats", () => {
+    const l = planLonger(withTea(), 2, ask({ feel: ["tea"] }));
+    expect(l.nd).toBe(0);
+    expect(l.xn).toEqual({ kandy: 1, ella: 1 });
+    expect(l.sug).toEqual({ kandy: ["k-tea1"], ella: ["e-tea1"] });
+  });
+  it("no repeated suggestion at a stop", () => {
+    const l = planLonger(withTea(), 3, ask({ feel: ["tea"] }));
+    expect(l.xn.kandy + l.xn.ella).toBe(3);
+    for (const v of Object.values(l.sug)) expect(new Set(v).size).toBe(v.length);
+  });
+  it("a ticked thing's stop wins over a tile match", () => {
+    const r = withTea();
+    r[2].things.push(T("y-tick", { included: false }));
+    const l = planLonger(r, 1, ask({ feel: ["tea"], ticks: ["y-tick"] }));
+    expect(l.xn).toEqual({ yala: 1 });
+    expect(l.sug).toEqual({});
+  });
+  it("a stop never gets more than 3; overflow goes to the next best, then the beach", () => {
+    const r = [S([tea("a")], { day: 1, place: "kandy", nights: 1 }), S([tea("b", { popularity: 100 })], { day: 2, place: "ella", nights: 1 })];
+    const l = planLonger(r, 8, ask({ feel: ["tea"] }));
+    expect(l.xn).toEqual({ kandy: 3, ella: 3 });
+    expect(l.nd).toBe(2);
+  });
+  it("beaches picked: nights go to the beach when no stop gains more", () => {
+    const l = planLonger(route(), 2, ask({ feel: ["beach"] }));
+    expect(l).toEqual({ xn: {}, nd: 2, sug: {} });
+  });
+  it("popularity alone never makes a candidate", () => {
+    const r = [S([T("a", { popularity: 100 })], { place: "kandy" })];
+    expect(planLonger(r, 2, ask({ feel: ["beach"] }))).toEqual({ xn: {}, nd: 2, sug: {} });
+  });
+  it("treatment stays and the airport never get nights", () => {
+    const r = [S([tea("a")], { day: 1, place: "airport" }), S([tea("b")], { day: 2, place: "bentota", treatment: true }), S([T("c")], { day: 3, place: "kandy" })];
+    expect(planLonger(r, 2, ask({ feel: ["tea"] }))).toEqual({ xn: {}, nd: 2, sug: {} });
+  });
+  it("the cap is shared by a place slept twice", () => {
+    const r = [S([tea("a")], { day: 1, place: "kandy" }), S([tea("a2")], { day: 5, place: "kandy" })];
+    expect(planLonger(r, 5, ask({ feel: ["tea"] })).xn).toEqual({ kandy: 3 });
+  });
+});
+
+describe("planShorter", () => {
+  const route = () => [
+    S([T("a", { feelings: ["calm", "tea"] })], { day: 1, place: "kandy", nights: 2 }),
+    S([T("b", { feelings: ["wild"] })], { day: 3, place: "yala", nights: 2 }),
+    S([T("c")], { day: 5, place: "ella", nights: 1 }),
+  ];
+  it("cuts the least-liked stay with 2+ nights first", () => {
+    expect(planShorter(route(), 1, ask({ feel: ["tea"] }))).toEqual({ cut: { 3: 1 }, done: 1 });
+  });
+  it("skips a stay that no longer fits", () => {
+    const r = route();
+    r[1].things = [T("b", { total: 400 }), T("b2", { total: 400 })];
+    expect(planShorter(r, 1, ask({ feel: ["tea"] }))).toEqual({ cut: { 1: 1 }, done: 1 });
+  });
+  it("never cuts a treatment stay; done < k when nothing is left", () => {
+    const r = [S([T("a")], { day: 1, place: "bentota", nights: 3, treatment: true }), S([T("b")], { day: 4, place: "ella", nights: 2 })];
+    expect(planShorter(r, 3, ask())).toEqual({ cut: { 4: 1 }, done: 1 });
+  });
+  it("counts earlier cuts and keys by day for a place slept twice", () => {
+    const r = [S([T("a")], { day: 1, place: "kandy", nights: 2 }), S([T("b", { feelings: ["calm", "tea"] })], { day: 6, place: "kandy", nights: 2 })];
+    expect(planShorter(r, 2, ask({ feel: ["tea"] }))).toEqual({ cut: { 1: 1, 6: 1 }, done: 2 });
+  });
+  it("beach first on a tie", () => {
+    const r = [S([T("a")], { day: 1, place: "kandy", nights: 3 }), S([T("b")], { day: 4, place: "mirissa", nights: 2 })];
+    expect(planShorter(r, 1, ask()).cut).toEqual({ 4: 1 });
+  });
 });
