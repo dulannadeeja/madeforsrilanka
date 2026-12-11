@@ -134,10 +134,17 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const talkLink = (x: React.ReactNode) => <button type="button" onClick={() => setTalk(true)} className="inline-flex min-h-[44px] items-center text-ink underline underline-offset-2">{x}</button>;
   const reset = () => { moved.current = true; save({}); clear(); setEditing(null); setUndo(null); };
   const t = chooseTrip(a, data.trips, data.match, data.things), also = alsoTrips(a, data.trips, data.match, data.things), T = data.trips[t.slug], nd = nightsDelta(a, t), split = kotiyaNights(a, t, data.things), n0 = nights(a);
-  /** Where the extra nights go (Dulan, 2026-12-11): at stops on the way, by the sea, or both. */
+  /** Up to 3 place names, then "and N more" (Dulan, 2026-12-11). */
+  const placeList = (ids: string[]) => ids.slice(0, 3).map((p) => data.stayPlaces[p] ?? p).join(", ") + (ids.length > 3 ? " " + tp("andMore", { n: ids.length - 3 }) : "");
+  /** Where the extra nights go (Dulan, 2026-12-11): at the stops the guest likes (named), by the sea, or both. */
   const howMore = ({ nd: sea, xn }: { nd: number; xn: Record<string, number> }) => {
-    const st = Object.values(xn).reduce((x, k) => x + k, 0), on = st ? tp("extraStops", { n: st }) : "";
+    const at = Object.entries(xn).filter(([, k]) => k > 0).sort((x, y) => y[1] - x[1]), st = at.reduce((x, [, k]) => x + k, 0), on = st ? tp("moreAt", { n: st, places: placeList(at.map(([p]) => p)) }) : "";
     return on && sea > 0 ? tp("extraBoth", { stops: on, sea: tp("extraSea", { n: sea }) }) : on || tp("extraSea", { n: sea });
+  };
+  /** Where the nights come off: the stays cut, by route day (Dulan, 2026-12-11). */
+  const howFewer = ({ cut }: { cut: Record<number, number> }) => {
+    const at = (T.stays ?? []).filter((x) => (cut[x.day] ?? 0) > 0).sort((x, y) => cut[y.day] - cut[x.day]), n = at.reduce((x, st) => x + cut[st.day], 0);
+    return n ? tp("fewerAt", { n, places: placeList([...new Set(at.map((x) => x.place))]) }) : tp("fewerRest", { n: -nd });
   };
   const priced = n0 ? planPrice({ ...a, level: a.level ?? "Boutique" }, t, data.settings, data.prices, data.vehicles) : null;
   const [ad, ch] = people(a), heads = ad + ch;
@@ -292,7 +299,13 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
         {T.image && <div className="relative aspect-[16/7]"><Image src={`/img/${T.image}.jpg`} alt="" fill sizes="(min-width: 1024px) 700px, 100vw" className="object-cover" /><span className="absolute bottom-2 left-2 rounded-full bg-ink/65 px-2.5 py-0.5 text-small text-white">{tp("samplePhoto")}</span></div>}
         <div className="grid gap-2 p-5">
           <p className="text-[26px] font-medium tracking-tight">{tp("tripNights", { trip: T.name, n: nn })}</p>
-          {n0 && t.nights !== n0 && <p className="text-mute">{nn === n0 ? tp("setTo", { n: n0, how: nd > 0 ? howMore(split) : tp("fewerRest", { n: -nd }) }) : tp("closest", { n: nn })}</p>}
+          {n0 && t.nights !== n0 && <p className="text-mute">{nn === n0 ? tp("setTo", { n: n0, how: nd > 0 ? howMore(split) : howFewer(split) }) : tp("closest", { n: nn })}</p>}
+          {n0 && split.keep && <p className="text-mute">{tp("keepFor", { thing: data.things[split.keep.thing]?.name ?? split.keep.thing, n: split.keep.nights })}</p>}
+          {n0 && nd > 0 && Object.entries(split.sug).map(([place, ids]) => { const id = ids[0], on = (a.do ?? []).includes(id); return (
+            <div key={place} className="flex flex-wrap items-center gap-x-3 gap-y-1"><p>{tp("extraDay", { place: data.stayPlaces[place] ?? place, thing: data.things[id]?.name ?? id })}</p>
+              <button type="button" aria-pressed={on} onClick={() => save({ ...a, do: on ? (a.do ?? []).filter((x) => x !== id) : [...(a.do ?? []), id] })}
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-left ${on ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>
+                <span aria-hidden>{on ? "✓" : "+"}</span>{data.things[id]?.name} <AddPrice usd={xp(id)} /></button></div>); })}
           {n0 && t.treatment && nd < 0 && nn !== n0 && (() => { // why a cure trip can't be shorter, and a shorter cure trip (Dulan, 2026-12-06)
             const o = Object.values(data.trips).find((x) => x.treatment && x.slug !== t.slug && x.nights - canCut(a, x) <= n0 && n0 <= x.nights + 14);
             return <p className="text-mute">{tp("cureMin", { n: nn, cure: t.treatment.label })}{o && <> {tp.rich("cureOther", { n: n0, cure: o.treatment!.label, trip: () => <button type="button" onClick={() => pickTrip(o.slug)} className="min-h-[44px] text-ink underline underline-offset-2">{o.name}</button> })}</>}</p>; })()}

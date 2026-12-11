@@ -98,6 +98,13 @@ function NightButton({ r }: { r: Row }) {
   );
 }
 
+/** Kotiya's extra day at a stop with an added night: "Your extra day: Little Adam's Peak" with the add button; hidden once added (Dulan, 2026-12-11). Only on the first day that sleeps at the stop. */
+function ExtraDay({ r }: { r: Row }) {
+  const T = useTrip(), td = useTranslations("Trip.Days"), id = T.sug[r.to];
+  if (!id || !T.xn[r.to] || T.rows.findIndex((x) => x.to === r.to) !== r.i || T.plan.adds.includes(id) || !T.t.experiences[id] || !T.t.prices[id]) return null;
+  return <span className="grid gap-0.5"><span>{td("extraDay", { thing: T.t.experiences[id].name })}</span><AddButton id={id} /></span>;
+}
+
 /** "This day becomes about 11 h" with one-tap fixes, when the guest's changes made the day too long (decisions.md 2026-12-06). */
 /** And an extra that does not fit the day's time slots (step 3): why, with the same fixes. */
 function LongDay({ r }: { r: Row }) {
@@ -141,7 +148,7 @@ function DayRow({ r }: { r: Row }) {
               <button type="button" onClick={() => T.openStop(s.key)} className="inline-flex min-h-[44px] w-fit items-center gap-1 font-medium underline underline-offset-4">{tr("seeDetails")} <Icon name="chev" size={16} /></button>
             </Li>
           ); })}
-          <Li dot={<span aria-hidden>☾</span>}><b className="font-semibold">{td.rich("night", { n, place: () => t.places[r.to]?.isPage ? <Link href={`/places/${r.to}`} className="tap underline underline-offset-4">{placeName(t, r.to)}</Link> : placeName(t, r.to) })}</b><small className="text-small text-mute">{(T.xn[r.to] && T.rows.findIndex((x) => x.to === r.to) === r.i ? td("added", { n: T.xn[r.to] }) + " · " : "") + nightText(T, r.to, td, tl)}</small><NightButton r={r} /></Li>
+          <Li dot={<span aria-hidden>☾</span>}><b className="font-semibold">{td.rich("night", { n, place: () => t.places[r.to]?.isPage ? <Link href={`/places/${r.to}`} className="tap underline underline-offset-4">{placeName(t, r.to)}</Link> : placeName(t, r.to) })}</b><small className="text-small text-mute">{(T.xn[r.to] && T.rows.findIndex((x) => x.to === r.to) === r.i ? td("added", { n: T.xn[r.to] }) + " · " : "") + nightText(T, r.to, td, tl)}</small><NightButton r={r} /><ExtraDay r={r} /></Li>
         </ol>
         <p>🍽 {r.i === 0 ? td("dinner") : r.included.includes("cook") ? td("villageLunch") : td("breakfast")}</p>
         <LongDay r={r} />

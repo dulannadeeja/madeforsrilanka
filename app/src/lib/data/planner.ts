@@ -44,5 +44,6 @@ export const getPlannerData = cache(async () => {
   }
   const things: Record<string, PlannerThing> = Object.fromEntries(exps.map((x) => [x.id, { id: x.id, name: x.name, place: x.placeLabel, kids: x.goodWithKids, effort: x.effort,
     feelings: x.feelings, months: x.months, offNote: x.offNote, image: x.image, timeText: x.timeText, popularity: x.popularity }]));
-  return { trips, things, match, settings: catalog.settings, prices: catalog.experiences, vehicles: costModelOn(catalog.settings) ? catalog.costData.vehicles : {} };
+  const stayPlaces = Object.fromEntries(Object.values(trips).flatMap((x) => (x.stays ?? []).map((st) => [st.place, names[st.place] ?? st.place] as const))); // names for "more nights in …" (Dulan, 2026-12-11)
+  return { trips, things, stayPlaces, match, settings: catalog.settings, prices: catalog.experiences, vehicles: costModelOn(catalog.settings) ? catalog.costData.vehicles : {} };
 });
