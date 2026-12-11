@@ -251,15 +251,33 @@ describe("8b. an over-deep nd, with and without Kotiya's cut (fix round 2, 2026-
   });
 });
 
-describe("8c. canCut agrees with kotiyaNights (fix round 2, Dulan 2026-12-11)", () => {
-  it("a trip offered at k nights fewer (k <= canCut) is cut by exactly k, with any one tick, and one not offered stops short", () => {
+describe("8c. a tick keeps the trip and says why it is longer (Dulan, 2026-12-11)", () => {
+  it("fitsFor's canCut ignores ticks; the plan cuts what the ticks allow and names the tick in the way", () => {
     let lowered = 0;
     for (const t of Object.values(D.trips)) for (const feel of [undefined, ["wild"], ["beach"], ["tea", "hist"]] as (Feel[] | undefined)[]) for (const tick of [null, ...new Set(t.adds)]) {
-      const a = ask(t, t.nights, feel, { do: tick ? [tick] : [] }), c = canCut(a, t);
-      if (c < canCut({ ...a, do: [] }, t)) lowered++;
-      for (let k = 1; k <= t.maxShort + 1; k++) expect(nightsDelta({ ...a, len: t.nights - k }, t) === -k, `${t.slug} ${feel} tick ${tick} -${k} (canCut ${c})`).toBe(k <= c);
+      const a = ask(t, t.nights, feel, { do: tick ? [tick] : [] }), bare = canCut({ ...a, do: [] }, t), c = canCut(a, t, true);
+      expect(canCut(a, t), `${t.slug} ${feel} tick ${tick}`).toBe(bare); // the trip list never depends on ticks
+      if (c < bare) lowered++;
+      for (let k = 1; k <= t.maxShort + 1; k++) {
+        const b = { ...a, len: t.nights - k }, kn = kotiyaNights(b, t), done = Math.min(k, c), why = `${t.slug} ${feel} tick ${tick} -${k} (canCut ${bare}, with ticks ${c})`;
+        expect(nightsDelta(b, t), why).toBe(done ? -done : 0);
+        expect(kn.keep, why).toEqual(done < Math.min(k, bare) ? { thing: tick, short: k - done, nights: t.nights - done } : undefined);
+      }
     }
     expect(lowered).toBeGreaterThan(0); // a tick that does not fit in fewer nights really blocks a cut somewhere
+  });
+  it("Ella Rock ticked: the-classic 1 night shorter keeps all 7 nights, full-island 5 shorter cuts 4; Ella Rock named; the price is the trip page's", () => {
+    // The-classic can lose only Ella's 2nd night, which Ella Rock needs (canCut 1 → 0 with the tick); full-island 5 → 4.
+    for (const [slug, k, done] of [["the-classic", 1, 0], ["full-island", 5, 4]] as const) {
+      const t = D.trips[slug], a = ask(t, t.nights - k, undefined, { do: ["ella-rock"] });
+      expect(canCut(a, t), slug).toBe(canCut({ ...a, do: [] }, t));
+      expect(canCut(a, t), slug).toBeGreaterThanOrEqual(k);
+      expect(nightsDelta(a, t), slug).toBe(done ? -done : 0);
+      expect(kotiyaNights(a, t).keep, slug).toEqual({ thing: "ella-rock", short: k - done, nights: t.nights - done });
+      expect(kotiyaNights({ ...a, do: [] }, t).keep, slug).toBeUndefined();
+      const d = pageOf(t, a), p = planPrice(a, t, D.settings, D.prices, D.vehicles);
+      expect([d.nights, p.nights, p.total], slug).toEqual([t.nights - done, t.nights - done, d.price.total]);
+    }
   });
 });
 

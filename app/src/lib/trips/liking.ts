@@ -138,11 +138,29 @@ export function planShorter(stays: Stay[], k: number, ask: LikeAsk): Shorter {
   const left = (s: Stay) => s.nights - (cut[s.day] ?? 0);
   let done = 0;
   for (let n = 0; n < k; n++) {
-    const order = stays.map((s, i) => ({ s, i, v: stayLiking(s, ask) + (BEACH.includes(s.place) ? beachTailLike(ask) : 0) })).filter(({ s }) => !s.treatment && left(s) >= 2)
-      .sort((a, b) => a.v - b.v || +BEACH.includes(b.s.place) - +BEACH.includes(a.s.place) || left(b.s) - left(a.s) || a.i - b.i);
-    const hit = order.find(({ s }) => fitsWith(s, left(s) - 1, ask));
+    const hit = cutOrder(stays, cut, ask).find((s) => fitsWith(s, left(s) - 1, ask));
     if (!hit) break;
-    cut[hit.s.day] = (cut[hit.s.day] ?? 0) + 1; done++;
+    cut[hit.day] = (cut[hit.day] ?? 0) + 1; done++;
   }
   return { cut, done };
+}
+/** The stays planShorter may take a night off next, after `cut`, in its order. */
+function cutOrder(stays: Stay[], cut: Record<number, number>, ask: LikeAsk) {
+  const left = (s: Stay) => s.nights - (cut[s.day] ?? 0);
+  return stays.map((s, i) => ({ s, i, v: stayLiking(s, ask) + (BEACH.includes(s.place) ? beachTailLike(ask) : 0) })).filter(({ s }) => !s.treatment && left(s) >= 2)
+    .sort((a, b) => a.v - b.v || +BEACH.includes(b.s.place) - +BEACH.includes(a.s.place) || left(b.s) - left(a.s) || a.i - b.i).map(({ s }) => s);
+}
+/**
+ * The ticked thing that stops the next cut after `cut` (Dulan, 2026-12-11: a tick keeps the trip, and Kotiya says why it is longer):
+ * at the first stay in planShorter's order that would lose a night without the ticks but not with them, the tick whose leaving
+ * lets it fit (else that stay's first tick). Null when no tick is in the way.
+ */
+export function cutBlocker(stays: Stay[], cut: Record<number, number>, ask: LikeAsk): string | null {
+  const left = (s: Stay) => s.nights - (cut[s.day] ?? 0), bare = { ...ask, ticks: [] };
+  for (const s of cutOrder(stays, cut, ask)) {
+    const mine = ask.ticks.filter((id) => s.things.some((x) => x.id === id));
+    if (!mine.length || fitsWith(s, left(s) - 1, ask) || !fitsWith(s, left(s) - 1, bare)) continue;
+    return mine.find((id) => fitsWith(s, left(s) - 1, { ...ask, ticks: ask.ticks.filter((x) => x !== id) })) ?? mine[0];
+  }
+  return null;
 }

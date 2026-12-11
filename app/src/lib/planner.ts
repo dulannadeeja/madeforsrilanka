@@ -5,7 +5,7 @@
 import { groupCalm, HONEYMOON_ONLY, paceOf, rankTrips, tooFast, tripAllowed, type MatchThing, type MatchTrip } from "@/lib/match";
 export { paceOf, tooFast };
 import { priceTrip, type HotelLevel, type PriceSettings, type ExperiencePrice, type TicketPrice, type VehicleCost } from "@/lib/pricing";
-import { planLonger, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
+import { cutBlocker, planLonger, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
 import { beachKm, type PlannerCost } from "@/lib/trips/cost-info";
 
 /** "honeymoon": Honeymooners, a group of its own (Dulan, 2026-12-10; replaces the couple's honeymoon question). */
@@ -179,8 +179,9 @@ export const kotiyaAsk = (a: Answers, t: PlannerTrip, withTicks = true): LikeAsk
   return { ...k, ticks: k.ticks.filter((id) => t.adds.includes(id)), drop: noClimb(a) ? t.hardInc.map((x) => x.id) : [] };
 };
 /** How many nights Kotiya can take off this trip for this guest: stays of 2+ nights whose things still fit (Dulan, 2026-12-11).
- * The same ask as kotiyaNights (the ticks the trip offers), so a trip offered at the guest's nights really reaches them; the ranking score stays tiles only (call 2). */
-export const canCut = (a: Answers, t: PlannerTrip) => (t.stays ? planShorter(t.stays, t.nights, kotiyaAsk(a, t)).done : t.maxShort);
+ * fitsFor uses the tiles only (withTicks false), like the ranking, so a tick never changes which trip is chosen (Dulan, 2026-12-11:
+ * a tick keeps the trip). With the ticks the trip offers it is what kotiyaNights really cuts; any shortfall is its `keep`. */
+export const canCut = (a: Answers, t: PlannerTrip, withTicks = false) => (t.stays ? planShorter(t.stays, t.nights, kotiyaAsk(a, t, withTicks)).done : t.maxShort);
 
 /**
  * The trips the match ranks for these answers (Dulan, 2026-12-06; the mockup's kFits): the same score as home "Plan your kind of trip"
@@ -258,11 +259,14 @@ export function alsoTrips(a: Answers, trips: Record<string, PlannerTrip>, m: Mat
   return L.filter((r) => r.slug !== t.slug && (!(a.feel ?? []).length || r.fit >= b.fit / 2)).slice(0, 2).map((r) => trips[r.slug]);
 }
 
-export type KotiyaNights = { nd: number; xn: Record<string, number>; cut: Record<number, number>; sug: Record<string, string[]> };
+/** A shorter trip the guest's ticks keep longer than asked (Dulan, 2026-12-11): `short` asked nights could not be cut, so the trip
+ * has `nights` nights; `thing` is the ticked thing in the way. Kotiya says Plan.keepFor ("To keep {thing}, this trip needs at least {n} nights."). */
+export type KeepFor = { thing: string; short: number; nights: number };
+export type KotiyaNights = { nd: number; xn: Record<string, number>; cut: Record<number, number>; sug: Record<string, string[]>; keep?: KeepFor };
 /**
  * Kotiya's nights for the chosen trip (Dulan, 2026-12-11; liking.ts): longer = nights at the stops the guest likes most, each with a
  * liked add-on as its suggestion, the rest by the sea (nd); shorter = nights off the stays they like least, only where everything
- * still fits (cut, by route day; nd 0). Uses the ticks the trip offers. With `things`, a suggestion the guest could not add
+ * still fits (cut, by route day; nd 0; `keep` when the guest's ticks stop a cut). Uses the ticks the trip offers. With `things`, a suggestion the guest could not add
  * (closed in their month, not for their group) is left out; where the nights go does not change.
  * A trip without stays (tests from the mockup) keeps the old rule: all by the sea, or `shorten` on the trip page (nd < 0).
  */
@@ -271,7 +275,12 @@ export function kotiyaNights(a: Answers, t: PlannerTrip, things?: Record<string,
   if (!d) return none;
   if (!t.stays) return { ...none, nd: d > 0 ? Math.min(14, d) : -Math.min(-d, t.maxShort) };
   const ask = kotiyaAsk(a, t);
-  if (d < 0) return { ...none, cut: planShorter(t.stays, -d, ask).cut };
+  if (d < 0) {
+    const { cut, done } = planShorter(t.stays, -d, ask);
+    // A tick keeps the trip (Dulan, 2026-12-11): the trip stays chosen by tiles; when its ticks stop cuts the tiles alone would make, say which.
+    const thing = done < Math.min(-d, canCut(a, t)) ? cutBlocker(t.stays, cut, ask) : null;
+    return { ...none, cut, ...(thing ? { keep: { thing, short: -d - done, nights: t.nights - done } } : {}) };
+  }
   const l = planLonger(t.stays, Math.min(14, d), ask, { east: t.east }), ok = (id: string) => t.adds.includes(id) && (!things || addOk(a, things[id]));
   const sug = Object.fromEntries(Object.entries(l.sug).map(([p, ids]) => [p, ids.filter(ok)]).filter(([, ids]) => ids.length));
   return { nd: l.nd, xn: l.xn, cut: {}, sug };
