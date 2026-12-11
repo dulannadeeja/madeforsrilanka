@@ -13,7 +13,7 @@ export type Plan = {
   nd: number; // nights changed: > 0 beach nights at the end, < 0 shorter
   mob: boolean; fly: boolean; ayx: boolean; lang: "English" | "German"; up: boolean; adds: string[]; variant: string;
   drop: string[]; // included activities the guest removed (Dulan, 2026-12-04)
-  kb?: boolean; // keep beach nights (Beaches or Surf picked in Kotiya, Dulan 2026-12-11): a shorter trip takes nights off other stops first
+  kb?: boolean; // keep beach nights: read from old Kotiya links (PR #103); Kotiya no longer writes it (nights by liking, Dulan 2026-12-11)
   nc?: boolean; // "No hard climbs" (Dulan, 2026-12-06): each Hard day becomes a rest day, its ticket off the price
   xn?: Record<string, number>; // nights added at stops, e.g. { ella: 1 } ("Add a night in Ella", Dulan 2026-12-06)
   cut?: Record<number, number>; // nights Kotiya took off, by route day index (0-based), e.g. { 3: 1 }: the stay that starts on that day (Dulan, 2026-12-11)

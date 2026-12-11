@@ -6,8 +6,8 @@
  * Checked against the mockup: match.test-data.json. Months are 0–11.
  */
 import { AYUR_TRIPS, FEEL_TAGS, HONEYMOON_TRIPS, type Feel } from "@/lib/planner";
-import { BEACH, beachDays, beachPlan, dayLength, isDeparture, PLACE_WORDS, spreadNights } from "@/lib/trips/days";
-import type { Stay } from "@/lib/trips/liking";
+import { BEACH, beachDays, beachPlan, dayLength, isDeparture, PLACE_WORDS } from "@/lib/trips/days";
+import { planLonger, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
 
 /** The "When?" chips (Dulan, 2026-12-05). The planner opens on the first month. The words are PlanKind.when.<key> in messages. */
 export const SEASONS = { "dec-mar": [11, 0, 1, 2], "apr-may": [3, 4], "jun-sep": [5, 6, 7, 8], "oct-nov": [9, 10] } as const;
@@ -20,9 +20,7 @@ export type MatchTrip = { slug: string; nights: number; whoFor: string[]; isPick
   /** The trip has Ayurveda treatments: shown only when Ayurveda is ticked (tripAllowed). */
   treatment?: boolean;
   /** The trip's season type: great and OK months, and the note for an OK month. null = good all year. */
-  season: { great: number[]; ok: number[]; okNote: string | null } | null; days: MatchDay[];
-  /** Stays of the first route, filled for the planner only (Kotiya, nights by liking; Dulan 2026-12-11). */
-  stays?: Stay[] };
+  season: { great: number[]; ok: number[]; okNote: string | null } | null; days: MatchDay[] };
 /** months: the months it runs (0–11); null or missing = all year. */
 export type MatchThing = { name: string; feelings: string[]; months?: readonly number[] | null };
 /** One "why it fits" line: a thing to do on that day, or nights at a beach stop. */
@@ -33,8 +31,9 @@ export type MatchResult = { slug: string; role: Role; why: Why[]; note: string |
 /** feel: 1 to 3 tiles, the first counts most (Dulan, 2026-12-10). who: a home group key (friends, couples, honeymoon, families, slow, solo). */
 /** when: a "When?" chip, or a list of months (the planner's arrival month). */
 export type When = Season | readonly number[];
-/** calm (Dulan, 2026-12-06): fewer = -40% for mostly one-night stops at `nights` (default the trip's), noClimb = -40% for a Hard day; keepBeach: a shorter trip keeps its beach nights (2026-12-11). */
-export type Calm = { fewer: boolean; noClimb: boolean; nights?: number; keepBeach?: boolean };
+/** calm (Dulan, 2026-12-06): fewer = -40% for mostly one-night stops at `nights` (default the trip's), noClimb = -40% for a Hard day.
+ * The planner (Dulan, 2026-12-11) passes the guest's tiles (`ask`) and each trip's stays (`stays`, by slug), so the nights are placed and cut as Kotiya will. */
+export type Calm = { fewer: boolean; noClimb: boolean; nights?: number; ask?: LikeAsk; stays?: (slug: string) => Stay[] | undefined };
 /** hm: a honeymoon (also the "honeymoon" group); ayur: Ayurveda (also the Ayurveda tile) (tripAllowed). */
 export type Ask = { feel: Feel[]; who?: string | null; when?: When | null; calm?: Calm | null; hm?: boolean; ayur?: boolean };
 /** Trips only for honeymooners ("Barefoot South Coast", the short one, suits anyone) (Dulan, 2026-12-10). */
@@ -105,7 +104,7 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
     const mo = when ? monthsOf(when) : null;
     const closed = mo ? [...inc].filter((id) => { const x = things[id]?.months; return !!x && !x.some((m) => mo.includes(m)); }) : [];
     const cf = 0.85 ** closed.length;
-    const cm = (calm?.fewer && tooFast(paceOf(T.days, T.nights, calm.nights ?? T.nights, { keepBeach: calm.keepBeach, east: T.seasonType === "S" })) ? 0.6 : 1) * (calm?.noClimb && T.days.some((d) => d.effort === "Hard") ? 0.6 : 1);
+    const cm = (calm?.fewer && tooFast(paceOf(T.days, T.nights, calm.nights ?? T.nights, { stays: calm.stays?.(T.slug), ask: calm.ask, east: T.seasonType === "S" })) ? 0.6 : 1) * (calm?.noClimb && T.days.some((d) => d.effort === "Hard") ? 0.6 : 1);
     // Honeymoon (Dulan, 2026-12-10): up to +25% for the share of days with a romantic thing to do.
     const rom = hm && D.length ? D.filter((d) => [...d.included, ...d.addOns].some((id) => things[id]?.feelings.includes("rom"))).length / D.length : 0;
     return { T, D, sf, fit, lf, closed, only, score: cm * (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? 1.05 : 1) * (1 + 0.25 * rom) };
@@ -155,32 +154,35 @@ export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, 
 
 /**
  * Nights at each stop when the trip is set to n nights (Dulan, 2026-12-06; the mockup's kPace), the same as the trip page (days.ts).
- * A shorter trip takes nights off the beach first, then the longest stay (keepBeach: beach nights go last, Dulan 2026-12-11);
- * a longer one adds nights at the trip's own stops first unless keepBeach, then beach nights, at most 6 in one place, then a second beach (Dulan 2026-12-11).
+ * With the trip's stays and the guest's tiles (Kotiya; Dulan, 2026-12-11): nights are added and cut by what the guest likes
+ * (planLonger, planShorter in liking.ts), the rest by the sea, at most 6 in one beach, then a second beach (beachPlan).
+ * Without them (home, at the trip's own nights): a shorter trip takes nights off the beach first, then the longest stay; extra nights go by the sea.
  */
-export function paceOf(days: MatchDay[], tripNights: number, n: number, o: { keepBeach?: boolean; east?: boolean } = {}) {
+export function paceOf(days: MatchDay[], tripNights: number, n: number, o: { stays?: Stay[]; ask?: LikeAsk; east?: boolean } = {}) {
   const at = (t: string) => { const p = t.split(" to "); return PLACE_WORDS.find((x) => p[p.length - 1].includes(x[0]))?.[1] ?? null; };
   const order: string[] = [], m: Record<string, number> = {};
-  let last = "airport";
-  for (const d of days) {
-    if (isDeparture(d)) continue;
-    const p = at(d.placeText) ?? last; last = p;
-    if (!(p in m)) { order.push(p); m[p] = 0; }
-    m[p] += dayLength(d.dayLabel);
+  const put = (p: string, k: number) => { if (!(p in m)) { order.push(p); m[p] = 0; } m[p] += k; };
+  let sea = n - tripNights;
+  if (o.stays && o.ask) {
+    for (const s of o.stays) put(s.place, s.nights);
+    if (n < tripNights) { const { cut } = planShorter(o.stays, tripNights - n, o.ask); for (const s of o.stays) m[s.place] -= cut[s.day] ?? 0; }
+    if (n > tripNights) { const l = planLonger(o.stays, n - tripNights, o.ask, { east: o.east }); for (const [p, k] of Object.entries(l.xn)) m[p] += k; sea = l.nd; }
+  } else {
+    let last = "airport";
+    for (const d of days) {
+      if (isDeparture(d)) continue;
+      const p = at(d.placeText) ?? last; last = p;
+      put(p, dayLength(d.dayLabel));
+    }
+    const bonus = (p: string) => (BEACH.includes(p) ? 100 : 0) + m[p];
+    for (let k = tripNights - n; k > 0; k--) {
+      let best: string | null = null;
+      for (const p of order) if (m[p] >= 2 && (!best || bonus(p) > bonus(best))) best = p;
+      if (!best) break;
+      m[best]--;
+    }
   }
-  const bonus = (p: string) => (BEACH.includes(p) ? (o.keepBeach ? -100 : 100) : 0) + m[p];
-  for (let k = tripNights - n; k > 0; k--) {
-    let best: string | null = null;
-    for (const p of order) if (m[p] >= 2 && (!best || bonus(p) > bonus(best))) best = p;
-    if (!best) break;
-    m[best]--;
-  }
-  if (n > tripNights) {
-    // Beaches or Surf picked: all extra nights by the sea; else at the trip's own stops first (spreadNights, Dulan 2026-12-11).
-    const sp = o.keepBeach ? { xn: {} as Record<string, number>, left: n - tripNights } : spreadNights(order.map((p) => [p, m[p]]), n - tripNights);
-    for (const [p, k] of Object.entries(sp.xn)) m[p] += k;
-    for (const [b, k] of beachPlan(m, sp.left, o.east)) { if (!(b in m)) { order.push(b); m[b] = 0; } m[b] += k; }
-  }
+  if (sea > 0) for (const [b, k] of beachPlan(m, sea, o.east)) put(b, k);
   const stays = order.map((p) => m[p]);
   return { stops: stays.length, ones: stays.filter((x) => x === 1).length, nights: stays.reduce((a, x) => a + x, 0) };
 }

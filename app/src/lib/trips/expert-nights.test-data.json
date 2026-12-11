@@ -1,0 +1,1634 @@
+{
+ "by": "local expert (agent), 2026-12-11",
+ "cases": [
+  {
+   "id": "classic-wild-plus1",
+   "trip": "the-classic",
+   "feel": [
+    "wild"
+   ],
+   "ticks": [],
+   "change": 1,
+   "get": [
+    "yala"
+   ],
+   "never": [
+    "airport"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "One Yala night gives only the afternoon or the dawn drive; a second night adds the second drive. Negombo has nothing wild."
+  },
+  {
+   "id": "classic-histtea-plus2",
+   "trip": "the-classic",
+   "feel": [
+    "hist",
+    "tea"
+   ],
+   "ticks": [],
+   "change": 2,
+   "get": [
+    "kandy",
+    "sigiriya",
+    "ella"
+   ],
+   "never": [
+    "airport"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Sigiriya rock plus Dambulla in one night is a rush, Kandy has the Tooth and drums, Ella has the train and the hills. The airport night is just a landing bed."
+  },
+  {
+   "id": "classic-adv-plus2-ella",
+   "trip": "the-classic",
+   "feel": [
+    "adv"
+   ],
+   "ticks": [
+    "adams",
+    "ella-rock"
+   ],
+   "change": 2,
+   "get": [
+    "ella"
+   ],
+   "never": [
+    "airport",
+    "galle"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Ella Rock is 5 h and Little Adam's Peak is a dawn climb, so the adventure guest needs two more Ella days. Galle is a stroll."
+  },
+  {
+   "id": "classic-beach-plus3",
+   "trip": "the-classic",
+   "feel": [
+    "beach"
+   ],
+   "ticks": [],
+   "change": 3,
+   "get": [
+    "beach"
+   ],
+   "never": [
+    "airport",
+    "kandy"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "The trip has no beach hotel, so extra nights go to Mirissa at the end. Kandy and the airport add nothing for a beach guest."
+  },
+  {
+   "id": "classic-loc-plus1",
+   "trip": "the-classic",
+   "feel": [
+    "loc"
+   ],
+   "ticks": [
+    "tea",
+    "kandy-dance-show"
+   ],
+   "change": 1,
+   "get": [
+    "kandy"
+   ],
+   "never": [
+    "airport"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Kandy has the Tooth temple, the drums, the market and a tea factory; one night only skims it."
+  },
+  {
+   "id": "classic-notiles-plus2",
+   "trip": "the-classic",
+   "feel": [],
+   "ticks": [],
+   "change": 2,
+   "get": [
+    "beach"
+   ],
+   "never": [
+    "airport"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "No tiles means the old rule: extra nights at the beach, never at the arrival airport."
+  },
+  {
+   "id": "classic-wild-minus1",
+   "trip": "the-classic",
+   "feel": [
+    "wild"
+   ],
+   "ticks": [],
+   "change": -1,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "ella"
+   ],
+   "keep": [],
+   "why": "Only Ella has two nights; for a wildlife guest with no Ella walks ticked the second Ella day is the one to lose."
+  },
+  {
+   "id": "classic-adv-minus1-keep-ella",
+   "trip": "the-classic",
+   "feel": [
+    "adv"
+   ],
+   "ticks": [
+    "adams",
+    "ella-rock"
+   ],
+   "change": -1,
+   "get": [],
+   "never": [],
+   "mayLose": [],
+   "keep": [
+    "ella"
+   ],
+   "why": "Train day (7 h) plus Ella Rock (5 h) plus Little Adam's Peak need both Ella days; they will not fit in one."
+  },
+  {
+   "id": "deepdive-wild-plus2",
+   "trip": "deep-dive",
+   "feel": [
+    "wild"
+   ],
+   "ticks": [],
+   "change": 2,
+   "get": [
+    "yala",
+    "sigiriya"
+   ],
+   "never": [
+    "kandy"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Yala is one afternoon only, a night more gives the dawn drive; Sigiriya has Kaudulla and Minneriya elephants. Kandy already has two nights."
+  },
+  {
+   "id": "deepdive-beach-plus3",
+   "trip": "deep-dive",
+   "feel": [
+    "beach"
+   ],
+   "ticks": [],
+   "change": 3,
+   "get": [
+    "beach"
+   ],
+   "never": [
+    "sigiriya",
+    "kandy"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "The trip ends inland-south at Elpitiya with no beach hotel; the extra nights go to Mirissa. The Sigiriya and Kandy areas are not beach places."
+  },
+  {
+   "id": "deepdive-tea-plus1",
+   "trip": "deep-dive",
+   "feel": [
+    "tea"
+   ],
+   "ticks": [],
+   "change": 1,
+   "get": [
+    "ella"
+   ],
+   "never": [
+    "yala"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Ella is the tea hill stop here. Yala is a safari stop, not calm."
+  },
+  {
+   "id": "deepdive-hist-minus3",
+   "trip": "deep-dive",
+   "feel": [
+    "hist"
+   ],
+   "ticks": [],
+   "change": -3,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "elpitiya",
+    "ella"
+   ],
+   "keep": [
+    "sigiriya",
+    "kandy"
+   ],
+   "why": "Elpitiya has three nights of river rest and falls, nothing historic; Ella can drop to one. Sigiriya and Kandy are the heart of kings and temples."
+  },
+  {
+   "id": "fullisland-adv-plus2",
+   "trip": "full-island",
+   "feel": [
+    "adv"
+   ],
+   "ticks": [],
+   "change": 2,
+   "get": [
+    "ella",
+    "nuwara",
+    "sigiriya"
+   ],
+   "never": [
+    "galle"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Ella Rock, Adam's Peak from Nuwara Eliya, Horton Plains and the Pidurangala sunrise all want a fresh early start. Galle is a stroll."
+  },
+  {
+   "id": "fullisland-wild-plus1-horton",
+   "trip": "full-island",
+   "feel": [
+    "wild",
+    "tea"
+   ],
+   "ticks": [
+    "horton-plains",
+    "wasgamuwa"
+   ],
+   "change": 1,
+   "get": [
+    "nuwara",
+    "polonnaruwa",
+    "yala"
+   ],
+   "never": [
+    "galle"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Horton Plains is a pre-dawn start from Nuwara Eliya, Wasgamuwa is a day from Polonnaruwa, and Yala has only one night."
+  },
+  {
+   "id": "fullisland-hist-minus3",
+   "trip": "full-island",
+   "feel": [
+    "hist"
+   ],
+   "ticks": [],
+   "change": -3,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "mirissa"
+   ],
+   "keep": [],
+   "why": "Mirissa has five beach nights; a history guest loses little there. Only Ella and Mirissa have more than one night."
+  },
+  {
+   "id": "fullisland-beach-minus1-keep",
+   "trip": "full-island",
+   "feel": [
+    "beach"
+   ],
+   "ticks": [
+    "whales",
+    "snorkel",
+    "hiriketiya"
+   ],
+   "change": -1,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "ella"
+   ],
+   "keep": [
+    "mirissa"
+   ],
+   "why": "Whales (5 h), snorkel and Hiriketiya are the point of the trip; take the night from Ella."
+  },
+  {
+   "id": "honeymoon-loc-hist-plus2",
+   "trip": "honeymoon",
+   "feel": [
+    "loc",
+    "hist"
+   ],
+   "ticks": [],
+   "change": 2,
+   "get": [
+    "kandy",
+    "sigiriya"
+   ],
+   "never": [
+    "mirissa"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Kandy and the rock country are where temples and local life are; Mirissa has no history or village life."
+  },
+  {
+   "id": "honeymoon-beach-minus1",
+   "trip": "honeymoon",
+   "feel": [
+    "beach"
+   ],
+   "ticks": [
+    "snorkel",
+    "weligama-surf"
+   ],
+   "change": -1,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "ella"
+   ],
+   "keep": [
+    "mirissa"
+   ],
+   "why": "Ella has two nights for a train day; the beach guest keeps all Mirissa days."
+  },
+  {
+   "id": "honeymoon-tea-minus2",
+   "trip": "honeymoon",
+   "feel": [
+    "tea"
+   ],
+   "ticks": [],
+   "change": -2,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "mirissa"
+   ],
+   "keep": [
+    "ella"
+   ],
+   "why": "Mirissa can go from three nights to one; Ella is the calm tea-hills heart and its two days are train plus rest."
+  },
+  {
+   "id": "whales-wild-plus2",
+   "trip": "wildlife-whales",
+   "feel": [
+    "wild"
+   ],
+   "ticks": [],
+   "change": 2,
+   "get": [
+    "yala",
+    "udawalawe",
+    "mirissa"
+   ],
+   "never": [],
+   "mayLose": [],
+   "keep": [],
+   "why": "Safari needs the early morning: one night each at Yala and Udawalawe gives one game drive, a second night adds the better one. Mirissa whales go at dawn."
+  },
+  {
+   "id": "whales-beach-minus1",
+   "trip": "wildlife-whales",
+   "feel": [
+    "beach"
+   ],
+   "ticks": [],
+   "change": -1,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "sigiriya"
+   ],
+   "keep": [],
+   "why": "Sigiriya has two nights and nothing included on its day; a beach guest loses little there."
+  },
+  {
+   "id": "whales-wild-minus1-keep-sigiriya",
+   "trip": "wildlife-whales",
+   "feel": [
+    "wild"
+   ],
+   "ticks": [
+    "kaudulla"
+   ],
+   "change": -1,
+   "get": [],
+   "never": [],
+   "mayLose": [],
+   "keep": [
+    "sigiriya"
+   ],
+   "why": "Day 1 is the long drive; the one full day is when the Kaudulla elephant drive (3 h plus transfer) fits, so a night cannot go."
+  },
+  {
+   "id": "slowgentle-beach-plus2-cap",
+   "trip": "slow-gentle",
+   "feel": [
+    "beach"
+   ],
+   "ticks": [],
+   "change": 2,
+   "get": [
+    "galle"
+   ],
+   "never": [
+    "mirissa"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Mirissa is already at the 6 night cap. Galle has Unawatuna and the Koggala lake near the fort."
+  },
+  {
+   "id": "slowgentle-tea-plus4",
+   "trip": "slow-gentle",
+   "feel": [
+    "tea"
+   ],
+   "ticks": [],
+   "change": 4,
+   "get": [
+    "nuwara",
+    "ella"
+   ],
+   "never": [
+    "mirissa"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Nuwara Eliya and Ella have one night each, too short for tea walks, Horton Plains and the hills. Mirissa is at the cap."
+  },
+  {
+   "id": "slowgentle-locnhist-minus2-keep-kandy",
+   "trip": "slow-gentle",
+   "feel": [
+    "loc",
+    "hist"
+   ],
+   "ticks": [
+    "knuckles-trek",
+    "pinnawala",
+    "kandy-dance-show"
+   ],
+   "change": -2,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "mirissa"
+   ],
+   "keep": [
+    "kandy"
+   ],
+   "why": "The 8 h Knuckles trek plus Tooth, Pinnawala and drums fill the Kandy days (arrival day is short). Take the nights from the 6 Mirissa nights."
+  },
+  {
+   "id": "slowgentle-tea-minus3",
+   "trip": "slow-gentle",
+   "feel": [
+    "tea"
+   ],
+   "ticks": [],
+   "change": -3,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "mirissa"
+   ],
+   "keep": [],
+   "why": "Six beach nights is a lot for a tea guest; three still give rest after the hills."
+  },
+  {
+   "id": "east-beach-plus3",
+   "trip": "green-season-east",
+   "feel": [
+    "beach"
+   ],
+   "ticks": [],
+   "change": 3,
+   "get": [
+    "trinco"
+   ],
+   "never": [
+    "kandy"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Trincomalee is in season (May to Sep) and already sleeps there; Nilaveli, Pigeon Island and the whales fill extra days. Kandy has no sea."
+  },
+  {
+   "id": "east-hist-minus2-keep-sigiriya",
+   "trip": "green-season-east",
+   "feel": [
+    "hist"
+   ],
+   "ticks": [
+    "polonnaruwa",
+    "dambulla",
+    "pidurangala",
+    "aukana"
+   ],
+   "change": -2,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "trinco"
+   ],
+   "keep": [
+    "sigiriya"
+   ],
+   "why": "Palace rock, Pidurangala, Dambulla, Polonnaruwa and Aukana need all three Sigiriya-area nights. Trinco can drop to one."
+  },
+  {
+   "id": "east-beach-minus2",
+   "trip": "green-season-east",
+   "feel": [
+    "beach"
+   ],
+   "ticks": [
+    "nilaveli-marble-beach",
+    "pigeon-island-snorkel",
+    "trinco-whales"
+   ],
+   "change": -2,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "kandy",
+    "sigiriya"
+   ],
+   "keep": [
+    "trinco"
+   ],
+   "why": "Beach, snorkel and whales (about 9 h) need the three Trinco days; Kandy and the rock country can lose a night."
+  },
+  {
+   "id": "ramayana-hist-plus2",
+   "trip": "ramayana-trail",
+   "feel": [
+    "hist"
+   ],
+   "ticks": [],
+   "change": 2,
+   "get": [
+    "kandy",
+    "galle"
+   ],
+   "never": [
+    "mirissa",
+    "ella"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Kandy temples and Galle Fort are the heritage stops. Ella and the one Mirissa night are scenery only."
+  },
+  {
+   "id": "ramayana-tea-plus1",
+   "trip": "ramayana-trail",
+   "feel": [
+    "tea"
+   ],
+   "ticks": [],
+   "change": 1,
+   "get": [
+    "nuwara",
+    "ella"
+   ],
+   "never": [
+    "mirissa"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Nuwara Eliya and Ella are one night each; the cool tea country needs more time. Mirissa is a beach stop."
+  },
+  {
+   "id": "ramayana-beach-minus1-keep-galle",
+   "trip": "ramayana-trail",
+   "feel": [
+    "beach"
+   ],
+   "ticks": [
+    "whales",
+    "unawatuna-jungle-beach",
+    "koggala-kayak"
+   ],
+   "change": -1,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "kandy"
+   ],
+   "keep": [
+    "galle"
+   ],
+   "why": "Whales (5 h), the beach (4 h) and the kayak (2 h) cannot fit one Galle day. Kandy has two nights."
+  },
+  {
+   "id": "teatrains-tea-plus2",
+   "trip": "tea-hills-trains",
+   "feel": [
+    "tea"
+   ],
+   "ticks": [],
+   "change": 2,
+   "get": [
+    "ella"
+   ],
+   "never": [],
+   "mayLose": [],
+   "keep": [],
+   "why": "Ella is the tea-hill stop. Walks and train need more than two nights."
+  },
+  {
+   "id": "teatrains-hist-minus1",
+   "trip": "tea-hills-trains",
+   "feel": [
+    "hist"
+   ],
+   "ticks": [],
+   "change": -1,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "ella"
+   ],
+   "keep": [
+    "kandy"
+   ],
+   "why": "A history guest loses little in Ella; Kandy has the Tooth and temples."
+  },
+  {
+   "id": "teatrains-tea-minus1",
+   "trip": "tea-hills-trains",
+   "feel": [
+    "tea"
+   ],
+   "ticks": [
+    "tea",
+    "train"
+   ],
+   "change": -1,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "kandy"
+   ],
+   "keep": [
+    "ella"
+   ],
+   "why": "Tea factory plus the 7 h train day fill one Ella day; the second day is the rest day that makes it calm."
+  },
+  {
+   "id": "teatrains-adv-minus1",
+   "trip": "tea-hills-trains",
+   "feel": [
+    "adv"
+   ],
+   "ticks": [
+    "adams",
+    "nine-arches"
+   ],
+   "change": -1,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "kandy"
+   ],
+   "keep": [
+    "ella"
+   ],
+   "why": "Little Adam's Peak at dawn, Nine Arches (1.5 h) and the 7 h train day do not fit one Ella day."
+  },
+  {
+   "id": "hillsea-ayur-plus2",
+   "trip": "hills-sea-breeze",
+   "feel": [
+    "ayur"
+   ],
+   "ticks": [
+    "thalpe-yoga"
+   ],
+   "change": 2,
+   "get": [
+    "galle"
+   ],
+   "never": [
+    "kandy"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Thalpe yoga and massage are on the Galle coast; two nights is short for a treatment feeling."
+  },
+  {
+   "id": "hillsea-ayur-minus1-keep-galle",
+   "trip": "hills-sea-breeze",
+   "feel": [
+    "ayur"
+   ],
+   "ticks": [
+    "thalpe-yoga"
+   ],
+   "change": -1,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "kandy"
+   ],
+   "keep": [
+    "galle"
+   ],
+   "why": "Treatment days never lose nights; Kandy's second night is only a stop on the way."
+  },
+  {
+   "id": "hillsea-tea-minus2",
+   "trip": "hills-sea-breeze",
+   "feel": [
+    "tea"
+   ],
+   "ticks": [],
+   "change": -2,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "galle",
+    "kandy"
+   ],
+   "keep": [
+    "ella"
+   ],
+   "why": "Ella with tea and train is the heart. Galle and Kandy can each lose a night."
+  },
+  {
+   "id": "beachromance-beach-plus3",
+   "trip": "beach-romance",
+   "feel": [
+    "beach"
+   ],
+   "ticks": [],
+   "change": 3,
+   "get": [
+    "mirissa"
+   ],
+   "never": [
+    "elpitiya"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Mirissa has two nights; surf, snorkel and the cove need more. Elpitiya is a rainforest side trip."
+  },
+  {
+   "id": "beachromance-beach-plus6",
+   "trip": "beach-romance",
+   "feel": [
+    "beach"
+   ],
+   "ticks": [],
+   "change": 6,
+   "get": [
+    "mirissa",
+    "galle"
+   ],
+   "never": [
+    "elpitiya"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Max 3 extra per stop; Mirissa takes three more and Galle (Unawatuna) the rest."
+  },
+  {
+   "id": "beachromance-wild-plus1",
+   "trip": "beach-romance",
+   "feel": [
+    "wild"
+   ],
+   "ticks": [
+    "sinharaja"
+   ],
+   "change": 1,
+   "get": [
+    "elpitiya",
+    "mirissa"
+   ],
+   "never": [
+    "galle"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Sinharaja rainforest is an early start; Mirissa whales go at dawn. Galle is a fort walk."
+  },
+  {
+   "id": "beachromance-beach-minus1-keep",
+   "trip": "beach-romance",
+   "feel": [
+    "beach"
+   ],
+   "ticks": [
+    "whales",
+    "snorkel",
+    "weligama-surf"
+   ],
+   "change": -1,
+   "get": [],
+   "never": [],
+   "mayLose": [],
+   "keep": [
+    "mirissa"
+   ],
+   "why": "Mirissa is the only stop with two nights and holds the beach days."
+  },
+  {
+   "id": "family-wildbeach-plus2",
+   "trip": "family-island",
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "ticks": [],
+   "change": 2,
+   "get": [
+    "yala",
+    "mirissa"
+   ],
+   "never": [
+    "nuwara",
+    "kandy"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Yala has one night, so the dawn drive means a long day; a second night helps families. Mirissa gives whales, snorkel, sand. Nuwara Eliya is cold, not a beach or wildlife place."
+  },
+  {
+   "id": "family-hist-minus2-keep-sigiriya",
+   "trip": "family-island",
+   "feel": [
+    "hist"
+   ],
+   "ticks": [
+    "pidurangala",
+    "aukana",
+    "ritigala"
+   ],
+   "change": -2,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "mirissa",
+    "ella"
+   ],
+   "keep": [
+    "sigiriya"
+   ],
+   "why": "Rock, Dambulla, Aukana and Ritigala need all three Sigiriya-area nights. Mirissa or Ella can lose one."
+  },
+  {
+   "id": "family-wildbeach-minus3",
+   "trip": "family-island",
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "ticks": [
+    "whales",
+    "snorkel"
+   ],
+   "change": -3,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "ella"
+   ],
+   "keep": [
+    "mirissa"
+   ],
+   "why": "Whales and snorkel need Mirissa days, so Ella is the main loss; check with a guide if three nights can really be cut."
+  },
+  {
+   "id": "surf-adv-plus3",
+   "trip": "surf-chill",
+   "feel": [
+    "adv"
+   ],
+   "ticks": [
+    "ella-rock",
+    "adams",
+    "weligama-surf"
+   ],
+   "change": 3,
+   "get": [
+    "ella",
+    "mirissa"
+   ],
+   "never": [
+    "galle"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Ella Rock, Adam's Peak, the train and surfing at Mirissa fill days. Galle is a fort walk."
+  },
+  {
+   "id": "surf-beach-minus1-keep-mirissa",
+   "trip": "surf-chill",
+   "feel": [
+    "beach"
+   ],
+   "ticks": [
+    "weligama-surf",
+    "hiriketiya",
+    "whales"
+   ],
+   "change": -1,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "ella"
+   ],
+   "keep": [
+    "mirissa"
+   ],
+   "why": "Surf lessons, Hiriketiya cove and whales fill the four Mirissa days."
+  },
+  {
+   "id": "surf-tea-minus3",
+   "trip": "surf-chill",
+   "feel": [
+    "tea"
+   ],
+   "ticks": [],
+   "change": -3,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "mirissa"
+   ],
+   "keep": [
+    "ella"
+   ],
+   "why": "Tea guest does not need four Mirissa nights; Ella stays."
+  },
+  {
+   "id": "perahera-hist-plus2",
+   "trip": "kandy-perahera",
+   "feel": [
+    "hist"
+   ],
+   "ticks": [],
+   "change": 2,
+   "get": [
+    "kandy",
+    "sigiriya"
+   ],
+   "never": [],
+   "mayLose": [],
+   "keep": [],
+   "why": "Kandy has the Tooth temple and the perahera; Sigiriya area has the rock, Dambulla and Polonnaruwa."
+  },
+  {
+   "id": "perahera-histloc-minus1-keep-kandy",
+   "trip": "kandy-perahera",
+   "feel": [
+    "hist",
+    "loc"
+   ],
+   "ticks": [
+    "esala-perahera"
+   ],
+   "change": -1,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "sigiriya"
+   ],
+   "keep": [
+    "kandy"
+   ],
+   "why": "The perahera night is a Kandy night; cutting a Kandy night risks it. The rock country can lose one."
+  },
+  {
+   "id": "perahera-wild-minus1",
+   "trip": "kandy-perahera",
+   "feel": [
+    "wild"
+   ],
+   "ticks": [],
+   "change": -1,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "kandy"
+   ],
+   "keep": [
+    "sigiriya"
+   ],
+   "why": "Elephant safaris at Minneriya/Kaudulla are the point; Kandy has three nights."
+  },
+  {
+   "id": "stopover-hist-loc-plus3",
+   "trip": "kandy-stopover",
+   "feel": [
+    "hist",
+    "loc"
+   ],
+   "ticks": [],
+   "change": 3,
+   "get": [
+    "kandy"
+   ],
+   "never": [],
+   "mayLose": [],
+   "keep": [],
+   "why": "Only stop; Tooth, dance, market and Pinnawala need more days."
+  },
+  {
+   "id": "stopover-notiles-plus2",
+   "trip": "kandy-stopover",
+   "feel": [],
+   "ticks": [],
+   "change": 2,
+   "get": [
+    "beach"
+   ],
+   "never": [],
+   "mayLose": [],
+   "keep": [],
+   "why": "No tiles means the old rule: extra nights at the beach."
+  },
+  {
+   "id": "stopover-loc-minus1-keep",
+   "trip": "kandy-stopover",
+   "feel": [
+    "loc"
+   ],
+   "ticks": [
+    "pinnawala",
+    "kandy-dance-show",
+    "peradeniya-gardens"
+   ],
+   "change": -1,
+   "get": [],
+   "never": [],
+   "mayLose": [],
+   "keep": [
+    "kandy"
+   ],
+   "why": "Tooth, tea, Pinnawala, gardens and drums are about 9 h and need both days."
+  },
+  {
+   "id": "grand-hist-plus3",
+   "trip": "grand-island",
+   "feel": [
+    "hist"
+   ],
+   "ticks": [],
+   "change": 3,
+   "get": [
+    "anuradhapura",
+    "polonnaruwa",
+    "sigiriya"
+   ],
+   "never": [
+    "mirissa"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "The sacred city (5 h) plus Mihintale (4 h), Polonnaruwa ruins and the rock need whole days. Mirissa has eight nights already."
+  },
+  {
+   "id": "grand-beach-plus2-cap",
+   "trip": "grand-island",
+   "feel": [
+    "beach"
+   ],
+   "ticks": [],
+   "change": 2,
+   "get": [
+    "galle"
+   ],
+   "never": [
+    "mirissa"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Mirissa is already over 6 nights; only the Galle coast remains for a beach feel."
+  },
+  {
+   "id": "grand-wild-plus3",
+   "trip": "grand-island",
+   "feel": [
+    "wild"
+   ],
+   "ticks": [],
+   "change": 3,
+   "get": [
+    "yala",
+    "anuradhapura"
+   ],
+   "never": [
+    "mirissa"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Wilpattu leopards start from the Anuradhapura side; Yala has one night. Mirissa is full."
+  },
+  {
+   "id": "grand-hist-minus3-keep-anuradhapura",
+   "trip": "grand-island",
+   "feel": [
+    "hist"
+   ],
+   "ticks": [
+    "anuradhapura",
+    "mihintale"
+   ],
+   "change": -3,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "mirissa"
+   ],
+   "keep": [
+    "anuradhapura"
+   ],
+   "why": "The ancient city (5 h) and Mihintale (4 h) need both Anuradhapura days. Eight Mirissa nights are the easy cut."
+  },
+  {
+   "id": "grand-tea-minus2",
+   "trip": "grand-island",
+   "feel": [
+    "tea"
+   ],
+   "ticks": [],
+   "change": -2,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "mirissa"
+   ],
+   "keep": [
+    "ella"
+   ],
+   "why": "Eight beach nights are far more than a tea guest wants; Ella keeps its two."
+  },
+  {
+   "id": "wintersun-tea-plus3",
+   "trip": "winter-sun",
+   "feel": [
+    "tea"
+   ],
+   "ticks": [],
+   "change": 3,
+   "get": [
+    "nuwara",
+    "ella"
+   ],
+   "never": [
+    "galle"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Nuwara Eliya and Ella have one night each; Galle already has eight."
+  },
+  {
+   "id": "wintersun-loc-minus4-keep-kandy",
+   "trip": "winter-sun",
+   "feel": [
+    "loc"
+   ],
+   "ticks": [
+    "pinnawala",
+    "kandy-dance-show",
+    "spice-garden-matale"
+   ],
+   "change": -4,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "galle",
+    "mirissa"
+   ],
+   "keep": [
+    "kandy"
+   ],
+   "why": "Kandy is local life: tooth, dance, spice garden. Galle has eight nights and Mirissa seven, which is more than enough."
+  },
+  {
+   "id": "ayurretreat-ayur-plus3",
+   "trip": "ayurveda-retreat",
+   "feel": [
+    "ayur"
+   ],
+   "ticks": [],
+   "change": 3,
+   "get": [
+    "elpitiya"
+   ],
+   "never": [
+    "galle"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Elpitiya is the treatment home; Galle is one night for the fort."
+  },
+  {
+   "id": "ayurretreat-ayurbeach-plus2",
+   "trip": "ayurveda-retreat",
+   "feel": [
+    "ayur",
+    "beach"
+   ],
+   "ticks": [],
+   "change": 2,
+   "get": [
+    "elpitiya",
+    "mirissa"
+   ],
+   "never": [
+    "galle"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Treatment stay plus Mirissa sea."
+  },
+  {
+   "id": "ayurretreat-ayur-minus2-keep",
+   "trip": "ayurveda-retreat",
+   "feel": [
+    "ayur"
+   ],
+   "ticks": [],
+   "change": -2,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "mirissa"
+   ],
+   "keep": [
+    "elpitiya"
+   ],
+   "why": "Treatment days never lose nights; check with a guide for the programme length."
+  },
+  {
+   "id": "summerisland-beach-plus2",
+   "trip": "summer-island",
+   "feel": [
+    "beach"
+   ],
+   "ticks": [],
+   "change": 2,
+   "get": [
+    "trinco"
+   ],
+   "never": [
+    "kandy"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "East coast is in season."
+  },
+  {
+   "id": "summerisland-hist-plus2",
+   "trip": "summer-island",
+   "feel": [
+    "hist"
+   ],
+   "ticks": [],
+   "change": 2,
+   "get": [
+    "kandy",
+    "sigiriya"
+   ],
+   "never": [
+    "ella"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Hist guests get Kandy and the rock country; Ella is scenery."
+  },
+  {
+   "id": "summerisland-wild-minus2",
+   "trip": "summer-island",
+   "feel": [
+    "wild"
+   ],
+   "ticks": [
+    "trinco-whales",
+    "pigeon-island-snorkel"
+   ],
+   "change": -2,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "kandy",
+    "ella"
+   ],
+   "keep": [
+    "trinco"
+   ],
+   "why": "Whales and Pigeon Island are the wild days; Kandy and Ella can lose."
+  },
+  {
+   "id": "summerisland-notiles-plus3",
+   "trip": "summer-island",
+   "feel": [],
+   "ticks": [],
+   "change": 3,
+   "get": [
+    "beach"
+   ],
+   "never": [],
+   "mayLose": [],
+   "keep": [],
+   "why": "Old rule: extra nights at the beach; Trincomalee is in season for a summer trip."
+  },
+  {
+   "id": "summerfamily-wild-plus2",
+   "trip": "summer-family",
+   "feel": [
+    "wild"
+   ],
+   "ticks": [],
+   "change": 2,
+   "get": [
+    "sigiriya",
+    "udawalawe"
+   ],
+   "never": [
+    "kandy"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Elephant gatherings near Sigiriya and Udawalawe. Kandy has two nights."
+  },
+  {
+   "id": "summerfamily-wildbeach-minus3",
+   "trip": "summer-family",
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "ticks": [
+    "trinco-whales",
+    "pigeon-island-snorkel",
+    "nilaveli-marble-beach"
+   ],
+   "change": -3,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "kandy",
+    "ella"
+   ],
+   "keep": [
+    "trinco"
+   ],
+   "why": "Trinco whales, snorkel and beach fill four days; Kandy and Ella can lose a night each."
+  },
+  {
+   "id": "summerhoney-beachhist-plus2-cap",
+   "trip": "summer-honeymoon",
+   "feel": [
+    "beach",
+    "hist"
+   ],
+   "ticks": [],
+   "change": 2,
+   "get": [
+    "sigiriya",
+    "kandy"
+   ],
+   "never": [
+    "trinco"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Trinco is at the 6 night cap; extra nights go to Sigiriya or Kandy."
+  },
+  {
+   "id": "summerhoney-beach-minus2",
+   "trip": "summer-honeymoon",
+   "feel": [
+    "beach"
+   ],
+   "ticks": [],
+   "change": -2,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "kandy",
+    "sigiriya"
+   ],
+   "keep": [
+    "trinco"
+   ],
+   "why": "Six sea nights are the heart; Kandy and Sigiriya each lose one."
+  },
+  {
+   "id": "summerhoney-hist-minus3-keep-sigiriya",
+   "trip": "summer-honeymoon",
+   "feel": [
+    "hist"
+   ],
+   "ticks": [
+    "koneswaram-temple",
+    "pidurangala"
+   ],
+   "change": -3,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "trinco"
+   ],
+   "keep": [
+    "sigiriya"
+   ],
+   "why": "Palace rock plus Pidurangala need the Sigiriya nights; six Trinco nights can drop to three."
+  },
+  {
+   "id": "christmas-wildbeach-plus2",
+   "trip": "christmas",
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "ticks": [],
+   "change": 2,
+   "get": [
+    "yala",
+    "mirissa"
+   ],
+   "never": [
+    "kandy"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Yala has one night; Mirissa whale season is on in December."
+  },
+  {
+   "id": "christmas-beach-plus3",
+   "trip": "christmas",
+   "feel": [
+    "beach"
+   ],
+   "ticks": [],
+   "change": 3,
+   "get": [
+    "mirissa",
+    "galle"
+   ],
+   "never": [
+    "kandy"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Mirissa is at five nights, so max one more; the rest go to Galle."
+  },
+  {
+   "id": "christmas-wild-minus1-keep-mirissa",
+   "trip": "christmas",
+   "feel": [
+    "wild"
+   ],
+   "ticks": [
+    "whales",
+    "snorkel"
+   ],
+   "change": -1,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "ella"
+   ],
+   "keep": [
+    "mirissa"
+   ],
+   "why": "Whales are a wildlife day at Mirissa."
+  },
+  {
+   "id": "birds-wild-plus3",
+   "trip": "wildlife-birds",
+   "feel": [
+    "wild"
+   ],
+   "ticks": [],
+   "change": 3,
+   "get": [
+    "yala",
+    "udawalawe"
+   ],
+   "never": [],
+   "mayLose": [],
+   "keep": [],
+   "why": "Yala has three nights, still more game drives; Udawalawe has one night."
+  },
+  {
+   "id": "birds-wild-minus1",
+   "trip": "wildlife-birds",
+   "feel": [
+    "wild"
+   ],
+   "ticks": [
+    "sinharaja",
+    "bundala",
+    "kataragama"
+   ],
+   "change": -1,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "sigiriya"
+   ],
+   "keep": [
+    "elpitiya",
+    "yala"
+   ],
+   "why": "Sinharaja birds need early starts; Yala and Bundala fill days. Sigiriya is the least wild."
+  },
+  {
+   "id": "birds-hist-minus3-keep-sigiriya",
+   "trip": "wildlife-birds",
+   "feel": [
+    "hist"
+   ],
+   "ticks": [
+    "sigiriya",
+    "dambulla",
+    "pidurangala",
+    "aukana"
+   ],
+   "change": -3,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "yala",
+    "elpitiya"
+   ],
+   "keep": [
+    "sigiriya"
+   ],
+   "why": "Rock, Dambulla, Pidurangala and Aukana need the three Sigiriya nights."
+  },
+  {
+   "id": "culturecalm-histtea-plus5",
+   "trip": "culture-calm",
+   "feel": [
+    "hist",
+    "tea"
+   ],
+   "ticks": [],
+   "change": 5,
+   "get": [
+    "sigiriya",
+    "kandy",
+    "nuwara",
+    "ella"
+   ],
+   "never": [
+    "mirissa"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Rock, Dambulla, Kandy temples, then tea hills; Mirissa already has three."
+  },
+  {
+   "id": "culturecalm-tea-plus2",
+   "trip": "culture-calm",
+   "feel": [
+    "tea"
+   ],
+   "ticks": [],
+   "change": 2,
+   "get": [
+    "nuwara",
+    "ella"
+   ],
+   "never": [
+    "mirissa"
+   ],
+   "mayLose": [],
+   "keep": [],
+   "why": "Nuwara and Ella one night each."
+  },
+  {
+   "id": "culturecalm-histtea-minus3-keep-sigiriya",
+   "trip": "culture-calm",
+   "feel": [
+    "hist",
+    "tea"
+   ],
+   "ticks": [
+    "sigiriya",
+    "pidurangala"
+   ],
+   "change": -3,
+   "get": [],
+   "never": [],
+   "mayLose": [
+    "mirissa",
+    "elpitiya"
+   ],
+   "keep": [
+    "sigiriya"
+   ],
+   "why": "Sigiriya and Pidurangala (6 h) plus Dambulla fill the two nights; Elpitiya and Mirissa can drop."
+  }
+ ]
+}

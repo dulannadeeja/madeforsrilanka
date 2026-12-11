@@ -3,10 +3,12 @@ import golden from "./planner.test-data.json";
 import data from "@/db/seed/mockup-data.json";
 import xsea from "@/db/seed/xsea.json";
 import TKT from "@/db/seed/ticket-prices.json";
-import { maxShorter, type Day } from "@/lib/trips/days";
+import { maxShorter, type Day, type Leg, type LatLng } from "@/lib/trips/days";
+import { buildStays } from "@/lib/trips/liking";
+import POP from "@/db/seed/popularity.json";
 import { settings, experiences } from "@/lib/pricing/test-context";
 import { fixedBest, groupCalm, matchTrips, SEASONS, tripAllowed, type MatchThing, type MatchTrip } from "./match";
-import { type Feel, cleanAnswers, todayOf, people, isHoneymoon, wantsAyur, alsoTrips, applyPick, chooseTrip, HONEYMOON_ONLY, keepBeach, nights, nextStep, pickTripAnswers, undoAfter, paceOf, swapsFor, childAges, nightsDelta, planPrice, steps, thingsFor, type Answers, type PlannerThing, type PlannerTrip } from "./planner";
+import { type Feel, cleanAnswers, todayOf, people, isHoneymoon, wantsAyur, alsoTrips, applyPick, chooseTrip, HONEYMOON_ONLY, kotiyaAsk, nights, nextStep, pickTripAnswers, undoAfter, paceOf, swapsFor, childAges, nightsDelta, planPrice, steps, thingsFor, type Answers, type PlannerThing, type PlannerTrip } from "./planner";
 
 // The mockup asked "Is this your honeymoon?" (hm) and had an Ayurveda tick box (ayur); now Honeymooners is a group and
 // Ayurveda a feeling tile (Dulan, 2026-12-10).
@@ -17,11 +19,16 @@ const conv = (k: any): Answers => { const { hm, ayur, ...a } = k; if (a.who === 
 const D = data as any;
 type G = { k: Answers & { hol?: number }; trip: string; also?: string[]; pace?: { stops: number; ones: number; nights: number }; nd: number; total: number; per: number; do: string[]; ages?: number[]; L?: string[]; inc?: string[]; good?: string[]; steps?: string[] };
 const trips: Record<string, PlannerTrip> = {};
+// Stays for Kotiya's nights (liking.ts, Dulan 2026-12-11), built from the mockup's days, roads and things (popularity from the seed).
+const legs: Record<string, Leg> = {};
+for (const [k, v] of Object.entries<[number, number]>(D.LEGS)) { const key = k.split("|").sort().join("|"); legs[key] ??= { km: v[0], minutes: v[1] }; }
+const ld = { legs, coords: { ...D.PLL, ...D.PLLX } as Record<string, LatLng>, things: Object.fromEntries(D.EXP.map((x: { id: string; t: string }) => [x.id, { timeText: x.t, driveStop: null, driveMinutes: null }])) };
+const info = Object.fromEntries(D.EXP.map((x: { id: string; f: string[] }) => [x.id, { feelings: x.f ?? [], popularity: (POP.scores as Record<string, number>)[x.id] ?? 0, slot: null, slotFixed: false }]));
 for (const t of D.TRIPS) {
   const raw: unknown[][] = t.slug === "the-classic" ? D.STOPS.map((s: { d: string; n: string; t: string; e: string }, i: number) => [s.d, s.n, s.t, s.e, D.CINC[i], D.CADDS[i]])
     : t.alt ? Object.values<{ d: unknown[][] }>(t.alt)[0].d : D.TDAYS[t.slug] ?? [];
   const days: Day[] = raw.map((d) => ({ dayLabel: d[0] as string, placeText: d[1] as string, title: d[2] as string, effort: d[3] as Day["effort"], included: (d[4] as string[]) ?? [], addOns: (d[5] as string[]) ?? [] }));
-  trips[t.slug] = { slug: t.slug, name: t.name, nights: t.n, maxShort: maxShorter(days), stops: "", included: days.flatMap((d) => d.included), adds: days.flatMap((d) => d.addOns),
+  trips[t.slug] = { slug: t.slug, name: t.name, nights: t.n, maxShort: maxShorter(days), stays: buildStays(days, info, ld), east: D.TFT[t.slug] === "S", stops: "", included: days.flatMap((d) => d.included), adds: days.flatMap((d) => d.addOns),
     hard: days.filter((d) => d.effort === "Hard").map((d) => d.title),
     hardInc: [...new Set(days.filter((d) => d.effort === "Hard").flatMap((d) => d.included))].map((id) => { const k = (TKT as unknown as Record<string, number[]>)[id] ?? [0, 0, 0]; return { id, name: id, adultUsd: k[0], childUsd: k[1], groupUsd: k[2] }; }),
     treatment: t.tx ? { label: t.tx[0], perPersonUsd: t.tx[1] } : null };
@@ -48,7 +55,10 @@ const things: Record<string, PlannerThing> = Object.fromEntries(D.EXP.map((x: { 
   [x.id, { id: x.id, name: x.n, kids: !!x.k, effort: x.e, feelings: x.f ?? [], months: months[x.id] ?? null, offNote: null, image: x.img, timeText: x.t }]));
 
 // Sets compared with the mockup that changed on purpose (see the comments in the test).
-const CHANGED = 292, NEW_ASK = 1307, REBUILT_SETS = 326, SPREAD_SETS = 471; // rebuilt trips (166) and changed groups; spread: 412 only the pace count, 59 another trip (extra nights at stops) (all 2026-12-11)
+const CHANGED = 292, NEW_ASK = 1307, REBUILT_SETS = 326; // rebuilt trips (166) and changed groups (2026-12-11)
+// Nights by liking (Dulan, 2026-12-11): [all, only the pace count, the same trip with other nights or price, another trip].
+// Was SPREAD_SETS 471 (412 only the pace count, 59 another trip) with PR #103's spread.
+const LIKING_SETS = [405, 311, 0, 94];
 // Rebuilt on purpose (Dulan, 2026-12-11, final review): slower routes for 2 trips and the new Misty Hills & Sea Breeze.
 const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze"];
 // Groups added or removed on purpose (Dulan, 2026-12-11, who-for check, migration 0034).
@@ -59,7 +69,7 @@ describe("Kotiya planner matches the mockup", () => {
   const G = golden as unknown as G[];
   it(`chooses the same trip, nights and price (${G.length} answer sets)`, () => {
     const bad: string[] = [];
-    let changed = 0, newAsk = 0, rebuilt = 0, spread = 0;
+    let changed = 0, newAsk = 0, rebuilt = 0, likePace = 0, likeNights = 0, likeTrip = 0;
     for (const g of G) {
       const a: Answers = { ...conv(g.k), level: "Boutique", do: g.do };
       // Changed on purpose (Dulan, 2026-12-10): Ayurveda is now a feeling tile and Honeymooners a group, so those sets score differently
@@ -71,13 +81,16 @@ describe("Kotiya planner matches the mockup", () => {
       const t = chooseTrip(a, trips, M, things), nd = nightsDelta(a, t), p = planPrice(a, t, settings, experiences), also = alsoTrips(a, trips, M, things).map((x) => x.slug);
       const grp = ({ couple: "couples", honeymoon: "couples", family: "families" } as Record<string, string>)[a.who ?? ""] ?? a.who ?? "";
       if ([g.trip, ...(g.also ?? []), t.slug, ...also].some((s) => REBUILT.includes(s) || REGROUPED[s]?.includes(grp))) { rebuilt++; continue; }
-      const mt = M.trips.find((x: MatchTrip) => x.slug === t.slug)!, pace = paceOf(mt.days, mt.nights, t.nights + nd, { keepBeach: keepBeach(a) });
+      const mt = M.trips.find((x: MatchTrip) => x.slug === t.slug)!, pace = paceOf(mt.days, mt.nights, t.nights + nd, { stays: t.stays, ask: kotiyaAsk(a, t), east: t.east });
       const free = freeNow(a);
-      // Changed on purpose (Dulan, 2026-12-11): a guest who did not pick Beaches or Surf gets extra nights at the trip's stops first
-      // (so a longer stay can stop counting as "mostly one-night stops"), and over 6 beach nights a second beach. Counted in SPREAD_SETS.
-      const n = nights(a) ?? 0, longer = [g.trip, ...(g.also ?? []), t.slug, ...also].some((x) => n > trips[x].nights || (keepBeach(a) && n < trips[x].nights));
-      const same = t.slug === g.trip && nd === g.nd && p.total === g.total - free && (free > 0 || p.perPerson === g.per) && JSON.stringify(also) === JSON.stringify(g.also ?? []) && (!g.pace || JSON.stringify(pace) === JSON.stringify(g.pace));
-      if (!same && longer) { spread++; continue; }
+      // Changed on purpose (Dulan, 2026-12-11, nights by liking): Kotiya adds nights where the guest likes it and cuts where they like it
+      // least, only where everything still fits; over 6 beach nights a second beach. So a stretched or shortened trip can change its pace
+      // count, its nights (a cut that would not fit is not made) or, through the pace check and canCut, the trip. Counted in LIKING_SETS.
+      const n = nights(a) ?? 0, resized = [g.trip, ...(g.also ?? []), t.slug, ...also].some((x) => n !== trips[x].nights);
+      const sameTrip = t.slug === g.trip && JSON.stringify(also) === JSON.stringify(g.also ?? []);
+      const same = sameTrip && nd === g.nd && p.total === g.total - free && (free > 0 || p.perPerson === g.per) && (!g.pace || JSON.stringify(pace) === JSON.stringify(g.pace));
+      const sameNights = nd === g.nd && p.total === g.total - free && (free > 0 || p.perPerson === g.per);
+      if (!same && resized) { if (!sameTrip) likeTrip++; else if (sameNights) likePace++; else likeNights++; continue; }
       if (g.pace && JSON.stringify(pace) !== JSON.stringify(g.pace)) bad.push(JSON.stringify({ k: g.k, trip: t.slug, want: g.pace, got: pace }));
       if (t.slug !== g.trip || nd !== g.nd || p.total !== g.total - free || (!free && p.perPerson !== g.per) || JSON.stringify(also) !== JSON.stringify(g.also ?? [])) bad.push(JSON.stringify({ k: g.k, want: [g.trip, g.nd, g.total, g.per, g.also], got: [t.slug, nd, p.total, p.perPerson, also] }));
     }
@@ -86,7 +99,7 @@ describe("Kotiya planner matches the mockup", () => {
     expect(changed).toBe(CHANGED);
     expect(newAsk).toBe(NEW_ASK);
     expect(rebuilt).toBe(REBUILT_SETS);
-    expect(spread).toBe(SPREAD_SETS);
+    expect([likePace + likeNights + likeTrip, likePace, likeNights, likeTrip]).toEqual(LIKING_SETS);
   });
   it("offers Ayurveda trips only with Ayurveda ticked, and honeymoon trips only for a honeymoon (Dulan, 2026-12-10)", () => {
     for (const g of G) {
@@ -137,10 +150,15 @@ describe("Kotiya planner matches the mockup", () => {
       .map((x) => ({ ...x, included: [], addOns: [] }));
     expect(paceOf(d, 5, 5)).toEqual({ stops: 3, ones: 1, nights: 5 });
     expect(paceOf(d, 5, 4)).toEqual({ stops: 3, ones: 2, nights: 4 }); // a beach night goes first
-    expect(paceOf(d, 5, 8)).toEqual({ stops: 3, ones: 0, nights: 8 }); // extra nights at the stops first: Kandy 1 → 3, Ella 2 → 3 (Dulan, 2026-12-11)
-    expect(paceOf(d, 5, 8, { keepBeach: true })).toEqual({ stops: 3, ones: 1, nights: 8 }); // Beaches or Surf picked: all at the beach
-    expect(paceOf(d, 5, 4, { keepBeach: true })).toEqual({ stops: 3, ones: 2, nights: 4 }); // shorter: Ella loses a night, the beach keeps 2
-    expect(paceOf(d, 5, 13, { keepBeach: true })).toEqual({ stops: 4, ones: 1, nights: 13 }); // 2 + 8 = 10: Mirissa 6, then Galle 4
+    expect(paceOf(d, 5, 8)).toEqual({ stops: 3, ones: 1, nights: 8 }); // without stays (home): extra nights by the sea
+    expect(paceOf(d, 5, 13)).toEqual({ stops: 4, ones: 1, nights: 13 }); // 2 + 8 = 10: Mirissa 6, then Galle 4
+    // With the stays and the guest's tiles (Kotiya, nights by liking; Dulan 2026-12-11)
+    const tea = { id: "t", feelings: ["calm"], popularity: 0, total: 120, drive: 0, slot: null, slotFixed: false };
+    const st = [{ day: 0, place: "kandy", nights: 1, road: 0, treatment: false, things: [{ ...tea, included: false }] }, { day: 1, place: "ella", nights: 2, road: 0, treatment: false, things: [{ ...tea, id: "w", feelings: ["wild"], included: true }] },
+      { day: 2, place: "mirissa", nights: 2, road: 0, treatment: false, things: [] }];
+    expect(paceOf(d, 5, 6, { stays: st, ask: { feel: ["tea"], ticks: [] } })).toEqual({ stops: 3, ones: 0, nights: 6 }); // the tea stop gets the night
+    expect(paceOf(d, 5, 6, { stays: st, ask: { feel: ["wild"], ticks: [] } })).toEqual({ stops: 3, ones: 1, nights: 6 }); // the wild stop
+    expect(paceOf(d, 5, 4, { stays: st, ask: { feel: ["beach"], ticks: [] } })).toEqual({ stops: 3, ones: 2, nights: 4 }); // a beach guest keeps the beach: Ella loses one
   });
 });
 
@@ -190,7 +208,7 @@ describe("changing one answer", () => {
   });
 });
 
-const ENGINE_SETS = 7128, ENGINE_OTHER = 241; // 93 after the slower routes, 88 after the who-for check, 241 with extra nights at stops (all 2026-12-11)
+const ENGINE_SETS = 7128, ENGINE_OTHER = 249; // 93 after the slower routes, 88 after the who-for check, 241 with extra nights at stops, 249 with nights by liking (all 2026-12-11)
 // One engine (Dulan, 2026-12-10): home "Plan your kind of trip" and the planner give the same trip for the same answers.
 describe("one engine with home", () => {
   const F: Feel[] = ["wild", "beach", "hist", "tea", "adv", "loc", "ayur"];

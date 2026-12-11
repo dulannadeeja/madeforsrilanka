@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { useTranslations } from "next-intl";
 import { MONTH_IDS, useMonths } from "@/i18n/months";
 import { experiencePrice, get, PEAK_NOTE_MONTHS } from "@/lib/pricing";
-import { alsoTrips, chooseTrip, chipAdds, hasSpecial, specialMet, specials, CLASSIC_LOOP, SPECIALS, SPECIAL_TRIPS, NEEDS, needsOf, type Special, type Need, noClimb, keepBeach, paceOf, swapsFor, tooFast, childAges, TRIP_FEELS, MAX_FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, nightsSplit, people, planPrice, planQuery, stepNumber, steps, thingsFor,
+import { alsoTrips, chooseTrip, chipAdds, hasSpecial, specialMet, specials, CLASSIC_LOOP, SPECIALS, SPECIAL_TRIPS, NEEDS, needsOf, type Special, type Need, noClimb, kotiyaAsk, kotiyaNights, canCut, paceOf, swapsFor, tooFast, childAges, TRIP_FEELS, MAX_FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
   toFeel, GROUP, AGES, PACES, cleanAnswers, todayOf, applyPick, undoAfter, pickTripAnswers, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
 import { readAnswers, useKotiya } from "@/lib/useKotiya";
 import type { PlannerData } from "@/lib/data/planner";
@@ -133,7 +133,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   // "Ask us on WhatsApp" and "Message us" open the "Talk to us" sheet (Dulan, 2026-12-10).
   const talkLink = (x: React.ReactNode) => <button type="button" onClick={() => setTalk(true)} className="inline-flex min-h-[44px] items-center text-ink underline underline-offset-2">{x}</button>;
   const reset = () => { moved.current = true; save({}); clear(); setEditing(null); setUndo(null); };
-  const t = chooseTrip(a, data.trips, data.match, data.things), also = alsoTrips(a, data.trips, data.match, data.things), T = data.trips[t.slug], nd = nightsDelta(a, t), split = nightsSplit(a, t), n0 = nights(a);
+  const t = chooseTrip(a, data.trips, data.match, data.things), also = alsoTrips(a, data.trips, data.match, data.things), T = data.trips[t.slug], nd = nightsDelta(a, t), split = kotiyaNights(a, t, data.things), n0 = nights(a);
   /** Where the extra nights go (Dulan, 2026-12-11): at stops on the way, by the sea, or both. */
   const howMore = ({ nd: sea, xn }: { nd: number; xn: Record<string, number> }) => {
     const st = Object.values(xn).reduce((x, k) => x + k, 0), on = st ? tp("extraStops", { n: st }) : "";
@@ -281,11 +281,11 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
     {nx && <div className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 rounded-t-[22px] bg-[#14140F] px-4 pb-[calc(14px+env(safe-area-inset-bottom,0px))] pt-3.5 text-white lg:hidden">{priceLine}</div>}
   </>);
 
-  const nn = t.nights + nd, mt = data.match.trips.find((x) => x.slug === T.slug), pace = mt ? paceOf(mt.days, mt.nights, nn, { keepBeach: keepBeach(a), east: mt.seasonType === "S" }) : null, hard = (a.who === "slow" || a.mob === 1) && !noClimb(a) ? t.hard : [];
+  const nn = t.nights + nd, mt = data.match.trips.find((x) => x.slug === T.slug), pace = mt ? paceOf(mt.days, mt.nights, nn, { stays: T.stays, ask: kotiyaAsk(a, T), east: mt.seasonType === "S" }) : null, hard = (a.who === "slow" || a.mob === 1) && !noClimb(a) ? t.hard : [];
   const offIds = [...new Set([...t.included, ...(a.do ?? [])])].filter((id) => data.things[id] && isOff(data.things[id], a.mon));
   const swaps = swapsFor(offIds, data.things, a.mon).filter((x) => !t.included.includes(x.id) && !(a.do ?? []).includes(x.id));
   const sug = things.good.filter((id) => !(a.do ?? []).includes(id)).slice(0, 2);
-  const query = planQuery({ ...a, level: a.level ?? "Boutique" }, t);
+  const query = planQuery({ ...a, level: a.level ?? "Boutique" }, t, data.things);
   const result = !nx && priced && (
     <div className="grid gap-3">
       <div className="overflow-hidden rounded-[24px] bg-card">
@@ -294,7 +294,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
           <p className="text-[26px] font-medium tracking-tight">{tp("tripNights", { trip: T.name, n: nn })}</p>
           {n0 && t.nights !== n0 && <p className="text-mute">{nn === n0 ? tp("setTo", { n: n0, how: nd > 0 ? howMore(split) : tp("fewerRest", { n: -nd }) }) : tp("closest", { n: nn })}</p>}
           {n0 && t.treatment && nd < 0 && nn !== n0 && (() => { // why a cure trip can't be shorter, and a shorter cure trip (Dulan, 2026-12-06)
-            const o = Object.values(data.trips).find((x) => x.treatment && x.slug !== t.slug && x.nights - x.maxShort <= n0 && n0 <= x.nights + 14);
+            const o = Object.values(data.trips).find((x) => x.treatment && x.slug !== t.slug && x.nights - canCut(a, x) <= n0 && n0 <= x.nights + 14);
             return <p className="text-mute">{tp("cureMin", { n: nn, cure: t.treatment.label })}{o && <> {tp.rich("cureOther", { n: n0, cure: o.treatment!.label, trip: () => <button type="button" onClick={() => pickTrip(o.slug)} className="min-h-[44px] text-ink underline underline-offset-2">{o.name}</button> })}</>}</p>; })()}
           <p>{T.stops}</p>
           {also.length > 0 && <p className="text-mute">{tp("alsoGood")}{" "}{also.map((x, i) => <span key={x.slug}>{i > 0 && ", "}<button type="button" onClick={() => pickTrip(x.slug)} className="min-h-[44px] text-ink underline underline-offset-[3px]">{tp("tripNights", { trip: x.name, n: x.nights })}</button></span>)}</p>}

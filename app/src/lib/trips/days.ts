@@ -80,18 +80,6 @@ export function beachPlan(own: Record<string, number>, extra: number, east = fal
   return parts.filter((x) => x[1] > 0);
 }
 
-/**
- * Extra nights spread on the trip (Dulan, 2026-12-11): for a guest who did not pick Beaches or Surf, Kotiya adds the extra nights at the
- * trip's own stops (not the airport, not a beach), the shortest stays first, one night each per round, at most 3 per stop. `left` go to the beach.
- */
-export function spreadNights(stays: [string, number][], extra: number) {
-  const s = stays.filter(([p]) => p !== "airport" && !BEACH.includes(p)).map(([p, n], i) => ({ p, n, i })).sort((a, b) => a.n - b.n || a.i - b.i);
-  const xn: Record<string, number> = {};
-  let left = extra;
-  for (let r = 0; r < MAX_ADDED_NIGHTS && left > 0; r++) for (const { p } of s) if (left > 0) { xn[p] = (xn[p] ?? 0) + 1; left--; }
-  return { xn, left };
-}
-
 /** Nights at each stop, in trip order. Beach nights go to the south (or the east coast), 6 at most in one place; "flying on" moves the last night to the airport. */
 export function stayNights(days: Day[], o: { beachNights?: number; east?: boolean; flyOn?: boolean } = {}) {
   const m: Record<string, number> = {}, add = (p: string, n: number) => { if (p && n > 0) m[p] = (m[p] ?? 0) + n; };
@@ -114,7 +102,7 @@ export function maxShorter(days: Day[]) {
 
 /**
  * Take k nights off: beach stops first, then the longest stays. Key sights stay. Returns the new days and what changed.
- * keepBeach (Beaches or Surf picked in Kotiya, Dulan 2026-12-11): beach nights go last.
+ * keepBeach (kb=1 in an old Kotiya link, PR #103; Kotiya now cuts by liking, Dulan 2026-12-11): beach nights go last.
  */
 export function shorten(days: Day[], k: number, { keepBeach = false } = {}) {
   const d = days.map((x) => ({ ...x })), dep = d.length > 0 && isDeparture(d[d.length - 1]), st = dep ? d.length - 1 : d.length;

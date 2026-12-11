@@ -5,7 +5,7 @@
  */
 import { FEEL_TAGS, type Feel } from "@/lib/planner";
 import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, thingLoad, type LoadData } from "./day-load";
-import { BEACH, MAX_ADDED_NIGHTS, dayLength, dayPlaces, isDeparture, isTreatment, leg, type Day } from "./days";
+import { BEACH, MAX_ADDED_NIGHTS, MAX_BEACH_STAY, beachPlan, dayLength, dayPlaces, isDeparture, isTreatment, leg, type Day } from "./days";
 
 /** A thing at a stay: `total`/`drive` are minutes from `thingLoad`; `included` false = an add-on. */
 export type StayThing = { id: string; feelings: string[]; popularity: number; total: number; drive: number; slot: string | null; slotFixed: boolean; included: boolean };
@@ -43,11 +43,14 @@ export function thingValue(x: StayThing, ask: LikeAsk) {
   return v + POPULAR * x.popularity / 100;
 }
 
+/** A thing's value without the popularity bonus: does the guest like it at all? */
+const liked = (x: StayThing, ask: LikeAsk) => thingValue(x, ask) - POPULAR * x.popularity / 100;
+
 /** The things that count: included and not removed, or ticked. */
 const counted = (s: Stay, ask: LikeAsk) => s.things.filter((x) => ask.ticks.includes(x.id) || (x.included && !ask.drop?.includes(x.id)));
 
-/** A stay's liking: the sum over its counted things. */
-export const stayLiking = (s: Stay, ask: LikeAsk) => counted(s, ask).reduce((t, x) => t + thingValue(x, ask), 0);
+/** A stay's liking: the sum over its counted things that the guest likes (a thing's popularity adds only when they like it, so popularity alone never decides; Dulan, 2026-12-11). */
+export const stayLiking = (s: Stay, ask: LikeAsk) => counted(s, ask).reduce((t, x) => t + (liked(x, ask) > 0 ? thingValue(x, ask) : 0), 0);
 
 /** Does Kotiya know what this guest likes? (any tile or any tick) */
 export const knowsLikes = (ask: LikeAsk) => ask.feel.length > 0 || ask.ticks.length > 0;
@@ -83,9 +86,6 @@ export function beachTailLike(ask: LikeAsk) {
   return Math.max(i >= 0 ? WEIGHT[i] ?? 0 : 0, ask.sp?.includes("surf") ? 1 : 0);
 }
 
-/** A thing's value without the popularity bonus: does the guest like it at all? */
-const liked = (x: StayThing, ask: LikeAsk) => thingValue(x, ask) - POPULAR * x.popularity / 100;
-
 export type Longer = { xn: Record<string, number>; nd: number; sug: Record<string, string[]> };
 
 /**
@@ -96,16 +96,23 @@ export type Longer = { xn: Record<string, number>; nd: number; sug: Record<strin
 export function planLonger(stays: Stay[], extra: number, ask: LikeAsk, o: { east?: boolean; beachLike?: number } = {}): Longer {
   const xn: Record<string, number> = {}, sug: Record<string, string[]> = {};
   if (!knowsLikes(ask)) return { xn, nd: extra, sug };
-  const tail = beachTailLike(ask) + (o.beachLike ?? 0);
-  const best = (s: Stay) => s.things.filter((x) => !x.included && !ask.ticks.includes(x.id) && !(sug[s.place] ?? []).includes(x.id)).reduce<StayThing | null>((b, x) => (!b || thingValue(x, ask) > thingValue(b, ask) ? x : b), null);
-  const canGet = (s: Stay) => s.place !== "airport" && !s.treatment && (xn[s.place] ?? 0) < MAX_ADDED_NIGHTS;
+  // The beach tail (spec 1): the Beaches tile (or Surf), plus the popularity of the liked add-ons the trip offers at the beach
+  // its first night goes to (beachPlan: a beach already at 6 nights is skipped, and a new beach's add-ons are not known).
+  const sea = beachTailLike(ask), own: Record<string, number> = {};
+  for (const s of stays) own[s.place] = (own[s.place] ?? 0) + s.nights;
+  const first = beachPlan(own, 1, o.east)[0][0];
+  const tail = sea > 0 ? sea + (o.beachLike ?? Math.max(0, ...stays.filter((s) => s.place === first).flatMap((s) => s.things.filter((x) => !x.included && liked(x, ask) > 0).map((x) => POPULAR * x.popularity / 100)))) : 0;
+  // Only an add-on the guest likes is suggested (Dulan, 2026-12-11); popularity only orders them.
+  const best = (s: Stay) => s.things.filter((x) => !x.included && !ask.ticks.includes(x.id) && !(sug[s.place] ?? []).includes(x.id) && liked(x, ask) > 0).reduce<StayThing | null>((b, x) => (!b || thingValue(x, ask) > thingValue(b, ask) ? x : b), null);
+  // At most 6 nights in one beach hotel (beachPlan, Dulan 2026-12-11): a beach stop that is full gets no more.
+  const canGet = (s: Stay) => s.place !== "airport" && !s.treatment && (xn[s.place] ?? 0) < MAX_ADDED_NIGHTS && !(BEACH.includes(s.place) && own[s.place] + (xn[s.place] ?? 0) >= MAX_BEACH_STAY);
   let nd = 0;
   for (let n = 0; n < extra; n++) {
     let pick: Stay | null = null, gain = 0;
     for (const s of stays) {
       if (!canGet(s)) continue;
       const add = best(s);
-      if (!(counted(s, ask).some((x) => liked(x, ask) > 0) || (add && liked(add, ask) > 0))) continue;
+      if (!add && !counted(s, ask).some((x) => liked(x, ask) > 0)) continue;
       const g = stayLiking(s, ask) + (add ? thingValue(add, ask) : 0);
       if (g > gain) { pick = s; gain = g; }
     }
@@ -120,7 +127,8 @@ export function planLonger(stays: Stay[], extra: number, ask: LikeAsk, o: { east
 export type Shorter = { cut: Record<number, number>; done: number };
 
 /**
- * Which nights to take off (Kotiya; Dulan, 2026-12-11): the least-liked stay with 2+ nights first (ties as `shorten`:
+ * Which nights to take off (Kotiya; Dulan, 2026-12-11): the least-liked stay with 2+ nights first (a beach stay also counts the
+ * Beaches tile or Surf: the sea is what that guest likes there, so beach nights are kept as PR #103 did; ties as `shorten`:
  * beach, then the longest stay, then trip order), only if its things still fit in one night fewer. Never a treatment stay.
  * `cut` is keyed by the stay's route day; `done` < k when the trip cannot be that short.
  */
@@ -129,7 +137,7 @@ export function planShorter(stays: Stay[], k: number, ask: LikeAsk): Shorter {
   const left = (s: Stay) => s.nights - (cut[s.day] ?? 0);
   let done = 0;
   for (let n = 0; n < k; n++) {
-    const order = stays.map((s, i) => ({ s, i, v: stayLiking(s, ask) })).filter(({ s }) => !s.treatment && left(s) >= 2)
+    const order = stays.map((s, i) => ({ s, i, v: stayLiking(s, ask) + (BEACH.includes(s.place) ? beachTailLike(ask) : 0) })).filter(({ s }) => !s.treatment && left(s) >= 2)
       .sort((a, b) => a.v - b.v || +BEACH.includes(b.s.place) - +BEACH.includes(a.s.place) || left(b.s) - left(a.s) || a.i - b.i);
     const hit = order.find(({ s }) => fitsWith(s, left(s) - 1, ask));
     if (!hit) break;
