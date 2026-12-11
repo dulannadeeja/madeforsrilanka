@@ -249,6 +249,18 @@ describe("8b. an over-deep nd, with and without Kotiya's cut (fix round 2, 2026-
       }
     }
   });
+  it("the link's nd is clamped when read, so the trip page's nights stepper and its hint start from the nights really taken off (final review 6)", () => {
+    for (const td of Object.values(TD)) {
+      const i = td.routes[0].days.findIndex((d) => /–/.test(d.dayLabel) && !isDeparture(d) && !/treatment|Ayurveda/i.test(d.title)), m = maxShorter(td.routes[0].days);
+      for (const j of ["nd=-14", `nd=-${m + 1}`, ...(i >= 0 ? [`cut=${i}:1&nd=-${m}`, `cut=${i}:1&nd=-14`] : [])]) {
+        const p = planFromQuery(td, "adults=2&" + j), d = derive(td, p);
+        const asked = -Number(/nd=(-\d+)/.exec(j)![1]); // a link reads nd from -14 to 14 only
+        expect(Math.abs(p.nd), `${td.slug} ${j}`).toBe(asked > 14 ? 0 : Math.min(asked, d.maxShort)); // as asked, but never deeper than the route allows after the cut
+        expect(d.nights, `${td.slug} ${j}: the hint's number is the nights really taken off`).toBe(td.nights + p.nd - d.cutDone);
+      }
+    }
+    for (const td of Object.values(TD)) { const m = Math.min(14, maxShorter(td.routes[0].days)); if (m) expect(planFromQuery(td, `nd=-${m}`).nd, td.slug).toBe(-m); } // an nd the trip allows is kept
+  });
 });
 
 describe("8c. a tick keeps the trip and says why it is longer (Dulan, 2026-12-11)", () => {

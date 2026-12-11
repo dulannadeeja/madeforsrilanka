@@ -68,6 +68,8 @@ export function planFromQuery(t: TripDetail, search: string): Plan {
   }
   for (const pair of (q.get("xn") ?? "").split(",")) { const [place, n] = pair.split(":"), k = Number(n); if (place && t.places[place] && Number.isInteger(k) && k >= 1 && k <= MAX_ADDED_NIGHTS) (p.xn ??= {})[place] = k; }
   for (const pair of (q.get("hs") ?? "").split(",")) { const [place, lv] = pair.split(":"); if (place && (LEVELS as string[]).includes(lv)) p.hs[place] = lv as HotelLevel; }
+  // A hand-made nd can't ask for more nights off than the route (after Kotiya's cut) allows, so the nights stepper and its hint start from the truth.
+  if (p.nd < 0) { const days = (t.routes.find((r) => r.variant === p.variant) ?? t.routes[0])?.days ?? []; p.nd = Math.max(p.nd, -maxShorter(cutNights(days, p.cut ?? {}).days)); }
   return p;
 }
 

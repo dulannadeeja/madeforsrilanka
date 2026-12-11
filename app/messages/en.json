@@ -1452,6 +1452,8 @@
     "fewerAt": "{n, plural, one {# fewer night} other {# fewer nights}} in {places}",
     "andMore": "and {n} more",
     "extraDay": "Your extra day in {place}: {thing}",
+    "extraAdd": "Add",
+    "extraAdded": "Added",
     "extraSea": "{n, plural, one {# extra night} other {# extra nights}} by the sea",
     "extraBoth": "{stops} and {sea}",
     "fewerRest": "{n, plural, one {# fewer rest night} other {# fewer rest nights}}",

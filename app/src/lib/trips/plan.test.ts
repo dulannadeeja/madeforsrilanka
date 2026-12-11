@@ -4,7 +4,9 @@ import type { TripDetail } from "@/lib/data/trip";
 import type { Day } from "./days";
 
 // Only the fields planFromQuery reads.
-const t = { slug: "the-classic", routes: [{ variant: "main", days: [{ included: ["sigiriya"] }] }, { variant: "s", days: [{ included: ["sigiriya", "galle"] }] }],
+// A 3-night stay, so the link's nd -1 is within what the route can lose (planFromQuery clamps a deeper nd).
+const dy = (included: string[]) => [{ dayLabel: "Day 1–3", placeText: "Airport to Kandy", title: "Kandy", effort: "Easy", included, addOns: [] }, { dayLabel: "Day 4", placeText: "Kandy to the airport", title: "Home", effort: "Easy", included: [], addOns: [] }];
+const t = { slug: "the-classic", routes: [{ variant: "main", days: dy(["sigiriya"]) }, { variant: "s", days: dy(["sigiriya", "galle"]) }],
   treatment: null, prices: { whales: {}, cook: {} }, tickets: { sigiriya: {}, galle: {}, yala: {} } } as unknown as TripDetail;
 
 describe("a plan survives its link (Book, Kotiya, Send me this plan)", () => {

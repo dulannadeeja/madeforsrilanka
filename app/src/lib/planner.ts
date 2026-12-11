@@ -21,6 +21,9 @@ export type Answers = {
   pace?: Pace[];
   /** "Anything special?" (Dulan, 2026-12-06): tick any, or skip. */
   sp?: (Special | Need)[];
+  /** Kotiya's extra-day suggestions the guest added with "Add" (also in `do`; Dulan, 2026-12-11). Kotiya plans the nights without
+   * them, so taking a suggestion never moves a night: the same line shows it added, and a second tap takes it out again. */
+  took?: string[];
 };
 export type Pace = "fewer" | "noclimb" | "easy";
 export type Special = "surf" | "birds" | "train" | "snorkel" | "ramayana" | "diving" | "north" | "been";
@@ -123,8 +126,19 @@ export function cleanAnswers(a: Answers, today: { extras: ReadonlySet<string>; t
   if (n.do !== undefined && (!Array.isArray(n.do) || n.do.some((id) => !today.extras.has(id)))) drop("do");
   if (n.level !== undefined && !LEVELS.includes(n.level)) drop("level");
   if (n.tpick !== undefined && !today.trips.has(n.tpick)) drop("tpick");
-  return n;
+  if (n.took !== undefined && !Array.isArray(n.took)) drop("took");
+  return tookInDo(n);
 }
+/** `took` only keeps things still in `do` (none left: no `took`). */
+export function tookInDo(a: Answers): Answers {
+  if (a.took === undefined) return a;
+  const { took, ...n } = a, k = took.filter((id) => !!a.do?.includes(id));
+  return k.length ? { ...n, took: k } : n;
+}
+/** A tap on an extra (in or out of `do`); `took` = the tap was on Kotiya's extra-day suggestion, so it does not re-plan the nights. */
+export const toggleDo = (a: Answers, id: string, took = false): Answers => (a.do ?? []).includes(id)
+  ? tookInDo({ ...a, do: (a.do ?? []).filter((x) => x !== id) })
+  : { ...a, do: [...(a.do ?? []), id], ...(took ? { took: [...(a.took ?? []), id] } : {}) };
 /** The things to do and trips the planner offers today, for cleanAnswers. */
 export const todayOf = (trips: Record<string, PlannerTrip>) =>
   ({ extras: new Set(Object.values(trips).flatMap((t) => t.adds)), trips: new Set(Object.keys(trips)) });
@@ -172,7 +186,8 @@ export const noClimb = (a: Answers) => a.mob === 1 || calmOf(a).noClimb;
  * What the guest likes, for Kotiya's nights (liking.ts; Dulan, 2026-12-11): the tiles, Surf, and the ticked things.
  * Ranking trips uses the tiles only (withTicks false, Builder's call 2), so ticking a thing never flips the trip.
  */
-export const likeAsk = (a: Answers, withTicks = true): LikeAsk => ({ feel: a.feel ?? [], sp: a.sp ?? [], ticks: withTicks ? a.do ?? [] : [] });
+/** Kotiya's extra-day suggestions the guest added (`took`) are not ticks here, so adding one keeps the plan that suggested it. */
+export const likeAsk = (a: Answers, withTicks = true): LikeAsk => ({ feel: a.feel ?? [], sp: a.sp ?? [], ticks: withTicks ? (a.do ?? []).filter((id) => !a.took?.includes(id)) : [] });
 /** The ask for one trip: only ticks the trip offers (a stale or hidden tick counts for nothing), and "no hard climbs" takes the Hard days' things out. */
 export const kotiyaAsk = (a: Answers, t: PlannerTrip, withTicks = true): LikeAsk => {
   const k = likeAsk(a, withTicks);
@@ -354,10 +369,10 @@ export function applyPick(a: Answers, p: Partial<Answers>, trips: Record<string,
   const n: Answers = { ...a, tpick: undefined, ...p };
   if ("who" in p && p.who !== a.who) (["kids", "ages", "size", "ssize"] as const).forEach((x) => delete n[x]);
   if ("len" in p && p.len !== "help") delete n.hol;
-  if (!n.do?.length || "do" in p) return n;
+  if (!n.do?.length || "do" in p) return tookInDo(n);
   const ids = new Set(thingsFor(n, chooseTrip(n, trips, m, things), things).list.map((x) => x.id));
   if (!n.do.every((id) => ids.has(id))) delete n.do;
-  return n;
+  return tookInDo(n);
 }
 
 /**
@@ -370,5 +385,5 @@ export const undoAfter = (editing: boolean, undo: Answers | null, before: Answer
 /** A tapped "Also good" trip keeps the extras it also offers, plus its "Anything special?" ones (Dulan, 2026-12-10). */
 export function pickTripAnswers(a: Answers, slug: string, trips: Record<string, PlannerTrip>, things: Record<string, PlannerThing>): Answers {
   const n = { ...a, tpick: slug }, t = trips[slug], ids = new Set(thingsFor(n, t, things).list.map((x) => x.id));
-  return { ...n, do: [...new Set([...(a.do ?? []).filter((id) => ids.has(id)), ...chipAdds(n, t, things)])] };
+  return tookInDo({ ...n, do: [...new Set([...(a.do ?? []).filter((id) => ids.has(id)), ...chipAdds(n, t, things)])] });
 }
