@@ -7,6 +7,7 @@
  */
 import { AYUR_TRIPS, FEEL_TAGS, HONEYMOON_TRIPS, type Feel } from "@/lib/planner";
 import { BEACH, beachDays, beachPlan, dayLength, isDeparture, PLACE_WORDS, spreadNights } from "@/lib/trips/days";
+import type { Stay } from "@/lib/trips/liking";
 
 /** The "When?" chips (Dulan, 2026-12-05). The planner opens on the first month. The words are PlanKind.when.<key> in messages. */
 export const SEASONS = { "dec-mar": [11, 0, 1, 2], "apr-may": [3, 4], "jun-sep": [5, 6, 7, 8], "oct-nov": [9, 10] } as const;
@@ -19,7 +20,9 @@ export type MatchTrip = { slug: string; nights: number; whoFor: string[]; isPick
   /** The trip has Ayurveda treatments: shown only when Ayurveda is ticked (tripAllowed). */
   treatment?: boolean;
   /** The trip's season type: great and OK months, and the note for an OK month. null = good all year. */
-  season: { great: number[]; ok: number[]; okNote: string | null } | null; days: MatchDay[] };
+  season: { great: number[]; ok: number[]; okNote: string | null } | null; days: MatchDay[];
+  /** Stays of the first route, filled for the planner only (Kotiya, nights by liking; Dulan 2026-12-11). */
+  stays?: Stay[] };
 /** months: the months it runs (0–11); null or missing = all year. */
 export type MatchThing = { name: string; feelings: string[]; months?: readonly number[] | null };
 /** One "why it fits" line: a thing to do on that day, or nights at a beach stop. */

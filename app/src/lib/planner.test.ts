@@ -123,7 +123,7 @@ describe("Kotiya planner matches the mockup", () => {
     for (const mon of [0, 5, 9]) expect(M.trips.find((x: MatchTrip) => x.slug === chooseTrip({ who: "family", kids: "2,1", ages: "5-12", mob: 0, mon, len: 10, feel: ["beach"] }, trips, M).slug)?.whoFor ?? ["families"]).toContain("families");
   });
   it("suggests a nearby open thing when an included one is closed (Dulan, 2026-12-06)", () => {
-    const th = (id: string, months: number[] | null): PlannerThing => ({ id, name: id, kids: true, effort: "Easy", feelings: [], months, offNote: null, image: null, timeText: null });
+    const th = (id: string, months: number[] | null): PlannerThing => ({ id, name: id, kids: true, effort: "Easy", feelings: [], months, offNote: null, image: null, timeText: null, popularity: 0 });
     const all = { yala: th("yala", [0, 1]), udawalawe: th("udawalawe", null), minneriya: th("minneriya", [6]), kaudulla: th("kaudulla", [6]) };
     expect(swapsFor(["yala", "minneriya"], all, 9).map((x) => x.id)).toEqual(["udawalawe"]); // Kaudulla is closed too: no swap
     expect(swapsFor(["tooth"], all, 9)).toEqual([]);

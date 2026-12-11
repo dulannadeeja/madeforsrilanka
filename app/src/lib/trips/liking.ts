@@ -4,14 +4,34 @@
  * The first "what calls you" tile counts most (weights as WEIGHT in match.ts); a ticked thing counts most of all.
  */
 import { FEEL_TAGS, type Feel } from "@/lib/planner";
-import { DAY_LIMIT, DRIVE_LIMIT } from "./day-load";
-import { BEACH, MAX_ADDED_NIGHTS } from "./days";
+import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, thingLoad, type LoadData } from "./day-load";
+import { BEACH, MAX_ADDED_NIGHTS, dayLength, dayPlaces, isDeparture, isTreatment, leg, type Day } from "./days";
 
 /** A thing at a stay: `total`/`drive` are minutes from `thingLoad`; `included` false = an add-on. */
 export type StayThing = { id: string; feelings: string[]; popularity: number; total: number; drive: number; slot: string | null; slotFixed: boolean; included: boolean };
 /** A sleeping stop: `day` = the route day index where it starts; `road` = drive minutes on its first day. */
 export type Stay = { day: number; place: string; nights: number; road: number; treatment: boolean; things: StayThing[] };
 export type LikeAsk = { feel: Feel[]; sp?: string[]; ticks: string[]; drop?: string[] };
+
+/** What Kotiya knows of a thing besides its time: its feelings, popularity (0-100) and time slot. */
+export type StayThingInfo = { feelings: string[]; popularity: number; slot: string | null; slotFixed: boolean };
+
+/**
+ * One Stay per sleeping day of a route (not the drive to the airport), built on the server for Kotiya (Dulan, 2026-12-11):
+ * `day` = its index in `days`, `road` = the drive on its first day (none when it stays put or the day has the train),
+ * `things` = included then add-ons, each with its minutes from `thingLoad`.
+ */
+export function buildStays(days: Day[], things: Record<string, StayThingInfo | undefined>, ld: LoadData): Stay[] {
+  const P = dayPlaces(days), stays: Stay[] = [];
+  days.forEach((d, day) => {
+    if (isDeparture(d)) return;
+    const [from, place] = P[day], train = d.included.some((id) => REPLACES_DRIVE.has(id));
+    const mk = (id: string, included: boolean): StayThing => { const x = things[id], l = thingLoad(id, place, ld); return { id, feelings: x?.feelings ?? [], popularity: x?.popularity ?? 0, total: l.total, drive: l.drive, slot: x?.slot ?? null, slotFixed: x?.slotFixed ?? false, included }; };
+    stays.push({ day, place, nights: dayLength(d.dayLabel), road: from !== place && !train ? (leg(from, place, ld.legs, ld.coords)?.minutes ?? 0) : 0, treatment: isTreatment(d),
+      things: [...d.included.map((id) => mk(id, true)), ...d.addOns.map((id) => mk(id, false))] });
+  });
+  return stays;
+}
 
 const WEIGHT = [1, 0.6, 0.4], TICKED = 3, POPULAR = 0.5;
 

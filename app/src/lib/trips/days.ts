@@ -140,6 +140,25 @@ export function shorten(days: Day[], k: number, { keepBeach = false } = {}) {
   return { days: d, changes: changes.map(({ place, from, to }) => ({ place, from, to })), done: k - left };
 }
 
+/**
+ * Take nights off named days (Kotiya, nights by liking; Dulan, 2026-12-11): `cut[i]` nights off route day `i`, never below 1 night,
+ * never a treatment day or the airport drive. Days are relabelled as `shorten` does. `done` = nights taken off.
+ */
+export function cutNights(days: Day[], cut: Record<number, number>) {
+  const d = days.map((x) => ({ ...x })), dep = d.length > 0 && isDeparture(d[d.length - 1]), st = dep ? d.length - 1 : d.length;
+  const len = d.map((x) => dayLength(x.dayLabel)), changes: { place: string; from: number; to: number }[] = [];
+  let done = 0;
+  for (let i = 0; i < st; i++) {
+    const n = Math.min(cut[i] ?? 0, len[i] - 1);
+    if (n <= 0 || isTreatment(d[i])) continue;
+    changes.push({ place: d[i].placeText, from: len[i], to: len[i] - n });
+    len[i] -= n; done += n;
+  }
+  let day = 1;
+  d.forEach((x, i) => { const l = i < st ? len[i] : 1; x.dayLabel = l > 1 ? `Day ${day}–${day + l - 1}` : `Day ${day}`; day += l; });
+  return { days: d, changes, done };
+}
+
 /** Road leg between two stops: stored km and minutes, or a straight line × 1.35 at 45 km/h when we have none. */
 export function leg(a: string, b: string, legs: Record<string, Leg>, coords: Record<string, LatLng | null>): Leg | null {
   const L = legs[a + "|" + b] ?? legs[b + "|" + a];

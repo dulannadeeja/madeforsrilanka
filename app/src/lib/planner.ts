@@ -6,6 +6,7 @@ import { groupCalm, HONEYMOON_ONLY, paceOf, rankTrips, tooFast, tripAllowed, typ
 export { paceOf, tooFast };
 import { priceTrip, type HotelLevel, type PriceSettings, type ExperiencePrice, type TicketPrice, type VehicleCost } from "@/lib/pricing";
 import { spreadNights } from "@/lib/trips/days";
+import type { Stay } from "@/lib/trips/liking";
 
 /** "honeymoon": Honeymooners, a group of its own (Dulan, 2026-12-10; replaces the couple's honeymoon question). */
 export type Who = "friends" | "couple" | "honeymoon" | "family" | "slow" | "solo";
@@ -57,8 +58,8 @@ export const GROUP = {
 export type GroupStep = keyof typeof GROUP;
 export type Step = "who" | "kids" | "ages" | "size" | "ssize" | "mob" | "pace" | "mon" | "len" | "hol" | "feel" | "sp" | "do" | "level";
 export type PlannerTrip = { slug: string; name: string; nights: number; maxShort: number; stops: string;
-  /** Nights at each stop of the first route, in trip order: where extra nights go (spreadNights, Dulan 2026-12-11). */
-  stays?: [string, number][]; included: string[]; adds: string[]; hard: string[];
+  /** One stay per sleeping day of the first route, built on the server: where nights are added or cut by what the guest likes (Dulan 2026-12-11). */
+  stays?: Stay[]; included: string[]; adds: string[]; hard: string[];
   /** Tickets of the things included on Hard days (the Sigiriya climb): taken out for "no hard climbs" (Dulan, 2026-12-06). */
   hardInc: TicketPrice[];
   /** Tickets of the included activities (first route), at our cost: the tickets line (decisions.md 2026-12-11). */
@@ -69,7 +70,7 @@ export type PlannerTrip = { slug: string; name: string; nights: number; maxShort
   airport?: { arrive: number | null; depart: number | null };
   /** Only with the cost model on (decisions.md 2026-12-04): km and kept tickets of the trip, and the km each extra and the beach nights add. */
   cost?: { km: number; tickets: TicketPrice[]; beachKm: number; addKm: Record<string, number> } };
-export type PlannerThing = { id: string; name: string; place?: string | null; kids: boolean; effort: string | null; feelings: string[]; months: number[] | null; offNote: string | null; image: string | null; timeText: string | null };
+export type PlannerThing = { id: string; name: string; place?: string | null; kids: boolean; effort: string | null; feelings: string[]; months: number[] | null; offNote: string | null; image: string | null; timeText: string | null; popularity: number };
 
 /**
  * "Help me choose": the whole holiday with flights → nights in Sri Lanka (1–2 days kept for flights).
@@ -256,7 +257,7 @@ export function nightsDelta(a: Answers, t: PlannerTrip) {
 export function nightsSplit(a: Answers, t: PlannerTrip): { nd: number; xn: Record<string, number> } {
   const d = nightsDelta(a, t);
   if (d <= 0 || keepBeach(a) || !t.stays) return { nd: d, xn: {} };
-  const { xn, left } = spreadNights(t.stays, d);
+  const { xn, left } = spreadNights(t.stays.map((s) => [s.place, s.nights] as [string, number]), d);
   return { nd: left, xn };
 }
 

@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { beachTailLike, fitsWith, knowsLikes, planLonger, planShorter, stayLiking, thingValue, type LikeAsk, type Stay, type StayThing } from "./liking";
+import { getTripDetail, type TripDetail } from "@/lib/data/trip";
+import { dayLength, dayPlaces, isDeparture, isTreatment } from "./days";
+import type { LoadData } from "./day-load";
+import { beachTailLike, buildStays, fitsWith, knowsLikes, planLonger, planShorter, stayLiking, thingValue, type LikeAsk, type Stay, type StayThing } from "./liking";
 
 // Liking scores and the "still fits" check (Dulan, 2026-12-11).
 const T = (id: string, o: Partial<StayThing> = {}): StayThing => ({ id, feelings: [], popularity: 0, total: 120, drive: 0, slot: null, slotFixed: false, included: true, ...o });
@@ -148,5 +151,33 @@ describe("planShorter", () => {
   it("beach first on a tie", () => {
     const r = [S([T("a")], { day: 1, place: "kandy", nights: 3 }), S([T("b")], { day: 4, place: "mirissa", nights: 2 })];
     expect(planShorter(r, 1, ask()).cut).toEqual({ 4: 1 });
+  });
+});
+
+describe("buildStays on The Classic", () => {
+  it("one stay per sleeping day, nights add up, roads and things filled", async () => {
+    const t = (await getTripDetail("the-classic")) as TripDetail, days = t.routes[0].days, ld: LoadData = { legs: t.legs, coords: t.coords, things: t.experiences, points: t.costData?.acts };
+    const things = Object.fromEntries(Object.values(t.experiences).map((x) => [x.id, { feelings: [], popularity: 7, slot: x.slot, slotFixed: x.slotFixed }]));
+    const stays = buildStays(days, things, ld), P = dayPlaces(days), sleeping = days.filter((d) => !isDeparture(d));
+    expect(stays).toHaveLength(sleeping.length);
+    expect(stays.reduce((a, s) => a + s.nights, 0)).toBe(sleeping.reduce((a, d) => a + dayLength(d.dayLabel), 0));
+    stays.forEach((s, k) => {
+      expect(s.day).toBe(days.indexOf(sleeping[k]));
+      expect(s.place).toBe(P[s.day][1]);
+      expect(s.nights).toBe(dayLength(sleeping[k].dayLabel));
+      expect(s.treatment).toBe(isTreatment(sleeping[k]));
+      expect(s.things.map((x) => x.id)).toEqual([...sleeping[k].included, ...sleeping[k].addOns]);
+      expect(s.things.filter((x) => x.included)).toHaveLength(sleeping[k].included.length);
+    });
+    expect(stays.some((s) => s.road > 0)).toBe(true);
+    stays.forEach((s) => expect(s.road === 0).toBe(P[s.day][0] === P[s.day][1] || days[s.day].included.includes("train")));
+    expect(stays.some((s) => s.things.some((x) => x.total > 0))).toBe(true);
+  });
+  it("no road on a day that stays put", () => {
+    const day = (dayLabel: string, placeText: string) => ({ dayLabel, placeText, title: "x", effort: "Easy" as const, included: ["train"], addOns: ["a"] });
+    const ld: LoadData = { legs: { "kandy|ella": { km: 100, minutes: 200 } }, coords: {}, things: { train: { timeText: "3 h", driveStop: null, driveMinutes: null }, a: { timeText: "1 h", driveStop: null, driveMinutes: null } } };
+    const s = buildStays([day("Day 1", "Kandy to Ella"), day("Day 2", "Ella")], {}, ld);
+    expect(s.map((x) => x.road)).toEqual([0, 0]);
+    expect(s[0].things).toEqual([{ id: "train", feelings: [], popularity: 0, total: 180, drive: 0, slot: null, slotFixed: false, included: true }, { id: "a", feelings: [], popularity: 0, total: 60, drive: 0, slot: null, slotFixed: false, included: false }]);
   });
 });
