@@ -70,7 +70,7 @@ describe("add a night at a stop", () => {
     const one = derive(t, { ...p, xn: { ella: 1 } }), beach = derive(t, { ...p, nd: 1 });
     expect(one.nights).toBe(base.nights + 1);
     expect(one.price.total).toBe(beach.price.total);
-    expect(one.nightPrice("kandy")).toBe(beach.price.total - base.price.total);
+    expect(base.nightPrice("kandy")).toBe(beach.price.total - base.price.total); // the first added night (a second one can round USD 5 apart)
     expect(one.stay.ella).toBe((base.stay.ella ?? 0) + 1);
     const q = planToQuery({ ...p, xn: { ella: 1 } });
     expect(q.get("xn")).toBe("ella:1");

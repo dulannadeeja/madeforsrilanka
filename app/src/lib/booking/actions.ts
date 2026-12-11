@@ -21,12 +21,14 @@ export type FormState = { error?: string; field?: string; price?: { total: numbe
 export async function createBooking(_: FormState, f: FormData): Promise<FormState> {
   const say = await sayErrors();
   if (!bookingOpen()) return { error: say("bookingSoon") };
-  const code = clean(f.get("quote"), 40), Q = await bookQuote(clean(f.get("q"), 2000) + (code ? `&quote=${encodeURIComponent(code)}` : ""));
+  // The arrival date picked here prices the Christmas–New Year hotel nights (decisions.md 2026-12-11).
+  const q = new URLSearchParams(clean(f.get("q"), 2000)), date = clean(f.get("date"), 10);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(date)) q.set("from", date);
+  const code = clean(f.get("quote"), 40), Q = await bookQuote(q.toString() + (code ? `&quote=${encodeURIComponent(code)}` : ""));
   if (!Q) return { error: say("tripNotFound") };
   // The price changed since Book was opened (a saved price ended, or our prices changed): stop and show it; pressing Book again books at the new price.
   const seen = f.get("seen") == null ? null : Number(f.get("seen"));
   if (changedWhileBooking(seen, Q.total)) return { error: say("bookPriceChanged", { from: formatMoney(seen!), to: formatMoney(Q.total) }), price: { total: Q.total, dueNow: Q.dueNow } };
-  const date = clean(f.get("date"), 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < Q.minDate) return { error: Q.kind === "trip" ? say("arrival14") : say("fromTomorrow"), field: "date" };
   const g = readGuest(f, say);
   if ("error" in g) return g;

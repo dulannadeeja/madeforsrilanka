@@ -253,6 +253,13 @@
       "when": 1796969216215,
       "tag": "0035_sandcastles_wording",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796970037594,
+      "tag": "0036_ticket_and_peak_prices",
+      "breakpoints": true
     }
   ]
 }

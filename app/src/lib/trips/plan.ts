@@ -1,6 +1,6 @@
 /** A trip plan (the guest's choices) → days, stays and the price. Used by the trip page in the browser and by booking on the server. */
-import { costModelOn, withMargin, experiencePrice, ticketCost, get, hotelAdjustment, priceTrip, rooms as roomCount, heads as headCount, type HotelLevel, type TripPlan } from "@/lib/pricing";
-import { tripCost } from "./cost-info";
+import { costModelOn, withMargin, experiencePrice, ticketCost, get, hotelAdjustment, peakNights, priceTrip, rooms as roomCount, heads as headCount, type HotelLevel, type TripPlan } from "@/lib/pricing";
+import { tripCost, tripTickets } from "./cost-info";
 import { addNights, dayPlaces, isDeparture, maxShorter, MAX_ADDED_NIGHTS, shorten, stayNights, stopNumbers, type Day } from "@/lib/trips/days";
 import { dayLoad, longer, type DayLoad, type LoadData } from "@/lib/trips/day-load";
 import { orderDay, type Clash, type Placed } from "@/lib/trips/day-order";
@@ -90,17 +90,20 @@ function thingsByDay(days: Day[], o: { drop?: string[]; adds?: string[] }) {
   return days.map((d) => [...d.included.filter((id) => !o.drop?.includes(id)), ...d.addOns.filter((id) => o.adds?.includes(id) && !seen.has(id) && (seen.add(id), true))]);
 }
 
-export function toTripPlan(t: TripDetail, p: Plan, stay: Record<string, number>, days?: Day[], east = false): TripPlan {
+export function toTripPlan(t: TripDetail, p: Plan, stay: Record<string, number>, days?: Day[], east = false, peak = 0): TripPlan {
   const base: TripPlan = { adults: p.adults, childAges: p.kids, rooms: p.rooms ?? undefined, level: p.level };
   const r = roomCount(base);
   return { ...base, beachNights: Math.max(0, p.nd), shorterBy: Math.max(0, -p.nd), stopNights: addedNights(p), upgrade4x4: p.up, honeymoon: p.style === "Honeymoon",
     ayurvedaAddon: p.ayx, treatment: t.treatment, ownHotels: p.own, addOnIds: p.adds,
-    removed: p.drop.map((id) => t.tickets?.[id] ?? t.lockedTickets?.[id]).filter((k) => k !== undefined), hotelAdjustmentUsd: p.own ? 0 : hotelAdjustment(stay, p.hs, p.level, r, t.settings),
+    removed: p.drop.map((id) => t.tickets?.[id] ?? t.lockedTickets?.[id]).filter((k) => k !== undefined),
+    // Tickets: each included activity kept, at our cost (decisions.md 2026-12-11); Christmas–New Year nights, known only at Book (peak.ts)
+    tickets: tripTickets(days ?? [], { ...t.tickets, ...t.lockedTickets }, p.drop), ...(peak ? { peakNights: peak } : {}), hotelAdjustmentUsd: p.own ? 0 : hotelAdjustment(stay, p.hs, p.level, r, t.settings),
     // Cost model (decisions.md 2026-12-04): this plan's km and kept tickets
     ...(costModelOn(t.settings) && days ? { cost: tripCost(days, { data: t.costData, adds: p.adds, drop: p.drop, beachNights: Math.max(0, p.nd), east, stay, perStop: p.own ? {} : p.hs }) } : {}) };
 }
 
-export function derive(t: TripDetail, p: Plan) {
+/** `arrival` ("YYYY-MM-DD", Book only): its Christmas–New Year hotel nights are priced (decisions.md 2026-12-11). */
+export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   const route = t.routes.find((r) => r.variant === p.variant) ?? t.routes[0] ?? { variant: "main", label: null, placeIds: [], days: [] };
   const maxShort = maxShorter(route.days);
   const sh = p.nd < 0 ? shorten(route.days, -p.nd) : { days: route.days, changes: [], done: 0 };
@@ -120,7 +123,7 @@ export function derive(t: TripDetail, p: Plan) {
   const beach = Math.max(0, p.nd);
   const stay = stayNights(days, { beachNights: beach, east, flyOn: p.fly });
   const pp = hardIds.length ? { ...p, drop: [...p.drop, ...hardIds] } : p; // for the price only
-  const tp = toTripPlan(t, pp, stay, days, east);
+  const tp = toTripPlan(t, pp, stay, days, east, peakNights(arrival, t.nights + p.nd + addedNights(p)));
   const price = priceTrip(tp, t.nights, t.settings, t.prices);
   const h = headCount(tp), r = roomCount(tp);
   const nights = t.nights + p.nd + addedNights(p);

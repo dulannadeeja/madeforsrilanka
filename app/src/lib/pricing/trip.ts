@@ -3,7 +3,8 @@
  * - Children pay only their hotel share and tickets: under 2 free, 2–11 child tickets, 12+ adult tickets.
  * - Car + driver-guide is priced per group by size (up to 2, 3–6, 7+), pro rata per night.
  * - "I'll book my own hotels": no hotel line; the driver-guide's stay per night instead.
- * - Removed included activities: their ticket cost comes off the tickets line, never below 0.
+ * - Tickets: each included activity the guest keeps, at our ticket cost (decisions.md 2026-12-11; was a flat price per trip).
+ * - Christmas–New Year: hotel nights 20 Dec–5 Jan cost `hotel.peak_percent` more (decisions.md 2026-12-11; peak.ts).
  * - The total is rounded up to USD 5 inside the car line.
  */
 import { roundIntoLine } from "@/lib/money";
@@ -26,7 +27,9 @@ export type TripPlan = {
   treatment?: { label: string; perPersonUsd: number } | null;
   ownHotels?: boolean;
   addOnIds?: string[];
-  removed?: TicketPrice[]; // included activities the guest removed (Dulan, 2026-12-04): their cost comes off the tickets line
+  removed?: TicketPrice[]; // included activities the guest removed (Dulan, 2026-12-04): named on the tickets line
+  tickets?: TicketPrice[]; // ticket costs of the included activities the guest keeps (decisions.md 2026-12-11)
+  peakNights?: number; // hotel nights in Christmas–New Year, known only once the arrival date is (Book; peak.ts)
   cost?: TripCost; // needed when the cost model is on (decisions.md 2026-12-04)
   hotelAdjustmentUsd?: number; // from hotels changed per stop (see hotelAdjustment)
 };
@@ -40,7 +43,7 @@ export type TripCost = {
 };
 export type LineKey = "car" | "hotels" | "driverStay" | "tickets" | "ayurveda" | "treatment" | "honeymoon" | "addOns";
 /** `cost`: what the line costs us (cost model on; null = not known), saved with a booking for its profit (step 7.7). */
-export type TripLine = { key: LineKey; amount: number; cost?: number | null; label?: string; nights?: number; rooms?: number; names?: string[] };
+export type TripLine = { key: LineKey; amount: number; cost?: number | null; label?: string; nights?: number; rooms?: number; names?: string[]; peakNights?: number };
 export type TripPrice = { lines: TripLine[]; total: number; perPerson: number; nights: number; heads: number; rooms: number };
 
 export const heads = (p: TripPlan) => p.adults + (p.childAges?.length ?? 0);
@@ -54,11 +57,13 @@ export function carRatePer7(s: PriceSettings, h: number) {
   return get(s, h <= 2 ? "car.per_7_nights.up_to_2" : h <= 6 ? "car.per_7_nights.up_to_6" : "car.per_7_nights.more");
 }
 
-export function ticketsUsd(p: TripPlan, s: PriceSettings) {
-  const adult = get(s, "tickets.adult_per_trip"), child = get(s, "tickets.child_2_11_per_trip");
-  const flat = adult * p.adults + (p.childAges ?? []).reduce((a, age) => a + (age < 2 ? 0 : age < 12 ? child : adult), 0);
-  return Math.max(0, flat - (p.removed ?? []).reduce((a, k) => a + ticketCost(k, p.adults, p.childAges), 0));
-}
+/** Tickets: each kept included activity at our cost for this group (decisions.md 2026-12-11: no markup, like `margin.tickets` 0). */
+export const ticketsUsd = (p: TripPlan) => (p.tickets ?? p.cost?.tickets ?? []).reduce((a, k) => a + ticketCost(k, p.adults, p.childAges), 0);
+
+/** The Christmas–New Year extra on hotels: `hotel.peak_percent` of the room rate for each peak night (decisions.md 2026-12-11). */
+export const peakExtra = (p: TripPlan, roomRate: number, roomCount: number, s: PriceSettings) =>
+  p.peakNights ? Math.round((roomRate * roomCount * p.peakNights * get(s, "hotel.peak_percent")) / 100) : 0;
+const peakMark = (p: TripPlan) => (p.peakNights ? { peakNights: p.peakNights } : {});
 
 /** Extra cost when single stops use another hotel level: (level rate − trip level rate) × nights at that stop × rooms. */
 export function hotelAdjustment(stayNights: Record<string, number>, perStop: Record<string, HotelLevel>, level: HotelLevel, roomCount: number, s: PriceSettings, prefix: "hotel" | "cost.hotel" = "hotel") {
@@ -72,8 +77,11 @@ export function priceTrip(p: TripPlan, baseNights: number, s: PriceSettings, exp
   const car = Math.round((carRatePer7(s, h) / 7) * nights) + (p.upgrade4x4 && h <= 2 ? get(s, "car.upgrade_4x4") : 0);
   const lines: TripLine[] = [{ key: "car", amount: car }];
   if (p.ownHotels) lines.push({ key: "driverStay", amount: get(s, "driver.stay_per_night") * nights, nights });
-  else lines.push({ key: "hotels", amount: r * get(s, `hotel.${p.level}.per_room_night`) * nights + (p.hotelAdjustmentUsd ?? 0), nights, rooms: r });
-  lines.push({ key: "tickets", amount: ticketsUsd(p, s), ...(p.removed?.length ? { names: p.removed.map((k) => k.name) } : {}) });
+  else {
+    const rate = get(s, `hotel.${p.level}.per_room_night`);
+    lines.push({ key: "hotels", amount: r * rate * nights + (p.hotelAdjustmentUsd ?? 0) + peakExtra(p, rate, r, s), nights, rooms: r, ...peakMark(p) });
+  }
+  lines.push({ key: "tickets", amount: ticketsUsd(p), ...(p.removed?.length ? { names: p.removed.map((k) => k.name) } : {}) });
   if (p.ayurvedaAddon && !p.treatment) lines.push({ key: "ayurveda", amount: get(s, "extra.ayurveda_per_person_day") * 3 * p.adults });
   if (p.treatment) lines.push({ key: "treatment", amount: p.treatment.perPersonUsd * p.adults, label: p.treatment.label });
   if (p.honeymoon) lines.push({ key: "honeymoon", amount: get(s, "extra.honeymoon_surprise") });
@@ -100,9 +108,10 @@ function priceTripFromCost(p: TripPlan, baseNights: number, s: PriceSettings, ex
   if (p.ownHotels) lines.push({ key: "driverStay", amount: driverStayRate(s) * nights, cost: get(s, "cost.guide.stay_per_night") * nights, nights });
   else {
     const adj = c.stay && c.perStop ? hotelAdjustment(c.stay, c.perStop, p.level, r, s, "cost.hotel") : 0;
-    lines.push(line("hotels", r * get(s, `cost.hotel.${p.level}.per_room_night`) * nights + adj, "hotels", { nights, rooms: r }));
+    const rate = get(s, `cost.hotel.${p.level}.per_room_night`);
+    lines.push(line("hotels", r * rate * nights + adj + peakExtra(p, rate, r, s), "hotels", { nights, rooms: r, ...peakMark(p) }));
   }
-  lines.push(line("tickets", c.tickets.reduce((a, k) => a + ticketCost(k, p.adults, kids), 0), "tickets", p.removed?.length ? { names: p.removed.map((k) => k.name) } : {}));
+  lines.push(line("tickets", (p.tickets ?? c.tickets).reduce((a, k) => a + ticketCost(k, p.adults, kids), 0), "tickets", p.removed?.length ? { names: p.removed.map((k) => k.name) } : {}));
   if (p.ayurvedaAddon && !p.treatment) lines.push(line("ayurveda", get(s, "cost.extra.ayurveda_per_person_day") * 3 * p.adults, "extras"));
   // The partner's treatment price is passed on as it is: its cost is its price.
   if (p.treatment) lines.push({ key: "treatment", amount: p.treatment.perPersonUsd * p.adults, cost: p.treatment.perPersonUsd * p.adults, label: p.treatment.label });

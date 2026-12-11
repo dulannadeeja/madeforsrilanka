@@ -123,8 +123,10 @@ Trip facts changed since 2026-12-01:
 | Day trips and 1-day car hire | Paid in full; free cancellation until 24 hours before |
 | Driving | A day is up to 10 hours, with about 6 hours of driving at most. No driving after 8 pm, except to the airport |
 | Extra nights | Priced like any other night: car, driver-guide and the hotel at that stop's level |
-| Children | Under 2 free; ages 2–11 half-price tickets; 12+ adult tickets. Children pay only their hotel share and tickets |
-| Removing an included activity | "Remove" takes its full ticket cost for the group off the tickets line (ticket and site guide together; never below 0). Parks and rocks (Yala, Udawalawe, Minneriya, Sigiriya, Polonnaruwa) can't be removed. Tickets stay one fixed amount per trip (USD 110 per adult, ages 2–11 half) until the owner confirms real ticket prices |
+| Children | Tickets: under 6 free; ages 6–11 child price; 12+ adult price (2026-12-11). Children pay only their hotel share and tickets |
+| Tickets (2026-12-11) | Added up per included activity the guest keeps, at our cost (no markup). Ticket prices are samples. No ticket price yet: waterfalls, Adam's Peak (USD 0, no entry fee, sample) |
+| Christmas–New Year (2026-12-11) | Hotel nights from 20 Dec to 5 Jan cost +50% (SAMPLE %, one for all levels). Added at Book from the arrival date; the trip page and Kotiya show a note |
+| Removing an included activity | "Remove" takes its full ticket cost for the group off the tickets line (ticket and site guide together; never below 0). Parks and rocks (Yala, Udawalawe, Minneriya, Sigiriya, Polonnaruwa) can't be removed. |
 | Request box on Book | "Anything else you'd like?" Our crew sends a price within 24 hours. **A request never changes the price online** |
 | Rounding | Totals are rounded up to the nearest USD 5, inside the car line (never a separate fee) |
 | Currency | USD, EUR, GBP, AUD shown; charged in USD |
@@ -154,7 +156,8 @@ Only the owner can give these:
 | Topic | What is needed |
 | --- | --- |
 | Real costs | Guide pay per day, the driver-guide's stay per night (sample USD 25), vehicle day and km rates, hotel costs per level, the margin for each kind |
-| Tickets | Real ticket prices; then fixed amount or added up per trip, and any margin |
+| Tickets | Real ticket prices per activity (added up per trip since 2026-12-11) |
+| Christmas–New Year | The real % on hotel nights from 20 Dec to 5 Jan (sample +50%) |
 | Waterfalls 4×4 day, homestay | What each costs us; does the homestay replace that night's hotel |
 | Things to do | Prices of the 84 new things (samples); which ones we can run; the 23 with an ethics flag |
 | Draft trips (10) | Check each one before it goes live. Kosgoda turtle stop (The Slow Coast Road) only if the owner names a hatchery he trusts |

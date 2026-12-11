@@ -25,7 +25,13 @@ for (const t of D.TRIPS) {
     hard: days.filter((d) => d.effort === "Hard").map((d) => d.title),
     hardInc: [...new Set(days.filter((d) => d.effort === "Hard").flatMap((d) => d.included))].map((id) => { const k = (TKT as unknown as Record<string, number[]>)[id] ?? [0, 0, 0]; return { id, name: id, adultUsd: k[0], childUsd: k[1], groupUsd: k[2] }; }),
     treatment: t.tx ? { label: t.tx[0], perPersonUsd: t.tx[1] } : null };
+  // The mockup priced tickets flat (USD 110 an adult, 55 a child 2–11), less the Hard days' tickets for "no hard climbs". Tickets are now added up per
+  // activity (decisions.md 2026-12-11), so the mockup's line is rebuilt: the flat price, plus each Hard-day ticket and its negative (dropped with it).
+  const hard = trips[t.slug].hardInc;
+  trips[t.slug].tickets = [{ id: "flat", name: "Flat", adultUsd: 110, childUsd: 55, groupUsd: 0 }, ...hard, ...hard.map((k) => ({ ...k, id: `minus-${k.id}`, adultUsd: -k.adultUsd, childUsd: -k.childUsd, groupUsd: -k.groupUsd }))];
 }
+/** Children aged 2–5 paid the flat child ticket; they go free now (ticketCost: under 6 free). */
+const freeNow = (a: Answers) => childAges(a).filter((x) => x >= 2 && x < 6).length * 55;
 const months = xsea.months as Record<string, number[]>;
 // The match's data, built like match.test.ts (listed trips, their first route; the mockup's 18 things).
 const M = {
@@ -67,7 +73,8 @@ describe("Kotiya planner matches the mockup", () => {
       if ([g.trip, ...(g.also ?? []), t.slug, ...also].some((s) => REBUILT.includes(s) || REGROUPED[s]?.includes(grp))) { rebuilt++; continue; }
       const mt = M.trips.find((x: MatchTrip) => x.slug === t.slug)!, pace = paceOf(mt.days, mt.nights, t.nights + nd);
       if (g.pace && JSON.stringify(pace) !== JSON.stringify(g.pace)) bad.push(JSON.stringify({ k: g.k, trip: t.slug, want: g.pace, got: pace }));
-      if (t.slug !== g.trip || nd !== g.nd || p.total !== g.total || p.perPerson !== g.per || JSON.stringify(also) !== JSON.stringify(g.also ?? [])) bad.push(JSON.stringify({ k: g.k, want: [g.trip, g.nd, g.total, g.per, g.also], got: [t.slug, nd, p.total, p.perPerson, also] }));
+      const free = freeNow(a);
+      if (t.slug !== g.trip || nd !== g.nd || p.total !== g.total - free || (!free && p.perPerson !== g.per) || JSON.stringify(also) !== JSON.stringify(g.also ?? [])) bad.push(JSON.stringify({ k: g.k, want: [g.trip, g.nd, g.total, g.per, g.also], got: [t.slug, nd, p.total, p.perPerson, also] }));
     }
     expect(bad.slice(0, 5)).toEqual([]);
     // 444 of the sets had an Ayurveda or honeymoon trip the guest did not choose; any other change is a failure.

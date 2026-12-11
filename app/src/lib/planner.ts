@@ -57,7 +57,9 @@ export type GroupStep = keyof typeof GROUP;
 export type Step = "who" | "kids" | "ages" | "size" | "ssize" | "mob" | "pace" | "mon" | "len" | "hol" | "feel" | "sp" | "do" | "level";
 export type PlannerTrip = { slug: string; name: string; nights: number; maxShort: number; stops: string; included: string[]; adds: string[]; hard: string[];
   /** Tickets of the things included on Hard days (the Sigiriya climb): taken out for "no hard climbs" (Dulan, 2026-12-06). */
-  hardInc: TicketPrice[]; treatment: { label: string; perPersonUsd: number } | null;
+  hardInc: TicketPrice[];
+  /** Tickets of the included activities (first route), at our cost: the tickets line (decisions.md 2026-12-11). */
+  tickets?: TicketPrice[]; treatment: { label: string; perPersonUsd: number } | null;
   /** The longest drive of the trip, for "Good to know" (Dulan, 2026-12-06). */
   longest?: { from: string; to: string; minutes: number } | null;
   /** The airport drives on arrival and at the end, shown apart from the longest drive (Dulan, 2026-12-06). */
@@ -265,6 +267,7 @@ export function planPrice(a: Answers, t: PlannerTrip, s: PriceSettings, prices: 
   const [ad] = people(a), nd = nightsDelta(a, t), c = t.cost, drop = noClimb(a) ? t.hardInc : [];
   const cost = c && { km: c.km + (nd > 0 ? c.beachKm : 0) + (a.do ?? []).reduce((x, id) => x + (c.addKm[id] ?? 0), 0), tickets: c.tickets.filter((k) => !drop.some((x) => x.id === k.id)), vehicles };
   return priceTrip({ ...(cost ? { cost } : {}), adults: ad, childAges: childAges(a), level: a.level ?? "Boutique", beachNights: Math.max(0, nd), shorterBy: Math.max(0, -nd),
+    tickets: (t.tickets ?? []).filter((k) => !drop.some((x) => x.id === k.id)),
     honeymoon: isHoneymoon(a), ayurvedaAddon: wantsAyur(a) && !t.treatment, treatment: t.treatment, addOnIds: a.do ?? [], removed: drop }, t.nights, s, prices);
 }
 

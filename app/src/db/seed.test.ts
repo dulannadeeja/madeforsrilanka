@@ -50,7 +50,8 @@ describe("database + sample data", () => {
     const ps = await db.select().from(t.priceSettings);
     expect(ps.find((p) => p.key === "driver.stay_per_night")!.valueUsd).toBe(25);
     const cost = new Set(COST_SETTINGS.map((c) => c.key)); // cost model numbers are samples until the owner sends real ones (decisions.md 2026-12-04)
-    expect(ps.filter((p) => !cost.has(p.key)).every((p) => !p.isSample)).toBe(true);
+    expect(ps.filter((p) => !cost.has(p.key) && p.key !== "hotel.peak_percent").every((p) => !p.isSample)).toBe(true);
+    expect(ps.find((p) => p.key === "hotel.peak_percent")!.isSample).toBe(true); // Christmas–New Year %, a sample until Dulan gives it (decisions.md 2026-12-11)
     expect(ps.filter((p) => cost.has(p.key)).map((p) => p.key).sort()).toEqual([...cost].sort());
     expect(ps.filter((p) => cost.has(p.key)).every((p) => p.isSample)).toBe(true);
     expect(ps.find((p) => p.key === "pricing.cost_model")!.valueUsd).toBe(0); // off until then
