@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { useTranslations } from "next-intl";
 import { MONTH_IDS, useMonths } from "@/i18n/months";
 import { experiencePrice, get, PEAK_NOTE_MONTHS } from "@/lib/pricing";
-import { alsoTrips, chooseTrip, chipAdds, hasSpecial, specialMet, specials, CLASSIC_LOOP, SPECIALS, SPECIAL_TRIPS, NEEDS, needsOf, type Special, type Need, noClimb, kotiyaAsk, kotiyaNights, canCut, paceOf, swapsFor, tooFast, childAges, TRIP_FEELS, MAX_FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
+import { alsoTrips, chooseTrip, chipAdds, hasSpecial, specialMet, specials, CLASSIC_LOOP, SPECIALS, SPECIAL_TRIPS, NEEDS, needsOf, type Special, type Need, noClimb, kotiyaAsk, kotiyaNights, nightsNote, canCut, paceOf, swapsFor, tooFast, childAges, TRIP_FEELS, MAX_FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
   toFeel, GROUP, AGES, PACES, cleanAnswers, todayOf, applyPick, undoAfter, pickTripAnswers, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
 import { readAnswers, useKotiya } from "@/lib/useKotiya";
 import type { PlannerData } from "@/lib/data/planner";
@@ -148,7 +148,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   };
   const priced = n0 ? planPrice({ ...a, level: a.level ?? "Boutique" }, t, data.settings, data.prices, data.vehicles) : null;
   const [ad, ch] = people(a), heads = ad + ch;
-  const xp = (id: string) => (data.prices[id] ? experiencePrice(data.prices[id], Math.min(8, heads)) : 0);
+  const xp = (id: string) => (data.prices[id] ? experiencePrice(data.prices[id], heads) : 0);
   const back = steps(a).filter((s) => a[s] !== undefined).pop();
   // The bar always shows the real progress (full once every answer is in), also while a question is open from the card (Dulan, 2026-12-10).
   const [num, of] = stepNumber(a), left = nextStep(a);
@@ -291,7 +291,7 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
   const nn = t.nights + nd, mt = data.match.trips.find((x) => x.slug === T.slug), pace = mt ? paceOf(mt.days, mt.nights, nn, { stays: T.stays, ask: kotiyaAsk(a, T), east: mt.seasonType === "S" }) : null, hard = (a.who === "slow" || a.mob === 1) && !noClimb(a) ? t.hard : [];
   const offIds = [...new Set([...t.included, ...(a.do ?? [])])].filter((id) => data.things[id] && isOff(data.things[id], a.mon));
   const swaps = swapsFor(offIds, data.things, a.mon).filter((x) => !t.included.includes(x.id) && !(a.do ?? []).includes(x.id));
-  const sug = things.good.filter((id) => !(a.do ?? []).includes(id)).slice(0, 2);
+  const extraIds = Object.values(split.sug).map((ids) => ids[0]), sug = things.good.filter((id) => !(a.do ?? []).includes(id) && !extraIds.includes(id)).slice(0, 2); // the extra day wins over "I'd add these"
   const query = planQuery({ ...a, level: a.level ?? "Boutique" }, t, data.things);
   const result = !nx && priced && (
     <div className="grid gap-3">
@@ -299,8 +299,8 @@ export function Planner({ data, preset }: { data: PlannerData; preset: { who?: s
         {T.image && <div className="relative aspect-[16/7]"><Image src={`/img/${T.image}.jpg`} alt="" fill sizes="(min-width: 1024px) 700px, 100vw" className="object-cover" /><span className="absolute bottom-2 left-2 rounded-full bg-ink/65 px-2.5 py-0.5 text-small text-white">{tp("samplePhoto")}</span></div>}
         <div className="grid gap-2 p-5">
           <p className="text-[26px] font-medium tracking-tight">{tp("tripNights", { trip: T.name, n: nn })}</p>
-          {n0 && t.nights !== n0 && <p className="text-mute">{nn === n0 ? tp("setTo", { n: n0, how: nd > 0 ? howMore(split) : howFewer(split) }) : tp("closest", { n: nn })}</p>}
-          {n0 && split.keep && <p className="text-mute">{tp("keepFor", { thing: data.things[split.keep.thing]?.name ?? split.keep.thing, n: split.keep.nights })}</p>}
+          {n0 && t.nights !== n0 && nightsNote(nn, n0, split.keep) !== "keep" && <p className="text-mute">{nn === n0 ? tp("setTo", { n: n0, how: nd > 0 ? howMore(split) : howFewer(split) }) : tp("closest", { n: nn })}</p>}
+          {n0 && t.nights !== n0 && nightsNote(nn, n0, split.keep) === "keep" && split.keep && <p className="text-mute">{tp("keepFor", { thing: data.things[split.keep.thing]?.name ?? split.keep.thing, n: split.keep.nights })}</p>}
           {n0 && nd > 0 && Object.entries(split.sug).map(([place, ids]) => { const id = ids[0], on = (a.do ?? []).includes(id); return (
             <div key={place} className="flex flex-wrap items-center gap-x-3 gap-y-1"><p>{tp("extraDay", { place: data.stayPlaces[place] ?? place, thing: data.things[id]?.name ?? id })}</p>
               <button type="button" aria-pressed={on} onClick={() => save({ ...a, do: on ? (a.do ?? []).filter((x) => x !== id) : [...(a.do ?? []), id] })}

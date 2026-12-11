@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { getPlannerData, type PlannerData } from "@/lib/data/planner";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
-import { canCut, kotiyaAsk, kotiyaNights, nightsDelta, planPrice, planQuery, type Answers, type Feel, type PlannerTrip } from "@/lib/planner";
-import { priceTrip } from "@/lib/pricing";
+import { canCut, kotiyaAsk, kotiyaNights, nightsDelta, nightsNote, people, planPrice, planQuery, type Answers, type Feel, type PlannerTrip } from "@/lib/planner";
+import { experiencePrice, priceTrip } from "@/lib/pricing";
 import { BEACH, MAX_ADDED_NIGHTS, MAX_BEACH_STAY, addNights, cutNights, dayPlaces, isDeparture, maxShorter, stayNights } from "./days";
 import { beachTailLike, buildStays, fitsWith, planLonger, planShorter, stayLiking, thingValue, type LikeAsk, type Stay, type StayThing } from "./liking";
 import { derive, planFromQuery, planToQuery, toTripPlan } from "./plan";
@@ -461,5 +461,26 @@ describe("more edges", () => {
     const same = stay({ nights: 2, road: 700, things: [] });
     expect(fitsWith(same, 1, A([]))).toBe(true); // already 700 on day 1: no worse
     expect(fitsWith(same, 0, A([]))).toBe(false);
+  });
+});
+
+describe("Kotiya's extra day is the trip page's", () => {
+  it("same thing per stop and same price, for small and large groups", () => {
+    let seen = 0;
+    for (const slug of ["grand-island", "the-classic", "full-island", "wildlife-birds"]) for (const feel of [["tea"], ["wild"], ["hist", "adv"]] as Feel[][]) for (const extra of [1, 3]) for (const o of [{}, { who: "family", kids: "8,3" }] as Partial<Answers>[]) {
+      const t = D.trips[slug]; if (!t) continue;
+      const a = ask(t, t.nights + extra, feel, o), k = kotiyaNights(a, t, D.things), d = pageOf(t, a), [ad, ch] = people(a);
+      for (const [place, ids] of Object.entries(k.sug)) {
+        seen++;
+        expect(d.sug[place], `${slug} ${place}`).toBe(ids[0]);
+        expect(experiencePrice(D.prices[ids[0]], ad + ch), `${slug} ${ids[0]}`).toBe(d.addPrice(ids[0]));
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+  it("a kept thing replaces the closest line", () => {
+    expect(nightsNote(7, 6, { thing: "ella-rock", short: 1, nights: 7 })).toBe("keep");
+    expect(nightsNote(7, 6)).toBe("closest");
+    expect(nightsNote(6, 6)).toBe("set");
   });
 });
