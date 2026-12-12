@@ -54,14 +54,14 @@ Private Sri Lanka trips run by a small local crew from the south coast (Galle an
 | **Place pages** (22) | Live | 12 main stops + 10 famous sights. Areas now include "Colombo and the west coast", "Jaffna and the north" and "The east coast" |
 | **Kotiya planner** | Live | Asks what calls you, who is coming, when, nights, how you like to travel, and "Anything special?". Uses the trip match (see below) |
 | **Your trip** (in-trip page) | Live | Opens from My booking: days to go, "Day X of N", today's plan, all days. Day plans are samples |
-| Draft trips (10) | **Hidden**, status Proposed | In `research/gaps/draft-trips.json`. They go on the site only after the owner checks them |
+| Draft trips (8) | **Hidden**, status Proposed | In `research/gaps/draft-trips.json`. They go on the site only after the owner checks them |
 | Airport transfers | **Later**, only as an extra on trips (Dulan, 2026-12-01) | The owner interview planned fixed prices by zone; on hold |
 | Map pins with a price per km | **Not now** (Dulan, 2026-12-01) | |
 | Night-out rides, village homestays | From the owner interview; **not on the site yet** | Homestay page skipped for now (2026-12-03) |
 | Maldives packages, flights, small-group tours | **Never** | Island to Island (Sri Lanka + Maldives) is hidden |
 | The north (Jaffna) as a trip | **Not now** | Jaffna things exist only as day trips |
 
-## Current trips (24 live)
+## Current trips (26 live)
 
 Names as guests see them (feeling name, nights).
 
@@ -70,8 +70,8 @@ Names as guests see them (feeling name, nights).
 | Most loved | First Love 7n · Two Weeks in Paradise 14n · Heart of the Island 11n · Little Explorers 12n (summer: Elephants & Sandcastles) · The Long Way Round 21n |
 | Dec–Apr round trips | First Love 7n · Heart of the Island 11n · Two Weeks in Paradise 14n · The Long Way Round 21n · A Month in the Sun 28n |
 | Jun–Sep, east coast | Sunrise Coast & Ancient Kings 12n · Elephants & Sandcastles 14n · Honeymoon on the Sunrise Coast 10n · A Week on the Sunrise Coast 8n |
-| By interest | Honeymoon Bliss 9n · Temples, Tea & Calm 12n · Little Explorers 12n · Heal & Restore 14n · Ride the Waves 10n · Wings & Wild 10n · Leopards & Whales 5n · Gentle Island 12n · Christmas by the Indian Ocean 12n |
-| Short and special | 48 Hours in the Hill Capital 2n · Misty Hills & the Blue Train 4n · Misty Hills & Sea Breeze 6n · Barefoot South Coast 4n · Night of a Thousand Drums 6n · In the Footsteps of Sita 7n |
+| By interest | Honeymoon Bliss 9n · Temples, Tea & Calm 12n · Little Explorers 12n · Little Trackers 10n (Oct–Nov) · Heal & Restore 14n · Ride the Waves 10n · Wings & Wild 10n · Leopards & Whales 5n · Gentle Island 12n · Christmas by the Indian Ocean 12n |
+| Short and special | 48 Hours in the Hill Capital 2n · Misty Hills & the Blue Train 4n · Misty Hills & Sea Breeze 6n · Culture & Temples 5n · Barefoot South Coast 4n · Night of a Thousand Drums 6n · In the Footsteps of Sita 7n |
 
 Trip facts changed since 2026-12-01:
 
@@ -83,6 +83,7 @@ Trip facts changed since 2026-12-01:
 | A Month in the Sun | The planner does not pick it in May–Sep |
 | Road times | Every road measured on OpenStreetMap (105 roads), with hill and coast factors and a +15% buffer. Each road uses the longer of the old and new time. 23 roads are a driver's estimate the owner may correct |
 | Slower routes (2026-12-11) | Misty Hills & the Blue Train: Kandy 2, Ella 2 nights. Heart of the Island: 11 nights, 5 hotels. New: Misty Hills & Sea Breeze (Kandy 2, Ella 2, Galle 2) |
+| Oct–Nov trips go live (2026-12-12) | **Little Trackers** (families, 10 nights): Sigiriya 3 with Kaudulla elephants included, Kandy 2, the hill train from Nanu Oya to Ella, Ella 2, Udawalawe 1 with the elephant safari, our village 2. Great Oct–Nov, OK Sep and Dec, not shown in other months. **Culture & Temples** (5 nights, 2 hotels): Anuradhapura 2 with the sacred city included, the Dambulla cave temple on the way, Kandy 3. All year. Photos and prices are SAMPLES. Prices (2 adults, Simple / Boutique / Luxury): Little Trackers USD 2,245 / 2,845 / 4,145; Culture & Temples USD 1,035 / 1,335 / 1,985 |
 | Real seasons (2026-12-11) | Kaudulla runs Aug–Dec; Kalpitiya kitesurfing not in April or November. A closed Minneriya suggests Kaudulla, else Hurulu |
 | Six fact fixes | Trincomalee whales May–Sep; Kandy Perahera Jul–Aug; Ella Rock is Hard; Yala often closes about 4–6 weeks in Sep–Oct; First Love Day 3 is "Evening drums at the Temple of the Tooth" |
 
@@ -127,7 +128,7 @@ Trip facts changed since 2026-12-01:
 | Children | Tickets: under 6 free; ages 6–11 child price; 12+ adult price (2026-12-11). Children pay only their hotel share and tickets |
 | Tickets (2026-12-11) | Added up per included activity the guest keeps, at our cost (no markup). Ticket prices are samples. No ticket price yet: waterfalls, Adam's Peak (USD 0, no entry fee, sample) |
 | Route by month (2026-12-12) | A trip with a route per season (Ride the Waves: south Nov–Apr, Arugam Bay May–Oct) is matched, priced and linked by Kotiya on the route of the guest's month. Surf lessons: Weligama Oct–Apr, Arugam Bay May–Oct (SAMPLE months) |
-| What a trip is named for (2026-12-12) | Included in the price, as a ticket at its sample "On your trip" price: Wings & Wild Sinharaja + Bundala, Night of a Thousand Drums the Perahera night, Ride the Waves 1 surf lesson (Weligama Nov–Apr, Arugam Bay May–Oct), In the Footsteps of Sita Seetha Amman Temple + Ravana Falls (both free), The Long Way Round Anuradhapura. Guests can Remove the priced ones. Prices (Boutique, 2 adults): Wings & Wild USD 2,855, Drums 1,805, Ride the Waves 2,600 (May–Oct route 2,485), Sita 1,750, Long Way Round 5,570 |
+| What a trip is named for (2026-12-12) | Included in the price, as a ticket at its sample "On your trip" price: Wings & Wild Sinharaja + Bundala, Night of a Thousand Drums the Perahera night, Ride the Waves 1 surf lesson (Weligama Nov–Apr, Arugam Bay May–Oct), In the Footsteps of Sita Seetha Amman Temple + Ravana Falls (both free), The Long Way Round and Culture & Temples Anuradhapura; Little Trackers Kaudulla (USD 95 for 2, builder's call). Guests can Remove the priced ones. Prices (Boutique, 2 adults): Wings & Wild USD 2,855, Drums 1,805, Ride the Waves 2,600 (May–Oct route 2,485), Sita 1,750, Long Way Round 5,570 |
 | Christmas–New Year (2026-12-11) | Hotel nights from 20 Dec to 5 Jan cost +50% (SAMPLE %, one for all levels). Added at Book from the arrival date; the trip page and Kotiya show a note |
 | Removing an included activity | "Remove" takes its full ticket cost for the group off the tickets line (ticket and site guide together; never below 0). Parks and rocks (Yala, Udawalawe, Minneriya, Sigiriya, Polonnaruwa) can't be removed. |
 | Request box on Book | "Anything else you'd like?" Our crew sends a price within 24 hours. **A request never changes the price online** |
@@ -177,7 +178,7 @@ Only the owner can give these:
 | Airport transfers | A product with zone prices | Later, only as an extra | Confirmed by Dulan (owner), 2026-12-01 |
 | Driving limit | About 8 hours of driving a day | **All trips and car hire:** 10-hour day, about 6 h of driving, no driving after 8 pm except to the airport (Dulan, 2026-12-01) | Confirmed by Dulan (owner), 2026-12-01 |
 | Driver-guide's stay (own hotels, car hire) | Room LKR 3,000 + meals LKR 1,500 a night (cost) | Sample USD 25 a night shown | Rule confirmed; the real amount is still needed |
-| Round tours | 4 packages | 23 ready trips (+ 10 hidden drafts) | Done by Dulan's catalogue decisions |
+| Round tours | 4 packages | 26 ready trips (+ 8 hidden drafts) | Done by Dulan's catalogue decisions |
 | Vibes | 6 vibes lead everything | 6 "What calls you" tiles (Wildlife, Beaches, Temples and kings, Tea hills, Adventure, Local life), from what visitors search for (Dulan, 2026-12-04) | Done by Dulan's later decisions |
 | Hotel levels | (not named) | Simple / Boutique / Luxury | — |
 | Big decisions | Need all 3 partners | Dulan records decisions as an owner partner | Noted in `decisions.md` 2026-12-01 |
