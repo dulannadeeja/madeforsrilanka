@@ -106,16 +106,18 @@ export const hasSeaNight = (l: Longer) => l.nd > 0 || Object.entries(l.xn).some(
  * makes a stay a candidate. Nothing liked (or nothing left) = the beach, as today (but never 1 night at a new beach: noLoneNewBeach). The chosen add-on is that night's suggestion.
  * Beaches as the first tile and nights added: at least 1 of them by the sea (Dulan, 2026-12-12). When liking alone gives none,
  * the first night goes to the trip's best beach stop that is under 6 nights, else to the beach tail; the rest by liking.
- * But when the forced night would be just 1 night at a new beach, no forced night: all by liking (Dulan, 2026-12-12).
+ * When the only night by the sea would be 1 night at a new beach (Dulan, 2026-12-12): with 2+ extra nights, 2 of them go to the beach
+ * after the trip (2 nights at that new beach), the rest by liking; with 1 extra night, no forced night: it goes by liking.
  * A new beach (one the trip has not slept at) never gets just 1 night (Dulan, 2026-12-12): `noLoneNewBeach` moves that night.
  */
 export function planLonger(stays: Stay[], extra: number, ask: LikeAsk, o: { east?: boolean; beachLike?: number } = {}): Longer {
   extra = Math.max(0, extra); // never fewer nights: shorter is planShorter's job
   if (!knowsLikes(ask)) return noLoneNewBeach(stays, { xn: {}, nd: extra, sug: {} }, ask, o.east);
-  const l = byLiking(stays, extra, ask, o, false);
-  if (!extra || !seaFirst(ask) || hasSeaNight(l)) return noLoneNewBeach(stays, l, ask, o.east);
+  const l = noLoneNewBeach(stays, byLiking(stays, extra, ask, o, false), ask, o.east);
+  if (!extra || !seaFirst(ask) || hasSeaNight(l)) return l;
   const sea = byLiking(stays, extra, ask, o, true);
-  return noLoneNewBeach(stays, oneNightNewBeach(stays, sea, o.east) ? l : sea, ask, o.east);
+  if (!oneNightNewBeach(stays, sea, o.east)) return sea;
+  return extra >= 2 ? noLoneNewBeach(stays, byLiking(stays, extra, ask, o, false, 2), ask, o.east) : l;
 }
 
 /** Nights at each place: the trip's own, plus the plan's extra nights there. */
@@ -169,8 +171,8 @@ export function noLoneNewBeach(stays: Stay[], l: Longer, ask: LikeAsk, east = fa
   return { xn, nd, sug };
 }
 
-/** The nights by liking alone, or (seaNight) with the first night by the sea; planLonger chooses between them. */
-export function byLiking(stays: Stay[], extra: number, ask: LikeAsk, o: { east?: boolean; beachLike?: number }, seaNight: boolean): Longer {
+/** The nights by liking alone, or (seaNight) with the first night by the sea, or (tail) with that many nights first at the beach after the trip; planLonger chooses. */
+export function byLiking(stays: Stay[], extra: number, ask: LikeAsk, o: { east?: boolean; beachLike?: number }, seaNight: boolean, tail0 = 0): Longer {
   const xn: Record<string, number> = {}, sug: Record<string, string[]> = {};
   // The beach tail (spec 1): the Beaches tile (or Surf), plus the popularity of the liked add-ons the trip offers at the beach
   // its first night goes to (beachPlan: a beach already at 6 nights is skipped, and a new beach's add-ons are not known).
@@ -183,7 +185,8 @@ export function byLiking(stays: Stay[], extra: number, ask: LikeAsk, o: { east?:
   // At most 6 nights in one beach hotel (beachPlan, Dulan 2026-12-11): a beach stop that is full gets no more.
   const canGet = (s: Stay) => hasRoom(s, xn, { [s.place]: own[s.place] + (xn[s.place] ?? 0) });
   const give = (s: Stay) => { xn[s.place] = (xn[s.place] ?? 0) + 1; const add = best(s); if (add) (sug[s.place] ??= []).push(add.id); };
-  let nd = 0;
+  let nd = Math.min(tail0, extra);
+  extra -= nd;
   if (seaNight) {
     // The night by the sea (Dulan, 2026-12-12): the beach stop with the biggest gain (the first in trip order on a tie), else the tail.
     let pick: Stay | null = null, gain = -1;

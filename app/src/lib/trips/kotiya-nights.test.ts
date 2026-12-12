@@ -204,8 +204,9 @@ describe("Kotiya's nights by what the guest likes", () => {
  */
 // "get" misses, each a reasoned disagreement (task-5 report): ayurretreat-ayur-plus3 (the expert wants the treatment stay longer;
 // the spec never adds nights to treatment days, so all 3 go by the sea); classic-beach-plus3 (the expert wants beach nights after the trip;
-// all 3 go to Galle, the trip's own beach stop, since a new beach never gets just 1 night: was Galle 2 + 1 at Mirissa; Dulan, 2026-12-12).
-const EXPERT_MISSES = 2; // was 1
+// all 3 go to Galle, the trip's own beach stop, since a new beach never gets just 1 night: was Galle 2 + 1 at Mirissa; Dulan, 2026-12-12);
+// summerhoney-beachhist-plus2-cap (the expert wants Sigiriya or Kandy; Dulan, 2026-12-12: Beaches first gets 2 nights at Arugam Bay).
+const EXPERT_MISSES = 3; // was 1, then 2
 // "keep" stops cut because no other stay could lose a night (the expert counts a place slept twice as one stay, or the other stay's
 // things would not fit): deepdive-hist-minus3, east-beach-minus2, family-wildbeach-minus3, surf-beach-minus1-keep-mirissa,
 // perahera-wild-minus1, summerhoney-beach-minus2. Kotiya cuts the least-liked stay that fits, so the trip still meets the nights.
@@ -232,8 +233,8 @@ describe("local expert cases", () => {
       if (forced && keepCuts > -c.change - others) hard.push(`${c.id}: ${keepCuts} keep nights cut, only ${-c.change - others} needed`);
       for (const p of c.keep) if (cutAt(p)) (forced ? forcedCuts : hard).push(`${c.id}: cut at ${p}${forced ? " (nothing else can be cut)" : ""}`);
       for (const p of c.never) if (gets(p)) hard.push(`${c.id}: night at ${p}`);
-      // Trincomalee full: the forced sea night would be 1 night at Arugam Bay, so it is skipped (Dulan, 2026-12-12).
-      if (c.id === "summerhoney-beachhist-plus2-cap" && (k.nd !== 0 || sum(k.xn) !== 2 || Object.keys(k.xn).some((p) => !c.get.includes(p)))) hard.push(`${c.id}: ${JSON.stringify({ xn: k.xn, nd: k.nd })}`);
+      // Trincomalee full: the only night by the sea is at a new beach (Arugam Bay), so both extra nights go there, never just 1 (Dulan, 2026-12-12).
+      if (c.id === "summerhoney-beachhist-plus2-cap" && (k.nd !== 2 || sum(k.xn) !== 0)) hard.push(`${c.id}: ${JSON.stringify({ xn: k.xn, nd: k.nd })}`);
       if (c.change > 0 && c.get.length && !c.get.some(gets)) misses.push(`${c.id}: ${JSON.stringify({ xn: k.xn, nd: k.nd })}`);
     }
     expect(hard).toEqual([]);
