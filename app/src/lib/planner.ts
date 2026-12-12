@@ -301,19 +301,22 @@ export function kotiyaNights(a: Answers, t: PlannerTrip, things?: Record<string,
     const thing = done < Math.min(-d, canCut(a, t)) ? cutBlocker(t.stays, cut, ask) : null;
     return { ...none, cut, ...(thing ? { keep: { thing, short: -d - done, nights: t.nights - done } } : {}) };
   }
-  // A tick never stops Kotiya short of the nights (builder's call, 2026-12-12): when the plan with ticks reaches a different length than the
-  // tiles-only plan (fitsFor's canHold), the tiles-only placement is used. Ticked things stay in the trip; a longer trip never removes anything.
+  // A tick never stops Kotiya short of the nights (builder's call, 2026-12-12): when the tiles-only plan (fitsFor's canHold) reaches further
+  // than the plan with ticks, its placement is used. Ticked things stay in the trip; a longer trip never removes anything.
   let l = planHeld(t.stays, Math.min(14, d), ask, { east: t.east });
-  const bare = l.held < Math.min(14, d) || ask.ticks.length ? planHeld(t.stays, Math.min(14, d), kotiyaAsk(a, t, false), { east: t.east }) : l;
-  if (bare.held !== l.held) l = bare;
+  const bare = (l.held < Math.min(14, d) && ask.ticks.length) ? planHeld(t.stays, Math.min(14, d), kotiyaAsk(a, t, false), { east: t.east }) : l;
+  if (bare.held > l.held) l = bare;
   const ok = (id: string) => t.adds.includes(id) && !ask.ticks.includes(id) && (!things || addOk(a, things[id]));
   const sug = Object.fromEntries(Object.entries(l.sug).map(([p, ids]) => [p, ids.filter(ok)]).filter(([, ids]) => ids.length));
   return { nd: l.nd, xn: l.xn, cut: {}, sug };
 }
 /** Which line says where the nights are: "set" (the guest's nights are met), "keep" (a tick blocks a cut: Plan.keepFor replaces "closest"),
- * "fixed" (the Ayurveda Retreat asked for fewer nights than it can have: Plan.fixedMin, with the trip's name, replaces "closest"; Dulan, 2026-12-12) or "closest" (Dulan, 2026-12-11). */
+ * "fixed" (the Ayurveda Retreat asked for fewer nights than it can have: Plan.fixedMin, with the trip's name, replaces "closest"; Dulan, 2026-12-12),
+ * "fixedMax" (a fixed Ayurveda trip at its longest, asked for more nights than it can hold: Plan.fixedMax "{trip} can be at most {n} nights."; Dulan, 2026-12-12)
+ * or "closest" (Dulan, 2026-12-11). */
 export const nightsNote = (nn: number, want: number, keep?: KeepFor, slug?: string) =>
-  (nn === want ? "set" : keep ? "keep" : slug === AYUR_TRIPS.mid && nn > want ? "fixed" : "closest") as "set" | "keep" | "fixed" | "closest";
+  (nn === want ? "set" : keep ? "keep" : slug === AYUR_TRIPS.mid && nn > want ? "fixed"
+    : (Object.values(AYUR_TRIPS) as string[]).includes(slug ?? "") && nn < want ? "fixedMax" : "closest") as "set" | "keep" | "fixed" | "fixedMax" | "closest";
 const sum = (r: Record<string | number, number>) => Object.values(r).reduce((x, k) => x + k, 0);
 /** Nights added (> 0) or taken off (< 0) to meet the guest's nights: Kotiya's plan, so the nights may stop short when nothing more fits. */
 export function nightsDelta(a: Answers, t: PlannerTrip) {

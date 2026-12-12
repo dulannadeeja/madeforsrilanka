@@ -33,6 +33,14 @@ describe("Ayurveda trips by nights", () => {
     expect(nightsNote(13, 10, undefined, "the-classic")).toBe("closest"); // only the Retreat
     expect(nightsNote(13, 10, { thing: "x", short: 3, nights: 13 }, "ayurveda-retreat")).toBe("keep"); // a tick in the way is named first
   }, 120_000);
+  it("Winter Sun at its longest: Ayurveda + Tea + History, January, 38 nights gets 37 and says so with the fixedMax line (Dulan, 2026-12-12)", async () => {
+    const D = await getPlannerData(), a: Answers = { ...ask(38), feel: ["ayur", "tea", "hist"] }, t = chooseTrip(a, D.trips, D.match, D.things), nn = t.nights + nightsDelta(a, t);
+    expect(t.slug).toBe("winter-sun");
+    expect(nn).toBe(37); // every stop full: a 38th night would be 1 night at a new beach
+    expect(nightsNote(nn, 38, kotiyaNights(a, t).keep, t.slug)).toBe("fixedMax");
+    expect(nightsNote(37, 38, undefined, "the-classic")).toBe("closest"); // only the fixed Ayurveda trips
+    expect(nightsNote(13, 10, undefined, "ayurveda-retreat")).toBe("fixed"); // shorter: still the fixedMin line
+  }, 120_000);
   it("Jun–Sep: no Winter Sun for 21+ nights; the best summer trip instead (May is an OK month for it; decisions.md 2026-12-06)", async () => {
     const D = await getPlannerData();
     for (const mon of [5, 6, 7, 8]) for (const n of [21, 28]) expect(chooseTrip(ask(n, mon), D.trips, D.match, D.things).slug).not.toBe("winter-sun");

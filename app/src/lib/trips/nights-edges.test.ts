@@ -683,13 +683,14 @@ describe("16. a new beach never gets just 1 night (Dulan, 2026-12-12)", () => {
       expect(planQuery(a, t, D.things).toString(), at).toContain(tick); // the ticked thing stays in the trip
     }
   });
-  it("every trip × tile sets × +1…+14 × each single tick the trip offers: canHold ⇔ Kotiya reaches the nights, no 1-night new beach; Kotiya = trip page = Book (sampled)", async () => {
+  it("every trip × tile sets × +1…+14 × each single tick the trip offers: canHold ⇒ Kotiya reaches the nights, no 1-night new beach; Kotiya = trip page = Book (sampled)", async () => {
     const SETS: Feel[][] = [[], ["beach"], ["beach", "wild"], ["beach", "hist"], ["beach", "tea"], ["tea", "hist"], ["wild"], ["tea"], ["hist"], ["loc"], ["adv"], ["wild", "beach"], ["hist", "loc", "adv"]];
     const bad: string[] = []; let n = 0, priced = 0, booked = 0;
     for (const t of Object.values(D.trips)) for (const feel of SETS) for (let x = 1; x <= 14; x++) for (const tick of [...new Set(t.adds)]) {
       const a = ask(t, t.nights + x, feel.length ? feel : undefined, { do: [tick] }), k = kotiyaNights(a, t), got = nightsDelta(a, t), at = `${t.slug} ${feel} +${x} ${tick}`;
       n++;
-      if (canHold(a, t, t.nights + x) !== (got === x)) bad.push(`${at}: canHold ${canHold(a, t, t.nights + x)}, Kotiya +${got}`);
+      // canHold (tiles only) => Kotiya reaches the nights; with a tick Kotiya may reach further than the tiles alone (the trip is then not offered there).
+      if (canHold(a, t, t.nights + x) && got !== x) bad.push(`${at}: canHold true, Kotiya +${got}`);
       if (oneNightNewBeach(t.stays!, { xn: k.xn, nd: k.nd, sug: {} }, t.east)) bad.push(`${at}: 1 night at a new beach`);
       if (n % 97 === 0) {
         const d = pageOf(t, a), p = planPrice(a, t, D.settings, D.prices, D.vehicles); priced++;

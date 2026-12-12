@@ -305,6 +305,7 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
           {n0 && t.nights !== n0 && (note === "set" || note === "closest") && <p className="text-mute">{note === "set" ? tp("setTo", { n: n0, how: nd > 0 ? howMore(split) : howFewer(split) }) : tp("closest", { n: nn })}</p>}
           {n0 && t.nights !== n0 && note === "keep" && split.keep && <p className="text-mute">{tp("keepFor", { thing: data.things[split.keep.thing]?.name ?? split.keep.thing, n: split.keep.nights })}</p>}
           {n0 && t.nights !== n0 && note === "fixed" && <p className="text-mute">{tp("fixedMin", { trip: T.name, n: nn })}</p>}
+          {n0 && t.nights !== n0 && note === "fixedMax" && <p className="text-mute">{tp("fixedMax", { trip: T.name, n: nn })}</p>}
           {n0 && nd > 0 && Object.entries(split.sug).map(([place, ids]) => { const id = ids[0], on = (a.do ?? []).includes(id); return (
             <div key={place} className="flex flex-wrap items-center gap-x-3 gap-y-1"><p id={`extra-${place}`}>{tp("extraDay", { place: data.stayPlaces[place] ?? place, thing: data.things[id]?.name ?? id })}</p>
               <button type="button" aria-pressed={on} aria-describedby={`extra-${place}`} onClick={() => save(toggleDo(a, id, true))}
