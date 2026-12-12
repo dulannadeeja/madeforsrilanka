@@ -5,9 +5,10 @@ import { getTripDetail, type TripDetail } from "@/lib/data/trip";
 import { canCut, kotiyaAsk, kotiyaNights, nightsDelta, nightsNote, people, planPrice, planQuery, type Answers, type Feel, type PlannerTrip } from "@/lib/planner";
 import { experiencePrice, priceTrip } from "@/lib/pricing";
 import { BEACH, MAX_ADDED_NIGHTS, MAX_BEACH_STAY, addNights, cutNights, dayPlaces, isDeparture, maxShorter, stayNights } from "./days";
-import { beachTailLike, buildStays, fitsWith, planLonger, planShorter, stayLiking, thingValue, type LikeAsk, type Stay, type StayThing } from "./liking";
+import { beachTailLike, buildStays, fitsWith, hasSeaNight, planLonger, seaFirst, planShorter, stayLiking, thingValue, type LikeAsk, type Stay, type StayThing } from "./liking";
 import { derive, planFromQuery, planToQuery, toTripPlan } from "./plan";
 import { plannerCost } from "./cost-info";
+import { quote } from "@/lib/booking/quote";
 
 // Edge tests for "nights by liking" (spec docs/superpowers/specs/2026-12-11-nights-by-liking-design.md; Dulan, 2026-12-11):
 // the things a real guest could meet that the feature tests do not pin.
@@ -73,7 +74,8 @@ describe("4. the beach tail's beachLike option", () => {
   const S = [stay({ place: "ella", things: [thing({ id: "hike", feelings: ["beach"], included: true })] })];
   it("overrides the beach's add-on popularity, and only when the guest likes the beach", () => {
     expect(planLonger(S, 3, A(["beach"]), { beachLike: 5 })).toEqual({ xn: {}, nd: 3, sug: {} }); // tail 6 beats Ella's 1
-    expect(planLonger(S, 1, A(["beach"]), { beachLike: 0 }).nd).toBe(0); // tail 1, Ella 1: a tie goes to the stop (gain must be beaten)
+    // tail 1, Ella 1: a tie goes to the stop (gain must be beaten); Beaches first still gets 1 night by the sea (Dulan, 2026-12-12)
+    expect(planLonger(S, 2, A(["beach"]), { beachLike: 0 })).toEqual({ xn: { ella: 1 }, nd: 1, sug: {} });
     expect(planLonger(S, 1, A(["tea"], ["hike"]), { beachLike: 99 }).nd).toBe(0); // no Beaches tile: tail 0 whatever beachLike says
   });
   it("on real trips: Beaches first tile + a big beachLike sends every night to the sea", () => {
@@ -495,4 +497,37 @@ describe("Kotiya's extra day is the trip page's", () => {
     expect(nightsNote(7, 6)).toBe("closest");
     expect(nightsNote(6, 6)).toBe("set");
   });
+});
+
+describe("15. Beaches first: at least 1 extra night by the sea (Dulan, 2026-12-12)", () => {
+  const BEACH_FIRST: Feel[][] = [["beach"], ...(["wild", "hist", "tea", "adv", "loc", "ayur"] as Feel[]).map((f) => ["beach", f]), ["beach", "wild", "tea"], ["beach", "hist", "adv"], ["beach", "loc", "wild"]] as Feel[][];
+  it("only Beaches as the first tile, or Surf (it counts as the first tile), asks for it", () => {
+    expect([["beach"], ["beach", "wild"], ["wild", "beach"], ["tea"], []].map((f) => seaFirst(A(f as Feel[])))).toEqual([true, true, false, false, false]);
+    expect(seaFirst(A(["wild"], [], { sp: ["surf"] }))).toBe(true);
+  });
+  it("The Classic, Beaches + Wildlife, +2: 1 night by the sea (Galle), 1 at Yala", () => {
+    const t = D.trips["the-classic"], k = kotiyaNights(ask(t, t.nights + 2, ["beach", "wild"]), t, D.things);
+    expect({ nd: k.nd, xn: k.xn }).toEqual({ nd: 0, xn: { galle: 1, yala: 1 } });
+    // Wildlife first: both by liking, as before.
+    expect(kotiyaNights(ask(t, t.nights + 2, ["wild", "beach"]), t, D.things).xn).toEqual({ yala: 2 });
+  });
+  it("a trip without a beach stop under 6 nights: the night goes to the beach tail", () => {
+    const S = [stay({ place: "yala", nights: 1, things: [thing({ id: "y", feelings: ["wild"], popularity: 90 }), thing({ id: "y2", feelings: ["wild"], popularity: 90 })] }), stay({ day: 1, place: "mirissa", nights: 6 })];
+    expect(planLonger(S, 2, A(["beach", "wild"]), { beachLike: 0 })).toEqual({ xn: { yala: 1 }, nd: 1, sug: { yala: ["y"] } });
+    expect(planLonger(S, 2, A(["wild", "beach"]), { beachLike: 0 })).toEqual({ xn: { yala: 2 }, nd: 0, sug: { yala: ["y", "y2"] } }); // not first: by liking
+  });
+  it("every trip × Beaches-first tile sets (and Surf) × +1…+6: at least 1 night by the sea; Kotiya's price = the trip page's = Book's", async () => {
+    const bad: string[] = []; let n = 0, booked = 0;
+    const sets: [Feel[], Partial<Answers>][] = [...BEACH_FIRST.map((f): [Feel[], Partial<Answers>] => [f, {}]), [["wild"], { sp: ["surf"] }]];
+    for (const t of Object.values(D.trips)) for (const [feel, o] of sets) for (let x = 1; x <= 6; x++) {
+      const a = ask(t, t.nights + x, feel, o), k = kotiyaNights(a, t, D.things), at = `${t.slug} ${feel}${o.sp ? "+surf" : ""} +${x}`;
+      n++;
+      if (!hasSeaNight(k)) bad.push(`${at}: ${JSON.stringify({ xn: k.xn, nd: k.nd })}`);
+      const d = pageOf(t, a), p = planPrice(a, t, D.settings, D.prices, D.vehicles);
+      if (d.price.total !== p.total || d.nights !== t.nights + x) bad.push(`${at}: page ${d.nights}n ${d.price.total}, Kotiya ${p.total}`);
+      if (n % 25 === 0) { const b = await quote(`trip=${t.slug}&${planQuery(a, t, D.things)}`); if (b?.total !== p.total) bad.push(`${at}: Book ${b?.total}, Kotiya ${p.total}`); booked++; }
+    }
+    expect(bad).toEqual([]);
+    expect(booked).toBeGreaterThan(10);
+  }, 300_000);
 });

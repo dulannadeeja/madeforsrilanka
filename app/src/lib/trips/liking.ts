@@ -95,15 +95,27 @@ export function beachTailLike(ask: LikeAsk) {
 
 export type Longer = { xn: Record<string, number>; nd: number; sug: Record<string, string[]> };
 
+/** Beaches is the guest's first tile, or Surf is ticked (Surf counts as the first tile, as in beachTailLike). */
+export const seaFirst = (ask: LikeAsk) => ask.feel[0] === "beach" || !!ask.sp?.includes("surf");
+/** Does the plan give at least one night by the sea: beach nights (nd) or a night at a beach stop of the trip? */
+export const hasSeaNight = (l: Longer) => l.nd > 0 || Object.entries(l.xn).some(([p, n]) => n > 0 && BEACH.includes(p));
+
 /**
  * Where extra nights go (Kotiya; Dulan, 2026-12-11): each night to the stay (or the beach tail) with the biggest gain =
  * its liking + its best add-on not yet ticked or suggested; at most MAX_ADDED_NIGHTS per place; popularity alone never
  * makes a stay a candidate. Nothing liked (or nothing left) = the beach, as today. The chosen add-on is that night's suggestion.
+ * Beaches first (or Surf) and nights added: at least 1 of them by the sea (Dulan, 2026-12-12). When liking alone gives none,
+ * the first night goes to the trip's best beach stop that is under 6 nights, else to the beach tail; the rest by liking.
  */
 export function planLonger(stays: Stay[], extra: number, ask: LikeAsk, o: { east?: boolean; beachLike?: number } = {}): Longer {
-  const xn: Record<string, number> = {}, sug: Record<string, string[]> = {};
   extra = Math.max(0, extra); // never fewer nights: shorter is planShorter's job
-  if (!knowsLikes(ask)) return { xn, nd: extra, sug };
+  if (!knowsLikes(ask)) return { xn: {}, nd: extra, sug: {} };
+  const l = byLiking(stays, extra, ask, o, false);
+  return !extra || !seaFirst(ask) || hasSeaNight(l) ? l : byLiking(stays, extra, ask, o, true);
+}
+
+function byLiking(stays: Stay[], extra: number, ask: LikeAsk, o: { east?: boolean; beachLike?: number }, seaNight: boolean): Longer {
+  const xn: Record<string, number> = {}, sug: Record<string, string[]> = {};
   // The beach tail (spec 1): the Beaches tile (or Surf), plus the popularity of the liked add-ons the trip offers at the beach
   // its first night goes to (beachPlan: a beach already at 6 nights is skipped, and a new beach's add-ons are not known).
   const sea = beachTailLike(ask), own: Record<string, number> = {};
@@ -114,7 +126,19 @@ export function planLonger(stays: Stay[], extra: number, ask: LikeAsk, o: { east
   const best = (s: Stay) => s.things.filter((x) => !x.included && !ask.ticks.includes(x.id) && !(sug[s.place] ?? []).includes(x.id) && liked(x, ask) > 0).reduce<StayThing | null>((b, x) => (!b || thingValue(x, ask) > thingValue(b, ask) ? x : b), null);
   // At most 6 nights in one beach hotel (beachPlan, Dulan 2026-12-11): a beach stop that is full gets no more.
   const canGet = (s: Stay) => s.place !== "airport" && !s.treatment && (xn[s.place] ?? 0) < MAX_ADDED_NIGHTS && !(BEACH.includes(s.place) && own[s.place] + (xn[s.place] ?? 0) >= MAX_BEACH_STAY);
+  const give = (s: Stay) => { xn[s.place] = (xn[s.place] ?? 0) + 1; const add = best(s); if (add) (sug[s.place] ??= []).push(add.id); };
   let nd = 0;
+  if (seaNight) {
+    // The night by the sea (Dulan, 2026-12-12): the beach stop with the biggest gain (the first in trip order on a tie), else the tail.
+    let pick: Stay | null = null, gain = -1;
+    for (const s of stays) {
+      if (!BEACH.includes(s.place) || !canGet(s)) continue;
+      const add = best(s), g = stayLiking(s, ask) + (add ? thingValue(add, ask) : 0);
+      if (g > gain) { pick = s; gain = g; }
+    }
+    if (pick) give(pick); else nd++;
+    extra--;
+  }
   for (let n = 0; n < extra; n++) {
     let pick: Stay | null = null, gain = 0;
     for (const s of stays) {
@@ -125,9 +149,7 @@ export function planLonger(stays: Stay[], extra: number, ask: LikeAsk, o: { east
       if (g > gain) { pick = s; gain = g; }
     }
     if (!pick || (tail > 0 && tail > gain)) { nd++; continue; }
-    xn[pick.place] = (xn[pick.place] ?? 0) + 1;
-    const add = best(pick);
-    if (add) (sug[pick.place] ??= []).push(add.id);
+    give(pick);
   }
   return { xn, nd, sug };
 }

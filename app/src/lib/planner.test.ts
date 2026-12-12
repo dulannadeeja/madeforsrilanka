@@ -58,7 +58,7 @@ const things: Record<string, PlannerThing> = Object.fromEntries(D.EXP.map((x: { 
 const CHANGED = 292, NEW_ASK = 1307, REBUILT_SETS = 326; // rebuilt trips (166) and changed groups (2026-12-11)
 // Nights by liking (Dulan, 2026-12-11): [all, only the pace count, the same trip with other nights or price, another trip].
 // Was SPREAD_SETS 471 (412 only the pace count, 59 another trip) with PR #103's spread.
-const LIKING_SETS = [405, 311, 0, 94];
+const LIKING_SETS = [405, 311, 0, 94]; // unchanged by "Beaches first: 1 night by the sea" (Dulan, 2026-12-12): the mockup sets already had one
 // Golden sets whose chosen trip is not in fitsFor's list, so its plan stops short of the nights (fix round 2, Dulan 2026-12-11):
 // ayurveda-retreat at 10 or 12 nights (its own night range), and the closest core trip when nothing fits (the-classic 3, culture-calm 8).
 const NIGHTS_OUTSIDE = 154;
