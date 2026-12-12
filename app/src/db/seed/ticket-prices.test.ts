@@ -21,7 +21,8 @@ describe("ticket prices of included activities", () => {
   });
   it("the migration fills the live database with the same prices", () => {
     const sql = readFileSync(new URL("../migrations/0009_ticket_prices.sql", import.meta.url), "utf8"), lockSql = readFileSync(new URL("../migrations/0010_ticket_locked.sql", import.meta.url), "utf8");
-    const sql38 = readFileSync(new URL("../migrations/0038_named_thing_included.sql", import.meta.url), "utf8"), old = new Set((data.EXP as { id: string }[]).map((x) => x.id));
+    // Kaudulla, included on Little Trackers, is priced the same way in 0043 (builder's call, 2026-12-12).
+    const sql38 = ["0038_named_thing_included", "0043_little_trackers"].map((f) => readFileSync(new URL(`../migrations/${f}.sql`, import.meta.url), "utf8")).join("\n"), old = new Set((data.EXP as { id: string }[]).map((x) => x.id));
     for (const [id, [a, c, g]] of list)
       if (old.has(id)) expect(sql).toContain(`SET "ticket_adult_usd" = ${a}, "ticket_child_usd" = ${c}, "ticket_group_usd" = ${g} WHERE "id" = '${id}'`);
       else expect(sql38, id).toContain(`SET "ticket_adult_usd" = ${a}, "ticket_child_usd" = ${c}, "ticket_group_usd" = ${g}, "ticket_locked" = false WHERE "id" = '${id}'`); // named things (Dulan, 2026-12-12)
@@ -30,7 +31,7 @@ describe("ticket prices of included activities", () => {
   it("a trip's named thing costs its sample 'On your trip' price: 2 adults pay exactly that price (Dulan, 2026-12-12)", () => {
     type Opt = { experienceId: string; priceFor2Usd: number; extraPersonUsd: number; onTrip?: boolean };
     const opts = [...NEW.options, ...ADDED.options] as Opt[], K = TICKETS as unknown as Record<string, number[]>;
-    for (const id of ["sinharaja", "bundala", "esala-perahera", "weligama-surf", "arugam-bay-surf", "anuradhapura", "ravana-falls", "seetha-amman"]) {
+    for (const id of ["sinharaja", "bundala", "esala-perahera", "weligama-surf", "arugam-bay-surf", "anuradhapura", "ravana-falls", "seetha-amman", "kaudulla"]) {
       const o = opts.filter((y) => y.experienceId === id && y.onTrip);
       expect(o.length, id).toBe(1);
       expect(K[id], id).toEqual([o[0].extraPersonUsd, o[0].extraPersonUsd, Math.max(0, o[0].priceFor2Usd - 2 * o[0].extraPersonUsd)]);
@@ -40,5 +41,6 @@ describe("ticket prices of included activities", () => {
     expect(K.sinharaja).toEqual([30, 30, 0]);
     expect(K.bundala).toEqual([15, 15, 55]);
     expect(K["ravana-falls"]).toEqual([0, 0, 0]);
+    expect(K.kaudulla).toEqual([30, 30, 35]); // 95 for 2 adults, 30 each more (Little Trackers, 2026-12-12)
   });
 });

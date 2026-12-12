@@ -1,5 +1,5 @@
 {
-  "_note": "SAMPLE ticket prices per included activity (Dulan, 2026-12-04: 'use these prices and build the remove tick'). Claude's researched estimates, Dulan to check. USD, our cost: [adult and 12+, child 6-11, per group (jeep, boat or site guide)]. Under 6 free. Same list as migrations 0009 (prices) and 0010 (_locked), and the mockup's TKT. _locked: the stop exists only for these (parks and rocks), so they can't be removed (Dulan, 2026-12-04). Added 2026-12-12 (Dulan): the thing each trip is named for is included, at its sample 'On your trip' price: adult = extraPersonUsd, child 6-11 = extraPersonUsd, per group = priceFor2Usd - 2 x extraPersonUsd (at least 0), so 2 adults pay exactly priceFor2Usd. Not locked (guests can Remove the ones with a price). Migration 0038.",
+  "_note": "SAMPLE ticket prices per included activity (Dulan, 2026-12-04: 'use these prices and build the remove tick'). Claude's researched estimates, Dulan to check. USD, our cost: [adult and 12+, child 6-11, per group (jeep, boat or site guide)]. Under 6 free. Same list as migrations 0009 (prices) and 0010 (_locked), and the mockup's TKT. _locked: the stop exists only for these (parks and rocks), so they can't be removed (Dulan, 2026-12-04). Added 2026-12-12 (Dulan): the thing each trip is named for is included, at its sample 'On your trip' price: adult = extraPersonUsd, child 6-11 = extraPersonUsd, per group = priceFor2Usd - 2 x extraPersonUsd (at least 0), so 2 adults pay exactly priceFor2Usd. Not locked (guests can Remove the ones with a price). Migration 0038. Kaudulla (included on Little Trackers, builder's call 2026-12-12, to confirm with Dulan) the same way: migration 0043.",
   "_locked": ["yala", "udawalawe", "minneriya", "sigiriya", "polonnaruwa"],
   "tooth": [10, 5, 10],
   "train": [6, 3, 0],
@@ -22,5 +22,6 @@
   "arugam-bay-surf": [35, 35, 0],
   "anuradhapura": [30, 30, 0],
   "ravana-falls": [0, 0, 0],
-  "seetha-amman": [0, 0, 0]
+  "seetha-amman": [0, 0, 0],
+  "kaudulla": [30, 30, 35]
 }

@@ -55,21 +55,21 @@ const things: Record<string, PlannerThing> = Object.fromEntries(D.EXP.map((x: { 
   [x.id, { id: x.id, name: x.n, kids: !!x.k, effort: x.e, feelings: x.f ?? [], months: months[x.id] ?? null, offNote: null, image: x.img, timeText: x.t }]));
 
 // Sets compared with the mockup that changed on purpose (see the comments in the test).
-const CHANGED = 292, NEW_ASK = 1307, REBUILT_SETS = 326; // rebuilt trips (166) and changed groups (2026-12-11)
+const CHANGED = 292, NEW_ASK = 1307, REBUILT_SETS = 362; // rebuilt trips (166) and changed groups (2026-12-11); 326 until Little Trackers went live (2026-12-12)
 // Nights by liking (Dulan, 2026-12-11): [all, only the pace count, the same trip with other nights or price, another trip].
 // Was SPREAD_SETS 471 (412 only the pace count, 59 another trip) with PR #103's spread.
 // [405, 311, 0, 94] until 2026-12-12. "Beaches first: 1 night by the sea" and "2 nights at a new beach" changed none of these sets (all 44
 // Beaches-first sets with nights added already had a night by the sea by liking). "A new beach never gets just 1 night" (Dulan, 2026-12-12)
 // moved them to [399, 315, 0, 84]: that night now goes to a stop, which changes some paces and trips.
-const LIKING_SETS = [399, 315, 0, 84];
+const LIKING_SETS = [385, 305, 0, 80]; // [399, 315, 0, 84] until Little Trackers went live (2026-12-12): 14 of these sets now have it and count as rebuilt
 // Golden sets whose chosen trip is not in fitsFor's list, so its plan stops short of the nights (fix round 2, Dulan 2026-12-11):
 // ayurveda-retreat at 10 or 12 nights (its own night range), and the closest core trip when nothing fits (the-classic 3, culture-calm 8).
 const NIGHTS_OUTSIDE = 154;
 // Golden sets whose ticks keep the chosen trip longer than asked, with Kotiya's "To keep {thing}…" line (Dulan, 2026-12-11: a tick keeps the trip).
 const NIGHTS_KEPT = 0;
 // Rebuilt on purpose (Dulan, 2026-12-11, final review): slower routes for 2 trips and the new Misty Hills & Sea Breeze.
-// Culture & Temples goes live with 5 nights and 2 hotels (Dulan, 2026-12-12).
-const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze", "culture-temples"];
+// Culture & Temples (5 nights, 2 hotels) and Little Trackers (families, Oct–Nov) go live (Dulan, 2026-12-12).
+const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze", "culture-temples", "little-trackers"];
 // Groups added or removed on purpose (Dulan, 2026-12-11, who-for check, migration 0034).
 const REGROUPED: Record<string, string[]> = { "summer-family": ["couples", "slow"], "full-island": ["friends"], "ramayana-trail": ["couples", "friends", "solo", "slow"],
   "beach-romance": ["slow"], "surf-chill": ["couples"], "kandy-perahera": ["slow", "solo"], "kandy-stopover": ["slow", "friends"], christmas: ["friends"] };
@@ -249,7 +249,7 @@ describe("changing one answer", () => {
   });
 });
 
-const ENGINE_SETS = 7128, ENGINE_OTHER = 249; // 93 after the slower routes, 88 after the who-for check, 241 with extra nights at stops, 249 with nights by liking (all 2026-12-11)
+const ENGINE_SETS = 7128, ENGINE_OTHER = 221; // 93 after the slower routes, 88 after the who-for check, 241 with extra nights at stops, 249 with nights by liking (all 2026-12-11); 221 with Little Trackers (2026-12-12): home and Kotiya now both pick it for many Oct–Nov family sets
 // One engine (Dulan, 2026-12-10): home "Plan your kind of trip" and the planner give the same trip for the same answers.
 describe("one engine with home", () => {
   const F: Feel[] = ["wild", "beach", "hist", "tea", "adv", "loc", "ayur"];

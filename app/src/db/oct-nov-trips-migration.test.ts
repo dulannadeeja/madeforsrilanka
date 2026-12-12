@@ -9,14 +9,14 @@ import { seed } from "./seed/seed";
 
 // Two trips that are great in October–November go live (Dulan, 2026-12-11 and 2026-12-12). The migrations must give the live database
 // exactly what the seed gives a new one, and be safe to run twice.
-const SLUGS = ["culture-temples"];
+const SLUGS = ["culture-temples", "little-trackers"];
 const list = (l: string[]) => l.map((x) => `'${x}'`).join(",");
 const run = async (pg: PGlite, f: string) => {
   const file = readFileSync(`src/db/migrations/${f}.sql`, "utf8");
   for (const s of file.split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
 };
 
-describe("Oct–Nov trips go live (migration 0042)", () => {
+describe("Oct–Nov trips go live (migrations 0042 and 0043)", () => {
   it("on a filled database gives the same rows as the seed, and is safe to run twice", async () => {
     const pg = new PGlite(), db = drizzle(pg, { schema: t });
     await migrate(db, { migrationsFolder: "src/db/migrations" }); // fresh: the new migrations must be no-ops
@@ -25,7 +25,9 @@ describe("Oct–Nov trips go live (migration 0042)", () => {
       (await pg.query(`SELECT * FROM trips WHERE slug IN (${list(SLUGS)}) ORDER BY slug`)).rows,
       (await pg.query(`SELECT trip_slug,variant,position,day_label,place_text,title,effort,included,add_ons,note FROM trip_days WHERE trip_slug IN (${list(SLUGS)}) ORDER BY 1,2,3`)).rows,
       (await pg.query(`SELECT * FROM trip_routes WHERE trip_slug IN (${list(SLUGS)}) ORDER BY 1,2`)).rows,
-      (await pg.query(`SELECT name,trip_slugs FROM trip_groups ORDER BY position`)).rows]);
+      (await pg.query(`SELECT name,trip_slugs FROM trip_groups ORDER BY position`)).rows,
+      (await pg.query(`SELECT * FROM season_types WHERE code = 'O'`)).rows,
+      (await pg.query(`SELECT id,ticket_adult_usd,ticket_child_usd,ticket_group_usd,ticket_locked FROM experiences WHERE id = 'kaudulla'`)).rows]);
     const before = await snap();
     // The live database before 0042: Culture & Temples hidden, sent to Misty Hills, 4 nights and 3 hotels, not in a group.
     await pg.exec(`
@@ -39,9 +41,14 @@ describe("Oct–Nov trips go live (migration 0042)", () => {
         ('culture-temples','main',1,'Day 2','Dambulla and Sigiriya','Cave temple, then the rock','Moderate',ARRAY['dambulla'],ARRAY['sigiriya','polonnaruwa']),
         ('culture-temples','main',2,'Day 3','Kandy','Temple of the Tooth','Easy',ARRAY['tooth'],'{}'),
         ('culture-temples','main',3,'Day 4','Tea country','Tea factory','Easy',ARRAY['tea'],'{}');
-      UPDATE trip_groups SET trip_slugs = array_remove(trip_slugs, 'culture-temples');`);
+      UPDATE trip_groups SET trip_slugs = array_remove(trip_slugs, 'culture-temples');
+      -- Before 0043: no Little Trackers, no season type O, Kaudulla with its park ticket only (migration 0015).
+      DELETE FROM trips WHERE slug = 'little-trackers';
+      DELETE FROM season_types WHERE code = 'O';
+      UPDATE experiences SET ticket_adult_usd = 25, ticket_child_usd = 15, ticket_group_usd = NULL WHERE id = 'kaudulla';
+      UPDATE trip_groups SET trip_slugs = array_remove(trip_slugs, 'little-trackers');`);
     expect(await snap()).not.toBe(before);
-    for (let i = 0; i < 2; i++) await run(pg, "0042_culture_temples");
+    for (let i = 0; i < 2; i++) for (const f of ["0042_culture_temples", "0043_little_trackers"]) await run(pg, f);
     expect(await snap()).toBe(before);
   }, 60_000);
 });

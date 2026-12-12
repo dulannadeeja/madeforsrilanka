@@ -149,8 +149,8 @@
     ],
     "sample": true
    },
-   "ticketAdultUsd": 25,
-   "ticketChildUsd": 15,
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
    "ticketIsSample": true,
    "kmFromStay": 28,
    "isSample": true,
