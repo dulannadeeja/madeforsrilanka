@@ -5,7 +5,7 @@ import { getTripDetail, type TripDetail } from "@/lib/data/trip";
 import { canCut, canHold, chooseTrip, fitsFor, kotiyaAsk, kotiyaNights, nightsDelta, nightsNote, people, planPrice, planQuery, type Answers, type Feel, type PlannerTrip } from "@/lib/planner";
 import { experiencePrice, priceTrip } from "@/lib/pricing";
 import { BEACH, MAX_ADDED_NIGHTS, MAX_BEACH_STAY, addNights, cutNights, dayPlaces, isDeparture, maxShorter, stayNights } from "./days";
-import { beachTailLike, buildStays, byLiking, fitsWith, hasSeaNight, oneNightNewBeach, planLonger, seaFirst, planShorter, stayLiking, thingValue, type LikeAsk, type Stay, type StayThing } from "./liking";
+import { beachTailLike, buildStays, byLiking, fitsWith, hasSeaNight, oneNightNewBeach, planHeld, planLonger, seaFirst, planShorter, stayLiking, thingValue, type LikeAsk, type Stay, type StayThing } from "./liking";
 import { derive, planFromQuery, planToQuery, toTripPlan } from "./plan";
 import { plannerCost } from "./cost-info";
 import { quote } from "@/lib/booking/quote";
@@ -664,5 +664,41 @@ describe("16. a new beach never gets just 1 night (Dulan, 2026-12-12)", () => {
     expect(bad).toEqual([]);
     expect(held.length, held.join("\n")).toBe(HELD);
     expect(booked).toBeGreaterThan(10);
+  }, 600_000);
+  it("a tick never stops Kotiya short (builder's call, 2026-12-12): the three review cases reach the nights", () => {
+    for (const [slug, who, feel, x, tick] of [["tea-hills-trains", "couple", ["beach", "tea"], 7, "peradeniya-gardens"], ["slow-gentle", "couple", ["hist", "loc", "adv"], 13, "ella-rock"],
+      ["green-season-east", "couple", ["hist"], 10, "trinco-whales"]] as [string, Answers["who"], Feel[], number, string][]) {
+      const t = D.trips[slug], a = ask(t, t.nights + x, feel, { who, do: [tick] }), at = `${slug} ${feel} +${x} ${tick}`;
+      expect(t.adds, at).toContain(tick);
+      // With the tick placing the nights, the stops fill and 1 night is left: that plan stops 1 short.
+      expect(planHeld(t.stays!, x, kotiyaAsk(a, t), { east: t.east }).held, at).toBe(x - 1);
+      expect(canHold(a, t, t.nights + x), at).toBe(true);
+      expect(nightsDelta(a, t), at).toBe(x);
+      const k = kotiyaNights(a, t, D.things), bare = planHeld(t.stays!, x, kotiyaAsk(a, t, false), { east: t.east });
+      expect({ xn: k.xn, nd: k.nd }, at).toEqual({ xn: bare.xn, nd: bare.nd }); // the tiles-only placement
+      expect(oneNightNewBeach(t.stays!, { xn: k.xn, nd: k.nd, sug: {} }, t.east), at).toBe(false);
+      const d = pageOf(t, a);
+      expect(d.nights, at).toBe(t.nights + x);
+      expect(d.price.total, at).toBe(planPrice(a, t, D.settings, D.prices, D.vehicles).total);
+      expect(planQuery(a, t, D.things).toString(), at).toContain(tick); // the ticked thing stays in the trip
+    }
+  });
+  it("every trip × tile sets × +1…+14 × each single tick the trip offers: canHold ⇔ Kotiya reaches the nights, no 1-night new beach; Kotiya = trip page = Book (sampled)", async () => {
+    const SETS: Feel[][] = [[], ["beach"], ["beach", "wild"], ["beach", "hist"], ["beach", "tea"], ["tea", "hist"], ["wild"], ["tea"], ["hist"], ["loc"], ["adv"], ["wild", "beach"], ["hist", "loc", "adv"]];
+    const bad: string[] = []; let n = 0, priced = 0, booked = 0;
+    for (const t of Object.values(D.trips)) for (const feel of SETS) for (let x = 1; x <= 14; x++) for (const tick of [...new Set(t.adds)]) {
+      const a = ask(t, t.nights + x, feel.length ? feel : undefined, { do: [tick] }), k = kotiyaNights(a, t), got = nightsDelta(a, t), at = `${t.slug} ${feel} +${x} ${tick}`;
+      n++;
+      if (canHold(a, t, t.nights + x) !== (got === x)) bad.push(`${at}: canHold ${canHold(a, t, t.nights + x)}, Kotiya +${got}`);
+      if (oneNightNewBeach(t.stays!, { xn: k.xn, nd: k.nd, sug: {} }, t.east)) bad.push(`${at}: 1 night at a new beach`);
+      if (n % 97 === 0) {
+        const d = pageOf(t, a), p = planPrice(a, t, D.settings, D.prices, D.vehicles); priced++;
+        if (d.price.total !== p.total || d.nights !== t.nights + got) bad.push(`${at}: page ${d.nights}n ${d.price.total}, Kotiya ${p.total}`);
+        if (priced % 8 === 0) { const q = await quote(`trip=${t.slug}&${planQuery(a, t, D.things)}`); if (q?.total !== p.total) bad.push(`${at}: Book ${q?.total}, Kotiya ${p.total}`); booked++; }
+      }
+    }
+    expect(bad.slice(0, 20)).toEqual([]);
+    expect(n).toBeGreaterThan(60_000);
+    expect(booked).toBeGreaterThan(50);
   }, 600_000);
 });

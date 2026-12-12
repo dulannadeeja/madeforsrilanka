@@ -158,6 +158,21 @@ const bestAdd = (s: Stay, ask: LikeAsk, sug: Record<string, string[]>) =>
   s.things.filter((x) => !x.included && !ask.ticks.includes(x.id) && !(sug[s.place] ?? []).includes(x.id) && liked(x, ask) > 0).reduce<StayThing | null>((b, x) => (!b || thingValue(x, ask) > thingValue(b, ask) ? x : b), null);
 
 /**
+ * The stop with the biggest gain = its liking + its best add-on (the first in trip order on a tie). `likedOnly`: only a stop with a liked
+ * thing or a liked add-on, and only a gain above 0 (popularity alone never makes a stop a candidate); else any stop (gain from 0 up).
+ */
+function bestStop(stays: Stay[], ask: LikeAsk, sug: Record<string, string[]>, likedOnly: boolean) {
+  let pick: Stay | null = null, gain = likedOnly ? 0 : -1;
+  for (const s of stays) {
+    const add = bestAdd(s, ask, sug);
+    if (likedOnly && !add && !counted(s, ask).some((x) => liked(x, ask) > 0)) continue;
+    const g = stayLiking(s, ask) + (add ? thingValue(add, ask) : 0);
+    if (g > gain) { pick = s; gain = g; }
+  }
+  return { pick, gain };
+}
+
+/**
  * A new beach never gets just 1 night (Dulan, 2026-12-12). While the plan's beach nights would put 1 night at a beach the trip has
  * not slept at, 1 beach night moves: (1) to the liked stop with room and the biggest gain (as byLiking; first in trip order on a tie),
  * (2) else to the last stop on the route with room, (3) else it stays at the beach (no stop has room). 2+ nights at a new beach stay.
@@ -167,13 +182,7 @@ export function noLoneNewBeach(stays: Stay[], l: Longer, ask: LikeAsk, east = fa
   let nd = l.nd;
   while (oneNightNewBeach(stays, { xn, nd, sug }, east)) {
     const own = ownNights(stays, xn), room = stays.filter((s) => hasRoom(s, xn, own));
-    let pick: Stay | null = null, gain = 0;
-    for (const s of room) {
-      const add = bestAdd(s, ask, sug);
-      if (!add && !counted(s, ask).some((x) => liked(x, ask) > 0)) continue;
-      const g = stayLiking(s, ask) + (add ? thingValue(add, ask) : 0);
-      if (g > gain) { pick = s; gain = g; }
-    }
+    let pick = bestStop(room, ask, sug, true).pick;
     pick ??= room.at(-1) ?? null;
     if (!pick) break; // (3) no stop has room: the beach keeps it
     xn[pick.place] = (xn[pick.place] ?? 0) + 1; nd--;
@@ -201,24 +210,12 @@ export function byLiking(stays: Stay[], extra: number, ask: LikeAsk, o: { east?:
   extra -= nd;
   if (seaNight) {
     // The night by the sea (Dulan, 2026-12-12): the beach stop with the biggest gain (the first in trip order on a tie), else the tail.
-    let pick: Stay | null = null, gain = -1;
-    for (const s of stays) {
-      if (!BEACH.includes(s.place) || !canGet(s)) continue;
-      const add = best(s), g = stayLiking(s, ask) + (add ? thingValue(add, ask) : 0);
-      if (g > gain) { pick = s; gain = g; }
-    }
+    const { pick } = bestStop(stays.filter((s) => BEACH.includes(s.place) && canGet(s)), ask, sug, false);
     if (pick) give(pick); else nd++;
     extra--;
   }
   for (let n = 0; n < extra; n++) {
-    let pick: Stay | null = null, gain = 0;
-    for (const s of stays) {
-      if (!canGet(s)) continue;
-      const add = best(s);
-      if (!add && !counted(s, ask).some((x) => liked(x, ask) > 0)) continue;
-      const g = stayLiking(s, ask) + (add ? thingValue(add, ask) : 0);
-      if (g > gain) { pick = s; gain = g; }
-    }
+    const { pick, gain } = bestStop(stays.filter(canGet), ask, sug, true);
     if (!pick || (tail > 0 && tail > gain)) { nd++; continue; }
     give(pick);
   }

@@ -58,8 +58,10 @@ const things: Record<string, PlannerThing> = Object.fromEntries(D.EXP.map((x: { 
 const CHANGED = 292, NEW_ASK = 1307, REBUILT_SETS = 326; // rebuilt trips (166) and changed groups (2026-12-11)
 // Nights by liking (Dulan, 2026-12-11): [all, only the pace count, the same trip with other nights or price, another trip].
 // Was SPREAD_SETS 471 (412 only the pace count, 59 another trip) with PR #103's spread.
-const LIKING_SETS = [399, 315, 0, 84]; // unchanged by "Beaches first: 1 night by the sea" (Dulan, 2026-12-12): all 44 Beaches-first sets with nights added already had one by liking.
-// Was [405, 311, 0, 94] before "a new beach never gets just 1 night" (Dulan, 2026-12-12): that night now goes to a stop, which changes some paces and trips.
+// [405, 311, 0, 94] until 2026-12-12. "Beaches first: 1 night by the sea" and "2 nights at a new beach" changed none of these sets (all 44
+// Beaches-first sets with nights added already had a night by the sea by liking). "A new beach never gets just 1 night" (Dulan, 2026-12-12)
+// moved them to [399, 315, 0, 84]: that night now goes to a stop, which changes some paces and trips.
+const LIKING_SETS = [399, 315, 0, 84];
 // Golden sets whose chosen trip is not in fitsFor's list, so its plan stops short of the nights (fix round 2, Dulan 2026-12-11):
 // ayurveda-retreat at 10 or 12 nights (its own night range), and the closest core trip when nothing fits (the-classic 3, culture-calm 8).
 const NIGHTS_OUTSIDE = 154;

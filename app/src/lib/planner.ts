@@ -198,7 +198,8 @@ export const kotiyaAsk = (a: Answers, t: PlannerTrip, withTicks = true): LikeAsk
  * a tick keeps the trip). With the ticks the trip offers it is what kotiyaNights really cuts; any shortfall is its `keep`. */
 export const canCut = (a: Answers, t: PlannerTrip, withTicks = false) => (t.stays ? planShorter(t.stays, t.nights, kotiyaAsk(a, t, withTicks)).done : t.maxShort);
 /** Can Kotiya set this trip to n nights when n is longer (at most 14 more)? Not when every stop is full and 1 night would be left for a new
- * beach (planHeld; Dulan, 2026-12-12): then the trip is not offered at that length. Tiles only, like canCut (the same as with ticks: a full trip is full). */
+ * beach (planHeld; Dulan, 2026-12-12): then the trip is not offered at that length. Tiles only, like canCut, so a tick never changes the trip.
+ * A tick can fill stops differently, so kotiyaNights uses the tiles-only placement when the two disagree on how far the trip reaches. */
 export const canHold = (a: Answers, t: PlannerTrip, n: number, withTicks = false) =>
   n <= t.nights || (n <= t.nights + 14 && (!t.stays || planHeld(t.stays, n - t.nights, kotiyaAsk(a, t, withTicks), { east: t.east }).held === n - t.nights));
 
@@ -300,7 +301,12 @@ export function kotiyaNights(a: Answers, t: PlannerTrip, things?: Record<string,
     const thing = done < Math.min(-d, canCut(a, t)) ? cutBlocker(t.stays, cut, ask) : null;
     return { ...none, cut, ...(thing ? { keep: { thing, short: -d - done, nights: t.nights - done } } : {}) };
   }
-  const l = planHeld(t.stays, Math.min(14, d), ask, { east: t.east }), ok = (id: string) => t.adds.includes(id) && (!things || addOk(a, things[id]));
+  // A tick never stops Kotiya short of the nights (builder's call, 2026-12-12): when the plan with ticks reaches a different length than the
+  // tiles-only plan (fitsFor's canHold), the tiles-only placement is used. Ticked things stay in the trip; a longer trip never removes anything.
+  let l = planHeld(t.stays, Math.min(14, d), ask, { east: t.east });
+  const bare = l.held < Math.min(14, d) || ask.ticks.length ? planHeld(t.stays, Math.min(14, d), kotiyaAsk(a, t, false), { east: t.east }) : l;
+  if (bare.held !== l.held) l = bare;
+  const ok = (id: string) => t.adds.includes(id) && !ask.ticks.includes(id) && (!things || addOk(a, things[id]));
   const sug = Object.fromEntries(Object.entries(l.sug).map(([p, ids]) => [p, ids.filter(ok)]).filter(([, ids]) => ids.length));
   return { nd: l.nd, xn: l.xn, cut: {}, sug };
 }
