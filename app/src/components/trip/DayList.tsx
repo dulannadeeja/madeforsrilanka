@@ -84,7 +84,7 @@ const nightText = (T: TripCtx, place: string, td: DaysT, tl: (l: "Simple" | "Bou
   return h ? td("hotelLine", { hotel: h, level: tl(lv) }) : "";
 };
 
-const outline = "inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full bg-card px-4 text-left shadow-[inset_0_0_0_1px_var(--color-sand)]";
+const outline = "inline-flex min-h-[44px] w-fit max-w-full items-center gap-2 rounded-full bg-card px-4 text-left shadow-[inset_0_0_0_1px_var(--color-sand)]";
 /** "Add a night in Ella · +USD 120", or "Remove the added night" (Dulan, 2026-12-06). Only on the first day that sleeps at the stop. */
 function NightButton({ r }: { r: Row }) {
   const T = useTrip(), td = useTranslations("Trip.Days"), added = T.xn[r.to] ?? 0;
@@ -92,7 +92,7 @@ function NightButton({ r }: { r: Row }) {
   const setN = (n: number) => T.set({ xn: { ...T.xn, [r.to]: n } });
   return (
     <span className="flex flex-wrap gap-2">
-      {added < MAX_ADDED_NIGHTS && <button type="button" onClick={() => setN(added + 1)} className={outline}><span aria-hidden>+</span>{td("addNight", { place: placeName(T.t, r.to) })} <AddPrice usd={T.nightPrice(r.to)} /></button>}
+      {added < MAX_ADDED_NIGHTS && <button type="button" onClick={() => setN(added + 1)} className={outline}><span className="min-w-0"><span aria-hidden>+ </span>{td("addNight", { place: placeName(T.t, r.to) })} <AddPrice usd={T.nightPrice(r.to)} /></span></button>}
       {added > 0 && <button type="button" onClick={() => setN(added - 1)} className="inline-flex min-h-[44px] items-center px-1 font-medium underline underline-offset-4">{td("removeNight")}</button>}
     </span>
   );
@@ -118,7 +118,7 @@ function LongDay({ r }: { r: Row }) {
       {l && <p>{td.rich("long", { time: driveTime(l.minutes, tdr), drive: driveTime(l.driving, tdr), b })}</p>}
       {cl.map((c) => <p key={c.id}>{c.why === "slot" && !c.other ? td.rich("clashFull", { name: name(c.id), b }) : td.rich("clash", { name: name(c.id), why: c.why, other: c.other ? name(c.other) : "", b })}</p>)}
       <div className="flex flex-wrap gap-2">
-        {canNight && first >= 0 && <button type="button" onClick={() => T.set({ xn: { ...T.xn, [r.to]: (T.xn[r.to] ?? 0) + 1 } })} className={outline}>{td("addNight", { place: placeName(T.t, r.to) })} <AddPrice usd={T.nightPrice(r.to)} /></button>}
+        {canNight && first >= 0 && <button type="button" onClick={() => T.set({ xn: { ...T.xn, [r.to]: (T.xn[r.to] ?? 0) + 1 } })} className={outline}><span className="min-w-0">{td("addNight", { place: placeName(T.t, r.to) })} <AddPrice usd={T.nightPrice(r.to)} /></span></button>}
         {out.map((id) => <button key={id} type="button" onClick={() => T.set({ adds: T.plan.adds.filter((a) => a !== id) })} className={outline}>{td("takeOut", { name: T.t.experiences[id]?.name ?? id })}</button>)}
       </div>
     </div>
