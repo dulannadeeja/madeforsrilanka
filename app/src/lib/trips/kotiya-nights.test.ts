@@ -203,8 +203,9 @@ describe("Kotiya's nights by what the guest likes", () => {
  * twice adds the nights together" is not used (each stay is its own; no stop is removed), so cases that need it can miss.
  */
 // "get" misses, each a reasoned disagreement (task-5 report): ayurretreat-ayur-plus3 (the expert wants the treatment stay longer;
-// the spec never adds nights to treatment days, so all 3 go by the sea).
-const EXPERT_MISSES = 1;
+// the spec never adds nights to treatment days, so all 3 go by the sea); classic-beach-plus3 (the expert wants beach nights after the trip;
+// all 3 go to Galle, the trip's own beach stop, since a new beach never gets just 1 night: was Galle 2 + 1 at Mirissa; Dulan, 2026-12-12).
+const EXPERT_MISSES = 2; // was 1
 // "keep" stops cut because no other stay could lose a night (the expert counts a place slept twice as one stay, or the other stay's
 // things would not fit): deepdive-hist-minus3, east-beach-minus2, family-wildbeach-minus3, surf-beach-minus1-keep-mirissa,
 // perahera-wild-minus1, summerhoney-beach-minus2. Kotiya cuts the least-liked stay that fits, so the trip still meets the nights.
