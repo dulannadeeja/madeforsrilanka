@@ -187,6 +187,8 @@ export const tripRoutes = pgTable("trip_routes", {
   variant: text("variant").notNull().default("main"),
   label: text("label"),
   placeIds: text("place_ids").array().notNull(),
+  // The months (0–11) this route runs, for a trip with a route per season (Ride the Waves): home and Kotiya use the route of the guest's month (Dulan, 2026-12-12). null = any month.
+  months: smallint("months").array(),
 }, (t) => [primaryKey({ columns: [t.tripSlug, t.variant] })]);
 
 export const tripDays = pgTable("trip_days", {

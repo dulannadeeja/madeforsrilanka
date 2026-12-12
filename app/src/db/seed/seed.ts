@@ -130,7 +130,7 @@ export async function seed(db: Db) {
         D.STOPS.forEach((s: any, i: number) => days.push({ tripSlug: x.slug, variant: "main", position: i, dayLabel: s.d,
           placeText: s.n, title: s.t, effort: s.e, included: D.CINC[i] ?? [], addOns: D.CADDS[i] ?? [], note: s.w }));
       } else if (x.alt) {
-        for (const [variant, a] of Object.entries<any>(x.alt)) { routes.push({ tripSlug: x.slug, variant, label: a.label, placeIds: a.r }); addDays(x.slug, variant, a.d); }
+        for (const [variant, a] of Object.entries<any>(x.alt)) { routes.push({ tripSlug: x.slug, variant, label: a.label, placeIds: a.r, months: a.mo ?? null }); addDays(x.slug, variant, a.d); }
       } else {
         if (D.TROUTE[x.slug]) routes.push({ tripSlug: x.slug, variant: "main", placeIds: D.TROUTE[x.slug] });
         if (D.TDAYS[x.slug]) addDays(x.slug, "main", D.TDAYS[x.slug]);

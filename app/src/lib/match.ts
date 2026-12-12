@@ -20,7 +20,24 @@ export type MatchTrip = { slug: string; nights: number; whoFor: string[]; isPick
   /** The trip has Ayurveda treatments: shown only when Ayurveda is ticked (tripAllowed). */
   treatment?: boolean;
   /** The trip's season type: great and OK months, and the note for an OK month. null = good all year. */
-  season: { great: number[]; ok: number[]; okNote: string | null } | null; days: MatchDay[] };
+  season: { great: number[]; ok: number[]; okNote: string | null } | null; days: MatchDay[];
+  /** A trip with a route per season (Ride the Waves): each route's months and days; `days` is the first route (Dulan, 2026-12-12). */
+  routes?: MatchRoute[] };
+/** One route of a trip with a route per season: the months it runs (0–11; null = any) and its days. */
+export type MatchRoute = { variant: string; months: number[] | null; days: MatchDay[] };
+/**
+ * The route for the guest's time (Dulan, 2026-12-12): the route that runs in most of the guest's months (first route on a tie).
+ * No time, or no route runs then: null, and the first route is used, as before.
+ */
+export function routeFor<R extends { months: readonly number[] | null }>(routes: readonly R[] | undefined, when: When | null | undefined): R | null {
+  if (!routes?.length || !when) return null;
+  const m = monthsOf(when);
+  let best: R | null = null, most = 0;
+  for (const r of routes) { const k = r.months ? m.filter((x) => r.months!.includes(x)).length : 0; if (k > most) { best = r; most = k; } }
+  return best;
+}
+/** The days a trip has in the guest's time: its route by month, else its first route. */
+export const daysFor = (T: Pick<MatchTrip, "days" | "routes">, when: When | null | undefined) => routeFor(T.routes, when)?.days ?? T.days;
 /** months: the months it runs (0–11); null or missing = all year. */
 export type MatchThing = { name: string; feelings: string[]; months?: readonly number[] | null };
 /** One "why it fits" line: a thing to do on that day, or nights at a beach stop. */
@@ -76,7 +93,8 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
   const hm = !!ask.hm || ask.who === "honeymoon", who = ask.who === "honeymoon" ? "couples" : ask.who;
   const has = (id: string, f: Feel) => !!things[id] && (f === "ayur" ? AYUR_THINGS.includes(id) : things[id].feelings.some((t) => FEEL_TAGS[f].includes(t)));
   return trips.filter((T) => tripAllowed(T, { ...ask, hm })).map((T) => {
-    const D = T.days.map((d) => ({ ...d, coast: beachDays([d]), place: d.placeText.split(" to ").pop() ?? d.placeText }));
+    const days = daysFor(T, when); // the route of the guest's month (Dulan, 2026-12-12)
+    const D = days.map((d) => ({ ...d, coast: beachDays([d]), place: d.placeText.split(" to ").pop() ?? d.placeText }));
     const inc = new Set(D.flatMap((d) => d.included)), all = new Set([...inc, ...D.flatMap((d) => d.addOns)]);
     let fs = 0, ws = 0;
     feel.forEach((f, j) => {
@@ -104,7 +122,7 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
     const mo = when ? monthsOf(when) : null;
     const closed = mo ? [...inc].filter((id) => { const x = things[id]?.months; return !!x && !x.some((m) => mo.includes(m)); }) : [];
     const cf = 0.85 ** closed.length;
-    const cm = (calm?.fewer && tooFast(paceOf(T.days, T.nights, calm.nights ?? T.nights, { stays: calm.stays?.(T.slug), ask: calm.ask, east: T.seasonType === "S" })) ? 0.6 : 1) * (calm?.noClimb && T.days.some((d) => d.effort === "Hard") ? 0.6 : 1);
+    const cm = (calm?.fewer && tooFast(paceOf(days, T.nights, calm.nights ?? T.nights, { stays: calm.stays?.(T.slug), ask: calm.ask, east: T.seasonType === "S" })) ? 0.6 : 1) * (calm?.noClimb && days.some((d) => d.effort === "Hard") ? 0.6 : 1);
     // Honeymoon (Dulan, 2026-12-10): up to +25% for the share of days with a romantic thing to do.
     const rom = hm && D.length ? D.filter((d) => [...d.included, ...d.addOns].some((id) => things[id]?.feelings.includes("rom"))).length / D.length : 0;
     return { T, D, sf, fit, lf, closed, only, score: cm * (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? 1.05 : 1) * (1 + 0.25 * rom) };
