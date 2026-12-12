@@ -4,6 +4,7 @@ import data from "./mockup-data.json";
 import NEW from "./things-new.json";
 import OLDPH from "./old-thing-photos.json";
 import POP from "./popularity.json";
+import TICKETS from "./ticket-prices.json";
 
 /** The 84 things to do from research/things-to-do (decisions.md 2026-12-05): one list for the seed and the live-database migration. */
 type Photo = { src: string; by: string; lic: string; url: string };
@@ -84,10 +85,16 @@ describe("84 new things to do", () => {
     const sql = readFileSync(new URL("../migrations/0023_park_prices.sql", import.meta.url), "utf8");
     for (const id of ["kaudulla", "bundala", "wasgamuwa"]) {
       const x = X.find((y) => y.id === id)! as unknown as { fromPriceUsd: number; ticketAdultUsd: number; details: { inc: string[] } };
-      expect(x.fromPriceUsd, id).toBeGreaterThanOrEqual(Math.ceil(2 * x.ticketAdultUsd * 1.18 + 10 * 1.18)); // never below the tickets alone
+      const adult = (TICKETS as unknown as Record<string, number[]>)[id]?.[0] ?? x.ticketAdultUsd; // ticket-prices.json is the one source where it has the thing (2026-12-12)
+      expect(adult, id).toBeGreaterThan(0);
+      expect(x.fromPriceUsd, id).toBeGreaterThanOrEqual(Math.ceil(2 * adult * 1.18 + 10 * 1.18)); // never below the tickets alone
       expect(x.details.inc).toContain("Jeep and park service charge");
       for (const o of O.filter((y) => y.experienceId === id)) expect(o.priceFor2Usd, id).toBe(x.fromPriceUsd);
       expect(sql).toContain(`SET "price_for_2_usd" = ${x.fromPriceUsd}, "extra_person_usd" = ${O.find((y) => y.experienceId === id)!.extraPersonUsd} WHERE "experience_id" = '${id}'`);
     }
+  });
+  it("ticket-prices.json is the one source of a thing's trip ticket: no other ticket for it here (2026-12-12)", () => {
+    const K = Object.keys(TICKETS).filter((k) => !k.startsWith("_")), T = NEW.experiences as unknown as { id: string; ticketAdultUsd: number | null; ticketChildUsd: number | null }[];
+    for (const x of T.filter((y) => K.includes(y.id))) expect([x.ticketAdultUsd, x.ticketChildUsd], x.id).toEqual([null, null]);
   });
 });

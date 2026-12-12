@@ -315,8 +315,8 @@
     ],
     "sample": true
    },
-   "ticketAdultUsd": 30,
-   "ticketChildUsd": 15,
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
    "ticketIsSample": true,
    "kmFromStay": 2,
    "isSample": true,
@@ -3598,7 +3598,7 @@
     ],
     "sample": true
    },
-   "ticketAdultUsd": 11,
+   "ticketAdultUsd": null,
    "ticketChildUsd": null,
    "ticketIsSample": true,
    "kmFromStay": 33,
@@ -3683,7 +3683,7 @@
     ],
     "sample": true
    },
-   "ticketAdultUsd": 12,
+   "ticketAdultUsd": null,
    "ticketChildUsd": null,
    "ticketIsSample": true,
    "kmFromStay": 10,
