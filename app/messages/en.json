@@ -29,7 +29,7 @@
     "germanSoon": "German pages are coming",
     "tripNames": {
       "the-classic": "1-Week Sri Lanka Tour with Driver-Guide",
-      "deep-dive": "11-Day Sri Lanka Tour: Old Cities & Hills",
+      "deep-dive": "12-Day Sri Lanka Tour: Old Cities & Hills",
       "full-island": "2-Week Sri Lanka Tour with Beach Days",
       "grand-island": "3-Week Sri Lanka Tour with Beach Week"
     },
@@ -453,7 +453,7 @@
   "PlanKind": {
     "onlyIn": "Only in {months}",
     "step1": "What calls you?",
-    "step1Hint": "Pick 1 or 2.",
+    "step1Hint": "Pick 1 to 3.",
     "step2": "Who's coming?",
     "step2Hint": "Optional",
     "step3": "When?",
@@ -464,7 +464,8 @@
       "hist": "Climb the palace on a rock",
       "tea": "Walk by a lake in the tea hills",
       "adv": "Fly over the hills on a zipline",
-      "loc": "Cook rice and curry with a family"
+      "loc": "Cook rice and curry with a family",
+      "ayur": "Unwind with daily Ayurveda treatments"
     },
     "when": {
       "dec-mar": "Dec–Mar",
@@ -482,6 +483,7 @@
     "why": "{day} · {what}",
     "addOn": "{name} (add-on)",
     "coast": "{nights, plural, one {On the coast} other {# days on the coast}} · {place}",
+    "treat": "Ayurveda treatments",
     "from": "from {price} for 2",
     "kotiya": "Kotiya, our leopard guide",
     "nights": "{nights} nights",
@@ -494,7 +496,8 @@
         "hist": "A palace on a rock! The climb is fun.",
         "tea": "Cool tea hills, high above the clouds. Lovely.",
         "adv": "Hidden waterfalls! Hold on, the road is bumpy.",
-        "loc": "Rice and curry with a family. My favourite kind of day."
+        "loc": "Rice and curry with a family. My favourite kind of day.",
+        "ayur": "Ayurveda days? Warm oils and long naps. I'm in."
       },
       "frag": {
         "wild": "leopards",
@@ -502,11 +505,13 @@
         "hist": "old kings",
         "tea": "tea hills",
         "adv": "waterfalls",
-        "loc": "village food"
+        "loc": "village food",
+        "ayur": "Ayurveda"
       },
       "pair0": "{A} and {b}? Great mix. I know trips for both.",
       "pair1": "Ooh, {a} and {b}. Let me find the right trip.",
       "pair2": "{A} plus {b}. Good taste! Look at these trips.",
+      "three": "{A}, {b} and {c}? A lovely mix. Here are the trips I'd start with.",
       "when": {
         "dec-mar": "December to March? A good time for the south coast beaches.",
         "apr-may": "April and May? The east coast beaches start their season.",
@@ -529,8 +534,8 @@
       },
       "deep-dive": {
         "best": "Heart of the Island is my best fit: big sights at a slower pace, with old cities and hidden falls.",
-        "shorter": "Less time? Heart of the Island is 10 nights of big sights, from Polonnaruwa ruins to hidden falls.",
-        "longer": "More time? Heart of the Island has 10 nights, so Polonnaruwa by bike and hidden falls by 4×4 fit in.",
+        "shorter": "Less time? Heart of the Island is 11 nights of big sights, from Polonnaruwa ruins to hidden falls.",
+        "longer": "More time? Heart of the Island has 11 nights, so Polonnaruwa by bike and hidden falls by 4×4 fit in.",
         "also": "Also look at Heart of the Island. Cycle through old city ruins, then find hidden waterfalls by 4×4."
       },
       "full-island": {
@@ -574,6 +579,12 @@
         "shorter": "Less time? Misty Hills & the Blue Train is just 4 nights: Kandy, tea country and the Ella train.",
         "longer": "More time? Misty Hills & the Blue Train has 4 nights: a tea factory tasting, then the Ella train.",
         "also": "Also try Misty Hills & the Blue Train. Cool tea hills, a tea tasting and a ride on the Ella train."
+      },
+      "hills-sea-breeze": {
+        "best": "Misty Hills & Sea Breeze is my best fit: cool tea hills, the Ella train, then two quiet nights at Galle Fort.",
+        "shorter": "Less time? Misty Hills & Sea Breeze is 6 nights: Kandy, the Ella train and Galle Fort.",
+        "longer": "More time? Misty Hills & Sea Breeze has 6 nights and only 3 hotels: hills first, then the sea.",
+        "also": "Also try Misty Hills & Sea Breeze. The Ella train through tea hills, then sunset on the Galle Fort walls."
       },
       "beach-romance": {
         "best": "Barefoot South Coast is my best fit for beach time: Galle Fort, two days in Mirissa, then Elpitiya.",
@@ -630,7 +641,7 @@
         "also": "Also try Sunrise Coast & Ancient Kings. Elephants at Minneriya, then the Ella train."
       },
       "summer-family": {
-        "best": "With kids? Elephants & Sandcastles is my best fit: short drives, elephants and days in Trincomalee.",
+        "best": "With kids, or want easy days? Elephants & Sandcastles is my best fit: short drives, elephants and days in Trincomalee.",
         "shorter": "Less time? Elephants & Sandcastles is 14 nights: Minneriya, Trincomalee, Kandy, Ella, then Udawalawe.",
         "longer": "More time? Elephants & Sandcastles has 14 nights, with two elephant outings: Minneriya and Udawalawe.",
         "also": "Also try Elephants & Sandcastles. Two elephant outings and short drives, for June to September."
@@ -1150,6 +1161,10 @@
       "easy": "Easy",
       "beachLabel": "Day {range} · Beach at the end",
       "beachTitle": "{n} extra nights by the sea",
+      "beachLabel2": "Day {range} · A second beach",
+      "beachStay": "{n, plural, one {# night} other {# nights}} by the sea in {place}",
+      "beachFirst": "Your first beach hotel",
+      "beachMove": "A new beach hotel after {from}: at most 6 nights in one place",
       "east": "On the dry east coast",
       "south": "In the south, near Mirissa or Galle",
       "withBreakfast": "{text} · Breakfast included",
@@ -1167,6 +1182,7 @@
       "sample": "Sample day plan. We fit it around you.",
       "added": "({n} added)",
       "addNight": "Add a night in {place}",
+      "extraDay": "Your extra day: {thing}",
       "removeNight": "Remove the added night",
       "long": "<b>This day becomes about {time}</b> ({drive} of it driving). A good day is up to 10 h.",
       "longSub": "about {time} · long day",
@@ -1205,6 +1221,7 @@
       },
       "total": "Total",
       "aboutPP": "about {price} per person",
+      "xmasNote": "Hotel nights from 20 Dec to 5 Jan cost more. You see the exact price when you pick your date.",
       "who": "Who's coming",
       "adults": "Adults",
       "children": "Children",
@@ -1296,7 +1313,6 @@
     "q": {
       "who": "Who's coming?",
       "mon": "When do you arrive?",
-      "hm": "Is this your honeymoon?",
       "kids": "How many of you?",
       "ages": "How old are the children?",
       "size": "How many of you?",
@@ -1324,7 +1340,6 @@
         "slow": "Easy days it is.",
         "friends": "Great group."
       },
-      "hm": "A couple, lovely.",
       "kids": "A family trip, lovely.",
       "ages": "Thanks.",
       "size": "Friends, fun!",
@@ -1345,8 +1360,6 @@
       "soloCost": "Travelling alone: the car, driver-guide and room cost the same for 1 or 2, so solo trips cost about {price} a night with Simple hotels (sample price)."
     },
     "opt": {
-      "hmYes": "Yes, it is",
-      "hmNo": "No",
       "kids": "{a, plural, one {# adult} other {# adults}}, {c, plural, one {# child} other {# children}}",
       "ages": {
         "u5": "Under 5",
@@ -1389,10 +1402,9 @@
       "otherSizeKids": "Any number of adults and children",
       "otherSizeSmall": "2 to 8 people"
     },
-    "ayur": "I'd like Ayurveda treatment days",
     "continueWith": "Continue with {feels}",
-    "pickOne": "Pick one or two",
-    "feelSwap": "Two at most, so I took off {feel}.",
+    "pickOne": "Pick up to 3",
+    "feelSwap": "Three at most, so I took off {feel}.",
     "already": "<b>Already included:</b> {list}",
     "slowNothing": "The gentle highlights are already in your trip. Nothing extra to add.",
     "nothing": "Nothing extra fits this trip and month. Your trip already has the best of it.",
@@ -1404,14 +1416,14 @@
     "levelLine": "{note} · about {price} a room a night",
     "who": {
       "couple": "A couple",
-      "coupleHm": "A couple, honeymoon",
       "family": "Family with kids",
       "friendsN": "{n} friends",
       "friends": "Friends",
       "slowTwo": "Two of us, slow and easy",
       "slowN": "{n} people, slow and easy",
       "slow": "Slow and easy",
-      "solo": "Just me"
+      "solo": "Just me",
+      "honeymoon": "Honeymooners"
     },
     "row": {
       "who": "Who",
@@ -1423,7 +1435,6 @@
       "do": "To do",
       "level": "Hotels"
     },
-    "feelAyur": "{feels} + Ayurveda",
     "picked": "{n} picked",
     "nothingExtra": "Nothing extra",
     "rowNone": "None",
@@ -1437,9 +1448,18 @@
     "tripNights": "{trip} · {n} nights",
     "alsoGood": "Also good for you:",
     "setTo": "Set to your {n} nights: {how}.",
+    "moreAt": "{n, plural, one {# more night} other {# more nights}} in {places}",
+    "fewerAt": "{n, plural, one {# fewer night} other {# fewer nights}} in {places}",
+    "andMore": "and {n} more",
+    "extraDay": "Your extra day in {place}: {thing}",
+    "extraAdd": "Add",
+    "extraAdded": "Added",
     "extraSea": "{n, plural, one {# extra night} other {# extra nights}} by the sea",
+    "extraBoth": "{stops} and {sea}",
     "fewerRest": "{n, plural, one {# fewer rest night} other {# fewer rest nights}}",
     "closest": "The closest we can make it is {n} nights. Change it on the trip page.",
+    "keepFor": "To keep {thing}, this trip needs at least {n} nights.",
+    "fixedMin": "{trip} needs at least {n} nights.",
     "oneHard": "One hard day: {list}. Tell us and we swap it for an easy morning.",
     "line": "{feels} · {level} hotels · {people}",
     "kidsIn": " ({n, plural, one {# child} other {# children}})",
@@ -1504,6 +1524,10 @@
       "loc": {
         "name": "Local life",
         "sub": "Village food and homestays"
+      },
+      "ayur": {
+        "name": "Ayurveda",
+        "sub": "Treatments and long rests"
       }
     },
     "spHas": "This trip has: {list}.",
@@ -2274,11 +2298,11 @@
     "carJust": "Car, just for you",
     "carFor2": "Car, picked for 2",
     "hotels": "Hotels",
-    "hotelsSub": "{level}{changed, plural, =0 {} other { + # changed}} · {nights, plural, one {# night} other {# nights}} · {rooms, plural, one {# room} other {# rooms}}",
+    "hotelsSub": "{level}{changed, plural, =0 {} other { + # changed}} · {nights, plural, one {# night} other {# nights}} · {rooms, plural, one {# room} other {# rooms}}{peak, plural, =0 {} one { · # Christmas–New Year night} other { · # Christmas–New Year nights}}",
     "stay": "Driver-guide's stay",
     "staySub": "{nights, plural, one {# night} other {# nights}} · {rate} a night",
     "tickets": "Tickets and site guides",
-    "ticketsKids": "under 2 free · ages 2–11 half price · 12+ adult price",
+    "ticketsKids": "under 6 free · ages 6–11 child price · 12+ adult price",
     "ticketsPlain": "for the places marked included",
     "ticketsWithout": "without {names} · {rest}",
     "ayurveda": "Ayurveda, 3 days",

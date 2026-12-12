@@ -1,10 +1,14 @@
 import { describe, expect, it } from "vitest";
 import golden from "./golden.test-data.json";
-import { checkOwnHotel, depositUsd, experiencePrice, formatMoney, hotelAdjustment, leg, priceHire, priceTrip, roadKm, ticketCost, ticketsUsd, type TicketPrice, type TripPlan } from "./index";
+import { checkOwnHotel, depositUsd, experiencePrice, formatMoney, get, hotelAdjustment, leg, peakNights, priceHire, priceTrip, roadKm, ticketCost, ticketsUsd, type TicketPrice, type TripPlan } from "./index";
 import { coords, experiences, legs, settings, vehicles } from "./test-context";
 
+// The mockup priced tickets flat per trip (USD 110 an adult, 55 a child aged 2–11). Tickets are now added up per activity (decisions.md 2026-12-11);
+// one activity at those prices gives the same line, except that children aged 2–5 now go free (ticketCost: under 6 free).
+const FLAT: TicketPrice = { id: "flat", name: "Flat", adultUsd: 110, childUsd: 55, groupUsd: 0 };
+const freeNow = (kids: number[] = []) => kids.filter((a) => a >= 2 && a < 6).length * 55;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const toPlan = (i: any): TripPlan => ({
+const toPlan = (i: any): TripPlan => ({ tickets: [FLAT],
   adults: i.people, childAges: i.kids ?? [], rooms: i.rooms, level: i.level, beachNights: i.beach ? i.bn || 2 : 0, shorterBy: i.sh ?? 0,
   upgrade4x4: i.up && i.up !== "none", honeymoon: i.style === "Honeymoon", ayurvedaAddon: !!i.ayx,
   treatment: i.tx ? { label: i.tx[0], perPersonUsd: i.tx[1] } : null, ownHotels: !!i.own, addOnIds: i.adds ?? [], hotelAdjustmentUsd: i.hadj ?? 0,
@@ -12,10 +16,10 @@ const toPlan = (i: any): TripPlan => ({
 
 describe("trip prices match the mockup (golden cases)", () => {
   it.each(golden.cases.map((c) => [c.name, c] as const))("%s", (_n, c) => {
-    const r = priceTrip(toPlan(c.input), c.base, settings, experiences);
-    expect(r.lines.map((l) => l.amount)).toEqual(c.out.L.map((l) => l[1]));
-    expect(r.total).toBe(c.out.total);
-    expect(r.perPerson).toBe(c.out.per);
+    const r = priceTrip(toPlan(c.input), c.base, settings, experiences), off = freeNow(c.input.kids);
+    expect(r.lines.map((l) => l.amount)).toEqual(c.out.L.map((l) => (String(l[0]).startsWith("Tickets") ? (l[1] as number) - off : l[1])));
+    expect(r.total).toBe(c.out.total - off);
+    if (!off) expect(r.perPerson).toBe(c.out.per);
   });
 });
 
@@ -47,10 +51,10 @@ describe("money rules (decisions.md)", () => {
       expect(r.lines.reduce((x, l) => x + l.amount, 0)).toBe(r.total);
     }
   });
-  it("children: under 2 free, 2–11 child tickets, 12+ adult tickets", () => {
-    expect(ticketsUsd({ ...base, childAges: [0, 1] }, settings)).toBe(220);
-    expect(ticketsUsd({ ...base, childAges: [2, 11] }, settings)).toBe(220 + 55 + 55);
-    expect(ticketsUsd({ ...base, childAges: [12] }, settings)).toBe(330);
+  it("children: under 6 free, 6–11 child tickets, 12+ adult tickets (decisions.md 2026-12-11)", () => {
+    expect(ticketsUsd({ ...base, tickets: [FLAT], childAges: [0, 5] })).toBe(220);
+    expect(ticketsUsd({ ...base, tickets: [FLAT], childAges: [6, 11] })).toBe(220 + 55 + 55);
+    expect(ticketsUsd({ ...base, tickets: [FLAT], childAges: [12] })).toBe(330);
   });
   it("own hotels: no hotel line, the driver-guide's stay per night instead", () => {
     const r = priceTrip({ ...base, ownHotels: true }, 14, settings);
@@ -94,21 +98,43 @@ describe("removing an included activity (decisions.md 2026-12-04)", () => {
     expect(ticketCost(sigiriya, 2)).toBe(85);
     expect(ticketCost(sigiriya, 2, [4, 8, 12])).toBe(35 * 2 + 0 + 20 + 35 + 15);
   });
-  it("the tickets line drops by the removed activities' cost", () => {
+  it("the tickets line adds up each kept activity, and drops by a removed one's cost (decisions.md 2026-12-11)", () => {
     const p: TripPlan = { adults: 2, level: "Simple" };
-    expect(ticketsUsd({ ...p, removed: [sigiriya] }, settings)).toBe(ticketsUsd(p, settings) - 85);
+    expect(ticketsUsd({ ...p, tickets: [sigiriya, yala] })).toBe(85 + 139);
+    expect(ticketsUsd({ ...p, tickets: [yala], removed: [sigiriya] })).toBe(ticketsUsd({ ...p, tickets: [sigiriya, yala] }) - 85);
     const p3: TripPlan = { adults: 3, level: "Simple" };
-    expect(ticketsUsd({ ...p3, removed: [sigiriya, yala] }, settings)).toBe(ticketsUsd(p3, settings) - 120 - 181);
+    expect(ticketsUsd({ ...p3, tickets: [] })).toBe(ticketsUsd({ ...p3, tickets: [sigiriya, yala] }) - 120 - 181);
   });
-  it("never goes below 0", () => {
-    const big: TicketPrice = { id: "x", name: "X", adultUsd: 500, childUsd: 0, groupUsd: 0 };
-    expect(ticketsUsd({ adults: 1, level: "Simple", removed: [big] }, settings)).toBe(0);
-  });
+  it("no included activity: no tickets", () => expect(ticketsUsd({ adults: 1, level: "Simple" })).toBe(0));
   it("the trip total drops too, and the tickets line names what was removed", () => {
-    const p: TripPlan = { adults: 2, level: "Simple" }, a = priceTrip(p, 7, settings), b = priceTrip({ ...p, removed: [sigiriya] }, 7, settings);
+    const p: TripPlan = { adults: 2, level: "Simple" }, a = priceTrip({ ...p, tickets: [sigiriya, yala] }, 7, settings), b = priceTrip({ ...p, tickets: [yala], removed: [sigiriya] }, 7, settings);
     expect(a.total - b.total).toBeGreaterThanOrEqual(80);
     expect(a.total - b.total).toBeLessThanOrEqual(90); // 85, then rounded up to USD 5 inside the car line
     expect(b.lines.find((l) => l.key === "tickets")?.names).toEqual(["Sigiriya"]);
     expect(a.lines.find((l) => l.key === "tickets")?.names).toBeUndefined();
+  });
+});
+
+describe("Christmas–New Year hotel nights (decisions.md 2026-12-11)", () => {
+  it("counts the nights from 20 Dec to 5 Jan, across the new year", () => {
+    expect(peakNights("2026-12-18", 4)).toBe(2); // 18, 19 | 20, 21
+    expect(peakNights("2026-12-30", 10)).toBe(7); // 30, 31, 1–5 | 6, 7, 8
+    expect(peakNights("2027-01-05", 3)).toBe(1);
+    expect(peakNights("2027-03-01", 14)).toBe(0);
+    expect(peakNights(null, 7)).toBe(0);
+    expect(peakNights("not-a-date", 7)).toBe(0);
+  });
+  it("adds hotel.peak_percent of the room rate for each peak night, and marks the hotel line", () => {
+    const p: TripPlan = { adults: 2, level: "Boutique" }, a = priceTrip(p, 7, settings), b = priceTrip({ ...p, peakNights: 3 }, 7, settings);
+    const pct = get(settings, "hotel.peak_percent"), extra = Math.round((get(settings, "hotel.Boutique.per_room_night") * 3 * pct) / 100);
+    const h = (r: ReturnType<typeof priceTrip>) => r.lines.find((l) => l.key === "hotels")!;
+    expect(h(b).amount - h(a).amount).toBe(extra);
+    expect(h(b).peakNights).toBe(3);
+    expect(h(a).peakNights).toBeUndefined();
+    expect(b.total % 5).toBe(0);
+  });
+  it("own hotels: no Christmas extra (we don't book the rooms)", () => {
+    const p: TripPlan = { adults: 2, level: "Simple", ownHotels: true };
+    expect(priceTrip({ ...p, peakNights: 5 }, 7, settings).total).toBe(priceTrip(p, 7, settings).total);
   });
 });

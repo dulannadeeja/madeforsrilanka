@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRender } from "@/i18n/useRender";
-import { depositUsd, driverStayRate, get } from "@/lib/pricing";
+import { depositUsd, driverStayRate, get, PEAK_NOTE_MONTHS } from "@/lib/pricing";
 import { Stepper } from "@/components/ui/Stepper";
 import { ChipGroup } from "@/components/ui/Chip";
 import { Button, ButtonLink } from "@/components/ui/Button";
@@ -14,7 +14,7 @@ import { Icon } from "@/components/ui/Icon";
 import { TalkSheet } from "@/components/site/TalkToUs";
 import { SendPlan } from "@/components/booking/SendPlan";
 import { useTrip } from "./context";
-import { addedNights, LEVELS, planToQuery, type Style } from "./usePlan";
+import { LEVELS, planToQuery, type Style } from "./usePlan";
 import { AddTripButton } from "@/components/basket/BasketButtons";
 import { lineText, vehicleText } from "@/lib/trips/lines";
 
@@ -31,6 +31,8 @@ export function PriceLines() {
       </dl>
       <div className="mt-3 flex items-center justify-between rounded-[16px] bg-lime px-4 py-3 text-[22px] font-medium"><span>{tk("total")}</span><span className="tabular-nums" data-total>{formatMoney(price.total)}</span></div>
       <p className="mt-2 text-small text-mute">{tk("aboutPP", { price: formatMoney(price.perPerson) })}</p>
+      {/* Christmas–New Year hotel nights are priced at Book, from the arrival date (decisions.md 2026-12-11) */}
+      {!plan.own && (!t.months || PEAK_NOTE_MONTHS.some((m) => t.months!.includes(m))) && <p className="mt-1 text-small text-mute">{tk("xmasNote")}</p>}
     </div>
   );
 }
@@ -49,7 +51,7 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
   const [talk, setTalk] = useState(false), r = useRender(formatMoney);
   const tr = useTranslations("Trip"), tk = useTranslations("Trip.Make"), tl = useTranslations("Levels");
   const setStyle = (s: Style) => set(s === "Solo" ? { style: s, adults: 1, kids: [], rooms: null } : s === "Couple" || s === "Honeymoon" ? { style: s, adults: Math.max(2, P.adults) } : { style: s });
-  const added = addedNights(P), setNd = (nd: number) => set({ nd: Math.max(-maxShort, Math.min(14, nd)) });
+  const setNd = (nd: number) => set({ nd: Math.max(-maxShort, Math.min(14, nd)) });
   const ayu = get(t.settings, "extra.ayurveda_per_person_day") * 3 * P.adults;
   return (
     <div>
@@ -79,7 +81,7 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
           <Note>{tk(`levelNote.${P.level}`)}</Note></>}
       </Fld>
       <Fld>
-        <Stepper label={tk("nights")} unit={tk("nightUnit")} hint={P.nd < 0 ? tk("fewer", { n: -P.nd }) : P.nd > 0 ? tk("bySea", { n: P.nd }) : undefined} value={nights} min={t.nights - maxShort + added} max={t.nights + 14 + added} onChange={(v) => setNd(v - t.nights - added)} />
+        <Stepper label={tk("nights")} unit={tk("nightUnit")} hint={P.nd < 0 ? tk("fewer", { n: -P.nd }) : P.nd > 0 ? tk("bySea", { n: P.nd }) : undefined} value={nights} min={nights - P.nd - maxShort} max={nights - P.nd + 14} onChange={(v) => setNd(v - (nights - P.nd))} />
         {changes.length > 0 && <Note>{tk("shorter", { list: changes.map((c) => tk("change", { place: c.place, from: c.from, to: c.to })).join(", ") })}</Note>}
         <Check checked={P.nd > 0} onChange={(v) => setNd(v ? 2 : 0)}>{tk("beach", { price: formatMoney(beachExtra) })}</Check>
         <div role="group" aria-label={tk("beachGroup")} className="flex flex-wrap gap-2">

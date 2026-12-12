@@ -6,3 +6,4 @@ export * from "./cost";
 export * from "./hire";
 export * from "./own-hotels";
 export * from "./currency";
+export * from "./peak";

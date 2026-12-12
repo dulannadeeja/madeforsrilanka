@@ -1,0 +1,195 @@
+/**
+ * How much a guest likes a stay, and whether a stay still fits in fewer nights
+ * (Kotiya, nights by what the guest likes; Dulan, 2026-12-11).
+ * The first "what calls you" tile counts most (weights as WEIGHT in match.ts); a ticked thing counts most of all.
+ */
+import { FEEL_TAGS, type Feel } from "@/lib/planner";
+import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, thingLoad, type LoadData } from "./day-load";
+import { BEACH, MAX_ADDED_NIGHTS, MAX_BEACH_STAY, beachPlan, dayLength, dayPlaces, isDeparture, isTreatment, leg, type Day } from "./days";
+
+/** A thing at a stay: `total`/`drive` are minutes from `thingLoad`; `included` false = an add-on. */
+export type StayThing = { id: string; feelings: string[]; popularity: number; total: number; drive: number; slot: string | null; slotFixed: boolean; included: boolean };
+/** A sleeping stop: `day` = the route day index where it starts; `road` = drive minutes on its first day. */
+export type Stay = { day: number; place: string; nights: number; road: number; treatment: boolean; things: StayThing[] };
+export type LikeAsk = { feel: Feel[]; sp?: string[]; ticks: string[]; drop?: string[] };
+
+/** What Kotiya knows of a thing besides its time: its feelings, popularity (0-100) and time slot. */
+export type StayThingInfo = { feelings: string[]; popularity: number; slot: string | null; slotFixed: boolean };
+
+/**
+ * One Stay per sleeping day of a route (not the drive to the airport), built on the server for Kotiya (Dulan, 2026-12-11):
+ * `day` = its index in `days`, `road` = the drive on its first day (none when it stays put or the day has the train),
+ * `things` = included then add-ons, each with its minutes from `thingLoad`.
+ */
+export function buildStays(days: Day[], things: Record<string, StayThingInfo | undefined>, ld: LoadData): Stay[] {
+  const P = dayPlaces(days), stays: Stay[] = [];
+  days.forEach((d, day) => {
+    if (isDeparture(d)) return;
+    const [from, place] = P[day], train = d.included.some((id) => REPLACES_DRIVE.has(id));
+    const mk = (id: string, included: boolean): StayThing => { const x = things[id], l = thingLoad(id, place, ld); return { id, feelings: x?.feelings ?? [], popularity: x?.popularity ?? 0, total: l.total, drive: l.drive, slot: x?.slot ?? null, slotFixed: x?.slotFixed ?? false, included }; };
+    stays.push({ day, place, nights: dayLength(d.dayLabel), road: from !== place && !train ? (leg(from, place, ld.legs, ld.coords)?.minutes ?? 0) : 0, treatment: isTreatment(d),
+      things: [...d.included.map((id) => mk(id, true)), ...d.addOns.map((id) => mk(id, false))] });
+  });
+  return stays;
+}
+
+/** A stay as sent to the browser: its things without `feelings` and `popularity`, which Kotiya's `things` already has (smaller page). */
+export type SlimStay = Omit<Stay, "things"> & { things: Omit<StayThing, "feelings" | "popularity">[] };
+export const slimStays = (stays: Stay[]): SlimStay[] => stays.map((s) => ({ ...s, things: s.things.map((x) => ({ id: x.id, total: x.total, drive: x.drive, slot: x.slot, slotFixed: x.slotFixed, included: x.included })) }));
+/** The stays back with each thing's feelings and popularity, looked up in `things` (the same values buildStays used). */
+export const fullStays = (stays: SlimStay[], things: Record<string, { feelings: string[]; popularity: number } | undefined>): Stay[] =>
+  stays.map((s) => ({ ...s, things: s.things.map((x) => ({ ...x, feelings: things[x.id]?.feelings ?? [], popularity: things[x.id]?.popularity ?? 0 })) }));
+
+const WEIGHT = [1, 0.6, 0.4], TICKED = 3, POPULAR = 0.5;
+
+/** One thing's value: 3 if ticked, else the weight of the first tile that matches it, plus a little for popularity. */
+export function thingValue(x: StayThing, ask: LikeAsk) {
+  let v = 0;
+  if (ask.ticks.includes(x.id)) v = TICKED;
+  else { const i = ask.feel.findIndex((f) => (FEEL_TAGS[f] ?? []).some((t) => x.feelings.includes(t))); if (i >= 0) v = WEIGHT[i] ?? 0; }
+  return v + POPULAR * x.popularity / 100;
+}
+
+/** A thing's value without the popularity bonus: does the guest like it at all? */
+const liked = (x: StayThing, ask: LikeAsk) => thingValue(x, ask) - POPULAR * x.popularity / 100;
+
+/** The things that count: included and not removed, or ticked. */
+const counted = (s: Stay, ask: LikeAsk) => s.things.filter((x) => ask.ticks.includes(x.id) || (x.included && !ask.drop?.includes(x.id)));
+
+/** A stay's liking: the sum over its counted things that the guest likes (a thing's popularity adds only when they like it, so popularity alone never decides; Dulan, 2026-12-11). */
+export const stayLiking = (s: Stay, ask: LikeAsk) => counted(s, ask).reduce((t, x) => t + (liked(x, ask) > 0 ? thingValue(x, ask) : 0), 0);
+
+/** Does Kotiya know what this guest likes? (any tile or any tick) */
+export const knowsLikes = (ask: LikeAsk) => ask.feel.length > 0 || ask.ticks.length > 0;
+
+/** The longest day (and longest drive) after spreading the things over `nights` days, as `dayLoad` does: biggest first, each to the first day with room, else the least loaded; the road is on day 1. */
+function spread(s: Stay, things: StayThing[], nights: number) {
+  const days = Array.from({ length: nights }, (_, i) => ({ total: i ? 0 : s.road, drive: i ? 0 : s.road }));
+  for (const a of [...things].sort((p, q) => q.total - p.total)) {
+    const fit = days.find((x) => x.total + a.total <= DAY_LIMIT && x.drive + a.drive <= DRIVE_LIMIT) ?? days.reduce((m, x) => (x.total < m.total ? x : m), days[0]);
+    fit.total += a.total; fit.drive += a.drive;
+  }
+  return { minutes: Math.max(...days.map((x) => x.total)), driving: Math.max(...days.map((x) => x.drive)), over: days.some((x) => x.total > DAY_LIMIT || x.drive > DRIVE_LIMIT) };
+}
+
+/**
+ * Do the stay's counted things still fit in `nights`? No day over the limits, or (when it is already over
+ * as planned) no worse than planned (Builder's call 3). Things fixed in one slot need a night each.
+ */
+export function fitsWith(s: Stay, nights: number, ask: LikeAsk) {
+  if (nights < 1) return false;
+  const things = counted(s, ask), slots = new Map<string, number>();
+  for (const x of things) if (x.slotFixed && x.slot) slots.set(x.slot, (slots.get(x.slot) ?? 0) + 1);
+  if ([...slots.values()].some((n) => n > nights)) return false;
+  const now = spread(s, things, nights);
+  if (!now.over) return true;
+  const planned = spread(s, things, Math.max(s.nights, 1));
+  return planned.over && now.minutes <= planned.minutes && now.driving <= planned.driving;
+}
+
+/** The beach tail's liking: the Beaches tile's weight (1, 0.6, 0.4), or 1 for Surf; else 0 (Dulan, 2026-12-11). */
+export function beachTailLike(ask: LikeAsk) {
+  const i = ask.feel.indexOf("beach" as Feel);
+  return Math.max(i >= 0 ? WEIGHT[i] ?? 0 : 0, ask.sp?.includes("surf") ? 1 : 0);
+}
+
+export type Longer = { xn: Record<string, number>; nd: number; sug: Record<string, string[]> };
+
+/** Beaches is the guest's first tile (Dulan, 2026-12-12). Surf is an "Anything special?" chip, not a tile, so it does not count here. */
+export const seaFirst = (ask: LikeAsk) => ask.feel[0] === "beach";
+/** Does the plan give at least one night by the sea: beach nights (nd) or a night at a beach stop of the trip? */
+export const hasSeaNight = (l: Longer) => l.nd > 0 || Object.entries(l.xn).some(([p, n]) => n > 0 && BEACH.includes(p));
+
+/**
+ * Where extra nights go (Kotiya; Dulan, 2026-12-11): each night to the stay (or the beach tail) with the biggest gain =
+ * its liking + its best add-on not yet ticked or suggested; at most MAX_ADDED_NIGHTS per place; popularity alone never
+ * makes a stay a candidate. Nothing liked (or nothing left) = the beach, as today. The chosen add-on is that night's suggestion.
+ * Beaches as the first tile and nights added: at least 1 of them by the sea (Dulan, 2026-12-12). When liking alone gives none,
+ * the first night goes to the trip's best beach stop that is under 6 nights, else to the beach tail; the rest by liking.
+ */
+export function planLonger(stays: Stay[], extra: number, ask: LikeAsk, o: { east?: boolean; beachLike?: number } = {}): Longer {
+  extra = Math.max(0, extra); // never fewer nights: shorter is planShorter's job
+  if (!knowsLikes(ask)) return { xn: {}, nd: extra, sug: {} };
+  const l = byLiking(stays, extra, ask, o, false);
+  return !extra || !seaFirst(ask) || hasSeaNight(l) ? l : byLiking(stays, extra, ask, o, true);
+}
+
+function byLiking(stays: Stay[], extra: number, ask: LikeAsk, o: { east?: boolean; beachLike?: number }, seaNight: boolean): Longer {
+  const xn: Record<string, number> = {}, sug: Record<string, string[]> = {};
+  // The beach tail (spec 1): the Beaches tile (or Surf), plus the popularity of the liked add-ons the trip offers at the beach
+  // its first night goes to (beachPlan: a beach already at 6 nights is skipped, and a new beach's add-ons are not known).
+  const sea = beachTailLike(ask), own: Record<string, number> = {};
+  for (const s of stays) own[s.place] = (own[s.place] ?? 0) + s.nights;
+  const first = beachPlan(own, 1, o.east)[0][0];
+  const tail = sea > 0 ? sea + (o.beachLike ?? Math.max(0, ...stays.filter((s) => s.place === first).flatMap((s) => s.things.filter((x) => !x.included && liked(x, ask) > 0).map((x) => POPULAR * x.popularity / 100)))) : 0;
+  // Only an add-on the guest likes is suggested (Dulan, 2026-12-11); popularity only orders them.
+  const best = (s: Stay) => s.things.filter((x) => !x.included && !ask.ticks.includes(x.id) && !(sug[s.place] ?? []).includes(x.id) && liked(x, ask) > 0).reduce<StayThing | null>((b, x) => (!b || thingValue(x, ask) > thingValue(b, ask) ? x : b), null);
+  // At most 6 nights in one beach hotel (beachPlan, Dulan 2026-12-11): a beach stop that is full gets no more.
+  const canGet = (s: Stay) => s.place !== "airport" && !s.treatment && (xn[s.place] ?? 0) < MAX_ADDED_NIGHTS && !(BEACH.includes(s.place) && own[s.place] + (xn[s.place] ?? 0) >= MAX_BEACH_STAY);
+  const give = (s: Stay) => { xn[s.place] = (xn[s.place] ?? 0) + 1; const add = best(s); if (add) (sug[s.place] ??= []).push(add.id); };
+  let nd = 0;
+  if (seaNight) {
+    // The night by the sea (Dulan, 2026-12-12): the beach stop with the biggest gain (the first in trip order on a tie), else the tail.
+    let pick: Stay | null = null, gain = -1;
+    for (const s of stays) {
+      if (!BEACH.includes(s.place) || !canGet(s)) continue;
+      const add = best(s), g = stayLiking(s, ask) + (add ? thingValue(add, ask) : 0);
+      if (g > gain) { pick = s; gain = g; }
+    }
+    if (pick) give(pick); else nd++;
+    extra--;
+  }
+  for (let n = 0; n < extra; n++) {
+    let pick: Stay | null = null, gain = 0;
+    for (const s of stays) {
+      if (!canGet(s)) continue;
+      const add = best(s);
+      if (!add && !counted(s, ask).some((x) => liked(x, ask) > 0)) continue;
+      const g = stayLiking(s, ask) + (add ? thingValue(add, ask) : 0);
+      if (g > gain) { pick = s; gain = g; }
+    }
+    if (!pick || (tail > 0 && tail > gain)) { nd++; continue; }
+    give(pick);
+  }
+  return { xn, nd, sug };
+}
+
+export type Shorter = { cut: Record<number, number>; done: number };
+
+/**
+ * Which nights to take off (Kotiya; Dulan, 2026-12-11): the least-liked stay with 2+ nights first (a beach stay also counts the
+ * Beaches tile or Surf: the sea is what that guest likes there, so beach nights are kept as PR #103 did; ties as `shorten`:
+ * beach, then the longest stay, then trip order), only if its things still fit in one night fewer. Never a treatment stay.
+ * `cut` is keyed by the stay's route day; `done` < k when the trip cannot be that short.
+ */
+export function planShorter(stays: Stay[], k: number, ask: LikeAsk): Shorter {
+  const cut: Record<number, number> = {};
+  const left = (s: Stay) => s.nights - (cut[s.day] ?? 0);
+  let done = 0;
+  for (let n = 0; n < k; n++) {
+    const hit = cutOrder(stays, cut, ask).find((s) => fitsWith(s, left(s) - 1, ask));
+    if (!hit) break;
+    cut[hit.day] = (cut[hit.day] ?? 0) + 1; done++;
+  }
+  return { cut, done };
+}
+/** The stays planShorter may take a night off next, after `cut`, in its order. */
+function cutOrder(stays: Stay[], cut: Record<number, number>, ask: LikeAsk) {
+  const left = (s: Stay) => s.nights - (cut[s.day] ?? 0);
+  return stays.map((s, i) => ({ s, i, v: stayLiking(s, ask) + (BEACH.includes(s.place) ? beachTailLike(ask) : 0) })).filter(({ s }) => !s.treatment && left(s) >= 2)
+    .sort((a, b) => a.v - b.v || +BEACH.includes(b.s.place) - +BEACH.includes(a.s.place) || left(b.s) - left(a.s) || a.i - b.i).map(({ s }) => s);
+}
+/**
+ * The ticked thing that stops the next cut after `cut` (Dulan, 2026-12-11: a tick keeps the trip, and Kotiya says why it is longer):
+ * at the first stay in planShorter's order that would lose a night without the ticks but not with them, the tick whose leaving
+ * lets it fit (else that stay's first tick). Null when no tick is in the way.
+ */
+export function cutBlocker(stays: Stay[], cut: Record<number, number>, ask: LikeAsk): string | null {
+  const left = (s: Stay) => s.nights - (cut[s.day] ?? 0), bare = { ...ask, ticks: [] };
+  for (const s of cutOrder(stays, cut, ask)) {
+    const mine = ask.ticks.filter((id) => s.things.some((x) => x.id === id));
+    if (!mine.length || fitsWith(s, left(s) - 1, ask) || !fitsWith(s, left(s) - 1, bare)) continue;
+    return mine.find((id) => fitsWith(s, left(s) - 1, { ...ask, ticks: ask.ticks.filter((x) => x !== id) })) ?? mine[0];
+  }
+  return null;
+}

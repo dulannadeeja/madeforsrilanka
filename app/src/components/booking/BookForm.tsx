@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useActionState, useState, useSyncExternalStore } from "react";
 import { createBooking, type FormState } from "@/lib/booking/actions";
@@ -18,6 +19,14 @@ export const input = "min-h-[48px] w-full rounded-[14px] bg-tint px-4 outline-no
 export function BookForm({ q, holdCode, total, dateLabel, minDate, date, dueNow: shown, payInFull, rules, card }: { q: string; holdCode: string | null; total: number; dateLabel: string; minDate: string; date: string | null; dueNow: number; payInFull: boolean; rules: string[]; card: boolean }) {
   const [state, act, busy] = useActionState<FormState, FormData>(createBooking, null), t = useTranslations("Book");
   const wish = useSyncExternalStore(noSub, readWish, () => "");
+  const router = useRouter();
+  // A round trip's price depends on the arrival date (Christmas–New Year hotel nights, decisions.md 2026-12-11): show it again for the date picked.
+  const pickDate = (v: string) => {
+    if (!q.includes("trip=") || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+    const u = new URLSearchParams(window.location.search);
+    u.set("from", v);
+    router.replace(`?${u}`, { scroll: false });
+  };
   const bad = (f: string) => (state?.field === f ? true : undefined);
   // The price the guest has seen; after "The price changed …" it is the new one, so pressing Book again books at it.
   const seen = state?.price?.total ?? total, dueNow = state?.price?.dueNow ?? shown;
@@ -28,7 +37,7 @@ export function BookForm({ q, holdCode, total, dateLabel, minDate, date, dueNow:
       {holdCode && <input type="hidden" name="quote" value={holdCode} />}
       <input type="hidden" name="wish" value={wish} />
       <label className="grid gap-1"><b className="font-semibold">{dateLabel}</b>
-        <input type="date" name="date" required min={minDate} defaultValue={date ?? ""} aria-invalid={bad("date")} className={input} /></label>
+        <input type="date" name="date" required min={minDate} defaultValue={date ?? ""} onChange={(e) => pickDate(e.target.value)} aria-invalid={bad("date")} className={input} /></label>
       <ChargedInUsd />
       <GuestFields bad={bad} card={card} rules={rules} wish={wish} />
       {state?.error && <p role="alert" className="flex gap-2 rounded-[14px] bg-[#FFF1E0] p-3 font-medium"><Icon name="close" className="mt-0.5 shrink-0" />{state.error}</p>}

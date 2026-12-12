@@ -10,7 +10,7 @@ const level = (l: string): Phrase => P(`Levels.${l as "Simple" | "Boutique" | "L
 export function lineText(l: TripLine, o: { heads: number; up: boolean; level: string; changed: number; kids: number; stayRate: number }): [Text, Text] {
   switch (l.key) {
     case "car": return [P("Lines.car"), o.heads <= 2 ? P(o.up ? "Lines.carUp" : o.heads === 1 ? "Lines.carJust" : "Lines.carFor2") : vehicleText(o.heads)];
-    case "hotels": return [P("Lines.hotels"), P("Lines.hotelsSub", { level: level(o.level), changed: o.changed, nights: l.nights ?? 0, rooms: l.rooms ?? 0 })];
+    case "hotels": return [P("Lines.hotels"), P("Lines.hotelsSub", { level: level(o.level), changed: o.changed, nights: l.nights ?? 0, rooms: l.rooms ?? 0, peak: l.peakNights ?? 0 })];
     case "driverStay": return [P("Lines.stay"), P("Lines.staySub", { nights: l.nights ?? 0, rate: { usd: o.stayRate } })];
     case "tickets": { const rest = P(o.kids ? "Lines.ticketsKids" : "Lines.ticketsPlain");
       return [P("Lines.tickets"), l.names?.length ? P("Lines.ticketsWithout", { names: l.names.join(", "), rest }) : rest]; }

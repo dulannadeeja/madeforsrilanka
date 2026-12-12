@@ -13,7 +13,7 @@ describe("names in the planner's code", () => {
   }, 120_000);
   it("every thing to do named in the code exists and is live", async () => {
     const D = await getPlannerData(), live = new Set(Object.values(D.trips).flatMap((t) => [...t.adds, ...t.included]));
-    const named = [...Object.values(SPECIAL_TRIPS).flatMap(([, ids]) => ids), ...Object.keys(SWAPS), ...Object.values(SWAPS)];
+    const named = [...Object.values(SPECIAL_TRIPS).flatMap(([, ids]) => ids), ...Object.keys(SWAPS), ...Object.values(SWAPS).flat()];
     expect(named.filter((id) => !D.things[id])).toEqual([]);
     // each "Anything special?" chip keeps at least one thing a trip still offers, except the chips no ready trip has yet
     // (scuba diving and the north: "We plan it with you", decisions.md 2026-12-06)

@@ -160,6 +160,7 @@ export async function seed(db: Db) {
     await tx.insert(t.experienceOptions).values((NEW as any).options); // the 84 new things keep sample prices (decisions.md 2026-12-05)
     // Cost + margin values stay samples until the owner gives real ones (decisions.md 2026-12-04).
     await tx.update(t.priceSettings).set({ isSample: true }).where(inArray(t.priceSettings.key, COST_SETTINGS.map((c) => c.key)));
+    await tx.update(t.priceSettings).set({ isSample: true }).where(eq(t.priceSettings.key, "hotel.peak_percent")); // until Dulan gives the real % (decisions.md 2026-12-11)
     for (const [id, c] of Object.entries(VEHICLE_COSTS)) await tx.update(t.vehicles).set({ costDayUsd: c.dayUsd, costPerKmUsd: c.perKmUsd }).where(eq(t.vehicles.id, id));
   });
 }

@@ -1,7 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
+/** Stay cases the second-beach rule changed on purpose (Dulan, 2026-12-11). */
+const RESPREAD = 20;
 import golden from "./golden.test-data.json";
 import data from "@/db/seed/mockup-data.json";
-import { dayLength, dayPlaces, driveTime, maxShorter, shorten, stayNights, stopNumbers, tripFacts, type Day, type Leg, type LatLng } from "./days";
+import { BEACH_ORDER, beachPlan, MAX_BEACH_STAY, dayLength, dayPlaces, driveTime, cutNights, maxShorter, shorten, stayNights, stopNumbers, tripFacts, type Day, type Leg, type LatLng } from "./days";
 import { sayEn } from "@/i18n/say";
 
 // Golden results from the mockup's own functions (website/fresh-short.html), made by loading it in a browser.
@@ -19,7 +21,9 @@ for (const [k, v] of Object.entries<[number, number]>(D.LEGS)) {
 const coords: Record<string, LatLng> = { ...D.PLL, ...D.PLLX };
 const toDays = (g: G): Day[] => g.days.map((d) => ({ dayLabel: d[0], placeText: d[1], title: d[2], effort: d[3], included: d[4] ?? [], addOns: d[5] ?? [] }));
 
+let respread = 0;
 describe("trip days match the mockup", () => {
+  afterAll(() => expect(respread).toBe(RESPREAD));
   for (const [slug, g] of Object.entries(G)) {
     it(slug, () => {
       const days = toDays(g);
@@ -36,8 +40,18 @@ describe("trip days match the mockup", () => {
       for (const [key, want] of Object.entries(g.stay)) {
         const [bn, fly] = key.split("-");
         const got = stayNights(days, { beachNights: +bn, east, flyOn: fly === "true" });
-        expect(got).toEqual(want);
-        expect(Object.keys(got)).toEqual(Object.keys(want)); // trip order matters for "flying on"
+        // Second beach (Dulan, 2026-12-11): the mockup put every extra night in one beach; now at most 6 there, then the next beach.
+        // Those cases are counted (RESPREAD), and checked by the rule: same nights, same other stops, extra nights fill each beach to 6 in order.
+        const sum = (m: Record<string, number>) => Object.values(m).reduce((a, x) => a + x, 0);
+        if (JSON.stringify(got) === JSON.stringify(want)) continue;
+        respread++;
+        expect(sum(got)).toBe(sum(want));
+        const own = stayNights(days), order = east ? BEACH_ORDER.east : BEACH_ORDER.south;
+        // Other stops keep their nights; flying on, the mockup took the last night from the trip's last stop, now from the last beach.
+        for (const p of Object.keys({ ...got, ...want })) if (!(order as readonly string[]).includes(p) && p !== "airport") expect(got[p] ?? 0).toBe((want[p] ?? 0) + (fly === "true" && p === Object.keys(own).pop() ? 1 : 0));
+        const parts = beachPlan(own, +bn, east);
+        expect(parts.reduce((a, x) => a + x[1], 0)).toBe(+bn);
+        parts.slice(0, -1).forEach(([b, n]) => expect((own[b] ?? 0) + n).toBeLessThanOrEqual(MAX_BEACH_STAY));
       }
       const f = tripFacts(days, legs, coords);
       expect(f.hard).toBe(g.facts.hard);
@@ -52,4 +66,27 @@ describe("trip days match the mockup", () => {
 describe("day helpers", () => {
   it("day length", () => { expect(dayLength("Day 4–5")).toBe(2); expect(dayLength("Day 3")).toBe(1); expect(dayLength("Night 7")).toBe(0); });
   it("drive time", () => { const s = sayEn("Drive"); expect(driveTime(178, s)).toBe("3 h"); expect(driveTime(163, s)).toBe("2 h 40"); expect(driveTime(37, s)).toBe("40 min"); expect(driveTime(60, s)).toBe("1 h"); });
+});
+
+describe("cutNights", () => {
+  const d = (dayLabel: string, placeText: string, title = "x"): Day => ({ dayLabel, placeText, title, effort: "Easy", included: [], addOns: [] });
+  const days = [d("Day 1", "Negombo airport to Kandy"), d("Day 2–4", "Kandy"), d("Day 5–6", "Ayurveda stay", "Ayurveda treatment"), d("Day 7–9", "Ella"), d("Day 10", "Ella to the airport")];
+  it("takes a night off the day and relabels like shorten", () => {
+    const r = cutNights(days, { 3: 1 });
+    expect(r.days.map((x) => x.dayLabel)).toEqual(["Day 1", "Day 2–4", "Day 5–6", "Day 7–8", "Day 9"]);
+    expect(r.changes).toEqual([{ place: "Ella", from: 3, to: 2 }]);
+    expect(r.done).toBe(1);
+    expect(days[3].dayLabel).toBe("Day 7–9");
+  });
+  it("never below 1 night, never a treatment day, ignores 1-night days", () => {
+    const r = cutNights(days, { 0: 1, 1: 5, 2: 1, 3: 9 });
+    expect(r.days.map((x) => x.dayLabel)).toEqual(["Day 1", "Day 2", "Day 3–4", "Day 5", "Day 6"]);
+    expect(r.changes).toEqual([{ place: "Kandy", from: 3, to: 1 }, { place: "Ella", from: 3, to: 1 }]);
+    expect(r.done).toBe(4);
+  });
+  it("matches shorten when one night is cut from the day shorten picks", () => {
+    const s = shorten(days, 1);
+    const i = days.findIndex((x, j) => x.dayLabel !== s.days[j].dayLabel);
+    expect(cutNights(days, { [i]: 1 })).toEqual(s);
+  });
 });

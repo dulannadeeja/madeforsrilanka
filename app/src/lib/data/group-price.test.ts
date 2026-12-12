@@ -11,8 +11,8 @@ describe("group prices on Kotiya's picks", () => {
     for (const x of c.trips) {
       const one = x.totalForGroup.one, two = x.totalFor2.Simple, fam = x.totalForGroup.family;
       expect(Number.isInteger(one) && Number.isInteger(fam)).toBe(true);
-      // One person pays less in all than two, but more than half of two (car and driver-guide are not shared).
-      expect(one).toBeLessThan(two);
+      // One person pays no more in all than two (the same when no ticket is per person, decisions.md 2026-12-11), but more than half of two (car and driver-guide are not shared).
+      expect(one).toBeLessThanOrEqual(two);
       expect(one).toBeGreaterThan(two / 2);
       // A child adds to the price for 2.
       expect(fam).toBeGreaterThan(two);
