@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getPlannerData } from "@/lib/data/planner";
-import { chooseTrip, nightsDelta, type Answers } from "@/lib/planner";
+import { chooseTrip, kotiyaNights, nightsDelta, nightsNote, type Answers } from "@/lib/planner";
 
 // Ayurveda night ranges (Dulan, 2026-12-06), on the real trips.
 describe("Ayurveda trips by nights", () => {
@@ -19,6 +19,19 @@ describe("Ayurveda trips by nights", () => {
     const c = chooseTrip({ ...ask(10), tpick: "culture-calm" }, D.trips, D.match, D.things);
     expect(c.slug).toBe("culture-calm");
     expect(c.nights + nightsDelta(ask(10), c)).toBe(10);
+  }, 120_000);
+  it("10–12 nights: the Retreat stays at its shortest (13) and says so with the ayurMin line, not closest (Dulan, 2026-12-12)", async () => {
+    const D = await getPlannerData();
+    for (const n of [10, 11, 12]) {
+      const t = chooseTrip(ask(n), D.trips, D.match, D.things), nn = t.nights + nightsDelta(ask(n), t);
+      expect(t.slug).toBe("ayurveda-retreat");
+      expect(nn).toBe(13);
+      expect(nightsNote(nn, n, kotiyaNights(ask(n), t).keep, t.slug)).toBe("fixed");
+    }
+    const t = chooseTrip(ask(13), D.trips, D.match, D.things);
+    expect(nightsNote(t.nights + nightsDelta(ask(13), t), 13, undefined, t.slug)).toBe("set");
+    expect(nightsNote(13, 10, undefined, "the-classic")).toBe("closest"); // only the Retreat
+    expect(nightsNote(13, 10, { thing: "x", short: 3, nights: 13 }, "ayurveda-retreat")).toBe("keep"); // a tick in the way is named first
   }, 120_000);
   it("Jun–Sep: no Winter Sun for 21+ nights; the best summer trip instead (May is an OK month for it; decisions.md 2026-12-06)", async () => {
     const D = await getPlannerData();

@@ -1459,6 +1459,7 @@
     "fewerRest": "{n, plural, one {# fewer rest night} other {# fewer rest nights}}",
     "closest": "The closest we can make it is {n} nights. Change it on the trip page.",
     "keepFor": "To keep {thing}, this trip needs at least {n} nights.",
+    "ayurMin": "The Ayurveda Retreat needs at least {n} nights.",
     "oneHard": "One hard day: {list}. Tell us and we swap it for an easy morning.",
     "line": "{feels} · {level} hotels · {people}",
     "kidsIn": " ({n, plural, one {# child} other {# children}})",

@@ -300,8 +300,10 @@ export function kotiyaNights(a: Answers, t: PlannerTrip, things?: Record<string,
   const sug = Object.fromEntries(Object.entries(l.sug).map(([p, ids]) => [p, ids.filter(ok)]).filter(([, ids]) => ids.length));
   return { nd: l.nd, xn: l.xn, cut: {}, sug };
 }
-/** Which line says where the nights are: "set" (the guest's nights are met), "keep" (a tick blocks a cut: Plan.keepFor replaces "closest") or "closest" (Dulan, 2026-12-11). */
-export const nightsNote = (nn: number, want: number, keep?: KeepFor) => (nn === want ? "set" : keep ? "keep" : "closest") as "set" | "keep" | "closest";
+/** Which line says where the nights are: "set" (the guest's nights are met), "keep" (a tick blocks a cut: Plan.keepFor replaces "closest"),
+ * "fixed" (the Ayurveda Retreat asked for fewer nights than it can have: Plan.ayurMin replaces "closest"; Dulan, 2026-12-12) or "closest" (Dulan, 2026-12-11). */
+export const nightsNote = (nn: number, want: number, keep?: KeepFor, slug?: string) =>
+  (nn === want ? "set" : keep ? "keep" : slug === AYUR_TRIPS.mid && nn > want ? "fixed" : "closest") as "set" | "keep" | "fixed" | "closest";
 const sum = (r: Record<string | number, number>) => Object.values(r).reduce((x, k) => x + k, 0);
 /** Nights added (> 0) or taken off (< 0) to meet the guest's nights: Kotiya's plan, so the nights may stop short when nothing more fits. */
 export function nightsDelta(a: Answers, t: PlannerTrip) {
