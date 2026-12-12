@@ -73,7 +73,12 @@ describe("84 new things to do", () => {
     const LATER = ["kaudulla", "kalpitiya-kitesurfing"];
     for (const x of M.filter((y) => LATER.includes(y.id))) expect(sql33, x.id).toContain(`SET "months" = ${arr(x.months)}, "off_note" = '${(x as unknown as { offNote: string }).offNote}' WHERE "id" = '${x.id}'`);
     expect(readFileSync(new URL("../migrations/0028_expert_fixes.sql", import.meta.url), "utf8")).toContain(`"months" = ARRAY[4,5,6,7,8]::smallint[]`);
-    for (const x of M) if (x.peakMonths && !LATER.includes(x.id)) expect(sql, x.id).toContain(`SET "months" = ${arr(x.months)}, "peak_months" = ${arr(x.peakMonths)} WHERE "id" = '${x.id}'`);
+    // Surf lessons widened to match Ride the Waves' routes (Dulan, 2026-12-12; SAMPLE, a guide checks): Weligama + April, Arugam Bay + October (migration 0040).
+    const SURF = ["weligama-surf", "arugam-bay-surf"], sql40 = readFileSync(new URL("../migrations/0040_surf_lesson_months.sql", import.meta.url), "utf8");
+    for (const x of M.filter((y) => SURF.includes(y.id))) expect(sql40, x.id).toContain(`SET "months" = ${arr(x.months)} WHERE "id" = '${x.id}'`);
+    expect(M.find((x) => x.id === "weligama-surf")!.months).toEqual([9, 10, 11, 0, 1, 2, 3]);
+    expect(M.find((x) => x.id === "arugam-bay-surf")!.months).toEqual([4, 5, 6, 7, 8, 9]);
+    for (const x of M) if (x.peakMonths && !LATER.includes(x.id) && !SURF.includes(x.id)) expect(sql, x.id).toContain(`SET "months" = ${arr(x.months)}, "peak_months" = ${arr(x.peakMonths)} WHERE "id" = '${x.id}'`);
   });
   it("park day trips include the jeep, the tickets and the service charge (Dulan, 2026-12-05; migration 0023)", () => {
     const sql = readFileSync(new URL("../migrations/0023_park_prices.sql", import.meta.url), "utf8");

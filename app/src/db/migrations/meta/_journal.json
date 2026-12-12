@@ -281,6 +281,13 @@
       "when": 1797094340071,
       "tag": "0039_route_months",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1797094659297,
+      "tag": "0040_surf_lesson_months",
+      "breakpoints": true
     }
   ]
 }

@@ -62,3 +62,16 @@ describe("route months in the live database", () => {
     for (const [slug, v, mo] of withMonths) expect(sql).toContain(`SET "months" = ARRAY[${mo.join(",")}]::smallint[] WHERE "trip_slug" = '${slug}' AND "variant" = '${v}';`);
   });
 });
+
+describe("surf lesson months match the routes (Dulan, 2026-12-12; sample)", () => {
+  it("each route's lesson runs in every month of its route: none closed in April or October", async () => {
+    const D = await getPlannerData(), t = D.trips["surf-chill"];
+    for (const mon of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
+      const r = tripsFor(D.trips, mon)["surf-chill"];
+      expect(r.included.filter((id) => D.things[id] && isOff(D.things[id], mon) && /surf/.test(id)), String(mon)).toEqual([]);
+    }
+    expect(t.months).toEqual([10, 11, 0, 1, 2, 3]);
+    expect(D.things["weligama-surf"].months).toContain(3);
+    expect(D.things["arugam-bay-surf"].months).toContain(9);
+  }, 120_000);
+});
