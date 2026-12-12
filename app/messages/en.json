@@ -669,6 +669,12 @@
         "shorter": "Less time? Temples, Tea & Calm is 12 nights: temples, tea hills, the Ella train and Ayurveda days.",
         "longer": "More time? Temples, Tea & Calm has 12 nights: two days in Kandy, three Ayurveda days, a calm beach.",
         "also": "Also try Temples, Tea & Calm. Visit the Dambulla caves and taste tea, then slow down at the beach."
+      },
+      "culture-temples": {
+        "best": "Culture & Temples is my best fit: the sacred city of Anuradhapura, a cave temple, then three slow nights in Kandy.",
+        "shorter": "Less time? Culture & Temples is 5 nights and only 2 hotels: Anuradhapura, Dambulla and Kandy.",
+        "longer": "More time? Culture & Temples has 5 slow nights: two in the old capital, then three in Kandy.",
+        "also": "Also try Culture & Temples. Old domes in Anuradhapura, the Dambulla caves and the Temple of the Tooth."
       }
     },
     "picksTitle": "Kotiya's picks",

@@ -16,10 +16,11 @@ beforeAll(async () => {
 }, 60_000);
 
 describe("database + sample data", () => {
-  it("has the 24 listed trips, 7 hidden ones and the right names", async () => { // 24 with Misty Hills & Sea Breeze (decisions.md 2026-12-11)
+  it("has the 25 listed trips, 6 hidden ones and the right names", async () => { // 24 with Misty Hills & Sea Breeze (decisions.md 2026-12-11), 25 with Culture & Temples (2026-12-12)
     const all = await db.select().from(t.trips);
-    expect(all.filter((x) => !x.isHidden).length).toBe(24);
-    expect(all.filter((x) => x.isHidden).length).toBe(7);
+    expect(all.filter((x) => !x.isHidden).length).toBe(25);
+    expect(all.filter((x) => x.isHidden).length).toBe(6);
+    expect(all.find((x) => x.slug === "culture-temples")).toMatchObject({ name: "Culture & Temples", nights: 5, isHidden: false, redirectTo: null });
     const fl = all.find((x) => x.slug === "the-classic")!;
     expect(fl.name).toBe("First Love");
     expect(fl.nights).toBe(7);

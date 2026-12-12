@@ -506,7 +506,7 @@ describe("Kotiya's extra day is the trip page's", () => {
   });
 });
 
-const SEA_SKIPPED = 77; // was 30, then 175
+const SEA_SKIPPED = 88; // was 30, then 175, then 77; 88 with Culture & Temples (no beach stop: +1 has no sea night, Dulan 2026-12-12)
 describe("15. Beaches first: at least 1 extra night by the sea (Dulan, 2026-12-12)", () => {
   const BEACH_FIRST: Feel[][] = [["beach"], ...(["wild", "hist", "tea", "adv", "loc", "ayur"] as Feel[]).map((f) => ["beach", f]), ["beach", "wild", "tea"], ["beach", "hist", "adv"], ["beach", "loc", "wild"]] as Feel[][];
   it("only Beaches as the first tile asks for it; Surf (a chip, not a tile) does not", () => {
@@ -583,7 +583,7 @@ describe("15. Beaches first: at least 1 extra night by the sea (Dulan, 2026-12-1
 
 // Every stop full (3 added each, beaches at 6) and 1 night left for a new beach: Kotiya stops 1 night short and the planner does not offer
 // the trip at that length (Dulan, 2026-12-12). Was NO_ROOM 20 (1 night at the beach); e.g. kandy-stopover, Tea + History, +4: Kandy +3.
-const HELD = 20;
+const HELD = 23; // 20 until Culture & Temples went live (2026-12-12): its 2 stops hold +6, so +7 would be 1 night at a new beach (3 sets)
 describe("16. a new beach never gets just 1 night (Dulan, 2026-12-12)", () => {
   // The tile sets of the sweeps above: section 15 (Beaches first, with Surf), 11 and 12 (SETS), plus no tiles.
   const SWEEP: [Feel[], Partial<Answers>][] = [[[], {}], [["beach"], {}], ...(["wild", "hist", "tea", "adv", "loc", "ayur"] as Feel[]).map((f): [Feel[], Partial<Answers>] => [["beach", f], {}]),
@@ -660,7 +660,7 @@ describe("16. a new beach never gets just 1 night (Dulan, 2026-12-12)", () => {
       for (const [b, nb] of d.beachParts) if (nb === 1 && !t.stays!.some((s) => s.place === b)) bad.push(`${at}: page has 1 night at ${b}`);
       if (n % 60 === 0 || got < x) { const q = await quote(`trip=${t.slug}&${planQuery(a, t, D.things)}`); if (q?.total !== p.total) bad.push(`${at}: Book ${q?.total}, Kotiya ${p.total}`); booked++; }
     }
-    expect(n).toBe(24 * SWEEP.length * 14);
+    expect(n).toBe(25 * SWEEP.length * 14); // 25 listed trips with Culture & Temples (Dulan, 2026-12-12)
     expect(bad).toEqual([]);
     expect(held.length, held.join("\n")).toBe(HELD);
     expect(booked).toBeGreaterThan(10);

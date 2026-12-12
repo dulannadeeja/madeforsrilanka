@@ -22,8 +22,9 @@ type G = { f: Feel[]; w: string; s: string; o: [string, string, [string, string,
 const line = (y: ReturnType<typeof matchTrips>[number]["why"][number]) => "coast" in y ? (y.coast > 1 ? `${y.coast} days on the coast · ${y.place}` : `On the coast · ${y.place}`) : "treat" in y ? "Ayurveda treatments" : y.name;
 
 // The answer sets still compared with the mockup (of 1,109; 400 changed on purpose on 2026-12-11).
-const SAME = 211, REBUILT_SETS = 400; // rebuilt trips (230) and changed groups (2026-12-11)
-const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze"];
+const SAME = 205, REBUILT_SETS = 406; // rebuilt trips (230) and changed groups (2026-12-11); 211 / 400 until Culture & Temples went live (2026-12-12)
+// Culture & Temples goes live with 5 nights and 2 hotels (Dulan, 2026-12-12).
+const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze", "culture-temples"];
 // Groups added or removed on purpose (Dulan, 2026-12-11, who-for check, migration 0034).
 const REGROUPED: Record<string, string[]> = { "summer-family": ["couples", "slow"], "full-island": ["friends"], "ramayana-trail": ["couples", "friends", "solo", "slow"],
   "beach-romance": ["slow"], "surf-chill": ["couples"], "kandy-perahera": ["slow", "solo"], "kandy-stopover": ["slow", "friends"], christmas: ["friends"] };

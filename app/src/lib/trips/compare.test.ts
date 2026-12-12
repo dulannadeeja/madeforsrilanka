@@ -9,7 +9,8 @@ import { beachDays, hardDays, type Day } from "./days";
 // Slow trips (decisions.md 2026-12-11): Heart of the Island no longer sleeps in Galle (a day trip from Elpitiya), Misty Hills
 // no longer ends in Galle, and the new Misty Hills & Sea Breeze has 2 nights at Galle.
 const G = { ...(golden as unknown as Record<string, [number, number]>), "surf-chill": [5, 0] as [number, number],
-  "deep-dive": [0, 1] as [number, number], "tea-hills-trains": [0, 0] as [number, number], "hills-sea-breeze": [2, 0] as [number, number] };
+  "deep-dive": [0, 1] as [number, number], "tea-hills-trains": [0, 0] as [number, number], "hills-sea-breeze": [2, 0] as [number, number],
+  "culture-temples": [0, 0] as [number, number] }; // goes live with 5 nights (Dulan, 2026-12-12)
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const D = data as any;
 // The main route's days, built the same way as the seed.

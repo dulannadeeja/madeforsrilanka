@@ -14,6 +14,7 @@ const NAMED: [string, string, { id: string; for2: number }[]][] = [
   ["surf-chill", "s", [{ id: "arugam-bay-surf", for2: 70 }]],
   ["ramayana-trail", "main", [{ id: "seetha-amman", for2: 0 }, { id: "ravana-falls", for2: 0 }]],
   ["grand-island", "main", [{ id: "anuradhapura", for2: 60 }]],
+  ["culture-temples", "main", [{ id: "anuradhapura", for2: 60 }]], // the sacred city on Culture & Temples (Dulan, 2026-12-12)
 ];
 
 describe("the named thing is included in the price (Dulan, 2026-12-12)", () => {

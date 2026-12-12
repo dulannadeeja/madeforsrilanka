@@ -21,6 +21,8 @@ it("0032 on a filled database gives the same rows as the seed", async () => {
   await pg.exec(`DELETE FROM trips WHERE slug='hills-sea-breeze'`);
   const file = readFileSync("src/db/migrations/0032_slow_trip_routes.sql", "utf8");
   for (const s of file.split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
+  // 0042 puts Culture & Temples into "Short and special" after 0032 set that group (Dulan, 2026-12-12).
+  for (const s of readFileSync("src/db/migrations/0042_culture_temples.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
   const after = await snap();
   expect(after).toBe(before);
 

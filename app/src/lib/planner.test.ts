@@ -68,7 +68,8 @@ const NIGHTS_OUTSIDE = 154;
 // Golden sets whose ticks keep the chosen trip longer than asked, with Kotiya's "To keep {thing}…" line (Dulan, 2026-12-11: a tick keeps the trip).
 const NIGHTS_KEPT = 0;
 // Rebuilt on purpose (Dulan, 2026-12-11, final review): slower routes for 2 trips and the new Misty Hills & Sea Breeze.
-const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze"];
+// Culture & Temples goes live with 5 nights and 2 hotels (Dulan, 2026-12-12).
+const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze", "culture-temples"];
 // Groups added or removed on purpose (Dulan, 2026-12-11, who-for check, migration 0034).
 const REGROUPED: Record<string, string[]> = { "summer-family": ["couples", "slow"], "full-island": ["friends"], "ramayana-trail": ["couples", "friends", "solo", "slow"],
   "beach-romance": ["slow"], "surf-chill": ["couples"], "kandy-perahera": ["slow", "solo"], "kandy-stopover": ["slow", "friends"], christmas: ["friends"] };
