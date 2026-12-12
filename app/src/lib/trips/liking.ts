@@ -106,15 +106,32 @@ export const hasSeaNight = (l: Longer) => l.nd > 0 || Object.entries(l.xn).some(
  * makes a stay a candidate. Nothing liked (or nothing left) = the beach, as today. The chosen add-on is that night's suggestion.
  * Beaches as the first tile and nights added: at least 1 of them by the sea (Dulan, 2026-12-12). When liking alone gives none,
  * the first night goes to the trip's best beach stop that is under 6 nights, else to the beach tail; the rest by liking.
+ * But when the trip's beach is full and the tail would be just 1 night at a new beach, no forced night: all by liking (Dulan, 2026-12-12).
  */
 export function planLonger(stays: Stay[], extra: number, ask: LikeAsk, o: { east?: boolean; beachLike?: number } = {}): Longer {
   extra = Math.max(0, extra); // never fewer nights: shorter is planShorter's job
   if (!knowsLikes(ask)) return { xn: {}, nd: extra, sug: {} };
   const l = byLiking(stays, extra, ask, o, false);
-  return !extra || !seaFirst(ask) || hasSeaNight(l) ? l : byLiking(stays, extra, ask, o, true);
+  if (!extra || !seaFirst(ask) || hasSeaNight(l)) return l;
+  const sea = byLiking(stays, extra, ask, o, true);
+  return oneNightNewBeach(stays, sea, o.east) ? l : sea;
 }
 
-function byLiking(stays: Stay[], extra: number, ask: LikeAsk, o: { east?: boolean; beachLike?: number }, seaNight: boolean): Longer {
+/**
+ * Would this plan's beach tail put just 1 night at a new beach because the trip's beach is full (6 nights)? Then the forced
+ * night by the sea is skipped and all extra nights go by liking (Dulan, 2026-12-12: a new beach gets at least 2 nights).
+ */
+export function oneNightNewBeach(stays: Stay[], l: Longer, east = false) {
+  if (!l.nd) return false;
+  const own: Record<string, number> = {};
+  for (const s of stays) own[s.place] = (own[s.place] ?? 0) + s.nights;
+  for (const [p, n] of Object.entries(l.xn)) own[p] = (own[p] ?? 0) + n;
+  if (!BEACH.some((b) => (own[b] ?? 0) >= MAX_BEACH_STAY)) return false;
+  return beachPlan(own, l.nd, east).some(([b, n]) => n === 1 && !own[b]);
+}
+
+/** The nights by liking alone, or (seaNight) with the first night by the sea; planLonger chooses between them. */
+export function byLiking(stays: Stay[], extra: number, ask: LikeAsk, o: { east?: boolean; beachLike?: number }, seaNight: boolean): Longer {
   const xn: Record<string, number> = {}, sug: Record<string, string[]> = {};
   // The beach tail (spec 1): the Beaches tile (or Surf), plus the popularity of the liked add-ons the trip offers at the beach
   // its first night goes to (beachPlan: a beach already at 6 nights is skipped, and a new beach's add-ons are not known).

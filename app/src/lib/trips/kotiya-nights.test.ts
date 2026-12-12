@@ -209,6 +209,7 @@ const EXPERT_MISSES = 1;
 // things would not fit): deepdive-hist-minus3, east-beach-minus2, family-wildbeach-minus3, surf-beach-minus1-keep-mirissa,
 // perahera-wild-minus1, summerhoney-beach-minus2. Kotiya cuts the least-liked stay that fits, so the trip still meets the nights.
 const EXPERT_FORCED = 6;
+const sum = (r: Record<string, number>) => Object.values(r).reduce((x, n) => x + n, 0);
 type Case = { id: string; trip: string; feel: string[]; ticks: string[]; change: number; get: string[]; never: string[]; keep: string[] };
 describe("local expert cases", () => {
   it("keep and never always hold; get holds but for the counted misses", async () => {
@@ -230,6 +231,8 @@ describe("local expert cases", () => {
       if (forced && keepCuts > -c.change - others) hard.push(`${c.id}: ${keepCuts} keep nights cut, only ${-c.change - others} needed`);
       for (const p of c.keep) if (cutAt(p)) (forced ? forcedCuts : hard).push(`${c.id}: cut at ${p}${forced ? " (nothing else can be cut)" : ""}`);
       for (const p of c.never) if (gets(p)) hard.push(`${c.id}: night at ${p}`);
+      // Trincomalee full: the forced sea night would be 1 night at Arugam Bay, so it is skipped (Dulan, 2026-12-12).
+      if (c.id === "summerhoney-beachhist-plus2-cap" && (k.nd !== 0 || sum(k.xn) !== 2 || Object.keys(k.xn).some((p) => !c.get.includes(p)))) hard.push(`${c.id}: ${JSON.stringify({ xn: k.xn, nd: k.nd })}`);
       if (c.change > 0 && c.get.length && !c.get.some(gets)) misses.push(`${c.id}: ${JSON.stringify({ xn: k.xn, nd: k.nd })}`);
     }
     expect(hard).toEqual([]);

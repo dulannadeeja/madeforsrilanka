@@ -20,7 +20,7 @@ describe("Ayurveda trips by nights", () => {
     expect(c.slug).toBe("culture-calm");
     expect(c.nights + nightsDelta(ask(10), c)).toBe(10);
   }, 120_000);
-  it("10–12 nights: the Retreat stays at its shortest (13) and says so with the ayurMin line, not closest (Dulan, 2026-12-12)", async () => {
+  it("10–12 nights: the Retreat stays at its shortest (13) and says so with the fixedMin line, not closest (Dulan, 2026-12-12)", async () => {
     const D = await getPlannerData();
     for (const n of [10, 11, 12]) {
       const t = chooseTrip(ask(n), D.trips, D.match, D.things), nn = t.nights + nightsDelta(ask(n), t);
