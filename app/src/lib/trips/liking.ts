@@ -120,6 +120,18 @@ export function planLonger(stays: Stay[], extra: number, ask: LikeAsk, o: { east
   return extra >= 2 ? noLoneNewBeach(stays, byLiking(stays, extra, ask, o, false, 2), ask, o.east) : l;
 }
 
+/**
+ * Kotiya's extra nights when the trip must hold them (Dulan, 2026-12-12): planLonger for `extra` nights, but when even then 1 night is
+ * left for a new beach (every stop full: noLoneNewBeach's step 3), the trip cannot reach that length, so it gets 1 night fewer (as often
+ * as needed). `held` < extra then; the planner does not offer the trip at that length (fitsFor).
+ */
+export function planHeld(stays: Stay[], extra: number, ask: LikeAsk, o: { east?: boolean; beachLike?: number } = {}): Longer & { held: number } {
+  for (let k = Math.max(0, extra); ; k--) {
+    const l = planLonger(stays, k, ask, o);
+    if (k <= 0 || !oneNightNewBeach(stays, l, o.east)) return { ...l, held: Math.max(0, k) };
+  }
+}
+
 /** Nights at each place: the trip's own, plus the plan's extra nights there. */
 const ownNights = (stays: Stay[], xn: Record<string, number> = {}) => {
   const own: Record<string, number> = {};

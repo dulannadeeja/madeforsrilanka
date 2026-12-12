@@ -5,7 +5,7 @@
 import { groupCalm, HONEYMOON_ONLY, paceOf, rankTrips, tooFast, tripAllowed, type MatchThing, type MatchTrip } from "@/lib/match";
 export { paceOf, tooFast };
 import { priceTrip, type HotelLevel, type PriceSettings, type ExperiencePrice, type TicketPrice, type VehicleCost } from "@/lib/pricing";
-import { cutBlocker, planLonger, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
+import { cutBlocker, planHeld, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
 import { beachKm, type PlannerCost } from "@/lib/trips/cost-info";
 
 /** "honeymoon": Honeymooners, a group of its own (Dulan, 2026-12-10; replaces the couple's honeymoon question). */
@@ -197,11 +197,15 @@ export const kotiyaAsk = (a: Answers, t: PlannerTrip, withTicks = true): LikeAsk
  * fitsFor uses the tiles only (withTicks false), like the ranking, so a tick never changes which trip is chosen (Dulan, 2026-12-11:
  * a tick keeps the trip). With the ticks the trip offers it is what kotiyaNights really cuts; any shortfall is its `keep`. */
 export const canCut = (a: Answers, t: PlannerTrip, withTicks = false) => (t.stays ? planShorter(t.stays, t.nights, kotiyaAsk(a, t, withTicks)).done : t.maxShort);
+/** Can Kotiya set this trip to n nights when n is longer (at most 14 more)? Not when every stop is full and 1 night would be left for a new
+ * beach (planHeld; Dulan, 2026-12-12): then the trip is not offered at that length. Tiles only, like canCut (the same as with ticks: a full trip is full). */
+export const canHold = (a: Answers, t: PlannerTrip, n: number, withTicks = false) =>
+  n <= t.nights || (n <= t.nights + 14 && (!t.stays || planHeld(t.stays, n - t.nights, kotiyaAsk(a, t, withTicks), { east: t.east }).held === n - t.nights));
 
 /**
  * The trips the match ranks for these answers (Dulan, 2026-12-06; the mockup's kFits): the same score as home "Plan your kind of trip"
  * for the guest's month, group and tiles, without its length factor. Only trips that can be set to the guest's nights count
- * (shorter by as many nights as Kotiya can cut (canCut), or up to 14 nights longer); each night added or taken off costs 5% of the score (at most half).
+ * (shorter by as many nights as Kotiya can cut (canCut), or up to 14 nights longer when the trip can hold them (canHold)); each night added or taken off costs 5% of the score (at most half).
  */
 /** Every trip the match scores for these answers at n nights (score 0 left out: not for this group, or a bad month).
  * The pace check sees the nights Kotiya will give: added and cut by the tiles (liking.ts), from each trip's stays. */
@@ -213,7 +217,7 @@ export function fitsFor(a: Answers, trips: Record<string, PlannerTrip>, m: Match
   if (!n) return [];
   return ranked(a, m, n, trips)
     .filter((r) => !!trips[r.T.slug])
-    .filter((r) => n <= r.T.nights + 14 && n >= r.T.nights - canCut(a, trips[r.T.slug]))
+    .filter((r) => canHold(a, trips[r.T.slug], n) && n >= r.T.nights - canCut(a, trips[r.T.slug]))
     .map((r) => ({ slug: r.T.slug, nights: r.T.nights, fit: r.fit, s: (r.score / r.lf) * Math.max(0.5, 1 - 0.05 * Math.abs(n - r.T.nights)) * (been && CLASSIC_LOOP.includes(r.T.slug) ? 0.6 : 1) }))
     .sort((x, y) => y.s - x.s || Math.abs(x.nights - n) - Math.abs(y.nights - n) || (x.slug < y.slug ? -1 : 1));
 }
@@ -227,7 +231,7 @@ function fixedTrip(a: Answers, trips: Record<string, PlannerTrip>, n: number, md
   const ayur = wantsAyur(a);
   if (ayur && !sum && n >= 21) want.push(AYUR_TRIPS.long); else if (ayur && !sum && n >= 10 && n <= 20) want.push(AYUR_TRIPS.mid); else if (ayur && !sum && n >= 8 && n <= 9) want.push(AYUR_TRIPS.short);
   if (isHoneymoon(a)) want.push(sum ? HONEYMOON_TRIPS.summer : n <= 6 ? HONEYMOON_TRIPS.short : HONEYMOON_TRIPS.main);
-  return want.map((w) => trips[w]).find((t) => t && fits.has(t.slug) && (t.treatment || Math.abs(t.nights - n) <= 5)); // the ayurveda trips have their own night ranges
+  return want.map((w) => trips[w]).find((t) => t && fits.has(t.slug) && (t.treatment || (Math.abs(t.nights - n) <= 5 && canHold(a, t, n)))); // the ayurveda trips have their own night ranges
 }
 
 /** Kotiya's trip: a tapped "Also good" trip, else honeymoon or ayurveda, else the best match that fits the nights. */
@@ -281,7 +285,7 @@ export type KotiyaNights = { nd: number; xn: Record<string, number>; cut: Record
 /**
  * Kotiya's nights for the chosen trip (Dulan, 2026-12-11; liking.ts): longer = nights at the stops the guest likes most, each with a
  * liked add-on as its suggestion, the rest by the sea (nd); shorter = nights off the stays they like least, only where everything
- * still fits (cut, by route day; nd 0; `keep` when the guest's ticks stop a cut). Uses the ticks the trip offers. With `things`, a suggestion the guest could not add
+ * still fits (cut, by route day; nd 0; longer stops 1 night short when a full trip would leave 1 night for a new beach, planHeld; `keep` when the guest's ticks stop a cut). Uses the ticks the trip offers. With `things`, a suggestion the guest could not add
  * (closed in their month, not for their group) is left out; where the nights go does not change.
  * A trip without stays (tests from the mockup) keeps the old rule: all by the sea, or `shorten` on the trip page (nd < 0).
  */
@@ -296,7 +300,7 @@ export function kotiyaNights(a: Answers, t: PlannerTrip, things?: Record<string,
     const thing = done < Math.min(-d, canCut(a, t)) ? cutBlocker(t.stays, cut, ask) : null;
     return { ...none, cut, ...(thing ? { keep: { thing, short: -d - done, nights: t.nights - done } } : {}) };
   }
-  const l = planLonger(t.stays, Math.min(14, d), ask, { east: t.east }), ok = (id: string) => t.adds.includes(id) && (!things || addOk(a, things[id]));
+  const l = planHeld(t.stays, Math.min(14, d), ask, { east: t.east }), ok = (id: string) => t.adds.includes(id) && (!things || addOk(a, things[id]));
   const sug = Object.fromEntries(Object.entries(l.sug).map(([p, ids]) => [p, ids.filter(ok)]).filter(([, ids]) => ids.length));
   return { nd: l.nd, xn: l.xn, cut: {}, sug };
 }

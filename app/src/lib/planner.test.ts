@@ -4,7 +4,7 @@ import data from "@/db/seed/mockup-data.json";
 import xsea from "@/db/seed/xsea.json";
 import TKT from "@/db/seed/ticket-prices.json";
 import { maxShorter, type Day, type Leg, type LatLng } from "@/lib/trips/days";
-import { buildStays } from "@/lib/trips/liking";
+import { buildStays, oneNightNewBeach } from "@/lib/trips/liking";
 import POP from "@/db/seed/popularity.json";
 import { settings, experiences } from "@/lib/pricing/test-context";
 import { fixedBest, groupCalm, matchTrips, SEASONS, tripAllowed, type MatchThing, type MatchTrip } from "./match";
@@ -114,7 +114,9 @@ describe("Kotiya planner matches the mockup", () => {
     for (const g of G) {
       const a: Answers = { ...conv(g.k), level: "Boutique", do: g.do }, n = nights(a);
       if (!n) continue;
-      const t = chooseTrip(a, trips, M, things), nd = nightsDelta(a, t), keep = kotiyaNights(a, t).keep;
+      const t = chooseTrip(a, trips, M, things), nd = nightsDelta(a, t), k = kotiyaNights(a, t), keep = k.keep;
+      // A new beach never gets just 1 night (Dulan, 2026-12-12): a trip that would need it is not offered at that length.
+      if (t.stays && oneNightNewBeach(t.stays, { xn: k.xn, nd: k.nd, sug: {} }, t.east)) bad.push(`${t.slug} ${n}: 1 night at a new beach`);
       if (nd === n - t.nights) continue;
       if (keep && keep.nights === t.nights + nd && keep.nights - keep.short === n) { kept++; continue; }
       if (fitsFor(a, trips, M).some((r) => r.slug === t.slug)) bad.push(`${t.slug} ${t.nights}→${n}: ${nightsDelta(a, t)} ${JSON.stringify(g.k)}`); else outside++;
