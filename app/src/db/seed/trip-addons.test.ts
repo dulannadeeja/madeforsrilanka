@@ -49,8 +49,12 @@ describe("researched things as trip add-ons", () => {
     for (const o of O.filter((y) => y.onTrip)) expect(sql, o.experienceId).toContain(`SELECT '${o.experienceId}', ${o.position}, 'On your trip'`);
     // Trips rebuilt in migration 0032 (decisions.md 2026-12-11) get their add-ons there, with the day's own add-ons first.
     const sql32 = readFileSync(new URL("../migrations/0032_slow_trip_routes.sql", import.meta.url), "utf8"), REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze"];
+    // The thing each trip is named for left these days' add-ons in migration 0038 (now included, Dulan 2026-12-12).
+    const sql38 = readFileSync(new URL("../migrations/0038_named_thing_included.sql", import.meta.url), "utf8");
+    const NAMED: Record<string, string> = { "wildlife-birds main 3": "bundala", "kandy-perahera main 2": "esala-perahera", "surf-chill w 3": "weligama-surf", "grand-island main 1": "anuradhapura" };
     for (const [slug, vs] of Object.entries(A)) for (const [v, ps] of Object.entries(vs)) for (const [p, ids] of Object.entries(ps))
       if (REBUILT.includes(slug)) expect(sql32, `${slug} ${p}`).toContain(`ARRAY[${[...(daysOf(slug, v)[+p][5] as string[]), ...ids].map((i) => `'${i}'`).join(",")}]::text[])`);
+      else if (NAMED[`${slug} ${v} ${p}`]) expect(sql38, `${slug} ${p}`).toContain(`"add_ons" = array_remove("add_ons", '${NAMED[`${slug} ${v} ${p}`]}') WHERE "trip_slug" = '${slug}' AND "variant" = '${v}' AND "position" = ${p};`);
       else expect(sql, `${slug} ${p}`).toContain(`unnest(ARRAY[${ids.map((i) => `'${i}'`).join(",")}]::text[]) WITH ORDINALITY u(x, n) WHERE NOT x = ANY("add_ons") ORDER BY n) WHERE "trip_slug" = '${slug}' AND "variant" = '${v}' AND "position" = ${p};`);
   });
 });

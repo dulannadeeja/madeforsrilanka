@@ -41,11 +41,13 @@ export async function seed(db: Db) {
       id: x.id, name: x.n, placeLabel: x.pl, region: x.rg, timeText: x.t, fromPriceUsd: x.p, bestMonths: x.mo,
       effort: x.e, goodWithKids: !!x.k, goodForOlder: !!x.o, months: XSEA[x.id] ?? null, offNote: XWHY[x.id] ?? null, lat: XLL[x.id]?.[0] ?? null, lng: XLL[x.id]?.[1] ?? null, feelings: x.f ?? [], image: x.img, isDayTrip: !!x.day,
       easierChoice: D.TALT[x.id] ?? null, details: D.EXD[x.id] ?? null,
-      ...(() => { const k = (TICKETS as Record<string, unknown>)[x.id]; return Array.isArray(k) ? { ticketAdultUsd: k[0], ticketChildUsd: k[1], ticketGroupUsd: k[2], ticketLocked: TICKETS._locked.includes(x.id) } : {}; })(),
       placeId: Object.entries<any>(D.PLC).find(([, p]) => p.p && p.x?.length === 1 && p.x[0] === x.id)?.[0] ?? null,
     })));
     await tx.insert(t.experiences).values((NEW as any).experiences);
     await tx.insert(t.experiences).values((ADDED as any).experiences); // Seetha Amman Temple (Dulan, 2026-12-12; migration 0037)
+    // Ticket costs of included activities (seed/ticket-prices.json): the first 18, and since 2026-12-12 the thing each trip is named for (migration 0038).
+    for (const [id, k] of Object.entries(TICKETS)) if (Array.isArray(k) && typeof k[0] === "number")
+      await tx.update(t.experiences).set({ ticketAdultUsd: k[0], ticketChildUsd: k[1] as number, ticketGroupUsd: k[2] as number, ticketLocked: TICKETS._locked.includes(id) }).where(eq(t.experiences.id, id));
     for (const [id, v] of Object.entries<any>(OLDPH.photos))
       await tx.update(t.experiences).set({ image: v.image, details: { ...(D.EXD[id] ?? {}), ph: v.ph } }).where(eq(t.experiences.id, id));
     for (const [id, p] of Object.entries(POP.scores)) await tx.update(t.experiences).set({ popularity: p }).where(eq(t.experiences.id, id));

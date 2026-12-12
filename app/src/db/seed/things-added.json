@@ -59,6 +59,16 @@
       "extraPersonUsd": 0,
       "isSample": true,
       "onTrip": true
+    },
+    {
+      "experienceId": "arugam-bay-surf",
+      "position": 9,
+      "name": "On your trip",
+      "detail": "Local operator",
+      "priceFor2Usd": 70,
+      "extraPersonUsd": 35,
+      "isSample": true,
+      "onTrip": true
     }
   ]
 }

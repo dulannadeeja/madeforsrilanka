@@ -23,8 +23,12 @@ describe("Seetha Amman Temple (migration 0037)", () => {
     // The live database: no Seetha Amman yet (nothing points to it before migration 0038).
     await pg.exec(`UPDATE trip_days SET included = array_remove(included, 'seetha-amman')`);
     await pg.exec(`DELETE FROM experience_options WHERE experience_id='seetha-amman'; DELETE FROM experiences WHERE id='seetha-amman'`);
-    const file = readFileSync("src/db/migrations/0037_seetha_amman.sql", "utf8");
-    for (let i = 0; i < 2; i++) for (const s of file.split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // safe to run twice
+    // 0038 then sets its ticket (free) and puts it on the Ramayana trip's Nuwara Eliya day.
+    for (const f of ["0037_seetha_amman", "0038_named_thing_included"]) {
+      const file = readFileSync(`src/db/migrations/${f}.sql`, "utf8");
+      for (let i = 0; i < 2; i++) for (const s of file.split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // safe to run twice
+    }
+    expect((await pg.query(`SELECT included FROM trip_days WHERE trip_slug='ramayana-trail' AND position=2`)).rows).toEqual([{ included: ["seetha-amman"] }]);
     expect(await snap()).toBe(before);
   }, 60_000);
   it("is a sample with a free 'On your trip' option, an id the safety rules allow, and the sources in the note", () => {
