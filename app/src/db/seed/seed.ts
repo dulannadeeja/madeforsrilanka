@@ -13,6 +13,7 @@ import xsea from "./xsea.json"; // months each thing runs, and why not (the mock
 import PLAIN from "./plain-names.json"; // plain, search-friendly trip names shown first (Dulan, 2026-12-03)
 import NEW from "./things-new.json"; // 84 things to do from research/things-to-do, samples (Dulan, 2026-12-05)
 import POP from "./popularity.json"; // popularity 0-100 for Kotiya's picks (Dulan, 2026-12-05)
+import ADDED from "./things-added.json"; // things and "On your trip" options added later, samples (Dulan, 2026-12-12)
 import TADD from "./trip-addons.json"; // researched things as add-ons on trip days (Dulan, 2026-12-05)
 import OLDPH from "./old-thing-photos.json"; // example photos for the first 18, replacing AI placeholders (Dulan, 2026-12-05)
 import TICKETS from "./ticket-prices.json"; // sample ticket prices of included activities (Dulan, 2026-12-04)
@@ -44,6 +45,7 @@ export async function seed(db: Db) {
       placeId: Object.entries<any>(D.PLC).find(([, p]) => p.p && p.x?.length === 1 && p.x[0] === x.id)?.[0] ?? null,
     })));
     await tx.insert(t.experiences).values((NEW as any).experiences);
+    await tx.insert(t.experiences).values((ADDED as any).experiences); // Seetha Amman Temple (Dulan, 2026-12-12; migration 0037)
     for (const [id, v] of Object.entries<any>(OLDPH.photos))
       await tx.update(t.experiences).set({ image: v.image, details: { ...(D.EXD[id] ?? {}), ph: v.ph } }).where(eq(t.experiences.id, id));
     for (const [id, p] of Object.entries(POP.scores)) await tx.update(t.experiences).set({ popularity: p }).where(eq(t.experiences.id, id));
@@ -158,6 +160,7 @@ export async function seed(db: Db) {
     // Prices are real (owner, 2026-12-02: "sell at the sample prices"). Hotel names, photos and driver-guides stay samples.
     for (const table of [t.priceSettings, t.vehicles, t.experienceOptions]) await tx.update(table).set({ isSample: false });
     await tx.insert(t.experienceOptions).values((NEW as any).options); // the 84 new things keep sample prices (decisions.md 2026-12-05)
+    await tx.insert(t.experienceOptions).values((ADDED as any).options); // and the ones added later (things-added.json)
     // Cost + margin values stay samples until the owner gives real ones (decisions.md 2026-12-04).
     await tx.update(t.priceSettings).set({ isSample: true }).where(inArray(t.priceSettings.key, COST_SETTINGS.map((c) => c.key)));
     await tx.update(t.priceSettings).set({ isSample: true }).where(eq(t.priceSettings.key, "hotel.peak_percent")); // until Dulan gives the real % (decisions.md 2026-12-11)

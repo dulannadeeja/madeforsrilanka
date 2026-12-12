@@ -48,7 +48,7 @@ describe("Kotiya's picks on Things to do: match first, then most popular (Dulan,
   });
   it("every researched thing has a popularity score from 0 to 100", () => {
     const s = Object.values(POP.scores);
-    expect(s.length).toBe(102);
+    expect(s.length).toBe(103); // + Seetha Amman, a low sample (2026-12-12)
     expect(POP.scores).toHaveProperty("adams");
     expect(s.every((v) => Number.isInteger(v) && v >= 0 && v <= 100)).toBe(true);
   });

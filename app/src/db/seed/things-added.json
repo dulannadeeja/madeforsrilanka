@@ -1,0 +1,64 @@
+{
+  "_about": "Things to do and 'On your trip' options added after the 84 researched ones (things-new.json). All samples. seetha-amman: Dulan, 2026-12-12 (migration 0037), researched by web search on 2026-12-12 (search summaries; the pages were not opened, Wikipedia is blocked here): a Hindu temple about 5 km from Nuwara Eliya and about 1 km from Hakgala Botanical Garden, linked by Hindu tradition to Sita in the Ramayana (Wikipedia 'Seetha Amman Temple', https://en.wikipedia.org/wiki/Seetha_Amman_Temple; Lonely Planet, https://www.lonelyplanet.com/sri-lanka/nuwara-eliya/attractions/seetha-amman-temple/a/poi-sig/1195510/357478; Lakpura, https://www.lakpura.com/pages/seetha-amman-temple; trawell.in, https://trawell.in/sri-lanka/nuwara-eliya/seeta-eliya-temple). Opening hours differ between sources (8:00-18:00, till sunset, 24 h); no entrance fee found; one source says formal and traditional clothes. Map point, km (12 there and back) and drive (20 min) are ESTIMATES from the distance above, not measured on OpenStreetMap. Time (1 h) is an estimate. No licensed photo in the repository fits: no photo, like the other photo-less things. Popularity 10 is a low SAMPLE (not from the 4-signal method). arugam-bay-surf 'On your trip': SAMPLE, the same price as its only (day-trip) option, added so its lesson can be included on Ride the Waves (Dulan, 2026-12-12; migration 0038).",
+  "experiences": [
+    {
+      "id": "seetha-amman",
+      "name": "Visit the Seetha Amman Temple",
+      "placeLabel": "Seetha Eliya, near Nuwara Eliya",
+      "region": "hills",
+      "timeText": "1 h",
+      "fromPriceUsd": 0,
+      "bestMonths": "All year",
+      "effort": "Easy",
+      "goodWithKids": true,
+      "months": null,
+      "peakMonths": null,
+      "offNote": null,
+      "lat": 6.94,
+      "lng": 80.815,
+      "feelings": [
+        "hist",
+        "loc"
+      ],
+      "image": null,
+      "isDayTrip": false,
+      "details": {
+        "hl": [
+          "A small Hindu temple in the hills near Hakgala, linked by Hindu tradition to Sita in the Ramayana",
+          "Your driver-guide stops here on your Nuwara Eliya day"
+        ],
+        "inc": [
+          "Your private driver-guide"
+        ],
+        "exc": [
+          "Tips",
+          "Offerings"
+        ],
+        "tip": "Dress modestly. Opening hours can change on ceremony days: your driver-guide checks on the day.",
+        "pk": "With your driver-guide, Nuwara Eliya",
+        "sample": true,
+        "estimated": true
+      },
+      "ticketAdultUsd": null,
+      "ticketChildUsd": null,
+      "ticketIsSample": true,
+      "kmFromStay": 12,
+      "driveStop": "nuwara",
+      "driveMinutes": 20,
+      "isSample": true,
+      "position": 102
+    }
+  ],
+  "options": [
+    {
+      "experienceId": "seetha-amman",
+      "position": 9,
+      "name": "On your trip",
+      "detail": "With your driver-guide",
+      "priceFor2Usd": 0,
+      "extraPersonUsd": 0,
+      "isSample": true,
+      "onTrip": true
+    }
+  ]
+}

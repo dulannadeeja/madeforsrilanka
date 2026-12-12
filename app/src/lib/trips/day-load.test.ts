@@ -91,7 +91,8 @@ describe("add a night at a stop", () => {
 describe("the order of things in a day (step 3)", () => {
   it("every thing to do has a slot; fixed times are marked", async () => {
     const S = (await import("@/db/seed/slots.json")).default as Record<string, unknown>;
-    const ids = [...(data.EXP as { id: string }[]).map((x) => x.id), ...(await import("@/db/seed/things-new.json")).default.experiences.map((x: { id: string }) => x.id)];
+    const ids = [...(data.EXP as { id: string }[]).map((x) => x.id), ...(await import("@/db/seed/things-new.json")).default.experiences.map((x: { id: string }) => x.id),
+      ...(await import("@/db/seed/things-added.json")).default.experiences.map((x: { id: string }) => x.id)];
     for (const id of ids) expect(S, id).toHaveProperty(id);
     expect(S.yala).toEqual(["sunrise", "afternoon", 1]);
     expect(S.tooth).toEqual(["evening", null, 1]);

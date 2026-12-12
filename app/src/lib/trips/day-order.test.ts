@@ -38,8 +38,9 @@ describe("slots in the live database", () => {
   it("migration 0031 fills the same slots as the seed", async () => {
     const { readFileSync } = await import("node:fs"), S = (await import("@/db/seed/slots.json")).default as Record<string, unknown>;
     const sql = readFileSync(new URL("../../db/migrations/0031_thing_slots.sql", import.meta.url), "utf8");
+    const later = new Set((await import("@/db/seed/things-added.json")).default.experiences.map((x: { id: string }) => x.id)); // added later with their slot (migration 0037)
     for (const [id, v] of Object.entries(S)) {
-      if (!Array.isArray(v)) continue;
+      if (!Array.isArray(v) || later.has(id)) continue;
       const [a, b, f] = v as [string, string | null, number];
       expect(sql).toContain(`SET "slot" = '${a}', "slot_alt" = ${b ? `'${b}'` : "NULL"}, "slot_fixed" = ${f ? "true" : "false"} WHERE "id" = '${id}'`);
     }
