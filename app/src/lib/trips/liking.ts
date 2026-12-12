@@ -95,8 +95,8 @@ export function beachTailLike(ask: LikeAsk) {
 
 export type Longer = { xn: Record<string, number>; nd: number; sug: Record<string, string[]> };
 
-/** Beaches is the guest's first tile, or Surf is ticked (Surf counts as the first tile, as in beachTailLike). */
-export const seaFirst = (ask: LikeAsk) => ask.feel[0] === "beach" || !!ask.sp?.includes("surf");
+/** Beaches is the guest's first tile (Dulan, 2026-12-12). Surf is an "Anything special?" chip, not a tile, so it does not count here. */
+export const seaFirst = (ask: LikeAsk) => ask.feel[0] === "beach";
 /** Does the plan give at least one night by the sea: beach nights (nd) or a night at a beach stop of the trip? */
 export const hasSeaNight = (l: Longer) => l.nd > 0 || Object.entries(l.xn).some(([p, n]) => n > 0 && BEACH.includes(p));
 
@@ -104,7 +104,7 @@ export const hasSeaNight = (l: Longer) => l.nd > 0 || Object.entries(l.xn).some(
  * Where extra nights go (Kotiya; Dulan, 2026-12-11): each night to the stay (or the beach tail) with the biggest gain =
  * its liking + its best add-on not yet ticked or suggested; at most MAX_ADDED_NIGHTS per place; popularity alone never
  * makes a stay a candidate. Nothing liked (or nothing left) = the beach, as today. The chosen add-on is that night's suggestion.
- * Beaches first (or Surf) and nights added: at least 1 of them by the sea (Dulan, 2026-12-12). When liking alone gives none,
+ * Beaches as the first tile and nights added: at least 1 of them by the sea (Dulan, 2026-12-12). When liking alone gives none,
  * the first night goes to the trip's best beach stop that is under 6 nights, else to the beach tail; the rest by liking.
  */
 export function planLonger(stays: Stay[], extra: number, ask: LikeAsk, o: { east?: boolean; beachLike?: number } = {}): Longer {

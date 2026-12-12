@@ -501,9 +501,10 @@ describe("Kotiya's extra day is the trip page's", () => {
 
 describe("15. Beaches first: at least 1 extra night by the sea (Dulan, 2026-12-12)", () => {
   const BEACH_FIRST: Feel[][] = [["beach"], ...(["wild", "hist", "tea", "adv", "loc", "ayur"] as Feel[]).map((f) => ["beach", f]), ["beach", "wild", "tea"], ["beach", "hist", "adv"], ["beach", "loc", "wild"]] as Feel[][];
-  it("only Beaches as the first tile, or Surf (it counts as the first tile), asks for it", () => {
+  it("only Beaches as the first tile asks for it; Surf (a chip, not a tile) does not", () => {
     expect([["beach"], ["beach", "wild"], ["wild", "beach"], ["tea"], []].map((f) => seaFirst(A(f as Feel[])))).toEqual([true, true, false, false, false]);
-    expect(seaFirst(A(["wild"], [], { sp: ["surf"] }))).toBe(true);
+    expect(seaFirst(A(["wild"], [], { sp: ["surf"] }))).toBe(false);
+    expect(seaFirst(A([], [], { sp: ["surf"] }))).toBe(false);
   });
   it("The Classic, Beaches + Wildlife, +2: 1 night by the sea (Galle), 1 at Yala", () => {
     const t = D.trips["the-classic"], k = kotiyaNights(ask(t, t.nights + 2, ["beach", "wild"]), t, D.things);
@@ -516,9 +517,9 @@ describe("15. Beaches first: at least 1 extra night by the sea (Dulan, 2026-12-1
     expect(planLonger(S, 2, A(["beach", "wild"]), { beachLike: 0 })).toEqual({ xn: { yala: 1 }, nd: 1, sug: { yala: ["y"] } });
     expect(planLonger(S, 2, A(["wild", "beach"]), { beachLike: 0 })).toEqual({ xn: { yala: 2 }, nd: 0, sug: { yala: ["y", "y2"] } }); // not first: by liking
   });
-  it("every trip × Beaches-first tile sets (and Surf) × +1…+6: at least 1 night by the sea; Kotiya's price = the trip page's = Book's", async () => {
+  it("every trip × Beaches-first tile sets × +1…+6: at least 1 night by the sea; Kotiya's price = the trip page's = Book's", async () => {
     const bad: string[] = []; let n = 0, booked = 0;
-    const sets: [Feel[], Partial<Answers>][] = [...BEACH_FIRST.map((f): [Feel[], Partial<Answers>] => [f, {}]), [["wild"], { sp: ["surf"] }]];
+    const sets: [Feel[], Partial<Answers>][] = [...BEACH_FIRST.map((f): [Feel[], Partial<Answers>] => [f, {}]), [["beach", "wild"], { sp: ["surf"] }]];
     for (const t of Object.values(D.trips)) for (const [feel, o] of sets) for (let x = 1; x <= 6; x++) {
       const a = ask(t, t.nights + x, feel, o), k = kotiyaNights(a, t, D.things), at = `${t.slug} ${feel}${o.sp ? "+surf" : ""} +${x}`;
       n++;

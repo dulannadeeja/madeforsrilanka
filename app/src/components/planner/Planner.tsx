@@ -304,7 +304,7 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
           <p className="text-[26px] font-medium tracking-tight">{tp("tripNights", { trip: T.name, n: nn })}</p>
           {n0 && t.nights !== n0 && (note === "set" || note === "closest") && <p className="text-mute">{note === "set" ? tp("setTo", { n: n0, how: nd > 0 ? howMore(split) : howFewer(split) }) : tp("closest", { n: nn })}</p>}
           {n0 && t.nights !== n0 && note === "keep" && split.keep && <p className="text-mute">{tp("keepFor", { thing: data.things[split.keep.thing]?.name ?? split.keep.thing, n: split.keep.nights })}</p>}
-          {n0 && t.nights !== n0 && note === "fixed" && <p className="text-mute">{tp("ayurMin", { n: nn })}</p>}
+          {n0 && t.nights !== n0 && note === "fixed" && <p className="text-mute">{tp("fixedMin", { trip: T.name, n: nn })}</p>}
           {n0 && nd > 0 && Object.entries(split.sug).map(([place, ids]) => { const id = ids[0], on = (a.do ?? []).includes(id); return (
             <div key={place} className="flex flex-wrap items-center gap-x-3 gap-y-1"><p id={`extra-${place}`}>{tp("extraDay", { place: data.stayPlaces[place] ?? place, thing: data.things[id]?.name ?? id })}</p>
               <button type="button" aria-pressed={on} aria-describedby={`extra-${place}`} onClick={() => save(toggleDo(a, id, true))}
@@ -312,7 +312,7 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
                 <span aria-hidden>{on ? "✓" : "+"}</span>{on ? tp("extraAdded") : tp("extraAdd")} <AddPrice usd={xp(id)} /></button></div>); })}
           {n0 && t.treatment && nd < 0 && nn !== n0 && (() => { // why a cure trip can't be shorter, and a shorter cure trip (Dulan, 2026-12-06)
             const o = Object.values(data.trips).find((x) => x.treatment && x.slug !== t.slug && x.nights - canCut(a, x) <= n0 && n0 <= x.nights + 14);
-            // The Retreat's ayurMin line above already says its shortest length (Dulan, 2026-12-12): only the other cure trip here.
+            // The Retreat's fixedMin line above already says its shortest length (Dulan, 2026-12-12): only the other cure trip here.
             if (note === "fixed" && !o) return null;
             return <p className="text-mute">{note !== "fixed" && <>{tp("cureMin", { n: nn, cure: t.treatment.label })} </>}{o && <>{tp.rich("cureOther", { n: n0, cure: o.treatment!.label, trip: () => <button type="button" onClick={() => pickTrip(o.slug)} className="min-h-[44px] text-ink underline underline-offset-2">{o.name}</button> })}</>}</p>; })()}
           <p>{T.stops}</p>
