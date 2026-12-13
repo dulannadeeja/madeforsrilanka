@@ -8,6 +8,8 @@ import { seed } from "@/db/seed/seed";
 import D from "@/db/seed/mockup-data.json";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
 import { getPlannerData } from "@/lib/data/planner";
+import { getMatchData } from "@/lib/data/match";
+import { rankTrips } from "@/lib/match";
 import { canHold, chooseTrip, tripsFor, type Answers } from "@/lib/planner";
 import { staysOf } from "@/test/stays-of";
 
@@ -46,6 +48,18 @@ describe("A Month in the Sun: a May–Sep east-coast route", () => {
       expect(canHold(a, tripsFor(P.trips, mon)[t.slug], len), `${who} ${mon} ${len}: ${t.slug}`).toBe(true);
     }
   }, 120_000);
+
+  it("home and the planner, Ayurveda tile: no A Month in the Sun when most months are May–Sep under 29 nights; it can show otherwise", async () => {
+    const M = await getMatchData(), has = (when: number[], nights?: number) =>
+      rankTrips({ feel: ["ayur", "beach"], who: "couples", when, ...(nights ? { calm: { fewer: false, noClimb: false, nights } } : {}) }, M.trips, M.things).some((r) => r.T.slug === SLUG);
+    for (const when of [[4], [6], [8], [3, 4, 5], [5, 6, 7, 8, 9]]) {
+      expect(has(when), `home ${when}`).toBe(false); // home has no nights
+      expect(has(when, 28), `28 nights ${when}`).toBe(false);
+      expect(has(when, 29), `29 nights ${when}`).toBe(true);
+    }
+    for (const when of [[0], [9], [11], [2, 3, 4], [2, 3, 4, 5]]) expect(has(when), `home ${when}`).toBe(true); // not mostly summer
+    expect(rankTrips({ feel: ["beach"], who: "couples", when: [6] }, M.trips, M.things).some((r) => r.T.slug === SLUG), "no Ayurveda tile").toBe(true);
+  }, 60_000);
 
   it("migration 0048 gives the live trip exactly the seed's routes, days, season and words, and is safe to run twice", async () => {
     const pg = new PGlite(), db = drizzle(pg, { schema });
