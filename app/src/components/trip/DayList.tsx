@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { dayLength, driveTime, leg, MAX_ADDED_NIGHTS } from "@/lib/trips/days";
+import { dayDrive, dayLength, driveTime, leg, MAX_ADDED_NIGHTS } from "@/lib/trips/days";
 import { monthSpan, offSeasonExtra } from "@/lib/seasons";
 import { useMonths } from "@/i18n/months";
 import { FoldingDay } from "@/components/ui/FoldingDay";
@@ -128,17 +128,17 @@ function LongDay({ r }: { r: Row }) {
 function DayRow({ r }: { r: Row }) {
   const formatMoney = useMoney(); // prices in the visitor's currency
   const T = useTrip(), { t, plan } = T, td = useTranslations("Trip.Days"), tr = useTranslations("Trip"), tl = useTranslations("Levels"), tdr = useTranslations("Drive");
-  const L = r.from !== r.to ? leg(r.from, r.to, t.legs, t.coords) : null, n = dayLength(r.dayLabel) || 1;
+  const D = dayDrive(r.from, r.to, r.included.filter((id) => !plan.drop.includes(id)), t.legs, t.coords), L = D.leg, n = dayLength(r.dayLabel) || 1;
   const hard = r.effort === "Hard", easier = plan.mob && hard;
   const alt = easier ? (r.included.map((id) => t.experiences[id]?.easierChoice).find(Boolean) ?? td("easierDefault")) : null;
   let k = 1;
   return (
     <div id={`day-${r.i}`} className="scroll-mt-40">
       <FoldingDay number={r.stop || undefined} label={`${r.dayLabel}: ${r.placeText.replace(/ to /g, ", ")}`}
-        subtitle={(L ? td("sub", { title: r.treatOff ? td("seaWeek") : r.title, km: L.km, time: driveTime(L.minutes, tdr) }) : r.treatOff ? td("seaWeek") : r.title) + (T.long[r.i] ? " · " + td("longSub", { time: driveTime(T.long[r.i].minutes, tdr) }) : "")} effort={easier ? td("easyEasier") : r.effort} open={r.i === 0}>
+        subtitle={(L ? td(D.train ? "subTrain" : "sub", { title: r.treatOff ? td("seaWeek") : r.title, km: L.km, time: driveTime(L.minutes, tdr) }) : r.treatOff ? td("seaWeek") : r.title) + (T.long[r.i] ? " · " + td("longSub", { time: driveTime(T.long[r.i].minutes, tdr) }) : "")} effort={easier ? td("easyEasier") : r.effort} open={r.i === 0}>
         <ol className="grid gap-3">
           <Li dot={k++}><b className="font-semibold">{td("start")}</b><span>{r.i === 0 ? td("pickup") : td("fromHotel", { place: placeName(t, r.from) })}</span>
-            {L && <small className="text-small text-mute"><Icon name="car" size={14} className="inline align-[-2px]" /> {td("drive", { time: driveTime(L.minutes, tdr), km: L.km })}{L.passBy ? td("passBy", { place: L.passBy }) : ""}</small>}</Li>
+            {L && <small className="text-small text-mute"><Icon name="car" size={14} className="inline align-[-2px]" /> {td(D.train ? "driveTrain" : "drive", { time: driveTime(L.minutes, tdr), km: L.km, place: placeName(t, r.to) })}{!D.train && L.passBy ? td("passBy", { place: L.passBy }) : ""}</small>}</Li>
           {stopsOf(T, r, td).map((s) => { const href = placeHref(T, s); return (
             <Li key={s.key} dot={k++}>
               {s.when && <span className="text-small font-semibold uppercase tracking-wide text-mute">{s.when}</span>}

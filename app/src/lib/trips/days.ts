@@ -148,6 +148,13 @@ export function cutNights(days: Day[], cut: Record<number, number>) {
 }
 
 /** Road leg between two stops: stored km and minutes, or a straight line × 1.35 at 45 km/h when we have none. */
+/** The road part of a day (Dulan, 2026-12-11: the Ella train): on a train day we drive to Nanu Oya, near Nuwara Eliya, and the train goes on. */
+export const TRAIN_STATION = "nuwara";
+export function dayDrive(from: string, to: string, things: string[], legs: Record<string, Leg>, coords: Record<string, LatLng | null>): { leg: Leg | null; train: boolean } {
+  if (from === to) return { leg: null, train: false };
+  if (!things.includes("train")) return { leg: leg(from, to, legs, coords), train: false };
+  return { leg: from === TRAIN_STATION ? null : leg(from, TRAIN_STATION, legs, coords), train: true };
+}
 export function leg(a: string, b: string, legs: Record<string, Leg>, coords: Record<string, LatLng | null>): Leg | null {
   const L = legs[a + "|" + b] ?? legs[b + "|" + a];
   if (L) return L;
