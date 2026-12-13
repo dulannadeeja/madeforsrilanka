@@ -23,7 +23,9 @@ const SAMPLE = Number(process.env.SWEEP_SAMPLE ?? 0), GRID = process.env.SWEEP_G
 const OUT = process.env.SWEEP_OUT ?? `sweep-part-${PART}.json`;
 const FEELS: Feel[] = ["wild", "beach", "hist", "tea", "adv", "loc", "ayur"];
 const WHO: (Who | undefined)[] = [undefined, "couple", "honeymoon", "family", "friends", "slow", "solo"];
-const MONTHS: Answers["mon"][] = ["none", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const MONTHS: Answers["mon"][] = ["none", 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]; // months are 0–11 (January = 0), as in the planner
+const MONTH_NAME = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const ONLY_MON = process.env.SWEEP_MON; // test one month only ("none" or 0–11)
 const subsets = <T,>(xs: readonly T[]) => xs.reduce<T[][]>((all, x) => all.concat(all.map((s) => [...s, x])), [[]]);
 const feelSets: Feel[][] = [[]];
 for (const a of FEELS) { feelSets.push([a]); for (const b of FEELS) if (b !== a) { feelSets.push([a, b]); for (const c of FEELS) if (c !== a && c !== b) feelSets.push([a, b, c]); } }
@@ -82,7 +84,7 @@ it("every answer keeps the rules", async () => {
     }
     // Reported, not a failure: a trip chosen in a month outside its great and OK months
     const s = season[t.slug], mon = a.mon;
-    if (s && typeof mon === "number" && !s.great.includes(mon) && !s.ok.includes(mon)) offSeason[`${t.slug} in month ${mon}`] = (offSeason[`${t.slug} in month ${mon}`] ?? 0) + 1;
+    if (s && typeof mon === "number" && !s.great.includes(mon) && !s.ok.includes(mon)) { const k = `${t.slug} in ${MONTH_NAME[mon]}`; offSeason[k] = (offSeason[k] ?? 0) + 1; }
     if (!sample) return;
     // 7. Need chips never change the trip; 8. a tick never changes the trip (Dulan, 2026-12-06 and 2026-12-11)
     if (a.sp?.some((x) => (NEEDS as string[]).includes(x))) {
@@ -96,6 +98,7 @@ it("every answer keeps the rules", async () => {
   if (GRID) {
     let i = 0;
     for (const feel of feelSets) for (const who of WHO) for (const mon of MONTHS) {
+      if (ONLY_MON !== undefined && String(mon) !== ONLY_MON) continue;
       if (i++ % PARTS !== PART) continue; // this part's share of the grid
       for (let len = 3; len <= 35; len++) for (const pace of paceSets) {
         const a: Answers = { feel, mon, len, level: "Boutique", pace: pace as Pace[], do: [] };
