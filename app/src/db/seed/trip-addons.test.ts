@@ -46,7 +46,9 @@ describe("researched things as trip add-ons", () => {
   });
   it("the live database gets the same add-ons and prices (migration 0022)", () => {
     const sql = readFileSync(new URL("../migrations/0022_thing_trip_addons.sql", import.meta.url), "utf8");
-    for (const o of O.filter((y) => y.onTrip)) expect(sql, o.experienceId).toContain(`SELECT '${o.experienceId}', ${o.position}, 'On your trip'`);
+    // The experts' small fixes (Dulan, 2026-12-13): Hurulu joins The Full Island's day 2 in migration 0049, with its "On your trip" price.
+    const sql49 = readFileSync(new URL("../migrations/0049_expert_small_fixes.sql", import.meta.url), "utf8");
+    for (const o of O.filter((y) => y.onTrip)) expect(o.experienceId === "hurulu" ? sql49 : sql, o.experienceId).toContain(`SELECT '${o.experienceId}', ${o.position}, 'On your trip'`);
     // Trips rebuilt in migration 0032 (decisions.md 2026-12-11) get their add-ons there, with the day's own add-ons first.
     const sql32 = readFileSync(new URL("../migrations/0032_slow_trip_routes.sql", import.meta.url), "utf8"), REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze"];
     // The thing each trip is named for left these days' add-ons in migration 0038 (now included, Dulan 2026-12-12).
@@ -62,6 +64,7 @@ describe("researched things as trip add-ons", () => {
       if (sql44.includes(`DELETE FROM "trip_days" WHERE "trip_slug" IN (`) && new RegExp(`DELETE FROM "trip_days" WHERE "trip_slug" IN \\([^)]*'${slug}'`).test(sql44)) continue;
       else if (new RegExp(`DELETE FROM "trip_days" WHERE "trip_slug" IN \\([^)]*'${slug}'`).test(sql46)) continue;
       else if (new RegExp(`DELETE FROM "trip_days" WHERE "trip_slug" IN \\([^)]*'${slug}'`).test(sql47)) continue;
+      else if (`${slug} ${v} ${p}` === "full-island main 2") expect(sql49).toContain(`"add_ons" = ARRAY[${ids.map((i) => `'${i}'`).join(",")}]::text[]`);
       else if (REBUILT.includes(slug)) expect(sql32, `${slug} ${p}`).toContain(`ARRAY[${[...(daysOf(slug, v)[+p][5] as string[]), ...ids].map((i) => `'${i}'`).join(",")}]::text[])`);
       else if (NAMED[`${slug} ${v} ${p}`]) expect(sql38, `${slug} ${p}`).toContain(`"add_ons" = array_remove("add_ons", '${NAMED[`${slug} ${v} ${p}`]}') WHERE "trip_slug" = '${slug}' AND "variant" = '${v}' AND "position" = ${p};`);
       else expect(sql, `${slug} ${p}`).toContain(`unnest(ARRAY[${ids.map((i) => `'${i}'`).join(",")}]::text[]) WITH ORDINALITY u(x, n) WHERE NOT x = ANY("add_ons") ORDER BY n) WHERE "trip_slug" = '${slug}' AND "variant" = '${v}' AND "position" = ${p};`);

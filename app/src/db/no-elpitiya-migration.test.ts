@@ -60,6 +60,7 @@ describe("No Elpitiya (migration 0044)", () => {
     for (const s of readFileSync("src/db/migrations/0046_south_wildlife_trips.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0046: the wildlife trips stay in the south (Dulan, 2026-12-13)
     for (const s of readFileSync("src/db/migrations/0047_slow_no_one_night.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0047: slow trips have no 1-night stops (answer 8, Dulan 2026-12-13)
     for (const s of readFileSync("src/db/migrations/0048_month_summer_route.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0048: A Month in the Sun gets its May–Sep east-coast route (Dulan, 2026-12-13)
+    for (const s of readFileSync("src/db/migrations/0049_expert_small_fixes.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0049: the local experts' small fixes (Dulan, 2026-12-13)
     expect(await snap()).toBe(before);
     // Nothing names Elpitiya any more, not even the 4 hidden things (their place is "South coast").
     // Every table, so no text is missed.

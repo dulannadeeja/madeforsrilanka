@@ -165,7 +165,8 @@ describe("Kotiya planner matches the mockup", () => {
       if (t.slug === "surf-chill") continue; // the mockup loads this two-route trip's days only once its page is opened
       if (REBUILT.includes(t.slug)) continue; // new days on purpose (Dulan, 2026-12-11)
       const r = thingsFor(a, t, things);
-      const got = { L: r.list.map((x) => x.id), inc: r.included.map((x) => x.id), good: r.good, ages: childAges(a), steps: steps(a) };
+      const easyNow = !g.L?.includes("adams"); // Little Adam's Peak is Easy now, so slow guests may see it (Fix 7, Dulan, 2026-12-13)
+      const got = { L: r.list.map((x) => x.id).filter((x) => !(easyNow && x === "adams")), inc: r.included.map((x) => x.id), good: r.good, ages: childAges(a), steps: steps(a) };
       const want = { L: g.L?.filter((x) => !GONE.includes(x)), inc: g.inc, good: g.good, ages: g.ages, steps: g.steps?.filter((x) => x !== "hm") }; // no honeymoon question: Honeymooners is a group (Dulan, 2026-12-10)
       if (JSON.stringify(got) !== JSON.stringify(want)) bad.push(JSON.stringify({ k: g.k, trip: g.trip, want, got }));
     }
