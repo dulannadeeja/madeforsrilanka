@@ -56,16 +56,16 @@ const things: Record<string, PlannerThing> = Object.fromEntries(D.EXP.map((x: { 
   [x.id, { id: x.id, name: x.n, kids: !!x.k, effort: x.e, feelings: x.f ?? [], months: months[x.id] ?? null, offNote: null, image: x.img, timeText: x.t }]));
 
 // Sets compared with the mockup that changed on purpose (see the comments in the test).
-const CHANGED = 268, /* 268 since A Month in the Sun shows to all (Dulan, 2026-12-13); 292 before */ NEW_ASK = 1307, REBUILT_SETS = 942; // 942 with the wildlife trips in the south (Dulan, 2026-12-13); // 795 since A Month in the Sun shows to all (Dulan, 2026-12-13); 771 with the 14 trips without Elpitiya (Dulan, 2026-12-12); 362 before. // rebuilt trips (166) and changed groups (2026-12-11); 326 until Little Trackers went live (2026-12-12)
+const CHANGED = 268, /* 268 since A Month in the Sun shows to all (Dulan, 2026-12-13); 292 before */ NEW_ASK = 1307, REBUILT_SETS = 1084; // 1084 with the slow trips rebuilt (answer 8, Dulan 2026-12-13); // 942 with the wildlife trips in the south (Dulan, 2026-12-13); // 795 since A Month in the Sun shows to all (Dulan, 2026-12-13); 771 with the 14 trips without Elpitiya (Dulan, 2026-12-12); 362 before. // rebuilt trips (166) and changed groups (2026-12-11); 326 until Little Trackers went live (2026-12-12)
 // Nights by liking (Dulan, 2026-12-11): [all, only the pace count, the same trip with other nights or price, another trip].
 // Was SPREAD_SETS 471 (412 only the pace count, 59 another trip) with PR #103's spread.
 // [405, 311, 0, 94] until 2026-12-12. "Beaches first: 1 night by the sea" and "2 nights at a new beach" changed none of these sets (all 44
 // Beaches-first sets with nights added already had a night by the sea by liking). "A new beach never gets just 1 night" (Dulan, 2026-12-12)
 // moved them to [399, 315, 0, 84]: that night now goes to a stop, which changes some paces and trips.
-const LIKING_SETS = [128, 117, 0, 11] /* fewer sets checked: Leopards & Whales rebuilt (2026-12-13); [143, 125, 0, 18] before */; // with the 14 trips without Elpitiya counted as rebuilt (Dulan, 2026-12-12); [385, 305, 0, 80] before. // [399, 315, 0, 84] until Little Trackers went live (2026-12-12): 14 of these sets now have it and count as rebuilt
+const LIKING_SETS = [45, 43, 0, 2] /* fewer sets checked: the slow trips rebuilt (answer 8, Dulan 2026-12-13); [128, 117, 0, 11] before;  fewer sets checked: Leopards & Whales rebuilt (2026-12-13); [143, 125, 0, 18] before */; // with the 14 trips without Elpitiya counted as rebuilt (Dulan, 2026-12-12); [385, 305, 0, 80] before. // [399, 315, 0, 84] until Little Trackers went live (2026-12-12): 14 of these sets now have it and count as rebuilt
 // Golden sets whose chosen trip is not in fitsFor's list, so its plan stops short of the nights (fix round 2, Dulan 2026-12-11):
 // ayurveda-retreat at 10 or 12 nights (its own night range), and the closest core trip when nothing fits (the-classic 3, culture-calm 8).
-const NIGHTS_OUTSIDE = 154;
+const NIGHTS_OUTSIDE = 103; // fewer sets checked: the slow trips are rebuilt (answer 8, Dulan 2026-12-13); 154 before
 // Golden sets whose ticks keep the chosen trip longer than asked, with Kotiya's "To keep {thing}…" line (Dulan, 2026-12-11: a tick keeps the trip).
 const NIGHTS_KEPT = 0;
 // Rebuilt on purpose (Dulan, 2026-12-11, final review): slower routes for 2 trips and the new Misty Hills & Sea Breeze.
@@ -76,7 +76,7 @@ const NO_ELPITIYA = ["south-coast-escape", "adventure-4x4", "beach-romance", "fa
   "full-island", "family-adventure", "slow-gentle"]; // these 3 only lost the cooking and river-tube add-ons
 // The 4 Elpitiya things are hidden, so no trip offers them to add (Dulan, 2026-12-12).
 const GONE = ["cook", "falls", "homestay", "tube"];
-const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze", "culture-temples", "little-trackers", ...NO_ELPITIYA, "wildlife-whales"]; // wildlife-whales: south only (Dulan, 2026-12-13)
+const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze", "culture-temples", "little-trackers", ...NO_ELPITIYA, "wildlife-whales", "slow-gentle", "summer-family"]; // wildlife-whales: south only (Dulan, 2026-12-13); slow-gentle, summer-family: no 1-night stops (answer 8, Dulan 2026-12-13)
 // Groups added or removed on purpose (Dulan, 2026-12-11, who-for check, migration 0034).
 const REGROUPED: Record<string, string[]> = { "summer-family": ["couples", "slow"], "full-island": ["friends"], "ramayana-trail": ["couples", "friends", "solo", "slow"],
   "beach-romance": ["slow"], "surf-chill": ["couples"], "kandy-perahera": ["slow", "solo"], "kandy-stopover": ["slow", "friends"], christmas: ["friends"] };
@@ -147,7 +147,7 @@ describe("Kotiya planner matches the mockup", () => {
       }
     }
     expect(bad.slice(0, 5)).toEqual([]);
-    expect(tried).toBeGreaterThan(7500); // 7,557 since Leopards & Whales was rebuilt (2026-12-13), its sets are skipped; 8,182 golden set × tick pairs (9,148 before the 4 Elpitiya things left the add-ons, 2026-12-12)
+    expect(tried).toBeGreaterThan(7100); // 7,212 since the slow trips were rebuilt (answer 8, Dulan 2026-12-13); 7,557 since Leopards & Whales was rebuilt (2026-12-13), its sets are skipped; 8,182 golden set × tick pairs (9,148 before the 4 Elpitiya things left the add-ons, 2026-12-12)
   }, 90_000); // about 32 s on a busy machine, over the 30 s default (it timed out before the Elpitiya change too)
   it("offers Ayurveda trips only with Ayurveda ticked, and honeymoon trips only for a honeymoon (Dulan, 2026-12-10)", () => {
     for (const g of G) {
@@ -256,7 +256,7 @@ describe("changing one answer", () => {
   });
 });
 
-const ENGINE_SETS = 7128, ENGINE_OTHER = 198; // 198 with the wildlife trips in the south (Dulan, 2026-12-13); // 254 since A Month in the Sun shows to all (Dulan, 2026-12-13); // 287 with the trips without Elpitiya (Dulan, 2026-12-12; "wrong" stays empty); // 93 after the slower routes, 88 after the who-for check, 241 with extra nights at stops, 249 with nights by liking (all 2026-12-11); 221 with Little Trackers (2026-12-12): home and Kotiya now both pick it for many Oct–Nov family sets
+const ENGINE_SETS = 7128, ENGINE_OTHER = 196; // 196 with the slow trips rebuilt (answer 8, Dulan 2026-12-13); // 198 with the wildlife trips in the south (Dulan, 2026-12-13); // 254 since A Month in the Sun shows to all (Dulan, 2026-12-13); // 287 with the trips without Elpitiya (Dulan, 2026-12-12; "wrong" stays empty); // 93 after the slower routes, 88 after the who-for check, 241 with extra nights at stops, 249 with nights by liking (all 2026-12-11); 221 with Little Trackers (2026-12-12): home and Kotiya now both pick it for many Oct–Nov family sets
 // One engine (Dulan, 2026-12-10): home "Plan your kind of trip" and the planner give the same trip for the same answers.
 describe("one engine with home", () => {
   const F: Feel[] = ["wild", "beach", "hist", "tea", "adv", "loc", "ayur"];

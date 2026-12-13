@@ -211,8 +211,8 @@ describe("Kotiya's nights by what the guest likes", () => {
 const EXPERT_MISSES = 4; // was 1, then 2, then 3
 // "keep" stops cut because no other stay could lose a night (the expert counts a place slept twice as one stay, or the other stay's
 // things would not fit): deepdive-hist-minus3, east-beach-minus2, family-wildbeach-minus3, surf-beach-minus1-keep-mirissa,
-// perahera-wild-minus1, summerhoney-beach-minus2. Kotiya cuts the least-liked stay that fits, so the trip still meets the nights.
-const EXPERT_FORCED = 6;
+// perahera-wild-minus1, summerhoney-beach-minus2, summerfamily-wildbeach-minus3. Kotiya cuts the least-liked stay that fits, so the trip still meets the nights.
+const EXPERT_FORCED = 7; // 7 since Elephants & Sandcastles has no 1-night stops (answer 8, Dulan 2026-12-13): at -3 every other stay is 2 nights, so Trincomalee gives one too; 6 before
 const sum = (r: Record<string, number>) => Object.values(r).reduce((x, n) => x + n, 0);
 type Case = { id: string; trip: string; feel: string[]; ticks: string[]; change: number; get: string[]; never: string[]; keep: string[] };
 describe("local expert cases", () => {
@@ -239,7 +239,7 @@ describe("local expert cases", () => {
       if (c.id === "summerhoney-beachhist-plus2-cap" && (k.nd !== 2 || sum(k.xn) !== 0)) hard.push(`${c.id}: ${JSON.stringify({ xn: k.xn, nd: k.nd })}`);
       if (c.change > 0 && c.get.length && !c.get.some(gets)) misses.push(`${c.id}: ${JSON.stringify({ xn: k.xn, nd: k.nd })}`);
     }
-    expect(hard).toEqual([]);
+    expect(hard, hard.join("\n")).toEqual([]);
     expect(misses.length, misses.join("\n")).toBe(EXPERT_MISSES);
     expect(forcedCuts.length, forcedCuts.join("\n")).toBe(EXPERT_FORCED);
   }, 120_000);

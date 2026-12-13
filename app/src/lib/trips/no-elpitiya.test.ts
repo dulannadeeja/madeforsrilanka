@@ -4,10 +4,11 @@ import roads from "@/db/seed/roads.json";
 import { dayPlaces, placeOf, stayNights, stopNumbers, tripFacts, type Day, type LatLng, type Leg } from "./days";
 
 // No Elpitiya (Dulan, 2026-12-12): no days, nights or things in or around Elpitiya. Its nights moved to a named town per trip.
+// Beach Romance no longer stops in Hikkaduwa (answer 8, Dulan 2026-12-13): its nights are in Galle and Mirissa.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const D = data as any;
 const TOWN: Record<string, string> = {
-  "deep-dive": "galle", "south-coast-escape": "hikkaduwa", "adventure-4x4": "galle", "beach-romance": "hikkaduwa", "family-island": "hikkaduwa",
+  "deep-dive": "galle", "south-coast-escape": "hikkaduwa", "adventure-4x4": "galle", "beach-romance": "galle", "family-island": "hikkaduwa",
   "surf-chill": "galle", "ayurveda-beach": "bentota", "ayurveda-retreat": "bentota", "grand-island": "tangalle", "winter-sun": "tangalle",
   "culture-calm": "tangalle", "wildlife-birds": "sinharaja", "little-trackers": "galle",
 };

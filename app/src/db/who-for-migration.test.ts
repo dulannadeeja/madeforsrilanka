@@ -18,7 +18,10 @@ describe("who-for lists", () => {
     const D = data as unknown as { TWHY: Record<string, string>; TNAME: Record<string, string[]>; TRIPS: { slug: string; best: string; lead: string }[] };
     const t = D.TRIPS.find((x) => x.slug === "summer-family")!, q = (x: string) => x.replace(/'/g, "''");
     const sql35 = readFileSync(new URL("./migrations/0035_sandcastles_wording.sql", import.meta.url), "utf8");
-    expect(sql35).toContain(`SET "pick_this_if" = '${q(D.TWHY["summer-family"])}', "best_for" = '${q(t.best)}', "lead" = '${q(t.lead)}', "plain_line" = '${q(D.TNAME["summer-family"][1])}' WHERE "slug" = 'summer-family'`);
+    expect(sql35).toContain(`SET "pick_this_if" = '${q(D.TWHY["summer-family"])}', "best_for" = '${q(t.best)}', "lead" = '`);
+    // 0047 gives it the new route's lead and plain line (answer 8, Dulan 2026-12-13).
+    const sql47 = readFileSync(new URL("./migrations/0047_slow_no_one_night.sql", import.meta.url), "utf8");
+    expect(sql47).toContain(`"plain_line" = '${q(D.TNAME["summer-family"][1])}'::text, "pick_this_if" = '${q(D.TWHY["summer-family"])}'::text, "lead" = '${q(t.lead)}'::text`);
     expect(D.TWHY["summer-family"]).toContain("or simply want easy days");
   });
 });

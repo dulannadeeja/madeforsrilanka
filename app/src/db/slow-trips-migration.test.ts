@@ -25,6 +25,8 @@ it("0032 on a filled database gives the same rows as the seed", async () => {
   for (const s of readFileSync("src/db/migrations/0042_culture_temples.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
   // 0044 moves Heart of the Island's Elpitiya nights to Galle (no Elpitiya, Dulan 2026-12-12).
   for (const s of readFileSync("src/db/migrations/0044_no_elpitiya.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
+  // 0047 gives Heart of the Island and the other slow trips routes with no 1-night stops (answer 8, Dulan 2026-12-13).
+  for (const s of readFileSync("src/db/migrations/0047_slow_no_one_night.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
   const after = await snap();
   expect(after).toBe(before);
 

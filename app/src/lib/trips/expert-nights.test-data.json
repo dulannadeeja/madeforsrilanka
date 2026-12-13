@@ -431,14 +431,15 @@
    "ticks": [],
    "change": 2,
    "get": [
+    "mirissa",
     "galle"
    ],
    "never": [
-    "mirissa"
+    "kandy"
    ],
    "mayLose": [],
    "keep": [],
-   "why": "Mirissa is already at the 6 night cap. Galle has Unawatuna and the Koggala lake near the fort."
+   "why": "New route (answer 8, Dulan 2026-12-13): Mirissa 3 and Galle 3, both with room. Extra beach nights go to either beach, never to Kandy."
   },
   {
    "id": "slowgentle-tea-plus4",
@@ -1219,14 +1220,12 @@
    "ticks": [],
    "change": 3,
    "get": [
-    "elpitiya"
-   ],
-   "never": [
     "galle"
    ],
+   "never": [],
    "mayLose": [],
    "keep": [],
-   "why": "Elpitiya is the treatment home; Galle is one night for the fort."
+   "why": "New route (answer 8, Dulan 2026-12-13): Bentota 11 for the treatments (fixed), then Galle 3. Extra nights go to Galle."
   },
   {
    "id": "ayurretreat-ayurbeach-plus2",
@@ -1238,15 +1237,12 @@
    "ticks": [],
    "change": 2,
    "get": [
-    "elpitiya",
-    "mirissa"
-   ],
-   "never": [
     "galle"
    ],
+   "never": [],
    "mayLose": [],
    "keep": [],
-   "why": "Treatment stay plus Mirissa sea."
+   "why": "New route (answer 8, Dulan 2026-12-13): the treatment stay stays fixed; the sea after it is Galle."
   },
   {
    "id": "ayurretreat-ayur-minus2-keep",

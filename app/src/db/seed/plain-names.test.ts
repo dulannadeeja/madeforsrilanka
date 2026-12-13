@@ -20,7 +20,13 @@ describe("plain trip names", () => {
     // 0032 renames Heart of the Island (11 nights) and adds Misty Hills & Sea Breeze (decisions.md 2026-12-11).
     // 0042 names Culture & Temples, 0043 Little Trackers (Dulan, 2026-12-12).
     const sql = ["0008_trip_plain_names", "0032_slow_trip_routes", "0042_culture_temples", "0043_little_trackers"].map((f) => readFileSync(new URL(`../migrations/${f}.sql`, import.meta.url), "utf8")).join("\n");
-    for (const [slug, n] of Object.entries(names)) expect(sql).toContain(`SET "plain_name" = '${n.replace(/'/g, "''")}' WHERE "slug" = '${slug}'`);
+    // 0047 renames 3 slow trips with the search expert's titles (answer 8, Dulan 2026-12-13).
+    const sql47 = readFileSync(new URL("../migrations/0047_slow_no_one_night.sql", import.meta.url), "utf8");
+    for (const [slug, n] of Object.entries(names)) {
+      const q = n.replace(/'/g, "''");
+      if (sql47.includes(`WHERE "slug" = '${slug}'`)) expect(sql47).toMatch(new RegExp(`SET "plain_name" = '${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}'::text, [^;]*WHERE "slug" = '${slug}'`));
+      else expect(sql).toContain(`SET "plain_name" = '${q}' WHERE "slug" = '${slug}'`);
+    }
   });
   it("the phone menu uses the same names", () => {
     for (const [slug, n] of Object.entries(en.Header.tripNames)) expect(n).toBe(names[slug]);

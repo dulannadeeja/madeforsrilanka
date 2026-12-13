@@ -330,6 +330,13 @@
       "when": 1797097827544,
       "tag": "0046_south_wildlife_trips",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1797097887544,
+      "tag": "0047_slow_no_one_night",
+      "breakpoints": true
     }
   ]
 }

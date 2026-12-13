@@ -22,13 +22,13 @@ type G = { f: Feel[]; w: string; s: string; o: [string, string, [string, string,
 const line = (y: ReturnType<typeof matchTrips>[number]["why"][number]) => "coast" in y ? (y.coast > 1 ? `${y.coast} days on the coast · ${y.place}` : `On the coast · ${y.place}`) : "treat" in y ? "Ayurveda treatments" : y.name;
 
 // The answer sets still compared with the mockup (of 1,109; 400 changed on purpose on 2026-12-11).
-const SAME = 35, REBUILT_SETS = 578; // 578 since A Month in the Sun shows to all (Dulan, 2026-12-13); // + the 14 trips without Elpitiya (Dulan, 2026-12-12); 203 / 408 before. Before that: rebuilt trips (230) and changed groups (2026-12-11); 211 / 400 before Culture & Temples (205 / 406) and Little Trackers went live (2026-12-12)
+const SAME = 4 /* 35 before the slow trips were rebuilt (answer 8, Dulan 2026-12-13) */, REBUILT_SETS = 609; // 609 with the slow trips rebuilt (answer 8, Dulan 2026-12-13); // 578 since A Month in the Sun shows to all (Dulan, 2026-12-13); // + the 14 trips without Elpitiya (Dulan, 2026-12-12); 203 / 408 before. Before that: rebuilt trips (230) and changed groups (2026-12-11); 211 / 400 before Culture & Temples (205 / 406) and Little Trackers went live (2026-12-12)
 // Culture & Temples (5 nights, 2 hotels) and Little Trackers (families, Oct–Nov) go live (Dulan, 2026-12-12).
 // No Elpitiya (Dulan, 2026-12-12): these trips' Elpitiya nights moved to a named town, with new things on those days.
 const NO_ELPITIYA = ["south-coast-escape", "adventure-4x4", "beach-romance", "family-island", "surf-chill", "ayurveda-beach", "grand-island", "winter-sun",
   "ayurveda-retreat", "wildlife-birds", "culture-calm",
   "full-island", "family-adventure", "slow-gentle"]; // these 3 only lost the cooking and river-tube add-ons
-const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze", "culture-temples", "little-trackers", ...NO_ELPITIYA, "wildlife-whales"]; // wildlife-whales: south only (Dulan, 2026-12-13)
+const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze", "culture-temples", "little-trackers", ...NO_ELPITIYA, "wildlife-whales", "slow-gentle", "summer-family"]; // wildlife-whales: south only (Dulan, 2026-12-13); slow-gentle, summer-family: no 1-night stops (answer 8, Dulan 2026-12-13)
 // Groups added or removed on purpose (Dulan, 2026-12-11, who-for check, migration 0034).
 const REGROUPED: Record<string, string[]> = { "summer-family": ["couples", "slow"], "full-island": ["friends"], "ramayana-trail": ["couples", "friends", "solo", "slow"],
   "beach-romance": ["slow"], "surf-chill": ["couples"], "kandy-perahera": ["slow", "solo"], "kandy-stopover": ["slow", "friends"], christmas: ["friends"] };
