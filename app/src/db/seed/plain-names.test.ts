@@ -22,9 +22,11 @@ describe("plain trip names", () => {
     const sql = ["0008_trip_plain_names", "0032_slow_trip_routes", "0042_culture_temples", "0043_little_trackers"].map((f) => readFileSync(new URL(`../migrations/${f}.sql`, import.meta.url), "utf8")).join("\n");
     // 0047 renames 3 slow trips with the search expert's titles (answer 8, Dulan 2026-12-13).
     const sql47 = readFileSync(new URL("../migrations/0047_slow_no_one_night.sql", import.meta.url), "utf8");
+    const sql52 = readFileSync(new URL("../migrations/0052_new_trips.sql", import.meta.url), "utf8"), NEW52 = ["kings-temples-tea", "slow-coast-healing", "rapids-peaks-mist"];
     for (const [slug, n] of Object.entries(names)) {
       const q = n.replace(/'/g, "''");
-      if (sql47.includes(`WHERE "slug" = '${slug}'`)) expect(sql47).toMatch(new RegExp(`SET "plain_name" = '${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}'::text, [^;]*WHERE "slug" = '${slug}'`));
+      if (NEW52.includes(slug)) expect(sql52, slug).toContain(`'${q}'`); // 0052: the three new trips (Dulan, 2026-12-13)
+      else if (sql47.includes(`WHERE "slug" = '${slug}'`)) expect(sql47).toMatch(new RegExp(`SET "plain_name" = '${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}'::text, [^;]*WHERE "slug" = '${slug}'`));
       else expect(sql).toContain(`SET "plain_name" = '${q}' WHERE "slug" = '${slug}'`);
     }
   });

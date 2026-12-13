@@ -788,6 +788,85 @@
      "koggala-kayak"
     ]
    }
+  },
+  "kings-temples-tea": {
+   "main": {
+    "1": [
+     "pidurangala",
+     "aukana",
+     "ayurveda",
+     "ritigala"
+    ],
+    "4": [
+     "peradeniya-gardens",
+     "kandy-dance-show",
+     "udawattakele"
+    ],
+    "5": [
+     "knuckles-trek",
+     "spice-garden-matale"
+    ],
+    "6": [
+     "ella-rock",
+     "nine-arches",
+     "ravana-falls"
+    ],
+    "7": [
+     "weligama-surf",
+     "coconut-tree-hill",
+     "secret-beach"
+    ],
+    "8": [
+     "unawatuna-jungle-beach",
+     "stilt-fishermen",
+     "rekawa-turtle-watch",
+     "unawatuna-nights"
+    ]
+   }
+  },
+  "slow-coast-healing": {
+   "main": {
+    "2": [
+     "unawatuna-jungle-beach",
+     "stilt-fishermen",
+     "koggala-kayak"
+    ],
+    "3": [
+     "unawatuna-nights",
+     "weligama-surf",
+     "coconut-tree-hill",
+     "rekawa-turtle-watch"
+    ]
+   }
+  },
+  "rapids-peaks-mist": {
+   "main": {
+    "1": [
+     "peradeniya-gardens",
+     "kandy-dance-show",
+     "udawattakele",
+     "spice-garden-matale"
+    ],
+    "2": [
+     "tea-plucking",
+     "gregory-lake"
+    ],
+    "4": [
+     "nine-arches",
+     "ravana-falls"
+    ],
+    "6": [
+     "weligama-surf",
+     "coconut-tree-hill",
+     "secret-beach"
+    ],
+    "7": [
+     "unawatuna-jungle-beach",
+     "stilt-fishermen",
+     "rekawa-turtle-watch",
+     "unawatuna-nights"
+    ]
+   }
   }
  }
 }

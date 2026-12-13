@@ -147,7 +147,7 @@ describe("Kotiya planner matches the mockup", () => {
       }
     }
     expect(bad.slice(0, 5)).toEqual([]);
-    expect(tried).toBeGreaterThan(7100); // 7,212 since the slow trips were rebuilt (answer 8, Dulan 2026-12-13); 7,557 since Leopards & Whales was rebuilt (2026-12-13), its sets are skipped; 8,182 golden set × tick pairs (9,148 before the 4 Elpitiya things left the add-ons, 2026-12-12)
+    expect(tried).toBeGreaterThan(6900); // 6,952 since the three new trips went live (Dulan, 2026-12-13; they win some sets and offer fewer extras); 7,212 since the slow trips were rebuilt (answer 8, Dulan 2026-12-13); 7,557 since Leopards & Whales was rebuilt (2026-12-13), its sets are skipped; 8,182 golden set × tick pairs (9,148 before the 4 Elpitiya things left the add-ons, 2026-12-12)
   }, 90_000); // about 32 s on a busy machine, over the 30 s default (it timed out before the Elpitiya change too)
   it("offers Ayurveda trips only with Ayurveda ticked, and honeymoon trips only for a honeymoon (Dulan, 2026-12-10)", () => {
     for (const g of G) {

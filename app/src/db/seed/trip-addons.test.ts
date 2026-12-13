@@ -52,10 +52,12 @@ describe("researched things as trip add-ons", () => {
     const sql49 = readFileSync(new URL("../migrations/0049_expert_small_fixes.sql", import.meta.url), "utf8");
     for (const o of (NEW.options as Opt[]).filter((y) => y.onTrip)) expect(o.experienceId === "hurulu" ? sql49 : sql, o.experienceId).toContain(`SELECT '${o.experienceId}', ${o.position}, 'On your trip'`);
     const sql51 = readFileSync(new URL("../migrations/0051_open_answers.sql", import.meta.url), "utf8");
+    const sql52 = readFileSync(new URL("../migrations/0052_new_trips.sql", import.meta.url), "utf8"), NEW52 = ["kings-temples-tea", "slow-coast-healing", "rapids-peaks-mist"]; // 0052 adds the three new trips with their full lists (Dulan, 2026-12-13)
     for (const t of D.TRIPS as { slug: string; alt?: Record<string, unknown> }[]) for (const v of t.alt ? Object.keys(t.alt) : ["main"]) {
       if (t.slug !== "the-classic" && !t.alt && !D.TDAYS[t.slug]) continue;
       daysOf(t.slug, v).forEach((d, p) => {
         const ids = [...(d[5] as string[]), ...(A[t.slug]?.[v]?.[String(p)] ?? [])];
+        if (NEW52.includes(t.slug)) return void expect(sql52, `${t.slug} ${v} ${p}`).toContain(`,ARRAY[${ids.map((i) => `'${i}'`).join(",")}]::text[])`);
         expect(sql51, `${t.slug} ${v} ${p}`).toContain(`UPDATE "trip_days" SET "add_ons" = ARRAY[${ids.map((i) => `'${i}'`).join(",")}]::text[] WHERE "trip_slug" = '${t.slug}' AND "variant" = '${v}' AND "position" = ${p};`);
       });
     }

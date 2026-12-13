@@ -666,7 +666,7 @@ describe("16. a new beach never gets just 1 night (Dulan, 2026-12-12)", () => {
       for (const [b, nb] of d.beachParts) if (nb === 1 && !t.stays!.some((s) => s.place === b)) bad.push(`${at}: page has 1 night at ${b}`);
       if (n % 60 === 0 || got < x) { const q = await quote(`trip=${t.slug}&${planQuery(a, t, D.things)}`); if (q?.total !== p.total) bad.push(`${at}: Book ${q?.total}, Kotiya ${p.total}`); booked++; }
     }
-    expect(n).toBe(26 * SWEEP.length * 14); // 26 listed trips with Culture & Temples and Little Trackers (Dulan, 2026-12-12)
+    expect(n).toBe(29 * SWEEP.length * 14); // 26 listed trips with Culture & Temples and Little Trackers (Dulan, 2026-12-12), 29 with the three new trips (Dulan, 2026-12-13)
     expect(bad).toEqual([]);
     expect(held.length, held.join("\n")).toBe(HELD);
     expect(booked).toBeGreaterThan(10);
