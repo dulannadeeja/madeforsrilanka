@@ -8,6 +8,7 @@
 import { AYUR_TRIPS, FEEL_TAGS, HONEYMOON_TRIPS, type Feel } from "@/lib/planner";
 import { BEACH, beachDays, beachPlan, dayLength, isDeparture, PLACE_WORDS } from "@/lib/trips/days";
 import { planLonger, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
+import { treatmentOptional } from "@/lib/trips/treatment";
 
 /** The "When?" chips (Dulan, 2026-12-05). The planner opens on the first month. The words are PlanKind.when.<key> in messages. */
 export const SEASONS = { "dec-mar": [11, 0, 1, 2], "apr-may": [3, 4], "jun-sep": [5, 6, 7, 8], "oct-nov": [9, 10] } as const;
@@ -17,7 +18,7 @@ export const isSeason = (k: string | null | undefined): k is Season => !!k && k 
 /** treat: an Ayurveda treatment day (its title says treatment or Ayurveda), for the Ayurveda tile (Dulan, 2026-12-10). */
 export type MatchDay = { dayLabel: string; placeText: string; included: string[]; addOns: string[]; effort?: string; treat?: boolean };
 export type MatchTrip = { slug: string; nights: number; whoFor: string[]; isPick: boolean; seasonType?: string | null;
-  /** The trip has Ayurveda treatments: shown only when Ayurveda is ticked (tripAllowed). */
+  /** The trip has Ayurveda treatments: shown only when Ayurveda is ticked (tripAllowed), unless they are an option (OPTIONAL_TREATMENT). */
   treatment?: boolean;
   /** The trip's season type: great and OK months, and the note for an OK month. null = good all year. */
   season: { great: number[]; ok: number[]; okNote: string | null } | null; days: MatchDay[];
@@ -57,7 +58,7 @@ export type Ask = { feel: Feel[]; who?: string | null; when?: When | null; calm?
 export const HONEYMOON_ONLY: readonly string[] = ["honeymoon", "summer-honeymoon"];
 /** Ayurveda trips only when Ayurveda is ticked, honeymoon trips only for a honeymoon: on home and in the planner (Dulan, 2026-12-10). */
 export const tripAllowed = (t: { slug: string; treatment?: unknown }, ask: { hm?: boolean; ayur?: boolean; who?: string | null; feel?: readonly string[] }) =>
-  (!!ask.ayur || !!ask.feel?.includes("ayur") || !t.treatment) && (!!ask.hm || ask.who === "honeymoon" || !HONEYMOON_ONLY.includes(t.slug));
+  (!!ask.ayur || !!ask.feel?.includes("ayur") || !t.treatment || treatmentOptional(t.slug)) && (!!ask.hm || ask.who === "honeymoon" || !HONEYMOON_ONLY.includes(t.slug));
 /** Summer for the planner's fixed trips: most of the guest's months are May–Sep. */
 const summer = (when: When | null | undefined) => { const m = when ? monthsOf(when) : []; return m.length > 0 && m.filter((x) => x >= 4 && x <= 8).length * 2 > m.length; };
 /** Home's Best fit when the planner would keep a fixed trip (fixedTrip; Dulan 2026-12-06, one engine 2026-12-10): with the Ayurveda

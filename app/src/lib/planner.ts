@@ -7,6 +7,7 @@ export { paceOf, tooFast };
 import { priceTrip, type HotelLevel, type PriceSettings, type ExperiencePrice, type TicketPrice, type VehicleCost } from "@/lib/pricing";
 import { cutBlocker, planHeld, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
 import { beachKm, type PlannerCost } from "@/lib/trips/cost-info";
+import { ayxAllowed, treatmentFor } from "@/lib/trips/treatment";
 
 /** "honeymoon": Honeymooners, a group of its own (Dulan, 2026-12-10; replaces the couple's honeymoon question). */
 export type Who = "friends" | "couple" | "honeymoon" | "family" | "slow" | "solo";
@@ -375,7 +376,7 @@ export function planPrice(a: Answers, t: PlannerTrip, s: PriceSettings, prices: 
   const cost = c && { km: c.km + (nd > 0 ? beachKmOf(t, c, nd, xn, cut) : 0) + (a.do ?? []).reduce((x, id) => x + (c.addKm[id] ?? 0), 0), tickets: c.tickets.filter((k) => !drop.some((x) => x.id === k.id)), vehicles };
   return priceTrip({ ...(cost ? { cost } : {}), adults: ad, childAges: childAges(a), level: a.level ?? "Boutique", beachNights: Math.max(0, nd), shorterBy: Math.max(0, -nd) + sum(cut), stopNights,
     tickets: (t.tickets ?? []).filter((k) => !drop.some((x) => x.id === k.id)),
-    honeymoon: isHoneymoon(a), ayurvedaAddon: wantsAyur(a) && !t.treatment, treatment: t.treatment, addOnIds: a.do ?? [], removed: drop }, t.nights, s, prices);
+    honeymoon: isHoneymoon(a), ayurvedaAddon: wantsAyur(a) && !t.treatment, treatment: treatmentFor(t.slug, t.treatment, wantsAyur(a)), addOnIds: a.do ?? [], removed: drop }, t.nights, s, prices);
 }
 
 /** The answers as a trip-page link (/trips/<trip>?…), so "See my full trip" opens the trip set up for the guest: Kotiya's exact nights
@@ -390,7 +391,7 @@ export function planQuery(a: Answers, t: PlannerTrip, things?: Record<string, Pl
   if (isHoneymoon(a)) q.set("hm", "1");
   if (a.mob === 1) q.set("mob", "1");
   if (noClimb(a) && t.hardInc.length) q.set("nc", "1");
-  if (wantsAyur(a) && !t.treatment) q.set("ayx", "1");
+  if (wantsAyur(a) && ayxAllowed(t.slug, t.treatment)) q.set("ayx", "1");
   if (a.do?.length) q.set("adds", a.do.join(","));
   if (needsOf(a).length) q.set("needs", needsOf(a).join(","));
   if (t.route) q.set("route", t.route); // the route of the guest's month (Dulan, 2026-12-12)

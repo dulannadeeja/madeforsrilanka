@@ -17,6 +17,7 @@ import { useTrip } from "./context";
 import { LEVELS, planToQuery, type Style } from "./usePlan";
 import { AddTripButton } from "@/components/basket/BasketButtons";
 import { lineText, vehicleText } from "@/lib/trips/lines";
+import { treatmentOptional } from "@/lib/trips/treatment";
 
 export function PriceLines() {
   const formatMoney = useMoney(); // prices in the visitor's currency
@@ -98,8 +99,11 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
         <Note>{P.fly ? tk("flyOn") : tk("flyOff")}</Note>
       </Fld>
       <Fld>
+        {t.treatment && treatmentOptional(t.slug) ? <>{/* an optional treatment (Dulan, 2026-12-13): not ticked unless the guest picked Ayurveda */}
+          <Check checked={P.ayx} onChange={(v) => set({ ayx: v })}>{tk("ayuTrip", { what: t.treatment.label, price: formatMoney(t.treatment.perPersonUsd) })}</Check>
+          {P.ayx && <Note>{tk("ayuTripNote")}</Note>}</> : <>
         <Check checked={P.ayx || !!t.treatment} disabled={!!t.treatment} onChange={(v) => set({ ayx: v })}>{t.treatment ? tk("ayuIn") : tk("ayuAdd", { price: formatMoney(ayu) })}</Check>
-        {P.ayx && !t.treatment && <Note>{tk("ayuNote")}</Note>}
+        {P.ayx && !t.treatment && <Note>{tk("ayuNote")}</Note>}</>}
       </Fld>
       <Fld>{/* needs told in the planner or here (Dulan, 2026-12-06): no price change, the crew asks each hotel */}
         {NEEDS.map((c) => <Check key={c} checked={!!P.needs?.includes(c)} onChange={(v) => set({ needs: NEEDS.filter((x) => (x === c ? v : !!P.needs?.includes(x))) })}>{tk(`needs.${c}`)}</Check>)}

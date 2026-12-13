@@ -8,6 +8,7 @@ import type { SeasonType } from "@/lib/seasons";
 import { beachDays, hardDays, type Day } from "@/lib/trips/days";
 import { tripCost, tripTickets } from "@/lib/trips/cost-info";
 import { getCostData } from "./cost";
+import { treatmentFor, treatmentOptional } from "@/lib/trips/treatment";
 
 export type TripSummary = {
   slug: string; name: string; plainName: string | null; plainLine: string | null; nights: number; image: string | null; pickThisIf: string | null;
@@ -19,6 +20,8 @@ export type TripSummary = {
   from: Record<HotelLevel, number> & { own: number };
   totalFor2: Record<HotelLevel, number>;
   totalForGroup: { one: number; family: number };
+  /** An optional treatment's price per adult (A Month in the Sun), not in the prices above; else 0 (Dulan, 2026-12-13). */
+  optionalTreatPerAdult: number;
   /** On the first route the trip page shows (main, else winter, else summer): nights at a beach stop and days marked Hard. Null when the trip has no day plan. */
   beachDays: number | null; hardDays: number | null;
 };
@@ -59,7 +62,7 @@ export const getCatalog = cache(async () => {
   const allTickets = { ...tickets, ...lockedTickets };
   const tripTicketsOf: Record<string, TicketPrice[]> = Object.fromEntries(trips.map((tr) => [tr.slug, tripTickets(asDays(tr.slug), allTickets)]));
   const price = (tr: typeof trips[number], level: HotelLevel, own = false, adults = 2, childAges: number[] = []) =>
-    priceTrip({ adults, childAges, level, ownHotels: own, tickets: tripTicketsOf[tr.slug], treatment: tr.treatmentLabel ? { label: tr.treatmentLabel, perPersonUsd: tr.treatmentPerPersonUsd ?? 0 } : null,
+    priceTrip({ adults, childAges, level, ownHotels: own, tickets: tripTicketsOf[tr.slug], treatment: treatmentFor(tr.slug, tr.treatmentLabel ? { label: tr.treatmentLabel, perPersonUsd: tr.treatmentPerPersonUsd ?? 0 } : null, false), // an optional treatment is not ticked on cards (Dulan, 2026-12-13)
       ...(costOn ? { cost: costs[tr.slug] } : {}) }, tr.nights, settings);
   const listed: TripSummary[] = trips.filter((x) => !x.isHidden).map((x) => {
     const p = { Simple: price(x, "Simple"), Boutique: price(x, "Boutique"), Luxury: price(x, "Luxury") };
@@ -71,6 +74,7 @@ export const getCatalog = cache(async () => {
       totalFor2: { Simple: p.Simple.total, Boutique: p.Boutique.total, Luxury: p.Luxury.total },
       // Home "Plan your kind of trip" shows the price for the group picked (Dulan, 2026-12-07): 1 adult, or 2 adults + 1 child (sample age 8).
       totalForGroup: { one: price(x, "Simple", false, 1).total, family: price(x, "Simple", false, 2, [8]).total },
+      optionalTreatPerAdult: treatmentOptional(x.slug) ? x.treatmentPerPersonUsd ?? 0 : 0,
       ...(() => { const d = firstRoute(x.slug); return d.length ? { beachDays: beachDays(d), hardDays: hardDays(d) } : { beachDays: null, hardDays: null }; })(),
     };
   });

@@ -1144,6 +1144,7 @@
       "h2": "Ask us on WhatsApp, email or a call back"
     },
     "Days": {
+      "seaWeek": "A slow week by the sea",
       "explore": "Explore {place}",
       "freeTime": "Free time in {place}",
       "ownHotel": "Your own hotel",
@@ -1275,6 +1276,8 @@
       "ayuIn": "Ayurveda treatments are part of this trip",
       "ayuAdd": "Add 3 Ayurveda days, + {price}",
       "ayuNote": "Three treatment mornings with an Ayurveda doctor, fitted into your trip. Partner to confirm.",
+      "ayuTrip": "Add {what}, + {price} per adult",
+      "ayuTripNote": "Your quiet week by the sea becomes a week of Ayurveda, with a doctor and daily treatments. Partner to confirm.",
       "speaks": "Your driver-guide speaks",
       "langs": {
         "English": "English",
@@ -2373,7 +2376,8 @@
     "airport": "The airport",
     "flyOn": "Short drive to the airport for your onward flight",
     "flyHome": "Drive to the airport for your flight",
-    "activity": "An activity"
+    "activity": "An activity",
+    "seaWeek": "A slow week by the sea"
   },
   "Mail": {
     "foot": "MadeForSriLanka · private Sri Lanka trips with your own driver-guide",

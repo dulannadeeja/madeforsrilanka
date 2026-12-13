@@ -316,6 +316,13 @@
       "when": 1797097707544,
       "tag": "0044_no_elpitiya",
       "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1797097767544,
+      "tag": "0045_month_in_sun_ayur_option",
+      "breakpoints": true
     }
   ]
 }

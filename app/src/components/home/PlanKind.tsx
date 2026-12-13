@@ -14,7 +14,7 @@ import type { Pose } from "./kotiya-svg";
 import { KotiyaFigure, NO_CUE, TalkLine, type Cue, type Reaction } from "./KotiyaFigure";
 
 type Who = { key: string; title: string; sub: string; say: string };
-export type MatchData = { trips: MatchTrip[]; things: Record<string, MatchThing>; info: Record<string, { name: string; nights: number; totalFor2: number; totalFor1: number; totalForFamily: number; image: string | null }> };
+export type MatchData = { trips: MatchTrip[]; things: Record<string, MatchThing>; info: Record<string, { name: string; nights: number; totalFor2: number; totalFor1: number; totalForFamily: number; image: string | null; treat: number }> };
 type When = Season | "none";
 
 // Kotiya's pose for the last pick (DESIGN.md "Kotiya's stage", Dulan 2026-12-06). Props only from DESIGN.md section 5, 5 at most.
@@ -167,9 +167,11 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
   const card = (r: MatchResult, pos: "best" | 0 | 1, i: number) => {
     const info = data.info[r.slug], big = pos === "best";
     if (!info) return null;
-    const total = group === "one" ? info.totalFor1 : group === "family" ? info.totalForFamily : info.totalFor2;
+    // With the Ayurveda tile an optional treatment is ticked (Dulan, 2026-12-13): its price per adult, and the trip page opens ticked.
+    const ayx = fs.includes("ayur") && info.treat > 0;
+    const total = (group === "one" ? info.totalFor1 : group === "family" ? info.totalForFamily : info.totalFor2) + (ayx ? info.treat * (group === "one" ? 1 : 2) : 0);
     return (
-      <Link key={r.slug} href={`/trips/${r.slug}`} style={{ animationDelay: `${i * 80}ms` }} onMouseEnter={() => setPoint(i)} onFocus={() => setPoint(i)}
+      <Link key={r.slug} href={`/trips/${r.slug}${ayx ? "?ayx=1" : ""}`} style={{ animationDelay: `${i * 80}ms` }} onMouseEnter={() => setPoint(i)} onFocus={() => setPoint(i)}
         className={cx("kt-fade relative flex shrink-0 basis-[82%] snap-center flex-col rounded-[22px] bg-card sm:basis-[48%] min-[860px]:basis-auto min-[860px]:row-start-1",
           big ? "shadow-[inset_0_0_0_2px_var(--color-forest)] min-[860px]:col-start-2 min-[860px]:mb-3.5" : "shadow-[inset_0_0_0_1px_var(--color-line)] hover:shadow-[inset_0_0_0_1.5px_var(--color-ink)]",
           pos === 0 && "min-[860px]:col-start-1", pos === 1 && "min-[860px]:col-start-3")}>

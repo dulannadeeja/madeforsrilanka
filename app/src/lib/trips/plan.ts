@@ -6,6 +6,7 @@ import { dayLoad, longer, type DayLoad, type LoadData } from "@/lib/trips/day-lo
 import { orderDay, type Clash, type Placed } from "@/lib/trips/day-order";
 import type { TripDetail } from "@/lib/data/trip";
 import { NEEDS, type Need } from "@/lib/planner";
+import { ayxAllowed, treatmentFor, treatmentOptional } from "./treatment";
 
 export type Style = "Couple" | "Family" | "Honeymoon" | "Friends" | "Solo";
 export type Plan = {
@@ -23,7 +24,8 @@ export type Plan = {
 
 /** The day that replaces a Hard day for "No hard climbs" guests (Dulan, 2026-12-06). */
 export const REST_DAY = "A slow day by the pool, with a view of Sigiriya Rock";
-export type Row = Day & { from: string; to: string; stop: number; i: number };
+/** treatOff: an optional treatment day the guest has not ticked (A Month in the Sun): show it as a slow week by the sea (Dulan, 2026-12-13). */
+export type Row = Day & { from: string; to: string; stop: number; i: number; treatOff?: boolean };
 export const LEVELS: HotelLevel[] = ["Simple", "Boutique", "Luxury"];
 
 export function firstPlan(t: TripDetail): Plan {
@@ -43,7 +45,7 @@ export function planFromQuery(t: TripDetail, search: string): Plan {
   if (q.get("mob") === "1") p.mob = true;
   if (q.get("nc") === "1") p.nc = true;
   if (q.get("kb") === "1") p.kb = true;
-  if (q.get("ayx") === "1" && !t.treatment) p.ayx = true;
+  if (q.get("ayx") === "1" && ayxAllowed(t.slug, t.treatment)) p.ayx = true;
   const needs = NEEDS.filter((c) => (q.get("needs") ?? "").split(",").includes(c)); if (needs.length) p.needs = needs;
   const adds = (q.get("adds") ?? "").split(",").filter((id) => t.prices[id]); if (adds.length) p.adds = adds;
   const rooms = num("rooms"); if (Number.isInteger(rooms) && rooms >= 1 && rooms <= 12) p.rooms = rooms;
@@ -116,7 +118,7 @@ export function toTripPlan(t: TripDetail, p: Plan, stay: Record<string, number>,
   const base: TripPlan = { adults: p.adults, childAges: p.kids, rooms: p.rooms ?? undefined, level: p.level };
   const r = roomCount(base);
   return { ...base, beachNights: Math.max(0, p.nd), shorterBy: Math.max(0, -p.nd) + cutDone, stopNights: addedNights(p), upgrade4x4: p.up, honeymoon: p.style === "Honeymoon",
-    ayurvedaAddon: p.ayx, treatment: t.treatment, ownHotels: p.own, addOnIds: p.adds,
+    ayurvedaAddon: p.ayx && !t.treatment, treatment: treatmentFor(t.slug, t.treatment, p.ayx), ownHotels: p.own, addOnIds: p.adds,
     removed: p.drop.map((id) => t.tickets?.[id] ?? t.lockedTickets?.[id]).filter((k) => k !== undefined),
     // Tickets: each included activity kept, at our cost (decisions.md 2026-12-11); Christmas–New Year nights, known only at Book (peak.ts)
     tickets: tripTickets(days ?? [], { ...t.tickets, ...t.lockedTickets }, p.drop), ...(peak ? { peakNights: peak } : {}), hotelAdjustmentUsd: p.own ? 0 : hotelAdjustment(stay, p.hs, p.level, r, t.settings),
@@ -143,7 +145,8 @@ export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   const inc = new Set(days.flatMap((d) => d.included));
   if (p.drop.some((id) => !inc.has(id))) p = { ...p, drop: p.drop.filter((id) => inc.has(id)) };
   const P = dayPlaces(days), N = stopNumbers(route.placeIds, days);
-  const rows: Row[] = (dep ? days.slice(0, -1) : days).map((d, i) => ({ ...d, from: P[i][0], to: P[i][1], stop: N[i], i }));
+  const rows: Row[] = (dep ? days.slice(0, -1) : days).map((d, i) => ({ ...d, from: P[i][0], to: P[i][1], stop: N[i], i,
+    ...(treatmentOptional(t.slug) && !p.ayx && isTreatment(d) ? { treatOff: true } : {}) }));
   const east = t.seasonType === "S" || p.variant === "s";
   const beach = Math.max(0, p.nd);
   const stay = stayNights(days, { beachNights: beach, east, flyOn: p.fly });

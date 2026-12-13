@@ -9,6 +9,7 @@ import POP from "@/db/seed/popularity.json";
 import { settings, experiences } from "@/lib/pricing/test-context";
 import { fixedBest, groupCalm, matchTrips, SEASONS, tripAllowed, type MatchThing, type MatchTrip } from "./match";
 import { type Feel, cleanAnswers, todayOf, people, isHoneymoon, wantsAyur, alsoTrips, applyPick, chooseTrip, fitsFor, HONEYMOON_ONLY, kotiyaAsk, kotiyaNights, nights, nextStep, pickTripAnswers, undoAfter, paceOf, swapsFor, childAges, nightsDelta, planPrice, steps, thingsFor, type Answers, type PlannerThing, type PlannerTrip } from "./planner";
+import { treatmentOptional } from "@/lib/trips/treatment";
 
 // The mockup asked "Is this your honeymoon?" (hm) and had an Ayurveda tick box (ayur); now Honeymooners is a group and
 // Ayurveda a feeling tile (Dulan, 2026-12-10).
@@ -55,7 +56,7 @@ const things: Record<string, PlannerThing> = Object.fromEntries(D.EXP.map((x: { 
   [x.id, { id: x.id, name: x.n, kids: !!x.k, effort: x.e, feelings: x.f ?? [], months: months[x.id] ?? null, offNote: null, image: x.img, timeText: x.t }]));
 
 // Sets compared with the mockup that changed on purpose (see the comments in the test).
-const CHANGED = 292, NEW_ASK = 1307, REBUILT_SETS = 771; // 771 with the 14 trips without Elpitiya (Dulan, 2026-12-12); 362 before. // rebuilt trips (166) and changed groups (2026-12-11); 326 until Little Trackers went live (2026-12-12)
+const CHANGED = 268, /* 268 since A Month in the Sun shows to all (Dulan, 2026-12-13); 292 before */ NEW_ASK = 1307, REBUILT_SETS = 795; // 795 since A Month in the Sun shows to all (Dulan, 2026-12-13); 771 with the 14 trips without Elpitiya (Dulan, 2026-12-12); 362 before. // rebuilt trips (166) and changed groups (2026-12-11); 326 until Little Trackers went live (2026-12-12)
 // Nights by liking (Dulan, 2026-12-11): [all, only the pace count, the same trip with other nights or price, another trip].
 // Was SPREAD_SETS 471 (412 only the pace count, 59 another trip) with PR #103's spread.
 // [405, 311, 0, 94] until 2026-12-12. "Beaches first: 1 night by the sea" and "2 nights at a new beach" changed none of these sets (all 44
@@ -91,7 +92,7 @@ describe("Kotiya planner matches the mockup", () => {
       // (checked in "Ayurveda tile and Honeymooners" below).
       if (wantsAyur(a) || isHoneymoon(a)) { newAsk++; continue; }
       // Changed on purpose (Dulan, 2026-12-10): Ayurveda trips only with Ayurveda ticked, honeymoon trips only for a honeymoon.
-      const off = (s: string) => (!wantsAyur(a) && !!trips[s]?.treatment) || (!isHoneymoon(a) && HONEYMOON_ONLY.includes(s));
+      const off = (s: string) => (!wantsAyur(a) && !!trips[s]?.treatment && !treatmentOptional(s)) || (!isHoneymoon(a) && HONEYMOON_ONLY.includes(s));
       if (off(g.trip) || (g.also ?? []).some(off)) { changed++; continue; }
       const t = chooseTrip(a, trips, M, things), nd = nightsDelta(a, t), p = planPrice(a, t, settings, experiences), also = alsoTrips(a, trips, M, things).map((x) => x.slug);
       const grp = ({ couple: "couples", honeymoon: "couples", family: "families" } as Record<string, string>)[a.who ?? ""] ?? a.who ?? "";
@@ -152,7 +153,7 @@ describe("Kotiya planner matches the mockup", () => {
     for (const g of G) {
       const a: Answers = { ...conv(g.k), level: "Boutique", do: g.do };
       for (const t of [chooseTrip(a, trips, M, things), ...alsoTrips(a, trips, M, things)]) {
-        if (!wantsAyur(a)) expect(t.treatment, `${t.slug} for ${JSON.stringify(g.k)}`).toBeNull();
+        if (!wantsAyur(a) && !treatmentOptional(t.slug)) expect(t.treatment, `${t.slug} for ${JSON.stringify(g.k)}`).toBeNull(); // A Month in the Sun shows to all (Dulan, 2026-12-11)
         if (!isHoneymoon(a)) expect(HONEYMOON_ONLY, `${t.slug} for ${JSON.stringify(g.k)}`).not.toContain(t.slug);
       }
     }
@@ -255,7 +256,7 @@ describe("changing one answer", () => {
   });
 });
 
-const ENGINE_SETS = 7128, ENGINE_OTHER = 287; // 287 with the trips without Elpitiya (Dulan, 2026-12-12; "wrong" stays empty); // 93 after the slower routes, 88 after the who-for check, 241 with extra nights at stops, 249 with nights by liking (all 2026-12-11); 221 with Little Trackers (2026-12-12): home and Kotiya now both pick it for many Oct–Nov family sets
+const ENGINE_SETS = 7128, ENGINE_OTHER = 254; // 254 since A Month in the Sun shows to all (Dulan, 2026-12-13); // 287 with the trips without Elpitiya (Dulan, 2026-12-12; "wrong" stays empty); // 93 after the slower routes, 88 after the who-for check, 241 with extra nights at stops, 249 with nights by liking (all 2026-12-11); 221 with Little Trackers (2026-12-12): home and Kotiya now both pick it for many Oct–Nov family sets
 // One engine (Dulan, 2026-12-10): home "Plan your kind of trip" and the planner give the same trip for the same answers.
 describe("one engine with home", () => {
   const F: Feel[] = ["wild", "beach", "hist", "tea", "adv", "loc", "ayur"];
@@ -284,7 +285,7 @@ describe("one engine with home", () => {
     for (const fs of feels) for (const [, home] of GROUPS) for (const s of Object.values(SEASONS))
       for (const r of matchTrips({ feel: fs, who: home, when: s }, M.trips, M.things)) {
         const t = M.trips.find((x: MatchTrip) => x.slug === r.slug)!;
-        if (!fs.includes("ayur")) expect(t.treatment, `${fs} ${home} ${r.slug}`).toBeFalsy();
+        if (!fs.includes("ayur") && !treatmentOptional(r.slug)) expect(t.treatment, `${fs} ${home} ${r.slug}`).toBeFalsy(); // A Month in the Sun shows to all (Dulan, 2026-12-11)
         if (home !== "honeymoon") expect(HONEYMOON_ONLY, `${fs} ${home}`).not.toContain(r.slug);
       }
   });

@@ -56,6 +56,7 @@ describe("No Elpitiya (migration 0044)", () => {
       UPDATE driver_guides SET home_area = 'Elpitiya', line = 'Knows every waterfall in the south.' WHERE first_name = 'Sample name A';`);
     expect(await snap()).not.toBe(before);
     for (let i = 0; i < 2; i++) await run(pg);
+    await pg.exec(readFileSync("src/db/migrations/0045_month_in_sun_ayur_option.sql", "utf8")); // the later words of A Month in the Sun (Dulan, 2026-12-13)
     expect(await snap()).toBe(before);
     // Nothing names Elpitiya any more, not even the 4 hidden things (their place is "South coast").
     // Every table, so no text is missed.

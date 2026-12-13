@@ -135,7 +135,7 @@ function DayRow({ r }: { r: Row }) {
   return (
     <div id={`day-${r.i}`} className="scroll-mt-40">
       <FoldingDay number={r.stop || undefined} label={`${r.dayLabel}: ${r.placeText.replace(/ to /g, ", ")}`}
-        subtitle={(L ? td("sub", { title: r.title, km: L.km, time: driveTime(L.minutes, tdr) }) : r.title) + (T.long[r.i] ? " · " + td("longSub", { time: driveTime(T.long[r.i].minutes, tdr) }) : "")} effort={easier ? td("easyEasier") : r.effort} open={r.i === 0}>
+        subtitle={(L ? td("sub", { title: r.treatOff ? td("seaWeek") : r.title, km: L.km, time: driveTime(L.minutes, tdr) }) : r.treatOff ? td("seaWeek") : r.title) + (T.long[r.i] ? " · " + td("longSub", { time: driveTime(T.long[r.i].minutes, tdr) }) : "")} effort={easier ? td("easyEasier") : r.effort} open={r.i === 0}>
         <ol className="grid gap-3">
           <Li dot={k++}><b className="font-semibold">{td("start")}</b><span>{r.i === 0 ? td("pickup") : td("fromHotel", { place: placeName(t, r.from) })}</span>
             {L && <small className="text-small text-mute"><Icon name="car" size={14} className="inline align-[-2px]" /> {td("drive", { time: driveTime(L.minutes, tdr), km: L.km })}{L.passBy ? td("passBy", { place: L.passBy }) : ""}</small>}</Li>
