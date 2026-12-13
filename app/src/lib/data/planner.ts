@@ -65,7 +65,8 @@ export const getPlannerData = cache(async () => {
 
 /** What the page sends to the browser (smaller): each stay's things without the feelings and popularity `things` already has. */
 export type PlannerWire = Omit<PlannerData, "trips"> & { trips: Record<string, Omit<PlannerData["trips"][string], "stays"> & { stays?: SlimStay[] }> };
-const slimTrip = <T extends PlannerTrip>(t: T) => ({ ...t, stays: t.stays && slimStays(t.stays),
-  ...(t.routes ? { routes: t.routes.map((r) => ({ ...r, trip: { ...r.trip, stays: r.trip.stays && slimStays(r.trip.stays) } })) } : {}) });
+const slimTrip = <T extends PlannerTrip>(t: T): T => ({ ...t, stays: t.stays && slimStays(t.stays),
+  ...(t.swapped ? { swapped: { ...t.swapped, trip: slimTrip(t.swapped.trip) } } : {}), // Yala in Sep–Oct (swap.ts)
+  ...(t.routes ? { routes: t.routes.map((r) => ({ ...r, trip: slimTrip(r.trip) })) } : {}) });
 export const plannerWire = (d: PlannerData): PlannerWire =>
   ({ ...d, trips: Object.fromEntries(Object.entries(d.trips).map(([k, t]) => [k, slimTrip(t)])) }) as PlannerWire;

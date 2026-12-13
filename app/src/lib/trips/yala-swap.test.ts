@@ -22,6 +22,8 @@ describe("Yala in September and October (Dulan, 2026-12-13)", () => {
     const day = { dayLabel: "Day 4", placeText: "Yala", title: "Leopards at dawn", effort: "Moderate" as const, included: ["yala"], addOns: ["udawalawe", "bundala"] };
     expect(swapDays([day], ["yala"])).toEqual([{ ...day, included: ["udawalawe"], addOns: ["bundala"], swapped: ["yala"] }]);
     expect(swapDays([day], [])).toEqual([day]);
+    const other = { ...day, dayLabel: "Day 2", placeText: "Ella", included: [], addOns: ["udawalawe"] };
+    expect(swapDays([other, day], ["yala"])[0].addOns).toEqual([]); // no longer an add-on on another day
   });
 
   it("Kotiya swaps every Yala day in Sep–Oct, never in other months, and its price is the trip page's and Book's", async () => {
@@ -49,6 +51,17 @@ describe("Yala in September and October (Dulan, 2026-12-13)", () => {
     expect(n).toBeGreaterThanOrEqual(20);
     expect(tripsFor(D.trips, 9)["wildlife-birds"].swap).toBeUndefined();
   }, 300_000);
+
+  it("the swapped-in Udawalawe is a park (locked): a drop= for it is ignored the same way on reload and at Book (review 2026-12-13)", async () => {
+    const t = tripsFor(D.trips, 8)["full-island"], td = TD["full-island"];
+    expect(td.lockedTickets?.udawalawe).toBeDefined();
+    const a = { who: "couple", mon: 8, len: t.nights, level: "Boutique", pace: [], do: [] } as unknown as Answers;
+    const q = planQuery(a, t, D.things); q.set("drop", "udawalawe");
+    const p = planFromQuery(td, q.toString()), d = derive(td, p);
+    expect(p.drop).toEqual([]);
+    expect(d.price.total).toBe(planPrice(a, t, D.settings, D.prices, D.vehicles).total);
+    expect((await quote(`trip=full-island&${q}`))?.total).toBe(d.price.total);
+  }, 120_000);
 
   it("a link can only swap what the route includes", () => {
     const td = TD["the-classic"];

@@ -60,7 +60,7 @@ export function planFromQuery(t: TripDetail, search: string): Plan {
   // Swapped things (Yala in Sep–Oct, Dulan 2026-12-13): only ones the chosen route includes and that can swap.
   const sw = swapIds(t.routes.find((r) => r.variant === p.variant)?.days ?? []).filter((id) => (q.get("swap") ?? "").split(",").includes(id)); if (sw.length) p.swap = sw;
   // Removed included activities: only ones with a ticket price that the chosen route includes.
-  const inc = new Set((t.routes.find((r) => r.variant === p.variant)?.days ?? []).flatMap((d) => d.included));
+  const inc = new Set(swapDays(t.routes.find((r) => r.variant === p.variant)?.days ?? [], p.swap).flatMap((d) => d.included)); // after the swap: Udawalawe can be removed (review 2026-12-13)
   const drop = [...new Set((q.get("drop") ?? "").split(","))].filter((id) => t.tickets?.[id] && inc.has(id)); if (drop.length) p.drop = drop;
   // Kotiya's cuts and suggestions belong to the chosen route (Dulan, 2026-12-11): a day index that sleeps, an add-on of a day at that place.
   const rd = q.has("cut") || q.has("sug") ? (t.routes.find((r) => r.variant === p.variant)?.days ?? []) : [], P = dayPlaces(rd);
