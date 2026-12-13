@@ -93,7 +93,7 @@ describe("A Month in the Sun: Ayurveda is an option", () => {
     const file = readFileSync("src/db/migrations/0045_month_in_sun_ayur_option.sql", "utf8");
     for (let i = 0; i < 2; i++) await pg.exec(file);
     // 0048 adds the two-route sentence to the lead (Dulan, 2026-12-13).
-    for (const s of readFileSync("src/db/migrations/0048_month_summer_route.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
+    for (const s of (readFileSync("src/db/migrations/0048_month_summer_route.sql", "utf8") + "\n--> statement-breakpoint\n" + readFileSync("src/db/migrations/0050_month_summer_hills_first.sql", "utf8")) /* 0050: the summer route becomes "hills first" (Dulan, 2026-12-13) */.split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
     expect(await row()).toBe(want);
   }, 120_000);
 

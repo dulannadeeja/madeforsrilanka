@@ -7,6 +7,7 @@ import { orderDay, type Clash, type Placed } from "@/lib/trips/day-order";
 import type { TripDetail } from "@/lib/data/trip";
 import { NEEDS, type Need } from "@/lib/planner";
 import { ayxAllowed, treatmentFor, treatmentOptional } from "./treatment";
+import { swapDays, swapIds } from "./swap";
 
 export type Style = "Couple" | "Family" | "Honeymoon" | "Friends" | "Solo";
 export type Plan = {
@@ -19,6 +20,7 @@ export type Plan = {
   xn?: Record<string, number>; // nights added at stops, e.g. { ella: 1 } ("Add a night in Ella", Dulan 2026-12-06)
   cut?: Record<number, number>; // nights Kotiya took off, by route day index (0-based), e.g. { 3: 1 }: the stay that starts on that day (Dulan, 2026-12-11)
   sug?: Record<string, string>; // Kotiya's suggestion for a stop's extra night, place → add-on id, e.g. { ella: "little-adams-peak" }
+  swap?: string[]; // things swapped for the guest's month, from Kotiya's link (`swap=yala`: Udawalawe instead, Sep–Oct; swap.ts, Dulan 2026-12-13)
   needs?: Need[]; // told in the planner (Dulan, 2026-12-06): step-free room, vegan food, a pool. No price change; the crew asks each hotel
 };
 
@@ -55,6 +57,8 @@ export function planFromQuery(t: TripDetail, search: string): Plan {
   if (q.get("up") === "1") p.up = true;
   const variant = q.get("route"); if (variant && t.routes.some((r) => r.variant === variant)) p.variant = variant;
   const style = q.get("style"); if (style && ["Couple", "Family", "Honeymoon", "Friends", "Solo"].includes(style)) p.style = style as Style;
+  // Swapped things (Yala in Sep–Oct, Dulan 2026-12-13): only ones the chosen route includes and that can swap.
+  const sw = swapIds(t.routes.find((r) => r.variant === p.variant)?.days ?? []).filter((id) => (q.get("swap") ?? "").split(",").includes(id)); if (sw.length) p.swap = sw;
   // Removed included activities: only ones with a ticket price that the chosen route includes.
   const inc = new Set((t.routes.find((r) => r.variant === p.variant)?.days ?? []).flatMap((d) => d.included));
   const drop = [...new Set((q.get("drop") ?? "").split(","))].filter((id) => t.tickets?.[id] && inc.has(id)); if (drop.length) p.drop = drop;
@@ -95,6 +99,7 @@ export function planToQuery(p: Plan) {
   if (p.variant !== "main") q.set("route", p.variant);
   if (p.adds.length) q.set("adds", p.adds.join(","));
   if (p.drop.length) q.set("drop", p.drop.join(","));
+  if (p.swap?.length) q.set("swap", p.swap.join(","));
   const hs = Object.entries(p.hs).map(([k, v]) => `${k}:${v}`).join(","); if (hs) q.set("hs", hs);
   const xn = Object.entries(p.xn ?? {}).filter(([, n]) => n > 0).map(([k, n]) => `${k}:${n}`).join(","); if (xn) q.set("xn", xn);
   const cut = Object.entries(p.cut ?? {}).filter(([, n]) => n > 0).map(([i, n]) => `${i}:${n}`).join(","); if (cut) q.set("cut", cut);
@@ -128,7 +133,8 @@ export function toTripPlan(t: TripDetail, p: Plan, stay: Record<string, number>,
 
 /** `arrival` ("YYYY-MM-DD", Book only): its Christmas–New Year hotel nights are priced (decisions.md 2026-12-11). */
 export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
-  const route = t.routes.find((r) => r.variant === p.variant) ?? t.routes[0] ?? { variant: "main", label: null, placeIds: [], days: [] };
+  const route0 = t.routes.find((r) => r.variant === p.variant) ?? t.routes[0] ?? { variant: "main", label: null, placeIds: [], days: [] };
+  const route = p.swap?.length ? { ...route0, days: swapDays(route0.days, p.swap) } : route0; // Udawalawe for Yala in Sep–Oct (swap.ts)
   // Kotiya's cut first, then the guest's own - (shorten) on what is left (Dulan, 2026-12-11).
   const ct = cutNights(route.days, p.cut ?? {}), cutDone = ct.done, maxShort = maxShorter(ct.days);
   const sh = p.nd < 0 ? shorten(ct.days, -p.nd, { keepBeach: p.kb }) : { days: ct.days, changes: [], done: 0 };

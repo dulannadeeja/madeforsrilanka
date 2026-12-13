@@ -3,7 +3,9 @@
  * A day is stored as text ("Day 4–5", "Kandy to Ella"); these turn it into place ids, nights and drive facts.
  */
 import type { SayDrive } from "@/i18n/say";
-export type Day = { dayLabel: string; placeText: string; title: string; effort: "Easy" | "Moderate" | "Hard"; included: string[]; addOns: string[]; note?: string | null };
+export type Day = { dayLabel: string; placeText: string; title: string; effort: "Easy" | "Moderate" | "Hard"; included: string[]; addOns: string[]; note?: string | null;
+  /** Things swapped out of this day for the guest's month (Yala in Sep–Oct, swap.ts; Dulan 2026-12-13). */
+  swapped?: string[] };
 export type Leg = { km: number; minutes: number; passBy?: string | null };
 export type LatLng = [number, number];
 

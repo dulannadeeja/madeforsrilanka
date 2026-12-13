@@ -257,7 +257,7 @@ describe("changing one answer", () => {
   });
 });
 
-const ENGINE_SETS = 7128, ENGINE_OTHER = 196; // 196 with the slow trips rebuilt (answer 8, Dulan 2026-12-13); // 198 with the wildlife trips in the south (Dulan, 2026-12-13); // 254 since A Month in the Sun shows to all (Dulan, 2026-12-13); // 287 with the trips without Elpitiya (Dulan, 2026-12-12; "wrong" stays empty); // 93 after the slower routes, 88 after the who-for check, 241 with extra nights at stops, 249 with nights by liking (all 2026-12-11); 221 with Little Trackers (2026-12-12): home and Kotiya now both pick it for many Oct–Nov family sets
+const ENGINE_SETS = 7128, ENGINE_OTHER = 194; // 194 with the first-tile trips (wildlife, tea) and October inland first (local experts, Dulan 2026-12-13); // 196 with the slow trips rebuilt (answer 8, Dulan 2026-12-13); // 198 with the wildlife trips in the south (Dulan, 2026-12-13); // 254 since A Month in the Sun shows to all (Dulan, 2026-12-13); // 287 with the trips without Elpitiya (Dulan, 2026-12-12; "wrong" stays empty); // 93 after the slower routes, 88 after the who-for check, 241 with extra nights at stops, 249 with nights by liking (all 2026-12-11); 221 with Little Trackers (2026-12-12): home and Kotiya now both pick it for many Oct–Nov family sets
 // One engine (Dulan, 2026-12-10): home "Plan your kind of trip" and the planner give the same trip for the same answers.
 describe("one engine with home", () => {
   const F: Feel[] = ["wild", "beach", "hist", "tea", "adv", "loc", "ayur"];

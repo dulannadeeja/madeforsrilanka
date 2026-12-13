@@ -1,4 +1,5 @@
 import "server-only";
+import { DAY_SWAPS, swapDays, swapIds } from "@/lib/trips/swap";
 import { cache } from "react";
 import { asc } from "drizzle-orm";
 import * as t from "@/db/schema";
@@ -27,8 +28,9 @@ export const getPlannerData = cache(async () => {
   const info = Object.fromEntries(exps.map((x) => [x.id, x])), ld: LoadData = { legs, coords, things: info, points: catalog.costData?.acts };
   const allTickets = { ...catalog.tickets, ...catalog.lockedTickets };
   type Trip = PlannerTrip & { image: string | null; plainLine: string | null; from: number };
-  const build = (tr: (typeof tripRows)[number], variant: string, first: boolean): Trip => {
-    const D: Day[] = days.filter((d) => d.tripSlug === tr.slug && d.variant === variant).map((d) => ({ dayLabel: d.dayLabel, placeText: d.placeText, title: d.title, effort: d.effort, included: d.included, addOns: d.addOns }));
+  const build = (tr: (typeof tripRows)[number], variant: string, first: boolean, swap?: string[]): Trip => {
+    const D0: Day[] = days.filter((d) => d.tripSlug === tr.slug && d.variant === variant).map((d) => ({ dayLabel: d.dayLabel, placeText: d.placeText, title: d.title, effort: d.effort, included: d.included, addOns: d.addOns }));
+    const D = swapDays(D0, swap); // the same days the trip page shows with `swap=` (swap.ts)
     const trip: Trip = { slug: tr.slug, name: tr.name, nights: tr.nights, maxShort: maxShorter(D), stays: buildStays(D.map((d) => ({ ...d, addOns: d.addOns.filter((id) => !hidden.has(id)) })), info, ld), east: tr.seasonType === "S", stops: tr.startStops.join(" · "),
       included: D.flatMap((d) => d.included), adds: D.flatMap((d) => d.addOns).filter((id) => !hidden.has(id)), hard: D.filter((d) => d.effort === "Hard").map((d) => d.title),
       hardInc: [...new Set(D.filter((d) => d.effort === "Hard").flatMap((d) => d.included))].map((id) => exps.find((x) => x.id === id)).filter((x) => !!x)
@@ -40,6 +42,9 @@ export const getPlannerData = cache(async () => {
     if (costModelOn(catalog.settings)) { // the cost model's km and tickets for this trip, extras and beach nights (decisions.md 2026-12-04)
       trip.cost = plannerCost(D, { data: catalog.costData, east: tr.seasonType === "S", adds: D.flatMap((d) => d.addOns).filter((id) => !hidden.has(id)) });
     }
+    // Yala in Sep–Oct (Dulan, 2026-12-13): the same trip with Udawalawe on that day, ready for the guest's month (tripsFor).
+    const sw = swap ? [] : swapIds(D);
+    if (sw.length) trip.swapped = { months: [...new Set(sw.flatMap((id) => DAY_SWAPS[id].months))], ids: sw, trip: build(tr, variant, false, sw) };
     return trip;
   };
   const trips: Record<string, Trip> = {};

@@ -152,6 +152,7 @@ function DayRow({ r }: { r: Row }) {
         </ol>
         <p>🍽 {r.i === 0 ? td("dinner") : td("breakfast")}</p>
         <LongDay r={r} />
+        {(r.swapped?.length ?? 0) > 0 && <p className="rounded-[16px] bg-tint p-3">{td("yalaSwap")}</p>}
         {alt && <p className="rounded-[16px] bg-tint p-3">{td.rich("easier", { b: (x) => <b>{x}</b>, alt })}</p>}
       </FoldingDay>
     </div>

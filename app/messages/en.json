@@ -1145,6 +1145,7 @@
     },
     "Days": {
       "seaWeek": "A slow week by the sea",
+      "yalaSwap": "Yala closes for about 6 weeks each year; your guide checks the date. In September and October, this day's safari is at Udawalawe instead.",
       "explore": "Explore {place}",
       "freeTime": "Free time in {place}",
       "ownHotel": "Your own hotel",
@@ -1487,6 +1488,7 @@
     "includesPicked": "Car, driver-guide and every km · hotels · tickets and site guides · things you picked",
     "notRunning": "Not running in {month}: {list}. Your driver-guide plans something else that day.",
     "swapNote": "Open nearby instead: {list}.",
+    "yalaSwap": "Yala closes for about 6 weeks each year; your guide checks the date. In September and October, your safari day is at Udawalawe instead.",
     "moves": "{n, plural, =0 {One hotel for all {m} nights.} one {# hotel change in {m} nights.} other {# hotel changes in {m} nights.}}",
     "fewerMoves": "Most stops are one night. For fewer moves, ask us to skip a stop, or choose a trip with longer stays.",
     "noClimb": "No hard climbs: the Sigiriya climb is taken out, and that day is a slow day by the pool, with a view of Sigiriya Rock. Its ticket is off the price.",

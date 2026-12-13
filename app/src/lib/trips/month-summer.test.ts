@@ -13,7 +13,7 @@ import { rankTrips } from "@/lib/match";
 import { canHold, chooseTrip, tripsFor, type Answers } from "@/lib/planner";
 import { staysOf } from "@/test/stays-of";
 
-// The answer sweep found no trip past 28 nights in May–Sep; A Month in the Sun gets a May–Sep east-coast route, Shape B (Dulan, 2026-12-13).
+// The answer sweep found no trip past 28 nights in May–Sep; A Month in the Sun gets a May–Sep east-coast route, "hills first" (draft A; Dulan, 2026-12-13, replacing Shape B after the local experts' review).
 const SLUG = "winter-sun";
 const LEGS = D.LEGS as Record<string, number[]>;
 const mins = (a: string, b: string) => (LEGS[`${a}|${b}`] ?? LEGS[`${b}|${a}`])?.[1];
@@ -23,15 +23,18 @@ describe("A Month in the Sun: a May–Sep east-coast route", () => {
     const t = (await getTripDetail(SLUG)) as TripDetail;
     expect(t.routes.map((r) => r.variant)).toEqual(["w", "s"]);
     const s = t.routes[1];
-    expect(staysOf(s.days)).toEqual([["sigiriya", 3], ["trinco", 10], ["kandy", 2], ["ella", 3], ["arugam", 8], ["tangalle", 2]]);
+    expect(staysOf(s.days)).toEqual([["kandy", 3], ["ella", 4], ["arugam", 7], ["polonnaruwa", 2], ["trinco", 8], ["sigiriya", 4]]);
     expect(s.days.filter((d) => /Ayurveda/.test(d.title)).map((d) => d.placeText)).toEqual(["Trincomalee"]); // the optional treatment week
     expect(s.days.every((d) => d.effort === "Easy")).toBe(true);
   }, 60_000);
 
-  it("every drive is 5 h or less (slow guests, decisions.md 2026-12-13); the train day drives to Nanu Oya only", () => {
-    const r = ["airport", "sigiriya", "trinco", "kandy", "nuwara", "arugam", "tangalle", "airport"]; // Kandy → Nanu Oya by road, then the train to Ella
+  it("every drive is 5 h or less but Arugam Bay–Polonnaruwa, 5 h 10 (accepted, Dulan 2026-12-13); the train day drives to Nanu Oya only; no south-coast night", async () => {
+    const r = ["airport", "kandy", "nuwara", "arugam", "polonnaruwa", "trinco", "sigiriya", "airport"]; // Kandy → Nanu Oya by road, then the train to Ella
     expect(mins("ella", "arugam")).toBeLessThanOrEqual(300);
-    for (let i = 1; i < r.length; i++) if (r[i - 1] !== "nuwara") expect(mins(r[i - 1], r[i]), `${r[i - 1]}–${r[i]}`).toBeLessThanOrEqual(300);
+    expect(mins("arugam", "polonnaruwa")).toBe(310);
+    for (let i = 1; i < r.length; i++) if (r[i - 1] !== "nuwara" && r[i - 1] !== "arugam") expect(mins(r[i - 1], r[i]), `${r[i - 1]}–${r[i]}`).toBeLessThanOrEqual(300);
+    const t = (await getTripDetail(SLUG)) as TripDetail;
+    expect(staysOf(t.routes[1].days).map((x) => x[0]).filter((p) => ["tangalle", "mirissa", "galle", "hikkaduwa", "bentota", "yala"].includes(p))).toEqual([]);
   });
 
   it("Kotiya uses the east-coast route in May–Sep and the south coast the rest of the year", async () => {
@@ -81,7 +84,7 @@ describe("A Month in the Sun: a May–Sep east-coast route", () => {
       UPDATE trips SET season_type = 'W', best_months_text = 'Dec–Apr', lead = 'Four weeks away from the cold.' WHERE slug = '${SLUG}';
       DELETE FROM season_types WHERE code = 'M';`);
     expect(await snap()).not.toBe(want);
-    const file = readFileSync("src/db/migrations/0048_month_summer_route.sql", "utf8");
+    const file = (readFileSync("src/db/migrations/0048_month_summer_route.sql", "utf8") + "\n--> statement-breakpoint\n" + readFileSync("src/db/migrations/0050_month_summer_hills_first.sql", "utf8")) /* 0050: the summer route becomes "hills first" (Dulan, 2026-12-13) */;
     for (let i = 0; i < 2; i++) for (const s of file.split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
     expect(await snap()).toBe(want);
   }, 120_000);

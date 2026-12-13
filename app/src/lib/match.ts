@@ -5,7 +5,7 @@
  * with rankTrips, with the same trip rule (tripAllowed) and the same pace by group (groupCalm), so the same answers give the same trip.
  * Checked against the mockup: match.test-data.json. Months are 0–11.
  */
-import { AYUR_SUMMER_LONG, AYUR_TRIPS, FEEL_TAGS, HONEYMOON_TRIPS, type Feel } from "@/lib/planner";
+import { AYUR_SUMMER_LONG, AYUR_TRIPS, FEEL_TAGS, HONEYMOON_TRIPS, TILE_TRIPS, type Feel } from "@/lib/planner";
 import { BEACH, beachDays, beachPlan, dayLength, isDeparture, PLACE_WORDS } from "@/lib/trips/days";
 import { planLonger, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
 import { treatmentOptional } from "@/lib/trips/treatment";
@@ -61,10 +61,16 @@ export const tripAllowed = (t: { slug: string; treatment?: unknown }, ask: { hm?
   (!!ask.ayur || !!ask.feel?.includes("ayur") || !t.treatment || treatmentOptional(t.slug)) && (!!ask.hm || ask.who === "honeymoon" || !HONEYMOON_ONLY.includes(t.slug));
 /** Summer for the planner's fixed trips: most of the guest's months are May–Sep. */
 const summer = (when: When | null | undefined) => { const m = when ? monthsOf(when) : []; return m.length > 0 && m.filter((x) => x >= 4 && x <= 8).length * 2 > m.length; };
-/** Home's Best fit when the planner would keep a fixed trip (fixedTrip; Dulan 2026-12-06, one engine 2026-12-10): with the Ayurveda
+/** Home's Best fit when the planner would keep a fixed trip (and the tea trip, below) (fixedTrip; Dulan 2026-12-06, one engine 2026-12-10): with the Ayurveda
  * tile the Ayurveda Retreat (not in summer), for Honeymooners the honeymoon trip (the summer one in summer). Ayurveda goes first. */
 export const fixedBest = (ask: Pick<Ask, "feel" | "who" | "hm" | "when">) =>
-  ask.feel.includes("ayur") && !summer(ask.when) ? AYUR_TRIPS.mid : ask.hm || ask.who === "honeymoon" ? (summer(ask.when) ? HONEYMOON_TRIPS.summer : HONEYMOON_TRIPS.main) : null;
+  ask.feel.includes("ayur") && !summer(ask.when) ? AYUR_TRIPS.mid : ask.hm || ask.who === "honeymoon" ? (summer(ask.when) ? HONEYMOON_TRIPS.summer : HONEYMOON_TRIPS.main)
+  // The first tile's trip with a time (Dulan, 2026-12-13; tileTrip in planner.ts). Home has no nights: Tea Hills gets the tea trip of the season,
+  // Wildlife in Nov–Apr gets Wings & Wild (the planner gives it at its own 10 nights), or Leopards & Whales for a group it is not for (matchTrips).
+  : ask.feel[0] === "tea" && ask.when ? (share(ask.when, (m) => m === 11 || m <= 3) ? TILE_TRIPS.tea.dry : TILE_TRIPS.tea.wet)
+  : ask.feel[0] === "wild" && ask.when && share(ask.when, (m) => m >= 10 || m <= 3) ? TILE_TRIPS.wild.long : null;
+/** At least half of the guest's months pass the test. */
+const share = (w: When, f: (m: number) => boolean) => monthsOf(w).filter(f).length * 2 >= monthsOf(w).length;
 /** Things to do that count for the Ayurveda tile, besides treatment days. */
 const AYUR_THINGS = ["ayurveda"];
 /** Pace by group (Dulan, 2026-12-06), the same on home and in the planner: slow travellers and families with a child under 12
@@ -125,10 +131,14 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
     const mo = when ? monthsOf(when) : null;
     const closed = mo ? [...inc].filter((id) => { const x = things[id]?.months; return !!x && !x.some((m) => mo.includes(m)); }) : [];
     const cf = 0.85 ** closed.length;
+    // October (Dulan, 2026-12-13): a guest who did not pick Beaches gets inland trips first: a trip loses the share of its nights
+    // spent at a coast out of its season (in October the east coast), so beach trips don't win on their other things.
+    const oct = !!mo && mo.includes(9) && !feel.includes("beach");
+    const oc = oct ? Math.max(0, 1 - 2 * D.reduce((x, d) => x + (d.coast && !inSeason(d.place, when) ? d.coast : 0), 0) / T.nights) : 1; // twice the share: 4 of 14 nights there = x0.43 (builder, to confirm)
     const cm = (calm?.fewer && tooFast(paceOf(days, T.nights, calm.nights ?? T.nights, { stays: calm.stays?.(T.slug), ask: calm.ask, east: T.seasonType === "S" })) ? 0.6 : 1) * (calm?.noClimb && days.some((d) => d.effort === "Hard") ? 0.6 : 1);
     // Honeymoon (Dulan, 2026-12-10): up to +25% for the share of days with a romantic thing to do.
     const rom = hm && D.length ? D.filter((d) => [...d.included, ...d.addOns].some((id) => things[id]?.feelings.includes("rom"))).length / D.length : 0;
-    return { T, D, sf, fit, lf, closed, only, score: cm * (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? 1.05 : 1) * (1 + 0.25 * rom) };
+    return { T, D, sf, fit, lf, closed, only, score: cm * oc * (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? 1.05 : 1) * (1 + 0.25 * rom) };
   }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score || a.T.nights - b.T.nights || (a.T.slug < b.T.slug ? -1 : 1));
 }
 
@@ -140,7 +150,9 @@ export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, 
   if (!scored.length) return [];
   type R = (typeof scored)[number];
   // Ayurveda and Honeymooners keep the planner's fixed trip as Best fit (fixedBest).
-  const fx = fixedBest(ask), b = scored.find((r) => r.T.slug === fx) ?? scored[0], ok = (r: R) => !feel.length || r.fit >= b.fit / 2;
+  // Wildlife: Wings & Wild, else (not for this group, e.g. families) Leopards & Whales (Dulan, 2026-12-13).
+  const fx = fixedBest(ask), fxs = fx === TILE_TRIPS.wild.long ? [fx, TILE_TRIPS.wild.short] : [fx];
+  const b = fxs.map((f) => scored.find((r) => r.T.slug === f)).find(Boolean) ?? scored[0], ok = (r: R) => !feel.length || r.fit >= b.fit / 2;
   const sh = scored.find((r) => ok(r) && r.T.nights <= b.T.nights - 2), lo = scored.find((r) => ok(r) && r.T.nights >= b.T.nights + 2);
   const pick: [R, Role][] = [[b, "best"]];
   if (sh) pick.push([sh, "shorter"]);

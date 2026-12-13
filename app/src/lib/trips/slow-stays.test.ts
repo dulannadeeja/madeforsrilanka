@@ -51,7 +51,7 @@ describe("slow trips have no 1-night stops (answer 8)", () => {
       UPDATE trips SET plain_name = '3-Week Sri Lanka Tour with Beach Week', plain_line = 'everything, slowly, with a beach week' WHERE slug = 'grand-island';
       UPDATE trips SET pick_this_if = 'you want no climbs, short drives and a lot of rest' WHERE slug = 'slow-gentle';`);
     expect(await snap()).not.toBe(want);
-    const file = readFileSync("src/db/migrations/0047_slow_no_one_night.sql", "utf8"), file48 = readFileSync("src/db/migrations/0048_month_summer_route.sql", "utf8");
+    const file = readFileSync("src/db/migrations/0047_slow_no_one_night.sql", "utf8"), file48 = (readFileSync("src/db/migrations/0048_month_summer_route.sql", "utf8") + "\n--> statement-breakpoint\n" + readFileSync("src/db/migrations/0050_month_summer_hills_first.sql", "utf8")) /* 0050: the summer route becomes "hills first" (Dulan, 2026-12-13) */;
     // 0048 then gives A Month in the Sun its May–Sep route (Dulan, 2026-12-13).
     for (let i = 0; i < 2; i++) for (const s of [...file.split("--> statement-breakpoint"), ...file48.split("--> statement-breakpoint")]) if (s.trim()) await pg.exec(s);
     expect(await snap()).toBe(want);

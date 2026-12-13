@@ -43,7 +43,7 @@ describe("named things included (migration 0038)", () => {
     for (const s of readFileSync("src/db/migrations/0044_no_elpitiya.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
     for (const s of readFileSync("src/db/migrations/0046_south_wildlife_trips.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0046: the wildlife trips stay in the south (Dulan, 2026-12-13)
     for (const s of readFileSync("src/db/migrations/0047_slow_no_one_night.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0047: slow trips have no 1-night stops (answer 8, Dulan 2026-12-13)
-    for (const s of readFileSync("src/db/migrations/0048_month_summer_route.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0048: A Month in the Sun gets its May–Sep east-coast route (Dulan, 2026-12-13)
+    for (const s of (readFileSync("src/db/migrations/0048_month_summer_route.sql", "utf8") + "\n--> statement-breakpoint\n" + readFileSync("src/db/migrations/0050_month_summer_hills_first.sql", "utf8")) /* 0050: the summer route becomes "hills first" (Dulan, 2026-12-13) */.split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0048: A Month in the Sun gets its May–Sep east-coast route (Dulan, 2026-12-13)
     expect(await snap()).toBe(before);
   }, 60_000);
 });

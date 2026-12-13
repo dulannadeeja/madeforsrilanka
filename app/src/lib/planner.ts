@@ -47,6 +47,19 @@ export const AYUR_SUMMER_LONG = 29;
 /** May–Sep (months 4–8). */
 const isSummer = (m: Answers["mon"]) => typeof m === "number" && m >= 4 && m <= 8;
 export const HONEYMOON_TRIPS = { summer: "summer-honeymoon", short: "beach-romance", main: "honeymoon" } as const;
+/**
+ * Trips for the first tile (local experts' review, Dulan 2026-12-13): Wildlife first in November–April gets Leopards & Whales for
+ * 5–8 nights and Wings & Wild for 9–14; Tea Hills first gets, for 5–9 nights, Misty Hills & Sea Breeze in December–April and
+ * Misty Hills & the Blue Train in May–November (also at 4 nights, the Blue Train's own length, so home and Kotiya agree: builder, to confirm).
+ * Stretched or cut by liking, as any trip. null: no rule for these answers.
+ */
+export const TILE_TRIPS = { wild: { short: "wildlife-whales", long: "wildlife-birds" }, tea: { dry: "hills-sea-breeze", wet: "tea-hills-trains" } } as const;
+export function tileTrip(first: Feel | undefined, mon: number | "none" | undefined, n: number): string | null {
+  if (typeof mon !== "number") return null;
+  if (first === "wild" && (mon >= 10 || mon <= 3)) return n >= 5 && n <= 8 ? TILE_TRIPS.wild.short : n >= 9 && n <= 14 ? TILE_TRIPS.wild.long : null;
+  if (first === "tea" && n >= 4 && n <= 9) return mon === 11 || mon <= 3 ? TILE_TRIPS.tea.dry : TILE_TRIPS.tea.wet;
+  return null;
+}
 export { HONEYMOON_ONLY };
 /** The match's trip rule (tripAllowed in match.ts, the same on home, Dulan 2026-12-10) for these answers. */
 const allowed = (a: Answers, t: PlannerTrip | undefined) => !!t && tripAllowed(t, { hm: isHoneymoon(a), ayur: wantsAyur(a) });
@@ -83,7 +96,11 @@ export type PlannerTrip = { slug: string; name: string; nights: number; maxShort
   /** A trip with a route per season (Ride the Waves, Dulan 2026-12-12): the months of these days (its first route), and its other routes, each a whole trip. */
   months?: number[] | null; routes?: { variant: string; months: number[] | null; trip: PlannerTrip }[];
   /** Set on another route than the first: Kotiya's link opens the trip page on it (`route=`). */
-  route?: string };
+  route?: string;
+  /** Yala in Sep–Oct (Dulan, 2026-12-13; swap.ts): the trip with Udawalawe on that day, for these months (tripsFor), built on the server. */
+  swapped?: { months: number[]; ids: string[]; trip: PlannerTrip };
+  /** Set when tripsFor used `swapped`: Kotiya's link carries `swap=`, so the trip page swaps the same days. */
+  swap?: string[] };
 export type PlannerThing = { id: string; name: string; place?: string | null; kids: boolean; effort: string | null; feelings: string[]; months: number[] | null; offNote: string | null; image: string | null; timeText: string | null; popularity: number };
 
 /**
@@ -243,7 +260,11 @@ function fixedTrip(a: Answers, trips: Record<string, PlannerTrip>, n: number, md
   const ayur = wantsAyur(a);
   if (ayur && n >= (sum ? AYUR_SUMMER_LONG : 21)) want.push(AYUR_TRIPS.long); else if (ayur && !sum && n >= 10 && n <= 20) want.push(AYUR_TRIPS.mid); else if (ayur && !sum && n >= 8 && n <= 9) want.push(AYUR_TRIPS.short);
   if (isHoneymoon(a)) want.push(sum ? HONEYMOON_TRIPS.summer : n <= 6 ? HONEYMOON_TRIPS.short : HONEYMOON_TRIPS.main);
-  return want.map((w) => trips[w]).find((t) => t && fits.has(t.slug) && (t.treatment || (Math.abs(t.nights - n) <= 5 && canHold(a, t, n)))); // the ayurveda trips have their own night ranges
+  const fx = want.map((w) => trips[w]).find((t) => t && fits.has(t.slug) && (t.treatment || (Math.abs(t.nights - n) <= 5 && canHold(a, t, n)))); // the ayurveda trips have their own night ranges
+  if (fx) return fx;
+  // The first tile's own trip (Dulan, 2026-12-13): only when it is for this group and month and can be set to the nights.
+  const tt = trips[tileTrip(a.feel?.[0], a.mon, n) ?? ""];
+  return tt && fits.has(tt.slug) && canHold(a, tt, n) && n >= tt.nights - canCut(a, tt) ? tt : undefined;
 }
 
 /** Kotiya's trip: a tapped "Also good" trip, else honeymoon or ayurveda, else the best match that fits the nights. */
@@ -342,11 +363,13 @@ export function nightsDelta(a: Answers, t: PlannerTrip) {
  * (its days, stays, tickets and extras; the link gets `route=`). No month, or no route runs then: the first route, as before.
  */
 export function tripsFor<T extends PlannerTrip>(trips: Record<string, T>, mon: Answers["mon"]): Record<string, T> {
-  if (typeof mon !== "number" || !Object.values(trips).some((t) => t.routes?.length)) return trips;
+  if (typeof mon !== "number" || !Object.values(trips).some((t) => t.routes?.length || t.swapped || t.routes?.some((r) => r.trip.swapped))) return trips;
+  // Yala in Sep–Oct (Dulan, 2026-12-13): the route's swapped days in those months (swap.ts).
+  const sw = <X extends PlannerTrip>(t: X): X => (t.swapped?.months.includes(mon) ? { ...t, ...t.swapped.trip, route: t.route, routes: t.routes, months: t.months, swapped: undefined, swap: t.swapped.ids } : t);
   return Object.fromEntries(Object.entries(trips).map(([k, t]) => {
-    if (!t.routes?.length || t.months?.includes(mon)) return [k, t];
+    if (!t.routes?.length || t.months?.includes(mon)) return [k, sw(t)];
     const r = t.routes.find((x) => x.months?.includes(mon));
-    return [k, r ? { ...t, ...r.trip, months: r.months, routes: undefined } : t];
+    return [k, r ? sw({ ...t, ...r.trip, months: r.months, routes: undefined, swapped: r.trip.swapped }) : sw(t)]; // the route's own swap, never the first route's
   }));
 }
 
@@ -400,6 +423,7 @@ export function planQuery(a: Answers, t: PlannerTrip, things?: Record<string, Pl
   if (a.do?.length) q.set("adds", a.do.join(","));
   if (needsOf(a).length) q.set("needs", needsOf(a).join(","));
   if (t.route) q.set("route", t.route); // the route of the guest's month (Dulan, 2026-12-12)
+  if (t.swap?.length) q.set("swap", t.swap.join(",")); // Udawalawe for Yala in Sep–Oct (Dulan, 2026-12-13)
   return q;
 }
 

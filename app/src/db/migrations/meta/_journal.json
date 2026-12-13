@@ -351,6 +351,13 @@
       "when": 1797098007544,
       "tag": "0049_expert_small_fixes",
       "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1797098067544,
+      "tag": "0050_month_summer_hills_first",
+      "breakpoints": true
     }
   ]
 }
