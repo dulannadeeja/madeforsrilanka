@@ -557,9 +557,9 @@
         "also": "Also try Leopards & Whales. I know Yala well, so I say: spot a leopard at sunrise!"
       },
       "slow-gentle": {
-        "best": "Gentle Island is my best fit for an easy pace: no climbs, short drives and lots of rest.",
-        "shorter": "Less time? Gentle Island is 12 nights with no climbs, short drives and six days in Mirissa.",
-        "longer": "More time? Gentle Island has 12 nights: two days in Kandy, then six days of rest in Mirissa.",
+        "best": "Gentle Island is my best fit for an easy pace: no climbs, few hotel changes and lots of rest.",
+        "shorter": "Less time? Gentle Island is 12 nights with no climbs: three days in Mirissa, then three in Galle.",
+        "longer": "More time? Gentle Island has 12 nights: three days in Kandy, three in Ella, then six days by the sea.",
         "also": "Also try Gentle Island. No climbs, no rush. Tea hills, the Ella train, then a long beach rest."
       },
       "green-season-east": {
@@ -587,10 +587,10 @@
         "also": "Also try Misty Hills & Sea Breeze. The Ella train through tea hills, then sunset on the Galle Fort walls."
       },
       "beach-romance": {
-        "best": "Barefoot South Coast is my best fit for beach time: Galle Fort, two days in Mirissa, then Hikkaduwa.",
+        "best": "Barefoot South Coast is my best fit for beach time: Galle Fort, then two days in Mirissa.",
         "shorter": "Less time? Barefoot South Coast is 4 nights: Galle Fort at sunset, then two days in Mirissa.",
-        "longer": "More time? Barefoot South Coast has 4 nights: Galle, two days in Mirissa, then Hikkaduwa.",
-        "also": "Also try Barefoot South Coast. Start at Galle Fort, and end with a river boat ride near Hikkaduwa."
+        "longer": "More time? Barefoot South Coast has 4 nights: two in Galle, then two days in Mirissa.",
+        "also": "Also try Barefoot South Coast. Start at Galle Fort, and end with slow beach days in Mirissa."
       },
       "family-island": {
         "best": "Little Explorers is my best fit for families: easy days, a Yala leopard and turtles to snorkel with.",
@@ -617,21 +617,21 @@
         "also": "Also try 48 Hours in the Hill Capital. Visit the Temple of the Tooth, then taste tea at a factory."
       },
       "grand-island": {
-        "best": "The Long Way Round is my best fit for everything, slowly: old cities, tea hills and a beach week.",
-        "shorter": "Less time? The Long Way Round is 21 nights, with old cities, tea hills, Yala and a beach week.",
-        "longer": "More time? The Long Way Round has 21 nights: Anuradhapura, Sigiriya, Polonnaruwa, then a Mirissa beach week.",
+        "best": "The Long Way Round is my best fit for everything, slowly: old cities, tea hills and ten beach days.",
+        "shorter": "Less time? The Long Way Round is 21 nights, with old cities, tea hills, Yala and ten beach days.",
+        "longer": "More time? The Long Way Round has 21 nights: Sigiriya, Anuradhapura, Polonnaruwa, then six days in Mirissa.",
         "also": "Also try The Long Way Round. It has a rock temple near Tangalle after Yala, and slow days for old cities."
       },
       "winter-sun": {
-        "best": "A Month in the Sun is my best fit for four easy weeks: Ayurveda days and two beach weeks.",
-        "shorter": "Less time? A Month in the Sun is 28 nights of easy days, with Ayurveda and two beach weeks.",
-        "longer": "More time? A Month in the Sun has 28 nights: a week in Tangalle, a week in Mirissa, eight days in Galle.",
+        "best": "A Month in the Sun is my best fit for four easy weeks: the hills, then three beach weeks.",
+        "shorter": "Less time? A Month in the Sun is 28 nights of easy days, with three beach weeks.",
+        "longer": "More time? A Month in the Sun has 28 nights: a week in Tangalle, a week in Mirissa, a week in Galle.",
         "also": "Also try A Month in the Sun. Slow weeks in Tangalle, Mirissa and Galle, with no rush at all."
       },
       "ayurveda-retreat": {
         "best": "Heal & Restore is my best fit for real Ayurveda: 10 treatment days, not just a spa day.",
-        "shorter": "Less time? Heal & Restore is 14 nights, with 10 Ayurveda treatment days, Galle and Mirissa.",
-        "longer": "More time? Heal & Restore has 14 nights: 10 Ayurveda treatment days, plus Galle and two days in Mirissa.",
+        "shorter": "Less time? Heal & Restore is 14 nights, with 10 Ayurveda treatment days, then Galle.",
+        "longer": "More time? Heal & Restore has 14 nights: 10 Ayurveda treatment days in Bentota, then three days in Galle.",
         "also": "Also try Heal & Restore. Ten Ayurveda treatment days. Even a leopard needs a rest like that!"
       },
       "summer-island": {
@@ -641,10 +641,10 @@
         "also": "Also try Sunrise Coast & Ancient Kings. Elephants at Minneriya, then the Ella train."
       },
       "summer-family": {
-        "best": "With kids, or want easy days? Elephants & Sandcastles is my best fit: short drives, elephants and days in Trincomalee.",
-        "shorter": "Less time? Elephants & Sandcastles is 14 nights: Minneriya, Trincomalee, Kandy, Ella, then Udawalawe.",
+        "best": "With kids, or want easy days? Elephants & Sandcastles is my best fit: elephants, the train and days in Trincomalee.",
+        "shorter": "Less time? Elephants & Sandcastles is 14 nights: Minneriya, Trincomalee, Kandy, Ella, Udawalawe, then Bentota.",
         "longer": "More time? Elephants & Sandcastles has 14 nights, with two elephant outings: Minneriya and Udawalawe.",
-        "also": "Also try Elephants & Sandcastles. Two elephant outings and short drives, for June to September."
+        "also": "Also try Elephants & Sandcastles. Two elephant outings and stops on the longer drives, for June to September."
       },
       "summer-honeymoon": {
         "best": "Honeymoon on the Sunrise Coast is my best fit for June to September: a rock, temples and a calm sea.",
@@ -1168,7 +1168,7 @@
       "night": "{n, plural, =1 {Night} other {# nights}} in <place></place>",
       "dinner": "Dinner on your own tonight",
       "breakfast": "Breakfast included",
-        "easier": "<b>Easier choice for you:</b> {alt}.",
+      "easier": "<b>Easier choice for you:</b> {alt}.",
       "easierDefault": "a gentle morning nearby, chosen with your driver-guide",
       "easy": "Easy",
       "beachLabel": "Day {range} · Beach at the end",
