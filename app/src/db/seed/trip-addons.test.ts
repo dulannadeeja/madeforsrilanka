@@ -54,8 +54,11 @@ describe("researched things as trip add-ons", () => {
     const NAMED: Record<string, string> = { "wildlife-birds main 3": "bundala", "kandy-perahera main 2": "esala-perahera", "surf-chill w 3": "weligama-surf", "grand-island main 1": "anuradhapura" };
     // Trips without Elpitiya are rebuilt whole in migration 0044 (Dulan, 2026-12-12); no-elpitiya-migration.test.ts checks them against the seed.
     const sql44 = readFileSync(new URL("../migrations/0044_no_elpitiya.sql", import.meta.url), "utf8");
+    // The wildlife trips are rebuilt whole in 0046 (Dulan, 2026-12-13); south-wildlife.test.ts checks them against the seed.
+    const sql46 = readFileSync(new URL("../migrations/0046_south_wildlife_trips.sql", import.meta.url), "utf8");
     for (const [slug, vs] of Object.entries(A)) for (const [v, ps] of Object.entries(vs)) for (const [p, ids] of Object.entries(ps))
       if (sql44.includes(`DELETE FROM "trip_days" WHERE "trip_slug" IN (`) && new RegExp(`DELETE FROM "trip_days" WHERE "trip_slug" IN \\([^)]*'${slug}'`).test(sql44)) continue;
+      else if (new RegExp(`DELETE FROM "trip_days" WHERE "trip_slug" IN \\([^)]*'${slug}'`).test(sql46)) continue;
       else if (REBUILT.includes(slug)) expect(sql32, `${slug} ${p}`).toContain(`ARRAY[${[...(daysOf(slug, v)[+p][5] as string[]), ...ids].map((i) => `'${i}'`).join(",")}]::text[])`);
       else if (NAMED[`${slug} ${v} ${p}`]) expect(sql38, `${slug} ${p}`).toContain(`"add_ons" = array_remove("add_ons", '${NAMED[`${slug} ${v} ${p}`]}') WHERE "trip_slug" = '${slug}' AND "variant" = '${v}' AND "position" = ${p};`);
       else expect(sql, `${slug} ${p}`).toContain(`unnest(ARRAY[${ids.map((i) => `'${i}'`).join(",")}]::text[]) WITH ORDINALITY u(x, n) WHERE NOT x = ANY("add_ons") ORDER BY n) WHERE "trip_slug" = '${slug}' AND "variant" = '${v}' AND "position" = ${p};`);

@@ -28,7 +28,7 @@ const SAME = 35, REBUILT_SETS = 578; // 578 since A Month in the Sun shows to al
 const NO_ELPITIYA = ["south-coast-escape", "adventure-4x4", "beach-romance", "family-island", "surf-chill", "ayurveda-beach", "grand-island", "winter-sun",
   "ayurveda-retreat", "wildlife-birds", "culture-calm",
   "full-island", "family-adventure", "slow-gentle"]; // these 3 only lost the cooking and river-tube add-ons
-const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze", "culture-temples", "little-trackers", ...NO_ELPITIYA];
+const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze", "culture-temples", "little-trackers", ...NO_ELPITIYA, "wildlife-whales"]; // wildlife-whales: south only (Dulan, 2026-12-13)
 // Groups added or removed on purpose (Dulan, 2026-12-11, who-for check, migration 0034).
 const REGROUPED: Record<string, string[]> = { "summer-family": ["couples", "slow"], "full-island": ["friends"], "ramayana-trail": ["couples", "friends", "solo", "slow"],
   "beach-romance": ["slow"], "surf-chill": ["couples"], "kandy-perahera": ["slow", "solo"], "kandy-stopover": ["slow", "friends"], christmas: ["friends"] };

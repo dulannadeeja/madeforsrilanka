@@ -13,7 +13,8 @@ const G = { ...(golden as unknown as Record<string, [number, number]>), "surf-ch
   "culture-temples": [0, 0] as [number, number], "little-trackers": [0, 1] as [number, number], // both go live (Dulan, 2026-12-12)
   // No Elpitiya (Dulan, 2026-12-12): its nights moved to a beach town (Galle, Hikkaduwa, Bentota, Tangalle), so they count as beach days now.
   ...({ "deep-dive": [3, 1], "family-island": [4, 1], "grand-island": [10, 1], "winter-sun": [22, 0], "culture-calm": [6, 0], "ayurveda-retreat": [14, 0],
-    "surf-chill": [6, 0], "beach-romance": [4, 0], "little-trackers": [2, 1] } as Record<string, [number, number]>) };
+    "surf-chill": [6, 0], "beach-romance": [4, 0], "little-trackers": [2, 1] } as Record<string, [number, number]>),
+  "wildlife-birds": [3, 0] as [number, number] }; // ends with 3 nights in Mirissa (Dulan, 2026-12-13)
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const D = data as any;
 // The main route's days, built the same way as the seed.

@@ -57,6 +57,7 @@ describe("No Elpitiya (migration 0044)", () => {
     expect(await snap()).not.toBe(before);
     for (let i = 0; i < 2; i++) await run(pg);
     await pg.exec(readFileSync("src/db/migrations/0045_month_in_sun_ayur_option.sql", "utf8")); // the later words of A Month in the Sun (Dulan, 2026-12-13)
+    for (const s of readFileSync("src/db/migrations/0046_south_wildlife_trips.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0046: the wildlife trips stay in the south (Dulan, 2026-12-13)
     expect(await snap()).toBe(before);
     // Nothing names Elpitiya any more, not even the 4 hidden things (their place is "South coast").
     // Every table, so no text is missed.

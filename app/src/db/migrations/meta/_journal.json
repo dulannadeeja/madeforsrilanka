@@ -323,6 +323,13 @@
       "when": 1797097767544,
       "tag": "0045_month_in_sun_ayur_option",
       "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1797097827544,
+      "tag": "0046_south_wildlife_trips",
+      "breakpoints": true
     }
   ]
 }

@@ -113,20 +113,9 @@
   },
   "wildlife-whales": {
    "main": {
-    "1": [
-     "pidurangala",
-     "kaudulla"
-    ],
-    "2": [
+    "3": [
      "kataragama",
      "bundala"
-    ],
-    "3": [
-     "elephant-transit-home"
-    ],
-    "4": [
-     "weligama-surf",
-     "hiriketiya"
     ]
    }
   },
@@ -561,10 +550,9 @@
      "kataragama"
     ],
     "5": [
-     "pidurangala",
-     "kaudulla",
-     "aukana",
-     "ayurveda"
+     "weligama-surf",
+     "hiriketiya",
+     "coconut-tree-hill"
     ]
    }
   },
