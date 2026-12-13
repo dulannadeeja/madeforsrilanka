@@ -22,7 +22,7 @@ export function bookedDays(t: TripDetail, plan: Plan, say: SayInTrip): TripDayLi
     const s = span(r.dayLabel);
     if (!s) continue;
     const things = [...r.included.filter((id) => !v.drop.includes(id)), ...r.addOns.filter((id) => plan.adds.includes(id))].map(exp);
-    L.push({ first: s[0], last: s[1], label: r.dayLabel, place: name(r.to), title: r.treatOff ? say("seaWeek") : r.title, effort: r.effort, things, note: r.note ?? null });
+    L.push({ first: s[0], last: s[1], label: r.dayLabel, place: name(r.to), title: r.treatOff ? say("seaWeek") : r.swapped?.includes("yala") ? say("yalaSwapTitle") : r.title, effort: r.effort, things, note: r.note ?? null });
   }
   // Extra beach nights, one line per beach (at most 6 nights in one, Dulan 2026-12-11).
   let first = v.nights - v.beach + 1;

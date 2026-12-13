@@ -53,6 +53,7 @@ describe("wildlife trips stay in the south (answer 7)", () => {
     expect(await snap()).not.toBe(want);
     const file = readFileSync("src/db/migrations/0046_south_wildlife_trips.sql", "utf8");
     for (let i = 0; i < 2; i++) for (const s of file.split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
+    for (const s of readFileSync("src/db/migrations/0051_open_answers.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0051: extras near the stop and along the way, and Dulan's other open answers (2026-12-13)
     expect(await snap()).toBe(want);
   }, 120_000);
 });

@@ -1,7 +1,7 @@
 /** A trip plan (the guest's choices) → days, stays and the price. Used by the trip page in the browser and by booking on the server. */
 import { costModelOn, withMargin, experiencePrice, ticketCost, get, hotelAdjustment, peakNights, priceTrip, rooms as roomCount, heads as headCount, type HotelLevel, type TripPlan } from "@/lib/pricing";
 import { tripCost, tripTickets } from "./cost-info";
-import { addNights, beachPlan, cutNights, dayLength, dayPlaces, isDeparture, isTreatment, maxShorter, MAX_ADDED_NIGHTS, shorten, stayNights, stopNumbers, type Day } from "@/lib/trips/days";
+import { addNights, beachPlan, cutNights, dayLength, dayPlaces, isDeparture, isTreatment, maxShorter, MAX_ADDED_NIGHTS, shorten, stayNights, stopNumbers, untreated, type Day } from "@/lib/trips/days";
 import { dayLoad, longer, type DayLoad, type LoadData } from "@/lib/trips/day-load";
 import { orderDay, type Clash, type Placed } from "@/lib/trips/day-order";
 import type { TripDetail } from "@/lib/data/trip";
@@ -63,7 +63,7 @@ export function planFromQuery(t: TripDetail, search: string): Plan {
   const inc = new Set(swapDays(t.routes.find((r) => r.variant === p.variant)?.days ?? [], p.swap).flatMap((d) => d.included)); // after the swap: Udawalawe can be removed (review 2026-12-13)
   const drop = [...new Set((q.get("drop") ?? "").split(","))].filter((id) => t.tickets?.[id] && inc.has(id)); if (drop.length) p.drop = drop;
   // Kotiya's cuts and suggestions belong to the chosen route (Dulan, 2026-12-11): a day index that sleeps, an add-on of a day at that place.
-  const rd = q.has("cut") || q.has("sug") ? (t.routes.find((r) => r.variant === p.variant)?.days ?? []) : [], P = dayPlaces(rd);
+  const rd = q.has("cut") || q.has("sug") ? treated(t, p, t.routes.find((r) => r.variant === p.variant)?.days ?? []) : [], P = dayPlaces(rd);
   for (const pair of (q.get("cut") ?? "").split(",")) {
     const [i, n] = pair.split(":"), k = Number(n), j = Number(i), day = rd[j];
     if (i !== "" && Number.isInteger(j) && day && !isDeparture(day) && !isTreatment(day) && Number.isInteger(k) && k >= 1 && k <= 13 && dayLength(day.dayLabel) - k >= 1) (p.cut ??= {})[j] = k;
@@ -75,7 +75,7 @@ export function planFromQuery(t: TripDetail, search: string): Plan {
   for (const pair of (q.get("xn") ?? "").split(",")) { const [place, n] = pair.split(":"), k = Number(n); if (place && t.places[place] && Number.isInteger(k) && k >= 1 && k <= MAX_ADDED_NIGHTS) (p.xn ??= {})[place] = k; }
   for (const pair of (q.get("hs") ?? "").split(",")) { const [place, lv] = pair.split(":"); if (place && (LEVELS as string[]).includes(lv)) p.hs[place] = lv as HotelLevel; }
   // A hand-made nd can't ask for more nights off than the route (after Kotiya's cut) allows, so the nights stepper and its hint start from the truth.
-  if (p.nd < 0) { const days = (t.routes.find((r) => r.variant === p.variant) ?? t.routes[0])?.days ?? []; p.nd = Math.max(p.nd, -maxShorter(cutNights(days, p.cut ?? {}).days)); }
+  if (p.nd < 0) { const days = treated(t, p, (t.routes.find((r) => r.variant === p.variant) ?? t.routes[0])?.days ?? []); p.nd = Math.max(p.nd, -maxShorter(cutNights(days, p.cut ?? {}).days)); }
   return p;
 }
 
@@ -131,10 +131,14 @@ export function toTripPlan(t: TripDetail, p: Plan, stay: Record<string, number>,
     ...(costModelOn(t.settings) && days ? { cost: tripCost(days, { data: t.costData, adds: p.adds, drop: p.drop, beachNights: Math.max(0, p.nd), east, stay, perStop: p.own ? {} : p.hs }) } : {}) };
 }
 
+/** The route days for this plan: an optional treatment the guest has not ticked is a beach stay like any other (Dulan, 2026-12-13); ticked, its week keeps all its nights again. */
+const treated = (t: Pick<TripDetail, "slug">, p: Pick<Plan, "ayx">, days: Day[]) => (treatmentOptional(t.slug) && !p.ayx ? untreated(days) : days);
+
 /** `arrival` ("YYYY-MM-DD", Book only): its Christmas–New Year hotel nights are priced (decisions.md 2026-12-11). */
 export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   const route0 = t.routes.find((r) => r.variant === p.variant) ?? t.routes[0] ?? { variant: "main", label: null, placeIds: [], days: [] };
-  const route = p.swap?.length ? { ...route0, days: swapDays(route0.days, p.swap) } : route0; // Udawalawe for Yala in Sep–Oct (swap.ts)
+  const route1 = p.swap?.length ? { ...route0, days: swapDays(route0.days, p.swap) } : route0; // Udawalawe for Yala in Sep–Oct (swap.ts)
+  const route = { ...route1, days: treated(t, p, route1.days) }; // an optional treatment week not ticked can be shortened (Dulan, 2026-12-13)
   // Kotiya's cut first, then the guest's own - (shorten) on what is left (Dulan, 2026-12-11).
   const ct = cutNights(route.days, p.cut ?? {}), cutDone = ct.done, maxShort = maxShorter(ct.days);
   const sh = p.nd < 0 ? shorten(ct.days, -p.nd, { keepBeach: p.kb }) : { days: ct.days, changes: [], done: 0 };
@@ -151,8 +155,7 @@ export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   const inc = new Set(days.flatMap((d) => d.included));
   if (p.drop.some((id) => !inc.has(id))) p = { ...p, drop: p.drop.filter((id) => inc.has(id)) };
   const P = dayPlaces(days), N = stopNumbers(route.placeIds, days);
-  const rows: Row[] = (dep ? days.slice(0, -1) : days).map((d, i) => ({ ...d, from: P[i][0], to: P[i][1], stop: N[i], i,
-    ...(treatmentOptional(t.slug) && !p.ayx && isTreatment(d) ? { treatOff: true } : {}) }));
+  const rows: Row[] = (dep ? days.slice(0, -1) : days).map((d, i) => ({ ...d, from: P[i][0], to: P[i][1], stop: N[i], i, }));
   const east = t.seasonType === "S" || p.variant === "s";
   const beach = Math.max(0, p.nd);
   const stay = stayNights(days, { beachNights: beach, east, flyOn: p.fly });

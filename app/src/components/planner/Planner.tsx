@@ -139,7 +139,7 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
   // "Ask us on WhatsApp" and "Message us" open the "Talk to us" sheet (Dulan, 2026-12-10).
   const talkLink = (x: React.ReactNode) => <button type="button" onClick={() => setTalk(true)} className="inline-flex min-h-[44px] items-center text-ink underline underline-offset-2">{x}</button>;
   const reset = () => { moved.current = true; save({}); clear(); setEditing(null); setUndo(null); };
-  const t = chooseTrip(a, data.trips, data.match, data.things), also = alsoTrips(a, data.trips, data.match, data.things), T = tripsFor(data.trips, a.mon)[t.slug], nd = nightsDelta(a, t), split = kotiyaNights(a, t, data.things), n0 = nights(a);
+  const t = chooseTrip(a, data.trips, data.match, data.things), also = alsoTrips(a, data.trips, data.match, data.things), T = tripsFor(data.trips, a.mon, wantsAyur(a))[t.slug], nd = nightsDelta(a, t), split = kotiyaNights(a, t, data.things), n0 = nights(a);
   /** Up to 3 place names, then "and N more" (Dulan, 2026-12-11). */
   const placeList = (ids: string[]) => ids.slice(0, 3).map((p) => data.stayPlaces[p] ?? p).join(", ") + (ids.length > 3 ? " " + tp("andMore", { n: ids.length - 3 }) : "");
   /** Where the extra nights go (Dulan, 2026-12-11): at the stops the guest likes (named), by the sea, or both. */

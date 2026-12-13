@@ -1145,6 +1145,7 @@
     },
     "Days": {
       "seaWeek": "A slow week by the sea",
+      "yalaSwapTitle": "Elephants at Udawalawe",
       "yalaSwap": "Yala closes for about 6 weeks each year; your guide checks the date. In September and October, this day's safari is at Udawalawe instead.",
       "explore": "Explore {place}",
       "freeTime": "Free time in {place}",
@@ -2381,7 +2382,8 @@
     "flyOn": "Short drive to the airport for your onward flight",
     "flyHome": "Drive to the airport for your flight",
     "activity": "An activity",
-    "seaWeek": "A slow week by the sea"
+    "seaWeek": "A slow week by the sea",
+    "yalaSwapTitle": "Elephants at Udawalawe"
   },
   "Mail": {
     "foot": "MadeForSriLanka · private Sri Lanka trips with your own driver-guide",

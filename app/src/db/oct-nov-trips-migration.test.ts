@@ -49,6 +49,7 @@ describe("Oct–Nov trips go live (migrations 0042 and 0043)", () => {
       UPDATE trip_groups SET trip_slugs = array_remove(trip_slugs, 'little-trackers');`);
     expect(await snap()).not.toBe(before);
     for (let i = 0; i < 2; i++) for (const f of ["0042_culture_temples", "0043_little_trackers", "0044_no_elpitiya"]) await run(pg, f); // 0044: Little Trackers ends in Galle (no Elpitiya)
+    for (const s of readFileSync("src/db/migrations/0051_open_answers.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0051: extras near the stop and along the way, and Dulan's other open answers (2026-12-13)
     expect(await snap()).toBe(before);
   }, 60_000);
 });

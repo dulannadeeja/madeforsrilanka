@@ -12,7 +12,7 @@ import { writeFileSync } from "node:fs";
 import { getPlannerData } from "@/lib/data/planner";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
 import { canHold, chooseTrip, fitsFor, kotiyaNights, nightsNote, NEEDS, PACES, planPrice, planQuery, SPECIALS, thingsFor, tripsFor,
-  type Answers, type Feel, type Pace, type PlannerTrip, type Who } from "@/lib/planner";
+  wantsAyur, type Answers, type Feel, type Pace, type PlannerTrip, type Who } from "@/lib/planner";
 import { tripAllowed } from "@/lib/match";
 import { BEACH, MAX_ADDED_NIGHTS, MAX_BEACH_STAY } from "@/lib/trips/days";
 import { oneNightNewBeach, type Stay } from "@/lib/trips/liking";
@@ -61,7 +61,7 @@ it("every answer keeps the rules", async () => {
     const note = nightsNote(nn, len, k.keep, t.slug);
     notes[note] = (notes[note] ?? 0) + 1;
     if (nn !== len) nightsOff[`${t.slug} ${note}`] = (nightsOff[`${t.slug} ${note}`] ?? 0) + 1;
-    const trips = tripsFor(D.trips, a.mon), fits = fitsFor(a, trips, D.match).some((r) => r.slug === t.slug);
+    const trips = tripsFor(D.trips, a.mon, wantsAyur(a)), fits = fitsFor(a, trips, D.match).some((r) => r.slug === t.slug);
     if (fits && nn !== len && !k.keep) bad("3. a fitting trip misses the asked nights", a, `${t.slug} ${nn}n`);
     if (fits && !canHold(a, trips[t.slug], len)) bad("3. a trip offered at nights it cannot hold", a, t.slug);
     // 4. A new beach never gets just 1 night, unless no stop has room left (Dulan, 2026-12-12)

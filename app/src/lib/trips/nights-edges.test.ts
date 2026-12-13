@@ -4,7 +4,8 @@ import { getPlannerData, type PlannerData } from "@/lib/data/planner";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
 import { canCut, canHold, chooseTrip, fitsFor, kotiyaAsk, kotiyaNights, nightsDelta, nightsNote, people, planPrice, planQuery, type Answers, type Feel, type PlannerTrip } from "@/lib/planner";
 import { experiencePrice, priceTrip } from "@/lib/pricing";
-import { BEACH, MAX_ADDED_NIGHTS, MAX_BEACH_STAY, addNights, cutNights, dayPlaces, isDeparture, maxShorter, stayNights } from "./days";
+import { BEACH, MAX_ADDED_NIGHTS, MAX_BEACH_STAY, addNights, cutNights, dayPlaces, isDeparture, maxShorter, stayNights, untreated } from "./days";
+import { treatmentOptional } from "./treatment";
 import { beachTailLike, buildStays, byLiking, fitsWith, hasSeaNight, oneNightNewBeach, planHeld, planLonger, seaFirst, planShorter, stayLiking, thingValue, type LikeAsk, type Stay, type StayThing } from "./liking";
 import { derive, planFromQuery, planToQuery, toTripPlan } from "./plan";
 import { plannerCost } from "./cost-info";
@@ -188,7 +189,7 @@ describe("8. junk in the plan link", () => {
   /** More nights off than the trip can lose (the guest's own nd, after Kotiya's cut): the BUG cases below. */
   const DEEP = (td: TripDetail) => { const i = td.routes[0].days.findIndex((d) => /–/.test(d.dayLabel) && !isDeparture(d) && !/treatment|Ayurveda/i.test(d.title)), m = maxShorter(td.routes[0].days);
     return ["nd=-14", `nd=-${m + 1}`, ...(i >= 0 ? [`cut=${i}:1&nd=-${m}`, `cut=${i}:1&nd=-14&xn=ella:3`] : [])]; };
-  const floor = (td: TripDetail) => td.nights - maxShorter(td.routes[0].days);
+  const floor = (td: TripDetail) => td.nights - maxShorter(treatmentOptional(td.slug) ? untreated(td.routes[0].days) : td.routes[0].days); // A Month in the Sun without Ayurveda: its week can be cut too (Dulan, 2026-12-13)
   it("never throws, and every value read is in range", () => {
     for (const td of Object.values(TD)) for (const j of [...JUNK, ...DEEP(td)]) {
       const p = planFromQuery(td, "adults=2&" + j), rd = td.routes.find((r) => r.variant === p.variant)!.days;
@@ -216,7 +217,7 @@ describe("8. junk in the plan link", () => {
   });
   it("the price stays sane: never below the shortest allowed plan, never more nights than the trip can lose", () => {
     for (const td of Object.values(TD)) {
-      const low = derive(td, planFromQuery(td, `adults=2&nd=-${maxShorter(td.routes[0].days)}`));
+      const low = derive(td, planFromQuery(td, "adults=2&nd=-14")); // the shortest plan the trip allows (nd is clamped to what it can lose; A Month in the Sun's week can be cut without Ayurveda, Dulan 2026-12-13)
       for (const j of JUNK) {
         const d = derive(td, planFromQuery(td, "adults=2&" + j));
         expect(Number.isFinite(d.price.total), `${td.slug} ${j}`).toBe(true);
@@ -588,7 +589,7 @@ describe("15. Beaches first: at least 1 extra night by the sea (Dulan, 2026-12-1
 
 // Every stop full (3 added each, beaches at 6) and 1 night left for a new beach: Kotiya stops 1 night short and the planner does not offer
 // the trip at that length (Dulan, 2026-12-12). Was NO_ROOM 20 (1 night at the beach); e.g. kandy-stopover, Tea + History, +4: Kandy +3.
-const HELD = 42; // 42 since the slow trips have no 1-night stops (answer 8, Dulan 2026-12-13): Heal & Restore has only Galle after its treatment stay (+4 would be 1 night at a new beach, 16 sets) and A Month in the Sun's beaches are full (+7, 3 sets); // 25 since Wings & Wild stays in the south (Dulan, 2026-12-13): wild and wild+beach at +13 cannot be held; // 20 until Culture & Temples went live (2026-12-12): its 2 stops hold +6, so +7 would be 1 night at a new beach (3 sets)
+const HELD = 44; // 44 since extras are placed near the stop and along the way (Dulan, 2026-12-13): the new extras move liked nights, and 2 more sets stop 1 short (never with room left, checked above); // 42 42 since the slow trips have no 1-night stops (answer 8, Dulan 2026-12-13): Heal & Restore has only Galle after its treatment stay (+4 would be 1 night at a new beach, 16 sets) and A Month in the Sun's beaches are full (+7, 3 sets); // 25 since Wings & Wild stays in the south (Dulan, 2026-12-13): wild and wild+beach at +13 cannot be held; // 20 until Culture & Temples went live (2026-12-12): its 2 stops hold +6, so +7 would be 1 night at a new beach (3 sets)
 describe("16. a new beach never gets just 1 night (Dulan, 2026-12-12)", () => {
   // The tile sets of the sweeps above: section 15 (Beaches first, with Surf), 11 and 12 (SETS), plus no tiles.
   const SWEEP: [Feel[], Partial<Answers>][] = [[[], {}], [["beach"], {}], ...(["wild", "hist", "tea", "adv", "loc", "ayur"] as Feel[]).map((f): [Feel[], Partial<Answers>] => [["beach", f], {}]),
@@ -672,7 +673,7 @@ describe("16. a new beach never gets just 1 night (Dulan, 2026-12-12)", () => {
   }, 600_000);
   it("a tick never stops Kotiya short (builder's call, 2026-12-12): the three review cases reach the nights", () => {
     for (const [slug, who, feel, x, tick] of [["tea-hills-trains", "couple", ["beach", "tea"], 7, "peradeniya-gardens"], ["slow-gentle", "couple", ["hist", "loc", "adv"], 13, "whales"], // was ella-rock; with the new route (answer 8, Dulan 2026-12-13) that tick no longer fills the stops
-      ["green-season-east", "couple", ["hist"], 10, "trinco-whales"]] as [string, Answers["who"], Feel[], number, string][]) {
+      ["culture-temples", "couple", ["tea"], 7, "mihintale"]] as [string, Answers["who"], Feel[], number, string][]) { // was green-season-east hist +10 trinco-whales; with the extras of 2026-12-13 that tick no longer fills the stops
       const t = D.trips[slug], a = ask(t, t.nights + x, feel, { who, do: [tick] }), at = `${slug} ${feel} +${x} ${tick}`;
       expect(t.adds, at).toContain(tick);
       // With the tick placing the nights, the stops fill and 1 night is left: that plan stops 1 short.

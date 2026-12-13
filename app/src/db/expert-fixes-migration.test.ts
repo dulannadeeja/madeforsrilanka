@@ -23,7 +23,7 @@ describe("the experts' small fixes (Dulan, 2026-12-13)", () => {
     for (const id of ["adams", "trinco-whales", "lahugala-elephants", "jaffna-food", "mannar-baobab-adams-bridge"]) expect((await row(id)).effort, id).toBe("Easy");
     expect((await row("ravana-falls")).name).toBe("See Ravana Falls and the cave");
     expect((await row("pidurangala")).name).toBe("Sunrise on Pidurangala Rock");
-    expect((await pg.query<{ add_ons: string[] }>(`SELECT add_ons FROM trip_days WHERE trip_slug = 'full-island' AND variant = 'main' AND position = 2`)).rows[0].add_ons).toEqual(["hurulu", "wasgamuwa"]);
+    expect((await pg.query<{ add_ons: string[] }>(`SELECT add_ons FROM trip_days WHERE trip_slug = 'full-island' AND variant = 'main' AND position = 2`)).rows[0].add_ons.slice(0, 2)).toEqual(["hurulu", "wasgamuwa"]); // then the extras placed on 2026-12-13
     expect((await pg.query<{ price_for_2_usd: number }>(`SELECT price_for_2_usd FROM experience_options WHERE experience_id = 'hurulu' AND on_trip`)).rows.map((r) => r.price_for_2_usd)).toEqual([55]); // the day-trip operator price (rule 2026-12-05)
   }, 120_000);
 
@@ -51,6 +51,7 @@ describe("the experts' small fixes (Dulan, 2026-12-13)", () => {
     expect(await snap()).not.toBe(want);
     const file = readFileSync("src/db/migrations/0049_expert_small_fixes.sql", "utf8");
     for (let i = 0; i < 2; i++) for (const s of file.split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
+    for (const s of readFileSync("src/db/migrations/0051_open_answers.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0051: extras near the stop and along the way, and Dulan's other open answers (2026-12-13)
     expect(await snap()).toBe(want);
   }, 120_000);
 });

@@ -189,7 +189,7 @@
    ],
    "mayLose": [],
    "keep": [],
-   "why": "The trip ends inland-south at Elpitiya with no beach hotel; the extra nights go to Mirissa. The Sigiriya and Kandy areas are not beach places."
+   "why": "The trip ends at Galle; the extra nights go to the beach. The Sigiriya and Kandy areas are not beach places. (Rewritten 2026-12-13: Galle replaced Elpitiya.)"
   },
   {
    "id": "deepdive-tea-plus1",
@@ -220,14 +220,14 @@
    "get": [],
    "never": [],
    "mayLose": [
-    "elpitiya",
+    "galle",
     "ella"
    ],
    "keep": [
     "sigiriya",
     "kandy"
    ],
-   "why": "Elpitiya has three nights of river rest and falls, nothing historic; Ella can drop to one. Sigiriya and Kandy are the heart of kings and temples."
+   "why": "Galle has three beach nights and Ella can drop to one; nothing historic there. Sigiriya and Kandy are the heart of kings and temples. (Rewritten 2026-12-13: Galle replaced Elpitiya.)"
   },
   {
    "id": "fullisland-adv-plus2",
@@ -770,12 +770,10 @@
    "get": [
     "mirissa"
    ],
-   "never": [
-    "elpitiya"
-   ],
+   "never": [],
    "mayLose": [],
    "keep": [],
-   "why": "Mirissa has two nights; surf, snorkel and the cove need more. Elpitiya is a rainforest side trip."
+   "why": "Mirissa has two nights; surf, snorkel and the cove need more. (Rewritten 2026-12-13: Elpitiya is no longer on this trip.)"
   },
   {
    "id": "beachromance-beach-plus6",
@@ -789,9 +787,7 @@
     "mirissa",
     "galle"
    ],
-   "never": [
-    "elpitiya"
-   ],
+   "never": [],
    "mayLose": [],
    "keep": [],
    "why": "Max 3 extra per stop; Mirissa takes three more and Galle (Unawatuna) the rest."
@@ -807,7 +803,6 @@
    ],
    "change": 1,
    "get": [
-    "elpitiya",
     "mirissa"
    ],
    "never": [
@@ -815,7 +810,7 @@
    ],
    "mayLose": [],
    "keep": [],
-   "why": "Sinharaja rainforest is an early start; Mirissa whales go at dawn. Galle is a fort walk."
+   "why": "Mirissa whales go at dawn. Galle is a fort walk. (Rewritten 2026-12-13: Elpitiya is no longer on this trip.)"
   },
   {
    "id": "beachromance-beach-minus1-keep",
@@ -1258,9 +1253,9 @@
     "mirissa"
    ],
    "keep": [
-    "elpitiya"
+    "bentota"
    ],
-   "why": "Treatment days never lose nights; check with a guide for the programme length."
+   "why": "Treatment days never lose nights; check with a guide for the programme length. (Rewritten 2026-12-13: the treatments are in Bentota, which replaced Elpitiya.)"
   },
   {
    "id": "summerisland-beach-plus2",
@@ -1533,10 +1528,9 @@
     "sigiriya"
    ],
    "keep": [
-    "elpitiya",
     "yala"
    ],
-   "why": "Sinharaja birds need early starts; Yala and Bundala fill days. Sigiriya is the least wild."
+   "why": "Yala and Bundala fill days. (Rewritten 2026-12-13: Elpitiya is no longer on this trip; Sinharaja, the rainforest stop now, has 3 nights, so it may give one up and keeps 2 for the early bird walks.)"
   },
   {
    "id": "birds-hist-minus3-keep-sigiriya",
@@ -1555,7 +1549,7 @@
    "never": [],
    "mayLose": [
     "yala",
-    "elpitiya"
+    "sinharaja"
    ],
    "keep": [
     "sigiriya"
@@ -1619,12 +1613,12 @@
    "never": [],
    "mayLose": [
     "mirissa",
-    "elpitiya"
+    "tangalle"
    ],
    "keep": [
     "sigiriya"
    ],
-   "why": "Sigiriya and Pidurangala (6 h) plus Dambulla fill the two nights; Elpitiya and Mirissa can drop."
+   "why": "Sigiriya and Pidurangala (6 h) plus Dambulla fill the two nights; Tangalle and Mirissa can drop. (Rewritten 2026-12-13: Elpitiya is no longer on this trip.)"
   }
  ]
 }

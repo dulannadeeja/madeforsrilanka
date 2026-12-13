@@ -7,7 +7,7 @@ export { paceOf, tooFast };
 import { priceTrip, type HotelLevel, type PriceSettings, type ExperiencePrice, type TicketPrice, type VehicleCost } from "@/lib/pricing";
 import { cutBlocker, planHeld, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
 import { beachKm, type PlannerCost } from "@/lib/trips/cost-info";
-import { ayxAllowed, treatmentFor } from "@/lib/trips/treatment";
+import { ayxAllowed, treatmentFor, treatmentOptional } from "@/lib/trips/treatment";
 
 /** "honeymoon": Honeymooners, a group of its own (Dulan, 2026-12-10; replaces the couple's honeymoon question). */
 export type Who = "friends" | "couple" | "honeymoon" | "family" | "slow" | "solo";
@@ -240,7 +240,7 @@ const ranked = (a: Answers, m: MatchData, n: number, trips: Record<string, Plann
   rankTrips({ feel: a.feel ?? [], who: a.who ? MATCH_WHO[a.who] : null, when: typeof a.mon === "number" ? [a.mon] : null,
     calm: { fewer: fewerMoves(a), noClimb: noClimb(a), nights: n, ask: likeAsk(a, false), stays: (slug) => trips[slug]?.stays } }, m.trips, m.things);
 export function fitsFor(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData) {
-  trips = tripsFor(trips, a.mon); // the route of the guest's month (Dulan, 2026-12-12)
+  trips = tripsFor(trips, a.mon, wantsAyur(a)); // the route of the guest's month (Dulan, 2026-12-12)
   const n = nights(a), been = !!a.sp?.includes("been");
   if (!n) return [];
   return ranked(a, m, n, trips)
@@ -285,7 +285,7 @@ export const chipAdds = (a: Answers, t: PlannerTrip, things: Record<string, Plan
   [...new Set(specials(a).filter((c) => !spIn(t, c)).map((c) => spAdd(a, t, c, things)).filter((id): id is string => !!id))];
 
 export function chooseTrip(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData, things: Record<string, PlannerThing> = {}): PlannerTrip {
-  trips = tripsFor(trips, a.mon); // the route of the guest's month (Dulan, 2026-12-12)
+  trips = tripsFor(trips, a.mon, wantsAyur(a)); // the route of the guest's month (Dulan, 2026-12-12)
   const n = nights(a), by = (s: string) => trips[s];
   if (!n) return by("the-classic");
   const L = fitsFor(a, trips, m);
@@ -307,7 +307,7 @@ export function chooseTrip(a: Answers, trips: Record<string, PlannerTrip>, m: Ma
 
 /** "Also good for you" (Dulan, 2026-12-06): the next 2 trips of the same list, each at least half as good a fit as the best. */
 export function alsoTrips(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData, things: Record<string, PlannerThing> = {}): PlannerTrip[] {
-  trips = tripsFor(trips, a.mon); // the route of the guest's month (Dulan, 2026-12-12)
+  trips = tripsFor(trips, a.mon, wantsAyur(a)); // the route of the guest's month (Dulan, 2026-12-12)
   const t = chooseTrip(a, trips, m, things), L = fitsFor(a, trips, m), b = L[0];
   if (!b) return [];
   return L.filter((r) => r.slug !== t.slug && (!(a.feel ?? []).length || r.fit >= b.fit / 2)).slice(0, 2).map((r) => trips[r.slug]);
@@ -362,7 +362,13 @@ export function nightsDelta(a: Answers, t: PlannerTrip) {
  * The trips as they run in the guest's month (Dulan, 2026-12-12): a trip with a route per season becomes the route of that month
  * (its days, stays, tickets and extras; the link gets `route=`). No month, or no route runs then: the first route, as before.
  */
-export function tripsFor<T extends PlannerTrip>(trips: Record<string, T>, mon: Answers["mon"]): Record<string, T> {
+export function tripsFor<T extends PlannerTrip>(trips: Record<string, T>, mon: Answers["mon"], ayur = false): Record<string, T> {
+  const m = tripsForMonth(trips, mon);
+  if (ayur) return m;
+  // A Month in the Sun without Ayurveda (Dulan, 2026-12-13): its treatment week is a beach stay like any other, so Kotiya may shorten it.
+  return Object.fromEntries(Object.entries(m).map(([k, t]) => [k, treatmentOptional(t.slug) && t.stays ? { ...t, stays: t.stays.map((s) => ({ ...s, treatment: false })) } : t]));
+}
+function tripsForMonth<T extends PlannerTrip>(trips: Record<string, T>, mon: Answers["mon"]): Record<string, T> {
   if (typeof mon !== "number" || !Object.values(trips).some((t) => t.routes?.length || t.swapped || t.routes?.some((r) => r.trip.swapped))) return trips;
   // Yala in Sep–Oct (Dulan, 2026-12-13): the route's swapped days in those months (swap.ts).
   const sw = <X extends PlannerTrip>(t: X): X => (t.swapped?.months.includes(mon) ? { ...t, ...t.swapped.trip, route: t.route, routes: t.routes, months: t.months, swapped: undefined, swap: t.swapped.ids } : t);
@@ -453,7 +459,7 @@ export const undoAfter = (editing: boolean, undo: Answers | null, before: Answer
 
 /** A tapped "Also good" trip keeps the extras it also offers, plus its "Anything special?" ones (Dulan, 2026-12-10). */
 export function pickTripAnswers(a: Answers, slug: string, trips: Record<string, PlannerTrip>, things: Record<string, PlannerThing>): Answers {
-  trips = tripsFor(trips, a.mon); // the route of the guest's month (Dulan, 2026-12-12)
+  trips = tripsFor(trips, a.mon, wantsAyur(a)); // the route of the guest's month (Dulan, 2026-12-12)
   const n = { ...a, tpick: slug }, t = trips[slug], ids = new Set(thingsFor(n, t, things).list.map((x) => x.id));
   const r: Answers = { ...n, do: [...new Set([...(a.do ?? []).filter((id) => ids.has(id)), ...chipAdds(n, t, things)])] };
   delete r.took; // a new trip: a taken suggestion becomes a normal tick (Dulan, 2026-12-11)

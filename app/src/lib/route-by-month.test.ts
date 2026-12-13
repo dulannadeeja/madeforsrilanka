@@ -48,8 +48,8 @@ describe("route by the guest's month", () => {
       expect(page.price.total, String(mon)).toBe(planPrice(a, t, D.settings, D.prices, D.vehicles).total);
       expect((await quote(`trip=surf-chill&${q}`))!.total, String(mon)).toBe(page.price.total);
     }
-    expect(tripsFor(D.trips, undefined)).toBe(D.trips);
-    expect(tripsFor(D.trips, 0)["surf-chill"]).toBe(D.trips["surf-chill"]);
+    expect(tripsFor(D.trips, undefined, true)).toBe(D.trips); // with Ayurveda nothing changes (without it, A Month in the Sun's treatment week can be cut, Dulan 2026-12-13)
+    expect(tripsFor(D.trips, 0, true)["surf-chill"]).toBe(D.trips["surf-chill"]);
   }, 120_000);
 });
 

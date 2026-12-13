@@ -5,7 +5,9 @@
 import type { SayDrive } from "@/i18n/say";
 export type Day = { dayLabel: string; placeText: string; title: string; effort: "Easy" | "Moderate" | "Hard"; included: string[]; addOns: string[]; note?: string | null;
   /** Things swapped out of this day for the guest's month (Yala in Sep–Oct, swap.ts; Dulan 2026-12-13). */
-  swapped?: string[] };
+  swapped?: string[];
+  /** An optional treatment day the guest has not ticked (A Month in the Sun): a beach stay like any other, so it can be shortened (Dulan, 2026-12-13). */
+  treatOff?: boolean };
 export type Leg = { km: number; minutes: number; passBy?: string | null };
 export type LatLng = [number, number];
 
@@ -94,8 +96,10 @@ export function stayNights(days: Day[], o: { beachNights?: number; east?: boolea
   return m;
 }
 
-/** An Ayurveda treatment day (its title says so). */
-export const isTreatment = (d: Pick<Day, "title">) => /treatment|Ayurveda/i.test(d.title);
+/** An Ayurveda treatment day (its title says so), unless it is an optional one the guest has not ticked (`treatOff`). */
+export const isTreatment = (d: Pick<Day, "title"> & { treatOff?: boolean }) => !d.treatOff && /treatment|Ayurveda/i.test(d.title);
+/** Treatment days marked as not ticked (`treatOff`): for an optional treatment the guest has not ticked (Dulan, 2026-12-13). */
+export const untreated = <D extends Day>(days: D[]): D[] => days.map((d) => (isTreatment(d) ? { ...d, treatOff: true } : d));
 /** How many nights a trip can lose: one from each stop with 2+ nights (not treatment days). */
 export function maxShorter(days: Day[]) {
   const st = days.length && isDeparture(days[days.length - 1]) ? days.slice(0, -1) : days;

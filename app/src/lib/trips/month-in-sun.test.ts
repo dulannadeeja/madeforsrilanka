@@ -10,11 +10,12 @@ import { getCatalog } from "@/lib/data/catalog";
 import { getMatchData } from "@/lib/data/match";
 import { getPlannerData } from "@/lib/data/planner";
 import { tripAllowed } from "@/lib/match";
-import { planPrice, planQuery, type Answers } from "@/lib/planner";
+import { planPrice, planQuery, tripsFor, type Answers } from "@/lib/planner";
 import { sayEn } from "@/i18n/say";
 import { derive, planFromQuery, planToQuery } from "./plan";
 import { bookedDays } from "./in-trip";
 import { OPTIONAL_TREATMENT } from "./treatment";
+import { dayLength } from "./days";
 
 // A Month in the Sun shows to every guest; its Ayurveda treatments are an option (Dulan, 2026-12-11 and 2026-12-13):
 // not ticked unless the guest picks Ayurveda (home tile, Kotiya) or ticks it on the trip page (ayx=1); the price follows.
@@ -32,6 +33,22 @@ describe("A Month in the Sun: Ayurveda is an option", () => {
     expect(tripAllowed(t(SLUG), { feel: ["beach"] })).toBe(true);
     expect(tripAllowed(t(SLUG), { feel: ["ayur"] })).toBe(true);
     for (const s of ["ayurveda-retreat", "culture-calm"]) expect(tripAllowed(t(s), { feel: ["beach"] }), s).toBe(false);
+  }, 60_000);
+
+  it("without Ayurveda the treatment week can be shortened; ticking Ayurveda gives it back all 7 nights (Dulan, 2026-12-13)", async () => {
+    const t = await trip(), i = t.routes[0].days.findIndex((d) => /Ayurveda|treatment/i.test(d.title)), n = 7;
+    // Kotiya's cut on the treatment week is read without Ayurveda, and ignored with it.
+    expect(planFromQuery(t, `adults=2&cut=${i}:2`).cut).toEqual({ [i]: 2 });
+    expect(planFromQuery(t, `adults=2&ayx=1&cut=${i}:2`).cut).toBeUndefined();
+    const off = derive(t, planFromQuery(t, `adults=2&cut=${i}:2`)), on = derive(t, planFromQuery(t, `adults=2&ayx=1&cut=${i}:2`));
+    expect(off.nights).toBe(t.nights - 2);
+    expect(on.nights).toBe(t.nights); // the week keeps its 7 nights again: the trip is longer
+    expect(dayLength(on.rows.find((r) => r.i === i)!.dayLabel)).toBe(n);
+    expect(dayLength(off.rows.find((r) => r.i === i)!.dayLabel)).toBe(n - 2);
+    // Kotiya: without the Ayurveda tile the week counts as a normal stay.
+    const P = await getPlannerData();
+    expect(tripsFor(P.trips, 0)[SLUG].stays!.some((x) => x.treatment)).toBe(false);
+    expect(tripsFor(P.trips, 0, true)[SLUG].stays!.some((x) => x.treatment)).toBe(true);
   }, 60_000);
 
   it("trip page: not ticked by default, the tick adds the treatment price per adult, and the link keeps it", async () => {
@@ -97,7 +114,7 @@ describe("A Month in the Sun: Ayurveda is an option", () => {
     expect(await row()).toBe(want);
   }, 120_000);
 
-  it("migration 0045 ticks the treatments on plans saved before (they always had them), exactly where the site puts ayx", async () => {
+  it("migration 0045 leaves plans and bookings saved before as they were: not marked with Ayurveda (Dulan, 2026-12-13: no guest uses the system yet)", async () => {
     const pg = new PGlite(), db = drizzle(pg, { schema });
     await migrate(db, { migrationsFolder: "src/db/migrations" });
     await seed(db);
@@ -114,9 +131,9 @@ describe("A Month in the Sun: Ayurveda is an option", () => {
     await pg.query(`INSERT INTO quotes (code, source, kind, trip_slug, query, lines, total_usd, due_now_usd, expires_at) VALUES ('QX', 'plan_email', 'trip', 'ayurveda-retreat', $1, '[]', 1, 1, now())`, [other]);
     const file = readFileSync("src/db/migrations/0045_month_in_sun_ayur_option.sql", "utf8");
     for (let i = 0; i < 2; i++) for (const s of file.split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
-    for (const [i, [, want]] of cases.entries()) {
-      expect((await pg.query<{ query: string }>(`SELECT query FROM quotes WHERE code = $1`, [`Q${i}`])).rows[0].query).toBe(want);
-      expect((await pg.query<{ q: string }>(`SELECT plan->>'query' AS q FROM bookings WHERE ref = $1`, [`B${i}`])).rows[0].q).toBe(want);
+    for (const [i, [old]] of cases.entries()) {
+      expect((await pg.query<{ query: string }>(`SELECT query FROM quotes WHERE code = $1`, [`Q${i}`])).rows[0].query).toBe(old);
+      expect((await pg.query<{ q: string }>(`SELECT plan->>'query' AS q FROM bookings WHERE ref = $1`, [`B${i}`])).rows[0].q).toBe(old);
     }
     expect((await pg.query<{ query: string }>(`SELECT query FROM quotes WHERE code = 'QX'`)).rows[0].query).toBe(other); // other trips untouched
   }, 120_000);
