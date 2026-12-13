@@ -217,7 +217,10 @@ describe("8. junk in the plan link", () => {
   });
   it("the price stays sane: never below the shortest allowed plan, never more nights than the trip can lose", () => {
     for (const td of Object.values(TD)) {
-      const low = derive(td, planFromQuery(td, "adults=2&nd=-14")); // the shortest plan the trip allows (nd is clamped to what it can lose; A Month in the Sun's week can be cut without Ayurveda, Dulan 2026-12-13)
+      const most = Math.min(14, td.nights - floor(td)); // nd reads −14…14; the trip can lose up to nights − floor (A Month in the Sun's week can be cut without Ayurveda, Dulan 2026-12-13)
+      const low = derive(td, planFromQuery(td, `adults=2&nd=-${most}`)); // the shortest plan nd alone gives, asked for exactly
+      expect(low.nights, `${td.slug}: shortest plan`).toBe(td.nights - most);
+      expect(derive(td, planFromQuery(td, "adults=2&nd=-14")).nights, `${td.slug}: nd is clamped to what the trip can lose`).toBe(td.nights - most);
       for (const j of JUNK) {
         const d = derive(td, planFromQuery(td, "adults=2&" + j));
         expect(Number.isFinite(d.price.total), `${td.slug} ${j}`).toBe(true);
