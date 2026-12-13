@@ -251,13 +251,13 @@
           "title": "Lunch and stories with a local family",
           "text": "Rice and curry on banana leaves, tea after, and maybe a street cricket game with the neighbours."
         },
-        "falls": {
-          "title": "A waterfall most tourists never find",
-          "text": "The coach drives past. We take the track, walk ten minutes, and jump in."
+        "stilt": {
+          "title": "Stilt fishermen at sea",
+          "text": "Early, before the buses. Men fishing from poles in the surf, the old way, and time to watch."
         },
-        "river": {
-          "title": "Floating down a quiet river on a tube",
-          "text": "Warm water, jungle on both banks, life jacket on, and nothing to do but drift."
+        "boat": {
+          "title": "A slow boat through the mangroves",
+          "text": "The Madu River: mangrove tunnels, small islands and birds on the banks, in a quiet boat."
         }
       },
       "placeholder": "Placeholder photo",
@@ -464,7 +464,7 @@
       "hist": "Climb the palace on a rock",
       "tea": "Walk by a lake in the tea hills",
       "adv": "Fly over the hills on a zipline",
-      "loc": "Cook rice and curry with a family",
+      "loc": "Lunch and stories with a local family",
       "ayur": "Unwind with daily Ayurveda treatments"
     },
     "when": {
@@ -495,7 +495,7 @@
         "beach": "Whales and warm sea! I'll bring my sunglasses.",
         "hist": "A palace on a rock! The climb is fun.",
         "tea": "Cool tea hills, high above the clouds. Lovely.",
-        "adv": "Hidden waterfalls! Hold on, the road is bumpy.",
+        "adv": "Waterfalls and back roads! Hold on, the road is bumpy.",
         "loc": "Rice and curry with a family. My favourite kind of day.",
         "ayur": "Ayurveda days? Warm oils and long naps. I'm in."
       },
@@ -505,7 +505,7 @@
         "hist": "old kings",
         "tea": "tea hills",
         "adv": "waterfalls",
-        "loc": "village food",
+        "loc": "local food",
         "ayur": "Ayurveda"
       },
       "pair0": "{A} and {b}? Great mix. I know trips for both.",
@@ -533,10 +533,10 @@
         "also": "Also try First Love. Climb the palace on a rock at Sigiriya, then ride the Ella train through tea hills."
       },
       "deep-dive": {
-        "best": "Heart of the Island is my best fit: big sights at a slower pace, with old cities and hidden falls.",
-        "shorter": "Less time? Heart of the Island is 11 nights of big sights, from Polonnaruwa ruins to hidden falls.",
-        "longer": "More time? Heart of the Island has 11 nights, so Polonnaruwa by bike and hidden falls by 4×4 fit in.",
-        "also": "Also look at Heart of the Island. Cycle through old city ruins, then find hidden waterfalls by 4×4."
+        "best": "Heart of the Island is my best fit: big sights at a slower pace, with old cities and Galle Fort.",
+        "shorter": "Less time? Heart of the Island is 11 nights of big sights, from Polonnaruwa ruins to Galle Fort.",
+        "longer": "More time? Heart of the Island has 11 nights, so Polonnaruwa by bike and slow days in Galle fit in.",
+        "also": "Also look at Heart of the Island. Cycle through old city ruins, then end slowly in Galle."
       },
       "full-island": {
         "best": "Two Weeks in Paradise is my best fit: a full round trip, then five beach days to finish.",
@@ -587,15 +587,15 @@
         "also": "Also try Misty Hills & Sea Breeze. The Ella train through tea hills, then sunset on the Galle Fort walls."
       },
       "beach-romance": {
-        "best": "Barefoot South Coast is my best fit for beach time: Galle Fort, two days in Mirissa, then Elpitiya.",
+        "best": "Barefoot South Coast is my best fit for beach time: Galle Fort, two days in Mirissa, then Hikkaduwa.",
         "shorter": "Less time? Barefoot South Coast is 4 nights: Galle Fort at sunset, then two days in Mirissa.",
-        "longer": "More time? Barefoot South Coast has 4 nights: Galle, two days in Mirissa, then Elpitiya.",
-        "also": "Also try Barefoot South Coast. Start at Galle Fort, and you can add hidden waterfalls by 4×4."
+        "longer": "More time? Barefoot South Coast has 4 nights: Galle, two days in Mirissa, then Hikkaduwa.",
+        "also": "Also try Barefoot South Coast. Start at Galle Fort, and end with a river boat ride near Hikkaduwa."
       },
       "family-island": {
         "best": "Little Explorers is my best fit for families: easy days, a Yala leopard and turtles to snorkel with.",
         "shorter": "Less time? Little Explorers is 12 nights: Sigiriya, Dambulla, Kandy, Yala and turtles in Mirissa.",
-        "longer": "More time? Little Explorers has 12 nights: two days in Ella, three in Mirissa, then a cooking day.",
+        "longer": "More time? Little Explorers has 12 nights: two days in Ella, three in Mirissa, then baby sea turtles.",
         "also": "With kids? Little Explorers has turtles to snorkel with and a leopard to spot at Yala."
       },
       "surf-chill": {
@@ -620,13 +620,13 @@
         "best": "The Long Way Round is my best fit for everything, slowly: old cities, tea hills and a beach week.",
         "shorter": "Less time? The Long Way Round is 21 nights, with old cities, tea hills, Yala and a beach week.",
         "longer": "More time? The Long Way Round has 21 nights: Anuradhapura, Sigiriya, Polonnaruwa, then a Mirissa beach week.",
-        "also": "Also try The Long Way Round. It has a village homestay night after Yala, and slow days for old cities."
+        "also": "Also try The Long Way Round. It has a rock temple near Tangalle after Yala, and slow days for old cities."
       },
       "winter-sun": {
         "best": "A Month in the Sun is my best fit for four easy weeks: Ayurveda days and two beach weeks.",
         "shorter": "Less time? A Month in the Sun is 28 nights of easy days, with Ayurveda and two beach weeks.",
-        "longer": "More time? A Month in the Sun has 28 nights: a week in Elpitiya, a week in Mirissa, eight days in Galle.",
-        "also": "Also try A Month in the Sun. Slow weeks in Elpitiya, Mirissa and Galle, with no rush at all."
+        "longer": "More time? A Month in the Sun has 28 nights: a week in Tangalle, a week in Mirissa, eight days in Galle.",
+        "also": "Also try A Month in the Sun. Slow weeks in Tangalle, Mirissa and Galle, with no rush at all."
       },
       "ayurveda-retreat": {
         "best": "Heal & Restore is my best fit for real Ayurveda: 10 treatment days, not just a spa day.",
@@ -660,7 +660,7 @@
       },
       "wildlife-birds": {
         "best": "Wings & Wild is my best fit for wildlife and birds: three days in Yala, plus Udawalawe elephants.",
-        "shorter": "Less time? Wings & Wild is 10 nights: Elpitiya, Udawalawe elephants and Yala leopards.",
+        "shorter": "Less time? Wings & Wild is 10 nights: Sinharaja rainforest, Udawalawe elephants and Yala leopards.",
         "longer": "More time? Wings & Wild has 10 nights, with three days in Yala, and you can add flamingos and birds.",
         "also": "Also try Wings & Wild. Spot a leopard at sunrise in Yala, my home, and add flamingos and birds."
       },
@@ -678,8 +678,8 @@
       },
       "little-trackers": {
         "best": "Little Trackers is my best fit for families in Oct–Nov: elephants at a wild lake, a rock palace and the hill train.",
-        "shorter": "Less time? Little Trackers is 10 nights: Sigiriya, Kandy, Ella, an elephant safari and our village.",
-        "longer": "More time? Little Trackers has 10 nights: three at Sigiriya, the hill train to Ella and two in our village.",
+        "shorter": "Less time? Little Trackers is 10 nights: Sigiriya, Kandy, Ella, an elephant safari and Galle Fort.",
+        "longer": "More time? Little Trackers has 10 nights: three at Sigiriya, the hill train to Ella and two in Galle.",
         "also": "With kids in Oct–Nov? Little Trackers has two elephant days, easy walks and indoor plans for showers."
       }
     },
@@ -759,7 +759,7 @@
       "guest": "Guest name"
     },
     "from": {
-      "elpitiya": "Elpitiya",
+      "southcoast": "South coast",
       "uk": "UK",
       "germany": "Germany",
       "australia": "Australia",
@@ -774,7 +774,7 @@
       "falls1": {
         "when": "Day trip · 4×4",
         "caption": "The last muddy kilometre to the falls",
-        "seen": "Hidden waterfalls by 4×4"
+        "seen": "Ella by jeep: bridge, peak and falls"
       },
       "ella": {
         "when": "Day 4 · Ella",
@@ -824,7 +824,7 @@
       "falls2": {
         "when": "Day trip · 4×4",
         "caption": "Off the tar road",
-        "seen": "Hidden waterfalls by 4×4"
+        "seen": "Ella by jeep: bridge, peak and falls"
       },
       "tea": {
         "when": "Day 3 · tea country",
@@ -855,7 +855,7 @@
         "falls": {
           "title": "4×4, jungle track",
           "sub": "Our own footage",
-          "seen": "Hidden waterfalls by 4×4"
+          "seen": "Ella by jeep: bridge, peak and falls"
         },
         "yala": {
           "title": "Yala, at sunrise",
@@ -1167,8 +1167,7 @@
       "night": "{n, plural, =1 {Night} other {# nights}} in <place></place>",
       "dinner": "Dinner on your own tonight",
       "breakfast": "Breakfast included",
-      "villageLunch": "Breakfast included · village lunch included",
-      "easier": "<b>Easier choice for you:</b> {alt}.",
+        "easier": "<b>Easier choice for you:</b> {alt}.",
       "easierDefault": "a gentle morning nearby, chosen with your driver-guide",
       "easy": "Easy",
       "beachLabel": "Day {range} · Beach at the end",
@@ -1287,7 +1286,7 @@
       "luxury4x4": "Luxury 4×4",
       "upPrice": "+ {price}",
       "added": "+ {price} · added",
-      "bookingHere": "<b>Booking here?</b> A village cooking lunch is free. Same price as other sites.",
+      "bookingHere": "<b>Booking here?</b> A cooking lunch with a local family is free. Same price as other sites.",
       "bookDeposit": "Book with a {n}% deposit",
       "depositToday": "Deposit today: {price}. The rest when you arrive.",
       "pdf": "Download as PDF",
@@ -1536,7 +1535,7 @@
       },
       "loc": {
         "name": "Local life",
-        "sub": "Village food and homestays"
+        "sub": "Local food and people"
       },
       "ayur": {
         "name": "Ayurveda",
@@ -1707,7 +1706,7 @@
     "who": "Who takes you",
     "photo": "Photo",
     "guideName": "Your driver-guide · name here",
-    "guideLine": "From our crew in Elpitiya. Knows this place well.",
+    "guideLine": "From our crew on the south coast. Knows this place well.",
     "ask": "Ask us about this on WhatsApp",
     "onTrips": "On these trips",
     "tripLine": "{nights} nights · {how} · from <money></money> for 2",
@@ -2109,7 +2108,7 @@
       "details": "Your details"
     },
     "p": {
-      "who1": "MadeForSriLanka plans and runs private trips in Sri Lanka, with your own driver-guide. We are based on the south coast, near Galle and Elpitiya.",
+      "who1": "MadeForSriLanka plans and runs private trips in Sri Lanka, with your own driver-guide. We are based on the south coast of Sri Lanka.",
       "who2": "Our company registration is in progress. We add the company name and number here when it is done.",
       "pay1": "Round trips: you pay a {dep}% deposit when you book. You pay the rest when you arrive, by a card link or in cash to your driver-guide (US dollars, euros or Sri Lankan rupees). Your driver-guide gives you a receipt.",
       "pay2": "Day trips and car hire for one day: you pay the full price when you book.",
@@ -2154,7 +2153,7 @@
       "choices": "Your choices"
     },
     "p": {
-      "who1": "MadeForSriLanka plans and runs private trips in Sri Lanka. We are based on the south coast, near Galle and Elpitiya.",
+      "who1": "MadeForSriLanka plans and runs private trips in Sri Lanka. We are based on the south coast of Sri Lanka.",
       "who2": "Our company registration is in progress. We add the company name and number here when it is done.",
       "who3": "Questions about your details: write to hello@madeforsrilanka.com.",
       "keep1": "When you book: your name, email, WhatsApp number, the country you live in (for card payments), your trip plan and your payments. We need these to plan and run your trip, send your booking, receipts and trip messages, and keep our money records.",

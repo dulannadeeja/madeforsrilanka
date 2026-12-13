@@ -3554,14 +3554,14 @@
     ],
     "inc": [
      "Your private driver-guide",
-     "Hotel pickup and drop-off in Elpitiya",
+     "Hotel pickup and drop-off near the rainforest",
      "Entry ticket"
     ],
     "exc": [
      "Tips"
     ],
     "tip": "Best time: early morning.",
-    "pk": "Hotel pickup, Elpitiya",
+    "pk": "Hotel pickup, near Sinharaja",
     "ph": [
      {
       "src": "things/sinharaja-1",

@@ -23,8 +23,10 @@ describe("ticket prices of included activities", () => {
     const sql = readFileSync(new URL("../migrations/0009_ticket_prices.sql", import.meta.url), "utf8"), lockSql = readFileSync(new URL("../migrations/0010_ticket_locked.sql", import.meta.url), "utf8");
     // Kaudulla, included on Little Trackers, is priced the same way in 0043 (builder's call, 2026-12-12).
     const sql38 = ["0038_named_thing_included", "0043_little_trackers"].map((f) => readFileSync(new URL(`../migrations/${f}.sql`, import.meta.url), "utf8")).join("\n"), old = new Set((data.EXP as { id: string }[]).map((x) => x.id));
+    // Mulkirigala and the Madu River boat come with migration 0044 (no Elpitiya; no-elpitiya-migration.test.ts checks it against the seed).
     for (const [id, [a, c, g]] of list)
-      if (old.has(id)) expect(sql).toContain(`SET "ticket_adult_usd" = ${a}, "ticket_child_usd" = ${c}, "ticket_group_usd" = ${g} WHERE "id" = '${id}'`);
+      if (["mulkirigala", "madu-river"].includes(id)) continue;
+      else if (old.has(id)) expect(sql).toContain(`SET "ticket_adult_usd" = ${a}, "ticket_child_usd" = ${c}, "ticket_group_usd" = ${g} WHERE "id" = '${id}'`);
       else expect(sql38, id).toContain(`SET "ticket_adult_usd" = ${a}, "ticket_child_usd" = ${c}, "ticket_group_usd" = ${g}, "ticket_locked" = false WHERE "id" = '${id}'`); // named things (Dulan, 2026-12-12)
     expect(lockSql).toContain(`SET "ticket_locked" = true WHERE "id" IN (${locked.map((x) => `'${x}'`).join(", ")})`);
   });

@@ -25,10 +25,10 @@ const fails = async (q: ReturnType<typeof sql>) => { try { await (await getDb())
 const whileHidden = async (id: string, f: () => Promise<void>) => { const db = await getDb(); await hideThing(db, id); try { await f(); } finally { await showThing(db, id); } };
 
 describe("things to do: the live / hidden switch", () => {
-  it("every thing is live after seeding, and only live or hidden is allowed", async () => {
+  it("every thing is live after seeding except the 4 Elpitiya things, and only live or hidden is allowed", async () => {
     const db = await getDb(), all = await db.select().from(t.experiences);
-    expect(all.length).toBe(103); // + Seetha Amman (2026-12-12)
-    expect(all.every((x) => x.status === "live")).toBe(true);
+    expect(all.length).toBe(105); // + Seetha Amman (2026-12-12), + Mulkirigala and the Ella jeep day (no Elpitiya, 2026-12-12)
+    expect(all.filter((x) => x.status !== "live").map((x) => x.id).sort()).toEqual(["cook", "falls", "homestay", "tube"]); // no Elpitiya (Dulan, 2026-12-12)
     expect(await fails(sql`UPDATE experiences SET status = 'gone' WHERE id = 'tooth'`)).toMatch(/experiences_status_check/);
   }, 60_000);
 });
@@ -139,8 +139,8 @@ describe("things to do: a hidden thing keeps working where it is already used", 
   });
 
   it("hidden thing stays in the held quote price", async () => {
-    const Q = (await quote("do=falls&option=0&people=2"))!, { code } = await saveQuote(Q, "plan_email", 7);
-    await whileHidden("falls", async () => {
+    const Q = (await quote("do=ella-jeep&option=0&people=2"))!, { code } = await saveQuote(Q, "plan_email", 7);
+    await whileHidden("ella-jeep", async () => {
       const B = (await bookQuote(`${Q.query}&quote=${code}`))!;
       expect(B.total).toBe(Q.total);
       expect(B.hold?.kind).toBe("held");
@@ -149,11 +149,11 @@ describe("things to do: a hidden thing keeps working where it is already used", 
   });
 
   it("hidden day trip cannot be newly booked", async () => {
-    await whileHidden("falls", async () => {
-      expect(await quote("do=falls&option=0&people=2")).toBeNull();
-      const p = await priceBasket(parseBasket({ trip: null, items: [{ id: "falls", kind: "day", opt: 0, ppl: 2 }, { id: "sample-none", kind: "day", opt: 0 }] }));
+    await whileHidden("ella-jeep", async () => {
+      expect(await quote("do=ella-jeep&option=0&people=2")).toBeNull();
+      const p = await priceBasket(parseBasket({ trip: null, items: [{ id: "ella-jeep", kind: "day", opt: 0, ppl: 2 }, { id: "sample-none", kind: "day", opt: 0 }] }));
       expect(p.days).toEqual([]);
-      expect(p.dropped).toEqual([{ id: "falls", name: (await getThings()).names.falls, reason: "not_sold" }, { id: "sample-none", name: null, reason: "unknown" }]);
+      expect(p.dropped).toEqual([{ id: "ella-jeep", name: (await getThings()).names["ella-jeep"], reason: "not_sold" }, { id: "sample-none", name: null, reason: "unknown" }]);
     });
   });
 

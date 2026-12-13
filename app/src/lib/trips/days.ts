@@ -12,10 +12,10 @@ export const PLACE_WORDS: [string, string][] = [
   ["Negombo", "airport"], ["Udawalawe", "udawalawe"], ["Hikkaduwa", "hikkaduwa"], ["Habarana", "sigiriya"], ["Minneriya", "sigiriya"],
   ["Dambulla", "sigiriya"], ["Sigiriya", "sigiriya"], ["Polonnaruwa", "polonnaruwa"], ["Anuradhapura", "anuradhapura"], ["Trincomalee", "trinco"],
   ["Kitulgala", "kandy"], ["Kandy", "kandy"], ["Nuwara Eliya", "nuwara"], ["Ella", "ella"], ["Arugam", "arugam"], ["Yala", "yala"],
-  ["Mirissa", "mirissa"], ["Elpitiya", "elpitiya"], ["Galle", "galle"],
+  ["Mirissa", "mirissa"], ["Galle", "galle"], ["Bentota", "bentota"], ["Tangalle", "tangalle"], ["Sinharaja", "sinharaja"],
 ];
 /** Places where a shorter trip takes a night off first. */
-export const BEACH = ["mirissa", "trinco", "galle", "arugam", "hikkaduwa"];
+export const BEACH = ["mirissa", "trinco", "galle", "arugam", "hikkaduwa", "bentota", "tangalle"];
 
 const word = (t: string) => PLACE_WORDS.find((x) => t.includes(x[0]))?.[1] ?? null;
 export const placeOf = (t: string) => (/airport/i.test(t) ? "airport" : word(t));

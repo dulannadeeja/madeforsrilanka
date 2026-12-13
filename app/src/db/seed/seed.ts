@@ -45,6 +45,8 @@ export async function seed(db: Db) {
     })));
     await tx.insert(t.experiences).values((NEW as any).experiences);
     await tx.insert(t.experiences).values((ADDED as any).experiences); // Seetha Amman Temple (Dulan, 2026-12-12; migration 0037)
+    // No Elpitiya (Dulan, 2026-12-12; migration 0044): its 4 things stay in the database, hidden (old plans and quotes may name them).
+    await tx.update(t.experiences).set({ status: "hidden" }).where(inArray(t.experiences.id, (ADDED as any).hidden));
     // Ticket costs of included activities (seed/ticket-prices.json): the first 18, and since 2026-12-12 the thing each trip is named for (migration 0038).
     for (const [id, k] of Object.entries(TICKETS)) if (Array.isArray(k) && typeof k[0] === "number")
       await tx.update(t.experiences).set({ ticketAdultUsd: k[0], ticketChildUsd: k[1] as number, ticketGroupUsd: k[2] as number, ticketLocked: TICKETS._locked.includes(id) }).where(eq(t.experiences.id, id));

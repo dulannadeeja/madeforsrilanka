@@ -150,7 +150,7 @@ function DayRow({ r }: { r: Row }) {
           ); })}
           <Li dot={<span aria-hidden>☾</span>}><b className="font-semibold">{td.rich("night", { n, place: () => t.places[r.to]?.isPage ? <Link href={`/places/${r.to}`} className="tap underline underline-offset-4">{placeName(t, r.to)}</Link> : placeName(t, r.to) })}</b><small className="text-small text-mute">{(T.xn[r.to] && T.rows.findIndex((x) => x.to === r.to) === r.i ? td("added", { n: T.xn[r.to] }) + " · " : "") + nightText(T, r.to, td, tl)}</small><NightButton r={r} /><ExtraDay r={r} /></Li>
         </ol>
-        <p>🍽 {r.i === 0 ? td("dinner") : r.included.includes("cook") ? td("villageLunch") : td("breakfast")}</p>
+        <p>🍽 {r.i === 0 ? td("dinner") : td("breakfast")}</p>
         <LongDay r={r} />
         {alt && <p className="rounded-[16px] bg-tint p-3">{td.rich("easier", { b: (x) => <b>{x}</b>, alt })}</p>}
       </FoldingDay>

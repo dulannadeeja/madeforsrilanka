@@ -10,7 +10,10 @@ import { beachDays, hardDays, type Day } from "./days";
 // no longer ends in Galle, and the new Misty Hills & Sea Breeze has 2 nights at Galle.
 const G = { ...(golden as unknown as Record<string, [number, number]>), "surf-chill": [5, 0] as [number, number],
   "deep-dive": [0, 1] as [number, number], "tea-hills-trains": [0, 0] as [number, number], "hills-sea-breeze": [2, 0] as [number, number],
-  "culture-temples": [0, 0] as [number, number], "little-trackers": [0, 1] as [number, number] }; // both go live (Dulan, 2026-12-12)
+  "culture-temples": [0, 0] as [number, number], "little-trackers": [0, 1] as [number, number], // both go live (Dulan, 2026-12-12)
+  // No Elpitiya (Dulan, 2026-12-12): its nights moved to a beach town (Galle, Hikkaduwa, Bentota, Tangalle), so they count as beach days now.
+  ...({ "deep-dive": [3, 1], "family-island": [4, 1], "grand-island": [10, 1], "winter-sun": [22, 0], "culture-calm": [6, 0], "ayurveda-retreat": [14, 0],
+    "surf-chill": [6, 0], "beach-romance": [4, 0], "little-trackers": [2, 1] } as Record<string, [number, number]>) };
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const D = data as any;
 // The main route's days, built the same way as the seed.

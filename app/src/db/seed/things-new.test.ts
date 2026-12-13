@@ -60,7 +60,7 @@ describe("84 new things to do", () => {
   });
   it("the live database gets the same popularity as the seed (Kotiya's picks)", () => {
     const sql = readFileSync(new URL("../migrations/0021_thing_picks_fixes.sql", import.meta.url), "utf8"); // 0021 sets every score again (4 signals)
-    const later = ["seetha-amman"]; // added later with its score (migration 0037, Dulan 2026-12-12)
+    const later = ["seetha-amman", "mulkirigala", "ella-jeep"]; // added later with their scores (migrations 0037 and 0044, Dulan 2026-12-12)
     for (const [id, p] of Object.entries(POP.scores)) if (!later.includes(id)) expect(sql, id).toContain(`SET "popularity" = ${p} WHERE "id" = '${id}'`);
     for (const x of X) expect(POP.scores, x.id).toHaveProperty(x.id);
   });

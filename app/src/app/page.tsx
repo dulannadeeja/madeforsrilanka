@@ -44,7 +44,7 @@ export default async function Home() {
   const t = await getTranslations("Home"), tAll = await getTranslations();
   const { trips, groups, settings, costs, tripTickets } = await getCatalog();
   const { guides, cars } = await getFleet();
-  const falls = (await getThings()).things.find((x) => x.id === "falls");
+  const jeep = (await getThings()).things.find((x) => x.id === "ella-jeep");
   const by = Object.fromEntries(trips.map((t) => [t.slug, t]));
   const loved = (groups.find((g) => g.isMostLoved)?.tripSlugs ?? []).map((s) => by[s]).filter(Boolean);
   const lead = by["the-classic"];
@@ -94,7 +94,7 @@ export default async function Home() {
         <h3 className="mb-[18px] mt-14 text-center text-[clamp(22px,2.4vw,28px)] font-medium leading-[1.15] tracking-[-0.025em]">{t("why.stopsTitle")}</h3>
         <p className="mx-auto -mt-2 mb-[18px] max-w-[52ch] text-center text-mute">{t("why.stopsSub")}</p>
         <div className="-mx-4 mt-3 flex snap-x snap-mandatory scroll-px-4 gap-2 overflow-x-auto px-4 pb-1.5 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-3 md:overflow-visible md:p-0">
-          {([["lunch", "kandy-main"], ["falls", "hero_tea_estate"], ["river", "beach-sunset"]] as const).map(([k, img]) => (
+          {([["lunch", "kandy-main"], ["stilt", "hero_tea_estate"], ["boat", "beach-sunset"]] as const).map(([k, img]) => (
             <figure key={k} className="m-0 grid shrink-0 basis-[68%] snap-start content-start gap-1.5 rounded-[20px] bg-page p-1.5 md:basis-auto md:gap-2.5 md:rounded-[26px] md:p-2"><div className="relative aspect-[16/10] overflow-hidden rounded-[15px] md:aspect-[4/3] md:rounded-[20px]"><Image src={`/img/${img}.jpg`} alt="" fill sizes="(min-width: 768px) 33vw, 70vw" className="object-cover" /><span className="absolute left-2 top-2 rounded-full bg-ink/65 px-2 py-1 text-[14px] text-white md:left-2.5 md:top-2.5">{t("why.placeholder")}</span></div><figcaption className="grid gap-0.5 px-2 pb-2 pt-0.5 md:gap-1 md:px-2.5 md:pb-2.5"><b className="text-[16px] font-medium leading-tight tracking-[-0.02em] md:text-[19px]">{t(`why.stops.${k}.title`)}</b><span className="line-clamp-3 text-[14px] leading-[1.4] text-mute md:text-[15px]">{t(`why.stops.${k}.text`)}</span></figcaption></figure>
           ))}
         </div>
@@ -184,7 +184,7 @@ export default async function Home() {
       {/* Lower sections */}
 
       <Raptor ways={[
-        ...(falls ? [{ kind: t("raptor.oneDay"), title: falls.name, meta: t("raptor.pickup", { time: falls.timeText ?? "" }), price: <><Money usd={falls.fromPriceUsd} /> <small className="text-[14px] font-normal tracking-normal text-[#A9A99C]">{t("raptor.forTwo")}</small></>, cta: t("raptor.book"), href: "/things-to-do/falls" }] : []),
+        ...(jeep ? [{ kind: t("raptor.oneDay"), title: jeep.name, meta: t("raptor.pickup", { time: jeep.timeText ?? "" }), price: <><Money usd={jeep.fromPriceUsd} /> <small className="text-[14px] font-normal tracking-normal text-[#A9A99C]">{t("raptor.forTwo")}</small></>, cta: t("raptor.book"), href: "/things-to-do/ella-jeep" }] : []),
         { kind: t("raptor.wholeTrip"), title: t("raptor.fourByFour"), meta: t("raptor.everyDay"), price: <><small className="text-[14px] font-normal tracking-normal text-[#A9A99C]">{t("raptor.from")}</small> <Money usd={get(settings, "car.upgrade_4x4")} /></>, cta: t("raptor.seeOnTrip"), href: `/trips/${lead?.slug ?? "the-classic"}` },
       ]} />
 

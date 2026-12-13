@@ -506,7 +506,7 @@ describe("Kotiya's extra day is the trip page's", () => {
   });
 });
 
-const SEA_SKIPPED = 99; // was 30, then 175, then 77; 88 with Culture & Temples, 99 with Little Trackers (no beach stop: +1 has no sea night, Dulan 2026-12-12)
+const SEA_SKIPPED = 77; // was 30, then 175, then 77; 88 with Culture & Temples, 99 with Little Trackers (no beach stop: +1 has no sea night, Dulan 2026-12-12); 77 without Elpitiya (more trips end at a beach town, 2026-12-12)
 describe("15. Beaches first: at least 1 extra night by the sea (Dulan, 2026-12-12)", () => {
   const BEACH_FIRST: Feel[][] = [["beach"], ...(["wild", "hist", "tea", "adv", "loc", "ayur"] as Feel[]).map((f) => ["beach", f]), ["beach", "wild", "tea"], ["beach", "hist", "adv"], ["beach", "loc", "wild"]] as Feel[][];
   it("only Beaches as the first tile asks for it; Surf (a chip, not a tile) does not", () => {

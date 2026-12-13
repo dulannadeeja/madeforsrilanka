@@ -55,13 +55,13 @@ const things: Record<string, PlannerThing> = Object.fromEntries(D.EXP.map((x: { 
   [x.id, { id: x.id, name: x.n, kids: !!x.k, effort: x.e, feelings: x.f ?? [], months: months[x.id] ?? null, offNote: null, image: x.img, timeText: x.t }]));
 
 // Sets compared with the mockup that changed on purpose (see the comments in the test).
-const CHANGED = 292, NEW_ASK = 1307, REBUILT_SETS = 362; // rebuilt trips (166) and changed groups (2026-12-11); 326 until Little Trackers went live (2026-12-12)
+const CHANGED = 292, NEW_ASK = 1307, REBUILT_SETS = 771; // 771 with the 14 trips without Elpitiya (Dulan, 2026-12-12); 362 before. // rebuilt trips (166) and changed groups (2026-12-11); 326 until Little Trackers went live (2026-12-12)
 // Nights by liking (Dulan, 2026-12-11): [all, only the pace count, the same trip with other nights or price, another trip].
 // Was SPREAD_SETS 471 (412 only the pace count, 59 another trip) with PR #103's spread.
 // [405, 311, 0, 94] until 2026-12-12. "Beaches first: 1 night by the sea" and "2 nights at a new beach" changed none of these sets (all 44
 // Beaches-first sets with nights added already had a night by the sea by liking). "A new beach never gets just 1 night" (Dulan, 2026-12-12)
 // moved them to [399, 315, 0, 84]: that night now goes to a stop, which changes some paces and trips.
-const LIKING_SETS = [385, 305, 0, 80]; // [399, 315, 0, 84] until Little Trackers went live (2026-12-12): 14 of these sets now have it and count as rebuilt
+const LIKING_SETS = [143, 125, 0, 18]; // with the 14 trips without Elpitiya counted as rebuilt (Dulan, 2026-12-12); [385, 305, 0, 80] before. // [399, 315, 0, 84] until Little Trackers went live (2026-12-12): 14 of these sets now have it and count as rebuilt
 // Golden sets whose chosen trip is not in fitsFor's list, so its plan stops short of the nights (fix round 2, Dulan 2026-12-11):
 // ayurveda-retreat at 10 or 12 nights (its own night range), and the closest core trip when nothing fits (the-classic 3, culture-calm 8).
 const NIGHTS_OUTSIDE = 154;
@@ -69,7 +69,13 @@ const NIGHTS_OUTSIDE = 154;
 const NIGHTS_KEPT = 0;
 // Rebuilt on purpose (Dulan, 2026-12-11, final review): slower routes for 2 trips and the new Misty Hills & Sea Breeze.
 // Culture & Temples (5 nights, 2 hotels) and Little Trackers (families, Oct–Nov) go live (Dulan, 2026-12-12).
-const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze", "culture-temples", "little-trackers"];
+// No Elpitiya (Dulan, 2026-12-12): these trips' Elpitiya nights moved to a named town, with new things on those days.
+const NO_ELPITIYA = ["south-coast-escape", "adventure-4x4", "beach-romance", "family-island", "surf-chill", "ayurveda-beach", "grand-island", "winter-sun",
+  "ayurveda-retreat", "wildlife-birds", "culture-calm",
+  "full-island", "family-adventure", "slow-gentle"]; // these 3 only lost the cooking and river-tube add-ons
+// The 4 Elpitiya things are hidden, so no trip offers them to add (Dulan, 2026-12-12).
+const GONE = ["cook", "falls", "homestay", "tube"];
+const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze", "culture-temples", "little-trackers", ...NO_ELPITIYA];
 // Groups added or removed on purpose (Dulan, 2026-12-11, who-for check, migration 0034).
 const REGROUPED: Record<string, string[]> = { "summer-family": ["couples", "slow"], "full-island": ["friends"], "ramayana-trail": ["couples", "friends", "solo", "slow"],
   "beach-romance": ["slow"], "surf-chill": ["couples"], "kandy-perahera": ["slow", "solo"], "kandy-stopover": ["slow", "friends"], christmas: ["friends"] };
@@ -140,8 +146,8 @@ describe("Kotiya planner matches the mockup", () => {
       }
     }
     expect(bad.slice(0, 5)).toEqual([]);
-    expect(tried).toBeGreaterThan(9000); // 9,148 golden set × tick pairs
-  });
+    expect(tried).toBeGreaterThan(8000); // 8,182 golden set × tick pairs (9,148 before the 4 Elpitiya things left the add-ons, 2026-12-12)
+  }, 90_000); // about 32 s on a busy machine, over the 30 s default (it timed out before the Elpitiya change too)
   it("offers Ayurveda trips only with Ayurveda ticked, and honeymoon trips only for a honeymoon (Dulan, 2026-12-10)", () => {
     for (const g of G) {
       const a: Answers = { ...conv(g.k), level: "Boutique", do: g.do };
@@ -159,7 +165,7 @@ describe("Kotiya planner matches the mockup", () => {
       if (REBUILT.includes(t.slug)) continue; // new days on purpose (Dulan, 2026-12-11)
       const r = thingsFor(a, t, things);
       const got = { L: r.list.map((x) => x.id), inc: r.included.map((x) => x.id), good: r.good, ages: childAges(a), steps: steps(a) };
-      const want = { L: g.L, inc: g.inc, good: g.good, ages: g.ages, steps: g.steps?.filter((x) => x !== "hm") }; // no honeymoon question: Honeymooners is a group (Dulan, 2026-12-10)
+      const want = { L: g.L?.filter((x) => !GONE.includes(x)), inc: g.inc, good: g.good, ages: g.ages, steps: g.steps?.filter((x) => x !== "hm") }; // no honeymoon question: Honeymooners is a group (Dulan, 2026-12-10)
       if (JSON.stringify(got) !== JSON.stringify(want)) bad.push(JSON.stringify({ k: g.k, trip: g.trip, want, got }));
     }
     expect(bad.slice(0, 3)).toEqual([]);
@@ -249,7 +255,7 @@ describe("changing one answer", () => {
   });
 });
 
-const ENGINE_SETS = 7128, ENGINE_OTHER = 221; // 93 after the slower routes, 88 after the who-for check, 241 with extra nights at stops, 249 with nights by liking (all 2026-12-11); 221 with Little Trackers (2026-12-12): home and Kotiya now both pick it for many Oct–Nov family sets
+const ENGINE_SETS = 7128, ENGINE_OTHER = 287; // 287 with the trips without Elpitiya (Dulan, 2026-12-12; "wrong" stays empty); // 93 after the slower routes, 88 after the who-for check, 241 with extra nights at stops, 249 with nights by liking (all 2026-12-11); 221 with Little Trackers (2026-12-12): home and Kotiya now both pick it for many Oct–Nov family sets
 // One engine (Dulan, 2026-12-10): home "Plan your kind of trip" and the planner give the same trip for the same answers.
 describe("one engine with home", () => {
   const F: Feel[] = ["wild", "beach", "hist", "tea", "adv", "loc", "ayur"];

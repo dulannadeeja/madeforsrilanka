@@ -39,6 +39,8 @@ describe("named things included (migration 0038)", () => {
     expect(await snap()).not.toBe(before);
     const file = readFileSync("src/db/migrations/0038_named_thing_included.sql", "utf8");
     for (let i = 0; i < 2; i++) for (const s of file.split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
+    // 0044 rebuilds the days of the trips that had Elpitiya nights (Dulan, 2026-12-12).
+    for (const s of readFileSync("src/db/migrations/0044_no_elpitiya.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
     expect(await snap()).toBe(before);
   }, 60_000);
 });

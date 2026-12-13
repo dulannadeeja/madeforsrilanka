@@ -23,6 +23,8 @@ it("0032 on a filled database gives the same rows as the seed", async () => {
   for (const s of file.split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
   // 0042 puts Culture & Temples into "Short and special" after 0032 set that group (Dulan, 2026-12-12).
   for (const s of readFileSync("src/db/migrations/0042_culture_temples.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
+  // 0044 moves Heart of the Island's Elpitiya nights to Galle (no Elpitiya, Dulan 2026-12-12).
+  for (const s of readFileSync("src/db/migrations/0044_no_elpitiya.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
   const after = await snap();
   expect(after).toBe(before);
 

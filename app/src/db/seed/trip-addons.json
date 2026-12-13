@@ -224,9 +224,6 @@
    "main": {
     "1": [
      "weligama-surf"
-    ],
-    "2": [
-     "sinharaja"
     ]
    }
   },
@@ -265,9 +262,6 @@
      "hiriketiya",
      "coconut-tree-hill",
      "secret-beach"
-    ],
-    "8": [
-     "sinharaja"
     ]
    }
   },
@@ -287,13 +281,8 @@
      "coconut-tree-hill",
      "secret-beach"
     ],
-    "4": [
-     "sinharaja"
-    ],
     "5": [
-     "unawatuna-jungle-beach",
-     "stilt-fishermen",
-     "koggala-kayak"
+     "unawatuna-jungle-beach"
     ]
    },
    "s": {
@@ -381,9 +370,6 @@
      "kataragama",
      "bundala"
     ],
-    "9": [
-     "sinharaja"
-    ],
     "10": [
      "weligama-surf",
      "hiriketiya",
@@ -416,9 +402,6 @@
      "nine-arches",
      "ravana-falls"
     ],
-    "4": [
-     "sinharaja"
-    ],
     "5": [
      "weligama-surf",
      "hiriketiya",
@@ -437,9 +420,6 @@
   },
   "ayurveda-retreat": {
    "main": {
-    "1": [
-     "sinharaja"
-    ],
     "2": [
      "unawatuna-jungle-beach",
      "stilt-fishermen",
@@ -608,9 +588,6 @@
     "4": [
      "ella-rock",
      "nine-arches"
-    ],
-    "5": [
-     "sinharaja"
     ],
     "6": [
      "weligama-surf",

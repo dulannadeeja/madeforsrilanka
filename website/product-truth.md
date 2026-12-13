@@ -8,7 +8,7 @@ When the two differ, **`decisions.md` wins**. The "Conflicts" table below lists 
 
 ## What it is
 
-Private Sri Lanka trips run by a small local crew from the south coast (Galle and Elpitiya). Only the guest's own group, with one driver-guide for the whole trip. Every price is shown online before booking.
+Private Sri Lanka trips run by a small local crew from the south coast. Only the guest's own group, with one driver-guide for the whole trip. Every price is shown online before booking.
 
 **The goal now (Dulan, 2026-12-06):** sell our ready trips, with the most important features working well.
 
@@ -83,7 +83,8 @@ Trip facts changed since 2026-12-01:
 | A Month in the Sun | The planner does not pick it in May–Sep |
 | Road times | Every road measured on OpenStreetMap (105 roads), with hill and coast factors and a +15% buffer. Each road uses the longer of the old and new time. 23 roads are a driver's estimate the owner may correct |
 | Slower routes (2026-12-11) | Misty Hills & the Blue Train: Kandy 2, Ella 2 nights. Heart of the Island: 11 nights, 5 hotels. New: Misty Hills & Sea Breeze (Kandy 2, Ella 2, Galle 2) |
-| Oct–Nov trips go live (2026-12-12) | **Little Trackers** (families, 10 nights): Sigiriya 3 with Kaudulla elephants included, Kandy 2, the hill train from Nanu Oya to Ella, Ella 2, Udawalawe 1 with the elephant safari, our village 2. Great Oct–Nov, OK Sep and Dec, not shown in other months. **Culture & Temples** (5 nights, 2 hotels): Anuradhapura 2 with the sacred city included, the Dambulla cave temple on the way, Kandy 3. All year. Photos and prices are SAMPLES. Prices (2 adults, Simple / Boutique / Luxury): Little Trackers USD 2,245 / 2,845 / 4,145; Culture & Temples USD 1,035 / 1,335 / 1,985 |
+| Oct–Nov trips go live (2026-12-12) | **Little Trackers** (families, 10 nights): Sigiriya 3 with Kaudulla elephants included, Kandy 2, the hill train from Nanu Oya to Ella, Ella 2, Udawalawe 1 with the elephant safari, Galle 2 (no Elpitiya since 2026-12-12). Great Oct–Nov, OK Sep and Dec, not shown in other months. **Culture & Temples** (5 nights, 2 hotels): Anuradhapura 2 with the sacred city included, the Dambulla cave temple on the way, Kandy 3. All year. Photos and prices are SAMPLES. Prices (2 adults, Simple / Boutique / Luxury): Little Trackers USD 2,245 / 2,845 / 4,145; Culture & Temples USD 1,035 / 1,335 / 1,985 |
+| No Elpitiya (2026-12-12) | No days, nights, things or "our home" in Elpitiya. Its nights moved to Galle, Hikkaduwa, Bentota (new), Tangalle (new) or Sinharaja (new). River tubing, cooking with a family, the village homestay and the hidden falls by 4×4 are hidden. New: Mulkirigala rock temple and the Ella jeep day (price SAMPLE). The free cooking lunch with a local family stays. Migration 0044 |
 | Real seasons (2026-12-11) | Kaudulla runs Aug–Dec; Kalpitiya kitesurfing not in April or November. A closed Minneriya suggests Kaudulla, else Hurulu |
 | Six fact fixes | Trincomalee whales May–Sep; Kandy Perahera Jul–Aug; Ella Rock is Hard; Yala often closes about 4–6 weeks in Sep–Oct; First Love Day 3 is "Evening drums at the Temple of the Tooth" |
 

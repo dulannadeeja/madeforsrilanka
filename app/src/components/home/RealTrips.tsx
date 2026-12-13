@@ -8,17 +8,17 @@ import { Icon } from "@/components/ui/Icon";
 
 /** Placeholder posts (mockup RT) until guests share theirs, with permission: [text key, image, filter, who, from, link]. The words are in messages (RealTrips.posts). */
 const RT = [
-  ["falls1", "vid:raptor", "adventure", "crew", "elpitiya", "/things-to-do/falls"],
+  ["falls1", "vid:raptor", "adventure", "crew", "southcoast", "/things-to-do/ella-jeep"],
   ["ella", "ella-main", "tea", "guest", "uk", "/trips/the-classic"],
   ["yala", "yala-main", "wildlife", "guest", "germany", "/trips/the-classic"],
   ["galle", "galle-main", "beach", "guest", "australia", "/trips/the-classic"],
   ["sigiriya", "sigiriya-main", "culture", "guest", "usa", "/trips/the-classic"],
-  ["coast", "vid:hero-m", "beach", "crew", "elpitiya", "/trips/full-island"],
+  ["coast", "vid:hero-m", "beach", "crew", "southcoast", "/trips/full-island"],
   ["mirissa", "mirissa-main", "wildlife", "guest", "netherlands", "/trips/full-island"],
   ["train", "philosophy_tea_train_v2", "tea", "guest", "india", "/trips/deep-dive"],
   ["kandy", "kandy-main", "culture", "guest", "france", "/trips/deep-dive"],
   ["beach", "hero_coast", "beach", "guest", "canada", "/trips/full-island"],
-  ["falls2", "suv", "adventure", "crew", "elpitiya", "/things-to-do/falls"],
+  ["falls2", "suv", "adventure", "crew", "southcoast", "/things-to-do/ella-jeep"],
   ["tea", "hero_tea_estate", "tea", "guest", "japan", "/trips/quick-taste"],
 ] as const;
 const F = ["all", "wildlife", "beach", "tea", "culture", "adventure", "videos"] as const;
@@ -64,7 +64,7 @@ export function FromTheRoad() {
   const t = useTranslations("RealTrips.road"), tr = useTranslations("RealTrips");
   const V = [
     ["whales", "mirissa-main", "guestClip", "/things-to-do/whales"],
-    ["falls", "suv", "ourFilm", "/things-to-do/falls"],
+    ["falls", "suv", "ourFilm", "/things-to-do/ella-jeep"],
     ["yala", "yala-main", "guestClip", "/things-to-do/yala"],
     ["train", "ella-main", "ourFilm", "/trips/the-classic"],
   ] as const;

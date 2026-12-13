@@ -1,5 +1,5 @@
 {
-  "_about": "Things to do and 'On your trip' options added after the 84 researched ones (things-new.json). All samples. seetha-amman: Dulan, 2026-12-12 (migration 0037), researched by web search on 2026-12-12 (search summaries; the pages were not opened, Wikipedia is blocked here): a Hindu temple about 5 km from Nuwara Eliya and about 1 km from Hakgala Botanical Garden, linked by Hindu tradition to Sita in the Ramayana (Wikipedia 'Seetha Amman Temple', https://en.wikipedia.org/wiki/Seetha_Amman_Temple; Lonely Planet, https://www.lonelyplanet.com/sri-lanka/nuwara-eliya/attractions/seetha-amman-temple/a/poi-sig/1195510/357478; Lakpura, https://www.lakpura.com/pages/seetha-amman-temple; trawell.in, https://trawell.in/sri-lanka/nuwara-eliya/seeta-eliya-temple). Opening hours differ between sources (8:00-18:00, till sunset, 24 h); no entrance fee found; one source says formal and traditional clothes. Map point, km (12 there and back) and drive (20 min) are ESTIMATES from the distance above, not measured on OpenStreetMap. Time (1 h) is an estimate. No licensed photo in the repository fits: no photo, like the other photo-less things. Good for older travellers (an easy temple visit; builder's call, 2026-12-12, migration 0041). Popularity 10 is a low SAMPLE (not from the 4-signal method). arugam-bay-surf 'On your trip': SAMPLE, the same price as its only (day-trip) option, added so its lesson can be included on Ride the Waves (Dulan, 2026-12-12; migration 0038).",
+  "_about": "Things to do and 'On your trip' options added after the 84 researched ones (things-new.json). All samples. seetha-amman: Dulan, 2026-12-12 (migration 0037), researched by web search on 2026-12-12 (search summaries; the pages were not opened, Wikipedia is blocked here): a Hindu temple about 5 km from Nuwara Eliya and about 1 km from Hakgala Botanical Garden, linked by Hindu tradition to Sita in the Ramayana (Wikipedia 'Seetha Amman Temple', https://en.wikipedia.org/wiki/Seetha_Amman_Temple; Lonely Planet, https://www.lonelyplanet.com/sri-lanka/nuwara-eliya/attractions/seetha-amman-temple/a/poi-sig/1195510/357478; Lakpura, https://www.lakpura.com/pages/seetha-amman-temple; trawell.in, https://trawell.in/sri-lanka/nuwara-eliya/seeta-eliya-temple). Opening hours differ between sources (8:00-18:00, till sunset, 24 h); no entrance fee found; one source says formal and traditional clothes. Map point, km (12 there and back) and drive (20 min) are ESTIMATES from the distance above, not measured on OpenStreetMap. Time (1 h) is an estimate. No licensed photo in the repository fits: no photo, like the other photo-less things. Good for older travellers (an easy temple visit; builder's call, 2026-12-12, migration 0041). Popularity 10 is a low SAMPLE (not from the 4-signal method). arugam-bay-surf 'On your trip': SAMPLE, the same price as its only (day-trip) option, added so its lesson can be included on Ride the Waves (Dulan, 2026-12-12; migration 0038). No Elpitiya (Dulan, 2026-12-12; migration 0044): tube, cook, homestay and falls are hidden (`hidden`). mulkirigala: researched 2026-12-12 (Google 1,386 and Tripadvisor 741 reviews via Wanderlog; foreigner ticket LKR 1,000 on one fees page, LKR 500 elsewhere: https://mysltravel.com/?p=14740, https://www.lakpura.com/products/mulkirigala-rock-temple-entrance-tickets); map point ESTIMATE, side trip from Tangalle measured on OpenStreetMap; ticket 4 a person = LKR 1,000 rounded up (sample; no child price found, so the same). ella-jeep: the most-sold Ella jeep day (USD 70 per adult on one Expedia listing, https://www.expedia.com/things-to-do/ella-safari-jeep-tour-nine-arches-peaks-and-waterfalls.a50838174.activity-details); price for 2 = 140 (sample); no source says the roads need a 4×4. madu-river 'On your trip': SAMPLE, the same price as its day-trip option, so it can be included on trip days (builder's call, like arugam-bay-surf).",
   "experiences": [
     {
       "id": "seetha-amman",
@@ -48,6 +48,105 @@
       "driveMinutes": 20,
       "isSample": true,
       "position": 102
+    },
+    {
+      "id": "mulkirigala",
+      "name": "Climb to the Mulkirigala rock temple",
+      "placeLabel": "Mulkirigala, near Tangalle",
+      "region": "south",
+      "timeText": "2 h",
+      "fromPriceUsd": 8,
+      "bestMonths": "All year",
+      "effort": "Moderate",
+      "goodWithKids": true,
+      "goodForOlder": false,
+      "months": null,
+      "peakMonths": null,
+      "offNote": null,
+      "lat": 6.1167,
+      "lng": 80.7333,
+      "feelings": [
+        "hist",
+        "loc"
+      ],
+      "image": null,
+      "isDayTrip": false,
+      "details": {
+        "hl": [
+          "Old Buddhist cave temples on a tall rock, with painted walls and a big reclining Buddha",
+          "Many steps to the top, and wide views over the green south"
+        ],
+        "inc": [
+          "Your private driver-guide",
+          "Entrance ticket"
+        ],
+        "exc": [
+          "Tips",
+          "Offerings"
+        ],
+        "tip": "Go before 8 am, before the heat. Cover shoulders and knees; shoes come off at the temples.",
+        "pk": "With your driver-guide, Tangalle",
+        "sample": true,
+        "estimated": true
+      },
+      "ticketAdultUsd": null,
+      "ticketChildUsd": null,
+      "ticketIsSample": true,
+      "kmFromStay": 37,
+      "driveStop": "tangalle",
+      "driveMinutes": 30,
+      "isSample": true,
+      "position": 103
+    },
+    {
+      "id": "ella-jeep",
+      "name": "Ella by jeep: bridge, peak and falls",
+      "placeLabel": "Ella",
+      "region": "hills",
+      "timeText": "9 h",
+      "fromPriceUsd": 140,
+      "bestMonths": "All year",
+      "effort": "Moderate",
+      "goodWithKids": true,
+      "goodForOlder": false,
+      "months": null,
+      "peakMonths": null,
+      "offNote": null,
+      "lat": 6.867,
+      "lng": 81.046,
+      "feelings": [
+        "adv",
+        "tea"
+      ],
+      "image": null,
+      "isDayTrip": true,
+      "details": {
+        "hl": [
+          "A full day on Ella's back roads by jeep: the Nine Arches Bridge, Little Adam's Peak, Ravana Falls and a tea factory",
+          "Your driver-guide picks you up at your Ella hotel"
+        ],
+        "inc": [
+          "Jeep with driver",
+          "Your private driver-guide"
+        ],
+        "exc": [
+          "Tickets",
+          "Lunch",
+          "Tips"
+        ],
+        "tip": "Wear shoes with grip for Little Adam's Peak. Start early for the bridge before the crowds.",
+        "pk": "Hotel pickup, Ella",
+        "sample": true,
+        "estimated": true
+      },
+      "ticketAdultUsd": null,
+      "ticketChildUsd": null,
+      "ticketIsSample": true,
+      "kmFromStay": 0,
+      "driveStop": "ella",
+      "driveMinutes": 0,
+      "isSample": true,
+      "position": 104
     }
   ],
   "options": [
@@ -70,6 +169,41 @@
       "extraPersonUsd": 35,
       "isSample": true,
       "onTrip": true
+    },
+    {
+      "experienceId": "mulkirigala",
+      "position": 9,
+      "name": "On your trip",
+      "detail": "With your driver-guide",
+      "priceFor2Usd": 8,
+      "extraPersonUsd": 4,
+      "isSample": true,
+      "onTrip": true
+    },
+    {
+      "experienceId": "ella-jeep",
+      "position": 0,
+      "name": "Private day trip",
+      "detail": "9 h",
+      "priceFor2Usd": 140,
+      "extraPersonUsd": 70,
+      "isSample": true
+    },
+    {
+      "experienceId": "madu-river",
+      "position": 9,
+      "name": "On your trip",
+      "detail": "Local operator",
+      "priceFor2Usd": 40,
+      "extraPersonUsd": 20,
+      "isSample": true,
+      "onTrip": true
     }
+  ],
+  "hidden": [
+    "cook",
+    "falls",
+    "homestay",
+    "tube"
   ]
 }

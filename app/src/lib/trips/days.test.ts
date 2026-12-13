@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it } from "vitest";
 /** Stay cases the second-beach rule changed on purpose (Dulan, 2026-12-11). */
-const RESPREAD = 20;
+const RESPREAD = 13; // 20 before the trips with Elpitiya nights left this check (2026-12-12)
 import golden from "./golden.test-data.json";
 import data from "@/db/seed/mockup-data.json";
 import { BEACH_ORDER, beachPlan, MAX_BEACH_STAY, dayLength, dayPlaces, driveTime, cutNights, maxShorter, shorten, stayNights, stopNumbers, tripFacts, type Day, type Leg, type LatLng } from "./days";
@@ -24,7 +24,8 @@ const toDays = (g: G): Day[] => g.days.map((d) => ({ dayLabel: d[0], placeText: 
 let respread = 0;
 describe("trip days match the mockup", () => {
   afterAll(() => expect(respread).toBe(RESPREAD));
-  for (const [slug, g] of Object.entries(G)) {
+  // No Elpitiya (Dulan, 2026-12-12): the mockup's days of these trips slept in Elpitiya, which is no longer a stop. Their new days are checked in no-elpitiya.test.ts.
+  for (const [slug, g] of Object.entries(G).filter(([, x]) => !x.days.some((d) => /Elpitiya/.test(d[1])))) {
     it(slug, () => {
       const days = toDays(g);
       expect(dayPlaces(days)).toEqual(g.places);

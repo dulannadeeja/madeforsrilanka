@@ -48,7 +48,7 @@ describe("Oct–Nov trips go live (migrations 0042 and 0043)", () => {
       UPDATE experiences SET ticket_adult_usd = 25, ticket_child_usd = 15, ticket_group_usd = NULL WHERE id = 'kaudulla';
       UPDATE trip_groups SET trip_slugs = array_remove(trip_slugs, 'little-trackers');`);
     expect(await snap()).not.toBe(before);
-    for (let i = 0; i < 2; i++) for (const f of ["0042_culture_temples", "0043_little_trackers"]) await run(pg, f);
+    for (let i = 0; i < 2; i++) for (const f of ["0042_culture_temples", "0043_little_trackers", "0044_no_elpitiya"]) await run(pg, f); // 0044: Little Trackers ends in Galle (no Elpitiya)
     expect(await snap()).toBe(before);
   }, 60_000);
 });
