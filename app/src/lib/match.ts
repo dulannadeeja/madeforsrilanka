@@ -5,7 +5,7 @@
  * with rankTrips, with the same trip rule (tripAllowed) and the same pace by group (groupCalm), so the same answers give the same trip.
  * Checked against the mockup: match.test-data.json. Months are 0–11.
  */
-import { AYUR_TRIPS, FEEL_TAGS, HONEYMOON_TRIPS, type Feel } from "@/lib/planner";
+import { AYUR_SUMMER_LONG, AYUR_TRIPS, FEEL_TAGS, HONEYMOON_TRIPS, type Feel } from "@/lib/planner";
 import { BEACH, beachDays, beachPlan, dayLength, isDeparture, PLACE_WORDS } from "@/lib/trips/days";
 import { planLonger, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
 import { treatmentOptional } from "@/lib/trips/treatment";
@@ -93,7 +93,9 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
   // Honeymooners are a couple for a trip's "who for" list, and also get honeymoon trips and romance (Dulan, 2026-12-10).
   const hm = !!ask.hm || ask.who === "honeymoon", who = ask.who === "honeymoon" ? "couples" : ask.who;
   const has = (id: string, f: Feel) => !!things[id] && (f === "ayur" ? AYUR_THINGS.includes(id) : things[id].feelings.some((t) => FEEL_TAGS[f].includes(t)));
-  return trips.filter((T) => tripAllowed(T, { ...ask, hm })).map((T) => {
+  // May–Sep with Ayurveda: the Retreat keeps up to 28 nights; Winter Sun only from 29 (the planner's nights; home has none) (Dulan, 2026-12-13).
+  const ayurSummer = (!!ask.ayur || feel.includes("ayur")) && summer(when) && (calm?.nights ?? 0) < AYUR_SUMMER_LONG;
+  return trips.filter((T) => tripAllowed(T, { ...ask, hm }) && !(ayurSummer && T.slug === AYUR_TRIPS.long)).map((T) => {
     const days = daysFor(T, when); // the route of the guest's month (Dulan, 2026-12-12)
     const D = days.map((d) => ({ ...d, coast: beachDays([d]), place: d.placeText.split(" to ").pop() ?? d.placeText }));
     const inc = new Set(D.flatMap((d) => d.included)), all = new Set([...inc, ...D.flatMap((d) => d.addOns)]);

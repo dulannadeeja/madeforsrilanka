@@ -42,6 +42,10 @@ export const SPECIAL_TRIPS: Record<Exclude<Special, "been">, [string | null, str
 };
 /** Trips the planner picks by name (checked against the data in planner-names.test.ts). Ayurveda by nights: 21+, 10–20, 8–9. */
 export const AYUR_TRIPS = { long: "winter-sun", mid: "ayurveda-retreat", short: "culture-calm" } as const;
+/** May–Sep: Ayurveda guests get Winter Sun (its east-coast route) only from 29 nights, more than the Retreat holds (Dulan, 2026-12-13). */
+export const AYUR_SUMMER_LONG = 29;
+/** May–Sep (months 4–8). */
+const isSummer = (m: Answers["mon"]) => typeof m === "number" && m >= 4 && m <= 8;
 export const HONEYMOON_TRIPS = { summer: "summer-honeymoon", short: "beach-romance", main: "honeymoon" } as const;
 export { HONEYMOON_ONLY };
 /** The match's trip rule (tripAllowed in match.ts, the same on home, Dulan 2026-12-10) for these answers. */
@@ -233,10 +237,11 @@ export function fitsFor(a: Answers, trips: Record<string, PlannerTrip>, m: Match
 function fixedTrip(a: Answers, trips: Record<string, PlannerTrip>, n: number, md: MatchData) {
   // Only a trip for this group and month, as on home (one engine, Dulan 2026-12-10): no Ayurveda Retreat for families.
   const fits = new Set(ranked(a, md, n, trips).map((r) => r.T.slug));
-  const m = a.mon, sum = typeof m === "number" && m >= 4 && m <= 8, want: string[] = [];
-  // Ayurveda (Dulan, 2026-12-06): 21+ nights Winter Sun (shortened; not May–Sep), 10–20 the Ayurveda Retreat (extra beach nights), 8–9 Culture & Calm.
+  const sum = isSummer(a.mon), want: string[] = [];
+  // Ayurveda (Dulan, 2026-12-06): 21+ nights Winter Sun (shortened), 10–20 the Ayurveda Retreat (extra beach nights), 8–9 Culture & Calm.
+  // May–Sep: Winter Sun (its east-coast route) only for 29+ nights, more than the Retreat can hold (Dulan, 2026-12-13).
   const ayur = wantsAyur(a);
-  if (ayur && !sum && n >= 21) want.push(AYUR_TRIPS.long); else if (ayur && !sum && n >= 10 && n <= 20) want.push(AYUR_TRIPS.mid); else if (ayur && !sum && n >= 8 && n <= 9) want.push(AYUR_TRIPS.short);
+  if (ayur && n >= (sum ? AYUR_SUMMER_LONG : 21)) want.push(AYUR_TRIPS.long); else if (ayur && !sum && n >= 10 && n <= 20) want.push(AYUR_TRIPS.mid); else if (ayur && !sum && n >= 8 && n <= 9) want.push(AYUR_TRIPS.short);
   if (isHoneymoon(a)) want.push(sum ? HONEYMOON_TRIPS.summer : n <= 6 ? HONEYMOON_TRIPS.short : HONEYMOON_TRIPS.main);
   return want.map((w) => trips[w]).find((t) => t && fits.has(t.slug) && (t.treatment || (Math.abs(t.nights - n) <= 5 && canHold(a, t, n)))); // the ayurveda trips have their own night ranges
 }

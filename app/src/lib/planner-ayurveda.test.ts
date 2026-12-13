@@ -46,8 +46,15 @@ describe("Ayurveda trips by nights", () => {
     expect(nightsNote(37, 38, undefined, "the-classic")).toBe("closest"); // only the fixed Ayurveda trips
     expect(nightsNote(13, 10, undefined, "ayurveda-retreat")).toBe("fixed"); // shorter: still the fixedMin line
   }, 120_000);
-  it("Jun–Sep: no Winter Sun for 21+ nights; the best summer trip instead (May is an OK month for it; decisions.md 2026-12-06)", async () => {
+  it("May–Sep: no Winter Sun for 21–28 nights (the Retreat holds them); from 29 nights Winter Sun on its east-coast route (Dulan, 2026-12-13)", async () => {
     const D = await getPlannerData();
-    for (const mon of [5, 6, 7, 8]) for (const n of [21, 28]) expect(chooseTrip(ask(n, mon), D.trips, D.match, D.things).slug).not.toBe("winter-sun");
+    for (const mon of [4, 5, 6, 7, 8]) {
+      for (const n of [21, 28]) expect(chooseTrip(ask(n, mon), D.trips, D.match, D.things).slug, `${mon} ${n}`).not.toBe("winter-sun");
+      for (const n of [29, 35]) {
+        const t = chooseTrip(ask(n, mon), D.trips, D.match, D.things);
+        expect(t.slug, `${mon} ${n}`).toBe("winter-sun");
+        expect(t.stays?.some((s) => s.place === "trinco"), `${mon} ${n}: the east-coast route`).toBe(true);
+      }
+    }
   }, 120_000);
 });

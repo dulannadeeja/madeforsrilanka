@@ -92,6 +92,8 @@ describe("A Month in the Sun: Ayurveda is an option", () => {
       start_stops = ARRAY['Kandy','Tea hills','A week of Ayurveda','Two beach weeks'] WHERE slug = '${SLUG}'`);
     const file = readFileSync("src/db/migrations/0045_month_in_sun_ayur_option.sql", "utf8");
     for (let i = 0; i < 2; i++) await pg.exec(file);
+    // 0048 adds the two-route sentence to the lead (Dulan, 2026-12-13).
+    for (const s of readFileSync("src/db/migrations/0048_month_summer_route.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
     expect(await row()).toBe(want);
   }, 120_000);
 

@@ -7,7 +7,7 @@ import * as schema from "@/db/schema";
 import { seed } from "@/db/seed/seed";
 import D from "@/db/seed/mockup-data.json";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
-import { dayLength, isDeparture, PLACE_WORDS } from "./days";
+import { staysOf } from "@/test/stays-of";
 
 // Answer 8 (Dulan, 2026-12-13): trips for slow guests have no 1-night stops. Every hotel stay is 2 nights or more.
 const WHO = D.TG as Record<string, string[]>;
@@ -16,20 +16,6 @@ const WAITING: string[] = [];
 // Rebuilt in migration 0047 (Dulan, 2026-12-13).
 const REBUILT = ["deep-dive", "slow-gentle", "beach-romance", "grand-island", "winter-sun", "ayurveda-retreat", "summer-family", "culture-calm"];
 const TRIPS = (D.TRIPS as { slug: string; hide?: boolean }[]).filter((t) => !t.hide && WHO[t.slug]?.includes("slow")).map((t) => t.slug);
-
-/** Hotel stays in order, as the match engine reads them (`paceOf`): a day "A to B" sleeps in B's stop (Minneriya and Dambulla sleep at Sigiriya); the drive to the airport has no night. */
-export function staysOf(days: { dayLabel: string; placeText: string }[]) {
-  const out: [string, number][] = [];
-  let last = "airport";
-  for (const d of days) {
-    if (isDeparture(d)) continue;
-    const p = d.placeText.split(" to "), place = PLACE_WORDS.find((x) => p[p.length - 1].includes(x[0]))?.[1] ?? last;
-    last = place;
-    const prev = out[out.length - 1];
-    if (prev && prev[0] === place) prev[1] += dayLength(d.dayLabel); else out.push([place, dayLength(d.dayLabel)]);
-  }
-  return out;
-}
 
 describe("slow trips have no 1-night stops (answer 8)", () => {
   it("there are slow trips to check", () => expect(TRIPS.length).toBeGreaterThan(5));
@@ -44,7 +30,7 @@ describe("slow trips have no 1-night stops (answer 8)", () => {
     }, 60_000);
   }
 
-  it("migration 0047 gives the live trips exactly the seed's routes, days and words, and is safe to run twice", async () => {
+  it("migrations 0047 and 0048 give the live trips exactly the seed's routes, days and words, and is safe to run twice", async () => {
     const pg = new PGlite(), db = drizzle(pg, { schema });
     await migrate(db, { migrationsFolder: "src/db/migrations" });
     await seed(db);
@@ -65,8 +51,9 @@ describe("slow trips have no 1-night stops (answer 8)", () => {
       UPDATE trips SET plain_name = '3-Week Sri Lanka Tour with Beach Week', plain_line = 'everything, slowly, with a beach week' WHERE slug = 'grand-island';
       UPDATE trips SET pick_this_if = 'you want no climbs, short drives and a lot of rest' WHERE slug = 'slow-gentle';`);
     expect(await snap()).not.toBe(want);
-    const file = readFileSync("src/db/migrations/0047_slow_no_one_night.sql", "utf8");
-    for (let i = 0; i < 2; i++) for (const s of file.split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
+    const file = readFileSync("src/db/migrations/0047_slow_no_one_night.sql", "utf8"), file48 = readFileSync("src/db/migrations/0048_month_summer_route.sql", "utf8");
+    // 0048 then gives A Month in the Sun its May–Sep route (Dulan, 2026-12-13).
+    for (let i = 0; i < 2; i++) for (const s of [...file.split("--> statement-breakpoint"), ...file48.split("--> statement-breakpoint")]) if (s.trim()) await pg.exec(s);
     expect(await snap()).toBe(want);
   }, 120_000);
 });

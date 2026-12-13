@@ -1,0 +1,74 @@
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { PGlite } from "@electric-sql/pglite";
+import { drizzle } from "drizzle-orm/pglite";
+import { migrate } from "drizzle-orm/pglite/migrator";
+import * as schema from "@/db/schema";
+import { seed } from "@/db/seed/seed";
+import D from "@/db/seed/mockup-data.json";
+import { getTripDetail, type TripDetail } from "@/lib/data/trip";
+import { getPlannerData } from "@/lib/data/planner";
+import { canHold, chooseTrip, tripsFor, type Answers } from "@/lib/planner";
+import { staysOf } from "@/test/stays-of";
+
+// The answer sweep found no trip past 28 nights in May–Sep; A Month in the Sun gets a May–Sep east-coast route, Shape B (Dulan, 2026-12-13).
+const SLUG = "winter-sun";
+const LEGS = D.LEGS as Record<string, number[]>;
+const mins = (a: string, b: string) => (LEGS[`${a}|${b}`] ?? LEGS[`${b}|${a}`])?.[1];
+
+describe("A Month in the Sun: a May–Sep east-coast route", () => {
+  it("two routes: Oct–Apr on the south coast, May–Sep on the east coast", async () => {
+    const t = (await getTripDetail(SLUG)) as TripDetail;
+    expect(t.routes.map((r) => r.variant)).toEqual(["w", "s"]);
+    const s = t.routes[1];
+    expect(staysOf(s.days)).toEqual([["sigiriya", 3], ["trinco", 10], ["kandy", 2], ["ella", 3], ["arugam", 8], ["tangalle", 2]]);
+    expect(s.days.filter((d) => /Ayurveda/.test(d.title)).map((d) => d.placeText)).toEqual(["Trincomalee"]); // the optional treatment week
+    expect(s.days.every((d) => d.effort === "Easy")).toBe(true);
+  }, 60_000);
+
+  it("every drive is 5 h or less (slow guests, decisions.md 2026-12-13); the train day drives to Nanu Oya only", () => {
+    const r = ["airport", "sigiriya", "trinco", "kandy", "nuwara", "arugam", "tangalle", "airport"]; // Kandy → Nanu Oya by road, then the train to Ella
+    expect(mins("ella", "arugam")).toBeLessThanOrEqual(300);
+    for (let i = 1; i < r.length; i++) if (r[i - 1] !== "nuwara") expect(mins(r[i - 1], r[i]), `${r[i - 1]}–${r[i]}`).toBeLessThanOrEqual(300);
+  });
+
+  it("Kotiya uses the east-coast route in May–Sep and the south coast the rest of the year", async () => {
+    const P = await getPlannerData();
+    for (const mon of [4, 5, 6, 7, 8]) expect(tripsFor(P.trips, mon)[SLUG].stays?.map((s) => s.place), String(mon)).toContain("arugam");
+    for (const mon of [9, 10, 11, 0, 1, 2, 3]) expect(tripsFor(P.trips, mon)[SLUG].stays?.map((s) => s.place), String(mon)).toContain("mirissa");
+  }, 60_000);
+
+  it("29–35 nights in May–Sep: Kotiya gives a trip that holds them (was 28 at most)", async () => {
+    const P = await getPlannerData();
+    for (const who of ["couple", "slow", "friends", "solo"] as const) for (const mon of [4, 6, 8]) for (const len of [29, 32, 35]) {
+      const a: Answers = { who, feel: [], mon, len, pace: [], level: "Boutique" };
+      const t = chooseTrip(a, P.trips, P.match, P.things);
+      expect(canHold(a, tripsFor(P.trips, mon)[t.slug], len), `${who} ${mon} ${len}: ${t.slug}`).toBe(true);
+    }
+  }, 120_000);
+
+  it("migration 0048 gives the live trip exactly the seed's routes, days, season and words, and is safe to run twice", async () => {
+    const pg = new PGlite(), db = drizzle(pg, { schema });
+    await migrate(db, { migrationsFolder: "src/db/migrations" });
+    await seed(db);
+    const snap = async () => JSON.stringify(await Promise.all([
+      `SELECT slug, plain_name, plain_line, lead, start_stops, pick_this_if, season_type, best_months_text FROM trips WHERE slug = '${SLUG}'`,
+      `SELECT * FROM season_types WHERE code = 'M'`,
+      `SELECT * FROM trip_routes WHERE trip_slug = '${SLUG}' ORDER BY variant`,
+      `SELECT trip_slug, variant, position, day_label, place_text, title, effort, included, add_ons, note, is_sample FROM trip_days WHERE trip_slug = '${SLUG}' ORDER BY 1, 2, 3`, // not the row id
+    ].map(async (q) => (await pg.query(q)).rows)));
+    const want = await snap();
+    // The live database before 0048: one south-coast route, season W.
+    await pg.exec(`
+      DELETE FROM trip_days WHERE trip_slug = '${SLUG}' AND variant = 's';
+      DELETE FROM trip_routes WHERE trip_slug = '${SLUG}' AND variant = 's';
+      UPDATE trip_routes SET variant = 'main', label = NULL, months = NULL WHERE trip_slug = '${SLUG}';
+      UPDATE trip_days SET variant = 'main' WHERE trip_slug = '${SLUG}';
+      UPDATE trips SET season_type = 'W', best_months_text = 'Dec–Apr', lead = 'Four weeks away from the cold.' WHERE slug = '${SLUG}';
+      DELETE FROM season_types WHERE code = 'M';`);
+    expect(await snap()).not.toBe(want);
+    const file = readFileSync("src/db/migrations/0048_month_summer_route.sql", "utf8");
+    for (let i = 0; i < 2; i++) for (const s of file.split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
+    expect(await snap()).toBe(want);
+  }, 120_000);
+});

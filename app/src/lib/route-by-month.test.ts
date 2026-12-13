@@ -57,7 +57,8 @@ describe("route months in the live database", () => {
   it("migration 0039 sets the same months as the seed", async () => {
     const { readFileSync } = await import("node:fs"), data = (await import("@/db/seed/mockup-data.json")).default as unknown as { TRIPS: { slug: string; alt?: Record<string, { mo?: number[] }> }[] };
     const sql = readFileSync(new URL("../db/migrations/0039_route_months.sql", import.meta.url), "utf8");
-    const withMonths = data.TRIPS.flatMap((x) => Object.entries(x.alt ?? {}).filter(([, a]) => a.mo).map(([v, a]) => [x.slug, v, a.mo!] as const));
+    // Ride the Waves; A Month in the Sun's routes come with migration 0048 (Dulan, 2026-12-13; slow-stays.test.ts).
+    const withMonths = data.TRIPS.filter((x) => x.slug === "surf-chill").flatMap((x) => Object.entries(x.alt ?? {}).filter(([, a]) => a.mo).map(([v, a]) => [x.slug, v, a.mo!] as const));
     expect(withMonths.length).toBe(2);
     for (const [slug, v, mo] of withMonths) expect(sql).toContain(`SET "months" = ARRAY[${mo.join(",")}]::smallint[] WHERE "trip_slug" = '${slug}' AND "variant" = '${v}';`);
   });
