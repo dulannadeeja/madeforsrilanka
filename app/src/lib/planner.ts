@@ -298,23 +298,41 @@ function honeyAdd(a: Answers, t: PlannerTrip, things: Record<string, PlannerThin
  * else the closest trip for this group and month. The chips never change it (`things` is kept for callers; Dulan, 2026-12-14). */
 export function chooseTrip(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData, _things: Record<string, PlannerThing> = {}): PlannerTrip {
   void _things;
+  return choose(a, trips, m).t;
+}
+
+/** How Kotiya chose the trip (the reasons, rules clean-up step 3, Dulan 2026-12-14): the guest's own pick, a fixed trip (Ayurveda, honeymoon,
+ * the first tile's own trip), the best score, the closest trip when none reaches the nights, or the start trip before the nights. */
+export type ChosenHow = "pick" | "fixed" | "best" | "closest" | "start";
+/** Kotiya's reasons for a trip: how it was chosen, the tiles it has something for (in tap order), and the month (great or OK; null: all year or no month). */
+export type TripWhy = { slug: string; how: ChosenHow; tiles: Feel[]; month: "great" | "ok" | null };
+
+export function whyTrip(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData): TripWhy {
+  const { t, how } = choose(a, trips, m), n = nights(a), feel = (a.feel ?? []) as Feel[];
+  const r = n ? ranked(a, m, n, tripsFor(trips, a.mon, wantsAyur(a))).find((x) => x.T.slug === t.slug) : undefined;
+  const mt = m.trips.find((x) => x.slug === t.slug), mon = typeof a.mon === "number" ? a.mon : null;
+  const month = mon === null || !mt?.season ? null : mt.season.great.includes(mon) ? "great" : mt.season.ok.includes(mon) ? "ok" : null;
+  return { slug: t.slug, how, tiles: r ? feel.filter((_, j) => (r.per[j] ?? 0) > 0) : [], month };
+}
+
+function choose(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData): { t: PlannerTrip; how: ChosenHow } {
   trips = tripsFor(trips, a.mon, wantsAyur(a)); // the route of the guest's month (Dulan, 2026-12-12)
   const n = nights(a), by = (s: string) => trips[s];
-  if (!n) return by("the-classic");
+  if (!n) return { t: by("the-classic"), how: "start" };
   const L = fitsFor(a, trips, m);
-  if (a.tpick && L.some((r) => r.slug === a.tpick)) return by(a.tpick);
+  if (a.tpick && L.some((r) => r.slug === a.tpick)) return { t: by(a.tpick), how: "pick" };
   const fx = fixedTrip(a, trips, n, m);
-  if (fx) return fx;
+  if (fx) return { t: fx, how: "fixed" };
   // "Anything special?" never changes the trip (Dulan, 2026-12-14; replaces the 2026-12-06 chip rule): the best trip for the tiles stays; a chip's
   // thing it can add is pre-ticked (`chipAdds`), and one it cannot add is named on the result ("Not on this trip: …", `Plan.spAsk`).
-  if (L.length) return by(L[0].slug);
+  if (L.length) return { t: by(L[0].slug), how: "best" };
   // No trip reaches the nights (builder, 2026-12-14, to confirm): the trip for this group and month that comes closest
   // (it is cut or stretched as far as it goes; the nights line says "closest"), the better score on a tie.
   const reach = (t: PlannerTrip) => { const lo = t.nights - canCut(a, t), hi = Math.min(t.nights + MAX_LONGER, STRETCH * t.nights); return n < lo ? lo - n : n > hi ? n - hi : 0; };
   const near = ranked(a, m, n, trips).filter((r) => !!trips[r.T.slug]).map((r) => trips[r.T.slug]).reduce<PlannerTrip | null>((x, y) => (!x || reach(y) < reach(x) ? y : x), null);
-  if (near) return near;
+  if (near) return { t: near, how: "closest" };
   const core = (isSummer(a.mon) ? CORE_TRIPS.summer : CORE_TRIPS.main).map(by).filter((t) => allowed(a, t));
-  return core.reduce((x, y) => (Math.abs(y.nights - n) < Math.abs(x.nights - n) ? y : x));
+  return { t: core.reduce((x, y) => (Math.abs(y.nights - n) < Math.abs(x.nights - n) ? y : x)), how: "closest" };
 }
 
 /** "Also good for you" (Dulan, 2026-12-06): the next 2 trips of the same list, each at least half as good a fit as the best. */

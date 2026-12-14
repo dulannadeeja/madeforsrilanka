@@ -8,12 +8,12 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { useTranslations } from "next-intl";
 import { MONTH_IDS, useMonths } from "@/i18n/months";
 import { experiencePrice, get, PEAK_NOTE_MONTHS } from "@/lib/pricing";
-import { AYUR_TRIPS, MAX_LONGER, tripsFor, alsoTrips, chooseTrip, chipAdds, hasSpecial, specialMet, specials, CLASSIC_LOOP, SPECIALS, SPECIAL_TRIPS, NEEDS, needsOf, type Special, type Need, noClimb, kotiyaAsk, kotiyaNights, nightsNote, canCut, paceOf, swapsFor, tooFast, childAges, TRIP_FEELS, MAX_FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
+import { AYUR_TRIPS, MAX_LONGER, tripsFor, alsoTrips, chooseTrip, whyTrip, isHoneymoon, chipAdds, hasSpecial, specialMet, specials, CLASSIC_LOOP, SPECIALS, SPECIAL_TRIPS, NEEDS, needsOf, type Special, type Need, noClimb, kotiyaAsk, kotiyaNights, nightsNote, canCut, paceOf, swapsFor, tooFast, childAges, TRIP_FEELS, MAX_FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
   toFeel, GROUP, AGES, PACES, cleanAnswers, todayOf, applyPick, undoAfter, pickTripAnswers, toggleDo, wantsAyur, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
 import { readAnswers, useKotiya } from "@/lib/useKotiya";
 import type { PlannerData, PlannerWire } from "@/lib/data/planner";
 import { fullStays } from "@/lib/trips/liking";
-import { daysFor } from "@/lib/match";
+import { daysFor, HONEYMOON_ONLY } from "@/lib/match";
 import { Icon } from "@/components/ui/Icon";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { TalkSheet } from "@/components/site/TalkToUs";
@@ -305,6 +305,11 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
         {T.image && <div className="relative aspect-[16/7]"><Image src={`/img/${T.image}.jpg`} alt="" fill sizes="(min-width: 1024px) 700px, 100vw" className="object-cover" /><span className="absolute bottom-2 left-2 rounded-full bg-ink/65 px-2.5 py-0.5 text-small text-white">{tp("samplePhoto")}</span></div>}
         <div className="grid gap-2 p-5">
           <p className="text-[26px] font-medium tracking-tight">{tp("tripNights", { trip: T.name, n: nn })}</p>
+          {(() => { // Kotiya's reasons (Dulan, 2026-12-14: guests see them too; DESIGN.md "Why this trip")
+            const w = whyTrip(a, data.trips, data.match), honey = isHoneymoon(a) && HONEYMOON_ONLY.includes(t.slug);
+            const parts = [...w.tiles.map((f) => `${tp(`feel.${f}.name`)} ✓`), ...(w.month && typeof a.mon === "number" ? [tp(`why.${w.month}`, { month: months.long(a.mon) })] : []), ...(honey ? [tp("why.honey")] : [])];
+            return w.how !== "pick" && w.how !== "start" && parts.length > 0 && <p className="text-mute" data-testid="kotiya-why">{tp("why.lead")} {parts.join(" · ")}</p>;
+          })()}
           {n0 && t.nights !== n0 && (note === "set" || note === "closest") && <p className="text-mute">{note === "set" ? tp("setTo", { n: n0, how: nd > 0 ? howMore(split) : howFewer(split) }) : tp("closest", { n: nn })}</p>}
           {n0 && t.nights !== n0 && note === "keep" && split.keep && <p className="text-mute">{tp("keepFor", { thing: data.things[split.keep.thing]?.name ?? split.keep.thing, n: split.keep.nights })}</p>}
           {n0 && t.nights !== n0 && note === "fixed" && <p className="text-mute">{t.slug === AYUR_TRIPS.shortest ? tp("ayurShortest", { n: nn }) : tp("fixedMin", { trip: T.name, n: nn })}</p>}

@@ -356,6 +356,8 @@ Planner result, pace and closed things (Dulan, 2026-12-06): a muted line "5 hote
 
 Month note in "OK" months (Dulan, 2026-12-06): the planner result shows a warning line "May: some rain is possible this month." (the trip's own "OK" note) when the month is only OK for the trip; south-west trips in April–October add "For a drier beach in May, ask us to end on the east coast."
 
+Planner result, "Why this trip" (Dulan, 2026-12-14: guests see Kotiya's reasons): right under the trip name, one muted 16 px line from the engine's reasons: "Why this trip:" + each picked feeling the trip has, with a tick ("Tea hills ✓ · Wildlife ✓"), + "June is one of its best months" (or "June works for it" in an OK month), + "Made for honeymooners" on a honeymoon trip; parts joined by " · ". Not shown when the guest picked the trip from "Also good for you", or when there is nothing to say. Draft wording.
+
 Solo prices said early (Dulan, 2026-12-06): after "Solo", Kotiya's next message adds "Travelling alone: the car, driver-guide and room cost the same for 1 or 2, so solo trips cost about USD X a night with Simple hotels (sample price)."; the solo result adds a muted line "Travelling alone: about USD X a night. With a friend: USD Y each."
 
 Any number of nights (Dulan, 2026-12-06): the nights question shows 5, 7, 10, 14 nights, 3 weeks, 4 weeks, then "Another number" (small line "3 to 35 nights") and "Help me choose". "Another number" shows a − / + stepper (56 px round buttons, the number in 28 px, "One night less" / "One night more" for screen readers), starting at 10, from 3 to 35, and a button "Continue with N nights".

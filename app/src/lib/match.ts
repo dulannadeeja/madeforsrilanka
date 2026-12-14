@@ -144,11 +144,13 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
   }).filter(({ T, D }) => !banOf({ T, D, feel, hm, ayur: !!ask.ayur, who, months: mo0, ayurSummer })).map(({ T, route, days, D }) => {
     const inc = new Set(D.flatMap((d) => d.included)), all = new Set([...inc, ...D.flatMap((d) => d.addOns)]);
     let fs = 0, ws = 0;
+    const per: number[] = []; // each tile's fill, 0–1, in tap order (the reasons, rules clean-up step 3)
     feel.forEach((f, j) => {
       // Ayurveda: 2 points for each treatment day (a "Day 2–11" day counts its nights).
       let p = f === "beach" ? D.reduce((a, d) => a + (inSeason(d.place, when) ? d.coast : 0), 0) : f === "ayur" ? D.reduce((a, d) => a + (d.treat ? RULES.treatmentDay.value * dayLength(d.dayLabel) : 0), 0) : 0;
       all.forEach((id) => { if (has(id, f) && (f !== "beach" || D.some((d) => (d.included.includes(id) || d.addOns.includes(id)) && inSeason(d.place, when)))) p += inc.has(id) ? RULES.thingIncluded.value : RULES.thingExtra.value; }); // beach things too: only in that coast's season
-      fs += WEIGHT[j] * Math.min(p, RULES.tileFull.value) / RULES.tileFull.value; ws += WEIGHT[j];
+      per.push(Math.min(p, RULES.tileFull.value) / RULES.tileFull.value);
+      fs += WEIGHT[j] * per[j]; ws += WEIGHT[j];
     });
     // Focus (Dulan, 2026-12-05): the share of the trip's days with something that fits a tapped tile, so a mostly-wildlife trip beats a mixed one
     const fitDay = (d: (typeof D)[number]) => feel.some((f) => (f === "beach" && d.coast > 0 && inSeason(d.place, when)) || (f === "ayur" && !!d.treat) ||
@@ -181,7 +183,7 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
     const cm = (calm?.fewer && tooFast(paceOf(days, T.nights, calm.nights ?? T.nights, { stays: calm.stays?.(T.slug), ask: calm.ask, east: isEast(T.seasonType, route?.variant) })) ? FEWER : 1) * (calm?.noClimb && days.some((d) => d.effort === "Hard") ? RULES.noHardClimbs.value : 1);
     // Honeymoon (Dulan, 2026-12-10): up to +25% for the share of days with a romantic thing to do.
     const rom = hm && D.length ? D.filter((d) => [...d.included, ...d.addOns].some((id) => things[id]?.feelings.includes("rom"))).length / D.length : 0;
-    return { T, D, sf, fit, lf, closed, only, score: cm * oc * sw * (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? RULES.favourite.value : 1) * (1 + RULES.romance.value * rom) };
+    return { T, D, sf, fit, per, lf, closed, only, score: cm * oc * sw * (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? RULES.favourite.value : 1) * (1 + RULES.romance.value * rom) };
   }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score || a.T.nights - b.T.nights || (a.T.slug < b.T.slug ? -1 : 1));
 }
 

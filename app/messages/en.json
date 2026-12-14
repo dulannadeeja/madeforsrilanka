@@ -1616,7 +1616,13 @@
       "both": "{a} and {b}"
     },
     "cureMin": "This trip needs at least {n} nights ({cure}).",
-    "cureOther": "For {n} nights, see <trip></trip> ({cure})."
+    "cureOther": "For {n} nights, see <trip></trip> ({cure}).",
+    "why": {
+      "lead": "Why this trip:",
+      "great": "{month} is one of its best months",
+      "ok": "{month} works for it",
+      "honey": "Made for honeymooners"
+    }
   },
   "Things": {
     "metaTitle": "Things to do in Sri Lanka: day trips with hotel pickup · MadeForSriLanka",
