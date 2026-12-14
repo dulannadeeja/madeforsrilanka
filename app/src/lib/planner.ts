@@ -296,13 +296,8 @@ export function chooseTrip(a: Answers, trips: Record<string, PlannerTrip>, m: Ma
   if (a.tpick && L.some((r) => r.slug === a.tpick)) return by(a.tpick);
   const fx = fixedTrip(a, trips, n, m);
   if (fx) return fx;
-  // "Anything special?": the specialist trip when within 5 nights, else the best trip that has the thing or can add it.
-  for (const c of specials(a)) {
-    const st = SPECIAL_TRIPS[c][0], r = st ? L.find((x) => x.slug === st) : undefined;
-    if (r && Math.abs(r.nights - n) <= 5) return by(r.slug);
-    const h = L.find((x) => hasSpecial(a, by(x.slug), c, things));
-    if (h) return by(h.slug);
-  }
+  // "Anything special?" never changes the trip (Dulan, 2026-12-14, second audit): the best trip for the tiles stays; a chip's thing it can
+  // add is pre-ticked (`chipAdds`), and one it cannot add is named on the result ("Not on this trip: …", `Plan.spAsk`).
   if (L.length) return by(L[0].slug);
   const sum = typeof a.mon === "number" && a.mon >= 4 && a.mon <= 8;
   const core = (sum ? CORE_TRIPS.summer : CORE_TRIPS.main).map(by).filter((t) => allowed(a, t));

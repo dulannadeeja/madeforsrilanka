@@ -1576,7 +1576,7 @@
       }
     },
     "spHas": "This trip has: {list}.",
-    "spAsk": "Not on this trip: {list}. Ask us to add a day.",
+    "spAsk": "Not on this trip: {list}. Ask your guide for a good spot on the way.",
     "spNone": "No ready trip yet for {list}. We plan it with you. <talk>Ask us on WhatsApp</talk>.",
     "spBeen": "Been here before? This trip goes beyond the classic loop.",
     "spSkip": "Skip",
