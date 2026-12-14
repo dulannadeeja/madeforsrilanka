@@ -55,15 +55,17 @@ export type Calm = { fewer: boolean; noClimb: boolean; nights?: number; ask?: Li
 export type Ask = { feel: Feel[]; who?: string | null; when?: When | null; calm?: Calm | null; hm?: boolean; ayur?: boolean };
 /** Trips only for honeymooners ("Barefoot South Coast", the short one, suits anyone) (Dulan, 2026-12-10). */
 export const HONEYMOON_ONLY: readonly string[] = ["honeymoon", "summer-honeymoon"];
-/** Ayurveda trips only when Ayurveda is ticked, honeymoon trips only for a honeymoon: on home and in the planner (Dulan, 2026-12-10). */
+/** Ayurveda is the first tile (Dulan, 2026-12-14: as the 2nd or 3rd tile the first tile's trip wins; Ayurveda is then an extra). */
+export const ayurFirst = (feel?: readonly string[] | null) => feel?.[0] === "ayur";
+/** Ayurveda trips only when Ayurveda is the first tile, honeymoon trips only for a honeymoon: on home and in the planner (Dulan, 2026-12-10, 2026-12-14). */
 export const tripAllowed = (t: { slug: string; treatment?: unknown }, ask: { hm?: boolean; ayur?: boolean; who?: string | null; feel?: readonly string[] }) =>
-  (!!ask.ayur || !!ask.feel?.includes("ayur") || !t.treatment || treatmentOptional(t.slug)) && (!!ask.hm || ask.who === "honeymoon" || !HONEYMOON_ONLY.includes(t.slug));
+  (!!ask.ayur || ayurFirst(ask.feel) || !t.treatment || treatmentOptional(t.slug)) && (!!ask.hm || ask.who === "honeymoon" || !HONEYMOON_ONLY.includes(t.slug));
 /** Summer for the planner's fixed trips: most of the guest's months are May–Sep. */
 const summer = (when: When | null | undefined) => { const m = when ? monthsOf(when) : []; return m.length > 0 && m.filter((x) => x >= 4 && x <= 8).length * 2 > m.length; };
 /** Home's Best fit when the planner would keep a fixed trip (and the tea trip, below) (fixedTrip; Dulan 2026-12-06, one engine 2026-12-10): with the Ayurveda
  * tile the Ayurveda Retreat (not in summer), for Honeymooners the honeymoon trip (the summer one in summer). Ayurveda goes first. */
 export const fixedBest = (ask: Pick<Ask, "feel" | "who" | "hm" | "when">) =>
-  ask.feel.includes("ayur") && !summer(ask.when) ? AYUR_TRIPS.mid : ask.hm || ask.who === "honeymoon" ? (summer(ask.when) ? HONEYMOON_TRIPS.summer : HONEYMOON_TRIPS.main)
+  ayurFirst(ask.feel) && !summer(ask.when) ? AYUR_TRIPS.mid : ask.hm || ask.who === "honeymoon" ? (summer(ask.when) ? HONEYMOON_TRIPS.summer : HONEYMOON_TRIPS.main)
   // The first tile's trip with a time (Dulan, 2026-12-13; tileTrip in planner.ts). Home has no nights: Tea Hills gets the tea trip of the season,
   // Wildlife in Nov–Apr gets Wings & Wild (the planner gives it at its own 10 nights), or Leopards & Whales for a group it is not for (matchTrips).
   : ask.feel[0] === "tea" && ask.when ? (share(ask.when, (m) => m === 11 || m <= 3) ? TILE_TRIPS.tea.dry : TILE_TRIPS.tea.wet)
@@ -104,7 +106,7 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
   const hm = !!ask.hm || ask.who === "honeymoon", who = ask.who === "honeymoon" ? "couples" : ask.who;
   const has = (id: string, f: Feel) => hasFeel(things, id, f);
   // May–Sep with Ayurveda: the Retreat keeps up to 28 nights; Winter Sun only from 29 (the planner's nights; home has none) (Dulan, 2026-12-13).
-  const ayurSummer = (!!ask.ayur || feel.includes("ayur")) && summer(when) && (calm?.nights ?? 0) < AYUR_SUMMER_LONG;
+  const ayurSummer = (!!ask.ayur || ayurFirst(feel)) && summer(when) && (calm?.nights ?? 0) < AYUR_SUMMER_LONG;
   return trips.filter((T) => tripAllowed(T, { ...ask, hm }) && !(ayurSummer && T.slug === AYUR_TRIPS.long)).map((T) => {
     const route = routeFor(T.routes, when), days = route?.days ?? T.days; // the route of the guest's month (Dulan, 2026-12-12)
     const D = days.map((d) => ({ ...d, coast: beachDays([d]), place: d.placeText.split(" to ").pop() ?? d.placeText }));

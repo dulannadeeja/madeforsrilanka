@@ -2,7 +2,7 @@
  * Kotiya, the trip planner (website/kotiya-plan.md; the mockup's kSteps, kTrip, kND, kDoAll, kPrice; Dulan 2026-11-28 to 2026-12-01).
  * A few taps → one ready trip, set to the guest's nights, with things to add and the exact price.
  */
-import { daysFor, groupCalm, HONEYMOON_ONLY, paceOf, rankTrips, tooFast, tripAllowed, type MatchThing, type MatchTrip } from "@/lib/match";
+import { ayurFirst, daysFor, groupCalm, HONEYMOON_ONLY, paceOf, rankTrips, tooFast, tripAllowed, type MatchThing, type MatchTrip } from "@/lib/match";
 export { paceOf, tooFast };
 import { priceTrip, type HotelLevel, type PriceSettings, type ExperiencePrice, type TicketPrice, type VehicleCost } from "@/lib/pricing";
 import { cutBlocker, planHeld, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
@@ -47,7 +47,7 @@ export function tileTrip(first: Feel | undefined, mon: number | "none" | undefin
 }
 export { HONEYMOON_ONLY };
 /** The match's trip rule (tripAllowed in match.ts, the same on home, Dulan 2026-12-10) for these answers. */
-const allowed = (a: Answers, t: PlannerTrip | undefined) => !!t && tripAllowed(t, { hm: isHoneymoon(a), ayur: wantsAyur(a) });
+const allowed = (a: Answers, t: PlannerTrip | undefined) => !!t && tripAllowed(t, { hm: isHoneymoon(a), ayur: ayurFirst(a.feel) });
 /** Honeymooners (the group) and the Ayurveda tile (Dulan, 2026-12-10). */
 export const isHoneymoon = (a: Answers) => a.who === "honeymoon";
 export const wantsAyur = (a: Answers) => !!a.feel?.includes("ayur");
@@ -249,9 +249,10 @@ function fixedTrip(a: Answers, trips: Record<string, PlannerTrip>, n: number, md
   // Ayurveda (Dulan, 2026-12-06): 21+ nights Winter Sun (shortened), 10–20 the Ayurveda Retreat (extra beach nights), 8–9 Culture & Calm.
   // May–Sep: Winter Sun (its east-coast route) only for 29+ nights, more than the Retreat can hold (Dulan, 2026-12-13).
   // Ayurveda first, fewer nights than the shortest Ayurveda trip can be cut to: that trip at its shortest (Dulan, 2026-12-14).
-  const ayur = wantsAyur(a), tiny = trips[AYUR_TRIPS.shortest];
+  // Only with Ayurveda as the first tile (Dulan, 2026-12-14): as the 2nd or 3rd tile the first tile's trip wins.
+  const ayur = ayurFirst(a.feel), tiny = trips[AYUR_TRIPS.shortest];
   if (ayur && n >= (inSummer ? AYUR_SUMMER_LONG : 21)) want.push(AYUR_TRIPS.long); else if (ayur && !inSummer && n >= 10 && n <= 20) want.push(AYUR_TRIPS.mid); else if (ayur && !inSummer && n >= 8 && n <= 9) want.push(AYUR_TRIPS.short);
-  else if (a.feel?.[0] === "ayur" && tiny && n < tiny.nights - canCut(a, tiny)) want.push(AYUR_TRIPS.shortest);
+  else if (ayur && tiny && n < tiny.nights - canCut(a, tiny)) want.push(AYUR_TRIPS.shortest);
   if (isHoneymoon(a)) want.push(inSummer ? HONEYMOON_TRIPS.summer : n <= 6 ? HONEYMOON_TRIPS.short : HONEYMOON_TRIPS.main);
   const fx = want.map((w) => trips[w]).find((t) => t && fits.has(t.slug) && (t.treatment || (Math.abs(t.nights - n) <= 5 && canHold(a, t, n)))); // the ayurveda trips have their own night ranges
   if (fx) return fx;
