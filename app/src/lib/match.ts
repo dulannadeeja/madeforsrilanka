@@ -6,7 +6,7 @@
  * Checked against the mockup: match.test-data.json. Months are 0–11.
  */
 import { RULES } from "@/lib/kotiya-rules";
-import { AYUR_SUMMER_LONG, AYUR_TRIPS, FEEL_TAGS, HONEYMOON_TRIPS, TILE_TRIPS, TILE_WEIGHT, type Feel } from "@/lib/trips/tiles";
+import { AYUR_SUMMER_LONG, AYUR_TRIPS, FEEL_TAGS, TILE_WEIGHT, type Feel } from "@/lib/trips/tiles";
 import { BEACH, beachDays, beachPlan, dayLength, isDeparture, isEast, PLACE_WORDS } from "@/lib/trips/days";
 import { planLonger, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
 import { treatmentOptional } from "@/lib/trips/treatment";
@@ -18,6 +18,10 @@ export type Season = keyof typeof SEASONS;
 /** treat: an Ayurveda treatment day (its title says treatment or Ayurveda), for the Ayurveda tile (Dulan, 2026-12-10). */
 export type MatchDay = { dayLabel: string; placeText: string; included: string[]; addOns: string[]; effort?: string; treat?: boolean };
 export type MatchTrip = { slug: string; nights: number; whoFor: string[]; isPick: boolean; seasonType?: string | null;
+  /** The trip's main feeling: the first tile picks from the trips with its own main feeling (Dulan, 2026-12-14). null: none. */
+  main?: Feel | null;
+  /** When the first tile (or the Honeymooners group) picks this trip: nights and months (Dulan, 2026-12-14; `goodPick`). */
+  goodFor?: GoodFor[];
   /** The trip has Ayurveda treatments: shown only when Ayurveda is ticked (tripAllowed), unless they are an option (OPTIONAL_TREATMENT). */
   treatment?: boolean;
   /** The trip's season type: great and OK months, and the note for an OK month. null = good all year. */
@@ -63,16 +67,28 @@ export const tripAllowed = (t: { slug: string; treatment?: unknown }, ask: { hm?
   (!!ask.ayur || ayurFirst(ask.feel) || !t.treatment || treatmentOptional(t.slug)) && (!!ask.hm || ask.who === "honeymoon" || !HONEYMOON_ONLY.includes(t.slug));
 /** Summer for the planner's fixed trips: most of the guest's months are May–Sep. */
 const summer = (when: When | null | undefined) => { const m = when ? monthsOf(when) : []; return m.length > 0 && m.filter((x) => x >= 4 && x <= 8).length * 2 > m.length; };
-/** Home's Best fit when the planner would keep a fixed trip (and the tea trip, below) (fixedTrip; Dulan 2026-12-06, one engine 2026-12-10): with the Ayurveda
- * tile the Ayurveda Retreat (not in summer), for Honeymooners the honeymoon trip (the summer one in summer). Ayurveda goes first. */
-export const fixedBest = (ask: Pick<Ask, "feel" | "who" | "hm" | "when">) =>
-  ayurFirst(ask.feel) && !summer(ask.when) ? AYUR_TRIPS.mid : ask.hm || ask.who === "honeymoon" ? (summer(ask.when) ? HONEYMOON_TRIPS.summer : HONEYMOON_TRIPS.main)
-  // The first tile's trip with a time (Dulan, 2026-12-13; tileTrip in planner.ts). Home has no nights: Tea Hills gets the tea trip of the season,
-  // Wildlife in Nov–Apr gets Wings & Wild (the planner gives it at its own 10 nights), or Leopards & Whales for a group it is not for (matchTrips).
-  : ask.feel[0] === "tea" && ask.when ? (share(ask.when, (m) => m === 11 || m <= 3) ? TILE_TRIPS.tea.dry : TILE_TRIPS.tea.wet)
-  : ask.feel[0] === "wild" && ask.when && share(ask.when, (m) => m >= 10 || m <= 3) ? TILE_TRIPS.wild.long : null;
-/** At least half of the guest's months pass the test. */
-const share = (w: When, f: (m: number) => boolean) => monthsOf(w).filter(f).length * 2 >= monthsOf(w).length;
+/** One "good for" entry of a trip (Dulan, 2026-12-14; `seed/good-for.json`): the first tile (`for`, or "honeymoon" for the Honeymooners group)
+ * picks the trip for min–max nights in these months (at least half of the guest's months). noMonth: also with no month; anyNights: picked even
+ * when Kotiya cannot set it to the nights (it then says its own length); home: home's Best fit (home asks no nights). rank: the order they are checked. */
+export type GoodFor = { for: string; rank: number; min?: number; max?: number; months?: number[]; noMonth?: boolean; anyNights?: boolean; home?: boolean };
+/** The first-tile rule, part 1 (Dulan, 2026-12-14; replaces the Ayurveda night ranges, the honeymoon trips and the tea and wildlife trips):
+ * the first entry, by rank, for the guest's first tile or the Honeymooners group whose nights and months fit, and whose trip `ok` accepts
+ * (home: the trip is ranked; Kotiya: it fits the nights unless `anyNights`). n null: home (only `home` entries, no nights). */
+export function goodPick(trips: readonly MatchTrip[], g: { first?: string | null; honey: boolean; n: number | null; months: readonly number[] | null },
+  ok: (slug: string, e: GoodFor) => boolean): string | null {
+  const all = trips.flatMap((t) => (t.goodFor ?? []).map((e) => ({ slug: t.slug, e }))).sort((x, y) => x.e.rank - y.e.rank);
+  const fits = ({ e }: { e: GoodFor }) => (e.for === g.first || (e.for === "honeymoon" && g.honey))
+    && (g.n === null ? !!e.home : (e.min ?? 0) <= g.n && g.n <= (e.max ?? Infinity))
+    && (!g.months?.length ? !e.months || !!e.noMonth : !e.months || g.months.filter((m) => e.months!.includes(m)).length * 2 >= g.months.length);
+  return all.find((x) => fits(x) && ok(x.slug, x.e))?.slug ?? null;
+}
+/** The first-tile rule, part 2 (Dulan, 2026-12-14): no "good for" entry fits, so the first tile picks the best of the trips with its main feeling
+ * (`MatchTrip.main`) that no season rule marks down (`marked`: the October rule or the rough south-west sea; builder, 2026-12-14, to confirm).
+ * `rows` are the trips left after the filter, best first. null: no trip has that main feeling, so all trips compete. */
+export function firstPick<R>(rows: readonly R[], slugOf: (r: R) => string, markedOf: (r: R) => boolean, first: string | null | undefined,
+  mainOf: (slug: string) => Feel | null | undefined): R | null {
+  return first ? rows.find((r) => mainOf(slugOf(r)) === first && !markedOf(r)) ?? null : null;
+}
 /** Things to do that count for the Ayurveda tile, besides treatment days. */
 const AYUR_THINGS = ["ayurveda"];
 /** Pace by group (Dulan, 2026-12-06), the same on home and in the planner: slow travellers and families with a child under 12
@@ -183,7 +199,7 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
     const cm = (calm?.fewer && tooFast(paceOf(days, T.nights, calm.nights ?? T.nights, { stays: calm.stays?.(T.slug), ask: calm.ask, east: isEast(T.seasonType, route?.variant) })) ? FEWER : 1) * (calm?.noClimb && days.some((d) => d.effort === "Hard") ? RULES.noHardClimbs.value : 1);
     // Honeymoon (Dulan, 2026-12-10): up to +25% for the share of days with a romantic thing to do.
     const rom = hm && D.length ? D.filter((d) => [...d.included, ...d.addOns].some((id) => things[id]?.feelings.includes("rom"))).length / D.length : 0;
-    return { T, D, sf, fit, per, lf, closed, only, score: cm * oc * sw * (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? RULES.favourite.value : 1) * (1 + RULES.romance.value * rom) };
+    return { T, D, sf, fit, per, lf, closed, only, marked: oc < 1 || sw < 1, score: cm * oc * sw * (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? RULES.favourite.value : 1) * (1 + RULES.romance.value * rom) };
   }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score || a.T.nights - b.T.nights || (a.T.slug < b.T.slug ? -1 : 1));
 }
 
@@ -194,10 +210,9 @@ export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, 
   const scored = rankTrips({ ...ask, calm: ask.calm ?? groupCalm(ask.who) }, trips, things);
   if (!scored.length) return [];
   type R = (typeof scored)[number];
-  // Ayurveda and Honeymooners keep the planner's fixed trip as Best fit (fixedBest).
-  // Wildlife: Wings & Wild, else (not for this group, e.g. families) Leopards & Whales (Dulan, 2026-12-13).
-  const fx = fixedBest(ask), fxs = fx === TILE_TRIPS.wild.long ? [fx, TILE_TRIPS.wild.short] : [fx];
-  const b = fxs.map((f) => scored.find((r) => r.T.slug === f)).find(Boolean) ?? scored[0], ok = (r: R) => !feel.length || r.fit >= b.fit / 2;
+  // Best fit: the first-tile rule (goodPick, then firstPick; Dulan 2026-12-14), else the best score.
+  const gp = goodPick(trips, { first: feel[0], honey: !!ask.hm || ask.who === "honeymoon", n: null, months: when ? monthsOf(when) : null }, (slug) => scored.some((r) => r.T.slug === slug));
+  const b = scored.find((r) => r.T.slug === gp) ?? firstPick(scored, (r) => r.T.slug, (r) => r.marked, feel[0], (slug) => trips.find((x) => x.slug === slug)?.main) ?? scored[0], ok = (r: R) => !feel.length || r.fit >= b.fit / 2;
   const sh = scored.find((r) => ok(r) && r.T.nights <= b.T.nights - 2), lo = scored.find((r) => ok(r) && r.T.nights >= b.T.nights + 2);
   const pick: [R, Role][] = [[b, "best"]];
   if (sh) pick.push([sh, "shorter"]);

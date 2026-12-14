@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { goodForOf, mainFeelOf } from "@/db/seed/first-tile";
 import golden from "./planner.test-data.json";
 import data from "@/db/seed/mockup-data.json";
 import xsea from "@/db/seed/xsea.json";
@@ -7,7 +8,7 @@ import { maxShorter, type Day, type Leg, type LatLng } from "@/lib/trips/days";
 import { buildStays, oneNightNewBeach } from "@/lib/trips/liking";
 import POP from "@/db/seed/popularity.json";
 import { settings, experiences } from "@/lib/pricing/test-context";
-import { fixedBest, groupCalm, matchTrips, SEASONS, tripAllowed, type MatchThing, type MatchTrip } from "./match";
+import { groupCalm, matchTrips, SEASONS, tripAllowed, type MatchThing, type MatchTrip } from "./match";
 import { type Feel, cleanAnswers, todayOf, people, isHoneymoon, wantsAyur, alsoTrips, applyPick, chooseTrip, fitsFor, HONEYMOON_ONLY, kotiyaAsk, kotiyaNights, nights, nextStep, pickTripAnswers, undoAfter, paceOf, swapsFor, childAges, nightsDelta, planPrice, steps, thingsFor, type Answers, type PlannerThing, type PlannerTrip } from "./planner";
 import { treatmentOptional } from "@/lib/trips/treatment";
 
@@ -47,7 +48,7 @@ const M = {
     const raw: unknown[][] = t.slug === "the-classic" ? D.STOPS.map((s: { d: string; n: string; e: string }, i: number) => [s.d, s.n, "", s.e, D.CINC[i], D.CADDS[i]])
       : t.alt ? (t.alt.main ?? t.alt.w ?? t.alt.s).d : D.TDAYS[t.slug] ?? [];
     const ft = D.FT[D.TFT[t.slug]];
-    return { slug: t.slug, nights: t.n, whoFor: D.TG[t.slug] ?? [], isPick: !!t.pick, treatment: !!(t as { tx?: unknown }).tx, season: ft ? { great: ft[0], ok: ft[1], okNote: ft[2]?.ok ?? null } : null,
+    return { slug: t.slug, nights: t.n, whoFor: D.TG[t.slug] ?? [], isPick: !!t.pick, treatment: !!(t as { tx?: unknown }).tx, main: mainFeelOf(t.slug), goodFor: goodForOf(t.slug), season: ft ? { great: ft[0], ok: ft[1], okNote: ft[2]?.ok ?? null } : null,
       days: raw.map((d) => ({ dayLabel: d[0] as string, placeText: d[1] as string, included: (d[4] as string[]) ?? [], addOns: (d[5] as string[]) ?? [], effort: d[3] as string, treat: /treatment|Ayurveda/i.test(d[2] as string) })) };
   }),
   things: Object.fromEntries(D.EXP.map((x: { id: string; n: string; f: string[] }) => [x.id, { name: x.n, feelings: x.f ?? [], months: (xsea.months as Record<string, number[]>)[x.id] ?? null }])) as Record<string, MatchThing>,
@@ -147,7 +148,7 @@ describe("Kotiya planner matches the mockup", () => {
       }
     }
     expect(bad.slice(0, 5)).toEqual([]);
-    expect(tried).toBeGreaterThan(6900); // 6,952 since the three new trips went live (Dulan, 2026-12-13; they win some sets and offer fewer extras); 7,212 since the slow trips were rebuilt (answer 8, Dulan 2026-12-13); 7,557 since Leopards & Whales was rebuilt (2026-12-13), its sets are skipped; 8,182 golden set × tick pairs (9,148 before the 4 Elpitiya things left the add-ons, 2026-12-12)
+    expect(tried).toBeGreaterThan(6500); // 6,567 with the first-tile rule (Dulan, 2026-12-14: more sets get a trip with the main feeling, which offers other extras); 6,952 since the three new trips went live (Dulan, 2026-12-13; they win some sets and offer fewer extras); 7,212 since the slow trips were rebuilt (answer 8, Dulan 2026-12-13); 7,557 since Leopards & Whales was rebuilt (2026-12-13), its sets are skipped; 8,182 golden set × tick pairs (9,148 before the 4 Elpitiya things left the add-ons, 2026-12-12)
   }, 90_000); // about 32 s on a busy machine, over the 30 s default (it timed out before the Elpitiya change too)
   it("offers Ayurveda trips only with Ayurveda ticked, and honeymoon trips only for a honeymoon (Dulan, 2026-12-10)", () => {
     for (const g of G) {
@@ -260,7 +261,7 @@ describe("changing one answer", () => {
   });
 });
 
-const ENGINE_SETS = 7128, ENGINE_OTHER = 255; // 255 with the Tea Hills hill-stop rule (Dulan, 2026-12-14). 254 with the half score for south-west beach trips in May–Sep (Dulan, 2026-12-14). 240 since Ayurveda trips need Ayurveda as the first tile (Dulan, 2026-12-14). 267 after the last Kotiya review (Dulan, 2026-12-14): almost all families, whose "fewer hotel changes" check now sees the nights spread and the moving-day detours (Full Island → Family Island instead of The Classic; The Classic → Leopards & Whales), and Ayurveda first under 6 nights (the shortest Ayurveda trip); 250 250 with the stronger "fewer hotel changes" score (x0.4, Dulan 2026-12-14; in the 56 new cases the planner picks a shorter trip stretched to the nights, never a longer one); 194 with the first-tile trips (wildlife, tea) and October inland first (local experts, Dulan 2026-12-13); // 196 with the slow trips rebuilt (answer 8, Dulan 2026-12-13); // 198 with the wildlife trips in the south (Dulan, 2026-12-13); // 254 since A Month in the Sun shows to all (Dulan, 2026-12-13); // 287 with the trips without Elpitiya (Dulan, 2026-12-12; "wrong" stays empty); // 93 after the slower routes, 88 after the who-for check, 241 with extra nights at stops, 249 with nights by liking (all 2026-12-11); 221 with Little Trackers (2026-12-12): home and Kotiya now both pick it for many Oct–Nov family sets
+const ENGINE_SETS = 7128, ENGINE_OTHER = 275; // 275 with the first-tile rule (Dulan, 2026-12-14; 20 more sets where Kotiya, at home's nights, picks another trip than home: in the step 4 compare for Dulan); 255 with the Tea Hills hill-stop rule (Dulan, 2026-12-14). 254 with the half score for south-west beach trips in May–Sep (Dulan, 2026-12-14). 240 since Ayurveda trips need Ayurveda as the first tile (Dulan, 2026-12-14). 267 after the last Kotiya review (Dulan, 2026-12-14): almost all families, whose "fewer hotel changes" check now sees the nights spread and the moving-day detours (Full Island → Family Island instead of The Classic; The Classic → Leopards & Whales), and Ayurveda first under 6 nights (the shortest Ayurveda trip); 250 250 with the stronger "fewer hotel changes" score (x0.4, Dulan 2026-12-14; in the 56 new cases the planner picks a shorter trip stretched to the nights, never a longer one); 194 with the first-tile trips (wildlife, tea) and October inland first (local experts, Dulan 2026-12-13); // 196 with the slow trips rebuilt (answer 8, Dulan 2026-12-13); // 198 with the wildlife trips in the south (Dulan, 2026-12-13); // 254 since A Month in the Sun shows to all (Dulan, 2026-12-13); // 287 with the trips without Elpitiya (Dulan, 2026-12-12; "wrong" stays empty); // 93 after the slower routes, 88 after the who-for check, 241 with extra nights at stops, 249 with nights by liking (all 2026-12-11); 221 with Little Trackers (2026-12-12): home and Kotiya now both pick it for many Oct–Nov family sets
 // One engine (Dulan, 2026-12-10): home "Plan your kind of trip" and the planner give the same trip for the same answers.
 describe("one engine with home", () => {
   const F: Feel[] = ["wild", "beach", "hist", "tea", "adv", "loc", "ayur"];
@@ -323,13 +324,14 @@ describe("Ayurveda tile and Honeymooners", () => {
     expect(chooseTrip(ask({ who: "honeymoon", len: 10 }), trips, M, things).slug).toBe("honeymoon");
     expect(chooseTrip(ask({ who: "honeymoon", len: 10, mon: 6 }), trips, M, things).slug).toBe("summer-honeymoon");
     expect(matchTrips({ feel: ["beach"], who: "honeymoon", when: [1] }, M.trips, M.things)[0].slug).toBe("honeymoon");
-    expect(fixedBest({ feel: ["beach"], who: "couples", when: [1] })).toBeNull();
+    expect(["honeymoon", "summer-honeymoon"]).not.toContain(matchTrips({ feel: ["beach"], who: "couples", when: [1] }, M.trips, M.things)[0].slug);
     expect(people({ who: "honeymoon" })).toEqual([2, 0]);
     expect(steps({ who: "honeymoon" })).not.toContain("kids");
   });
   it("Ayurveda goes before the honeymoon trip, outside summer", () => {
-    expect(fixedBest({ feel: ["ayur"], who: "honeymoon", when: [1] })).toBe("ayurveda-retreat");
-    expect(fixedBest({ feel: ["ayur"], who: "honeymoon", when: [6] })).toBe("summer-honeymoon");
+    // The "good for" list checks Ayurveda before the Honeymooners' trips (seed/good-for.json, Dulan 2026-12-14).
+    expect(matchTrips({ feel: ["ayur"], who: "honeymoon", when: [1] }, M.trips, M.things)[0].slug).toBe("ayurveda-retreat");
+    expect(matchTrips({ feel: ["ayur"], who: "honeymoon", when: [6] }, M.trips, M.things)[0].slug).toBe("summer-honeymoon");
   });
   it("a third tile counts, the first most; a fourth is not kept", () => {
     const two = matchTrips({ feel: ["hist", "tea"], who: "couples", when: [1] }, M.trips, M.things)[0].slug;

@@ -47,6 +47,7 @@ describe("three new trips (2026-12-13)", () => {
     const file = readFileSync("src/db/migrations/0052_new_trips.sql", "utf8");
     for (let i = 0; i < 2; i++) for (const s of file.split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
     for (const s of readFileSync("src/db/migrations/0053_audit_fixes.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0053: the expert audit fixes (Dulan, 2026-12-14)
+    for (const s of readFileSync("src/db/migrations/0054_main_feel.sql", "utf8").split("--> statement-breakpoint")) if (s.trim() && !s.includes("ALTER TABLE")) await pg.exec(s); // 0054: the main feeling of each trip (Dulan, 2026-12-14)
     expect(await snap()).toBe(want);
   }, 120_000);
 });

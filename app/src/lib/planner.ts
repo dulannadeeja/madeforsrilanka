@@ -3,14 +3,14 @@
  * A few taps → one ready trip, set to the guest's nights, with things to add and the exact price.
  */
 import { RULES } from "@/lib/kotiya-rules";
-import { ayurFirst, daysFor, groupCalm, HONEYMOON_ONLY, paceOf, rankTrips, tooFast, tripAllowed, type MatchThing, type MatchTrip } from "@/lib/match";
+import { ayurFirst, firstPick, goodPick, groupCalm, HONEYMOON_ONLY, paceOf, rankTrips, tooFast, tripAllowed, type MatchThing, type MatchTrip } from "@/lib/match";
 export { paceOf, tooFast };
 import { priceTrip, type HotelLevel, type PriceSettings, type ExperiencePrice, type TicketPrice, type VehicleCost } from "@/lib/pricing";
 import { cutBlocker, planHeld, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
 import { beachKm, type PlannerCost } from "@/lib/trips/cost-info";
 import { ayxAllowed, treatmentFor, treatmentOptional } from "@/lib/trips/treatment";
-import { AYUR_SUMMER_LONG, AYUR_TRIPS, FEEL_TAGS, HONEYMOON_TRIPS, LEVELS, NEEDS, TILE_TRIPS, type Feel, type Need } from "@/lib/trips/tiles";
-export { AYUR_SUMMER_LONG, AYUR_TRIPS, FEEL_TAGS, HONEYMOON_TRIPS, LEVELS, NEEDS, TILE_TRIPS, type Feel, type Need };
+import { AYUR_SUMMER_LONG, AYUR_TRIPS, FEEL_TAGS, HONEYMOON_TRIPS, LEVELS, NEEDS, type Feel, type Need } from "@/lib/trips/tiles";
+export { AYUR_SUMMER_LONG, AYUR_TRIPS, FEEL_TAGS, HONEYMOON_TRIPS, LEVELS, NEEDS, type Feel, type Need };
 
 /** "honeymoon": Honeymooners, a group of its own (Dulan, 2026-12-10; replaces the couple's honeymoon question). */
 export type Who = "friends" | "couple" | "honeymoon" | "family" | "slow" | "solo";
@@ -40,12 +40,6 @@ export const SPECIAL_TRIPS: Record<Exclude<Special, "been">, [string | null, str
 };
 /** May–Sep (months 4–8). */
 const isSummer = (m: Answers["mon"]) => typeof m === "number" && m >= 4 && m <= 8;
-export function tileTrip(first: Feel | undefined, mon: number | "none" | undefined, n: number): string | null {
-  if (typeof mon !== "number") return null;
-  if (first === "wild" && (mon >= 10 || mon <= 3)) return n >= 5 && n <= 8 ? TILE_TRIPS.wild.short : n >= 9 && n <= 14 ? TILE_TRIPS.wild.long : null;
-  if (first === "tea" && n >= 4 && n <= 9) return mon === 11 || mon <= 3 ? TILE_TRIPS.tea.dry : TILE_TRIPS.tea.wet;
-  return null;
-}
 export { HONEYMOON_ONLY };
 /** The match's trip rule (tripAllowed in match.ts, the same on home, Dulan 2026-12-10) for these answers. */
 const allowed = (a: Answers, t: PlannerTrip | undefined) => !!t && tripAllowed(t, { hm: isHoneymoon(a), ayur: ayurFirst(a.feel) });
@@ -238,35 +232,10 @@ export function fitsFor(a: Answers, trips: Record<string, PlannerTrip>, m: Match
     .filter((r) => !!trips[r.T.slug])
     .filter((r) => canHold(a, trips[r.T.slug], n) && n >= r.T.nights - canCut(a, trips[r.T.slug]))
     .filter((r) => n <= STRETCH * r.T.nights) // a trip is stretched to at most double its nights (Dulan, 2026-12-14)
-    .map((r) => ({ slug: r.T.slug, nights: r.T.nights, fit: r.fit, s: (r.score / r.lf) * Math.max(RULES.nightChange.value.floor, 1 - RULES.nightChange.value.perNight * Math.abs(n - r.T.nights)) * (been && CLASSIC_LOOP.includes(r.T.slug) ? RULES.beenBefore.value : 1) }))
+    .map((r) => ({ slug: r.T.slug, nights: r.T.nights, fit: r.fit, marked: r.marked, s: (r.score / r.lf) * Math.max(RULES.nightChange.value.floor, 1 - RULES.nightChange.value.perNight * Math.abs(n - r.T.nights)) * (been && CLASSIC_LOOP.includes(r.T.slug) ? RULES.beenBefore.value : 1) }))
     .sort((x, y) => y.s - x.s || Math.abs(x.nights - n) - Math.abs(y.nights - n) || (x.slug < y.slug ? -1 : 1));
 }
 
-/** Honeymoon and ayurveda keep their fixed trips (special stays the match can't see): honeymoon when the nights are within 5, ayurveda by its night ranges (Dulan, 2026-12-06). */
-function fixedTrip(a: Answers, trips: Record<string, PlannerTrip>, n: number, md: MatchData) {
-  // Only a trip for this group and month, as on home (one engine, Dulan 2026-12-10): no Ayurveda Retreat for families.
-  const fits = new Set(ranked(a, md, n, trips).map((r) => r.T.slug));
-  const inSummer = isSummer(a.mon), want: string[] = [];
-  // Ayurveda (Dulan, 2026-12-06): 21+ nights Winter Sun (shortened), 10–20 the Ayurveda Retreat (extra beach nights), 8–9 Culture & Calm.
-  // May–Sep: Winter Sun (its east-coast route) only for 29+ nights, more than the Retreat can hold (Dulan, 2026-12-13).
-  // Ayurveda first, fewer nights than the shortest Ayurveda trip can be cut to: that trip at its shortest (Dulan, 2026-12-14).
-  // Only with Ayurveda as the first tile (Dulan, 2026-12-14): as the 2nd or 3rd tile the first tile's trip wins.
-  const ayur = ayurFirst(a.feel), tiny = trips[AYUR_TRIPS.shortest];
-  if (ayur && n >= (inSummer ? AYUR_SUMMER_LONG : 21)) want.push(AYUR_TRIPS.long); else if (ayur && !inSummer && n >= 10 && n <= 20) want.push(AYUR_TRIPS.mid); else if (ayur && !inSummer && n >= 8 && n <= 9) want.push(AYUR_TRIPS.short);
-  else if (ayur && tiny && n < tiny.nights - canCut(a, tiny)) want.push(AYUR_TRIPS.shortest);
-  if (isHoneymoon(a)) want.push(inSummer ? HONEYMOON_TRIPS.summer : n <= 6 ? HONEYMOON_TRIPS.short : HONEYMOON_TRIPS.main);
-  const fx = want.map((w) => trips[w]).find((t) => t && fits.has(t.slug) && (t.treatment || (Math.abs(t.nights - n) <= 5 && canHold(a, t, n)))); // the ayurveda trips have their own night ranges
-  if (fx) return fx;
-  // The first tile's own trip (Dulan, 2026-12-13): only when it is for this group and month and can be set to the nights, like any trip:
-  // at most double its nights, and not mostly one-night stops for a guest who wants fewer hotel changes (builder, 2026-12-14, to confirm).
-  const tt = trips[tileTrip(a.feel?.[0], a.mon, n) ?? ""];
-  return tt && fits.has(tt.slug) && canHold(a, tt, n) && n >= tt.nights - canCut(a, tt) && n <= STRETCH * tt.nights && !(fewerMoves(a) && tooFastAt(a, md, tt, n)) ? tt : undefined;
-}
-/** Would this trip at n nights be mostly one-night stops (the "fewer hotel changes" test of rankTrips)? */
-function tooFastAt(a: Answers, md: MatchData, t: PlannerTrip, n: number) {
-  const mt = md.trips.find((x) => x.slug === t.slug);
-  return !!mt && tooFast(paceOf(daysFor(mt, typeof a.mon === "number" ? [a.mon] : null), mt.nights, n, { stays: t.stays, ask: likeAsk(a, false), east: t.east }));
-}
 
 /** The ticked chips that name things (not "been"), in the fixed order. */
 export const specials = (a: Answers) => SPECIALS.filter((c): c is Exclude<Special, "been"> => c !== "been" && !!a.sp?.includes(c));
@@ -301,9 +270,9 @@ export function chooseTrip(a: Answers, trips: Record<string, PlannerTrip>, m: Ma
   return choose(a, trips, m).t;
 }
 
-/** How Kotiya chose the trip (the reasons, rules clean-up step 3, Dulan 2026-12-14): the guest's own pick, a fixed trip (Ayurveda, honeymoon,
- * the first tile's own trip), the best score, the closest trip when none reaches the nights, or the start trip before the nights. */
-export type ChosenHow = "pick" | "fixed" | "best" | "closest" | "start";
+/** How Kotiya chose the trip (the reasons, rules clean-up step 3, Dulan 2026-12-14): the guest's own pick, the first-tile rule
+ * (`firstPick`: the Honeymooners' trips, or a trip with the first tile's main feeling), the best score, the closest trip when none reaches the nights, or the start trip before the nights. */
+export type ChosenHow = "pick" | "first" | "best" | "closest" | "start";
 /** Kotiya's reasons for a trip: how it was chosen, the tiles it has something for (in tap order), and the month (great or OK; null: all year or no month). */
 export type TripWhy = { slug: string; how: ChosenHow; tiles: Feel[]; month: "great" | "ok" | null };
 
@@ -321,8 +290,14 @@ function choose(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData): {
   if (!n) return { t: by("the-classic"), how: "start" };
   const L = fitsFor(a, trips, m);
   if (a.tpick && L.some((r) => r.slug === a.tpick)) return { t: by(a.tpick), how: "pick" };
-  const fx = fixedTrip(a, trips, n, m);
-  if (fx) return { t: fx, how: "fixed" };
+  // The first-tile rule (Dulan, 2026-12-14; replaces the Ayurveda night ranges, the honeymoon trip and the tea and wildlife trips): Honeymooners
+  // pick from their own trips, else the first tile from the trips with its main feeling, among the trips that fit the nights and the month.
+  const inRank = new Set(ranked(a, m, n, trips).map((r) => r.T.slug)), fits = new Set(L.map((r) => r.slug));
+  const gp = goodPick(m.trips, { first: a.feel?.[0], honey: isHoneymoon(a), n, months: typeof a.mon === "number" ? [a.mon] : null },
+    (slug, e) => !!trips[slug] && inRank.has(slug) && (!!e.anyNights || fits.has(slug)));
+  if (gp) return { t: by(gp), how: "first" };
+  const fp = firstPick(L, (r) => r.slug, (r) => r.marked, a.feel?.[0], (slug) => m.trips.find((x) => x.slug === slug)?.main);
+  if (fp) return { t: by(fp.slug), how: "first" };
   // "Anything special?" never changes the trip (Dulan, 2026-12-14; replaces the 2026-12-06 chip rule): the best trip for the tiles stays; a chip's
   // thing it can add is pre-ticked (`chipAdds`), and one it cannot add is named on the result ("Not on this trip: …", `Plan.spAsk`).
   if (L.length) return { t: by(L[0].slug), how: "best" };

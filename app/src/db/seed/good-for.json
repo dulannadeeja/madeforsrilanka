@@ -1,0 +1,16 @@
+{
+  "_note": "Good for (Dulan, 2026-12-14, rules clean-up step 4): the trip the first tile (or the Honeymooners group) picks for these nights and months, copied from the rules before the clean-up. Checked in rank order; the first entry that applies and fits wins, else the best trip with the tile's main feeling. min/max: nights; months: 0-11 (none: any; at least half of the guest's months must be in it); noMonth: also when the guest has no month; anyNights: picked even when Kotiya cannot set it to the nights (it then says its own length); home: home's Best fit (home asks no nights).",
+  "entries": [
+    {"trip": "winter-sun", "for": "ayur", "min": 21, "noMonth": true, "anyNights": true},
+    {"trip": "ayurveda-retreat", "for": "ayur", "min": 10, "max": 20, "months": [9, 10, 11, 0, 1, 2, 3], "noMonth": true, "anyNights": true, "home": true},
+    {"trip": "culture-calm", "for": "ayur", "min": 8, "max": 9, "months": [9, 10, 11, 0, 1, 2, 3], "noMonth": true, "anyNights": true},
+    {"trip": "slow-coast-healing", "for": "ayur", "max": 7, "noMonth": true, "anyNights": true},
+    {"trip": "beach-romance", "for": "honeymoon", "max": 6, "months": [9, 10, 11, 0, 1, 2, 3], "noMonth": true},
+    {"trip": "honeymoon", "for": "honeymoon", "min": 7, "max": 14, "months": [9, 10, 11, 0, 1, 2, 3], "noMonth": true, "home": true},
+    {"trip": "summer-honeymoon", "for": "honeymoon", "min": 5, "max": 15, "months": [4, 5, 6, 7, 8], "home": true},
+    {"trip": "wildlife-birds", "for": "wild", "min": 9, "max": 14, "months": [10, 11, 0, 1, 2, 3], "home": true},
+    {"trip": "wildlife-whales", "for": "wild", "min": 5, "max": 8, "months": [10, 11, 0, 1, 2, 3], "home": true},
+    {"trip": "hills-sea-breeze", "for": "tea", "min": 4, "max": 9, "months": [11, 0, 1, 2, 3], "home": true},
+    {"trip": "tea-hills-trains", "for": "tea", "min": 4, "max": 9, "months": [4, 5, 6, 7, 8, 9, 10], "home": true}
+  ]
+}

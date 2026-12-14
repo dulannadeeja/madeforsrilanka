@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getPlannerData } from "@/lib/data/planner";
 import { getMatchData } from "@/lib/data/match";
 import { matchTrips } from "@/lib/match";
-import { canCut, chooseTrip, kotiyaNights, tileTrip, tripsFor, type Answers } from "@/lib/planner";
+import { canCut, chooseTrip, kotiyaNights, tripsFor, type Answers } from "@/lib/planner";
 
 // The local experts' review, big findings 1–3 (Dulan, 2026-12-13; decisions.md).
 const WHOS = ["couple", "friends", "solo", "slow"] as const;
@@ -15,8 +15,9 @@ describe("first tile and October rules (Dulan, 2026-12-13)", () => {
       for (const len of [5, 7, 8]) expect(chooseTrip({ who, mon, len, feel: ["wild"] } as Answers, P.trips, P.match, P.things).slug, `${who} ${mon} ${len}`).toBe("wildlife-whales");
       for (const len of [9, 10, 14]) expect(chooseTrip({ who, mon, len, feel: ["wild"] } as Answers, P.trips, P.match, P.things).slug, `${who} ${mon} ${len}`).toBe("wildlife-birds");
     }
-    expect(tileTrip("wild", 6, 7)).toBeNull(); // other months keep the score
-    expect(tileTrip("beach", 0, 7)).toBeNull();
+    // Other months: no "good for" entry, so the best Wildlife trip by score (the first-tile rule, Dulan 2026-12-14).
+    const june = chooseTrip({ who: "couple", mon: 6, len: 7, feel: ["wild"] } as Answers, P.trips, P.match, P.things).slug;
+    expect(P.match.trips.find((x) => x.slug === june)?.main).toBe("wild");
   }, 120_000);
 
   it("Tea Hills first, 5–9 nights: Misty Hills & Sea Breeze in Dec–Apr, Misty Hills & the Blue Train in May–Nov (up to 8 nights)", async () => {

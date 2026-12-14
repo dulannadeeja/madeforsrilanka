@@ -5,6 +5,7 @@ import * as t from "@/db/schema";
 import { getDb } from "./db";
 import { costModelOn, optionSelling, priceTrip, settingsFromRows, type HotelLevel, type ExperiencePrice, type TicketPrice, type TripCost } from "@/lib/pricing";
 import type { SeasonType } from "@/lib/seasons";
+import type { GoodFor } from "@/lib/match";
 import { beachDays, hardDays, isEast, type Day } from "@/lib/trips/days";
 import { tripCost, tripTickets } from "@/lib/trips/cost-info";
 import { getCostData } from "./cost";
@@ -15,6 +16,10 @@ export type TripSummary = {
   slug: string; name: string; plainName: string | null; plainLine: string | null; nights: number; image: string | null; pickThisIf: string | null;
   bestMonthsText: string | null; startStops: string[]; whoFor: string[]; themes: string[]; isPick: boolean;
   listOnlyUnderTheme: string | null; seasonType: string | null;
+  /** The trip's main feeling (a tile id), or null (Dulan, 2026-12-14). */
+  mainFeel: string | null;
+  /** When the first tile picks this trip (Dulan, 2026-12-14). */
+  goodFor: GoodFor[];
   /** The trip has Ayurveda treatments (the match shows it only when Ayurveda is ticked). */
   treatment: boolean;
   /** price per person for 2 adults, per hotel level, and with own hotels */
@@ -70,7 +75,7 @@ export const getCatalog = cache(async () => {
     return {
       slug: x.slug, name: x.name, plainName: x.plainName, plainLine: x.plainLine, nights: x.nights, image: x.image, pickThisIf: x.pickThisIf,
       bestMonthsText: x.bestMonthsText, startStops: x.startStops, whoFor: x.whoFor, themes: x.themes, isPick: x.isPick,
-      listOnlyUnderTheme: x.listOnlyUnderTheme, seasonType: x.seasonType, treatment: !!x.treatmentLabel,
+      listOnlyUnderTheme: x.listOnlyUnderTheme, seasonType: x.seasonType, mainFeel: x.mainFeel ?? null, goodFor: (x.goodFor ?? []) as GoodFor[], treatment: !!x.treatmentLabel,
       from: { Simple: p.Simple.perPerson, Boutique: p.Boutique.perPerson, Luxury: p.Luxury.perPerson, own: price(x, "Simple", true).perPerson },
       totalFor2: { Simple: p.Simple.total, Boutique: p.Boutique.total, Luxury: p.Luxury.total },
       // Home "Plan your kind of trip" shows the price for the group picked (Dulan, 2026-12-07): 1 adult, or 2 adults + 1 child (sample age 8).

@@ -3,6 +3,8 @@ import { getMatchData } from "@/lib/data/match";
 import { RULES } from "@/lib/kotiya-rules";
 import { BANS, rankTrips } from "@/lib/match";
 import type { Feel } from "@/lib/trips/tiles";
+import MAIN_FEEL from "@/db/seed/main-feel.json";
+import GOOD_FOR from "@/db/seed/good-for.json";
 
 // The rules clean-up (Dulan, 2026-12-14): one rules table, and one filter stage before the scores.
 describe("Kotiya's rules table and filter", () => {
@@ -13,6 +15,13 @@ describe("Kotiya's rules table and filter", () => {
     }
     for (const b of BANS) expect(b.decided, b.id).toMatch(/2026-1[12]-\d\d/);
     expect(new Set(BANS.map((b) => b.id)).size).toBe(BANS.length);
+  });
+
+  it("the main feelings and the \"good for\" list name real trips and tiles (Dulan, 2026-12-14)", async () => {
+    const M = await getMatchData(), slugs = new Set(M.trips.map((t) => t.slug)), tiles = ["wild", "beach", "hist", "tea", "adv", "loc", "ayur"];
+    for (const [slug, f] of Object.entries(MAIN_FEEL)) if (!slug.startsWith("_")) { expect(slugs.has(slug), slug).toBe(true); expect(tiles).toContain(f); }
+    for (const e of GOOD_FOR.entries) { expect(slugs.has(e.trip), e.trip).toBe(true); expect([...tiles, "honeymoon"]).toContain(e.for); }
+    for (const t of M.trips) for (const e of t.goodFor ?? []) expect(GOOD_FOR.entries[e.rank].trip, t.slug).toBe(t.slug); // the database matches the list
   });
 
   it("a banned trip is never ranked, at any score", async () => {
@@ -38,11 +47,11 @@ describe("Kotiya's reasons", () => {
     const P = await getPlannerData();
     const ask = (x: object) => ({ level: "Boutique", do: [], ...x }) as import("@/lib/planner").Answers;
     const ayur = whyTrip(ask({ who: "couple", mon: 0, len: 12, feel: ["ayur"] }), P.trips, P.match);
-    expect([ayur.slug, ayur.how]).toEqual([AYUR_TRIPS.mid, "fixed"]);
+    expect([ayur.slug, ayur.how]).toEqual([AYUR_TRIPS.mid, "first"]);
     expect(ayur.tiles).toEqual(["ayur"]);
     const tea = whyTrip(ask({ who: "couple", mon: 1, len: 10, feel: ["tea", "wild"] }), P.trips, P.match);
     expect(tea.tiles[0]).toBe("tea");
-    expect(["best", "fixed"]).toContain(tea.how);
+    expect(["best", "first"]).toContain(tea.how);
     expect(whyTrip(ask({ who: "couple", feel: ["tea"] }), P.trips, P.match).how).toBe("start");
     const other = P.trips[tea.slug === "the-classic" ? "first-love" : "the-classic"].slug;
     const picked = ask({ who: "couple", mon: 1, len: 10, feel: ["tea", "wild"], tpick: other });

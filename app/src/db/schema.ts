@@ -178,6 +178,9 @@ export const trips = pgTable("trips", {
   listOnlyUnderTheme: text("list_only_under_theme"), // e.g. a trip shown only under "faith"
   treatmentLabel: text("treatment_label"), // e.g. "Ayurveda treatments, 10 days"
   treatmentPerPersonUsd: integer("treatment_per_person_usd"),
+  mainFeel: text("main_feel"), // the trip's main feeling, one of the 7 tiles; the first tile picks from these (Dulan, 2026-12-14). null: none
+  // When the first tile (or the Honeymooners group) picks this trip: nights, months, rank (Dulan, 2026-12-14; seed/good-for.json, match.ts goodPick)
+  goodFor: jsonb("good_for").$type<{ for: string; rank: number; min?: number; max?: number; months?: number[]; noMonth?: boolean; anyNights?: boolean; home?: boolean }[]>().notNull().default([]),
   isSample: boolean("is_sample").notNull().default(true),
 });
 

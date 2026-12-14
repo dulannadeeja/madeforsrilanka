@@ -16,13 +16,6 @@ export const AYUR_TRIPS = { long: "winter-sun", mid: "ayurveda-retreat", short: 
 /** May–Sep: Ayurveda guests get Winter Sun (its east-coast route) only from 29 nights, more than the Retreat holds (Dulan, 2026-12-13). */
 export const AYUR_SUMMER_LONG = 29;
 export const HONEYMOON_TRIPS = { summer: "summer-honeymoon", short: "beach-romance", main: "honeymoon" } as const;
-/**
- * Trips for the first tile (local experts' review, Dulan 2026-12-13): Wildlife first in November–April gets Leopards & Whales for
- * 5–8 nights and Wings & Wild for 9–14; Tea Hills first gets, for 5–9 nights, Misty Hills & Sea Breeze in December–April and
- * Misty Hills & the Blue Train in May–November (also at 4 nights, the Blue Train's own length, so home and Kotiya agree: builder, to confirm).
- * Stretched or cut by liking, as any trip. null: no rule for these answers.
- */
-export const TILE_TRIPS = { wild: { short: "wildlife-whales", long: "wildlife-birds" }, tea: { dry: "hills-sea-breeze", wet: "tea-hills-trains" } } as const;
 export const FEEL_TAGS: Record<Feel, string[]> = { wild: ["wild"], beach: ["beach"], hist: ["hist"], tea: ["calm"], adv: ["adv"], loc: ["loc"], ayur: [] }; // Ayurveda: treatment days and the massage (match.ts)
 export const LEVELS: HotelLevel[] = ["Simple", "Boutique", "Luxury"];
 /** The weight of the 1st, 2nd and 3rd tile (Dulan 2026-12-10: 100/60/40), for the match score and for liking a stop. */

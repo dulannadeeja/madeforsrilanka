@@ -74,7 +74,7 @@ describe("third Kotiya review (2026-12-14)", () => {
 
 describe("Ayurveda as the 2nd or 3rd tile (Dulan, 2026-12-14)", () => {
   it("the first tile's trip wins: no trip with treatments, on home and in Kotiya; the Ayurveda extra is still in the price", async () => {
-    const { fixedBest, tripAllowed } = await import("@/lib/match"), { planPrice } = await import("@/lib/planner");
+    const { matchTrips, tripAllowed } = await import("@/lib/match"), { planPrice } = await import("@/lib/planner");
     const P = await getPlannerData();
     for (const first of ["adv", "wild", "tea", "beach"] as const) for (const mon of [1, 9]) for (const len of [8, 10, 14, 16, 24]) {
       const a = { who: "solo", mon, len, feel: [first, "ayur"], level: "Boutique", pace: [] } as unknown as Answers;
@@ -82,7 +82,7 @@ describe("Ayurveda as the 2nd or 3rd tile (Dulan, 2026-12-14)", () => {
       expect(!t.treatment || t.slug === "winter-sun", at).toBe(true); // A Month in the Sun's treatments are an option (ticked here)
       if (!t.treatment) expect(planPrice(a, t, P.settings, P.prices, P.vehicles).lines.some((l) => /ayurveda/i.test(l.key)), at).toBe(true);
     }
-    expect(fixedBest({ feel: ["adv", "ayur"], when: [1] })).not.toBe("ayurveda-retreat");
+    expect(matchTrips({ feel: ["adv", "ayur"], when: [1] }, P.match.trips, P.match.things)[0].slug).not.toBe("ayurveda-retreat");
     expect(tripAllowed({ slug: "ayurveda-retreat", treatment: {} }, { feel: ["wild", "ayur"] })).toBe(false);
     expect(tripAllowed({ slug: "ayurveda-retreat", treatment: {} }, { feel: ["ayur", "wild"] })).toBe(true);
   }, 300_000);
