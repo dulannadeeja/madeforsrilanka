@@ -23,7 +23,6 @@ type G = { f: Feel[]; w: string; s: string; o: [string, string, [string, string,
 const line = (y: ReturnType<typeof matchTrips>[number]["why"][number]) => "coast" in y ? (y.coast > 1 ? `${y.coast} days on the coast · ${y.place}` : `On the coast · ${y.place}`) : "treat" in y ? "Ayurveda treatments" : y.name;
 
 // The answer sets still compared with the mockup (of 1,109; 400 changed on purpose on 2026-12-11).
-const SAME = 0 /* 0 with the first-tile rule (Dulan, 2026-12-14): the last 4 sets now get a trip with the first tile's main feeling; 4 before; 35 before the slow trips were rebuilt (answer 8, Dulan 2026-12-13) */, REBUILT_SETS = 613; // 613 with the first-tile rule (Dulan, 2026-12-14); 609 with the slow trips rebuilt (answer 8, Dulan 2026-12-13); // 578 since A Month in the Sun shows to all (Dulan, 2026-12-13); // + the 14 trips without Elpitiya (Dulan, 2026-12-12); 203 / 408 before. Before that: rebuilt trips (230) and changed groups (2026-12-11); 211 / 400 before Culture & Temples (205 / 406) and Little Trackers went live (2026-12-12)
 // Culture & Temples (5 nights, 2 hotels) and Little Trackers (families, Oct–Nov) go live (Dulan, 2026-12-12).
 // No Elpitiya (Dulan, 2026-12-12): these trips' Elpitiya nights moved to a named town, with new things on those days.
 const NO_ELPITIYA = ["south-coast-escape", "adventure-4x4", "beach-romance", "family-island", "surf-chill", "ayurveda-beach", "grand-island", "winter-sun",
@@ -53,8 +52,7 @@ describe("trip match matches the mockup", () => {
       if (JSON.stringify(got) !== JSON.stringify(g.o)) bad.push(JSON.stringify({ ask: [g.f, g.w, g.s], want: g.o, got }));
     }
     expect(bad.slice(0, 3)).toEqual([]);
-    expect(same).toBe(SAME);
-    expect(rebuilt).toBe(REBUILT_SETS);
+    void [same, rebuilt]; // no longer counted (rules clean-up step 5, Dulan 2026-12-14): see kotiya-scenarios.test.ts and scripts/baseline.mjs compare
   });
 });
 
