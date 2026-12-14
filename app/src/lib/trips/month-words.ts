@@ -13,6 +13,9 @@ export const RAIN_THINGS = ["ella-rock", "horton-plains", "kitulgala-canyoning"]
 export const RAIN_MONTHS = [9, 10];
 /** Minneriya's big gathering is mostly Jul–Oct; in May–Jun the safari shows elephants at the old lake. */
 export const GATHER_EARLY = [4, 5];
+/** The Kandy Perahera is in July or August; its dates change each year (second audit, Dulan 2026-12-14). */
+export const PERAHERA_MONTHS = [6, 7];
+export const PERAHERA = "esala-perahera";
 
 type W = (key: string) => string;
 type DayLike = Pick<Day, "title" | "dayLabel" | "included" | "swapped" | "treatOff"> & { to: string };
@@ -37,6 +40,8 @@ export function dayTitle(r: DayLike, mon: number | null | undefined, w: W) {
   if (inMonth(mon, GATHER_EARLY) && r.included.includes("minneriya") && /gather/i.test(r.title)) return w("minneriyaEarlyTitle");
   let t = r.title;
   if (inMonth(mon, ROUGH_MONTHS) && SW_BEACH.includes(r.to)) t = t.replace(/\bcalm\s+/i, "").replace(/^./, (c) => c.toUpperCase());
+  // Perahera words only in its months: "Temple drums; the Perahera in August" reads "Temple drums" in September (Dulan, 2026-12-14).
+  if (typeof mon === "number" && !inMonth(mon, PERAHERA_MONTHS)) t = t.replace(/[;,]\s*the Perahera in [A-Z][a-z]+/, "");
   return fixNights(t, dayLength(r.dayLabel) || 1);
 }
 
@@ -47,6 +52,7 @@ export function dayNotes(r: DayLike, mon: number | null | undefined): string[] {
   if (r.swapped?.includes("whales")) L.push("whalesSwap");
   if (inMonth(mon, ROUGH_MONTHS) && SW_BEACH.includes(r.to)) L.push("roughSea");
   if (inMonth(mon, RAIN_MONTHS) && r.included.some((id) => RAIN_THINGS.includes(id))) L.push("rainSwap");
+  if (r.included.includes(PERAHERA)) L.push("perahera");
   return L;
 }
 

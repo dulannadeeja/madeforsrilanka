@@ -93,6 +93,8 @@ const inSeason = (place: string, when: When | null | undefined) => {
 
 /** Focus weight: a trip with no fitting day keeps 60% of its score (tested over 1,110 asks, 2026-12-05). */
 const FB = 0.6;
+/** "Fewer hotel changes": a trip with too many one-night stops scores x0.4 (-60%; was x0.6; Dulan 2026-12-14, the number is the builder's, to confirm). */
+export const FEWER = 0.4;
 /** Every trip with its score, best first (score 0 left out: a bad month, or not for families). The mockup's kRank. */
 export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, MatchThing>) {
   const { feel, when, calm } = ask;
@@ -135,7 +137,7 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
     // spent at a coast out of its season (in October the east coast), so beach trips don't win on their other things.
     const oct = !!mo && mo.includes(9) && !feel.includes("beach");
     const oc = oct ? Math.max(0, 1 - 2 * D.reduce((x, d) => x + (d.coast && !inSeason(d.place, when) ? d.coast : 0), 0) / T.nights) : 1; // twice the share: 4 of 14 nights there = x0.43 (builder, to confirm)
-    const cm = (calm?.fewer && tooFast(paceOf(days, T.nights, calm.nights ?? T.nights, { stays: calm.stays?.(T.slug), ask: calm.ask, east: T.seasonType === "S" })) ? 0.6 : 1) * (calm?.noClimb && days.some((d) => d.effort === "Hard") ? 0.6 : 1);
+    const cm = (calm?.fewer && tooFast(paceOf(days, T.nights, calm.nights ?? T.nights, { stays: calm.stays?.(T.slug), ask: calm.ask, east: T.seasonType === "S" })) ? FEWER : 1) * (calm?.noClimb && days.some((d) => d.effort === "Hard") ? 0.6 : 1);
     // Honeymoon (Dulan, 2026-12-10): up to +25% for the share of days with a romantic thing to do.
     const rom = hm && D.length ? D.filter((d) => [...d.included, ...d.addOns].some((id) => things[id]?.feelings.includes("rom"))).length / D.length : 0;
     return { T, D, sf, fit, lf, closed, only, score: cm * oc * (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? 1.05 : 1) * (1 + 0.25 * rom) };

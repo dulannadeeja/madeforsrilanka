@@ -239,6 +239,9 @@ export const canHold = (a: Answers, t: PlannerTrip, n: number, withTicks = false
 const ranked = (a: Answers, m: MatchData, n: number, trips: Record<string, PlannerTrip>) =>
   rankTrips({ feel: a.feel ?? [], who: a.who ? MATCH_WHO[a.who] : null, when: typeof a.mon === "number" ? [a.mon] : null,
     calm: { fewer: fewerMoves(a), noClimb: noClimb(a), nights: n, ask: likeAsk(a, false), stays: (slug) => trips[slug]?.stays } }, m.trips, m.things);
+/** How far Kotiya may stretch a trip: at most this many times its own nights (Dulan, 2026-12-14). */
+export const STRETCH = 2;
+
 export function fitsFor(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData) {
   trips = tripsFor(trips, a.mon, wantsAyur(a)); // the route of the guest's month (Dulan, 2026-12-12)
   const n = nights(a), been = !!a.sp?.includes("been");
@@ -246,6 +249,7 @@ export function fitsFor(a: Answers, trips: Record<string, PlannerTrip>, m: Match
   return ranked(a, m, n, trips)
     .filter((r) => !!trips[r.T.slug])
     .filter((r) => canHold(a, trips[r.T.slug], n) && n >= r.T.nights - canCut(a, trips[r.T.slug]))
+    .filter((r) => n <= STRETCH * r.T.nights) // a trip is stretched to at most double its nights (Dulan, 2026-12-14)
     .map((r) => ({ slug: r.T.slug, nights: r.T.nights, fit: r.fit, s: (r.score / r.lf) * Math.max(0.5, 1 - 0.05 * Math.abs(n - r.T.nights)) * (been && CLASSIC_LOOP.includes(r.T.slug) ? 0.6 : 1) }))
     .sort((x, y) => y.s - x.s || Math.abs(x.nights - n) - Math.abs(y.nights - n) || (x.slug < y.slug ? -1 : 1));
 }

@@ -1231,7 +1231,8 @@
       "minneriyaEarlyTitle": "Elephants at the old lake",
       "minneriyaEarlyName": "See elephants at Minneriya lake",
       "roughSea": "From May to October the sea on this coast can be rough. Swim only where the lifeguard says it is safe.",
-      "rainSwap": "October and November bring heavy rain to the hills. If it rains hard, your guide swaps this for a drier plan."
+      "rainSwap": "October and November bring heavy rain to the hills. If it rains hard, your guide swaps this for a drier plan.",
+      "perahera": "The Perahera dates change each year; we check them with you before booking."
     },
     "Map": {
       "mapOf": "Map of {name}",
@@ -2413,7 +2414,8 @@
     "minneriyaEarlyTitle": "Elephants at the old lake",
     "minneriyaEarlyName": "See elephants at Minneriya lake",
     "roughSea": "From May to October the sea on this coast can be rough. Swim only where the lifeguard says it is safe.",
-    "rainSwap": "October and November bring heavy rain to the hills. If it rains hard, your guide swaps this for a drier plan."
+    "rainSwap": "October and November bring heavy rain to the hills. If it rains hard, your guide swaps this for a drier plan.",
+    "perahera": "The Perahera dates change each year; we check them with you before booking."
   },
   "Mail": {
     "foot": "MadeForSriLanka · private Sri Lanka trips with your own driver-guide",
