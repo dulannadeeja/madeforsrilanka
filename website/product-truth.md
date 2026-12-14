@@ -108,7 +108,7 @@ Trip facts changed since 2026-12-01:
 - A day is too long when it is over 10 hours, or over 6 hours of driving. It warns only when the guest's changes make it so. Fixes are taps: "Add a night in …" or "Take out …".
 - Each thing has a time slot (sunrise, morning, midday, afternoon, evening, or a fixed time). Days show rough slots, not clock times. Slots are samples.
 - An extra out of its season shows a month warning ("Only Jul–Oct"). The guest can still add it.
-- "Longest drive on the trip" and "Airport drives" are shown apart. The drive back to the airport is always counted.
+- "Longest drive on the trip" and "Airport drives" are shown apart. The drive back to the airport is always counted. On a train day the longest drive is the road to the station (Kandy to Nanu Oya), not Kandy to Ella (2026-12-14).
 
 ## How Kotiya picks trips and things
 

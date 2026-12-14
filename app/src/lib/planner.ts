@@ -149,8 +149,11 @@ export const toggleDo = (a: Answers, id: string, took = false): Answers => (a.do
   ? tookInDo({ ...a, do: (a.do ?? []).filter((x) => x !== id) })
   : { ...a, do: [...(a.do ?? []), id], ...(took ? { took: [...(a.took ?? []), id] } : {}) };
 /** The things to do and trips the planner offers today, for cleanAnswers. */
-export const todayOf = (trips: Record<string, PlannerTrip>) =>
-  ({ extras: new Set(Object.values(trips).flatMap((t) => t.adds)), trips: new Set(Object.keys(trips)) });
+export const todayOf = (trips: Record<string, PlannerTrip>) => {
+  // Also the extras of a month's own route and of the Sep–Oct swapped trip (review 2026-12-14: those ticks were dropped).
+  const all = (t: PlannerTrip): PlannerTrip[] => [t, ...(t.routes ?? []).flatMap((r) => all(r.trip)), ...(t.swapped ? all(t.swapped.trip) : [])];
+  return { extras: new Set(Object.values(trips).flatMap(all).flatMap((t) => t.adds)), trips: new Set(Object.keys(trips)) };
+};
 
 export function steps(a: Answers): Step[] {
   const st: Step[] = ["who"];
@@ -446,7 +449,8 @@ export function planQuery(a: Answers, t: PlannerTrip, things?: Record<string, Pl
  * ("Help me choose") are asked again, and extras the new trip does not offer are asked again.
  */
 export function applyPick(a: Answers, p: Partial<Answers>, trips: Record<string, PlannerTrip>, m: MatchData, things: Record<string, PlannerThing>): Answers {
-  const n: Answers = { ...a, tpick: undefined, ...p };
+  // Ticking extras keeps a trip tapped under "Also good" (review 2026-12-14): the extras were offered for that trip.
+  const n: Answers = { ...a, ...(Object.keys(p).every((k) => k === "do" || k === "took") ? {} : { tpick: undefined }), ...p };
   // A taken extra-day suggestion becomes a normal tick once the nights, feelings or extras are answered again (Dulan, 2026-12-11):
   // its stop then keeps its "must still fit" protection on later cuts. Only the Add tap itself (nothing else changed) skips the re-plan.
   if (n.took && (["len", "hol", "feel", "do"] as const).some((k) => k in p)) delete n.took;

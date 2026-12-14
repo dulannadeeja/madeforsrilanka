@@ -106,7 +106,7 @@ export const hasSeaNight = (l: Longer) => l.nd > 0 || Object.entries(l.xn).some(
  */
 export function planLonger(stays: Stay[], extra: number, ask: LikeAsk, o: { east?: boolean; beachLike?: number } = {}): Longer {
   extra = Math.max(0, extra); // never fewer nights: shorter is planShorter's job
-  const fit = (l: Longer) => noLoneNewBeach(stays, seaFull(stays, l, ask, o.east), ask, o.east);
+  const fit = (l: Longer) => noLoneNewBeach(stays, seaHome(stays, seaFull(stays, l, ask, o.east), o.east), ask, o.east);
   if (!knowsLikes(ask)) return fit({ xn: {}, nd: extra, sug: {} });
   const l = fit(byLiking(stays, extra, ask, o, false));
   if (!extra || !seaFirst(ask) || hasSeaNight(l)) return l;
@@ -120,6 +120,21 @@ export function planLonger(stays: Stay[], extra: number, ask: LikeAsk, o: { east
  * the best-liked first (spread, as byLiking), else the last stop on the route with room; when no stop has room either, they stay
  * (planHeld then stops the trip short, and a longer trip is offered).
  */
+/**
+ * A beach night after the trip at a beach the trip already slept at, but not at its last stop (Trincomalee after Ella, Mirissa after
+ * Galle), goes back into that stop while it has room (review 2026-12-14: no 8 h drive back for 1 night). Nights after the last stop stay.
+ */
+function seaHome(stays: Stay[], l: Longer, east = false): Longer {
+  const xn = { ...l.xn }, last = stays.filter((s) => s.place !== "airport").at(-1)?.place;
+  let nd = l.nd;
+  while (nd > 0) {
+    const own = ownNights(stays, xn), b = beachPlan(own, nd, east)[0]?.[0], s = stays.find((x) => x.place === b);
+    if (!b || b === last || !s || !hasRoom(s, xn, own)) break;
+    xn[b] = (xn[b] ?? 0) + 1; nd--;
+  }
+  return nd === l.nd ? l : { ...l, xn, nd };
+}
+
 function seaFull(stays: Stay[], l: Longer, ask: LikeAsk, east = false): Longer {
   const xn = { ...l.xn }, sug = Object.fromEntries(Object.entries(l.sug).map(([p, ids]) => [p, [...ids]])) as Record<string, string[]>;
   let nd = l.nd;

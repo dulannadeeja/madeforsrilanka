@@ -87,7 +87,7 @@ export function planToQuery(p: Plan) {
   if (p.kids.length) q.set("ages", p.kids.join(","));
   if (p.rooms) q.set("rooms", String(p.rooms));
   if (p.nd) q.set("nd", String(p.nd));
-  if (p.style !== "Couple") q.set("style", p.style);
+  q.set("style", p.style); // also Couple: a honeymoon trip's page would read a link without it as Honeymoon (review 2026-12-14)
   if (p.style === "Honeymoon") q.set("hm", "1");
   if (p.mob) q.set("mob", "1");
   if (p.nc) q.set("nc", "1");
@@ -163,12 +163,13 @@ export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   const P = dayPlaces(days), N = stopNumbers(route.placeIds, days);
   const rows: Row[] = (dep ? days.slice(0, -1) : days).map((d, i) => ({ ...d, from: P[i][0], to: P[i][1], stop: N[i], i, }));
   const east = isEast(t.seasonType, p.variant);
+  /** The most beach nights the guest can add: 6 a beach, at most 14 (Dulan, 2026-12-14). A hand-made link can't ask for more (review 2026-12-14). */
+  const seaMax = Math.min(14, beachRoom(stayNights(days), east));
+  if (p.nd > seaMax) p = { ...p, nd: seaMax };
   const beach = Math.max(0, p.nd);
   const stay = stayNights(days, { beachNights: beach, east, flyOn: p.fly });
   /** Extra beach nights by place, in order (at most 6 in one beach hotel, Dulan 2026-12-11). */
   const beachParts = beach > 0 ? beachPlan(stayNights(days), beach, east) : [];
-  /** The most beach nights the guest can add: 6 a beach, at most 14 (Dulan, 2026-12-14). */
-  const seaMax = Math.min(14, beachRoom(stayNights(days), east));
   const pp = hardIds.length ? { ...p, drop: [...p.drop, ...hardIds] } : p; // for the price only
   const tp = toTripPlan(t, pp, stay, days, east, peakNights(arrival, t.nights + p.nd + addedNights(p) - cutDone), cutDone);
   const price = priceTrip(tp, t.nights, t.settings, t.prices);

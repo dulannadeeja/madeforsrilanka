@@ -23,6 +23,11 @@ beforeAll(async () => {
 }, 60_000);
 
 const sum = (r: Record<string | number, number>) => Object.values(r).reduce((x, k) => x + k, 0);
+/** Every extra night by the sea: after the trip (nd), or back in a beach stop the trip already slept at (review 2026-12-14: no drive back). */
+const allBySea = (l: { nd: number; xn: Record<string, number> }, n: number, at: string) => {
+  expect(Object.keys(l.xn).filter((p) => !BEACH.includes(p)), at).toEqual([]);
+  expect(l.nd + sum(l.xn), at).toBe(n);
+};
 const thing = (o: Partial<StayThing> = {}): StayThing => ({ id: "x", feelings: [], popularity: 0, total: 60, drive: 0, slot: null, slotFixed: false, included: false, ...o });
 const stay = (o: Partial<Stay> = {}): Stay => ({ day: 0, place: "kandy", nights: 2, road: 0, treatment: false, things: [], ...o });
 const A = (feel: Feel[], ticks: string[] = [], o: Partial<LikeAsk> = {}): LikeAsk => ({ feel, ticks, ...o });
@@ -90,7 +95,8 @@ describe("4. the beach tail's beachLike option", () => {
   it("on real trips: Beaches first tile + a big beachLike sends every night to the sea", () => {
     for (const t of Object.values(D.trips)) {
       const l = planLonger(t.stays!, 5, A(["beach"]), { east: t.east, beachLike: 100 });
-      expect(l, t.slug).toEqual({ xn: {}, nd: 5, sug: {} });
+      allBySea(l, 5, t.slug);
+      expect(l.sug, t.slug).toEqual({});
     }
   });
 });
@@ -316,20 +322,20 @@ describe("9. no tiles and no ticks: today's beach rule (builder's call 1)", () =
       // At most 6 nights in each beach (Dulan, 2026-12-14): what the beaches cannot take goes to the other stops with room.
       const at = `${t.slug} +${extra} ${JSON.stringify(o)}`, full = k.nd >= seaRoom(t, k.xn);
       if (lone && !full) expect(k, at).toEqual({ nd: 0, xn: { [last.place]: 1 }, cut: {}, sug: {} });
-      else if (!full) expect(k, at).toEqual({ nd: extra, xn: {}, cut: {}, sug: {} });
+      else if (!full) { allBySea(k, extra, at); expect([k.cut, k.sug], at).toEqual([{}, {}]); }
       else {
         expect(k.nd, at).toBeLessThanOrEqual(seaRoom(t, k.xn));
         // every night placed, or (stopped short) no stop has room left
         if (k.nd + sum(k.xn) < extra) expect(t.stays!.some((s) => roomAt(t.stays!, s, k.xn)), at).toBe(false); else expect(k.nd + sum(k.xn), at).toBe(extra);
       }
     }
-    for (const t of Object.values(D.trips)) expect(planLonger(t.stays!, 3, A(["ayur"]), { east: t.east }), t.slug).toEqual({ xn: {}, nd: 3, sug: {} }); // ayur has no tags: nothing liked
+    for (const t of Object.values(D.trips)) allBySea(planLonger(t.stays!, 3, A(["ayur"]), { east: t.east }), 3, t.slug); // ayur has no tags: nothing liked
   });
   it("popularity alone never places a night", () => {
     for (const t of Object.values(D.trips)) {
       const hot = t.stays!.map((s) => ({ ...s, things: s.things.map((x) => ({ ...x, popularity: 100 })) }));
-      expect(planLonger(hot, 4, A([]), { east: t.east }).xn, t.slug).toEqual({});
-      expect(planLonger(hot, 4, A(["ayur"]), { east: t.east }).xn, t.slug).toEqual({});
+      allBySea(planLonger(hot, 4, A([]), { east: t.east }), 4, t.slug);
+      allBySea(planLonger(hot, 4, A(["ayur"]), { east: t.east }), 4, t.slug);
     }
   });
 });

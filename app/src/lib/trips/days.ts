@@ -72,7 +72,7 @@ export const isEast = (seasonType: string | null | undefined, variant?: string |
  * Where extra beach nights go (Dulan, 2026-12-11): the first beach fills up to 6 nights, counting the trip's own nights there,
  * then the next beach (one the trip has not slept at first). A new beach gets at least 2 nights (one moves over from the beach before).
  * At most 6 nights in each (Dulan, 2026-12-14: a third beach, then a longer trip): Kotiya and the nights stepper never ask more than
- * `beachRoom`; only an old link with more beach nights puts what is left at the last beach.
+ * `beachRoom`, and the trip page cuts a link with more to it (derive). Called with more, the last beach takes the rest.
  */
 export function beachPlan(own: Record<string, number>, extra: number, east = false): [string, number][] {
   // A second beach the trip has not slept at comes first (no going back to a beach already left).
@@ -196,13 +196,16 @@ export function driveTime(minutes: number, say: SayDrive) {
 export function tripFacts(days: Day[], legs: Record<string, Leg>, coords: Record<string, LatLng | null>, { home = true } = {}) {
   let km = 0, longest: { leg: Leg; from: string; to: string } | null = null;
   const all: { leg: Leg; from: string; to: string }[] = [];
-  for (const [a, b] of dayPlaces(days)) {
+  for (const [i, [a, b]] of dayPlaces(days).entries()) {
     if (a === b) continue;
     const L = leg(a, b, legs, coords);
     if (!L) continue;
-    km += L.km;
+    km += L.km; // the car drives the whole road, also on a train day (it meets the guests at the end)
     all.push({ leg: L, from: a, to: b });
-    if (a !== "airport" && b !== "airport" && (!longest || L.minutes > longest.leg.minutes)) longest = { leg: L, from: a, to: b };
+    if (a === "airport" || b === "airport") continue;
+    // The guest's drive: on a train day only the road to the station (review 2026-12-14: not "Kandy to Ella, 5 h 30").
+    const g = dayDrive(a, b, days[i].included ?? [], legs, coords), G = g.train ? g.leg : L, to = g.train ? TRAIN_STATION : b;
+    if (G && (!longest || G.minutes > longest.leg.minutes)) longest = { leg: G, from: a, to };
   }
   const end = all[all.length - 1]?.to; // the guest always drives back: add it when the days stop before the airport
   if (home && end && end !== "airport") { const L = leg(end, "airport", legs, coords); if (L) { km += L.km; all.push({ leg: L, from: end, to: "airport" }); } }

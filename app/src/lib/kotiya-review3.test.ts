@@ -1,0 +1,73 @@
+import { describe, expect, it } from "vitest";
+import { getPlannerData } from "@/lib/data/planner";
+import { getTripDetail, type TripDetail } from "@/lib/data/trip";
+import { applyPick, chooseTrip, cleanAnswers, kotiyaNights, planQuery, todayOf, type Answers, type PlannerTrip } from "@/lib/planner";
+import { MAX_BEACH_STAY, stayNights, tripFacts } from "@/lib/trips/days";
+import { derive, firstPlan, planFromQuery, planToQuery } from "@/lib/trips/plan";
+
+// Faults proven in the third Kotiya review (2026-12-14: a local guide, a guest expert and a code expert, all AI reviewers).
+describe("third Kotiya review (2026-12-14)", () => {
+  it("on a train day the longest drive is the road to the station, not Kandy to Ella (5 h 30)", async () => {
+    const P = await getPlannerData();
+    let trains = 0;
+    for (const slug of Object.keys(P.trips)) {
+      const td = (await getTripDetail(slug)) as TripDetail;
+      for (const r of td.routes) {
+        if (!r.days.some((d) => d.included.includes("train"))) continue;
+        trains++;
+        const f = tripFacts(r.days, td.legs, td.coords);
+        expect(f.longest && [f.longest.from, f.longest.to], `${slug} ${r.variant}`).not.toEqual(["kandy", "ella"]);
+      }
+    }
+    expect(trains).toBeGreaterThan(5);
+  }, 300_000);
+
+  it("an extra beach night goes back into a beach stop with room, never after the trip with a long drive back (plans 6 and 41)", async () => {
+    const P = await getPlannerData();
+    const cases: Answers[] = [
+      { who: "solo", mon: 6, len: 14, feel: ["beach"], sp: ["birds"], level: "Boutique", do: [] } as Answers,
+      { who: "friends", size: 4, mon: 7, len: 21, feel: ["loc"], level: "Boutique", do: [] } as Answers,
+    ];
+    for (const a of cases) {
+      const t = chooseTrip(a, P.trips, P.match, P.things), k = kotiyaNights(a, t, P.things);
+      expect(t.slug).toBe("summer-island");
+      expect(k.nd, JSON.stringify(k)).toBe(0); // nothing after Ella: Trincomalee holds it
+      const td = (await getTripDetail(t.slug)) as TripDetail, d = derive(td, planFromQuery(td, planQuery(a, t, P.things).toString()));
+      expect(d.beachParts).toEqual([]);
+      expect(d.nights).toBe(a.len);
+    }
+  }, 120_000);
+
+  it("a Couple on a honeymoon trip keeps Couple in the link, so Book charges what the page shows", async () => {
+    for (const slug of ["honeymoon", "summer-honeymoon"]) {
+      const td = (await getTripDetail(slug)) as TripDetail, p = { ...firstPlan(td), style: "Couple" as const };
+      const back = planFromQuery(td, planToQuery(p).toString());
+      expect(back.style, slug).toBe("Couple");
+      expect(derive(td, back).price.total, slug).toBe(derive(td, p).price.total);
+    }
+  }, 120_000);
+
+  it("extras that only a month's route or the Sep–Oct swapped trip offers are kept, not asked again", async () => {
+    const P = await getPlannerData(), today = todayOf(P.trips);
+    const all = (t: PlannerTrip): PlannerTrip[] => [t, ...(t.routes ?? []).map((r) => r.trip), ...(t.swapped ? [t.swapped.trip] : [])];
+    for (const t of Object.values(P.trips)) for (const x of all(t)) for (const id of x.adds) expect(today.extras.has(id), `${t.slug}: ${id}`).toBe(true);
+    const id = Object.values(P.trips).flatMap((t) => (t.routes ?? []).flatMap((r) => r.trip.adds)).find((x) => !Object.values(P.trips).some((t) => t.adds.includes(x)));
+    if (id) expect(cleanAnswers({ who: "couple", do: [id] } as Answers, today).do).toEqual([id]);
+  }, 120_000);
+
+  it("ticking an extra keeps the trip tapped under \"Also good\"; another answer forgets it", async () => {
+    const P = await getPlannerData(), a = { who: "couple", mon: 1, len: 10, feel: ["wild"], level: "Boutique", tpick: "wildlife-birds" } as Answers;
+    const t = chooseTrip(a, P.trips, P.match, P.things);
+    expect(t.slug).toBe("wildlife-birds");
+    const id = t.adds[0];
+    expect(applyPick(a, { do: [id] }, P.trips, P.match, P.things).tpick).toBe("wildlife-birds");
+    expect(applyPick(a, { mon: 2 }, P.trips, P.match, P.things).tpick).toBeUndefined();
+  }, 120_000);
+
+  it("a hand-made link can't put more than 6 nights in one beach (nd above the beach room)", async () => {
+    const td = (await getTripDetail("full-island")) as TripDetail, d = derive(td, planFromQuery(td, "adults=2&nd=14"));
+    const own = stayNights(td.routes[0].days); // no xn or cut in this link
+    for (const [b, n] of d.beachParts) expect((own[b] ?? 0) + n, `${b} +${n}`).toBeLessThanOrEqual(MAX_BEACH_STAY);
+    expect(d.nights).toBe(td.nights + d.seaMax);
+  }, 120_000);
+});
