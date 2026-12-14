@@ -5,7 +5,7 @@
  * with rankTrips, with the same trip rule (tripAllowed) and the same pace by group (groupCalm), so the same answers give the same trip.
  * Checked against the mockup: match.test-data.json. Months are 0–11.
  */
-import { AYUR_SUMMER_LONG, AYUR_TRIPS, FEEL_TAGS, HONEYMOON_TRIPS, TILE_TRIPS, type Feel } from "@/lib/planner";
+import { AYUR_SUMMER_LONG, AYUR_TRIPS, FEEL_TAGS, HONEYMOON_TRIPS, TILE_TRIPS, TILE_WEIGHT, type Feel } from "@/lib/trips/tiles";
 import { BEACH, beachDays, beachPlan, dayLength, isDeparture, PLACE_WORDS } from "@/lib/trips/days";
 import { planLonger, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
 import { treatmentOptional } from "@/lib/trips/treatment";
@@ -13,7 +13,6 @@ import { treatmentOptional } from "@/lib/trips/treatment";
 /** The "When?" chips (Dulan, 2026-12-05). The planner opens on the first month. The words are PlanKind.when.<key> in messages. */
 export const SEASONS = { "dec-mar": [11, 0, 1, 2], "apr-may": [3, 4], "jun-sep": [5, 6, 7, 8], "oct-nov": [9, 10] } as const;
 export type Season = keyof typeof SEASONS;
-export const isSeason = (k: string | null | undefined): k is Season => !!k && k in SEASONS;
 
 /** treat: an Ayurveda treatment day (its title says treatment or Ayurveda), for the Ayurveda tile (Dulan, 2026-12-10). */
 export type MatchDay = { dayLabel: string; placeText: string; included: string[]; addOns: string[]; effort?: string; treat?: boolean };
@@ -83,7 +82,10 @@ export function groupCalm(who: string | null | undefined, o: { young?: boolean; 
 const monthsOf = (w: When): readonly number[] => (typeof w === "string" ? SEASONS[w] : w);
 
 /** The tiles' weights in tap order: 100%, 60%, 40% (up to 3 tiles, Dulan 2026-12-10). */
-const WEIGHT = [1, 0.6, 0.4];
+const WEIGHT = TILE_WEIGHT;
+/** A thing gives a tile: Ayurveda by its list, the others by the thing's feeling tags. */
+const hasFeel = (things: Record<string, MatchThing>, id: string, f: Feel) =>
+  !!things[id] && (f === "ayur" ? AYUR_THINGS.includes(id) : things[id].feelings.some((t) => FEEL_TAGS[f].includes(t)));
 /** Coast nights count as beach only in that coast's season (Dulan, 2026-12-05; mockup kmInSeason): east Apr–Sep, south and west Oct–Apr. */
 const inSeason = (place: string, when: When | null | undefined) => {
   if (!when) return true;
@@ -100,7 +102,7 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
   const { feel, when, calm } = ask;
   // Honeymooners are a couple for a trip's "who for" list, and also get honeymoon trips and romance (Dulan, 2026-12-10).
   const hm = !!ask.hm || ask.who === "honeymoon", who = ask.who === "honeymoon" ? "couples" : ask.who;
-  const has = (id: string, f: Feel) => !!things[id] && (f === "ayur" ? AYUR_THINGS.includes(id) : things[id].feelings.some((t) => FEEL_TAGS[f].includes(t)));
+  const has = (id: string, f: Feel) => hasFeel(things, id, f);
   // May–Sep with Ayurveda: the Retreat keeps up to 28 nights; Winter Sun only from 29 (the planner's nights; home has none) (Dulan, 2026-12-13).
   const ayurSummer = (!!ask.ayur || feel.includes("ayur")) && summer(when) && (calm?.nights ?? 0) < AYUR_SUMMER_LONG;
   return trips.filter((T) => tripAllowed(T, { ...ask, hm }) && !(ayurSummer && T.slug === AYUR_TRIPS.long)).map((T) => {
@@ -146,7 +148,7 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
 
 export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, MatchThing>): MatchResult[] {
   const { feel, when } = ask;
-  const has = (id: string, f: Feel) => !!things[id] && (f === "ayur" ? AYUR_THINGS.includes(id) : things[id].feelings.some((t) => FEEL_TAGS[f].includes(t)));
+  const has = (id: string, f: Feel) => hasFeel(things, id, f);
   // Pace by group (groupCalm): home "Slow and easy" gets fewer moves and no hard climbs, families fewer moves.
   const scored = rankTrips({ ...ask, calm: ask.calm ?? groupCalm(ask.who) }, trips, things);
   if (!scored.length) return [];

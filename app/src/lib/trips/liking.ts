@@ -3,7 +3,7 @@
  * (Kotiya, nights by what the guest likes; Dulan, 2026-12-11).
  * The first "what calls you" tile counts most (weights as WEIGHT in match.ts); a ticked thing counts most of all.
  */
-import { FEEL_TAGS, type Feel } from "@/lib/planner";
+import { FEEL_TAGS, TILE_WEIGHT, type Feel } from "./tiles";
 import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, thingLoad, type LoadData } from "./day-load";
 import { BEACH, MAX_ADDED_NIGHTS, MAX_BEACH_STAY, beachPlan, dayLength, dayPlaces, isDeparture, isTreatment, leg, type Day } from "./days";
 
@@ -40,7 +40,7 @@ export const slimStays = (stays: Stay[]): SlimStay[] => stays.map((s) => ({ ...s
 export const fullStays = (stays: SlimStay[], things: Record<string, { feelings: string[]; popularity: number } | undefined>): Stay[] =>
   stays.map((s) => ({ ...s, things: s.things.map((x) => ({ ...x, feelings: things[x.id]?.feelings ?? [], popularity: things[x.id]?.popularity ?? 0 })) }));
 
-const WEIGHT = [1, 0.6, 0.4], TICKED = 3, POPULAR = 0.5;
+const WEIGHT = TILE_WEIGHT, TICKED = 3, POPULAR = 0.5;
 
 /** One thing's value: 3 if ticked, else the weight of the first tile that matches it, plus a little for popularity. */
 export function thingValue(x: StayThing, ask: LikeAsk) {

@@ -8,6 +8,7 @@ import { tripMonths } from "@/lib/seasons";
 import type { CostData } from "@/lib/trips/cost-info";
 import type { Day, Leg, LatLng } from "@/lib/trips/days";
 import type { ExperiencePrice, HotelLevel, PriceSettings, TicketPrice } from "@/lib/pricing";
+import { ROUTE_ORDER } from "@/lib/trips/tiles";
 
 export type PlaceInfo = { id: string; name: string; area: string | null; what: string | null; howLong: string | null; howHard: string | null;
   bestTimeOfDay: string | null; image: string | null; isPage: boolean; parentId: string | null };
@@ -53,7 +54,7 @@ export const getTripDetail = cache(async (slug: string): Promise<TripDetail | { 
   ]);
   const byVariant = (v: string): Day[] => days.filter((d) => d.variant === v).map((d) => ({ dayLabel: d.dayLabel, placeText: d.placeText, title: d.title,
     effort: d.effort, included: d.included, addOns: d.addOns, note: d.note }));
-  const order = ["main", "w", "s"];
+  const order = ROUTE_ORDER;
   const R: TripRoute[] = routes.sort((a, b) => order.indexOf(a.variant) - order.indexOf(b.variant))
     .map((r) => ({ variant: r.variant, label: r.label, placeIds: r.placeIds, days: byVariant(r.variant) }));
 

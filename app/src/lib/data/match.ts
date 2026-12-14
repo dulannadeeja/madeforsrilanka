@@ -6,8 +6,9 @@ import { getDb } from "./db";
 import { getCatalog } from "./catalog";
 import type { MatchThing, MatchTrip } from "@/lib/match";
 import { isTreatment } from "@/lib/trips/days";
+import { ROUTE_ORDER } from "@/lib/trips/tiles";
 
-const ORDER = ["main", "w", "s"];
+const ORDER = ROUTE_ORDER;
 /** What the trip match engine needs (lib/match.ts), sent to the browser once: every listed trip's first route, group, season, "from" price (for 2, 1, and 2 adults + 1 child) and photo; things to do with their tags. */
 export const getMatchData = cache(async () => {
   const db = await getDb();

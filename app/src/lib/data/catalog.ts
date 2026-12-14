@@ -9,6 +9,7 @@ import { beachDays, hardDays, type Day } from "@/lib/trips/days";
 import { tripCost, tripTickets } from "@/lib/trips/cost-info";
 import { getCostData } from "./cost";
 import { treatmentFor, treatmentOptional } from "@/lib/trips/treatment";
+import { ROUTE_ORDER } from "@/lib/trips/tiles";
 
 export type TripSummary = {
   slug: string; name: string; plainName: string | null; plainLine: string | null; nights: number; image: string | null; pickThisIf: string | null;
@@ -37,7 +38,7 @@ export const getCatalog = cache(async () => {
     getCostData(),
   ]);
   const firstRoute = (slug: string) => {
-    const mine = dayRows.filter((d) => d.tripSlug === slug), v = ["main", "w", "s"].find((x) => mine.some((d) => d.variant === x));
+    const mine = dayRows.filter((d) => d.tripSlug === slug), v = ROUTE_ORDER.find((x) => mine.some((d) => d.variant === x));
     return v ? mine.filter((d) => d.variant === v) : [];
   };
   const settings = settingsFromRows(settingsRows);

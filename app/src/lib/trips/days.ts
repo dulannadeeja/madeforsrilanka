@@ -84,10 +84,18 @@ export function beachPlan(own: Record<string, number>, extra: number, east = fal
   return parts.filter((x) => x[1] > 0);
 }
 
+/** How many days are stays: all but a last "to the airport" day. */
+export const stayDays = (days: Pick<Day, "placeText">[]) => (days.length && isDeparture(days[days.length - 1]) ? days.length - 1 : days.length);
+/** Number the days again from Day 1, day i lasting len[i] nights ("Day 4–6"). Changes `d` in place. */
+function relabel(d: Day[], len: number[]) {
+  let day = 1;
+  d.forEach((x, i) => { const l = len[i]; x.dayLabel = l > 1 ? `Day ${day}–${day + l - 1}` : `Day ${day}`; day += l; });
+}
+
 /** Nights at each stop, in trip order. Beach nights go to the south (or the east coast), 6 at most in one place; "flying on" moves the last night to the airport. */
 export function stayNights(days: Day[], o: { beachNights?: number; east?: boolean; flyOn?: boolean } = {}) {
   const m: Record<string, number> = {}, add = (p: string, n: number) => { if (p && n > 0) m[p] = (m[p] ?? 0) + n; };
-  const st = days.length && isDeparture(days[days.length - 1]) ? days.slice(0, -1) : days, P = dayPlaces(days);
+  const st = days.slice(0, stayDays(days)), P = dayPlaces(days);
   st.forEach((d, j) => add(P[j][1], dayLength(d.dayLabel)));
   const parts = o.beachNights ? beachPlan(m, o.beachNights, o.east) : [];
   for (const [b, n] of parts) add(b, n);
@@ -102,8 +110,7 @@ export const isTreatment = (d: Pick<Day, "title"> & { treatOff?: boolean }) => !
 export const untreated = <D extends Day>(days: D[]): D[] => days.map((d) => (isTreatment(d) ? { ...d, treatOff: true } : d));
 /** How many nights a trip can lose: one from each stop with 2+ nights (not treatment days). */
 export function maxShorter(days: Day[]) {
-  const st = days.length && isDeparture(days[days.length - 1]) ? days.slice(0, -1) : days;
-  return st.filter((d) => !isTreatment(d)).reduce((a, d) => a + Math.max(0, dayLength(d.dayLabel) - 1), 0);
+  return days.slice(0, stayDays(days)).filter((d) => !isTreatment(d)).reduce((a, d) => a + Math.max(0, dayLength(d.dayLabel) - 1), 0);
 }
 
 /**
@@ -111,7 +118,7 @@ export function maxShorter(days: Day[]) {
  * keepBeach (kb=1 in an old Kotiya link, PR #103; Kotiya now cuts by liking, Dulan 2026-12-11): beach nights go last.
  */
 export function shorten(days: Day[], k: number, { keepBeach = false } = {}) {
-  const d = days.map((x) => ({ ...x })), dep = d.length > 0 && isDeparture(d[d.length - 1]), st = dep ? d.length - 1 : d.length;
+  const d = days.map((x) => ({ ...x })), st = stayDays(d);
   const changes: { place: string; from: number; to: number; i: number }[] = [];
   const at = (i: number) => { const p = d[i].placeText.split(" to "); return word(p[p.length - 1]) ?? ""; };
   const score = (i: number) => (BEACH.includes(at(i)) ? (keepBeach ? -100 : 100) : 0) + dayLength(d[i].dayLabel);
@@ -129,8 +136,7 @@ export function shorten(days: Day[], k: number, { keepBeach = false } = {}) {
     if (c) c.to--; else changes.push({ i: best, place: d[best].placeText, from: len, to: len - 1 });
     left--;
   }
-  let day = 1;
-  d.forEach((x, i) => { const l = i < st ? dayLength(x.dayLabel) : 1; x.dayLabel = l > 1 ? `Day ${day}–${day + l - 1}` : `Day ${day}`; day += l; });
+  relabel(d, d.map((x, i) => (i < st ? dayLength(x.dayLabel) : 1)));
   return { days: d, changes: changes.map(({ place, from, to }) => ({ place, from, to })), done: k - left };
 }
 
@@ -139,7 +145,7 @@ export function shorten(days: Day[], k: number, { keepBeach = false } = {}) {
  * never a treatment day or the airport drive. Days are relabelled as `shorten` does. `done` = nights taken off.
  */
 export function cutNights(days: Day[], cut: Record<number, number>) {
-  const d = days.map((x) => ({ ...x })), dep = d.length > 0 && isDeparture(d[d.length - 1]), st = dep ? d.length - 1 : d.length;
+  const d = days.map((x) => ({ ...x })), st = stayDays(d);
   const len = d.map((x) => dayLength(x.dayLabel)), changes: { place: string; from: number; to: number }[] = [];
   let done = 0;
   for (let i = 0; i < st; i++) {
@@ -148,12 +154,10 @@ export function cutNights(days: Day[], cut: Record<number, number>) {
     changes.push({ place: d[i].placeText, from: len[i], to: len[i] - n });
     len[i] -= n; done += n;
   }
-  let day = 1;
-  d.forEach((x, i) => { const l = i < st ? len[i] : 1; x.dayLabel = l > 1 ? `Day ${day}–${day + l - 1}` : `Day ${day}`; day += l; });
+  relabel(d, len.map((l, i) => (i < st ? l : 1)));
   return { days: d, changes, done };
 }
 
-/** Road leg between two stops: stored km and minutes, or a straight line × 1.35 at 45 km/h when we have none. */
 /** The road part of a day (Dulan, 2026-12-11: the Ella train): on a train day we drive to Nanu Oya, near Nuwara Eliya, and the train goes on. */
 export const TRAIN_STATION = "nuwara";
 export function dayDrive(from: string, to: string, things: string[], legs: Record<string, Leg>, coords: Record<string, LatLng | null>): { leg: Leg | null; train: boolean } {
@@ -161,6 +165,7 @@ export function dayDrive(from: string, to: string, things: string[], legs: Recor
   if (!things.includes("train")) return { leg: leg(from, to, legs, coords), train: false };
   return { leg: from === TRAIN_STATION ? null : leg(from, TRAIN_STATION, legs, coords), train: true };
 }
+/** Road leg between two stops: stored km and minutes, or a straight line × 1.35 at 45 km/h when we have none. */
 export function leg(a: string, b: string, legs: Record<string, Leg>, coords: Record<string, LatLng | null>): Leg | null {
   const L = legs[a + "|" + b] ?? legs[b + "|" + a];
   if (L) return L;
@@ -200,10 +205,9 @@ export const MAX_ADDED_NIGHTS = 3;
 /** Add nights at stops ("Add a night in Ella", Dulan 2026-12-06): the first day that ends at each stop gets them; later day labels move on. */
 export function addNights(days: Day[], xn: Record<string, number>) {
   if (!Object.values(xn).some((n) => n > 0)) return days;
-  const d = days.map((x) => ({ ...x })), dep = d.length > 0 && isDeparture(d[d.length - 1]), st = dep ? d.length - 1 : d.length, P = dayPlaces(d);
+  const d = days.map((x) => ({ ...x })), st = stayDays(d), P = dayPlaces(d);
   const len = d.map((x, i) => (i < st ? dayLength(x.dayLabel) || 1 : 1)), done = new Set<string>();
   for (let i = 0; i < st; i++) { const p = P[i][1]; if (xn[p] > 0 && !done.has(p)) { len[i] += Math.min(MAX_ADDED_NIGHTS, xn[p]); done.add(p); } }
-  let day = 1;
-  d.forEach((x, i) => { const l = len[i]; x.dayLabel = l > 1 ? `Day ${day}–${day + l - 1}` : `Day ${day}`; day += l; });
+  relabel(d, len);
   return d;
 }

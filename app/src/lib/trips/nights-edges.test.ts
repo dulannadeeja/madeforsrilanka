@@ -10,6 +10,7 @@ import { beachTailLike, buildStays, byLiking, fitsWith, hasSeaNight, oneNightNew
 import { derive, planFromQuery, planToQuery, toTripPlan } from "./plan";
 import { plannerCost } from "./cost-info";
 import { quote } from "@/lib/booking/quote";
+import { TILE_WEIGHT } from "./tiles";
 
 // Edge tests for "nights by liking" (spec docs/superpowers/specs/2026-12-11-nights-by-liking-design.md; Dulan, 2026-12-11):
 // the things a real guest could meet that the feature tests do not pin.
@@ -34,11 +35,11 @@ const roomAt = (stays: Stay[], s: Stay, xn: Record<string, number> = {}) => s.pl
 const pageOf = (t: PlannerTrip, a: Answers) => { const td = TD[t.slug]; return derive(td, planFromQuery(td, planQuery(a, t, D.things).toString())); };
 
 describe("1. the tile weights", () => {
-  it("liking.ts uses the same WEIGHT as match.ts: 1, 0.6, 0.4", () => {
+  it("liking.ts uses the same WEIGHT as match.ts: 1, 0.6, 0.4 (one shared TILE_WEIGHT since the clean-up, 2026-12-14)", () => {
     const src = (f: string) => readFileSync(new URL(f, import.meta.url), "utf8");
-    const w = (s: string) => s.match(/WEIGHT = \[([^\]]*)\]/)?.[1].split(",").map(Number);
-    expect(w(src("../match.ts"))).toEqual([1, 0.6, 0.4]);
-    expect(w(src("./liking.ts"))).toEqual(w(src("../match.ts")));
+    expect(TILE_WEIGHT).toEqual([1, 0.6, 0.4]);
+    expect(src("../match.ts")).toMatch(/const WEIGHT = TILE_WEIGHT;/);
+    expect(src("./liking.ts")).toMatch(/const WEIGHT = TILE_WEIGHT,/);
   });
   it("by behaviour: first, second, third tile; a fourth tile counts nothing; Beaches tail the same", () => {
     const x = thing({ feelings: ["wild"] });

@@ -12,6 +12,7 @@ import type { LoadData } from "@/lib/trips/day-load";
 import { plannerCost, tripTickets } from "@/lib/trips/cost-info";
 import { costModelOn } from "@/lib/pricing";
 import type { PlannerThing, PlannerTrip } from "@/lib/planner";
+import { ROUTE_ORDER } from "@/lib/trips/tiles";
 
 export type PlannerData = Awaited<ReturnType<typeof getPlannerData>>;
 
@@ -24,7 +25,7 @@ export const getPlannerData = cache(async () => {
   for (const p of places) { names[p.id] = p.name; coords[p.id] = p.lat != null && p.lng != null ? [p.lat, p.lng] : null; }
   for (const l of roadLegs) if (l.km != null && l.minutes != null) legs[l.a + "|" + l.b] = { km: l.km, minutes: l.minutes, passBy: l.passBy };
   const hidden = new Set(exps.filter((x) => x.status !== "live").map((x) => x.id)); // never offered as a new extra (tickets included still show)
-  const order = ["main", "w", "s"];
+  const order = ROUTE_ORDER;
   const info = Object.fromEntries(exps.map((x) => [x.id, x])), ld: LoadData = { legs, coords, things: info, points: catalog.costData?.acts };
   const allTickets = { ...catalog.tickets, ...catalog.lockedTickets };
   type Trip = PlannerTrip & { image: string | null; plainLine: string | null; from: number };

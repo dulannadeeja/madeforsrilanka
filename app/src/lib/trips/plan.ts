@@ -5,7 +5,7 @@ import { addNights, beachPlan, cutNights, dayLength, dayPlaces, isDeparture, isT
 import { dayLoad, longer, type DayLoad, type LoadData } from "@/lib/trips/day-load";
 import { orderDay, type Clash, type Placed } from "@/lib/trips/day-order";
 import type { TripDetail } from "@/lib/data/trip";
-import { NEEDS, type Need } from "@/lib/planner";
+import { LEVELS, NEEDS, type Need } from "./tiles";
 import { ayxAllowed, treatmentFor, treatmentOptional } from "./treatment";
 import { secondVisits, swapDays, swapIds } from "./swap";
 
@@ -29,7 +29,7 @@ export type Plan = {
 export const REST_DAY = "A slow day by the pool, with a view of Sigiriya Rock";
 /** treatOff: an optional treatment day the guest has not ticked (A Month in the Sun): show it as a slow week by the sea (Dulan, 2026-12-13). */
 export type Row = Day & { from: string; to: string; stop: number; i: number; treatOff?: boolean };
-export const LEVELS: HotelLevel[] = ["Simple", "Boutique", "Luxury"];
+export { LEVELS };
 
 export function firstPlan(t: TripDetail): Plan {
   return { adults: 2, kids: [], rooms: null, style: /honeymoon/.test(t.slug) ? "Honeymoon" : "Couple", level: "Simple", hs: {}, own: false, nd: 0,

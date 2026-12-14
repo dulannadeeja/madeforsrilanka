@@ -8,11 +8,11 @@ import { priceTrip, type HotelLevel, type PriceSettings, type ExperiencePrice, t
 import { cutBlocker, planHeld, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
 import { beachKm, type PlannerCost } from "@/lib/trips/cost-info";
 import { ayxAllowed, treatmentFor, treatmentOptional } from "@/lib/trips/treatment";
+import { AYUR_SUMMER_LONG, AYUR_TRIPS, FEEL_TAGS, HONEYMOON_TRIPS, LEVELS, NEEDS, TILE_TRIPS, type Feel, type Need } from "@/lib/trips/tiles";
+export { AYUR_SUMMER_LONG, AYUR_TRIPS, FEEL_TAGS, HONEYMOON_TRIPS, LEVELS, NEEDS, TILE_TRIPS, type Feel, type Need };
 
 /** "honeymoon": Honeymooners, a group of its own (Dulan, 2026-12-10; replaces the couple's honeymoon question). */
 export type Who = "friends" | "couple" | "honeymoon" | "family" | "slow" | "solo";
-/** "ayur": the Ayurveda tile (Dulan, 2026-12-10; replaces the Ayurveda tick box). */
-export type Feel = "wild" | "beach" | "hist" | "tea" | "adv" | "loc" | "ayur";
 export type Answers = {
   who?: Who; kids?: string; ages?: "u5" | "5-12" | "teen" | "mix"; size?: number; ssize?: number; mob?: 0 | 1;
   mon?: number | "none"; len?: number | "help"; hol?: number; feel?: Feel[]; do?: string[]; level?: HotelLevel;
@@ -28,9 +28,6 @@ export type Answers = {
 };
 export type Pace = "fewer" | "noclimb" | "easy";
 export type Special = "surf" | "birds" | "train" | "snorkel" | "ramayana" | "diving" | "north" | "been";
-/** Needs in "Anything special?" (Dulan, 2026-12-06): they never change the trip; they show in "Good to know" and go with the plan. */
-export type Need = "stepfree" | "vegan" | "pool";
-export const NEEDS: Need[] = ["stepfree", "vegan", "pool"];
 export const needsOf = (a: Answers) => NEEDS.filter((c) => !!a.sp?.includes(c));
 /** In this order: the first ticked chip with a trip decides it (Dulan, 2026-12-06). */
 export const SPECIALS: Special[] = ["surf", "birds", "train", "snorkel", "ramayana", "diving", "north", "been"];
@@ -40,20 +37,8 @@ export const SPECIAL_TRIPS: Record<Exclude<Special, "been">, [string | null, str
   train: ["tea-hills-trains", ["train", "coast-train-colombo-galle"]], snorkel: [null, ["snorkel", "pigeon-island-snorkel", "hikkaduwa-snorkel"]],
   ramayana: ["ramayana-trail", ["ravana-falls"]], diving: [null, ["south-diving"]], north: [null, ["jaffna-city-temples", "jaffna-food"]],
 };
-/** Trips the planner picks by name (checked against the data in planner-names.test.ts). Ayurveda by nights: 21+, 10–20, 8–9. */
-export const AYUR_TRIPS = { long: "winter-sun", mid: "ayurveda-retreat", short: "culture-calm" } as const;
-/** May–Sep: Ayurveda guests get Winter Sun (its east-coast route) only from 29 nights, more than the Retreat holds (Dulan, 2026-12-13). */
-export const AYUR_SUMMER_LONG = 29;
 /** May–Sep (months 4–8). */
 const isSummer = (m: Answers["mon"]) => typeof m === "number" && m >= 4 && m <= 8;
-export const HONEYMOON_TRIPS = { summer: "summer-honeymoon", short: "beach-romance", main: "honeymoon" } as const;
-/**
- * Trips for the first tile (local experts' review, Dulan 2026-12-13): Wildlife first in November–April gets Leopards & Whales for
- * 5–8 nights and Wings & Wild for 9–14; Tea Hills first gets, for 5–9 nights, Misty Hills & Sea Breeze in December–April and
- * Misty Hills & the Blue Train in May–November (also at 4 nights, the Blue Train's own length, so home and Kotiya agree: builder, to confirm).
- * Stretched or cut by liking, as any trip. null: no rule for these answers.
- */
-export const TILE_TRIPS = { wild: { short: "wildlife-whales", long: "wildlife-birds" }, tea: { dry: "hills-sea-breeze", wet: "tea-hills-trains" } } as const;
 export function tileTrip(first: Feel | undefined, mon: number | "none" | undefined, n: number): string | null {
   if (typeof mon !== "number") return null;
   if (first === "wild" && (mon >= 10 || mon <= 3)) return n >= 5 && n <= 8 ? TILE_TRIPS.wild.short : n >= 9 && n <= 14 ? TILE_TRIPS.wild.long : null;
@@ -119,12 +104,10 @@ const ALL_FEELS = new Set<string>(TRIP_FEELS.map(([f]) => f));
 /** A feeling key from a link → the tile, or undefined. */
 export const toFeel = (k: string): Feel | undefined => (ALL_FEELS.has(k) ? (k as Feel) : undefined);
 /** Tiles → the tags on things to do (also the Things to do filter). */
-export const FEEL_TAGS: Record<Feel, string[]> = { wild: ["wild"], beach: ["beach"], hist: ["hist"], tea: ["calm"], adv: ["adv"], loc: ["loc"], ayur: [] }; // Ayurveda: treatment days and the massage (match.ts)
 /** Every answer Kotiya can save today (for cleanAnswers). */
 export const WHOS: Who[] = ["friends", "couple", "honeymoon", "family", "slow", "solo"];
 export const AGES = ["u5", "5-12", "teen", "mix"] as const;
 export const PACES: Pace[] = ["fewer", "noclimb", "easy"];
-export const LEVELS: HotelLevel[] = ["Simple", "Boutique", "Luxury"];
 const intIn = (v: unknown, lo: number, hi: number) => typeof v === "number" && Number.isInteger(v) && v >= lo && v <= hi;
 /**
  * Saved answers against today's planner (Dulan, 2026-12-09): an answer that no longer exists is removed, so Kotiya
@@ -168,7 +151,6 @@ export const toggleDo = (a: Answers, id: string, took = false): Answers => (a.do
 /** The things to do and trips the planner offers today, for cleanAnswers. */
 export const todayOf = (trips: Record<string, PlannerTrip>) =>
   ({ extras: new Set(Object.values(trips).flatMap((t) => t.adds)), trips: new Set(Object.keys(trips)) });
-export const MAIN_STEPS: Step[] = ["who", "mon", "len", "feel", "do", "level"];
 
 export function steps(a: Answers): Step[] {
   const st: Step[] = ["who"];
@@ -223,11 +205,13 @@ export const kotiyaAsk = (a: Answers, t: PlannerTrip, withTicks = true): LikeAsk
  * fitsFor uses the tiles only (withTicks false), like the ranking, so a tick never changes which trip is chosen (Dulan, 2026-12-11:
  * a tick keeps the trip). With the ticks the trip offers it is what kotiyaNights really cuts; any shortfall is its `keep`. */
 export const canCut = (a: Answers, t: PlannerTrip, withTicks = false) => (t.stays ? planShorter(t.stays, t.nights, kotiyaAsk(a, t, withTicks)).done : t.maxShort);
+/** The most nights Kotiya adds to a trip (before the at-most-double rule, `STRETCH`). */
+export const MAX_LONGER = 14;
 /** Can Kotiya set this trip to n nights when n is longer (at most 14 more)? Not when every stop is full and 1 night would be left for a new
  * beach (planHeld; Dulan, 2026-12-12): then the trip is not offered at that length. Tiles only, like canCut, so a tick never changes the trip.
  * A tick can fill stops differently, so kotiyaNights uses the tiles-only placement when the two disagree on how far the trip reaches. */
 export const canHold = (a: Answers, t: PlannerTrip, n: number, withTicks = false) =>
-  n <= t.nights || (n <= t.nights + 14 && (!t.stays || planHeld(t.stays, n - t.nights, kotiyaAsk(a, t, withTicks), { east: t.east }).held === n - t.nights));
+  n <= t.nights || (n <= t.nights + MAX_LONGER && (!t.stays || planHeld(t.stays, n - t.nights, kotiyaAsk(a, t, withTicks), { east: t.east }).held === n - t.nights));
 
 /**
  * The trips the match ranks for these answers (Dulan, 2026-12-06; the mockup's kFits): the same score as home "Plan your kind of trip"
@@ -304,8 +288,7 @@ export function chooseTrip(a: Answers, trips: Record<string, PlannerTrip>, m: Ma
     if (h) return by(h.slug);
   }
   if (L.length) return by(L[0].slug);
-  const sum = typeof a.mon === "number" && a.mon >= 4 && a.mon <= 8;
-  const core = (sum ? CORE_TRIPS.summer : CORE_TRIPS.main).map(by).filter((t) => allowed(a, t));
+  const core = (isSummer(a.mon) ? CORE_TRIPS.summer : CORE_TRIPS.main).map(by).filter((t) => allowed(a, t));
   return core.reduce((x, y) => (Math.abs(y.nights - n) < Math.abs(x.nights - n) ? y : x));
 }
 
@@ -373,7 +356,7 @@ export function tripsFor<T extends PlannerTrip>(trips: Record<string, T>, mon: A
   return Object.fromEntries(Object.entries(m).map(([k, t]) => [k, treatmentOptional(t.slug) && t.stays ? { ...t, stays: t.stays.map((s) => ({ ...s, treatment: false })) } : t]));
 }
 function tripsForMonth<T extends PlannerTrip>(trips: Record<string, T>, mon: Answers["mon"]): Record<string, T> {
-  if (typeof mon !== "number" || !Object.values(trips).some((t) => t.routes?.length || t.swapped || t.routes?.some((r) => r.trip.swapped))) return trips;
+  if (typeof mon !== "number" || !Object.values(trips).some((t) => t.routes?.length || t.swapped)) return trips;
   // Yala in Sep–Oct (Dulan, 2026-12-13): the route's swapped days in those months (swap.ts).
   const sw = <X extends PlannerTrip>(t: X): X => (t.swapped?.months.includes(mon) ? { ...t, ...t.swapped.trip, route: t.route, routes: t.routes, months: t.months, swapped: undefined, swap: t.swapped.ids } : t);
   return Object.fromEntries(Object.entries(trips).map(([k, t]) => {
