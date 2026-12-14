@@ -89,6 +89,8 @@ const WEIGHT = TILE_WEIGHT;
 const hasFeel = (things: Record<string, MatchThing>, id: string, f: Feel) =>
   !!things[id] && (f === "ayur" ? AYUR_THINGS.includes(id) : things[id].feelings.some((t) => FEEL_TAGS[f].includes(t)));
 /** Coast nights count as beach only in that coast's season (Dulan, 2026-12-05; mockup kmInSeason): east Apr–Sep, south and west Oct–Apr. */
+/** A night in the tea hills (Dulan, 2026-12-14: Tea Hills first needs one). */
+const HILL_STOP = /Nuwara|Ella|Haputale/;
 const EAST_COAST = /Trinco|Arugam|Nilaveli|Pasikudah|Uppuveli/;
 /** May–Sep: x`SW_ROUGH` for a trip with `SW_ROUGH_NIGHTS` or more south-west beach nights (Dulan, 2026-12-14). */
 export const SW_ROUGH = 0.5, SW_ROUGH_NIGHTS = 4;
@@ -149,10 +151,12 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
     // (inland trips first; builder, to confirm with Dulan: a half score there too would lift the east-coast trips the October rule keeps out).
     const swNights = D.reduce((x, d) => x + (d.coast && !EAST_COAST.test(d.place) ? d.coast : 0), 0);
     const sw = !!mo && mo.filter((x) => x >= 4 && x <= 8).length * 2 > mo.length && swNights >= SW_ROUGH_NIGHTS ? SW_ROUGH : 1;
+    // Tea Hills first (Dulan, 2026-12-14, third review): only a trip that sleeps in the hills (Nuwara Eliya or Ella), at any length.
+    const hills = feel[0] !== "tea" || D.some((d) => HILL_STOP.test(d.place));
     const cm = (calm?.fewer && tooFast(paceOf(days, T.nights, calm.nights ?? T.nights, { stays: calm.stays?.(T.slug), ask: calm.ask, east: isEast(T.seasonType, route?.variant) })) ? FEWER : 1) * (calm?.noClimb && days.some((d) => d.effort === "Hard") ? 0.6 : 1);
     // Honeymoon (Dulan, 2026-12-10): up to +25% for the share of days with a romantic thing to do.
     const rom = hm && D.length ? D.filter((d) => [...d.included, ...d.addOns].some((id) => things[id]?.feelings.includes("rom"))).length / D.length : 0;
-    return { T, D, sf, fit, lf, closed, only, score: cm * oc * sw * (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? 1.05 : 1) * (1 + 0.25 * rom) };
+    return { T, D, sf, fit, lf, closed, only, score: (hills ? 1 : 0) * cm * oc * sw * (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? 1.05 : 1) * (1 + 0.25 * rom) };
   }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score || a.T.nights - b.T.nights || (a.T.slug < b.T.slug ? -1 : 1));
 }
 

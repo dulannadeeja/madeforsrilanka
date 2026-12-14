@@ -101,3 +101,16 @@ describe("south-west beaches in May–Sep (Dulan, 2026-12-14)", () => {
     }
   }, 300_000);
 });
+
+describe("Tea Hills first (Dulan, 2026-12-14)", () => {
+  it("only a trip that sleeps in the hills, at any length, on home and in Kotiya (plan 60)", async () => {
+    const { rankTrips } = await import("@/lib/match");
+    const P = await getPlannerData(), hill = (slug: string) => P.trips[slug].stays!.some((s) => ["nuwara", "ella"].includes(s.place));
+    for (const who of ["couple", "slow", "solo", "friends"]) for (const mon of [0, 5, 9]) for (const len of [3, 5, 10, 14, 21, 28]) {
+      const a = { who, mon, len, feel: ["tea", "hist"], sp: ["train"], pace: ["noclimb"], level: "Boutique" } as unknown as Answers;
+      const t = chooseTrip(a, P.trips, P.match, P.things);
+      expect(hill(t.slug), `${who} ${mon} ${len}: ${t.slug}`).toBe(true);
+    }
+    for (const r of rankTrips({ feel: ["tea"], when: [5] }, P.match.trips, P.match.things)) expect(hill(r.T.slug), r.T.slug).toBe(true);
+  }, 300_000);
+});

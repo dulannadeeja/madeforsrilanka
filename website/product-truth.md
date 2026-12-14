@@ -118,6 +118,7 @@ Trip facts changed since 2026-12-01:
 | Planner | Uses the same trip match, plus nights, "How do you like to travel?" (Fewer hotel changes · No hard climbs · Easy walking only) and "Anything special?" (Surf, Birds, Train rides, Snorkelling, Ramayana places, Scuba diving, The north, Been here before, and 3 need chips). A chip never changes the trip: its thing is added when the trip can add it, else Kotiya says it is not on this trip (2026-12-14). Honeymooners keep the honeymoon trip, with its best extra for their first tile ticked (2026-12-14). Ayurveda first, under 6 nights: the shortest Ayurveda trip (6 nights), and Kotiya says so (2026-12-14). Any nights 3–35, any group size ("Another size"). A "Good to know" box. Solo prices said early |
 | Ayurveda by nights | 8–9 Temples, Tea & Calm · 10–20 Heal & Restore · 21+ A Month in the Sun (Dec–Apr only) · only when Ayurveda is the first tile; as the 2nd or 3rd tile the first tile's trip wins and Ayurveda is an extra (2026-12-14) |
 | Rough south-west sea (2026-12-14) | In May–Sep a trip with 4 or more beach nights on the south-west coast scores half, so the east-coast summer trips win. October keeps its own rule (inland trips first). |
+| Tea Hills first (2026-12-14) | Only a trip that sleeps in the hills (Nuwara Eliya or Ella), at any length. |
 | Things to do "Kotiya's picks" | 5 picks: the most popular matches, famous first; up to 2 "only now" things; no monsoon-coast beach things. A chip bar shows what is remembered (saved only on this device), with "Clear" |
 
 ## Money rules shown on the site
