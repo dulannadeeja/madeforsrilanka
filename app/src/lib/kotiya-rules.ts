@@ -36,4 +36,9 @@ export const RULES = {
   maxLonger: r(14, "At most 14 nights added to a trip.", "Dulan, 2026-12-06"),
   addedPerStop: r(3, "At most 3 nights added at one stop.", "Dulan, 2026-12-06"),
   beachStay: r(6, "At most 6 nights in one beach hotel.", "Dulan, 2026-12-11"),
+  // --- Where the nights go (Kotiya only; liking.ts) ---
+  tickedThing: r(3, "A ticked thing is worth 3 when Kotiya places nights (a tile's thing: its tile weight, 1, 0.6 or 0.4).", "Dulan, 2026-12-11"),
+  popularLiked: r(0.5, "A liked thing gains up to 0.5 more by its popularity (0–100); popularity alone never decides.", "Dulan, 2026-12-11"),
+  surfTail: r(1, "The Surf chip makes the beach after the trip worth 1, like Beaches as the first tile.", "Dulan, 2026-12-11"),
+  newBeachNights: r(2, "Beaches first, when the only night by the sea would be 1 night at a new beach: with 2+ extra nights, 2 go to that beach.", "Dulan, 2026-12-12"),
 } as const;

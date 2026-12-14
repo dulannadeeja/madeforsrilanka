@@ -2,7 +2,9 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { getPlannerData, type PlannerData } from "@/lib/data/planner";
 import { getMatchData } from "@/lib/data/match";
 import { matchTrips, type MatchTrip } from "@/lib/match";
-import { chooseTrip, whyTrip, type Answers } from "@/lib/planner";
+import { chooseTrip, kotiyaNights, whyTrip, type Answers } from "@/lib/planner";
+import { BEACH, MAX_ADDED_NIGHTS, MAX_BEACH_STAY, beachPlan } from "@/lib/trips/days";
+import { NIGHT_STEPS, oneNightNewBeach } from "@/lib/trips/liking";
 
 /**
  * Kotiya's rule book as scenarios (rules clean-up step 5, Dulan 2026-12-14): each test is one rule, written as "these answers → this trip"
@@ -116,6 +118,40 @@ describe("Kotiya's rules, as scenarios (Dulan, 2026-12-14)", () => {
         const a = ask({ who: "couple", mon, len: 10, feel: [...feel] }), w = whyTrip(a, P.trips, P.match);
         expect(w.slug).toBe(chooseTrip(a, P.trips, P.match, P.things).slug);
         expect(w.tiles.every((f) => (feel as readonly string[]).includes(f))).toBe(true);
+      }
+    });
+  });
+
+  describe("where the nights go (liking.ts, NIGHT_STEPS; step 6)", () => {
+    // Every chosen trip for these answers, set to the guest's nights by Kotiya.
+    const plans = () => {
+      const out: { at: string; a: Answers; t: ReturnType<typeof chooseTrip>; k: ReturnType<typeof kotiyaNights> }[] = [];
+      for (const feel of [["beach"], ["hist", "beach"], ["wild"], ["tea"], ["loc"]] as const) for (const mon of [0, 6]) for (const len of [9, 14, 21])
+        for (const who of ["couple", "slow"] as const) {
+          const a = ask({ who, mon, len, feel: [...feel] }), t = chooseTrip(a, P.trips, P.match, P.things);
+          out.push({ at: `${who} ${feel} ${mon} ${len}: ${t.slug}`, a, t, k: kotiyaNights(a, t, P.things) });
+        }
+      return out;
+    };
+    it("the checks run in this order: a full beach, the way back to a beach, a lone night at a new beach", () => {
+      expect(NIGHT_STEPS.map((x) => x.id)).toEqual(["beachFull", "beachHome", "noLoneNewBeach"]);
+    });
+    it("at most 3 nights added at a stop, never at the airport, at most 6 nights in one beach, never 1 night at a new beach", () => {
+      for (const { at, t, k } of plans()) {
+        for (const [place, n] of Object.entries(k.xn)) { expect(n, at).toBeLessThanOrEqual(MAX_ADDED_NIGHTS); expect(place, at).not.toBe("airport"); }
+        if (!t.stays) continue;
+        const own: Record<string, number> = {};
+        for (const st of t.stays) own[st.place] = (own[st.place] ?? 0) + st.nights;
+        for (const [p, n] of Object.entries(k.xn)) own[p] = (own[p] ?? 0) + n;
+        const after = beachPlan(own, k.nd, t.east);
+        for (const [b, n] of after) expect((BEACH.includes(b) ? own[b] ?? 0 : 0) + n, `${at} ${b}`).toBeLessThanOrEqual(MAX_BEACH_STAY);
+        expect(oneNightNewBeach(t.stays, { xn: k.xn, nd: k.nd, sug: {} }, t.east), at).toBe(false);
+      }
+    });
+    it("Beaches first with nights added: at least 1 of them by the sea", () => {
+      for (const { at, a, t, k } of plans()) {
+        if (a.feel?.[0] !== "beach" || (a.len as number) <= t.nights || k.keep) continue;
+        expect(k.nd > 0 || Object.entries(k.xn).some(([p, n]) => n > 0 && BEACH.includes(p)), at).toBe(true);
       }
     });
   });

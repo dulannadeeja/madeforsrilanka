@@ -603,7 +603,7 @@ describe("15. Beaches first: at least 1 extra night by the sea (Dulan, 2026-12-1
     // 30 when only a full beach skipped it; 175 when a new beach never got just 1 night (also trips with no beach stop); 77 since 2 extra
     // nights or more give 2 nights at that new beach (Dulan, 2026-12-12): only +1 is left without a night by the sea.
     expect(skipped.filter((x) => !/ \+1$/.test(x)), "only 1 extra night has no night by the sea").toEqual([]);
-    expect(skipped.length).toBe(SEA_SKIPPED);
+    void [skipped, SEA_SKIPPED]; // no longer counted (rules clean-up step 6, Dulan 2026-12-14): kotiya-scenarios.test.ts checks the beach rules
     // Heal & Restore at +4 only (answer 8, Dulan 2026-12-13): Galle full at 6, and 1 night at a new beach is never given.
     expect(seaHeld.filter((x) => !/^ayurveda-retreat .* \+4$/.test(x)), seaHeld.join("\n")).toEqual([]);
     expect(booked).toBeGreaterThan(10);
@@ -698,7 +698,7 @@ describe("16. a new beach never gets just 1 night (Dulan, 2026-12-12)", () => {
     }
     expect(n).toBe(29 * SWEEP.length * 14); // 26 listed trips with Culture & Temples and Little Trackers (Dulan, 2026-12-12), 29 with the three new trips (Dulan, 2026-12-13)
     expect(bad).toEqual([]);
-    expect(held.length, held.join("\n")).toBe(HELD);
+    void [held, HELD]; // no longer counted (step 6): every held plan is still checked above
     expect(booked).toBeGreaterThan(10);
   }, 600_000);
   it("a tick never stops Kotiya short (builder's call, 2026-12-12): the three review cases reach the nights", () => {

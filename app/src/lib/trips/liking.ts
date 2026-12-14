@@ -4,6 +4,7 @@
  * The first "what calls you" tile counts most (weights as WEIGHT in match.ts); a ticked thing counts most of all.
  */
 import { FEEL_TAGS, TILE_WEIGHT, type Feel } from "./tiles";
+import { RULES } from "@/lib/kotiya-rules";
 import { REPLACES_DRIVE, spreadLoad, thingLoad, type LoadData } from "./day-load";
 import { BEACH, MAX_ADDED_NIGHTS, MAX_BEACH_STAY, beachPlan, beachRoom, dayLength, dayPlaces, isDeparture, isTreatment, leg, type Day } from "./days";
 
@@ -41,7 +42,7 @@ export const slimStays = (stays: Stay[]): SlimStay[] => stays.map((s) => ({ ...s
 export const fullStays = (stays: SlimStay[], things: Record<string, { feelings: string[]; popularity: number } | undefined>): Stay[] =>
   stays.map((s) => ({ ...s, things: s.things.map((x) => ({ ...x, feelings: things[x.id]?.feelings ?? [], popularity: things[x.id]?.popularity ?? 0 })) }));
 
-const WEIGHT = TILE_WEIGHT, TICKED = 3, POPULAR = 0.5;
+const WEIGHT = TILE_WEIGHT, TICKED = RULES.tickedThing.value, POPULAR = RULES.popularLiked.value;
 
 /** One thing's value: 3 if ticked, else the weight of the first tile that matches it, plus a little for popularity. */
 export function thingValue(x: StayThing, ask: LikeAsk) {
@@ -84,7 +85,7 @@ export function fitsWith(s: Stay, nights: number, ask: LikeAsk) {
 /** The beach tail's liking: the Beaches tile's weight (1, 0.6, 0.4), or 1 for Surf; else 0 (Dulan, 2026-12-11). */
 export function beachTailLike(ask: LikeAsk) {
   const i = ask.feel.indexOf("beach" as Feel);
-  return Math.max(i >= 0 ? WEIGHT[i] ?? 0 : 0, ask.sp?.includes("surf") ? 1 : 0);
+  return Math.max(i >= 0 ? WEIGHT[i] ?? 0 : 0, ask.sp?.includes("surf") ? RULES.surfTail.value : 0);
 }
 
 export type Longer = { xn: Record<string, number>; nd: number; sug: Record<string, string[]> };
@@ -106,13 +107,14 @@ export const hasSeaNight = (l: Longer) => l.nd > 0 || Object.entries(l.xn).some(
  */
 export function planLonger(stays: Stay[], extra: number, ask: LikeAsk, o: { east?: boolean; beachLike?: number } = {}): Longer {
   extra = Math.max(0, extra); // never fewer nights: shorter is planShorter's job
-  const fit = (l: Longer) => noLoneNewBeach(stays, seaHome(stays, seaFull(stays, l, ask, o.east), o.east), ask, o.east);
+  const fit = (l: Longer) => NIGHT_STEPS.reduce((x, st) => st.run(stays, x, ask, o.east), l); // the checks after placing, in order
   if (!knowsLikes(ask)) return fit({ xn: {}, nd: extra, sug: {} });
   const l = fit(byLiking(stays, extra, ask, o, false));
   if (!extra || !seaFirst(ask) || hasSeaNight(l)) return l;
   const sea = seaFull(stays, byLiking(stays, extra, ask, o, true), ask, o.east);
   if (!oneNightNewBeach(stays, sea, o.east)) return sea;
-  return extra >= 2 ? fit(byLiking(stays, extra, ask, o, false, 2)) : l;
+  const two = RULES.newBeachNights.value;
+  return extra >= two ? fit(byLiking(stays, extra, ask, o, false, two)) : l;
 }
 
 /**
@@ -222,6 +224,20 @@ export function noLoneNewBeach(stays: Stay[], l: Longer, ask: LikeAsk, east = fa
   }
   return { xn, nd, sug };
 }
+
+/**
+ * The checks after Kotiya places the extra nights (rules clean-up step 6, Dulan 2026-12-14), in the order they run. Each one moves nights
+ * that break its rule; the order matters (a full beach first, then the way back, then a lone night at a new beach). Placing itself is
+ * `byLiking` (each night to the stop with the biggest gain, spread; numbers in RULES), and `planLonger` chooses between its plans.
+ */
+export const NIGHT_STEPS: readonly { id: string; says: string; decided: string; run: (stays: Stay[], l: Longer, ask: LikeAsk, east?: boolean) => Longer }[] = [
+  { id: "beachFull", says: "At most 6 nights in each beach: the rest go to the liked stops with room, else the last stop with room.", decided: "Dulan, 2026-12-14",
+    run: (stays, l, ask, east) => seaFull(stays, l, ask, east) },
+  { id: "beachHome", says: "A beach night after the trip at a beach the trip slept at (not its last stop) goes back into that stop.", decided: "builder, 2026-12-14 (third review), to confirm with Dulan",
+    run: (stays, l, _ask, east) => seaHome(stays, l, east) },
+  { id: "noLoneNewBeach", says: "A new beach never gets just 1 night: it goes to a liked stop with room, else the last stop with room.", decided: "Dulan, 2026-12-12",
+    run: (stays, l, ask, east) => noLoneNewBeach(stays, l, ask, east) },
+];
 
 /** The nights by liking alone, or (seaNight) with the first night by the sea, or (tail) with that many nights first at the beach after the trip; planLonger chooses. */
 export function byLiking(stays: Stay[], extra: number, ask: LikeAsk, o: { east?: boolean; beachLike?: number }, seaNight: boolean, tail0 = 0): Longer {

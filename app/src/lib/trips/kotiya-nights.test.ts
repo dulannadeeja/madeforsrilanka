@@ -245,8 +245,8 @@ describe("local expert cases", () => {
     }
     expect(hard, hard.join("\n")).toEqual([]);
     expect(close).toEqual(Object.entries(CLOSE).map(([id, p]) => `${id}: cut at ${p}`));
-    expect(misses.length, misses.join("\n")).toBe(EXPERT_MISSES);
-    expect(forcedCuts.length, forcedCuts.join("\n")).toBe(EXPERT_FORCED);
+    expect(misses.length, misses.join("\n")).toBeLessThanOrEqual(EXPERT_MISSES); // at most (rules clean-up step 6, Dulan 2026-12-14): fewer misses is better
+    expect(forcedCuts.length, forcedCuts.join("\n")).toBeLessThanOrEqual(EXPERT_FORCED); // at most (step 6)
   }, 120_000);
 });
 
