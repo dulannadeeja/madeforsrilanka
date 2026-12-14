@@ -317,7 +317,11 @@ describe("9. no tiles and no ticks: today's beach rule (builder's call 1)", () =
       const at = `${t.slug} +${extra} ${JSON.stringify(o)}`, full = k.nd >= seaRoom(t, k.xn);
       if (lone && !full) expect(k, at).toEqual({ nd: 0, xn: { [last.place]: 1 }, cut: {}, sug: {} });
       else if (!full) expect(k, at).toEqual({ nd: extra, xn: {}, cut: {}, sug: {} });
-      else { expect(k.nd, at).toBeLessThanOrEqual(seaRoom(t, k.xn)); expect(k.nd + sum(k.xn), at).toBeLessThanOrEqual(extra); }
+      else {
+        expect(k.nd, at).toBeLessThanOrEqual(seaRoom(t, k.xn));
+        // every night placed, or (stopped short) no stop has room left
+        if (k.nd + sum(k.xn) < extra) expect(t.stays!.some((s) => roomAt(t.stays!, s, k.xn)), at).toBe(false); else expect(k.nd + sum(k.xn), at).toBe(extra);
+      }
     }
     for (const t of Object.values(D.trips)) expect(planLonger(t.stays!, 3, A(["ayur"]), { east: t.east }), t.slug).toEqual({ xn: {}, nd: 3, sug: {} }); // ayur has no tags: nothing liked
   });
@@ -670,7 +674,12 @@ describe("16. a new beach never gets just 1 night (Dulan, 2026-12-12)", () => {
       if (oneNightNewBeach(t.stays!, { xn: k.xn, nd: k.nd, sug: {} }, t.east)) bad.push(`${at}: 1 night at a new beach ${JSON.stringify({ xn: k.xn, nd: k.nd })}`);
       const got = nightsDelta(a, t);
       // Held: 1 short with no stop left with room (Dulan, 2026-12-12), or the beaches full at 6 nights each (Dulan, 2026-12-14).
-      if (got < x) { held.push(at); const full = k.nd >= seaRoom(t, k.xn); if (!full && (got !== x - 1 || t.stays!.some((s) => roomAt(t.stays!, s, k.xn)))) bad.push(`${at}: held at +${got} with room left`); }
+      if (got < x) {
+        held.push(at);
+        const full = k.nd >= seaRoom(t, k.xn);
+        if (t.stays!.some((s) => roomAt(t.stays!, s, k.xn))) bad.push(`${at}: held at +${got} with room left`);
+        else if (!full && got !== x - 1) bad.push(`${at}: held at +${got}, more than 1 short with beach room left`);
+      }
       // fitsFor's check (tiles only) agrees with Kotiya's plan (with ticks).
       if (canHold(a, t, t.nights + x) !== (got === x)) bad.push(`${at}: canHold ${canHold(a, t, t.nights + x)}, Kotiya +${got}`);
       // The trip Kotiya really chooses for these answers never has a 1-night new beach either.

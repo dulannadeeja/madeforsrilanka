@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { useTranslations } from "next-intl";
 import { MONTH_IDS, useMonths } from "@/i18n/months";
 import { experiencePrice, get, PEAK_NOTE_MONTHS } from "@/lib/pricing";
-import { MAX_LONGER, tripsFor, alsoTrips, chooseTrip, chipAdds, hasSpecial, specialMet, specials, CLASSIC_LOOP, SPECIALS, SPECIAL_TRIPS, NEEDS, needsOf, type Special, type Need, noClimb, kotiyaAsk, kotiyaNights, nightsNote, canCut, paceOf, swapsFor, tooFast, childAges, TRIP_FEELS, MAX_FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
+import { AYUR_TRIPS, MAX_LONGER, tripsFor, alsoTrips, chooseTrip, chipAdds, hasSpecial, specialMet, specials, CLASSIC_LOOP, SPECIALS, SPECIAL_TRIPS, NEEDS, needsOf, type Special, type Need, noClimb, kotiyaAsk, kotiyaNights, nightsNote, canCut, paceOf, swapsFor, tooFast, childAges, TRIP_FEELS, MAX_FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
   toFeel, GROUP, AGES, PACES, cleanAnswers, todayOf, applyPick, undoAfter, pickTripAnswers, toggleDo, wantsAyur, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
 import { readAnswers, useKotiya } from "@/lib/useKotiya";
 import type { PlannerData, PlannerWire } from "@/lib/data/planner";
@@ -307,7 +307,7 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
           <p className="text-[26px] font-medium tracking-tight">{tp("tripNights", { trip: T.name, n: nn })}</p>
           {n0 && t.nights !== n0 && (note === "set" || note === "closest") && <p className="text-mute">{note === "set" ? tp("setTo", { n: n0, how: nd > 0 ? howMore(split) : howFewer(split) }) : tp("closest", { n: nn })}</p>}
           {n0 && t.nights !== n0 && note === "keep" && split.keep && <p className="text-mute">{tp("keepFor", { thing: data.things[split.keep.thing]?.name ?? split.keep.thing, n: split.keep.nights })}</p>}
-          {n0 && t.nights !== n0 && note === "fixed" && <p className="text-mute">{tp("fixedMin", { trip: T.name, n: nn })}</p>}
+          {n0 && t.nights !== n0 && note === "fixed" && <p className="text-mute">{t.slug === AYUR_TRIPS.shortest ? tp("ayurShortest", { n: nn }) : tp("fixedMin", { trip: T.name, n: nn })}</p>}
           {n0 && t.nights !== n0 && note === "fixedMax" && <p className="text-mute">{tp("fixedMax", { trip: T.name, n: nn })}</p>}
           {n0 && nd > 0 && Object.entries(split.sug).map(([place, ids]) => { const id = ids[0], on = (a.do ?? []).includes(id); return (
             <div key={place} className="flex flex-wrap items-center gap-x-3 gap-y-1"><p id={`extra-${place}`}>{tp("extraDay", { place: data.stayPlaces[place] ?? place, thing: data.things[id]?.name ?? id })}</p>

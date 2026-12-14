@@ -84,9 +84,11 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
       <Fld>
         <Stepper label={tk("nights")} unit={tk("nightUnit")} hint={P.nd < 0 ? tk("fewer", { n: -P.nd }) : P.nd > 0 ? tk("bySea", { n: P.nd }) : undefined} value={nights} min={nights - P.nd - maxShort} max={nights - P.nd + seaMax} onChange={(v) => setNd(v - (nights - P.nd))} />
         {changes.length > 0 && <Note>{tk("shorter", { list: changes.map((c) => tk("change", { place: c.place, from: c.from, to: c.to })).join(", ") })}</Note>}
-        <Check checked={P.nd > 0} onChange={(v) => setNd(v ? 2 : 0)}>{tk("beach", { price: formatMoney(beachExtra) })}</Check>
+        {/* At most 6 nights in one beach (Dulan, 2026-12-14): only the choices the beaches can still take */}
+        <Check checked={P.nd > 0} disabled={P.nd <= 0 && seaMax < 2} onChange={(v) => setNd(v ? Math.min(2, seaMax) : 0)}>{tk("beach", { price: formatMoney(beachExtra) })}</Check>
+        {seaMax < 2 && P.nd <= 0 && <Note>{tk("beachFull")}</Note>}
         <div role="group" aria-label={tk("beachGroup")} className="flex flex-wrap gap-2">
-          {[2, 4, 7].map((n) => <button key={n} type="button" aria-pressed={P.nd === n} onClick={() => setNd(n)} className={`min-h-[44px] rounded-full px-4 ${P.nd === n ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>{tr("nights", { n })}</button>)}
+          {[2, 4, 7].filter((n) => n <= seaMax).map((n) => <button key={n} type="button" aria-pressed={P.nd === n} onClick={() => setNd(n)} className={`min-h-[44px] rounded-full px-4 ${P.nd === n ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>{tr("nights", { n })}</button>)}
         </div>
         <Note>{east ? tk("east") : tk("south")}</Note>
       </Fld>

@@ -5,7 +5,7 @@ import * as t from "@/db/schema";
 import { getDb } from "./db";
 import { costModelOn, optionSelling, priceTrip, settingsFromRows, type HotelLevel, type ExperiencePrice, type TicketPrice, type TripCost } from "@/lib/pricing";
 import type { SeasonType } from "@/lib/seasons";
-import { beachDays, hardDays, type Day } from "@/lib/trips/days";
+import { beachDays, hardDays, isEast, type Day } from "@/lib/trips/days";
 import { tripCost, tripTickets } from "@/lib/trips/cost-info";
 import { getCostData } from "./cost";
 import { treatmentFor, treatmentOptional } from "@/lib/trips/treatment";
@@ -58,7 +58,7 @@ export const getCatalog = cache(async () => {
   const costOn = costModelOn(settings);
   // With the cost model on, "from" prices use the first route's km and tickets (decisions.md 2026-12-04).
   const asDays = (slug: string): Day[] => firstRoute(slug).map((d) => ({ dayLabel: d.dayLabel, placeText: d.placeText, title: d.title, effort: d.effort, included: d.included, addOns: d.addOns, note: d.note }));
-  const costs: Record<string, TripCost> = costOn ? Object.fromEntries(trips.map((tr) => [tr.slug, tripCost(asDays(tr.slug), { data: costData, east: tr.seasonType === "S" })])) : {};
+  const costs: Record<string, TripCost> = costOn ? Object.fromEntries(trips.map((tr) => [tr.slug, tripCost(asDays(tr.slug), { data: costData, east: isEast(tr.seasonType) })])) : {};
   // Tickets of each trip's included activities (first route), at our cost (decisions.md 2026-12-11).
   const allTickets = { ...tickets, ...lockedTickets };
   const tripTicketsOf: Record<string, TicketPrice[]> = Object.fromEntries(trips.map((tr) => [tr.slug, tripTickets(asDays(tr.slug), allTickets)]));
