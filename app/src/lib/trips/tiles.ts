@@ -3,6 +3,7 @@
  * so match.ts, liking.ts and plan.ts can use them without importing planner.ts (which imports them): no import circle.
  */
 import type { HotelLevel } from "@/lib/pricing";
+import { RULES } from "@/lib/kotiya-rules";
 
 /** "ayur": the Ayurveda tile (Dulan, 2026-12-10; replaces the Ayurveda tick box). */
 export type Feel = "wild" | "beach" | "hist" | "tea" | "adv" | "loc" | "ayur";
@@ -25,6 +26,6 @@ export const TILE_TRIPS = { wild: { short: "wildlife-whales", long: "wildlife-bi
 export const FEEL_TAGS: Record<Feel, string[]> = { wild: ["wild"], beach: ["beach"], hist: ["hist"], tea: ["calm"], adv: ["adv"], loc: ["loc"], ayur: [] }; // Ayurveda: treatment days and the massage (match.ts)
 export const LEVELS: HotelLevel[] = ["Simple", "Boutique", "Luxury"];
 /** The weight of the 1st, 2nd and 3rd tile (Dulan 2026-12-10: 100/60/40), for the match score and for liking a stop. */
-export const TILE_WEIGHT = [1, 0.6, 0.4];
+export const TILE_WEIGHT: readonly number[] = RULES.tileWeights.value;
 /** The order of a trip's routes: the main route, then the west and south (or summer) variants. */
 export const ROUTE_ORDER = ["main", "w", "s"];

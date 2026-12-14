@@ -3,6 +3,7 @@
  * A day is stored as text ("Day 4–5", "Kandy to Ella"); these turn it into place ids, nights and drive facts.
  */
 import type { SayDrive } from "@/i18n/say";
+import { RULES } from "@/lib/kotiya-rules";
 export type Day = { dayLabel: string; placeText: string; title: string; effort: "Easy" | "Moderate" | "Hard"; included: string[]; addOns: string[]; note?: string | null;
   /** Things swapped out of this day for the guest's month (Yala in Sep–Oct, swap.ts; Dulan 2026-12-13). */
   swapped?: string[];
@@ -61,7 +62,7 @@ export function stopNumbers(route: string[], days: Pick<Day, "placeText">[]) {
 }
 
 /** The most nights in one beach hotel; more go to a second beach (Dulan, 2026-12-11). */
-export const MAX_BEACH_STAY = 6;
+export const MAX_BEACH_STAY = RULES.beachStay.value;
 /** Beaches for extra nights, in order: the south coast, or the east coast in its season. */
 export const BEACH_ORDER = { south: ["mirissa", "galle", "hikkaduwa"], east: ["trinco", "arugam"] } as const;
 /** The trip sleeps on the east coast: a trip of season type S, or the "s" (summer) route of a trip with a route per season.
@@ -214,7 +215,7 @@ export function tripFacts(days: Day[], legs: Record<string, Leg>, coords: Record
 }
 
 /** The most nights a guest can add at one stop (Dulan, 2026-12-06). */
-export const MAX_ADDED_NIGHTS = 3;
+export const MAX_ADDED_NIGHTS = RULES.addedPerStop.value;
 /** Add nights at stops ("Add a night in Ella", Dulan 2026-12-06): the first day that ends at each stop gets them; later day labels move on. */
 export function addNights(days: Day[], xn: Record<string, number>) {
   if (!Object.values(xn).some((n) => n > 0)) return days;

@@ -2,6 +2,7 @@
  * Kotiya, the trip planner (website/kotiya-plan.md; the mockup's kSteps, kTrip, kND, kDoAll, kPrice; Dulan 2026-11-28 to 2026-12-01).
  * A few taps → one ready trip, set to the guest's nights, with things to add and the exact price.
  */
+import { RULES } from "@/lib/kotiya-rules";
 import { ayurFirst, daysFor, groupCalm, HONEYMOON_ONLY, paceOf, rankTrips, tooFast, tripAllowed, type MatchThing, type MatchTrip } from "@/lib/match";
 export { paceOf, tooFast };
 import { priceTrip, type HotelLevel, type PriceSettings, type ExperiencePrice, type TicketPrice, type VehicleCost } from "@/lib/pricing";
@@ -209,7 +210,7 @@ export const kotiyaAsk = (a: Answers, t: PlannerTrip, withTicks = true): LikeAsk
  * a tick keeps the trip). With the ticks the trip offers it is what kotiyaNights really cuts; any shortfall is its `keep`. */
 export const canCut = (a: Answers, t: PlannerTrip, withTicks = false) => (t.stays ? planShorter(t.stays, t.nights, kotiyaAsk(a, t, withTicks)).done : t.maxShort);
 /** The most nights Kotiya adds to a trip (before the at-most-double rule, `STRETCH`). */
-export const MAX_LONGER = 14;
+export const MAX_LONGER = RULES.maxLonger.value;
 /** Can Kotiya set this trip to n nights when n is longer (at most 14 more)? Not when every stop is full and 1 night would be left for a new
  * beach (planHeld; Dulan, 2026-12-12): then the trip is not offered at that length. Tiles only, like canCut, so a tick never changes the trip.
  * A tick can fill stops differently, so kotiyaNights uses the tiles-only placement when the two disagree on how far the trip reaches. */
@@ -222,7 +223,7 @@ const ranked = (a: Answers, m: MatchData, n: number, trips: Record<string, Plann
   rankTrips({ feel: a.feel ?? [], who: a.who ? MATCH_WHO[a.who] : null, when: typeof a.mon === "number" ? [a.mon] : null,
     calm: { fewer: fewerMoves(a), noClimb: noClimb(a), nights: n, ask: likeAsk(a, false), stays: (slug) => trips[slug]?.stays } }, m.trips, m.things);
 /** How far Kotiya may stretch a trip: at most this many times its own nights (Dulan, 2026-12-14). */
-export const STRETCH = 2;
+export const STRETCH = RULES.stretch.value;
 
 /**
  * The trips the match ranks for these answers (Dulan, 2026-12-06; the mockup's kFits): the same score as home "Plan your kind of trip"
@@ -237,7 +238,7 @@ export function fitsFor(a: Answers, trips: Record<string, PlannerTrip>, m: Match
     .filter((r) => !!trips[r.T.slug])
     .filter((r) => canHold(a, trips[r.T.slug], n) && n >= r.T.nights - canCut(a, trips[r.T.slug]))
     .filter((r) => n <= STRETCH * r.T.nights) // a trip is stretched to at most double its nights (Dulan, 2026-12-14)
-    .map((r) => ({ slug: r.T.slug, nights: r.T.nights, fit: r.fit, s: (r.score / r.lf) * Math.max(0.5, 1 - 0.05 * Math.abs(n - r.T.nights)) * (been && CLASSIC_LOOP.includes(r.T.slug) ? 0.6 : 1) }))
+    .map((r) => ({ slug: r.T.slug, nights: r.T.nights, fit: r.fit, s: (r.score / r.lf) * Math.max(RULES.nightChange.value.floor, 1 - RULES.nightChange.value.perNight * Math.abs(n - r.T.nights)) * (been && CLASSIC_LOOP.includes(r.T.slug) ? RULES.beenBefore.value : 1) }))
     .sort((x, y) => y.s - x.s || Math.abs(x.nights - n) - Math.abs(y.nights - n) || (x.slug < y.slug ? -1 : 1));
 }
 

@@ -5,6 +5,7 @@
  * with rankTrips, with the same trip rule (tripAllowed) and the same pace by group (groupCalm), so the same answers give the same trip.
  * Checked against the mockup: match.test-data.json. Months are 0–11.
  */
+import { RULES } from "@/lib/kotiya-rules";
 import { AYUR_SUMMER_LONG, AYUR_TRIPS, FEEL_TAGS, HONEYMOON_TRIPS, TILE_TRIPS, TILE_WEIGHT, type Feel } from "@/lib/trips/tiles";
 import { BEACH, beachDays, beachPlan, dayLength, isDeparture, isEast, PLACE_WORDS } from "@/lib/trips/days";
 import { planLonger, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
@@ -93,7 +94,7 @@ const hasFeel = (things: Record<string, MatchThing>, id: string, f: Feel) =>
 const HILL_STOP = /Nuwara|Ella|Haputale/;
 const EAST_COAST = /Trinco|Arugam|Nilaveli|Pasikudah|Uppuveli/;
 /** May–Sep: x`SW_ROUGH` for a trip with `SW_ROUGH_NIGHTS` or more south-west beach nights (Dulan, 2026-12-14). */
-export const SW_ROUGH = 0.5, SW_ROUGH_NIGHTS = 4;
+export const SW_ROUGH = RULES.roughSea.value.factor, SW_ROUGH_NIGHTS = RULES.roughSea.value.nights;
 const inSeason = (place: string, when: When | null | undefined) => {
   if (!when) return true;
   const m = monthsOf(when);
@@ -101,9 +102,9 @@ const inSeason = (place: string, when: When | null | undefined) => {
 };
 
 /** Focus weight: a trip with no fitting day keeps 60% of its score (tested over 1,110 asks, 2026-12-05). */
-const FB = 0.6;
+const FB = RULES.focusBase.value;
 /** "Fewer hotel changes": a trip with too many one-night stops scores x0.4 (-60%; was x0.6; Dulan 2026-12-14, the number is the builder's, to confirm). */
-export const FEWER = 0.4;
+export const FEWER = RULES.fewerHotelChanges.value;
 /** Every trip with its score, best first (score 0 left out: a bad month, or not for families). The mockup's kRank. */
 export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, MatchThing>) {
   const { feel, when, calm } = ask;
@@ -119,33 +120,33 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
     let fs = 0, ws = 0;
     feel.forEach((f, j) => {
       // Ayurveda: 2 points for each treatment day (a "Day 2–11" day counts its nights).
-      let p = f === "beach" ? D.reduce((a, d) => a + (inSeason(d.place, when) ? d.coast : 0), 0) : f === "ayur" ? D.reduce((a, d) => a + (d.treat ? 2 * dayLength(d.dayLabel) : 0), 0) : 0;
-      all.forEach((id) => { if (has(id, f) && (f !== "beach" || D.some((d) => (d.included.includes(id) || d.addOns.includes(id)) && inSeason(d.place, when)))) p += inc.has(id) ? 2 : 1; }); // beach things too: only in that coast's season
-      fs += WEIGHT[j] * Math.min(p, 6) / 6; ws += WEIGHT[j];
+      let p = f === "beach" ? D.reduce((a, d) => a + (inSeason(d.place, when) ? d.coast : 0), 0) : f === "ayur" ? D.reduce((a, d) => a + (d.treat ? RULES.treatmentDay.value * dayLength(d.dayLabel) : 0), 0) : 0;
+      all.forEach((id) => { if (has(id, f) && (f !== "beach" || D.some((d) => (d.included.includes(id) || d.addOns.includes(id)) && inSeason(d.place, when)))) p += inc.has(id) ? RULES.thingIncluded.value : RULES.thingExtra.value; }); // beach things too: only in that coast's season
+      fs += WEIGHT[j] * Math.min(p, RULES.tileFull.value) / RULES.tileFull.value; ws += WEIGHT[j];
     });
     // Focus (Dulan, 2026-12-05): the share of the trip's days with something that fits a tapped tile, so a mostly-wildlife trip beats a mixed one
     const fitDay = (d: (typeof D)[number]) => feel.some((f) => (f === "beach" && d.coast > 0 && inSeason(d.place, when)) || (f === "ayur" && !!d.treat) ||
       [...d.included, ...d.addOns].some((id) => has(id, f) && (f !== "beach" || inSeason(d.place, when))));
     const focus = feel.length && D.length ? D.filter(fitDay).length / D.length : 1;
-    const fit = ws ? fs / ws : 0, wf = !who ? 1 : T.whoFor.includes(who) ? 1 : who === "families" ? 0 : 0.5, ft = T.season;
+    const fit = ws ? fs / ws : 0, wf = !who ? 1 : T.whoFor.includes(who) ? 1 : who === "families" ? 0 : RULES.groupNotListed.value, ft = T.season;
     let sf = 1;
     if (ft) {
-      if (when) { const m = monthsOf(when); sf = m.some((x) => ft.great.includes(x)) ? 1 : m.some((x) => ft.ok.includes(x)) ? 0.7 : 0; }
-      else if (ft.great.length <= 2) sf = 0.6;
+      if (when) { const m = monthsOf(when); sf = m.some((x) => ft.great.includes(x)) ? 1 : m.some((x) => ft.ok.includes(x)) ? RULES.monthOk.value : 0; }
+      else if (ft.great.length <= 2) sf = RULES.shortSeasonNoMonth.value;
     }
     // Short-season trips (Dulan, 2026-12-06): great in only 1–2 months; x0.6 when the guest's time has other months too.
     // Only for a time that has a great month and other months too, so the planner (one month) is unchanged.
     const only = ft && ft.great.length >= 1 && ft.great.length <= 2 && (!when || (monthsOf(when).some((x) => ft.great.includes(x)) && monthsOf(when).some((x) => !ft.great.includes(x)))) ? [...ft.great] : null;
-    const sh = only && when ? 0.6 : 1;
-    const lf = T.nights < 5 ? 0.8 : T.nights > 16 ? 0.85 : 1;
+    const sh = only && when ? RULES.shortSeasonWider.value : 1;
+    const lf = T.nights < RULES.shortTrip.value.under ? RULES.shortTrip.value.factor : T.nights > RULES.longTrip.value.over ? RULES.longTrip.value.factor : 1;
     // Closed things (Dulan, 2026-12-06): -15% for each included thing that runs in none of the guest's months.
     const mo = when ? monthsOf(when) : null;
     const closed = mo ? [...inc].filter((id) => { const x = things[id]?.months; return !!x && !x.some((m) => mo.includes(m)); }) : [];
-    const cf = 0.85 ** closed.length;
+    const cf = RULES.closedThing.value ** closed.length;
     // October (Dulan, 2026-12-13): a guest who did not pick Beaches gets inland trips first: a trip loses the share of its nights
     // spent at a coast out of its season (in October the east coast), so beach trips don't win on their other things.
     const oct = !!mo && mo.includes(9) && !feel.includes("beach");
-    const oc = oct ? Math.max(0, 1 - 2 * D.reduce((x, d) => x + (d.coast && !inSeason(d.place, when) ? d.coast : 0), 0) / T.nights) : 1; // twice the share: 4 of 14 nights there = x0.43 (builder, to confirm)
+    const oc = oct ? Math.max(0, 1 - RULES.octoberWetShare.value * D.reduce((x, d) => x + (d.coast && !inSeason(d.place, when) ? d.coast : 0), 0) / T.nights) : 1; // twice the share: 4 of 14 nights there = x0.43 (builder, to confirm)
     // South-west sea in May–Sep (Dulan, 2026-12-14, third review): rough, so a trip with 4 or more beach nights on that coast scores half
     // when most of the guest's months are May–Sep; it is still offered when nothing else fits. October keeps its own rule above
     // (inland trips first; builder, to confirm with Dulan: a half score there too would lift the east-coast trips the October rule keeps out).
@@ -153,10 +154,10 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
     const sw = !!mo && mo.filter((x) => x >= 4 && x <= 8).length * 2 > mo.length && swNights >= SW_ROUGH_NIGHTS ? SW_ROUGH : 1;
     // Tea Hills first (Dulan, 2026-12-14, third review): only a trip that sleeps in the hills (Nuwara Eliya or Ella), at any length.
     const hills = feel[0] !== "tea" || D.some((d) => HILL_STOP.test(d.place));
-    const cm = (calm?.fewer && tooFast(paceOf(days, T.nights, calm.nights ?? T.nights, { stays: calm.stays?.(T.slug), ask: calm.ask, east: isEast(T.seasonType, route?.variant) })) ? FEWER : 1) * (calm?.noClimb && days.some((d) => d.effort === "Hard") ? 0.6 : 1);
+    const cm = (calm?.fewer && tooFast(paceOf(days, T.nights, calm.nights ?? T.nights, { stays: calm.stays?.(T.slug), ask: calm.ask, east: isEast(T.seasonType, route?.variant) })) ? FEWER : 1) * (calm?.noClimb && days.some((d) => d.effort === "Hard") ? RULES.noHardClimbs.value : 1);
     // Honeymoon (Dulan, 2026-12-10): up to +25% for the share of days with a romantic thing to do.
     const rom = hm && D.length ? D.filter((d) => [...d.included, ...d.addOns].some((id) => things[id]?.feelings.includes("rom"))).length / D.length : 0;
-    return { T, D, sf, fit, lf, closed, only, score: (hills ? 1 : 0) * cm * oc * sw * (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? 1.05 : 1) * (1 + 0.25 * rom) };
+    return { T, D, sf, fit, lf, closed, only, score: (hills ? 1 : 0) * cm * oc * sw * (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? RULES.favourite.value : 1) * (1 + RULES.romance.value * rom) };
   }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score || a.T.nights - b.T.nights || (a.T.slug < b.T.slug ? -1 : 1));
 }
 
