@@ -89,10 +89,13 @@ const WEIGHT = TILE_WEIGHT;
 const hasFeel = (things: Record<string, MatchThing>, id: string, f: Feel) =>
   !!things[id] && (f === "ayur" ? AYUR_THINGS.includes(id) : things[id].feelings.some((t) => FEEL_TAGS[f].includes(t)));
 /** Coast nights count as beach only in that coast's season (Dulan, 2026-12-05; mockup kmInSeason): east Apr–Sep, south and west Oct–Apr. */
+const EAST_COAST = /Trinco|Arugam|Nilaveli|Pasikudah|Uppuveli/;
+/** May–Sep: x`SW_ROUGH` for a trip with `SW_ROUGH_NIGHTS` or more south-west beach nights (Dulan, 2026-12-14). */
+export const SW_ROUGH = 0.5, SW_ROUGH_NIGHTS = 4;
 const inSeason = (place: string, when: When | null | undefined) => {
   if (!when) return true;
   const m = monthsOf(when);
-  return /Trinco|Arugam|Nilaveli|Pasikudah|Uppuveli/.test(place) ? m.some((x) => x >= 3 && x <= 8) : m.some((x) => x >= 9 || x <= 3);
+  return EAST_COAST.test(place) ? m.some((x) => x >= 3 && x <= 8) : m.some((x) => x >= 9 || x <= 3);
 };
 
 /** Focus weight: a trip with no fitting day keeps 60% of its score (tested over 1,110 asks, 2026-12-05). */
@@ -141,10 +144,15 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
     // spent at a coast out of its season (in October the east coast), so beach trips don't win on their other things.
     const oct = !!mo && mo.includes(9) && !feel.includes("beach");
     const oc = oct ? Math.max(0, 1 - 2 * D.reduce((x, d) => x + (d.coast && !inSeason(d.place, when) ? d.coast : 0), 0) / T.nights) : 1; // twice the share: 4 of 14 nights there = x0.43 (builder, to confirm)
+    // South-west sea in May–Sep (Dulan, 2026-12-14, third review): rough, so a trip with 4 or more beach nights on that coast scores half
+    // when most of the guest's months are May–Sep; it is still offered when nothing else fits. October keeps its own rule above
+    // (inland trips first; builder, to confirm with Dulan: a half score there too would lift the east-coast trips the October rule keeps out).
+    const swNights = D.reduce((x, d) => x + (d.coast && !EAST_COAST.test(d.place) ? d.coast : 0), 0);
+    const sw = !!mo && mo.filter((x) => x >= 4 && x <= 8).length * 2 > mo.length && swNights >= SW_ROUGH_NIGHTS ? SW_ROUGH : 1;
     const cm = (calm?.fewer && tooFast(paceOf(days, T.nights, calm.nights ?? T.nights, { stays: calm.stays?.(T.slug), ask: calm.ask, east: isEast(T.seasonType, route?.variant) })) ? FEWER : 1) * (calm?.noClimb && days.some((d) => d.effort === "Hard") ? 0.6 : 1);
     // Honeymoon (Dulan, 2026-12-10): up to +25% for the share of days with a romantic thing to do.
     const rom = hm && D.length ? D.filter((d) => [...d.included, ...d.addOns].some((id) => things[id]?.feelings.includes("rom"))).length / D.length : 0;
-    return { T, D, sf, fit, lf, closed, only, score: cm * oc * (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? 1.05 : 1) * (1 + 0.25 * rom) };
+    return { T, D, sf, fit, lf, closed, only, score: cm * oc * sw * (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? 1.05 : 1) * (1 + 0.25 * rom) };
   }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score || a.T.nights - b.T.nights || (a.T.slug < b.T.slug ? -1 : 1));
 }
 

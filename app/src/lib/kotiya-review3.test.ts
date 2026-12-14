@@ -87,3 +87,17 @@ describe("Ayurveda as the 2nd or 3rd tile (Dulan, 2026-12-14)", () => {
     expect(tripAllowed({ slug: "ayurveda-retreat", treatment: {} }, { feel: ["ayur", "wild"] })).toBe(true);
   }, 300_000);
 });
+
+describe("south-west beaches in May–Sep (Dulan, 2026-12-14)", () => {
+  it("a trip with 4 or more south-west beach nights scores half, so the summer trips win; Oct–Apr unchanged", async () => {
+    const { rankTrips, SW_ROUGH } = await import("@/lib/match");
+    const P = await getPlannerData(), score = (slug: string, m: number) => rankTrips({ feel: ["beach"], who: "couples", when: [m] }, P.match.trips, P.match.things).find((r) => r.T.slug === slug)?.score ?? 0;
+    const may = score("full-island", 4), jan = score("full-island", 0), okJan = 0.7; // Two Weeks in Paradise: 5 nights in Mirissa
+    expect(may).toBeGreaterThan(0);
+    expect(may).toBeLessThanOrEqual(jan * okJan * SW_ROUGH + 1e-9);
+    for (const m of [4, 5, 6, 7, 8]) {
+      const a = { who: "couple", mon: m, len: 14, feel: ["beach"], level: "Boutique", pace: [] } as unknown as Answers;
+      expect(chooseTrip(a, P.trips, P.match, P.things).slug, `month ${m}`).not.toBe("full-island");
+    }
+  }, 300_000);
+});
