@@ -294,7 +294,7 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
     {nx && <div className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 rounded-t-[22px] bg-[#14140F] px-4 pb-[calc(14px+env(safe-area-inset-bottom,0px))] pt-3.5 text-white lg:hidden">{priceLine}</div>}
   </>);
 
-  const nn = t.nights + nd, note = n0 ? nightsNote(nn, n0, split.keep, t.slug) : "set", mt = data.match.trips.find((x) => x.slug === T.slug), pace = mt ? paceOf(daysFor(mt, typeof a.mon === "number" ? [a.mon] : null), mt.nights, nn, { stays: T.stays, ask: kotiyaAsk(a, T), east: mt.seasonType === "S" }) : null, hard = (a.who === "slow" || a.mob === 1) && !noClimb(a) ? t.hard : [];
+  const nn = t.nights + nd, note = n0 ? nightsNote(nn, n0, split.keep, t.slug) : "set", mt = data.match.trips.find((x) => x.slug === T.slug), pace = mt ? paceOf(daysFor(mt, typeof a.mon === "number" ? [a.mon] : null), mt.nights, nn, { stays: T.stays, ask: kotiyaAsk(a, T), east: T.east }) : null, hard = (a.who === "slow" || a.mob === 1) && !noClimb(a) ? t.hard : [];
   const offIds = [...new Set([...t.included, ...(a.do ?? [])])].filter((id) => data.things[id] && isOff(data.things[id], a.mon));
   const swaps = swapsFor(offIds, data.things, a.mon).filter((x) => !t.included.includes(x.id) && !(a.do ?? []).includes(x.id));
   const extraIds = Object.values(split.sug).map((ids) => ids[0]), sug = things.good.filter((id) => !(a.do ?? []).includes(id) && !extraIds.includes(id)).slice(0, 2); // the extra day wins over "I'd add these"

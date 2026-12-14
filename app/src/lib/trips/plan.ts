@@ -1,7 +1,7 @@
 /** A trip plan (the guest's choices) → days, stays and the price. Used by the trip page in the browser and by booking on the server. */
 import { costModelOn, withMargin, experiencePrice, ticketCost, get, hotelAdjustment, peakNights, priceTrip, rooms as roomCount, heads as headCount, type HotelLevel, type TripPlan } from "@/lib/pricing";
 import { tripCost, tripTickets } from "./cost-info";
-import { addNights, beachPlan, cutNights, dayLength, dayPlaces, isDeparture, isTreatment, maxShorter, MAX_ADDED_NIGHTS, shorten, stayNights, stopNumbers, untreated, type Day } from "@/lib/trips/days";
+import { addNights, beachPlan, beachRoom, cutNights, dayLength, dayPlaces, isDeparture, isEast, isTreatment, maxShorter, MAX_ADDED_NIGHTS, shorten, stayNights, stopNumbers, untreated, type Day } from "@/lib/trips/days";
 import { dayLoad, longer, type DayLoad, type LoadData } from "@/lib/trips/day-load";
 import { orderDay, type Clash, type Placed } from "@/lib/trips/day-order";
 import type { TripDetail } from "@/lib/data/trip";
@@ -162,11 +162,13 @@ export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   if (p.drop.some((id) => !inc.has(id))) p = { ...p, drop: p.drop.filter((id) => inc.has(id)) };
   const P = dayPlaces(days), N = stopNumbers(route.placeIds, days);
   const rows: Row[] = (dep ? days.slice(0, -1) : days).map((d, i) => ({ ...d, from: P[i][0], to: P[i][1], stop: N[i], i, }));
-  const east = t.seasonType === "S" || p.variant === "s";
+  const east = isEast(t.seasonType, p.variant);
   const beach = Math.max(0, p.nd);
   const stay = stayNights(days, { beachNights: beach, east, flyOn: p.fly });
   /** Extra beach nights by place, in order (at most 6 in one beach hotel, Dulan 2026-12-11). */
   const beachParts = beach > 0 ? beachPlan(stayNights(days), beach, east) : [];
+  /** The most beach nights the guest can add: 6 a beach, at most 14 (Dulan, 2026-12-14). */
+  const seaMax = Math.min(14, beachRoom(stayNights(days), east));
   const pp = hardIds.length ? { ...p, drop: [...p.drop, ...hardIds] } : p; // for the price only
   const tp = toTripPlan(t, pp, stay, days, east, peakNights(arrival, t.nights + p.nd + addedNights(p) - cutDone), cutDone);
   const price = priceTrip(tp, t.nights, t.settings, t.prices);
@@ -205,6 +207,6 @@ export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   /** What one more night at a stop adds to the total. */
   const np = new Map<string, number>();
   const nightPrice = (place: string) => np.get(place) ?? np.set(place, derive(t, { ...p, xn: { ...xn, [place]: (xn[place] ?? 0) + 1 } }).price.total - price.total).get(place)!;
-  return { route, rows, departure: dep ? days[days.length - 1] : null, changes: [...ct.changes, ...sh.changes], cutDone, sug, maxShort, east, beach, beachParts, stay, price, heads: h, rooms: r, nights,
+  return { seaMax, route, rows, departure: dep ? days[days.length - 1] : null, changes: [...ct.changes, ...sh.changes], cutDone, sug, maxShort, east, beach, beachParts, stay, price, heads: h, rooms: r, nights,
     levelPrice, beachExtra, addPrice, dropPrice, drop: p.drop, rate, dep, xn, long, nightPrice, order };
 }

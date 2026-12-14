@@ -4,7 +4,7 @@ import { getPlannerData, type PlannerData } from "@/lib/data/planner";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
 import { canCut, canHold, chooseTrip, fitsFor, kotiyaAsk, kotiyaNights, nightsDelta, nightsNote, people, planPrice, planQuery, type Answers, type Feel, type PlannerTrip } from "@/lib/planner";
 import { experiencePrice, priceTrip } from "@/lib/pricing";
-import { BEACH, MAX_ADDED_NIGHTS, MAX_BEACH_STAY, addNights, cutNights, dayPlaces, isDeparture, maxShorter, stayNights, untreated } from "./days";
+import { BEACH, MAX_ADDED_NIGHTS, MAX_BEACH_STAY, addNights, beachRoom, cutNights, dayPlaces, isDeparture, maxShorter, stayNights, untreated } from "./days";
 import { treatmentOptional } from "./treatment";
 import { beachTailLike, buildStays, byLiking, fitsWith, hasSeaNight, oneNightNewBeach, planHeld, planLonger, seaFirst, planShorter, stayLiking, thingValue, type LikeAsk, type Stay, type StayThing } from "./liking";
 import { derive, planFromQuery, planToQuery, toTripPlan } from "./plan";
@@ -30,6 +30,8 @@ const A = (feel: Feel[], ticks: string[] = [], o: Partial<LikeAsk> = {}): LikeAs
 const ask = (t: PlannerTrip, len: number, feel?: Feel[], o: Partial<Answers> = {}) =>
   ({ who: /honeymoon/.test(t.slug) ? "honeymoon" : "couple", mon: 1, len, feel, level: "Boutique", pace: [], do: [], ...o }) as Answers;
 /** Can this stop take 1 more night with no extra nights yet? Not the airport, not a treatment stay, a beach stop under 6 nights. */
+/** The beach nights a trip's beaches can still take at 6 each, after the plan's extra nights `xn` (Dulan, 2026-12-14). */
+const seaRoom = (t: PlannerTrip, xn: Record<string, number> = {}) => { const own: Record<string, number> = { ...xn }; for (const s of t.stays!) own[s.place] = (own[s.place] ?? 0) + s.nights; return beachRoom(own, t.east); };
 const roomAt = (stays: Stay[], s: Stay, xn: Record<string, number> = {}) => s.place !== "airport" && !s.treatment && (xn[s.place] ?? 0) < MAX_ADDED_NIGHTS &&
   !(BEACH.includes(s.place) && stays.filter((x) => x.place === s.place).reduce((n, x) => n + x.nights, 0) + (xn[s.place] ?? 0) >= MAX_BEACH_STAY);
 const pageOf = (t: PlannerTrip, a: Answers) => { const td = TD[t.slug]; return derive(td, planFromQuery(td, planQuery(a, t, D.things).toString())); };
@@ -311,7 +313,11 @@ describe("9. no tiles and no ticks: today's beach rule (builder's call 1)", () =
       const k = kotiyaNights(ask(t, t.nights + extra, undefined, o), t, D.things);
       // +1 where the beach night would be 1 night at a beach the trip has not slept at: it goes to the last stop with room (Dulan, 2026-12-12).
       const lone = oneNightNewBeach(t.stays!, { xn: {}, nd: extra, sug: {} }, t.east), last = t.stays!.filter((s) => roomAt(t.stays!, s)).at(-1)!;
-      expect(k, `${t.slug} +${extra} ${JSON.stringify(o)}`).toEqual(lone ? { nd: 0, xn: { [last.place]: 1 }, cut: {}, sug: {} } : { nd: extra, xn: {}, cut: {}, sug: {} });
+      // At most 6 nights in each beach (Dulan, 2026-12-14): what the beaches cannot take goes to the other stops with room.
+      const at = `${t.slug} +${extra} ${JSON.stringify(o)}`, full = k.nd >= seaRoom(t, k.xn);
+      if (lone && !full) expect(k, at).toEqual({ nd: 0, xn: { [last.place]: 1 }, cut: {}, sug: {} });
+      else if (!full) expect(k, at).toEqual({ nd: extra, xn: {}, cut: {}, sug: {} });
+      else { expect(k.nd, at).toBeLessThanOrEqual(seaRoom(t, k.xn)); expect(k.nd + sum(k.xn), at).toBeLessThanOrEqual(extra); }
     }
     for (const t of Object.values(D.trips)) expect(planLonger(t.stays!, 3, A(["ayur"]), { east: t.east }), t.slug).toEqual({ xn: {}, nd: 3, sug: {} }); // ayur has no tags: nothing liked
   });
@@ -382,10 +388,10 @@ describe("11. extra nights cap", () => {
   });
   it("on the trip page, Kotiya's +14: no beach past 6 nights unless the trip itself has more", () => {
     for (const t of Object.values(D.trips)) for (const feel of [["beach"], ["tea", "beach"], ["wild"]] as Feel[][]) {
-      const td = TD[t.slug], own = stayNights(td.routes[0].days), d = pageOf(t, ask(t, t.nights + 14, feel));
-      expect(d.nights, t.slug).toBe(t.nights + 14);
-      for (const b of BEACH) if (d.stay[b]) expect(d.stay[b], `${t.slug} ${feel} ${b}`).toBeLessThanOrEqual(Math.max(MAX_BEACH_STAY, own[b] ?? 0) + (d.beachParts.at(-1)?.[0] === b ? 14 : 0));
-      for (const [b, n] of d.beachParts.slice(0, -1)) expect((d.stay[b] ?? 0) - 0, `${t.slug} ${b} ${n}`).toBeLessThanOrEqual(Math.max(MAX_BEACH_STAY, own[b] ?? 0));
+      // No beach past 6 nights, the last one too (Dulan, 2026-12-14): Kotiya stops where the beaches are full.
+      const td = TD[t.slug], own = stayNights(td.routes[0].days), a = ask(t, t.nights + 14, feel), d = pageOf(t, a);
+      expect(d.nights, t.slug).toBe(t.nights + nightsDelta(a, t));
+      for (const b of BEACH) if (d.stay[b]) expect(d.stay[b], `${t.slug} ${feel} ${b}`).toBeLessThanOrEqual(Math.max(MAX_BEACH_STAY, own[b] ?? 0) + (kotiyaNights(a, t).xn[b] ?? 0));
     }
   });
 });
@@ -410,7 +416,9 @@ describe("12. Kotiya's price = the trip page's price", () => {
   });
   it("the nights never overshoot the guest's ask, and the extremes clamp (14 longer, canCut shorter)", () => {
     for (const t of Object.values(D.trips)) {
-      expect(nightsDelta(ask(t, 35, ["tea"]), t), t.slug).toBe(Math.min(14, 35 - t.nights));
+      const far = ask(t, 35, ["tea"]), kf = kotiyaNights(far, t);
+      expect(nightsDelta(far, t), t.slug).toBeLessThanOrEqual(Math.min(14, 35 - t.nights));
+      expect(kf.nd, t.slug).toBeLessThanOrEqual(seaRoom(t, kf.xn)); // the beaches at 6 nights each (Dulan, 2026-12-14)
       const short = ask(t, 3, ["wild"]), k = kotiyaNights(short, t);
       expect(sum(k.cut), t.slug).toBeLessThanOrEqual(Math.max(0, t.nights - 3));
       expect(sum(k.cut), t.slug).toBeLessThanOrEqual(t.maxShort);
@@ -523,7 +531,8 @@ describe("15. Beaches first: at least 1 extra night by the sea (Dulan, 2026-12-1
     const t = D.trips["the-classic"], k = kotiyaNights(ask(t, t.nights + 2, ["beach", "wild"]), t, D.things);
     expect({ nd: k.nd, xn: k.xn }).toEqual({ nd: 0, xn: { galle: 1, yala: 1 } });
     // Wildlife first: both by liking, as before.
-    expect(kotiyaNights(ask(t, t.nights + 2, ["wild", "beach"]), t, D.things).xn).toEqual({ yala: 2 });
+    // Wildlife first: by liking, spread (Dulan, 2026-12-14): Yala's second extra night counts half, so Galle (the sea, 2nd tile) gets one.
+    expect(kotiyaNights(ask(t, t.nights + 2, ["wild", "beach"]), t, D.things).xn).toEqual({ yala: 1, galle: 1 });
   });
   it("a trip without a beach stop: 2 nights at the beach after the trip, never just 1 (a new beach; Dulan, 2026-12-12)", () => {
     const S = [stay({ place: "yala", nights: 1, things: [thing({ id: "y", feelings: ["wild"], popularity: 90 }), thing({ id: "y2", feelings: ["wild"], popularity: 90 }), thing({ id: "y3", feelings: ["wild"], popularity: 90 })] })];
@@ -593,15 +602,15 @@ describe("15. Beaches first: at least 1 extra night by the sea (Dulan, 2026-12-1
 
 // Every stop full (3 added each, beaches at 6) and 1 night left for a new beach: Kotiya stops 1 night short and the planner does not offer
 // the trip at that length (Dulan, 2026-12-12). Was NO_ROOM 20 (1 night at the beach); e.g. kandy-stopover, Tea + History, +4: Kandy +3.
-const HELD = 44; // 44 since extras are placed near the stop and along the way (Dulan, 2026-12-13): the new extras move liked nights, and 2 more sets stop 1 short (never with room left, checked above); // 42 42 since the slow trips have no 1-night stops (answer 8, Dulan 2026-12-13): Heal & Restore has only Galle after its treatment stay (+4 would be 1 night at a new beach, 16 sets) and A Month in the Sun's beaches are full (+7, 3 sets); // 25 since Wings & Wild stays in the south (Dulan, 2026-12-13): wild and wild+beach at +13 cannot be held; // 20 until Culture & Temples went live (2026-12-12): its 2 stops hold +6, so +7 would be 1 night at a new beach (3 sets)
+const HELD = 110; // 110 with at most 6 nights in each beach (Dulan, 2026-12-14; the rest go to stops with room, and a trip stops short only when no stop has room either); 572 before that second answer; // 44 44 since extras are placed near the stop and along the way (Dulan, 2026-12-13): the new extras move liked nights, and 2 more sets stop 1 short (never with room left, checked above); // 42 42 since the slow trips have no 1-night stops (answer 8, Dulan 2026-12-13): Heal & Restore has only Galle after its treatment stay (+4 would be 1 night at a new beach, 16 sets) and A Month in the Sun's beaches are full (+7, 3 sets); // 25 since Wings & Wild stays in the south (Dulan, 2026-12-13): wild and wild+beach at +13 cannot be held; // 20 until Culture & Temples went live (2026-12-12): its 2 stops hold +6, so +7 would be 1 night at a new beach (3 sets)
 describe("16. a new beach never gets just 1 night (Dulan, 2026-12-12)", () => {
   // The tile sets of the sweeps above: section 15 (Beaches first, with Surf), 11 and 12 (SETS), plus no tiles.
   const SWEEP: [Feel[], Partial<Answers>][] = [[[], {}], [["beach"], {}], ...(["wild", "hist", "tea", "adv", "loc", "ayur"] as Feel[]).map((f): [Feel[], Partial<Answers>] => [["beach", f], {}]),
     [["beach", "wild", "tea"], {}], [["beach", "hist", "adv"], {}], [["beach", "loc", "wild"], {}], [["beach", "wild"], { sp: ["surf"] }], [["beach", "adv"], { sp: ["surf"] }],
     [["tea", "hist"], {}], [["wild"], {}], [["tea"], {}], [["wild", "beach"], {}], [["hist", "loc", "adv"], {}], [["loc"], {}], [["hist"], { pace: ["noclimb"] }]];
-  it("Summer Honeymoon +4: History + Beaches: Sigiriya 3 + Kandy 1 (was 1 night at Arugam Bay); Beaches first: 2 nights at Arugam Bay", () => {
+  it("Summer Honeymoon +4: History + Beaches: Sigiriya 2 + Kandy 2 (spread, Dulan 2026-12-14; was 1 night at Arugam Bay); Beaches first: 3 nights at Arugam Bay (spread)", () => {
     const t = D.trips["summer-honeymoon"];
-    for (const [feel, want] of [[["hist", "beach"], { xn: { sigiriya: 3, kandy: 1 }, nd: 0 }], [["beach", "hist"], { xn: { sigiriya: 2 }, nd: 2 }]] as [Feel[], { xn: Record<string, number>; nd: number }][]) {
+    for (const [feel, want] of [[["hist", "beach"], { xn: { sigiriya: 2, kandy: 2 }, nd: 0 }], [["beach", "hist"], { xn: { sigiriya: 1 }, nd: 3 }]] as [Feel[], { xn: Record<string, number>; nd: number }][]) {
       const a = ask(t, t.nights + 4, feel), k = kotiyaNights(a, t, D.things);
       expect({ xn: k.xn, nd: k.nd }, `${feel}`).toEqual(want);
       const d = pageOf(t, a);
@@ -609,10 +618,11 @@ describe("16. a new beach never gets just 1 night (Dulan, 2026-12-12)", () => {
       expect(d.stay.arugam ?? 0, `${feel}`).toBe(want.nd);
       expect(d.price.total).toBe(planPrice(a, t, D.settings, D.prices, D.vehicles).total);
     }
-    // Beaches + History by liking alone (the old plan, Dulan's example): Sigiriya 3 + 1 night at Arugam Bay.
+    // Beaches + History by liking alone (Dulan's example, was Sigiriya 3 + 1 night at Arugam Bay): spread (Dulan, 2026-12-14),
+    // Sigiriya's 2nd night counts half, so the sea gets 3 nights: no lone night at the new beach any more.
     const a = ask(t, t.nights + 4, ["beach", "hist"]);
-    expect(byLiking(t.stays!, 4, kotiyaAsk(a, t), { east: t.east }, false)).toMatchObject({ xn: { sigiriya: 3 }, nd: 1 });
-    expect(oneNightNewBeach(t.stays!, byLiking(t.stays!, 4, kotiyaAsk(a, t), { east: t.east }, false), t.east)).toBe(true);
+    expect(byLiking(t.stays!, 4, kotiyaAsk(a, t), { east: t.east }, false)).toMatchObject({ xn: { sigiriya: 1 }, nd: 3 });
+    expect(oneNightNewBeach(t.stays!, byLiking(t.stays!, 4, kotiyaAsk(a, t), { east: t.east }, false), t.east)).toBe(false);
   });
   it("Beaches first, the only sea night at a new beach: +2 gives 2 nights there, +1 none (tea-hills-trains, Beaches + Tea)", () => {
     const t = D.trips["tea-hills-trains"];
@@ -659,7 +669,8 @@ describe("16. a new beach never gets just 1 night (Dulan, 2026-12-12)", () => {
       n++;
       if (oneNightNewBeach(t.stays!, { xn: k.xn, nd: k.nd, sug: {} }, t.east)) bad.push(`${at}: 1 night at a new beach ${JSON.stringify({ xn: k.xn, nd: k.nd })}`);
       const got = nightsDelta(a, t);
-      if (got < x) { held.push(at); if (got !== x - 1 || t.stays!.some((s) => roomAt(t.stays!, s, k.xn))) bad.push(`${at}: held at +${got} with room left`); }
+      // Held: 1 short with no stop left with room (Dulan, 2026-12-12), or the beaches full at 6 nights each (Dulan, 2026-12-14).
+      if (got < x) { held.push(at); const full = k.nd >= seaRoom(t, k.xn); if (!full && (got !== x - 1 || t.stays!.some((s) => roomAt(t.stays!, s, k.xn)))) bad.push(`${at}: held at +${got} with room left`); }
       // fitsFor's check (tiles only) agrees with Kotiya's plan (with ticks).
       if (canHold(a, t, t.nights + x) !== (got === x)) bad.push(`${at}: canHold ${canHold(a, t, t.nights + x)}, Kotiya +${got}`);
       // The trip Kotiya really chooses for these answers never has a 1-night new beach either.
@@ -680,12 +691,13 @@ describe("16. a new beach never gets just 1 night (Dulan, 2026-12-12)", () => {
       ["culture-temples", "couple", ["tea"], 7, "mihintale"]] as [string, Answers["who"], Feel[], number, string][]) { // was green-season-east hist +10 trinco-whales; with the extras of 2026-12-13 that tick no longer fills the stops
       const t = D.trips[slug], a = ask(t, t.nights + x, feel, { who, do: [tick] }), at = `${slug} ${feel} +${x} ${tick}`;
       expect(t.adds, at).toContain(tick);
-      // With the tick placing the nights, the stops fill and 1 night is left: that plan stops 1 short.
-      expect(planHeld(t.stays!, x, kotiyaAsk(a, t), { east: t.east }).held, at).toBe(x - 1);
+      // With the tick placing the nights, the stops fill and 1 night is left: that plan stops 1 short. With the nights spread
+      // (Dulan, 2026-12-14) the tea-hills case reaches all 7 with the tick too.
+      expect(planHeld(t.stays!, x, kotiyaAsk(a, t), { east: t.east }).held, at).toBe(slug === "tea-hills-trains" ? x : x - 1);
       expect(canHold(a, t, t.nights + x), at).toBe(true);
       expect(nightsDelta(a, t), at).toBe(x);
-      const k = kotiyaNights(a, t, D.things), bare = planHeld(t.stays!, x, kotiyaAsk(a, t, false), { east: t.east });
-      expect({ xn: k.xn, nd: k.nd }, at).toEqual({ xn: bare.xn, nd: bare.nd }); // the tiles-only placement
+      const k = kotiyaNights(a, t, D.things), bare = planHeld(t.stays!, x, kotiyaAsk(a, t, slug === "tea-hills-trains"), { east: t.east });
+      expect({ xn: k.xn, nd: k.nd }, at).toEqual({ xn: bare.xn, nd: bare.nd }); // the tiles-only placement (the ticked one when it reaches)
       expect(oneNightNewBeach(t.stays!, { xn: k.xn, nd: k.nd, sug: {} }, t.east), at).toBe(false);
       const d = pageOf(t, a);
       expect(d.nights, at).toBe(t.nights + x);

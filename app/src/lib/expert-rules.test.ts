@@ -19,11 +19,12 @@ describe("first tile and October rules (Dulan, 2026-12-13)", () => {
     expect(tileTrip("beach", 0, 7)).toBeNull();
   }, 120_000);
 
-  it("Tea Hills first, 5–9 nights: Misty Hills & Sea Breeze in Dec–Apr, Misty Hills & the Blue Train in May–Nov", async () => {
+  it("Tea Hills first, 5–9 nights: Misty Hills & Sea Breeze in Dec–Apr, Misty Hills & the Blue Train in May–Nov (up to 8 nights)", async () => {
     const P = await getPlannerData();
     for (const who of WHOS) for (const len of [5, 7, 9]) {
       for (const mon of [11, 0, 3]) expect(chooseTrip({ who, mon, len, feel: ["tea"] } as Answers, P.trips, P.match, P.things).slug, `${who} ${mon} ${len}`).toBe("hills-sea-breeze");
-      for (const mon of [4, 6, 9]) expect(chooseTrip({ who, mon, len, feel: ["tea"] } as Answers, P.trips, P.match, P.things).slug, `${who} ${mon} ${len}`).toBe("tea-hills-trains");
+      // The Blue Train trip has 4 nights: at most double, so up to 8 (Dulan, 2026-12-14; it no longer takes 9).
+      for (const mon of [4, 6, 9]) { const slug = chooseTrip({ who, mon, len, feel: ["tea"] } as Answers, P.trips, P.match, P.things).slug; if (len <= 8) expect(slug, `${who} ${mon} ${len}`).toBe("tea-hills-trains"); else expect(slug, `${who} ${mon} ${len}`).not.toBe("tea-hills-trains"); }
     }
   }, 120_000);
 

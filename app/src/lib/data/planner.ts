@@ -6,7 +6,7 @@ import * as t from "@/db/schema";
 import { getDb } from "./db";
 import { getCatalog } from "./catalog";
 import { getMatchData } from "./match";
-import { maxShorter, tripFacts, type Day, type Leg, type LatLng } from "@/lib/trips/days";
+import { isEast, maxShorter, tripFacts, type Day, type Leg, type LatLng } from "@/lib/trips/days";
 import { buildStays, slimStays, type SlimStay } from "@/lib/trips/liking";
 import type { LoadData } from "@/lib/trips/day-load";
 import { plannerCost, tripTickets } from "@/lib/trips/cost-info";
@@ -32,7 +32,7 @@ export const getPlannerData = cache(async () => {
   const build = (tr: (typeof tripRows)[number], variant: string, first: boolean, swap?: string[]): Trip => {
     const D0: Day[] = days.filter((d) => d.tripSlug === tr.slug && d.variant === variant).map((d) => ({ dayLabel: d.dayLabel, placeText: d.placeText, title: d.title, effort: d.effort, included: d.included, addOns: d.addOns }));
     const D = swapDays(D0, swap); // the same days the trip page shows with `swap=` (swap.ts)
-    const trip: Trip = { slug: tr.slug, name: tr.name, nights: tr.nights, maxShort: maxShorter(D), stays: buildStays(D.map((d) => ({ ...d, addOns: d.addOns.filter((id) => !hidden.has(id)) })), info, ld), east: tr.seasonType === "S", stops: tr.startStops.join(" · "),
+    const trip: Trip = { slug: tr.slug, name: tr.name, nights: tr.nights, maxShort: maxShorter(D), stays: buildStays(D.map((d) => ({ ...d, addOns: d.addOns.filter((id) => !hidden.has(id)) })), info, ld), east: isEast(tr.seasonType, variant), stops: tr.startStops.join(" · "),
       included: D.flatMap((d) => d.included), adds: D.flatMap((d) => d.addOns).filter((id) => !hidden.has(id)), hard: D.filter((d) => d.effort === "Hard").map((d) => d.title),
       // hardInc: also a Hard thing on an easier day (Dulan, 2026-12-14)
       hardInc: [...new Set(D.flatMap((d) => (d.effort === "Hard" ? d.included : d.included.filter((id) => info[id]?.effort === "Hard"))))].map((id) => exps.find((x) => x.id === id)).filter((x) => !!x)
@@ -42,7 +42,7 @@ export const getPlannerData = cache(async () => {
       ...(({ longest: L, arrive, depart }) => ({ longest: L ? { from: names[L.from] ?? L.from, to: names[L.to] ?? L.to, minutes: L.leg.minutes } : null, airport: { arrive, depart } }))(tripFacts(D, legs, coords)),
       image: tr.image, plainLine: tr.plainLine, from: catalog.trips.find((x) => x.slug === tr.slug)?.from.Simple ?? 0 };
     if (costModelOn(catalog.settings)) { // the cost model's km and tickets for this trip, extras and beach nights (decisions.md 2026-12-04)
-      trip.cost = plannerCost(D, { data: catalog.costData, east: tr.seasonType === "S", adds: D.flatMap((d) => d.addOns).filter((id) => !hidden.has(id)), hard: (id) => info[id]?.effort === "Hard" });
+      trip.cost = plannerCost(D, { data: catalog.costData, east: isEast(tr.seasonType, variant), adds: D.flatMap((d) => d.addOns).filter((id) => !hidden.has(id)), hard: (id) => info[id]?.effort === "Hard" });
     }
     // Yala in Sep–Oct (Dulan, 2026-12-13): the same trip with Udawalawe on that day, ready for the guest's month (tripsFor).
     const sw = swap ? [] : swapIds(D);

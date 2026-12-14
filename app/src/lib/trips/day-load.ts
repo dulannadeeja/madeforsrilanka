@@ -57,9 +57,14 @@ export function thingLoad(id: string, at: string, d: LoadData, from?: string) {
 export function dayLoad(r: { dayLabel: string; from: string; to: string }, things: string[], d: LoadData): DayLoad {
   const n = dayLength(r.dayLabel) || 1, train = things.some((id) => REPLACES_DRIVE.has(id));
   const road = r.from !== r.to && !train ? (leg(r.from, r.to, d.legs, d.coords)?.minutes ?? 0) : 0;
-  const days = Array.from({ length: n }, (_, i) => ({ total: i ? 0 : road, drive: i ? 0 : road }));
-  const list = things.map((id) => thingLoad(id, r.to, d, r.from)).sort((a, b) => b.total - a.total);
-  for (const a of list) {
+  return spreadLoad(road, things.map((id) => thingLoad(id, r.to, d, r.from)), n);
+}
+
+/** Spread things over `nights` days, the road on day 1: biggest first, each to the first day with room, else the least loaded.
+ * The one rule for the trip page (dayLoad) and Kotiya (liking.ts fitsWith). */
+export function spreadLoad(road: number, loads: { total: number; drive: number }[], nights: number): DayLoad {
+  const days = Array.from({ length: Math.max(1, nights) }, (_, i) => ({ total: i ? 0 : road, drive: i ? 0 : road }));
+  for (const a of [...loads].sort((p, q) => q.total - p.total)) {
     const fit = days.find((x) => x.total + a.total <= DAY_LIMIT && x.drive + a.drive <= DRIVE_LIMIT)
       ?? days.reduce((m, x) => (x.total < m.total ? x : m), days[0]);
     fit.total += a.total; fit.drive += a.drive;

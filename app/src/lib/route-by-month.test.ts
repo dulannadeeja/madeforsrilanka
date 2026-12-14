@@ -9,7 +9,8 @@ import { derive, planFromQuery } from "@/lib/trips/plan";
 
 // A trip with a route per season uses the route of the guest's month (Dulan, 2026-12-12): Ride the Waves surfs
 // in the south Nov–Apr (route w) and at Arugam Bay May–Oct (route s). Without a month: the first route, as before.
-const surfer = (mon: number): Answers => ({ who: "friends", feel: ["adv", "beach"], mon, len: 10, sp: ["surf"], level: "Boutique", do: [] });
+// The surf trip, tapped in "Also good" (a chip no longer picks the trip, Dulan 2026-12-14).
+const surfer = (mon: number): Answers => ({ who: "friends", feel: ["adv", "beach"], mon, len: 10, sp: ["surf"], level: "Boutique", do: [], tpick: "surf-chill" });
 
 describe("route by the guest's month", () => {
   it("routeFor picks the route that runs in most of the guest's months; none or no time: null", () => {

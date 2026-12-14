@@ -208,16 +208,20 @@ describe("Kotiya's nights by what the guest likes", () => {
 // summerhoney-beachhist-plus2-cap (the expert wants Sigiriya or Kandy; Dulan, 2026-12-12: Beaches first gets 2 nights at Arugam Bay);
 // deepdive-beach-plus3 (the expert wants beach nights after the trip; Heart of the Island now ends with 3 nights in Galle instead of Elpitiya,
 // so all 3 go to Galle, the trip's own beach stop; no Elpitiya, Dulan 2026-12-12).
-const EXPERT_MISSES = 4; // was 1, then 2, then 3
+/** A keep stop cut on a near tie (last Kotiya review, 2026-12-14, shown to Dulan): Deep Dive, History, 3 nights shorter. Ella can now lose a
+ * night (its tea factory counts only its detour, as on the trip page), so the 3rd cut is Kandy (liking 1.35, the Temple of the Tooth) or
+ * Galle (1.39, the fort): Kandy goes, by 0.04. Exact list: any other keep cut still fails. */
+const CLOSE: Record<string, string> = { "deepdive-hist-minus3": "kandy" };
+const EXPERT_MISSES = 2; // 2 with the nights spread (Dulan, 2026-12-14): 2 fewer misses; was 1, then 2, then 3, then 4
 // "keep" stops cut because no other stay could lose a night (the expert counts a place slept twice as one stay, or the other stay's
 // things would not fit): deepdive-hist-minus3, east-beach-minus2, family-wildbeach-minus3, surf-beach-minus1-keep-mirissa,
 // perahera-wild-minus1, summerhoney-beach-minus2, summerfamily-wildbeach-minus3. Kotiya cuts the least-liked stay that fits, so the trip still meets the nights.
-const EXPERT_FORCED = 7; // 7 since Elephants & Sandcastles has no 1-night stops (answer 8, Dulan 2026-12-13): at -3 every other stay is 2 nights, so Trincomalee gives one too; 6 before
+const EXPERT_FORCED = 6; // 6 since things at the start of a moving day count only their detour (2026-12-14): another stay can give a night; 7 7 since Elephants & Sandcastles has no 1-night stops (answer 8, Dulan 2026-12-13): at -3 every other stay is 2 nights, so Trincomalee gives one too; 6 before
 const sum = (r: Record<string, number>) => Object.values(r).reduce((x, n) => x + n, 0);
 type Case = { id: string; trip: string; feel: string[]; ticks: string[]; change: number; get: string[]; never: string[]; keep: string[] };
 describe("local expert cases", () => {
   it("keep and never always hold; get holds but for the counted misses", async () => {
-    const D = await getPlannerData(), misses: string[] = [], forcedCuts: string[] = [], hard: string[] = [];
+    const D = await getPlannerData(), misses: string[] = [], forcedCuts: string[] = [], hard: string[] = [], close: string[] = [];
     for (const c of (expert as { cases: Case[] }).cases) {
       const t = D.trips[c.trip], east = D.match.trips.find((m) => m.slug === c.trip)?.seasonType === "S";
       const a = { who: "couple", len: t.nights + c.change, feel: c.feel, do: c.ticks, level: "Boutique", pace: [] } as Answers;
@@ -233,13 +237,14 @@ describe("local expert cases", () => {
       // Every night cut at a keep stop must be needed: no more than the nights the other stays could not give up.
       const keepCuts = t.stays!.filter((s) => c.keep.includes(s.place)).reduce((n, s) => n + (k.cut[s.day] ?? 0), 0);
       if (forced && keepCuts > -c.change - others) hard.push(`${c.id}: ${keepCuts} keep nights cut, only ${-c.change - others} needed`);
-      for (const p of c.keep) if (cutAt(p)) (forced ? forcedCuts : hard).push(`${c.id}: cut at ${p}${forced ? " (nothing else can be cut)" : ""}`);
+      for (const p of c.keep) if (cutAt(p)) (forced ? forcedCuts : CLOSE[c.id] === p ? close : hard).push(`${c.id}: cut at ${p}${forced ? " (nothing else can be cut)" : ""}`);
       for (const p of c.never) if (gets(p)) hard.push(`${c.id}: night at ${p}`);
       // Trincomalee full: the only night by the sea is at a new beach (Arugam Bay), so both extra nights go there, never just 1 (Dulan, 2026-12-12).
       if (c.id === "summerhoney-beachhist-plus2-cap" && (k.nd !== 2 || sum(k.xn) !== 0)) hard.push(`${c.id}: ${JSON.stringify({ xn: k.xn, nd: k.nd })}`);
       if (c.change > 0 && c.get.length && !c.get.some(gets)) misses.push(`${c.id}: ${JSON.stringify({ xn: k.xn, nd: k.nd })}`);
     }
     expect(hard, hard.join("\n")).toEqual([]);
+    expect(close).toEqual(Object.entries(CLOSE).map(([id, p]) => `${id}: cut at ${p}`));
     expect(misses.length, misses.join("\n")).toBe(EXPERT_MISSES);
     expect(forcedCuts.length, forcedCuts.join("\n")).toBe(EXPERT_FORCED);
   }, 120_000);

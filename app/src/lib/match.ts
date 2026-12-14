@@ -6,7 +6,7 @@
  * Checked against the mockup: match.test-data.json. Months are 0–11.
  */
 import { AYUR_SUMMER_LONG, AYUR_TRIPS, FEEL_TAGS, HONEYMOON_TRIPS, TILE_TRIPS, TILE_WEIGHT, type Feel } from "@/lib/trips/tiles";
-import { BEACH, beachDays, beachPlan, dayLength, isDeparture, PLACE_WORDS } from "@/lib/trips/days";
+import { BEACH, beachDays, beachPlan, dayLength, isDeparture, isEast, PLACE_WORDS } from "@/lib/trips/days";
 import { planLonger, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
 import { treatmentOptional } from "@/lib/trips/treatment";
 
@@ -45,13 +45,13 @@ export type Why = { day: string; add: boolean } & ({ thing: string; name: string
 export type Role = "best" | "shorter" | "longer" | "also";
 /** only: a short-season trip (great in 1–2 months) shown for a wider time; the card says "Only in …" (Dulan, 2026-12-06). */
 export type MatchResult = { slug: string; role: Role; why: Why[]; note: string | null; only: number[] | null };
-/** feel: 1 to 3 tiles, the first counts most (Dulan, 2026-12-10). who: a home group key (friends, couples, honeymoon, families, slow, solo). */
 /** when: a "When?" chip, or a list of months (the planner's arrival month). */
 export type When = Season | readonly number[];
 /** calm (Dulan, 2026-12-06): fewer = x`FEWER` (-60% since 2026-12-14) for mostly one-night stops at `nights` (default the trip's), noClimb = -40% for a Hard day.
  * The planner (Dulan, 2026-12-11) passes the guest's tiles (`ask`) and each trip's stays (`stays`, by slug), so the nights are placed and cut as Kotiya will. */
 export type Calm = { fewer: boolean; noClimb: boolean; nights?: number; ask?: LikeAsk; stays?: (slug: string) => Stay[] | undefined };
-/** hm: a honeymoon (also the "honeymoon" group); ayur: Ayurveda (also the Ayurveda tile) (tripAllowed). */
+/** feel: 1 to 3 tiles, the first counts most (Dulan, 2026-12-10). who: a home group key (friends, couples, honeymoon, families, slow, solo).
+ * hm: a honeymoon (also the "honeymoon" group); ayur: Ayurveda (also the Ayurveda tile) (tripAllowed). */
 export type Ask = { feel: Feel[]; who?: string | null; when?: When | null; calm?: Calm | null; hm?: boolean; ayur?: boolean };
 /** Trips only for honeymooners ("Barefoot South Coast", the short one, suits anyone) (Dulan, 2026-12-10). */
 export const HONEYMOON_ONLY: readonly string[] = ["honeymoon", "summer-honeymoon"];
@@ -106,7 +106,7 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
   // May–Sep with Ayurveda: the Retreat keeps up to 28 nights; Winter Sun only from 29 (the planner's nights; home has none) (Dulan, 2026-12-13).
   const ayurSummer = (!!ask.ayur || feel.includes("ayur")) && summer(when) && (calm?.nights ?? 0) < AYUR_SUMMER_LONG;
   return trips.filter((T) => tripAllowed(T, { ...ask, hm }) && !(ayurSummer && T.slug === AYUR_TRIPS.long)).map((T) => {
-    const days = daysFor(T, when); // the route of the guest's month (Dulan, 2026-12-12)
+    const route = routeFor(T.routes, when), days = route?.days ?? T.days; // the route of the guest's month (Dulan, 2026-12-12)
     const D = days.map((d) => ({ ...d, coast: beachDays([d]), place: d.placeText.split(" to ").pop() ?? d.placeText }));
     const inc = new Set(D.flatMap((d) => d.included)), all = new Set([...inc, ...D.flatMap((d) => d.addOns)]);
     let fs = 0, ws = 0;
@@ -139,7 +139,7 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
     // spent at a coast out of its season (in October the east coast), so beach trips don't win on their other things.
     const oct = !!mo && mo.includes(9) && !feel.includes("beach");
     const oc = oct ? Math.max(0, 1 - 2 * D.reduce((x, d) => x + (d.coast && !inSeason(d.place, when) ? d.coast : 0), 0) / T.nights) : 1; // twice the share: 4 of 14 nights there = x0.43 (builder, to confirm)
-    const cm = (calm?.fewer && tooFast(paceOf(days, T.nights, calm.nights ?? T.nights, { stays: calm.stays?.(T.slug), ask: calm.ask, east: T.seasonType === "S" })) ? FEWER : 1) * (calm?.noClimb && days.some((d) => d.effort === "Hard") ? 0.6 : 1);
+    const cm = (calm?.fewer && tooFast(paceOf(days, T.nights, calm.nights ?? T.nights, { stays: calm.stays?.(T.slug), ask: calm.ask, east: isEast(T.seasonType, route?.variant) })) ? FEWER : 1) * (calm?.noClimb && days.some((d) => d.effort === "Hard") ? 0.6 : 1);
     // Honeymoon (Dulan, 2026-12-10): up to +25% for the share of days with a romantic thing to do.
     const rom = hm && D.length ? D.filter((d) => [...d.included, ...d.addOns].some((id) => things[id]?.feelings.includes("rom"))).length / D.length : 0;
     return { T, D, sf, fit, lf, closed, only, score: cm * oc * (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? 1.05 : 1) * (1 + 0.25 * rom) };

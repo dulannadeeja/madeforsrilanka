@@ -9,8 +9,9 @@ export type Feel = "wild" | "beach" | "hist" | "tea" | "adv" | "loc" | "ayur";
 /** Needs in "Anything special?" (Dulan, 2026-12-06): they never change the trip; they show in "Good to know" and go with the plan. */
 export type Need = "stepfree" | "vegan" | "pool";
 export const NEEDS: Need[] = ["stepfree", "vegan", "pool"];
-/** Trips the planner picks by name (checked against the data in planner-names.test.ts). Ayurveda by nights: 21+, 10–20, 8–9. */
-export const AYUR_TRIPS = { long: "winter-sun", mid: "ayurveda-retreat", short: "culture-calm" } as const;
+/** Trips the planner picks by name (checked against the data in planner-names.test.ts). Ayurveda by nights: 21+, 10–20, 8–9, and
+ * `shortest` for fewer nights than it can be cut to (Dulan, 2026-12-14: "Our shortest Ayurveda trip is N nights"). */
+export const AYUR_TRIPS = { long: "winter-sun", mid: "ayurveda-retreat", short: "culture-calm", shortest: "slow-coast-healing" } as const;
 /** May–Sep: Ayurveda guests get Winter Sun (its east-coast route) only from 29 nights, more than the Retreat holds (Dulan, 2026-12-13). */
 export const AYUR_SUMMER_LONG = 29;
 export const HONEYMOON_TRIPS = { summer: "summer-honeymoon", short: "beach-romance", main: "honeymoon" } as const;

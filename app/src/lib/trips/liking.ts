@@ -4,8 +4,8 @@
  * The first "what calls you" tile counts most (weights as WEIGHT in match.ts); a ticked thing counts most of all.
  */
 import { FEEL_TAGS, TILE_WEIGHT, type Feel } from "./tiles";
-import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, thingLoad, type LoadData } from "./day-load";
-import { BEACH, MAX_ADDED_NIGHTS, MAX_BEACH_STAY, beachPlan, dayLength, dayPlaces, isDeparture, isTreatment, leg, type Day } from "./days";
+import { REPLACES_DRIVE, spreadLoad, thingLoad, type LoadData } from "./day-load";
+import { BEACH, MAX_ADDED_NIGHTS, MAX_BEACH_STAY, beachPlan, beachRoom, dayLength, dayPlaces, isDeparture, isTreatment, leg, type Day } from "./days";
 
 /** A thing at a stay: `total`/`drive` are minutes from `thingLoad`; `included` false = an add-on. */
 export type StayThing = { id: string; feelings: string[]; popularity: number; total: number; drive: number; slot: string | null; slotFixed: boolean; included: boolean };
@@ -26,7 +26,8 @@ export function buildStays(days: Day[], things: Record<string, StayThingInfo | u
   days.forEach((d, day) => {
     if (isDeparture(d)) return;
     const [from, place] = P[day], train = d.included.some((id) => REPLACES_DRIVE.has(id));
-    const mk = (id: string, included: boolean): StayThing => { const x = things[id], l = thingLoad(id, place, ld); return { id, feelings: x?.feelings ?? [], popularity: x?.popularity ?? 0, total: l.total, drive: l.drive, slot: x?.slot ?? null, slotFixed: x?.slotFixed ?? false, included }; };
+    // a thing at the start or on the way counts only its detour, as the trip page counts it (dayLoad)
+    const mk = (id: string, included: boolean): StayThing => { const x = things[id], l = thingLoad(id, place, ld, from); return { id, feelings: x?.feelings ?? [], popularity: x?.popularity ?? 0, total: l.total, drive: l.drive, slot: x?.slot ?? null, slotFixed: x?.slotFixed ?? false, included }; };
     stays.push({ day, place, nights: dayLength(d.dayLabel), road: from !== place && !train ? (leg(from, place, ld.legs, ld.coords)?.minutes ?? 0) : 0, treatment: isTreatment(d),
       things: [...d.included.map((id) => mk(id, true)), ...d.addOns.map((id) => mk(id, false))] });
   });
@@ -62,15 +63,8 @@ export const stayLiking = (s: Stay, ask: LikeAsk) => counted(s, ask).reduce((t, 
 /** Does Kotiya know what this guest likes? (any tile or any tick) */
 export const knowsLikes = (ask: LikeAsk) => ask.feel.length > 0 || ask.ticks.length > 0;
 
-/** The longest day (and longest drive) after spreading the things over `nights` days, as `dayLoad` does: biggest first, each to the first day with room, else the least loaded; the road is on day 1. */
-function spread(s: Stay, things: StayThing[], nights: number) {
-  const days = Array.from({ length: nights }, (_, i) => ({ total: i ? 0 : s.road, drive: i ? 0 : s.road }));
-  for (const a of [...things].sort((p, q) => q.total - p.total)) {
-    const fit = days.find((x) => x.total + a.total <= DAY_LIMIT && x.drive + a.drive <= DRIVE_LIMIT) ?? days.reduce((m, x) => (x.total < m.total ? x : m), days[0]);
-    fit.total += a.total; fit.drive += a.drive;
-  }
-  return { minutes: Math.max(...days.map((x) => x.total)), driving: Math.max(...days.map((x) => x.drive)), over: days.some((x) => x.total > DAY_LIMIT || x.drive > DRIVE_LIMIT) };
-}
+/** The longest day (and longest drive) after spreading the things over `nights` days: the trip page's own rule (spreadLoad). */
+const spread = (s: Stay, things: StayThing[], nights: number) => spreadLoad(s.road, things, nights);
 
 /**
  * Do the stay's counted things still fit in `nights`? No day over the limits, or (when it is already over
@@ -112,12 +106,32 @@ export const hasSeaNight = (l: Longer) => l.nd > 0 || Object.entries(l.xn).some(
  */
 export function planLonger(stays: Stay[], extra: number, ask: LikeAsk, o: { east?: boolean; beachLike?: number } = {}): Longer {
   extra = Math.max(0, extra); // never fewer nights: shorter is planShorter's job
-  if (!knowsLikes(ask)) return noLoneNewBeach(stays, { xn: {}, nd: extra, sug: {} }, ask, o.east);
-  const l = noLoneNewBeach(stays, byLiking(stays, extra, ask, o, false), ask, o.east);
+  const fit = (l: Longer) => noLoneNewBeach(stays, seaFull(stays, l, ask, o.east), ask, o.east);
+  if (!knowsLikes(ask)) return fit({ xn: {}, nd: extra, sug: {} });
+  const l = fit(byLiking(stays, extra, ask, o, false));
   if (!extra || !seaFirst(ask) || hasSeaNight(l)) return l;
-  const sea = byLiking(stays, extra, ask, o, true);
+  const sea = seaFull(stays, byLiking(stays, extra, ask, o, true), ask, o.east);
   if (!oneNightNewBeach(stays, sea, o.east)) return sea;
-  return extra >= 2 ? noLoneNewBeach(stays, byLiking(stays, extra, ask, o, false, 2), ask, o.east) : l;
+  return extra >= 2 ? fit(byLiking(stays, extra, ask, o, false, 2)) : l;
+}
+
+/**
+ * At most 6 nights in each beach (Dulan, 2026-12-14): the beach nights the beaches cannot take go to the other stops with room,
+ * the best-liked first (spread, as byLiking), else the last stop on the route with room; when no stop has room either, they stay
+ * (planHeld then stops the trip short, and a longer trip is offered).
+ */
+function seaFull(stays: Stay[], l: Longer, ask: LikeAsk, east = false): Longer {
+  const xn = { ...l.xn }, sug = Object.fromEntries(Object.entries(l.sug).map(([p, ids]) => [p, [...ids]])) as Record<string, string[]>;
+  let nd = l.nd;
+  while (nd > beachRoom(ownNights(stays, xn), east)) {
+    const own = ownNights(stays, xn), room = stays.filter((s) => hasRoom(s, xn, own));
+    const pick = bestStop(room, ask, sug, true, xn).pick ?? room.at(-1) ?? null;
+    if (!pick) break;
+    xn[pick.place] = (xn[pick.place] ?? 0) + 1; nd--;
+    const add = bestAdd(pick, ask, sug);
+    if (add) (sug[pick.place] ??= []).push(add.id);
+  }
+  return { xn, nd, sug };
 }
 
 /**
@@ -128,7 +142,8 @@ export function planLonger(stays: Stay[], extra: number, ask: LikeAsk, o: { east
 export function planHeld(stays: Stay[], extra: number, ask: LikeAsk, o: { east?: boolean; beachLike?: number } = {}): Longer & { held: number } {
   for (let k = Math.max(0, extra); ; k--) {
     const l = planLonger(stays, k, ask, o);
-    if (k <= 0 || !oneNightNewBeach(stays, l, o.east)) return { ...l, held: Math.max(0, k) };
+    // also when the beaches are full at 6 nights each and no stop has room left (Dulan, 2026-12-14): then a longer trip is offered
+    if (k <= 0 || (!oneNightNewBeach(stays, l, o.east) && l.nd <= beachRoom(ownNights(stays, l.xn), o.east))) return { ...l, held: Math.max(0, k) };
   }
 }
 
@@ -161,12 +176,13 @@ const bestAdd = (s: Stay, ask: LikeAsk, sug: Record<string, string[]>) =>
  * The stop with the biggest gain = its liking + its best add-on (the first in trip order on a tie). `likedOnly`: only a stop with a liked
  * thing or a liked add-on, and only a gain above 0 (popularity alone never makes a stop a candidate); else any stop (gain from 0 up).
  */
-function bestStop(stays: Stay[], ask: LikeAsk, sug: Record<string, string[]>, likedOnly: boolean) {
+function bestStop(stays: Stay[], ask: LikeAsk, sug: Record<string, string[]>, likedOnly: boolean, xn: Record<string, number> = {}) {
   let pick: Stay | null = null, gain = likedOnly ? 0 : -1;
   for (const s of stays) {
     const add = bestAdd(s, ask, sug);
     if (likedOnly && !add && !counted(s, ask).some((x) => liked(x, ask) > 0)) continue;
-    const g = stayLiking(s, ask) + (add ? thingValue(add, ask) : 0);
+    // Nights are spread (Dulan, 2026-12-14): each extra night already added at this stop makes the next one count less.
+    const g = (stayLiking(s, ask) + (add ? thingValue(add, ask) : 0)) / (1 + (xn[s.place] ?? 0));
     if (g > gain) { pick = s; gain = g; }
   }
   return { pick, gain };
@@ -182,7 +198,7 @@ export function noLoneNewBeach(stays: Stay[], l: Longer, ask: LikeAsk, east = fa
   let nd = l.nd;
   while (oneNightNewBeach(stays, { xn, nd, sug }, east)) {
     const own = ownNights(stays, xn), room = stays.filter((s) => hasRoom(s, xn, own));
-    let pick = bestStop(room, ask, sug, true).pick;
+    let pick = bestStop(room, ask, sug, true, xn).pick;
     pick ??= room.at(-1) ?? null;
     if (!pick) break; // (3) no stop has room: the beach keeps it
     xn[pick.place] = (xn[pick.place] ?? 0) + 1; nd--;
@@ -200,7 +216,7 @@ export function byLiking(stays: Stay[], extra: number, ask: LikeAsk, o: { east?:
   const sea = beachTailLike(ask), own: Record<string, number> = {};
   for (const s of stays) own[s.place] = (own[s.place] ?? 0) + s.nights;
   const first = beachPlan(own, 1, o.east)[0][0];
-  const tail = sea > 0 ? sea + (o.beachLike ?? Math.max(0, ...stays.filter((s) => s.place === first).flatMap((s) => s.things.filter((x) => !x.included && liked(x, ask) > 0).map((x) => POPULAR * x.popularity / 100)))) : 0;
+  const tail = sea > 0 ? sea + (o.beachLike ?? Math.max(0, ...stays.filter((s) => s.place === first).flatMap((s) => s.things.filter((x) => !x.included && liked(x, ask) > 0).map((x) => POPULAR * x.popularity / 100)))) : 0; // beachLike: a test seam (nights-edges.test.ts)
   // Only an add-on the guest likes is suggested (Dulan, 2026-12-11); popularity only orders them.
   const best = (s: Stay) => bestAdd(s, ask, sug);
   // At most 6 nights in one beach hotel (beachPlan, Dulan 2026-12-11): a beach stop that is full gets no more.
@@ -210,12 +226,12 @@ export function byLiking(stays: Stay[], extra: number, ask: LikeAsk, o: { east?:
   extra -= nd;
   if (seaNight) {
     // The night by the sea (Dulan, 2026-12-12): the beach stop with the biggest gain (the first in trip order on a tie), else the tail.
-    const { pick } = bestStop(stays.filter((s) => BEACH.includes(s.place) && canGet(s)), ask, sug, false);
+    const { pick } = bestStop(stays.filter((s) => BEACH.includes(s.place) && canGet(s)), ask, sug, false, xn);
     if (pick) give(pick); else nd++;
     extra--;
   }
   for (let n = 0; n < extra; n++) {
-    const { pick, gain } = bestStop(stays.filter(canGet), ask, sug, true);
+    const { pick, gain } = bestStop(stays.filter(canGet), ask, sug, true, xn);
     if (!pick || (tail > 0 && tail > gain)) { nd++; continue; }
     give(pick);
   }

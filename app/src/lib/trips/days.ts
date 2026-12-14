@@ -64,9 +64,15 @@ export function stopNumbers(route: string[], days: Pick<Day, "placeText">[]) {
 export const MAX_BEACH_STAY = 6;
 /** Beaches for extra nights, in order: the south coast, or the east coast in its season. */
 export const BEACH_ORDER = { south: ["mirissa", "galle", "hikkaduwa"], east: ["trinco", "arugam"] } as const;
+/** The trip sleeps on the east coast: a trip of season type S, or the "s" (summer) route of a trip with a route per season.
+ * The one rule for the trip page, Kotiya and home (beach nights, the beaches' order). */
+export const isEast = (seasonType: string | null | undefined, variant?: string | null) => seasonType === "S" || variant === "s";
+
 /**
  * Where extra beach nights go (Dulan, 2026-12-11): the first beach fills up to 6 nights, counting the trip's own nights there,
- * then the next beach (one the trip has not slept at first). A new beach gets at least 2 nights (one moves over from the beach before), and what is left goes to the last one.
+ * then the next beach (one the trip has not slept at first). A new beach gets at least 2 nights (one moves over from the beach before).
+ * At most 6 nights in each (Dulan, 2026-12-14: a third beach, then a longer trip): Kotiya and the nights stepper never ask more than
+ * `beachRoom`; only an old link with more beach nights puts what is left at the last beach.
  */
 export function beachPlan(own: Record<string, number>, extra: number, east = false): [string, number][] {
   // A second beach the trip has not slept at comes first (no going back to a beach already left).
@@ -83,6 +89,10 @@ export function beachPlan(own: Record<string, number>, extra: number, east = fal
   if (L > 1 && parts[L - 1][1] === 1) { parts[L - 2][1]--; parts[L - 1][1]++; }
   return parts.filter((x) => x[1] > 0);
 }
+
+/** How many beach nights the beaches can still take at 6 nights each (Dulan, 2026-12-14). */
+export const beachRoom = (own: Record<string, number>, east = false) =>
+  (east ? BEACH_ORDER.east : BEACH_ORDER.south).reduce((t, b) => t + Math.max(0, MAX_BEACH_STAY - (own[b] ?? 0)), 0);
 
 /** How many days are stays: all but a last "to the airport" day. */
 export const stayDays = (days: Pick<Day, "placeText">[]) => (days.length && isDeparture(days[days.length - 1]) ? days.length - 1 : days.length);
