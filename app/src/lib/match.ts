@@ -101,6 +101,28 @@ const inSeason = (place: string, when: When | null | undefined) => {
   return EAST_COAST.test(place) ? m.some((x) => x >= 3 && x <= 8) : m.some((x) => x >= 9 || x <= 3);
 };
 
+/** What the filter knows about a trip and the answers. */
+type BanAsk = { T: MatchTrip; D: readonly { place: string }[]; feel: readonly string[]; hm: boolean; ayur: boolean; who: string | null | undefined;
+  months: readonly number[] | null; ayurSummer: boolean };
+/** Stage 1, the filter (rules clean-up step 2, Dulan 2026-12-14): every rule that rules a trip out, in one list. A trip any rule bans is never
+ * scored, on home and in the planner. The scores (stage 2) only order the trips that are left. */
+export const BANS: readonly { id: string; says: string; decided: string; bans: (a: BanAsk) => boolean }[] = [
+  { id: "ayurveda", says: "Trips with Ayurveda treatments only when Ayurveda is the first tile (or ticked), unless the treatments are an option.", decided: "Dulan, 2026-12-10, 2026-12-14",
+    bans: (a) => !tripAllowed(a.T, { ayur: a.ayur, feel: a.feel, hm: true }) },
+  { id: "honeymoon", says: "Honeymoon trips only for honeymooners.", decided: "Dulan, 2026-12-10",
+    bans: (a) => !tripAllowed(a.T, { ayur: true, hm: a.hm }) },
+  { id: "winterSunSummer", says: "With Ayurveda in May–Sep, Winter Sun only for 29 nights or more.", decided: "Dulan, 2026-12-13",
+    bans: (a) => a.ayurSummer && a.T.slug === AYUR_TRIPS.long },
+  { id: "teaHills", says: "Tea Hills first: only trips that sleep in the hills.", decided: "Dulan, 2026-12-14",
+    bans: (a) => a.feel[0] === "tea" && !a.D.some((d) => HILL_STOP.test(d.place)) },
+  { id: "families", says: "Families get only trips listed for families.", decided: "Dulan, 2026-12-05",
+    bans: (a) => a.who === "families" && !a.T.whoFor.includes("families") },
+  { id: "month", says: "A trip with a season is left out in a month that is neither great nor OK for it.", decided: "Dulan, 2026-12-05",
+    bans: (a) => !!a.T.season && !!a.months && !a.months.some((x) => a.T.season!.great.includes(x) || a.T.season!.ok.includes(x)) },
+];
+/** The first rule that bans this trip, or null. */
+export const banOf = (a: BanAsk) => BANS.find((b) => b.bans(a))?.id ?? null;
+
 /** Focus weight: a trip with no fitting day keeps 60% of its score (tested over 1,110 asks, 2026-12-05). */
 const FB = RULES.focusBase.value;
 /** "Fewer hotel changes": a trip with too many one-night stops scores x0.4 (-60%; was x0.6; Dulan 2026-12-14, the number is the builder's, to confirm). */
@@ -113,9 +135,13 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
   const has = (id: string, f: Feel) => hasFeel(things, id, f);
   // May–Sep with Ayurveda: the Retreat keeps up to 28 nights; Winter Sun only from 29 (the planner's nights; home has none) (Dulan, 2026-12-13).
   const ayurSummer = (!!ask.ayur || ayurFirst(feel)) && summer(when) && (calm?.nights ?? 0) < AYUR_SUMMER_LONG;
-  return trips.filter((T) => tripAllowed(T, { ...ask, hm }) && !(ayurSummer && T.slug === AYUR_TRIPS.long)).map((T) => {
+  const mo0 = when ? monthsOf(when) : null;
+  // Stage 1, the filter (rules clean-up step 2): a trip a rule in BANS rules out is never scored.
+  return trips.map((T) => {
     const route = routeFor(T.routes, when), days = route?.days ?? T.days; // the route of the guest's month (Dulan, 2026-12-12)
     const D = days.map((d) => ({ ...d, coast: beachDays([d]), place: d.placeText.split(" to ").pop() ?? d.placeText }));
+    return { T, route, days, D };
+  }).filter(({ T, D }) => !banOf({ T, D, feel, hm, ayur: !!ask.ayur, who, months: mo0, ayurSummer })).map(({ T, route, days, D }) => {
     const inc = new Set(D.flatMap((d) => d.included)), all = new Set([...inc, ...D.flatMap((d) => d.addOns)]);
     let fs = 0, ws = 0;
     feel.forEach((f, j) => {
@@ -128,10 +154,10 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
     const fitDay = (d: (typeof D)[number]) => feel.some((f) => (f === "beach" && d.coast > 0 && inSeason(d.place, when)) || (f === "ayur" && !!d.treat) ||
       [...d.included, ...d.addOns].some((id) => has(id, f) && (f !== "beach" || inSeason(d.place, when))));
     const focus = feel.length && D.length ? D.filter(fitDay).length / D.length : 1;
-    const fit = ws ? fs / ws : 0, wf = !who ? 1 : T.whoFor.includes(who) ? 1 : who === "families" ? 0 : RULES.groupNotListed.value, ft = T.season;
+    const fit = ws ? fs / ws : 0, wf = !who || T.whoFor.includes(who) ? 1 : RULES.groupNotListed.value, ft = T.season;
     let sf = 1;
     if (ft) {
-      if (when) { const m = monthsOf(when); sf = m.some((x) => ft.great.includes(x)) ? 1 : m.some((x) => ft.ok.includes(x)) ? RULES.monthOk.value : 0; }
+      if (when) { const m = monthsOf(when); sf = m.some((x) => ft.great.includes(x)) ? 1 : RULES.monthOk.value; } // a month neither great nor OK: BANS
       else if (ft.great.length <= 2) sf = RULES.shortSeasonNoMonth.value;
     }
     // Short-season trips (Dulan, 2026-12-06): great in only 1–2 months; x0.6 when the guest's time has other months too.
@@ -152,12 +178,10 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
     // (inland trips first; builder, to confirm with Dulan: a half score there too would lift the east-coast trips the October rule keeps out).
     const swNights = D.reduce((x, d) => x + (d.coast && !EAST_COAST.test(d.place) ? d.coast : 0), 0);
     const sw = !!mo && mo.filter((x) => x >= 4 && x <= 8).length * 2 > mo.length && swNights >= SW_ROUGH_NIGHTS ? SW_ROUGH : 1;
-    // Tea Hills first (Dulan, 2026-12-14, third review): only a trip that sleeps in the hills (Nuwara Eliya or Ella), at any length.
-    const hills = feel[0] !== "tea" || D.some((d) => HILL_STOP.test(d.place));
     const cm = (calm?.fewer && tooFast(paceOf(days, T.nights, calm.nights ?? T.nights, { stays: calm.stays?.(T.slug), ask: calm.ask, east: isEast(T.seasonType, route?.variant) })) ? FEWER : 1) * (calm?.noClimb && days.some((d) => d.effort === "Hard") ? RULES.noHardClimbs.value : 1);
     // Honeymoon (Dulan, 2026-12-10): up to +25% for the share of days with a romantic thing to do.
     const rom = hm && D.length ? D.filter((d) => [...d.included, ...d.addOns].some((id) => things[id]?.feelings.includes("rom"))).length / D.length : 0;
-    return { T, D, sf, fit, lf, closed, only, score: (hills ? 1 : 0) * cm * oc * sw * (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? RULES.favourite.value : 1) * (1 + RULES.romance.value * rom) };
+    return { T, D, sf, fit, lf, closed, only, score: cm * oc * sw * (0.15 + fit) * (FB + (1 - FB) * focus) * wf * sf * sh * lf * cf * (T.isPick ? RULES.favourite.value : 1) * (1 + RULES.romance.value * rom) };
   }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score || a.T.nights - b.T.nights || (a.T.slug < b.T.slug ? -1 : 1));
 }
 

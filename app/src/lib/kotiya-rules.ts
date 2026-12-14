@@ -1,7 +1,7 @@
 /**
  * Kotiya's rules table (the rules clean-up, Dulan 2026-12-14). Every number Kotiya uses to pick a trip and set its nights lives here,
  * with a plain name, what it does, and who decided it when (decisions.md has the full lines). No other file holds these numbers.
- * Bans (a trip is left out) are in `BANS` in match.ts; this table holds the preferences and limits.
+ * Bans (a trip is left out) are in `BANS` in match.ts (stage 1, the filter); this table holds the scores and limits (stage 2).
  */
 type Rule<T> = { value: T; says: string; decided: string };
 const r = <T,>(value: T, says: string, decided: string): Rule<T> => ({ value, says, decided });
