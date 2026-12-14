@@ -425,6 +425,7 @@ export function planQuery(a: Answers, t: PlannerTrip, things?: Record<string, Pl
   if (isHoneymoon(a)) q.set("hm", "1");
   if (a.mob === 1) q.set("mob", "1");
   if (noClimb(a) && t.hardInc.length) q.set("nc", "1");
+  if (typeof a.mon === "number") q.set("mon", String(a.mon)); // day words by month on the trip page (Dulan, 2026-12-14)
   if (wantsAyur(a) && ayxAllowed(t.slug, t.treatment)) q.set("ayx", "1");
   if (a.do?.length) q.set("adds", a.do.join(","));
   if (needsOf(a).length) q.set("needs", needsOf(a).join(","));

@@ -45,6 +45,7 @@ describe("named things included (migration 0038)", () => {
     for (const s of readFileSync("src/db/migrations/0047_slow_no_one_night.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0047: slow trips have no 1-night stops (answer 8, Dulan 2026-12-13)
     for (const s of (readFileSync("src/db/migrations/0048_month_summer_route.sql", "utf8") + "\n--> statement-breakpoint\n" + readFileSync("src/db/migrations/0050_month_summer_hills_first.sql", "utf8")) /* 0050: the summer route becomes "hills first" (Dulan, 2026-12-13) */.split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0048: A Month in the Sun gets its May–Sep east-coast route (Dulan, 2026-12-13)
     for (const s of readFileSync("src/db/migrations/0051_open_answers.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0051: extras near the stop and along the way, and Dulan's other open answers (2026-12-13)
+    for (const s of readFileSync("src/db/migrations/0053_audit_fixes.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0053: the expert audit fixes (Dulan, 2026-12-14)
     expect(await snap()).toBe(before);
   }, 60_000);
 });

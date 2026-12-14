@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 
 import { dayDrive, dayLength, driveTime, leg, MAX_ADDED_NIGHTS } from "@/lib/trips/days";
 import { monthSpan, offSeasonExtra } from "@/lib/seasons";
+import { dayNotes, dayTitle, thingNameKey } from "@/lib/trips/month-words";
 import { useMonths } from "@/i18n/months";
 import { FoldingDay } from "@/components/ui/FoldingDay";
 import { Icon } from "@/components/ui/Icon";
@@ -18,7 +19,8 @@ type Stop = { key: string; name: string; id?: string; place?: string; inc?: bool
 /** What a day holds: tickets included, extras to add, or free time (the mockup's tStopsOf). */
 export function stopsOf(T: Pick<TripCtx, "t" | "plan">, r: Row, td: DaysT): Stop[] {
   const X = T.t.experiences, Pl = T.t.places, L: Stop[] = [];
-  r.included.forEach((id) => X[id] && L.push({ key: "x:" + id, name: X[id].name, id, inc: true }));
+  const nm = (id: string) => { const k = thingNameKey(id, T.plan.mon); return k ? (td as unknown as (x: string) => string)(k) : X[id].name; }; // Minneriya in May–Jun (Dulan, 2026-12-14)
+  r.included.forEach((id) => X[id] && L.push({ key: "x:" + id, name: nm(id), id, inc: true }));
   // A hidden extra is offered only when the plan already has it (a saved link); it is never offered new.
   r.addOns.forEach((id) => X[id] && (!X[id].hidden || T.plan.adds.includes(id)) && L.push({ key: "x:" + id, name: X[id].name, id, add: true }));
   // Rough time slots and their order (decisions.md 2026-12-06): our planned things and added extras by when they happen, then the other extras.
@@ -71,7 +73,8 @@ export function RemoveButton({ id, sheet = false }: { id: string; sheet?: boolea
 
 /** "· Only Jul–Oct" when an extra does not run in every one of the trip's best months (decisions.md 2026-12-06). */
 function OnlyIn({ id }: { id: string }) {
-  const T = useTrip(), td = useTranslations("Trip.Days"), months = useMonths(), off = offSeasonExtra(T.t.experiences[id]?.months, T.t.months);
+  const T = useTrip(), td = useTranslations("Trip.Days"), months = useMonths();
+  const off = offSeasonExtra(T.t.experiences[id]?.months, T.plan.mon !== undefined ? [T.plan.mon] : T.t.months); // the guest's month when Kotiya sent it (Dulan, 2026-12-14)
   return off ? <b className="font-medium text-ink"> · {td("onlyIn", { months: monthSpan(off, months.short) })}</b> : null;
 }
 
@@ -135,7 +138,7 @@ function DayRow({ r }: { r: Row }) {
   return (
     <div id={`day-${r.i}`} className="scroll-mt-40">
       <FoldingDay number={r.stop || undefined} label={`${r.dayLabel}: ${r.placeText.replace(/ to /g, ", ")}`}
-        subtitle={(L ? td(D.train ? "subTrain" : "sub", { title: r.treatOff ? td("seaWeek") : r.swapped?.includes("yala") ? td("yalaSwapTitle") : r.title, km: L.km, time: driveTime(L.minutes, tdr) }) : r.treatOff ? td("seaWeek") : r.swapped?.includes("yala") ? td("yalaSwapTitle") : r.title) + (T.long[r.i] ? " · " + td("longSub", { time: driveTime(T.long[r.i].minutes, tdr) }) : "")} effort={easier ? td("easyEasier") : r.effort} open={r.i === 0}>
+        subtitle={(L ? td(D.train ? "subTrain" : "sub", { title: dayTitle(r, plan.mon, td as unknown as (k: string) => string), km: L.km, time: driveTime(L.minutes, tdr) }) : dayTitle(r, plan.mon, td as unknown as (k: string) => string)) + (T.long[r.i] ? " · " + td("longSub", { time: driveTime(T.long[r.i].minutes, tdr) }) : "")} effort={easier ? td("easyEasier") : r.effort} open={r.i === 0}>
         <ol className="grid gap-3">
           <Li dot={k++}><b className="font-semibold">{td("start")}</b><span>{r.i === 0 ? td("pickup") : td("fromHotel", { place: placeName(t, r.from) })}</span>
             {L && <small className="text-small text-mute"><Icon name="car" size={14} className="inline align-[-2px]" /> {td(D.train ? "driveTrain" : "drive", { time: driveTime(L.minutes, tdr), km: L.km, place: placeName(t, r.to) })}{!D.train && L.passBy ? td("passBy", { place: L.passBy }) : ""}</small>}</Li>
@@ -152,7 +155,7 @@ function DayRow({ r }: { r: Row }) {
         </ol>
         <p>🍽 {r.i === 0 ? td("dinner") : td("breakfast")}</p>
         <LongDay r={r} />
-        {(r.swapped?.length ?? 0) > 0 && <p className="rounded-[16px] bg-tint p-3">{td("yalaSwap")}</p>}
+        {dayNotes(r, plan.mon).map((k) => <p key={k} className="rounded-[16px] bg-tint p-3">{(td as unknown as (k: string) => string)(k)}</p>)}
         {alt && <p className="rounded-[16px] bg-tint p-3">{td.rich("easier", { b: (x) => <b>{x}</b>, alt })}</p>}
       </FoldingDay>
     </div>

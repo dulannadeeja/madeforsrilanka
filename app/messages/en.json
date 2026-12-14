@@ -689,10 +689,10 @@
         "also": "Also try Kings, Temples & Tea. Sigiriya, Anuradhapura, the Temple of the Tooth and the Ella train."
       },
       "slow-coast-healing": {
-        "best": "Slow Coast Healing is my best fit: Ayurveda by a quiet river, then yoga and sunsets at Galle Fort.",
+        "best": "Slow Coast Healing is my best fit: a 3-day Ayurveda taster by a river, then yoga at Galle Fort.",
         "shorter": "Less time? Slow Coast Healing is just 7 nights: Ayurveda days in Bentota, then Galle Fort.",
-        "longer": "More time? Slow Coast Healing has 7 slow nights by the sea, with Ayurveda treatments and yoga.",
-        "also": "Also try Slow Coast Healing. A river boat through the mangroves, Ayurveda, then the old fort walls."
+        "longer": "More time? Slow Coast Healing has 7 slow nights by the sea, with an Ayurveda taster and yoga.",
+        "also": "Also try Slow Coast Healing. A river boat through the mangroves, an Ayurveda taster, then the fort."
       },
       "rapids-peaks-mist": {
         "best": "Rapids, Peaks & Mist is my best fit: jungle waterfalls, World's End at dawn and Ella Rock.",
@@ -1225,7 +1225,13 @@
       "slotDay": "Day {n} · {slot}",
       "nextMorning": "Next morning · {slot}",
       "clash": "<b>{name} does not fit this day:</b> {why, select, late {you arrive after the drive, too late for it} hard {the day already has a hard climb} other {{other} is at that time}}.",
-      "clashFull": "<b>{name} does not fit this day:</b> there is no free time left for it."
+      "clashFull": "<b>{name} does not fit this day:</b> there is no free time left for it.",
+      "whalesSwapTitle": "Slow days by the sea",
+      "whalesSwap": "The blue whale boats sail from November to April, so in September and October the whale trip is an extra, not included.",
+      "minneriyaEarlyTitle": "Elephants at the old lake",
+      "minneriyaEarlyName": "See elephants at Minneriya lake",
+      "roughSea": "From May to October the sea on this coast can be rough. Swim only where the lifeguard says it is safe.",
+      "rainSwap": "October and November bring heavy rain to the hills. If it rains hard, your guide swaps this for a drier plan."
     },
     "Map": {
       "mapOf": "Map of {name}",
@@ -2401,7 +2407,13 @@
     "flyHome": "Drive to the airport for your flight",
     "activity": "An activity",
     "seaWeek": "A slow week by the sea",
-    "yalaSwapTitle": "Elephants at Udawalawe"
+    "yalaSwapTitle": "Elephants at Udawalawe",
+    "whalesSwapTitle": "Slow days by the sea",
+    "whalesSwap": "The blue whale boats sail from November to April, so in September and October the whale trip is an extra, not included.",
+    "minneriyaEarlyTitle": "Elephants at the old lake",
+    "minneriyaEarlyName": "See elephants at Minneriya lake",
+    "roughSea": "From May to October the sea on this coast can be rough. Swim only where the lifeguard says it is safe.",
+    "rainSwap": "October and November bring heavy rain to the hills. If it rains hard, your guide swaps this for a drier plan."
   },
   "Mail": {
     "foot": "MadeForSriLanka · private Sri Lanka trips with your own driver-guide",

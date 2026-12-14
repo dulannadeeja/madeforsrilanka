@@ -21,6 +21,7 @@ export type Plan = {
   cut?: Record<number, number>; // nights Kotiya took off, by route day index (0-based), e.g. { 3: 1 }: the stay that starts on that day (Dulan, 2026-12-11)
   sug?: Record<string, string>; // Kotiya's suggestion for a stop's extra night, place → add-on id, e.g. { ella: "little-adams-peak" }
   swap?: string[]; // things swapped for the guest's month, from Kotiya's link (`swap=yala`: Udawalawe instead, Sep–Oct; swap.ts, Dulan 2026-12-13)
+  mon?: number; // the guest's month (0–11) from Kotiya's link: day words by month (month-words.ts; Dulan, 2026-12-14)
   needs?: Need[]; // told in the planner (Dulan, 2026-12-06): step-free room, vegan food, a pool. No price change; the crew asks each hotel
 };
 
@@ -46,6 +47,7 @@ export function planFromQuery(t: TripDetail, search: string): Plan {
   if (q.get("hm") === "1") p.style = "Honeymoon"; else if (p.kids.length) p.style = "Family"; else if (p.adults === 1) p.style = "Solo";
   if (q.get("mob") === "1") p.mob = true;
   if (q.get("nc") === "1") p.nc = true;
+  const mon = num("mon"); if (Number.isInteger(mon) && mon >= 0 && mon <= 11) p.mon = mon;
   if (q.get("kb") === "1") p.kb = true;
   if (q.get("ayx") === "1" && ayxAllowed(t.slug, t.treatment)) p.ayx = true;
   const needs = NEEDS.filter((c) => (q.get("needs") ?? "").split(",").includes(c)); if (needs.length) p.needs = needs;
@@ -89,6 +91,7 @@ export function planToQuery(p: Plan) {
   if (p.style === "Honeymoon") q.set("hm", "1");
   if (p.mob) q.set("mob", "1");
   if (p.nc) q.set("nc", "1");
+  if (p.mon !== undefined) q.set("mon", String(p.mon));
   if (p.kb) q.set("kb", "1");
   if (p.fly) q.set("fly", "1");
   if (p.ayx) q.set("ayx", "1");
@@ -145,8 +148,11 @@ export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   // Nights and price follow the nights really taken off, never the nd asked: a hand-made link can't book a trip too short (Dulan, 2026-12-11).
   if (p.nd < 0 && sh.done < -p.nd) p = { ...p, nd: -sh.done };
   // "No hard climbs": a Hard day becomes a rest day; its included things leave the day and their tickets come off the price.
-  const hardIds = p.nc ? [...new Set(sh.days.filter((d) => d.effort === "Hard").flatMap((d) => d.included))] : [];
-  const ncDays = p.nc ? sh.days.map((d) => (d.effort === "Hard" ? { ...d, title: REST_DAY, effort: "Easy" as const, included: [] } : d)) : sh.days;
+  // A Hard thing on an easier day leaves too, and Hard extras are not offered (Dulan, 2026-12-14: no hard climbs means no climbs).
+  const hardThing = (id: string) => t.experiences[id]?.effort === "Hard";
+  const hardIds = p.nc ? [...new Set(sh.days.flatMap((d) => (d.effort === "Hard" ? d.included : d.included.filter(hardThing))))] : [];
+  const ncDays = p.nc ? sh.days.map((d) => (d.effort === "Hard" ? { ...d, title: REST_DAY, effort: "Easy" as const, included: [], addOns: d.addOns.filter((id) => !hardThing(id) || p.adds.includes(id)) }
+    : { ...d, included: d.included.filter((id) => !hardThing(id)), addOns: d.addOns.filter((id) => !hardThing(id) || p.adds.includes(id)) })) : sh.days;
   // Added nights count only at a stop this route sleeps at (Dulan, 2026-12-06).
   const sleeps = new Set(dayPlaces(ncDays).filter((_, i) => i < ncDays.length - (ncDays.length > 0 && isDeparture(ncDays[ncDays.length - 1]) ? 1 : 0)).map((x) => x[1])); // not the drive to the airport
   if (p.xn && Object.keys(p.xn).some((k) => !sleeps.has(k) || !(p.xn![k] > 0))) p = { ...p, xn: Object.fromEntries(Object.entries(p.xn).filter(([k, n]) => sleeps.has(k) && n > 0)) };

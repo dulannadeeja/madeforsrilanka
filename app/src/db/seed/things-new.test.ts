@@ -69,7 +69,7 @@ describe("84 new things to do", () => {
     const M = NEW.experiences as unknown as { id: string; months: number[] | null; peakMonths: number[] | null }[];
     const arr = (l: number[] | null) => (l ? `ARRAY[${l.join(",")}]::smallint[]` : "NULL");
     const withMonths = M.filter((x) => x.months);
-    expect(withMonths.length).toBe(18); // + Hikkaduwa snorkelling, south diving, Pasikudah water sports, Batticaloa lagoon (experts' fixes, Dulan 2026-12-13, migration 0049); + Trincomalee whales May–Sep (decisions.md 2026-12-06, migration 0028); + Kaudulla and Kalpitiya kitesurfing (2026-12-11, migration 0033)
+    expect(withMonths.length).toBe(20); // + Unawatuna palm beach and Hiriketiya Nov–Apr (expert audit, Dulan 2026-12-14, migration 0053); + Hikkaduwa snorkelling, south diving, Pasikudah water sports, Batticaloa lagoon (experts' fixes, Dulan 2026-12-13, migration 0049); + Trincomalee whales May–Sep (decisions.md 2026-12-06, migration 0028); + Kaudulla and Kalpitiya kitesurfing (2026-12-11, migration 0033)
     const sql33 = readFileSync(new URL("../migrations/0033_real_season_months.sql", import.meta.url), "utf8");
     const LATER = ["kaudulla", "kalpitiya-kitesurfing"];
     for (const x of M.filter((y) => LATER.includes(y.id))) expect(sql33, x.id).toContain(`SET "months" = ${arr(x.months)}, "off_note" = '${(x as unknown as { offNote: string }).offNote}' WHERE "id" = '${x.id}'`);
@@ -82,7 +82,9 @@ describe("84 new things to do", () => {
     for (const x of M.filter((y) => FIX49.includes(y.id))) expect(sql49, x.id).toContain(`"months" = ${arr(x.months)}, "off_note"`);
     expect(M.find((x) => x.id === "weligama-surf")!.months).toEqual([9, 10, 11, 0, 1, 2, 3]);
     expect(M.find((x) => x.id === "arugam-bay-surf")!.months).toEqual([3, 4, 5, 6, 7, 8, 9]); // + April (Dulan, 2026-12-13)
-    for (const x of M) if (x.peakMonths && !LATER.includes(x.id) && !SURF.includes(x.id) && !FIX49.includes(x.id)) expect(sql, x.id).toContain(`SET "months" = ${arr(x.months)}, "peak_months" = ${arr(x.peakMonths)} WHERE "id" = '${x.id}'`);
+    const FIX53 = ["unawatuna-jungle-beach", "hiriketiya"], sql53 = readFileSync(new URL("../migrations/0053_audit_fixes.sql", import.meta.url), "utf8");
+    for (const x of M.filter((y) => FIX53.includes(y.id))) expect(sql53, x.id).toContain(`SET "months" = ${arr(x.months)}`);
+    for (const x of M) if (x.peakMonths && !LATER.includes(x.id) && !SURF.includes(x.id) && !FIX49.includes(x.id) && !FIX53.includes(x.id)) expect(sql, x.id).toContain(`SET "months" = ${arr(x.months)}, "peak_months" = ${arr(x.peakMonths)} WHERE "id" = '${x.id}'`);
   });
   it("park day trips include the jeep, the tickets and the service charge (Dulan, 2026-12-05; migration 0023)", () => {
     const sql = readFileSync(new URL("../migrations/0023_park_prices.sql", import.meta.url), "utf8");

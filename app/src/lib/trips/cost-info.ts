@@ -1,3 +1,4 @@
+import { secondVisits } from "./swap";
 /**
  * What the cost model needs about a trip as planned (decisions.md 2026-12-04): its km and the tickets the guest keeps.
  * km = road km between stops (the drive to the airport too) + each activity's km from its stop and back + the road to the beach for extra beach nights.
@@ -63,7 +64,8 @@ export function plannerCost(days: Day[], o: { data: CostData; east?: boolean; ad
 
 /** The ticket costs of the included activities a plan keeps (not removed; the drive to the airport has none): the tickets line (decisions.md 2026-12-11). */
 export function tripTickets(days: Day[], tickets: Record<string, TicketPrice>, drop: string[] = []) {
-  return [...new Set(days.filter((d) => !isDeparture(d)).flatMap((d) => d.included))].filter((id) => !drop.includes(id)).map((id) => tickets[id]).filter((k): k is TicketPrice => !!k);
+  const D = days.filter((d) => !isDeparture(d)), ids = [...new Set(D.flatMap((d) => d.included)), ...secondVisits(D)]; // a swap's second Udawalawe safari has its own ticket (Dulan, 2026-12-14)
+  return ids.filter((id) => !drop.includes(id)).map((id) => tickets[id]).filter((k): k is TicketPrice => !!k);
 }
 
 /** The TripCost for priceTrip. */

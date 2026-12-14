@@ -7,24 +7,33 @@ import type { Day } from "./days";
  * the price is then the same everywhere, so it is allowed), and the trip page, Book and
  * Your trip swap the same days (swapDays), so the price is the same everywhere. Months are 0–11.
  */
-export const DAY_SWAPS: Record<string, { to: string; months: readonly number[] }> = { yala: { to: "udawalawe", months: [8, 9] } };
+export const DAY_SWAPS: Record<string, { to: string | null; months: readonly number[] }> = {
+  yala: { to: "udawalawe", months: [8, 9] },
+  // The Mirissa whale boats sail Nov–Apr (expert audit; Dulan, 2026-12-14): in Sep–Oct an included whale trip becomes an extra of that day.
+  whales: { to: null, months: [8, 9] },
+};
 
 /** The included things of these days that swap in this month (no month: every swappable one, for reading a link).
- * Not when the trip already includes the new thing (Wings & Wild, Leopards & Whales visit Udawalawe already): a second visit would be priced
- * once (tickets count each thing once), so those trips keep the "closed this month" note (builder, to confirm with Dulan). */
+ * Also when the trip already visits Udawalawe (Wings & Wild, Leopards & Whales): the Yala day becomes a second Udawalawe safari, and its
+ * ticket counts twice (tripTickets; Dulan, 2026-12-14, replacing the "closed this month" note of 2026-12-13). */
 export const swapIds = (days: readonly Pick<Day, "included">[], mon?: number | null) => {
   const inc = new Set(days.flatMap((d) => d.included));
-  return [...inc].filter((id) => !!DAY_SWAPS[id] && !inc.has(DAY_SWAPS[id].to) && (mon == null || DAY_SWAPS[id].months.includes(mon)));
+  return [...inc].filter((id) => !!DAY_SWAPS[id] && (mon == null || DAY_SWAPS[id].months.includes(mon)));
 };
+
+/** Things a swap puts on a day that the trip also includes on another day: each is a second visit with its own ticket. */
+export const secondVisits = (days: readonly Pick<Day, "included" | "swapped">[]) =>
+  days.flatMap((d) => (d.swapped ?? []).map((id) => DAY_SWAPS[id]?.to).filter((to): to is string => !!to && days.filter((x) => x.included.includes(to)).length > 1));
 
 /** The days with each swapped thing replaced on its day (and the new one no longer an add-on there). */
 export function swapDays<D extends Day>(days: readonly D[], ids: readonly string[] | undefined): D[] {
   if (!ids?.length) return [...days];
-  const to = ids.map((id) => DAY_SWAPS[id].to); // now included: no longer an add-on on any day (review 2026-12-13)
+  const to = ids.map((id) => DAY_SWAPS[id].to).filter((x): x is string => !!x); // now included: no longer an add-on on any day (review 2026-12-13)
   return days.map((d) => {
     const addOns = d.addOns.filter((id) => !to.includes(id));
     if (!d.included.some((id) => ids.includes(id))) return addOns.length === d.addOns.length ? d : { ...d, addOns };
-    const included = [...new Set(d.included.map((id) => (ids.includes(id) ? DAY_SWAPS[id].to : id)))];
-    return { ...d, included, addOns, swapped: [...(d.swapped ?? []), ...d.included.filter((id) => ids.includes(id))] };
+    const out = d.included.filter((id) => ids.includes(id)), moved = out.filter((id) => !DAY_SWAPS[id].to); // whales: an extra of the day
+    const included = [...new Set(d.included.flatMap((id) => (!ids.includes(id) ? [id] : DAY_SWAPS[id].to ? [DAY_SWAPS[id].to!] : [])))];
+    return { ...d, included, addOns: [...moved, ...addOns.filter((id) => !moved.includes(id))], swapped: [...(d.swapped ?? []), ...out] };
   });
 }

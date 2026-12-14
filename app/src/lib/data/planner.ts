@@ -33,7 +33,8 @@ export const getPlannerData = cache(async () => {
     const D = swapDays(D0, swap); // the same days the trip page shows with `swap=` (swap.ts)
     const trip: Trip = { slug: tr.slug, name: tr.name, nights: tr.nights, maxShort: maxShorter(D), stays: buildStays(D.map((d) => ({ ...d, addOns: d.addOns.filter((id) => !hidden.has(id)) })), info, ld), east: tr.seasonType === "S", stops: tr.startStops.join(" · "),
       included: D.flatMap((d) => d.included), adds: D.flatMap((d) => d.addOns).filter((id) => !hidden.has(id)), hard: D.filter((d) => d.effort === "Hard").map((d) => d.title),
-      hardInc: [...new Set(D.filter((d) => d.effort === "Hard").flatMap((d) => d.included))].map((id) => exps.find((x) => x.id === id)).filter((x) => !!x)
+      // hardInc: also a Hard thing on an easier day (Dulan, 2026-12-14)
+      hardInc: [...new Set(D.flatMap((d) => (d.effort === "Hard" ? d.included : d.included.filter((id) => info[id]?.effort === "Hard"))))].map((id) => exps.find((x) => x.id === id)).filter((x) => !!x)
         .map((x) => ({ id: x.id, name: x.name, adultUsd: x.ticketAdultUsd ?? 0, childUsd: x.ticketChildUsd ?? 0, groupUsd: x.ticketGroupUsd ?? 0 })),
       tickets: first ? catalog.tripTickets[tr.slug] ?? [] : tripTickets(D, allTickets), // another route: its own tickets (Dulan, 2026-12-12)
       treatment: tr.treatmentLabel ? { label: tr.treatmentLabel, perPersonUsd: tr.treatmentPerPersonUsd ?? 0 } : null,
