@@ -41,7 +41,7 @@ export const getPlannerData = cache(async () => {
       ...(({ longest: L, arrive, depart }) => ({ longest: L ? { from: names[L.from] ?? L.from, to: names[L.to] ?? L.to, minutes: L.leg.minutes } : null, airport: { arrive, depart } }))(tripFacts(D, legs, coords)),
       image: tr.image, plainLine: tr.plainLine, from: catalog.trips.find((x) => x.slug === tr.slug)?.from.Simple ?? 0 };
     if (costModelOn(catalog.settings)) { // the cost model's km and tickets for this trip, extras and beach nights (decisions.md 2026-12-04)
-      trip.cost = plannerCost(D, { data: catalog.costData, east: tr.seasonType === "S", adds: D.flatMap((d) => d.addOns).filter((id) => !hidden.has(id)) });
+      trip.cost = plannerCost(D, { data: catalog.costData, east: tr.seasonType === "S", adds: D.flatMap((d) => d.addOns).filter((id) => !hidden.has(id)), hard: (id) => info[id]?.effort === "Hard" });
     }
     // Yala in Sep–Oct (Dulan, 2026-12-13): the same trip with Udawalawe on that day, ready for the guest's month (tripsFor).
     const sw = swap ? [] : swapIds(D);

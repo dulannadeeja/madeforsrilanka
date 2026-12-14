@@ -53,13 +53,14 @@ export function beachKm(own: Record<string, number>, last: string, beachNights: 
 
 /** What Kotiya's price needs from the cost model (decisions.md 2026-12-04): the trip's km and kept tickets, the km each extra adds,
  * and the road km between the last stop, the beaches and the airport, so the beach nights drive the same beachPlan as the trip page. */
-export type PlannerCost = { km: number; tickets: TicketPrice[]; addKm: Record<string, number>; beach: { last: string; east: boolean; legs: Record<string, number> } };
-export function plannerCost(days: Day[], o: { data: CostData; east?: boolean; adds: string[] }): PlannerCost {
+export type PlannerCost = { km: number; tickets: TicketPrice[]; addKm: Record<string, number>; /** km saved by "No hard climbs" (its days and things leave, as derive does) */ noClimbKm?: number; beach: { last: string; east: boolean; legs: Record<string, number> } };
+export function plannerCost(days: Day[], o: { data: CostData; east?: boolean; adds: string[]; hard?: (id: string) => boolean }): PlannerCost {
   const { data } = o, east = !!o.east, base = tripCost(days, { data, east }), last = lastStop(days);
   const pts = [last, ...(east ? BEACH_ORDER.east : BEACH_ORDER.south), "airport"], legs: Record<string, number> = {};
   for (const a of pts) for (const b of pts) if (a !== b) legs[a + "|" + b] = leg(a, b, data.legs, data.coords)?.km ?? 0;
   return { km: base.km, tickets: base.tickets, beach: { last, east, legs },
-    addKm: Object.fromEntries([...new Set(o.adds)].map((id) => [id, tripKm(days, { data, east, adds: [id] }) - base.km])) };
+    addKm: Object.fromEntries([...new Set(o.adds)].map((id) => [id, tripKm(days, { data, east, adds: [id] }) - base.km])),
+    ...(o.hard ? { noClimbKm: base.km - tripKm(days.map((d) => ({ ...d, included: d.effort === "Hard" ? [] : d.included.filter((id) => !o.hard!(id)) })), { data, east }) } : {}) };
 }
 
 /** The ticket costs of the included activities a plan keeps (not removed; the drive to the airport has none): the tickets line (decisions.md 2026-12-11). */

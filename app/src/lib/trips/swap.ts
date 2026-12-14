@@ -22,8 +22,10 @@ export const swapIds = (days: readonly Pick<Day, "included">[], mon?: number | n
 };
 
 /** Things a swap puts on a day that the trip also includes on another day: each is a second visit with its own ticket. */
-export const secondVisits = (days: readonly Pick<Day, "included" | "swapped">[]) =>
-  days.flatMap((d) => (d.swapped ?? []).map((id) => DAY_SWAPS[id]?.to).filter((to): to is string => !!to && days.filter((x) => x.included.includes(to)).length > 1));
+export const secondVisits = (days: readonly Pick<Day, "included" | "swapped">[]) => {
+  const to = [...new Set(days.flatMap((d) => (d.swapped ?? []).map((id) => DAY_SWAPS[id]?.to)).filter((x): x is string => !!x))];
+  return to.flatMap((id) => Array<string>(Math.max(0, days.filter((x) => x.included.includes(id)).length - 1)).fill(id)); // one more ticket per extra visit
+};
 
 /** The days with each swapped thing replaced on its day (and the new one no longer an add-on there). */
 export function swapDays<D extends Day>(days: readonly D[], ids: readonly string[] | undefined): D[] {

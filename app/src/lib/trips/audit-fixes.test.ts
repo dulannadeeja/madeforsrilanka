@@ -65,6 +65,13 @@ describe("expert audit fixes (Dulan, 2026-12-14)", () => {
       expect(d.rows.some((r) => r.swapped?.includes("whales") && r.addOns.includes("whales"))).toBe(true);
       expect((t.tickets ?? []).filter((k) => k.id === "udawalawe").length).toBe(2);
       expect(d.price.total).toBe(planPrice(a, t, D.settings, D.prices, D.vehicles).total);
+      // Review fix: "Remove" on Udawalawe takes off both safaris, and says so.
+      // Udawalawe is a locked park (no Remove), so the test gives it a test-only ticket.
+      expect(td.tickets?.udawalawe).toBeUndefined();
+      const tdx = { ...td, tickets: { ...td.tickets, udawalawe: td.tickets!.mulkirigala } } as TripDetail;
+      const one = derive(tdx, planFromQuery(tdx, "")).dropPrice("udawalawe");
+      expect(one).toBeGreaterThan(0);
+      expect(derive(tdx, planFromQuery(tdx, q.toString())).dropPrice("udawalawe")).toBe(2 * one);
     }
     expect(tripsFor(D.trips, 10)["wildlife-birds"].swap).toBeUndefined();
   });

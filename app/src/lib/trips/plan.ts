@@ -7,7 +7,7 @@ import { orderDay, type Clash, type Placed } from "@/lib/trips/day-order";
 import type { TripDetail } from "@/lib/data/trip";
 import { NEEDS, type Need } from "@/lib/planner";
 import { ayxAllowed, treatmentFor, treatmentOptional } from "./treatment";
-import { swapDays, swapIds } from "./swap";
+import { secondVisits, swapDays, swapIds } from "./swap";
 
 export type Style = "Couple" | "Family" | "Honeymoon" | "Friends" | "Solo";
 export type Plan = {
@@ -151,7 +151,7 @@ export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   // A Hard thing on an easier day leaves too, and Hard extras are not offered (Dulan, 2026-12-14: no hard climbs means no climbs).
   const hardThing = (id: string) => t.experiences[id]?.effort === "Hard";
   const hardIds = p.nc ? [...new Set(sh.days.flatMap((d) => (d.effort === "Hard" ? d.included : d.included.filter(hardThing))))] : [];
-  const ncDays = p.nc ? sh.days.map((d) => (d.effort === "Hard" ? { ...d, title: REST_DAY, effort: "Easy" as const, included: [], addOns: d.addOns.filter((id) => !hardThing(id) || p.adds.includes(id)) }
+  const ncDays = p.nc ? sh.days.map((d) => (d.effort === "Hard" ? { ...d, title: REST_DAY, effort: "Easy" as const, included: [], swapped: undefined, addOns: d.addOns.filter((id) => !hardThing(id) || p.adds.includes(id)) }
     : { ...d, included: d.included.filter((id) => !hardThing(id)), addOns: d.addOns.filter((id) => !hardThing(id) || p.adds.includes(id)) })) : sh.days;
   // Added nights count only at a stop this route sleeps at (Dulan, 2026-12-06).
   const sleeps = new Set(dayPlaces(ncDays).filter((_, i) => i < ncDays.length - (ncDays.length > 0 && isDeparture(ncDays[ncDays.length - 1]) ? 1 : 0)).map((x) => x[1])); // not the drive to the airport
@@ -194,7 +194,8 @@ export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   /** What removing an included activity takes off (0 when it has no ticket price). */
   const dropPrice = (id: string) => {
     if (!t.tickets?.[id]) return 0;
-    const c = ticketCost(t.tickets[id], p.adults, p.kids);
+    const visits = 1 + secondVisits(days).filter((x) => x === id).length; // a swap's second Udawalawe safari: removing it takes off both (review 2026-12-14)
+    const c = ticketCost(t.tickets[id], p.adults, p.kids) * visits;
     return costModelOn(t.settings) ? withMargin(c, t.settings, "tickets") : c; // with the cost model, the ticket's price includes the tickets margin
   };
   const rate = (l: HotelLevel) => get(t.settings, `hotel.${l}.per_room_night`);

@@ -407,7 +407,7 @@ function beachKmOf(t: PlannerTrip, c: PlannerCost, nd: number, xn: Record<string
 /** The price of the chosen trip with every answer applied (the price engine's priceTrip). */
 export function planPrice(a: Answers, t: PlannerTrip, s: PriceSettings, prices: Record<string, ExperiencePrice>, vehicles: Record<string, VehicleCost> = {}) {
   const [ad] = people(a), { nd, xn, cut } = kotiyaNights(a, t), c = t.cost, drop = noClimb(a) ? t.hardInc : [], stopNights = sum(xn);
-  const cost = c && { km: c.km + (nd > 0 ? beachKmOf(t, c, nd, xn, cut) : 0) + (a.do ?? []).reduce((x, id) => x + (c.addKm[id] ?? 0), 0), tickets: c.tickets.filter((k) => !drop.some((x) => x.id === k.id)), vehicles };
+  const cost = c && { km: c.km - (noClimb(a) && t.hardInc.length ? c.noClimbKm ?? 0 : 0) + (nd > 0 ? beachKmOf(t, c, nd, xn, cut) : 0) + (a.do ?? []).reduce((x, id) => x + (c.addKm[id] ?? 0), 0), tickets: c.tickets.filter((k) => !drop.some((x) => x.id === k.id)), vehicles };
   return priceTrip({ ...(cost ? { cost } : {}), adults: ad, childAges: childAges(a), level: a.level ?? "Boutique", beachNights: Math.max(0, nd), shorterBy: Math.max(0, -nd) + sum(cut), stopNights,
     tickets: (t.tickets ?? []).filter((k) => !drop.some((x) => x.id === k.id)),
     honeymoon: isHoneymoon(a), ayurvedaAddon: wantsAyur(a) && !t.treatment, treatment: treatmentFor(t.slug, t.treatment, wantsAyur(a)), addOnIds: a.do ?? [], removed: drop }, t.nights, s, prices);
