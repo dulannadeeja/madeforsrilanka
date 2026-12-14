@@ -16,7 +16,7 @@ const parts = workers * slices, t0 = Date.now();
 const run = (w) => new Promise((ok, bad) => {
   const file = join(out, `part-${w}.json`);
   const env = { ...process.env, SWEEP_PART: String(slice * workers + w), SWEEP_PARTS: String(parts), SWEEP_SAMPLE: String(Math.ceil(sample / workers)), SWEEP_OUT: file };
-  const p = spawn("npx", ["vitest", "run", "-c", "vitest.sweep.config.ts"], { env, stdio: ["ignore", "ignore", "inherit"] });
+  const p = spawn("npx", ["vitest", "run", "-c", "vitest.sweep.config.ts", "src/sweep/all-answers"], { env, stdio: ["ignore", "ignore", "inherit"] });
   p.on("exit", (code) => (code === 0 ? ok(JSON.parse(readFileSync(file, "utf8"))) : bad(new Error(`part ${w} stopped with code ${code}`))));
 });
 const reports = await Promise.all(Array.from({ length: workers }, (_, w) => run(w)));
