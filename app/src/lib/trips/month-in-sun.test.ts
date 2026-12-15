@@ -14,7 +14,7 @@ import { planPrice, planQuery, tripsFor, type Answers } from "@/lib/planner";
 import { sayEn } from "@/i18n/say";
 import { derive, planFromQuery, planToQuery } from "./plan";
 import { bookedDays } from "./in-trip";
-import { OPTIONAL_TREATMENT } from "./treatment";
+import { treatmentOptional } from "./treatment";
 import { dayLength } from "./days";
 
 // A Month in the Sun shows to every guest; its Ayurveda treatments are an option (Dulan, 2026-12-11 and 2026-12-13):
@@ -24,8 +24,8 @@ const trip = async () => (await getTripDetail(SLUG)) as TripDetail;
 const ask = (feel: Answers["feel"], extra: Partial<Answers> = {}): Answers => ({ who: "couple", feel, nights: 28, ...extra }) as Answers;
 
 describe("A Month in the Sun: Ayurveda is an option", () => {
-  it("only A Month in the Sun has an optional treatment", () => {
-    expect(OPTIONAL_TREATMENT).toEqual([SLUG]);
+  it("only A Month in the Sun has an optional treatment", async () => {
+    expect(Object.values((await getPlannerData()).trips).filter((x) => treatmentOptional(x)).map((x) => x.slug)).toEqual([SLUG]);
   });
 
   it("shows to every guest; the other treatment trips stay Ayurveda-only", async () => {

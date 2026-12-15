@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { goodForOf, mainFeelOf } from "@/db/seed/first-tile";
+import { flagsOf, goodForOf, mainFeelOf } from "@/db/seed/first-tile";
 import golden from "./match.test-data.json";
 import data from "@/db/seed/mockup-data.json";
 import { matchTrips, rankTrips, SEASONS, tripAllowed, type MatchThing, type MatchTrip, type Season } from "./match";
@@ -13,7 +13,7 @@ const trips: MatchTrip[] = D.TRIPS.filter((t: { hide?: number; to?: string }) =>
   const raw: unknown[][] = t.slug === "the-classic" ? D.STOPS.map((s: { d: string; n: string; e: string }, i: number) => [s.d, s.n, "", s.e, D.CINC[i], D.CADDS[i]])
     : t.alt ? (t.alt.main ?? t.alt.w ?? t.alt.s).d : D.TDAYS[t.slug] ?? [];
   const ft = D.FT[D.TFT[t.slug]];
-  return { slug: t.slug, nights: t.n, whoFor: D.TG[t.slug] ?? [], isPick: !!t.pick, treatment: !!(t as { tx?: unknown }).tx, main: mainFeelOf(t.slug), goodFor: goodForOf(t.slug),
+  return { slug: t.slug, nights: t.n, whoFor: D.TG[t.slug] ?? [], isPick: !!t.pick, treatment: !!(t as { tx?: unknown }).tx, main: mainFeelOf(t.slug), goodFor: goodForOf(t.slug), flags: flagsOf(t.slug),
     season: ft ? { great: ft[0], ok: ft[1], okNote: ft[2]?.ok ?? null } : null,
     days: raw.map((d) => ({ dayLabel: d[0] as string, placeText: d[1] as string, included: (d[4] as string[]) ?? [], addOns: (d[5] as string[]) ?? [], effort: d[3] as string, treat: /treatment|Ayurveda/i.test(d[2] as string) })) };
 });

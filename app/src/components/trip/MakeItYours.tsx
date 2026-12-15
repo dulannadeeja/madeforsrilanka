@@ -101,7 +101,7 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
         <Note>{P.fly ? tk("flyOn") : tk("flyOff")}</Note>
       </Fld>
       <Fld>
-        {t.treatment && treatmentOptional(t.slug) ? <>{/* an optional treatment (Dulan, 2026-12-13): not ticked unless the guest picked Ayurveda */}
+        {t.treatment && treatmentOptional(t) ? <>{/* an optional treatment (Dulan, 2026-12-13): not ticked unless the guest picked Ayurveda */}
           <Check checked={P.ayx} onChange={(v) => set({ ayx: v })}>{tk("ayuTrip", { what: t.treatment.label, price: formatMoney(t.treatment.perPersonUsd) })}</Check>
           {P.ayx && <Note>{tk("ayuTripNote")}</Note>}</> : <>
         <Check checked={P.ayx || !!t.treatment} disabled={!!t.treatment} onChange={(v) => set({ ayx: v })}>{t.treatment ? tk("ayuIn") : tk("ayuAdd", { price: formatMoney(ayu) })}</Check>

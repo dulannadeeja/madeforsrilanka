@@ -19,7 +19,7 @@ describe("last Kotiya review (2026-12-14)", () => {
     for (const mon of [1, 6]) for (const len of [3, 4, 5]) {
       const a = { who: "couple", pace: [], mon, len, feel: ["ayur"], level: "Boutique" } as unknown as Answers, t = chooseTrip(a, P.trips, P.match, P.things);
       expect(t.slug, `${mon} ${len}`).toBe("slow-coast-healing");
-      expect(nightsNote(t.nights + nightsDelta(a, t), len, undefined, t.slug)).toBe("fixed"); // Plan.fixedMin: "{trip} needs at least {n} nights."
+      expect(nightsNote(t.nights + nightsDelta(a, t), len, undefined, t)).toBe("fixed"); // Plan.fixedMin: "{trip} needs at least {n} nights."
     }
     // Ayurveda as a second tile does not change the first tile's trip
     expect(chooseTrip({ who: "couple", pace: [], mon: 6, len: 4, feel: ["tea", "ayur"] } as Answers, P.trips, P.match, P.things).slug).not.toBe("slow-coast-healing");

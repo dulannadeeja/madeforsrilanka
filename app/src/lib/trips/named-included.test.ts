@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
 import { getPlannerData } from "@/lib/data/planner";
-import { SPECIAL_TRIPS } from "@/lib/planner";
+import { chipThings, type Special } from "@/lib/planner";
 import { derive, firstPlan } from "./plan";
 
 // The thing each trip is named for is included in its price (Dulan, 2026-12-12): its ticket cost is its sample "On your trip" price,
@@ -50,6 +50,6 @@ describe("the named thing is included in the price (Dulan, 2026-12-12)", () => {
   it("the planner's Ramayana chip now finds Ravana Falls on In the Footsteps of Sita; each specialist trip includes one of its chip's things", async () => {
     const D = await getPlannerData();
     expect(D.trips["ramayana-trail"].included).toContain("ravana-falls");
-    for (const [chip, [slug, ids]] of Object.entries(SPECIAL_TRIPS)) if (slug) expect(ids.some((id) => D.trips[slug].included.includes(id)), chip).toBe(true);
+    for (const t of Object.values(D.trips)) if (t.chip) expect(chipThings(t.chip as Exclude<Special, "been">, D.things).some((id) => t.included.includes(id)), t.chip).toBe(true);
   }, 120_000);
 });

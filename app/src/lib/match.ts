@@ -6,10 +6,12 @@
  * Checked against the mockup: match.test-data.json. Months are 0–11.
  */
 import { RULES } from "@/lib/kotiya-rules";
-import { AYUR_SUMMER_LONG, AYUR_TRIPS, FEEL_TAGS, TILE_WEIGHT, type Feel } from "@/lib/trips/tiles";
-import { BEACH, beachDays, beachPlan, dayLength, isDeparture, isEast, PLACE_WORDS } from "@/lib/trips/days";
+import { AYUR_SUMMER_LONG, FEEL_TAGS, TILE_WEIGHT, type Feel } from "@/lib/trips/tiles";
+import { BEACH, beachDays, beachPlan, dayLength, isDeparture, isEast, PLACE_WORDS, placeOf } from "@/lib/trips/days";
+import { EAST_STOPS, HILL_STOPS } from "@/lib/trips/stops";
 import { planLonger, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
 import { treatmentOptional } from "@/lib/trips/treatment";
+import { hasFlag, type Flagged } from "@/lib/trips/flags";
 
 /** The "When?" chips (Dulan, 2026-12-05). The planner opens on the first month. The words are PlanKind.when.<key> in messages. */
 export const SEASONS = { "dec-mar": [11, 0, 1, 2], "apr-may": [3, 4], "jun-sep": [5, 6, 7, 8], "oct-nov": [9, 10] } as const;
@@ -18,6 +20,8 @@ export type Season = keyof typeof SEASONS;
 /** treat: an Ayurveda treatment day (its title says treatment or Ayurveda), for the Ayurveda tile (Dulan, 2026-12-10). */
 export type MatchDay = { dayLabel: string; placeText: string; included: string[]; addOns: string[]; effort?: string; treat?: boolean };
 export type MatchTrip = { slug: string; nights: number; whoFor: string[]; isPick: boolean; seasonType?: string | null;
+  /** The trip's flags (trips.flags: honeymoon-only, family-named …; Dulan, 2026-12-15; `hasFlag`). */
+  flags?: string[];
   /** The trip's main feeling: the first tile picks from the trips with its own main feeling (Dulan, 2026-12-14). null: none. */
   main?: Feel | null;
   /** When the first tile (or the Honeymooners group) picks this trip: nights and months (Dulan, 2026-12-14; `goodPick`). */
@@ -58,13 +62,13 @@ export type Calm = { fewer: boolean; noClimb: boolean; nights?: number; ask?: Li
 /** feel: 1 to 3 tiles, the first counts most (Dulan, 2026-12-10). who: a home group key (friends, couples, honeymoon, families, slow, solo).
  * hm: a honeymoon (also the "honeymoon" group); ayur: Ayurveda (also the Ayurveda tile) (tripAllowed). */
 export type Ask = { feel: Feel[]; who?: string | null; when?: When | null; calm?: Calm | null; hm?: boolean; ayur?: boolean };
-/** Trips only for honeymooners ("Barefoot South Coast", the short one, suits anyone) (Dulan, 2026-12-10). */
-export const HONEYMOON_ONLY: readonly string[] = ["honeymoon", "summer-honeymoon"];
+/** Trips only for honeymooners: the flag `honeymoon-only` ("Barefoot South Coast", the short one, suits anyone; Dulan, 2026-12-10 and 2026-12-15). */
+export const honeymoonOnly = (t: Flagged) => hasFlag(t, "honeymoon-only");
 /** Ayurveda is the first tile (Dulan, 2026-12-14: as the 2nd or 3rd tile the first tile's trip wins; Ayurveda is then an extra). */
 export const ayurFirst = (feel?: readonly string[] | null) => feel?.[0] === "ayur";
 /** Ayurveda trips only when Ayurveda is the first tile, honeymoon trips only for a honeymoon: on home and in the planner (Dulan, 2026-12-10, 2026-12-14). */
-export const tripAllowed = (t: { slug: string; treatment?: unknown }, ask: { hm?: boolean; ayur?: boolean; who?: string | null; feel?: readonly string[] }) =>
-  (!!ask.ayur || ayurFirst(ask.feel) || !t.treatment || treatmentOptional(t.slug)) && (!!ask.hm || ask.who === "honeymoon" || !HONEYMOON_ONLY.includes(t.slug));
+export const tripAllowed = (t: { slug: string; treatment?: unknown } & Flagged, ask: { hm?: boolean; ayur?: boolean; who?: string | null; feel?: readonly string[] }) =>
+  (!!ask.ayur || ayurFirst(ask.feel) || !t.treatment || treatmentOptional(t)) && (!!ask.hm || ask.who === "honeymoon" || !honeymoonOnly(t));
 /** Summer for the planner's fixed trips: most of the guest's months are May–Sep. */
 const summer = (when: When | null | undefined) => { const m = when ? monthsOf(when) : []; return m.length > 0 && m.filter((x) => x >= 4 && x <= 8).length * 2 > m.length; };
 /** One "good for" entry of a trip (Dulan, 2026-12-14; `seed/good-for.json`): the first tile (`for`, or "honeymoon" for the Honeymooners group)
@@ -106,15 +110,15 @@ const WEIGHT = TILE_WEIGHT;
 const hasFeel = (things: Record<string, MatchThing>, id: string, f: Feel) =>
   !!things[id] && (f === "ayur" ? AYUR_THINGS.includes(id) : things[id].feelings.some((t) => FEEL_TAGS[f].includes(t)));
 /** Coast nights count as beach only in that coast's season (Dulan, 2026-12-05; mockup kmInSeason): east Apr–Sep, south and west Oct–Apr. */
-/** A night in the tea hills (Dulan, 2026-12-14: Tea Hills first needs one). */
-const HILL_STOP = /Nuwara|Ella|Haputale/;
-const EAST_COAST = /Trinco|Arugam|Nilaveli|Pasikudah|Uppuveli/;
+/** A night in the tea hills (Dulan, 2026-12-14: Tea Hills first needs one) and the east coast: from stops.json (Dulan, 2026-12-15). */
+const isHill = (place: string) => HILL_STOPS.includes(placeOf(place) ?? "");
+const isEastStop = (place: string) => EAST_STOPS.includes(placeOf(place) ?? "");
 /** May–Sep: x`SW_ROUGH` for a trip with `SW_ROUGH_NIGHTS` or more south-west beach nights (Dulan, 2026-12-14). */
 export const SW_ROUGH = RULES.roughSea.value.factor, SW_ROUGH_NIGHTS = RULES.roughSea.value.nights;
 const inSeason = (place: string, when: When | null | undefined) => {
   if (!when) return true;
   const m = monthsOf(when);
-  return EAST_COAST.test(place) ? m.some((x) => x >= 3 && x <= 8) : m.some((x) => x >= 9 || x <= 3);
+  return isEastStop(place) ? m.some((x) => x >= 3 && x <= 8) : m.some((x) => x >= 9 || x <= 3);
 };
 
 /** What the filter knows about a trip and the answers. */
@@ -128,9 +132,9 @@ export const BANS: readonly { id: string; says: string; decided: string; bans: (
   { id: "honeymoon", says: "Honeymoon trips only for honeymooners.", decided: "Dulan, 2026-12-10",
     bans: (a) => !tripAllowed(a.T, { ayur: true, hm: a.hm }) },
   { id: "winterSunSummer", says: "With Ayurveda in May–Sep, Winter Sun only for 29 nights or more.", decided: "Dulan, 2026-12-13",
-    bans: (a) => a.ayurSummer && a.T.slug === AYUR_TRIPS.long },
+    bans: (a) => a.ayurSummer && hasFlag(a.T, "ayur-summer-long") },
   { id: "teaHills", says: "Tea Hills first: only trips that sleep in the hills.", decided: "Dulan, 2026-12-14",
-    bans: (a) => a.feel[0] === "tea" && !a.D.some((d) => HILL_STOP.test(d.place)) },
+    bans: (a) => a.feel[0] === "tea" && !a.D.some((d) => isHill(d.place)) },
   { id: "families", says: "Families get only trips listed for families.", decided: "Dulan, 2026-12-05",
     bans: (a) => a.who === "families" && !a.T.whoFor.includes("families") },
   { id: "month", says: "A trip with a season is left out in a month that is neither great nor OK for it.", decided: "Dulan, 2026-12-05",
@@ -194,7 +198,7 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
     // South-west sea in May–Sep (Dulan, 2026-12-14, third review): rough, so a trip with 4 or more beach nights on that coast scores half
     // when most of the guest's months are May–Sep; it is still offered when nothing else fits. October keeps its own rule above
     // (inland trips first; confirmed by Dulan, 2026-12-15: a half score there too would lift the east-coast trips the October rule keeps out).
-    const swNights = D.reduce((x, d) => x + (d.coast && !EAST_COAST.test(d.place) ? d.coast : 0), 0);
+    const swNights = D.reduce((x, d) => x + (d.coast && !isEastStop(d.place) ? d.coast : 0), 0);
     const sw = !!mo && mo.filter((x) => x >= 4 && x <= 8).length * 2 > mo.length && swNights >= SW_ROUGH_NIGHTS ? SW_ROUGH : 1;
     const cm = (calm?.fewer && tooFast(paceOf(days, T.nights, calm.nights ?? T.nights, { stays: calm.stays?.(T.slug), ask: calm.ask, east: isEast(T.seasonType, route?.variant) })) ? FEWER : 1) * (calm?.noClimb && days.some((d) => d.effort === "Hard") ? RULES.noHardClimbs.value : 1);
     // Honeymoon (Dulan, 2026-12-10): up to +25% for the share of days with a romantic thing to do.
@@ -205,10 +209,9 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
 
 /** Family-named trips last for solo and friends (Dulan, 2026-12-15): their rows leave out the family-named trips, unless nothing else is left.
  * `who` is the match group ("solo", "friends"). The same rule on home (matchTrips) and in Kotiya (fitsFor). */
-export function familyLast<R>(who: string | null | undefined, rows: R[], slugOf: (r: R) => string): R[] {
-  const F = RULES.familyNamed.value;
-  if (!who || !F.who.includes(who)) return rows;
-  const rest = rows.filter((r) => !F.trips.includes(slugOf(r)));
+export function familyLast<R>(who: string | null | undefined, rows: R[], tripOf: (r: R) => Flagged | undefined): R[] {
+  if (!who || !RULES.familyNamed.value.who.includes(who)) return rows;
+  const rest = rows.filter((r) => !hasFlag(tripOf(r), "family-named"));
   return rest.length ? rest : rows;
 }
 
@@ -216,7 +219,7 @@ export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, 
   const { feel, when } = ask;
   const has = (id: string, f: Feel) => hasFeel(things, id, f);
   // Pace by group (groupCalm): home "Slow and easy" gets fewer moves and no hard climbs, families fewer moves.
-  const scored = familyLast(ask.who, rankTrips({ ...ask, calm: ask.calm ?? groupCalm(ask.who) }, trips, things), (r) => r.T.slug);
+  const scored = familyLast(ask.who, rankTrips({ ...ask, calm: ask.calm ?? groupCalm(ask.who) }, trips, things), (r) => r.T);
   if (!scored.length) return [];
   type R = (typeof scored)[number];
   // Best fit: the first-tile rule (goodPick, then firstPick; Dulan 2026-12-14), else the best score.

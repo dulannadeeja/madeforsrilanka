@@ -11,7 +11,7 @@ import data from "./mockup-data.json";
 import xll from "./xll.json"; // approximate map pins for things to do (the mockup's XLL), samples
 import xsea from "./xsea.json"; // months each thing runs, and why not (the mockup's XSEA, XWHY)
 import PLAIN from "./plain-names.json"; // plain, search-friendly trip names shown first (Dulan, 2026-12-03)
-import { goodForOf, mainFeelOf } from "./first-tile"; // the main feeling of each trip and when the first tile picks it (Dulan, 2026-12-14)
+import { flagsOf, goodForOf, mainFeelOf, openInsteadOf, thingChipOf, tripChipOf } from "./first-tile"; // main feeling, good-for, flags and chips (Dulan, 2026-12-14 and 2026-12-15)
 import NEW from "./things-new.json"; // 84 things to do from research/things-to-do, samples (Dulan, 2026-12-05)
 import POP from "./popularity.json"; // popularity 0-100 for Kotiya's picks (Dulan, 2026-12-05)
 import ADDED from "./things-added.json"; // things and "On your trip" options added later, samples (Dulan, 2026-12-12)
@@ -54,6 +54,11 @@ export async function seed(db: Db) {
     for (const [id, v] of Object.entries<any>(OLDPH.photos))
       await tx.update(t.experiences).set({ image: v.image, details: { ...(D.EXD[id] ?? {}), ph: v.ph } }).where(eq(t.experiences.id, id));
     for (const [id, p] of Object.entries(POP.scores)) await tx.update(t.experiences).set({ popularity: p }).where(eq(t.experiences.id, id));
+    // Chips and "open instead" (seed/thing-chips.json; Dulan, 2026-12-15, migration 0055).
+    for (const x of await tx.select({ id: t.experiences.id }).from(t.experiences)) {
+      const c = thingChipOf(x.id), o = openInsteadOf(x.id);
+      if (c.chip || o.length) await tx.update(t.experiences).set({ chip: c.chip, chipRank: c.chipRank, openInstead: o }).where(eq(t.experiences.id, x.id));
+    }
     for (const [id, v] of Object.entries(SLOTS)) {
       if (!Array.isArray(v)) continue;
       const [slot, alt, fixed] = v as [string, string | null, number];
@@ -120,7 +125,7 @@ export async function seed(db: Db) {
       seasonType: D.TFT[x.slug] ?? null, bestMonthsText: D.TBEST[x.slug] ?? null, startStops: x.stops ?? [],
       whoFor: D.TG[x.slug] ?? [], themes: themesOf(x.slug), isPick: !!x.pick, isHidden: !!x.hide, redirectTo: x.to ?? null,
       listOnlyUnderTheme: x.india ? "faith" : null, treatmentLabel: x.tx?.[0] ?? null, treatmentPerPersonUsd: x.tx?.[1] ?? null,
-      mainFeel: mainFeelOf(x.slug), goodFor: goodForOf(x.slug),
+      mainFeel: mainFeelOf(x.slug), goodFor: goodForOf(x.slug), flags: flagsOf(x.slug), chip: tripChipOf(x.slug),
     })));
 
     // Routes and days (The Classic is built from its stops; trips with two routes keep both)

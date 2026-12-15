@@ -12,15 +12,9 @@ export type Day = { dayLabel: string; placeText: string; title: string; effort: 
 export type Leg = { km: number; minutes: number; passBy?: string | null };
 export type LatLng = [number, number];
 
-/** Town names in day text → our stop ids (from the mockup's TPLACE). Order matters: the first match wins. */
-export const PLACE_WORDS: [string, string][] = [
-  ["Negombo", "airport"], ["Udawalawe", "udawalawe"], ["Hikkaduwa", "hikkaduwa"], ["Habarana", "sigiriya"], ["Minneriya", "sigiriya"],
-  ["Dambulla", "sigiriya"], ["Sigiriya", "sigiriya"], ["Polonnaruwa", "polonnaruwa"], ["Anuradhapura", "anuradhapura"], ["Trincomalee", "trinco"],
-  ["Kitulgala", "kandy"], ["Kandy", "kandy"], ["Nuwara Eliya", "nuwara"], ["Ella", "ella"], ["Arugam", "arugam"], ["Yala", "yala"],
-  ["Mirissa", "mirissa"], ["Galle", "galle"], ["Bentota", "bentota"], ["Tangalle", "tangalle"], ["Sinharaja", "sinharaja"],
-];
-/** Places where a shorter trip takes a night off first. */
-export const BEACH = ["mirissa", "trinco", "galle", "arugam", "hikkaduwa", "bentota", "tangalle"];
+// The stops (town words, beaches, coasts) live in data: stops.json, read by stops.ts (Dulan, 2026-12-15).
+import { BEACH, BEACH_ORDER, PLACE_WORDS } from "./stops";
+export { BEACH, BEACH_ORDER, PLACE_WORDS };
 
 const word = (t: string) => PLACE_WORDS.find((x) => t.includes(x[0]))?.[1] ?? null;
 export const placeOf = (t: string) => (/airport/i.test(t) ? "airport" : word(t));
@@ -64,7 +58,6 @@ export function stopNumbers(route: string[], days: Pick<Day, "placeText">[]) {
 /** The most nights in one beach hotel; more go to a second beach (Dulan, 2026-12-11). */
 export const MAX_BEACH_STAY = RULES.beachStay.value;
 /** Beaches for extra nights, in order: the south coast, or the east coast in its season. */
-export const BEACH_ORDER = { south: ["mirissa", "galle", "hikkaduwa"], east: ["trinco", "arugam"] } as const;
 /** The trip sleeps on the east coast: a trip of season type S, or the "s" (summer) route of a trip with a route per season.
  * The one rule for the trip page, Kotiya and home (beach nights, the beaches' order). */
 export const isEast = (seasonType: string | null | undefined, variant?: string | null) => seasonType === "S" || variant === "s";

@@ -29,6 +29,8 @@ export type TripDetail = {
   /** The trip's best months (its season type's great months); null = all year. Extras outside them get "Only …" (decisions.md 2026-12-06). */
   months: number[] | null;
   treatment: { label: string; perPersonUsd: number } | null;
+  /** The trip's flags (trips.flags: treatment-optional …; Dulan, 2026-12-15). */
+  flags: string[];
   routes: TripRoute[];
   places: Record<string, PlaceInfo>; coords: Record<string, LatLng | null>; legs: Record<string, Leg>;
   hotels: Record<string, Partial<Record<HotelLevel, string>>>; experiences: Record<string, ExpInfo>;
@@ -88,7 +90,7 @@ export const getTripDetail = cache(async (slug: string): Promise<TripDetail | { 
     slug, name: trip.name, plainName: trip.plainName, plainLine: trip.plainLine, nights: trip.nights, image: trip.image, lead: trip.lead, bestFor: trip.bestFor,
     pickThisIf: trip.pickThisIf, bestMonthsText: trip.bestMonthsText, seasonType: trip.seasonType, isMostLoved: !!loved?.tripSlugs.includes(slug),
     months: tripMonths(trip.seasonType ? catalog.seasonTypes[trip.seasonType] : null),
-    treatment: trip.treatmentLabel ? { label: trip.treatmentLabel, perPersonUsd: trip.treatmentPerPersonUsd ?? 0 } : null,
+    treatment: trip.treatmentLabel ? { label: trip.treatmentLabel, perPersonUsd: trip.treatmentPerPersonUsd ?? 0 } : null, flags: trip.flags ?? [],
     routes: R, places: P, coords, legs: L, hotels: H, experiences: X, similar, gentle: gentle ? { slug: gentle.slug, name: gentle.name } : null, settings: catalog.settings, prices: catalog.experiences, tickets: catalog.tickets, lockedTickets: catalog.lockedTickets, costData: catalog.costData,
   };
 });

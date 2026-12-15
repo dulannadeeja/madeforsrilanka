@@ -198,7 +198,7 @@ describe("8. junk in the plan link", () => {
   /** More nights off than the trip can lose (the guest's own nd, after Kotiya's cut): the BUG cases below. */
   const DEEP = (td: TripDetail) => { const i = td.routes[0].days.findIndex((d) => /–/.test(d.dayLabel) && !isDeparture(d) && !/treatment|Ayurveda/i.test(d.title)), m = maxShorter(td.routes[0].days);
     return ["nd=-14", `nd=-${m + 1}`, ...(i >= 0 ? [`cut=${i}:1&nd=-${m}`, `cut=${i}:1&nd=-14&xn=ella:3`] : [])]; };
-  const floor = (td: TripDetail) => td.nights - maxShorter(treatmentOptional(td.slug) ? untreated(td.routes[0].days) : td.routes[0].days); // A Month in the Sun without Ayurveda: its week can be cut too (Dulan, 2026-12-13)
+  const floor = (td: TripDetail) => td.nights - maxShorter(treatmentOptional(td) ? untreated(td.routes[0].days) : td.routes[0].days); // A Month in the Sun without Ayurveda: its week can be cut too (Dulan, 2026-12-13)
   it("never throws, and every value read is in range", () => {
     for (const td of Object.values(TD)) for (const j of [...JUNK, ...DEEP(td)]) {
       const p = planFromQuery(td, "adults=2&" + j), rd = td.routes.find((r) => r.variant === p.variant)!.days;

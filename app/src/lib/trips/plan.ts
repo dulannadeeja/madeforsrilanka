@@ -49,7 +49,7 @@ export function planFromQuery(t: TripDetail, search: string): Plan {
   if (q.get("nc") === "1") p.nc = true;
   const mon = num("mon"); if (Number.isInteger(mon) && mon >= 0 && mon <= 11) p.mon = mon;
   if (q.get("kb") === "1") p.kb = true;
-  if (q.get("ayx") === "1" && ayxAllowed(t.slug, t.treatment)) p.ayx = true;
+  if (q.get("ayx") === "1" && ayxAllowed(t, t.treatment)) p.ayx = true;
   const needs = NEEDS.filter((c) => (q.get("needs") ?? "").split(",").includes(c)); if (needs.length) p.needs = needs;
   const adds = (q.get("adds") ?? "").split(",").filter((id) => t.prices[id]); if (adds.length) p.adds = adds;
   const rooms = num("rooms"); if (Number.isInteger(rooms) && rooms >= 1 && rooms <= 12) p.rooms = rooms;
@@ -126,7 +126,7 @@ export function toTripPlan(t: TripDetail, p: Plan, stay: Record<string, number>,
   const base: TripPlan = { adults: p.adults, childAges: p.kids, rooms: p.rooms ?? undefined, level: p.level };
   const r = roomCount(base);
   return { ...base, beachNights: Math.max(0, p.nd), shorterBy: Math.max(0, -p.nd) + cutDone, stopNights: addedNights(p), upgrade4x4: p.up, honeymoon: p.style === "Honeymoon",
-    ayurvedaAddon: p.ayx && !t.treatment, treatment: treatmentFor(t.slug, t.treatment, p.ayx), ownHotels: p.own, addOnIds: p.adds,
+    ayurvedaAddon: p.ayx && !t.treatment, treatment: treatmentFor(t, t.treatment, p.ayx), ownHotels: p.own, addOnIds: p.adds,
     removed: p.drop.map((id) => t.tickets?.[id] ?? t.lockedTickets?.[id]).filter((k) => k !== undefined),
     // Tickets: each included activity kept, at our cost (decisions.md 2026-12-11); Christmas–New Year nights, known only at Book (peak.ts)
     tickets: tripTickets(days ?? [], { ...t.tickets, ...t.lockedTickets }, p.drop), ...(peak ? { peakNights: peak } : {}), hotelAdjustmentUsd: p.own ? 0 : hotelAdjustment(stay, p.hs, p.level, r, t.settings),
@@ -135,7 +135,7 @@ export function toTripPlan(t: TripDetail, p: Plan, stay: Record<string, number>,
 }
 
 /** The route days for this plan: an optional treatment the guest has not ticked is a beach stay like any other (Dulan, 2026-12-13); ticked, its week keeps all its nights again. */
-const treated = (t: Pick<TripDetail, "slug">, p: Pick<Plan, "ayx">, days: Day[]) => (treatmentOptional(t.slug) && !p.ayx ? untreated(days) : days);
+const treated = (t: Pick<TripDetail, "flags">, p: Pick<Plan, "ayx">, days: Day[]) => (treatmentOptional(t) && !p.ayx ? untreated(days) : days);
 
 /** `arrival` ("YYYY-MM-DD", Book only): its Christmas–New Year hotel nights are priced (decisions.md 2026-12-11). */
 export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {

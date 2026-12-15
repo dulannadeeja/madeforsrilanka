@@ -43,11 +43,11 @@ describe("Kotiya's rules table and filter", () => {
 describe("Kotiya's reasons", () => {
   it("names how she chose, the tiles the trip has and the month", async () => {
     const { getPlannerData } = await import("@/lib/data/planner");
-    const { chooseTrip, whyTrip, AYUR_TRIPS } = await import("@/lib/planner");
+    const { chooseTrip, whyTrip } = await import("@/lib/planner");
     const P = await getPlannerData();
     const ask = (x: object) => ({ level: "Boutique", do: [], ...x }) as import("@/lib/planner").Answers;
     const ayur = whyTrip(ask({ who: "couple", mon: 0, len: 12, feel: ["ayur"] }), P.trips, P.match);
-    expect([ayur.slug, ayur.how]).toEqual([AYUR_TRIPS.mid, "first"]);
+    expect([ayur.slug, ayur.how]).toEqual(["ayurveda-retreat", "first"]);
     expect(ayur.tiles).toEqual(["ayur"]);
     const tea = whyTrip(ask({ who: "couple", mon: 1, len: 10, feel: ["tea", "wild"] }), P.trips, P.match);
     expect(tea.tiles[0]).toBe("tea");

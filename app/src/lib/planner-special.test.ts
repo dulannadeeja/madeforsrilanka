@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getPlannerData } from "@/lib/data/planner";
-import { chipAdds, chooseTrip, hasSpecial, CLASSIC_LOOP, type Answers } from "@/lib/planner";
+import { chipAdds, chooseTrip, hasSpecial, classicLoop, type Answers } from "@/lib/planner";
 
 // "Anything special?" on the real trips and things. Since 2026-12-14 (Dulan, last Kotiya review) a chip never changes the trip:
 // the best trip for the tiles stays, the chip's thing it can add is pre-ticked, and one it cannot add is named ("Not on this trip").
@@ -19,7 +19,7 @@ describe("Anything special?", () => {
   }, 120_000);
   it("Been here before leaves the classic loop; diving has no trip", async () => {
     const D = await getPlannerData(), pick = (a: Answers) => chooseTrip(a, D.trips, D.match, D.things);
-    expect(CLASSIC_LOOP).not.toContain(pick(ask(10, ["been"])).slug);
+    expect(classicLoop(pick(ask(10, ["been"])))).toBe(false);
     expect(Object.values(D.trips).some((t) => hasSpecial(ask(10, ["diving"]), t, "diving", D.things))).toBe(false);
   }, 120_000);
   it("honeymooners keep the honeymoon trip; with nothing for their first tile, its best extra for it is pre-ticked (Dulan, 2026-12-14)", async () => {

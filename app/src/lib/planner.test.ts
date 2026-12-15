@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { goodForOf, mainFeelOf } from "@/db/seed/first-tile";
+import { flagsOf, goodForOf, mainFeelOf, openInsteadOf, thingChipOf, tripChipOf } from "@/db/seed/first-tile";
 import golden from "./planner.test-data.json";
 import data from "@/db/seed/mockup-data.json";
 import xsea from "@/db/seed/xsea.json";
@@ -9,7 +9,7 @@ import { buildStays, oneNightNewBeach } from "@/lib/trips/liking";
 import POP from "@/db/seed/popularity.json";
 import { settings, experiences } from "@/lib/pricing/test-context";
 import { groupCalm, matchTrips, SEASONS, tripAllowed, type MatchThing, type MatchTrip } from "./match";
-import { type Feel, cleanAnswers, todayOf, people, isHoneymoon, wantsAyur, alsoTrips, applyPick, chooseTrip, fitsFor, HONEYMOON_ONLY, kotiyaAsk, kotiyaNights, nights, nextStep, pickTripAnswers, undoAfter, paceOf, swapsFor, childAges, nightsDelta, planPrice, steps, thingsFor, type Answers, type PlannerThing, type PlannerTrip } from "./planner";
+import { type Feel, cleanAnswers, todayOf, people, isHoneymoon, wantsAyur, alsoTrips, applyPick, chooseTrip, fitsFor, honeymoonOnly, kotiyaAsk, kotiyaNights, nights, nextStep, pickTripAnswers, undoAfter, paceOf, swapsFor, childAges, nightsDelta, planPrice, steps, thingsFor, type Answers, type PlannerThing, type PlannerTrip } from "./planner";
 import { treatmentOptional } from "@/lib/trips/treatment";
 
 // The mockup asked "Is this your honeymoon?" (hm) and had an Ayurveda tick box (ayur); now Honeymooners is a group and
@@ -33,7 +33,7 @@ for (const t of D.TRIPS) {
   trips[t.slug] = { slug: t.slug, name: t.name, nights: t.n, maxShort: maxShorter(days), stays: buildStays(days, info, ld), east: D.TFT[t.slug] === "S", stops: "", included: days.flatMap((d) => d.included), adds: days.flatMap((d) => d.addOns),
     hard: days.filter((d) => d.effort === "Hard").map((d) => d.title),
     hardInc: [...new Set(days.filter((d) => d.effort === "Hard").flatMap((d) => d.included))].map((id) => { const k = (TKT as unknown as Record<string, number[]>)[id] ?? [0, 0, 0]; return { id, name: id, adultUsd: k[0], childUsd: k[1], groupUsd: k[2] }; }),
-    treatment: t.tx ? { label: t.tx[0], perPersonUsd: t.tx[1] } : null };
+    treatment: t.tx ? { label: t.tx[0], perPersonUsd: t.tx[1] } : null, flags: flagsOf(t.slug), chip: tripChipOf(t.slug) };
   // The mockup priced tickets flat (USD 110 an adult, 55 a child 2–11), less the Hard days' tickets for "no hard climbs". Tickets are now added up per
   // activity (decisions.md 2026-12-11), so the mockup's line is rebuilt: the flat price, plus each Hard-day ticket and its negative (dropped with it).
   const hard = trips[t.slug].hardInc;
@@ -48,13 +48,13 @@ const M = {
     const raw: unknown[][] = t.slug === "the-classic" ? D.STOPS.map((s: { d: string; n: string; e: string }, i: number) => [s.d, s.n, "", s.e, D.CINC[i], D.CADDS[i]])
       : t.alt ? (t.alt.main ?? t.alt.w ?? t.alt.s).d : D.TDAYS[t.slug] ?? [];
     const ft = D.FT[D.TFT[t.slug]];
-    return { slug: t.slug, nights: t.n, whoFor: D.TG[t.slug] ?? [], isPick: !!t.pick, treatment: !!(t as { tx?: unknown }).tx, main: mainFeelOf(t.slug), goodFor: goodForOf(t.slug), season: ft ? { great: ft[0], ok: ft[1], okNote: ft[2]?.ok ?? null } : null,
+    return { slug: t.slug, nights: t.n, whoFor: D.TG[t.slug] ?? [], isPick: !!t.pick, treatment: !!(t as { tx?: unknown }).tx, main: mainFeelOf(t.slug), goodFor: goodForOf(t.slug), flags: flagsOf(t.slug), season: ft ? { great: ft[0], ok: ft[1], okNote: ft[2]?.ok ?? null } : null,
       days: raw.map((d) => ({ dayLabel: d[0] as string, placeText: d[1] as string, included: (d[4] as string[]) ?? [], addOns: (d[5] as string[]) ?? [], effort: d[3] as string, treat: /treatment|Ayurveda/i.test(d[2] as string) })) };
   }),
   things: Object.fromEntries(D.EXP.map((x: { id: string; n: string; f: string[] }) => [x.id, { name: x.n, feelings: x.f ?? [], months: (xsea.months as Record<string, number[]>)[x.id] ?? null }])) as Record<string, MatchThing>,
 };
 const things: Record<string, PlannerThing> = Object.fromEntries(D.EXP.map((x: { id: string; n: string; k?: number; e: string; f: string[]; img: string; t: string }) =>
-  [x.id, { id: x.id, name: x.n, kids: !!x.k, effort: x.e, feelings: x.f ?? [], months: months[x.id] ?? null, offNote: null, image: x.img, timeText: x.t }]));
+  [x.id, { id: x.id, name: x.n, kids: !!x.k, effort: x.e, feelings: x.f ?? [], months: months[x.id] ?? null, offNote: null, image: x.img, timeText: x.t, ...thingChipOf(x.id), openInstead: openInsteadOf(x.id) }]));
 
 // Sets compared with the mockup that changed on purpose (see the comments in the test).
 // Nights by liking (Dulan, 2026-12-11): [all, only the pace count, the same trip with other nights or price, another trip].
@@ -89,7 +89,7 @@ describe("Kotiya planner matches the mockup", () => {
       // (checked in "Ayurveda tile and Honeymooners" below).
       if (wantsAyur(a) || isHoneymoon(a)) { newAsk++; continue; }
       // Changed on purpose (Dulan, 2026-12-10): Ayurveda trips only with Ayurveda ticked, honeymoon trips only for a honeymoon.
-      const off = (s: string) => (!wantsAyur(a) && !!trips[s]?.treatment && !treatmentOptional(s)) || (!isHoneymoon(a) && HONEYMOON_ONLY.includes(s));
+      const off = (s: string) => (!wantsAyur(a) && !!trips[s]?.treatment && !treatmentOptional(trips[s])) || (!isHoneymoon(a) && honeymoonOnly(trips[s] ?? {}));
       if (off(g.trip) || (g.also ?? []).some(off)) { changed++; continue; }
       const t = chooseTrip(a, trips, M, things), nd = nightsDelta(a, t), p = planPrice(a, t, settings, experiences), also = alsoTrips(a, trips, M, things).map((x) => x.slug);
       const grp = ({ couple: "couples", honeymoon: "couples", family: "families" } as Record<string, string>)[a.who ?? ""] ?? a.who ?? "";
@@ -147,8 +147,8 @@ describe("Kotiya planner matches the mockup", () => {
     for (const g of G) {
       const a: Answers = { ...conv(g.k), level: "Boutique", do: g.do };
       for (const t of [chooseTrip(a, trips, M, things), ...alsoTrips(a, trips, M, things)]) {
-        if (!wantsAyur(a) && !treatmentOptional(t.slug)) expect(t.treatment, `${t.slug} for ${JSON.stringify(g.k)}`).toBeNull(); // A Month in the Sun shows to all (Dulan, 2026-12-11)
-        if (!isHoneymoon(a)) expect(HONEYMOON_ONLY, `${t.slug} for ${JSON.stringify(g.k)}`).not.toContain(t.slug);
+        if (!wantsAyur(a) && !treatmentOptional(t)) expect(t.treatment, `${t.slug} for ${JSON.stringify(g.k)}`).toBeNull(); // A Month in the Sun shows to all (Dulan, 2026-12-11)
+        if (!isHoneymoon(a)) expect(honeymoonOnly(t), `${t.slug} for ${JSON.stringify(g.k)}`).toBe(false);
       }
     }
   });
@@ -182,7 +182,7 @@ describe("Kotiya planner matches the mockup", () => {
     for (const mon of [0, 5, 9]) expect(M.trips.find((x: MatchTrip) => x.slug === chooseTrip({ who: "family", kids: "2,1", ages: "5-12", mob: 0, mon, len: 10, feel: ["beach"] }, trips, M).slug)?.whoFor ?? ["families"]).toContain("families");
   });
   it("suggests a nearby open thing when an included one is closed (Dulan, 2026-12-06)", () => {
-    const th = (id: string, months: number[] | null): PlannerThing => ({ id, name: id, kids: true, effort: "Easy", feelings: [], months, offNote: null, image: null, timeText: null, popularity: 0 });
+    const th = (id: string, months: number[] | null): PlannerThing => ({ id, name: id, kids: true, effort: "Easy", feelings: [], months, offNote: null, image: null, timeText: null, popularity: 0, openInstead: openInsteadOf(id) });
     const all = { yala: th("yala", [0, 1]), udawalawe: th("udawalawe", null), minneriya: th("minneriya", [6]), kaudulla: th("kaudulla", [6]) };
     expect(swapsFor(["yala", "minneriya"], all, 9).map((x) => x.id)).toEqual(["udawalawe"]); // Kaudulla is closed too: no swap
     expect(swapsFor(["tooth"], all, 9)).toEqual([]);
@@ -284,8 +284,8 @@ describe("one engine with home", () => {
     for (const fs of feels) for (const [, home] of GROUPS) for (const s of Object.values(SEASONS))
       for (const r of matchTrips({ feel: fs, who: home, when: s }, M.trips, M.things)) {
         const t = M.trips.find((x: MatchTrip) => x.slug === r.slug)!;
-        if (!fs.includes("ayur") && !treatmentOptional(r.slug)) expect(t.treatment, `${fs} ${home} ${r.slug}`).toBeFalsy(); // A Month in the Sun shows to all (Dulan, 2026-12-11)
-        if (home !== "honeymoon") expect(HONEYMOON_ONLY, `${fs} ${home}`).not.toContain(r.slug);
+        if (!fs.includes("ayur") && !treatmentOptional(t)) expect(t.treatment, `${fs} ${home} ${r.slug}`).toBeFalsy(); // A Month in the Sun shows to all (Dulan, 2026-12-11)
+        if (home !== "honeymoon") expect(honeymoonOnly(t), `${fs} ${home} ${r.slug}`).toBe(false);
       }
   });
   it("pace by group is the same on home and in the planner", () => {

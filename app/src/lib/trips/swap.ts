@@ -1,4 +1,5 @@
 import type { Day } from "./days";
+import SWAP_DATA from "./day-swaps.json";
 
 /**
  * Yala closes for about 6 weeks each year, usually in September and October (local experts' review; Dulan, 2026-12-13): on a trip day
@@ -7,11 +8,9 @@ import type { Day } from "./days";
  * the price is then the same everywhere, so it is allowed), and the trip page, Book and
  * Your trip swap the same days (swapDays), so the price is the same everywhere. Months are 0–11.
  */
-export const DAY_SWAPS: Record<string, { to: string | null; months: readonly number[] }> = {
-  yala: { to: "udawalawe", months: [8, 9] },
-  // The Mirissa whale boats sail Nov–Apr (expert audit; Dulan, 2026-12-14): in Sep–Oct an included whale trip becomes an extra of that day.
-  whales: { to: null, months: [8, 9] },
-};
+// The swaps live in data: day-swaps.json (Dulan, 2026-12-15). The Mirissa whale boats sail Nov–Apr (expert audit; Dulan, 2026-12-14):
+// in Sep–Oct an included whale trip becomes an extra of that day.
+export const DAY_SWAPS = Object.fromEntries(Object.entries(SWAP_DATA).filter(([k]) => k !== "_note")) as unknown as Record<string, { to: string | null; months: readonly number[] }>;
 
 /** The included things of these days that swap in this month (no month: every swappable one, for reading a link).
  * Also when the trip already visits Udawalawe (Wings & Wild, Leopards & Whales): the Yala day becomes a second Udawalawe safari, and its

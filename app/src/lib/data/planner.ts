@@ -32,7 +32,7 @@ export const getPlannerData = cache(async () => {
   const build = (tr: (typeof tripRows)[number], variant: string, first: boolean, swap?: string[]): Trip => {
     const D0: Day[] = days.filter((d) => d.tripSlug === tr.slug && d.variant === variant).map((d) => ({ dayLabel: d.dayLabel, placeText: d.placeText, title: d.title, effort: d.effort, included: d.included, addOns: d.addOns }));
     const D = swapDays(D0, swap); // the same days the trip page shows with `swap=` (swap.ts)
-    const trip: Trip = { slug: tr.slug, name: tr.name, nights: tr.nights, maxShort: maxShorter(D), stays: buildStays(D.map((d) => ({ ...d, addOns: d.addOns.filter((id) => !hidden.has(id)) })), info, ld), east: isEast(tr.seasonType, variant), stops: tr.startStops.join(" · "),
+    const trip: Trip = { slug: tr.slug, name: tr.name, nights: tr.nights, flags: tr.flags, chip: tr.chip, maxShort: maxShorter(D), stays: buildStays(D.map((d) => ({ ...d, addOns: d.addOns.filter((id) => !hidden.has(id)) })), info, ld), east: isEast(tr.seasonType, variant), stops: tr.startStops.join(" · "),
       included: D.flatMap((d) => d.included), adds: D.flatMap((d) => d.addOns).filter((id) => !hidden.has(id)), hard: D.filter((d) => d.effort === "Hard").map((d) => d.title),
       // hardInc: also a Hard thing on an easier day (Dulan, 2026-12-14)
       hardInc: [...new Set(D.flatMap((d) => (d.effort === "Hard" ? d.included : d.included.filter((id) => info[id]?.effort === "Hard"))))].map((id) => exps.find((x) => x.id === id)).filter((x) => !!x)
@@ -60,7 +60,7 @@ export const getPlannerData = cache(async () => {
       routes: byMonth.slice(1).map((r) => ({ variant: r.variant, months: r.months ?? null, trip: { ...build(tr, r.variant, false), route: r.variant } })) });
   }
   const things: Record<string, PlannerThing> = Object.fromEntries(exps.map((x) => [x.id, { id: x.id, name: x.name, place: x.placeLabel, kids: x.goodWithKids, effort: x.effort,
-    feelings: x.feelings, months: x.months, offNote: x.offNote, image: x.image, timeText: x.timeText, popularity: x.popularity }]));
+    feelings: x.feelings, months: x.months, offNote: x.offNote, image: x.image, timeText: x.timeText, popularity: x.popularity, chip: x.chip, chipRank: x.chipRank, openInstead: x.openInstead }]));
   const stayPlaces = Object.fromEntries(Object.values(trips).flatMap((x) => (x.stays ?? []).map((st) => [st.place, names[st.place] ?? st.place] as const))); // names for "more nights in …" (Dulan, 2026-12-11)
   return { trips, things, stayPlaces, match: { trips: match.trips, things: match.things }, settings: catalog.settings, prices: catalog.experiences, vehicles: costModelOn(catalog.settings) ? catalog.costData.vehicles : {} };
 });

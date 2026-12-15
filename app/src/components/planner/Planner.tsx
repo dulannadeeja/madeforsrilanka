@@ -8,12 +8,13 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { useTranslations } from "next-intl";
 import { MONTH_IDS, useMonths } from "@/i18n/months";
 import { experiencePrice, get, PEAK_NOTE_MONTHS } from "@/lib/pricing";
-import { AYUR_TRIPS, MAX_LONGER, tripsFor, alsoTrips, chooseTrip, whyTrip, isHoneymoon, chipAdds, hasSpecial, specialMet, specials, CLASSIC_LOOP, SPECIALS, SPECIAL_TRIPS, NEEDS, needsOf, type Special, type Need, noClimb, kotiyaAsk, kotiyaNights, nightsNote, canCut, paceOf, swapsFor, tooFast, childAges, TRIP_FEELS, MAX_FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
-  toFeel, GROUP, AGES, PACES, cleanAnswers, todayOf, applyPick, undoAfter, pickTripAnswers, toggleDo, wantsAyur, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
+import { MAX_LONGER, tripsFor, alsoTrips, chooseTrip, whyTrip, isHoneymoon, chipAdds, hasSpecial, specialMet, specials, classicLoop, SPECIALS, NEEDS, needsOf, type Special, type Need, noClimb, kotiyaAsk, kotiyaNights, nightsNote, canCut, paceOf, swapsFor, tooFast, childAges, TRIP_FEELS, MAX_FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
+  toFeel, GROUP, AGES, PACES, cleanAnswers, todayOf, applyPick, undoAfter, pickTripAnswers, toggleDo, wantsAyur, startTrip, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
 import { readAnswers, useKotiya } from "@/lib/useKotiya";
 import type { PlannerData, PlannerWire } from "@/lib/data/planner";
 import { fullStays } from "@/lib/trips/liking";
-import { daysFor, HONEYMOON_ONLY } from "@/lib/match";
+import { daysFor, honeymoonOnly } from "@/lib/match";
+import { hasFlag } from "@/lib/trips/flags";
 import { Icon } from "@/components/ui/Icon";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { TalkSheet } from "@/components/site/TalkToUs";
@@ -163,7 +164,7 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
   const missing = steps(a).filter((s) => a[s] === undefined).length;
   const stepLabel = missing === 1 ? tp("lastQ") : left && steps(a).indexOf(left) !== num - 1 ? tp("nLeft", { n: missing }) : tp("stepOf", { num, of });
   // Solo prices, said early (Dulan, 2026-12-06): the car, driver-guide and room cost the same for 1 or 2.
-  const classic = data.trips["the-classic"], soloNight = classic ? Math.round(planPrice({ who: "solo", len: classic.nights, level: "Simple", do: [] }, classic, data.settings, data.prices, data.vehicles).total / classic.nights) : 0;
+  const classic = startTrip(data.trips), soloNight = classic ? Math.round(planPrice({ who: "solo", len: classic.nights, level: "Simple", do: [] }, classic, data.settings, data.prices, data.vehicles).total / classic.nights) : 0;
   const [q, pre] = nx ? say(tp, nx, a, months.long, soloNight ? tp("say.soloCost", { price: formatMoney(soloNight) }) : "") : [tp("q.done"), tp("say.done")];
   const things = thingsFor(a, t, data.things);
   const wantPre = preset.want ? preset.want.split(",").filter((id) => things.list.some((x) => x.id === id)) : [];
@@ -294,7 +295,7 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
     {nx && <div className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 rounded-t-[22px] bg-[#14140F] px-4 pb-[calc(14px+env(safe-area-inset-bottom,0px))] pt-3.5 text-white lg:hidden">{priceLine}</div>}
   </>);
 
-  const nn = t.nights + nd, note = n0 ? nightsNote(nn, n0, split.keep, t.slug) : "set", mt = data.match.trips.find((x) => x.slug === T.slug), pace = mt ? paceOf(daysFor(mt, typeof a.mon === "number" ? [a.mon] : null), mt.nights, nn, { stays: T.stays, ask: kotiyaAsk(a, T), east: T.east }) : null, hard = (a.who === "slow" || a.mob === 1) && !noClimb(a) ? t.hard : [];
+  const nn = t.nights + nd, note = n0 ? nightsNote(nn, n0, split.keep, t) : "set", mt = data.match.trips.find((x) => x.slug === T.slug), pace = mt ? paceOf(daysFor(mt, typeof a.mon === "number" ? [a.mon] : null), mt.nights, nn, { stays: T.stays, ask: kotiyaAsk(a, T), east: T.east }) : null, hard = (a.who === "slow" || a.mob === 1) && !noClimb(a) ? t.hard : [];
   const offIds = [...new Set([...t.included, ...(a.do ?? [])])].filter((id) => data.things[id] && isOff(data.things[id], a.mon));
   const swaps = swapsFor(offIds, data.things, a.mon).filter((x) => !t.included.includes(x.id) && !(a.do ?? []).includes(x.id));
   const extraIds = Object.values(split.sug).map((ids) => ids[0]), sug = things.good.filter((id) => !(a.do ?? []).includes(id) && !extraIds.includes(id)).slice(0, 2); // the extra day wins over "I'd add these"
@@ -306,20 +307,20 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
         <div className="grid gap-2 p-5">
           <p className="text-[26px] font-medium tracking-tight">{tp("tripNights", { trip: T.name, n: nn })}</p>
           {(() => { // Kotiya's reasons (Dulan, 2026-12-14: guests see them too; DESIGN.md "Why this trip")
-            const w = whyTrip(a, data.trips, data.match), honey = isHoneymoon(a) && HONEYMOON_ONLY.includes(t.slug);
+            const w = whyTrip(a, data.trips, data.match), honey = isHoneymoon(a) && honeymoonOnly(t);
             const parts = [...w.tiles.map((f) => `${tp(`feel.${f}.name`)} ✓`), ...(w.month && typeof a.mon === "number" ? [tp(`why.${w.month}`, { month: months.long(a.mon) })] : []), ...(honey ? [tp("why.honey")] : [])];
             return w.how !== "pick" && w.how !== "start" && parts.length > 0 && <p className="text-mute" data-testid="kotiya-why">{tp("why.lead")} {parts.join(" · ")}</p>;
           })()}
           {n0 && t.nights !== n0 && (note === "set" || note === "closest") && <p className="text-mute">{note === "set" ? tp("setTo", { n: n0, how: nd > 0 ? howMore(split) : howFewer(split) }) : tp("closest", { n: nn })}</p>}
           {n0 && t.nights !== n0 && note === "keep" && split.keep && <p className="text-mute">{tp("keepFor", { thing: data.things[split.keep.thing]?.name ?? split.keep.thing, n: split.keep.nights })}</p>}
-          {n0 && t.nights !== n0 && note === "fixed" && <p className="text-mute">{t.slug === AYUR_TRIPS.shortest ? tp("ayurShortest", { n: nn }) : tp("fixedMin", { trip: T.name, n: nn })}</p>}
+          {n0 && t.nights !== n0 && note === "fixed" && <p className="text-mute">{hasFlag(t, "ayur-shortest") ? tp("ayurShortest", { n: nn }) : tp("fixedMin", { trip: T.name, n: nn })}</p>}
           {n0 && t.nights !== n0 && note === "fixedMax" && <p className="text-mute">{tp("fixedMax", { trip: T.name, n: nn })}</p>}
           {n0 && nd > 0 && Object.entries(split.sug).map(([place, ids]) => { const id = ids[0], on = (a.do ?? []).includes(id); return (
             <div key={place} className="flex flex-wrap items-center gap-x-3 gap-y-1"><p id={`extra-${place}`}>{tp("extraDay", { place: data.stayPlaces[place] ?? place, thing: data.things[id]?.name ?? id })}</p>
               <button type="button" aria-pressed={on} aria-describedby={`extra-${place}`} onClick={() => save(toggleDo(a, id, true))}
                 className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-left ${on ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>
                 <span aria-hidden>{on ? "✓" : "+"}</span>{on ? tp("extraAdded") : tp("extraAdd")} <AddPrice usd={xp(id)} /></button></div>); })}
-          {n0 && t.treatment && (wantsAyur(a) || !treatmentOptional(t.slug)) && nd < 0 && nn !== n0 && (() => { // why a cure trip can't be shorter, and a shorter cure trip (Dulan, 2026-12-06)
+          {n0 && t.treatment && (wantsAyur(a) || !treatmentOptional(t)) && nd < 0 && nn !== n0 && (() => { // why a cure trip can't be shorter, and a shorter cure trip (Dulan, 2026-12-06)
             const o = Object.values(data.trips).find((x) => x.treatment && x.slug !== t.slug && x.nights - canCut(a, x) <= n0 && n0 <= x.nights + MAX_LONGER);
             // The Retreat's fixedMin line above already says its shortest length (Dulan, 2026-12-12): only the other cure trip here.
             if (note === "fixed" && !o) return null;
@@ -328,12 +329,12 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
           {also.length > 0 && <p className="text-mute">{tp("alsoGood")}{" "}{also.map((x, i) => <span key={x.slug}>{i > 0 && ", "}<button type="button" onClick={() => pickTrip(x.slug)} className="min-h-[44px] text-ink underline underline-offset-[3px]">{tp("tripNights", { trip: x.name, n: x.nights })}</button></span>)}</p>}
           {(() => { // "Anything special?" (Dulan, 2026-12-06)
             const sp = specials(a), nm = (c: Special) => tp(`opt.sp.${c}`), has = sp.filter((c) => specialMet(a, t, c, data.things)), miss = sp.filter((c) => !has.includes(c));
-            const none = miss.filter((c) => !Object.values(data.trips).some((x) => hasSpecial(a, x, c, data.things) || x.slug === SPECIAL_TRIPS[c][0])), ask = miss.filter((c) => !none.includes(c));
+            const none = miss.filter((c) => !Object.values(data.trips).some((x) => hasSpecial(a, x, c, data.things) || x.chip === c)), ask = miss.filter((c) => !none.includes(c));
             return <>
               {has.length > 0 && <p className="text-mute">{tp("spHas", { list: has.map(nm).join(", ") })}</p>}
               {ask.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("spAsk", { list: ask.map(nm).join(", ") })}</p>}
               {none.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp.rich("spNone", { list: none.map(nm).join(", "), talk: talkLink })}</p>}
-              {a.sp?.includes("been") && !CLASSIC_LOOP.includes(t.slug) && <p className="text-mute">{tp("spBeen")}</p>}
+              {a.sp?.includes("been") && !classicLoop(t) && <p className="text-mute">{tp("spBeen")}</p>}
             </>; })()}
           {typeof a.mon === "number" && mt?.season?.ok.includes(a.mon) && ( // the month note in an "OK" month (Dulan, 2026-12-06)
             <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("monthNote", { month: months.long(a.mon), note: (mt.season.okNote ?? tp("okRain")).replace(/^./, (c) => c.toLowerCase()) })}{mt.seasonType === "W" && a.mon >= 3 && a.mon <= 9 ? " " + tp("eastEnd", { month: months.long(a.mon) }) : ""}</p>)}

@@ -22,6 +22,8 @@ export type TripSummary = {
   goodFor: GoodFor[];
   /** The trip has Ayurveda treatments (the match shows it only when Ayurveda is ticked). */
   treatment: boolean;
+  /** The trip's flags (trips.flags; Dulan, 2026-12-15). */
+  flags: string[];
   /** price per person for 2 adults, per hotel level, and with own hotels */
   from: Record<HotelLevel, number> & { own: number };
   totalFor2: Record<HotelLevel, number>;
@@ -68,19 +70,19 @@ export const getCatalog = cache(async () => {
   const allTickets = { ...tickets, ...lockedTickets };
   const tripTicketsOf: Record<string, TicketPrice[]> = Object.fromEntries(trips.map((tr) => [tr.slug, tripTickets(asDays(tr.slug), allTickets)]));
   const price = (tr: typeof trips[number], level: HotelLevel, own = false, adults = 2, childAges: number[] = []) =>
-    priceTrip({ adults, childAges, level, ownHotels: own, tickets: tripTicketsOf[tr.slug], treatment: treatmentFor(tr.slug, tr.treatmentLabel ? { label: tr.treatmentLabel, perPersonUsd: tr.treatmentPerPersonUsd ?? 0 } : null, false), // an optional treatment is not ticked on cards (Dulan, 2026-12-13)
+    priceTrip({ adults, childAges, level, ownHotels: own, tickets: tripTicketsOf[tr.slug], treatment: treatmentFor(tr, tr.treatmentLabel ? { label: tr.treatmentLabel, perPersonUsd: tr.treatmentPerPersonUsd ?? 0 } : null, false), // an optional treatment is not ticked on cards (Dulan, 2026-12-13)
       ...(costOn ? { cost: costs[tr.slug] } : {}) }, tr.nights, settings);
   const listed: TripSummary[] = trips.filter((x) => !x.isHidden).map((x) => {
     const p = { Simple: price(x, "Simple"), Boutique: price(x, "Boutique"), Luxury: price(x, "Luxury") };
     return {
       slug: x.slug, name: x.name, plainName: x.plainName, plainLine: x.plainLine, nights: x.nights, image: x.image, pickThisIf: x.pickThisIf,
       bestMonthsText: x.bestMonthsText, startStops: x.startStops, whoFor: x.whoFor, themes: x.themes, isPick: x.isPick,
-      listOnlyUnderTheme: x.listOnlyUnderTheme, seasonType: x.seasonType, mainFeel: x.mainFeel ?? null, goodFor: (x.goodFor ?? []) as GoodFor[], treatment: !!x.treatmentLabel,
+      listOnlyUnderTheme: x.listOnlyUnderTheme, seasonType: x.seasonType, mainFeel: x.mainFeel ?? null, goodFor: (x.goodFor ?? []) as GoodFor[], treatment: !!x.treatmentLabel, flags: x.flags ?? [],
       from: { Simple: p.Simple.perPerson, Boutique: p.Boutique.perPerson, Luxury: p.Luxury.perPerson, own: price(x, "Simple", true).perPerson },
       totalFor2: { Simple: p.Simple.total, Boutique: p.Boutique.total, Luxury: p.Luxury.total },
       // Home "Plan your kind of trip" shows the price for the group picked (Dulan, 2026-12-07): 1 adult, or 2 adults + 1 child (sample age 8).
       totalForGroup: { one: price(x, "Simple", false, 1).total, family: price(x, "Simple", false, 2, [8]).total },
-      optionalTreatPerAdult: treatmentOptional(x.slug) ? x.treatmentPerPersonUsd ?? 0 : 0,
+      optionalTreatPerAdult: treatmentOptional(x) ? x.treatmentPerPersonUsd ?? 0 : 0,
       ...(() => { const d = firstRoute(x.slug); return d.length ? { beachDays: beachDays(d), hardDays: hardDays(d) } : { beachDays: null, hardDays: null }; })(),
     };
   });

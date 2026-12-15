@@ -58,7 +58,7 @@ it("every answer keeps the rules", async () => {
     if (!tripAllowed(t, { feel: a.feel, who: a.who })) bad("2. a trip this guest may not get (Ayurveda or honeymoon only)", a, t.slug);
     // 3. The nights: a trip Kotiya counts as fitting reaches them exactly, or a tick keeps it longer (Dulan, 2026-12-11 and 2026-12-12)
     const len = a.len as number, k = kotiyaNights(a, t, D.things), nn = t.nights + k.nd + sum(k.xn) - sum(k.cut);
-    const note = nightsNote(nn, len, k.keep, t.slug);
+    const note = nightsNote(nn, len, k.keep, t);
     notes[note] = (notes[note] ?? 0) + 1;
     if (nn !== len) nightsOff[`${t.slug} ${note}`] = (nightsOff[`${t.slug} ${note}`] ?? 0) + 1;
     const trips = tripsFor(D.trips, a.mon, wantsAyur(a)), fits = fitsFor(a, trips, D.match).some((r) => r.slug === t.slug);

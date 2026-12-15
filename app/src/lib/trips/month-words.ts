@@ -5,8 +5,9 @@ import { dayLength, type Day } from "./days";
  * The month comes from Kotiya's link (`mon=`); without it the trip's own words show. The text itself lives in messages:
  * `w` is the message function of Trip.Days (trip page) or InTrip (Your trip), which both have these keys.
  */
-/** South-west coast beach stops: the sea is often rough May–Oct (south-west monsoon). */
-export const SW_BEACH = ["mirissa", "galle", "hikkaduwa", "bentota", "tangalle"];
+/** South-west coast beach stops: the sea is often rough May–Oct (south-west monsoon). From stops.json. */
+export { SW_BEACH } from "./stops";
+import { SW_BEACH } from "./stops";
 export const ROUGH_MONTHS = [4, 5, 6, 7, 8, 9];
 /** Hill hikes and river sports that heavy rain can stop in Oct–Nov: the guide swaps them for a drier plan. */
 export const RAIN_THINGS = ["ella-rock", "horton-plains", "kitulgala-canyoning"];
