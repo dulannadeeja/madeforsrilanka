@@ -217,6 +217,20 @@ describe("The one choice (pickTrip in match.ts): good-for entry, then main feeli
     for (const [feel, mon, len] of [["wild", 6, 10], ["tea", 1, 12], ["hist", 0, 7], ["beach", 1, 10], ["adv", 1, 10]] as const)
       expect(main(trip({ who: "couple", mon, len, feel: [feel] })), `${feel} ${mon} ${len}`).toBe(feel);
   });
+  it("firstPick: a main-feeling trip great in the guest's month goes before one that is only OK (summer review, Dulan 2026-12-15)", () => {
+    const great = (t: string, mon: number) => { const s = M.trips.find((x) => x.slug === t)?.season; return !s || s.great.includes(mon); };
+    for (const mon of [6, 7]) for (const who of ["couples", "friends"] as const) { // home asks no nights
+      const t = matchTrips({ feel: ["hist"], who, when: [mon] }, M.trips, M.things)[0].slug;
+      expect(great(t, mon), `home ${who} ${mon}: ${t}`).toBe(true);
+    }
+    for (const mon of [6, 7]) for (const who of ["couple", "friends"] as const) { // 7 nights: In the Footsteps of Sita is near
+      const t = trip({ who, mon, len: 7, feel: ["hist"] });
+      expect(great(t, mon), `${who} ${mon} 7: ${t}`).toBe(true);
+    }
+    // 10 nights: no great history trip is near the nights (mainFeelChange), so Heart of the Island (OK) may still win.
+    // Only trips listed for the guest's group count: a couple in October never gets Little Trackers (families only).
+    for (const len of [7, 10]) expect(trip({ who: "couple", mon: 9, len, feel: ["wild"] }), String(len)).not.toBe("little-trackers");
+  });
   it("firstPick: Tea hills + Wildlife, February, 10 nights: Gentle Island, not the surf trip (the case found on 2026-12-14)", () => {
     expect(trip({ who: "couple", mon: 1, len: 10, feel: ["tea", "wild"] })).toBe("slow-gentle");
   });

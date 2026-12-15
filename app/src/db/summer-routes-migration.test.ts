@@ -13,7 +13,7 @@ it("0057 on a filled database gives the same rows as the seed", async () => {
   await migrate(db, { migrationsFolder: "src/db/migrations" }); // fresh: 0057 must be a no-op
   await seed(db);
   const snap = async () => JSON.stringify([
-    (await pg.query(`SELECT slug,lead,season_type,best_months_text,good_for FROM trips WHERE slug IN (${SLUGS}) OR jsonb_array_length(good_for) > 0 ORDER BY slug`)).rows,
+    (await pg.query(`SELECT slug,lead,plain_line,season_type,best_months_text,good_for FROM trips WHERE slug IN (${SLUGS}) OR jsonb_array_length(good_for) > 0 ORDER BY slug`)).rows,
     (await pg.query(`SELECT trip_slug,variant,position,day_label,place_text,title,effort,included,add_ons,note FROM trip_days WHERE trip_slug IN (${SLUGS}) ORDER BY 1,2,3`)).rows,
     (await pg.query(`SELECT * FROM trip_routes WHERE trip_slug IN (${SLUGS}) ORDER BY 1,2`)).rows,
     (await pg.query(`SELECT * FROM season_types ORDER BY code`)).rows]);
@@ -23,7 +23,8 @@ it("0057 on a filled database gives the same rows as the seed", async () => {
     DELETE FROM trip_routes WHERE variant = 's' AND trip_slug IN (${SLUGS});
     UPDATE trip_routes SET label = NULL, months = NULL WHERE trip_slug IN (${SLUGS});
     UPDATE trips SET season_type = 'W', best_months_text = 'Dec–Apr', lead = 'old', good_for = '[]'::jsonb WHERE slug IN (${SLUGS});
-    DELETE FROM season_types WHERE code IN ('G','T','Q');`);
+    DELETE FROM season_types WHERE code IN ('G','T','Q');
+    UPDATE trips SET plain_line = 'old' WHERE slug IN ('family-island','rapids-peaks-mist');`);
   for (const s of readFileSync("src/db/migrations/0057_summer_routes.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
   expect(await snap()).toBe(before);
 }, 60_000);

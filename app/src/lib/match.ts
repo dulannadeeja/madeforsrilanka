@@ -105,12 +105,21 @@ export function firstPick<R>(rows: readonly R[], slugOf: (r: R) => string, marke
  * `g`, `ok` and `near` are each side's own: home has no nights (n null) and accepts any ranked trip; Kotiya passes the nights and checks them.
  * null: no row and no "good for" trip. */
 export function pickTrip<R>(trips: readonly MatchTrip[], rows: readonly R[], slugOf: (r: R) => string, markedOf: (r: R) => boolean,
-  g: { first?: string | null; tiles?: readonly string[]; honey: boolean; n: number | null; months: readonly number[] | null }, ok: (slug: string, e: GoodFor) => boolean,
+  g: { first?: string | null; tiles?: readonly string[]; honey: boolean; n: number | null; months: readonly number[] | null; who?: string | null }, ok: (slug: string, e: GoodFor) => boolean,
   near?: (r: R) => boolean): { slug: string; how: "first" | "best" } | null {
   const gp = goodPick(trips, g, ok);
   if (gp) return { slug: gp, how: "first" };
   const mainOf = (slug: string) => trips.find((x) => x.slug === slug)?.main;
-  const anyMain = firstPick(rows, slugOf, markedOf, g.first, mainOf), nearMain = near ? firstPick(rows, slugOf, markedOf, g.first, mainOf, near) : anyMain;
+  // A main-feeling trip that is great in the guest's month goes first; one only "OK" then wins only when no great one fits
+  // (Dulan, 2026-12-15, "Address all": the summer review).
+  // Only trips listed for the guest's group count as "great" here (a family trip never jumps ahead for a couple).
+  const great = (r: R) => {
+    const t = trips.find((x) => x.slug === slugOf(r)), s = t?.season;
+    const who = g.who === "honeymoon" ? "couples" : g.who;
+    return (!who || !!t?.whoFor.includes(who)) && (!s || !g.months?.length || g.months.some((m) => s.great.includes(m)));
+  };
+  const both = (f: (r: R) => boolean) => firstPick(rows, slugOf, markedOf, g.first, mainOf, (r) => great(r) && f(r)) ?? firstPick(rows, slugOf, markedOf, g.first, mainOf, f);
+  const anyMain = both(() => true), nearMain = near ? both(near) : anyMain;
   if (nearMain) return { slug: slugOf(nearMain), how: "first" };
   // The main-feeling trip needs a big change in nights: the best trip that needs only a small one and has another of the guest's tiles
   // as its main feeling; if none does, the main-feeling trip
@@ -328,7 +337,7 @@ export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, 
   const scored = familyLast(ask.who, rankTrips({ ...ask, calm: ask.calm ?? groupCalm(ask.who) }, trips, things), (r) => r.trip);
   if (!scored.length) return [];
   // Best fit: the one choice of home and Kotiya (pickTrip), else the best score.
-  const g = { first: feel[0], honey: !!ask.hm || ask.who === "honeymoon", n: null, months: when ? monthsOf(when) : null };
+  const g = { first: feel[0], honey: !!ask.hm || ask.who === "honeymoon", n: null, months: when ? monthsOf(when) : null, who: ask.who };
   const p = pickTrip(trips, scored, (r) => r.trip.slug, (r) => r.marked, g, (slug) => scored.some((r) => r.trip.slug === slug));
   const best = scored.find((r) => r.trip.slug === p?.slug) ?? scored[0];
   const used = new Set<string>();

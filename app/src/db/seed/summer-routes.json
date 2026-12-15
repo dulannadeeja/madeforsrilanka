@@ -5,42 +5,46 @@
   "label": "May–Sep route · east coast",
   "months": [4, 5, 6, 7, 8],
   "trips": {
-    "full-island": {"r": ["airport", "sigiriya", "polonnaruwa", "trinco", "kandy", "nuwara", "ella", "yala"], "d": [
+    "full-island": {"r": ["airport", "sigiriya", "polonnaruwa", "trinco", "kandy", "ella", "yala"], "d": [
       ["Day 1", "Airport to Sigiriya", "Land, then drive to the rock country", "Easy", [], []],
       ["Day 2", "Sigiriya", "Climb the palace on a rock", "Hard", ["sigiriya"], ["pidurangala", "dambulla"]],
       ["Day 3", "Polonnaruwa", "Old royal city by bike", "Moderate", ["polonnaruwa"], ["minneriya"]],
       ["Day 4–8", "Trincomalee", "Five beach days on the calm east coast", "Easy", ["nilaveli-marble-beach"], ["pigeon-island-snorkel", "trinco-whales", "koneswaram-temple"]],
-      ["Day 9", "Kandy", "Over the hills to Kandy, temple drums by the lake", "Easy", ["tooth"], []],
-      ["Day 10", "Nuwara Eliya", "Tea country and cool air", "Easy", ["tea"], []],
-      ["Day 11–12", "Ella", "The train, then easy hill walks", "Easy", ["train"], ["adams", "nine-arches"]],
+      ["Day 9–10", "Kandy", "Over the hills to Kandy, temple drums by the lake, then a free day", "Easy", ["tooth"], []],
+      ["Day 11–12", "Ella", "Drive to Nanu Oya with a tea factory on the way, then the train to Ella, then easy hill walks", "Easy", ["tea", "train"], ["adams", "nine-arches"]],
       ["Day 13–14", "Yala", "Leopards at gate opening", "Moderate", ["yala"], []],
-      ["Day 15", "Yala to the airport", "A long drive home (book an evening flight)", "Easy", [], []]]},
-    "slow-gentle": {"r": ["airport", "sigiriya", "trinco", "kandy", "ella"], "d": [
+      ["Day 15", "Yala to the airport", "A long drive home (book an evening flight)", "Easy", [], []]
+    ]},
+    "slow-gentle": {"r": ["airport", "sigiriya", "trinco", "kandy", "ella", "nuwara"], "d": [
       ["Day 1", "Airport to Sigiriya", "Land, then a slow drive to the rock country", "Easy", [], []],
       ["Day 2", "Sigiriya", "The cave temple at Dambulla, then a slow afternoon", "Easy", ["dambulla"], ["village"]],
       ["Day 3–6", "Trincomalee", "Four slow beach days on the calm east coast", "Easy", ["nilaveli-marble-beach"], ["koneswaram-temple", "pigeon-island-snorkel"]],
-      ["Day 7–9", "Kandy", "Over the hills to Kandy, then temple drums by the lake and two easy days", "Easy", ["tooth"], []],
-      ["Day 10–12", "Ella", "Drive to Nanu Oya with a tea factory on the way, then the train to Ella, then two rest days", "Easy", ["tea", "train"], []],
-      ["Day 13", "Ella to the airport", "A long drive home (book an evening flight)", "Easy", [], []]]},
-    "rapids-peaks-mist": {"r": ["airport", "kandy", "nuwara", "ella", "arugam"], "d": [
+      ["Day 7–8", "Kandy", "Over the hills to Kandy, then temple drums by the lake and an easy day", "Easy", ["tooth"], []],
+      ["Day 9–10", "Ella", "Drive to Nanu Oya with a tea factory on the way, then the train to Ella, then a rest day", "Easy", ["tea", "train"], []],
+      ["Day 11–12", "Nuwara Eliya", "A short drive up to the cool tea hills, then a slow day", "Easy", [], []],
+      ["Day 13", "Nuwara Eliya to the airport", "Slow morning, then the drive home (book an afternoon or evening flight)", "Easy", [], []]
+    ]},
+    "rapids-peaks-mist": {"r": ["airport", "kandy", "nuwara", "ella", "arugam", "kandy"], "d": [
       ["Day 1", "Airport to Kandy", "Land, then a drive up to Kandy", "Easy", [], []],
-      ["Day 2–3", "Kandy", "Slide down jungle waterfalls at Kitulgala (a day trip), then the Temple of the Tooth", "Moderate", ["kitulgala-canyoning", "tooth"], []],
-      ["Day 4", "Kandy to Nuwara Eliya", "Tea country, a tea factory on the way", "Easy", ["tea"], []],
-      ["Day 5", "Nuwara Eliya", "World's End cliff at dawn, then a slow afternoon", "Moderate", ["horton-plains"], []],
-      ["Day 6", "Nuwara Eliya to Ella", "Short drive, then Little Adam's Peak", "Easy", ["adams"], []],
-      ["Day 7", "Ella", "Climb Ella Rock early", "Hard", ["ella-rock"], []],
-      ["Day 8", "Ella to Arugam Bay", "Down to the east coast, a surf lesson in the afternoon", "Moderate", ["arugam-bay-surf"], []],
-      ["Day 9–10", "Arugam Bay", "Surf mornings, slow afternoons", "Easy", [], ["elephant-rock-muhudu"]],
-      ["Day 11", "Arugam Bay to the airport", "A long drive home (book an evening flight)", "Easy", [], []]]},
-    "family-island": {"r": ["airport", "sigiriya", "trinco", "kandy", "nuwara", "ella", "yala"], "d": [
+      ["Day 2", "Kandy", "Slide down jungle waterfalls at Kitulgala (a day trip)", "Moderate", ["kitulgala-canyoning"], []],
+      ["Day 3", "Kandy to Nuwara Eliya", "Tea country, a tea factory on the way", "Easy", ["tea"], []],
+      ["Day 4", "Nuwara Eliya", "World's End cliff at dawn, then a slow afternoon", "Moderate", ["horton-plains"], []],
+      ["Day 5", "Nuwara Eliya to Ella", "Short drive, then Little Adam's Peak", "Easy", ["adams"], []],
+      ["Day 6", "Ella", "Climb Ella Rock early", "Hard", ["ella-rock"], []],
+      ["Day 7", "Ella to Arugam Bay", "Down to the east coast, a surf lesson in the afternoon", "Moderate", ["arugam-bay-surf"], []],
+      ["Day 8–9", "Arugam Bay", "Surf mornings, slow afternoons", "Easy", [], ["elephant-rock-muhudu"]],
+      ["Day 10", "Arugam Bay to Kandy", "Back over the hills, then evening drums at the Temple of the Tooth", "Easy", ["tooth"], []],
+      ["Day 11", "Kandy to the airport", "Slow morning, then fly", "Easy", [], []]
+    ]},
+    "family-island": {"r": ["airport", "sigiriya", "trinco", "kandy", "ella", "yala"], "d": [
       ["Day 1", "Airport to Sigiriya", "Land, then a pool and a nap", "Easy", [], []],
       ["Day 2", "Sigiriya", "Climb the palace on a rock", "Hard", ["sigiriya"], ["dambulla"]],
       ["Day 3–6", "Trincomalee", "Four calm beach days for little ones", "Easy", ["nilaveli-marble-beach"], ["pigeon-island-snorkel"]],
-      ["Day 7", "Kandy", "Over the hills to Kandy, temple drums by the lake", "Easy", ["tooth"], []],
-      ["Day 8", "Nuwara Eliya", "Tea factory and cool air", "Easy", ["tea"], []],
-      ["Day 9–10", "Ella", "The famous train, short walks", "Easy", ["train"], []],
+      ["Day 7–8", "Kandy", "Over the hills to Kandy, temple drums by the lake, then an easy day", "Easy", ["tooth"], []],
+      ["Day 9–10", "Ella", "Drive to Nanu Oya with a tea factory on the way, then the famous train; short walks", "Easy", ["tea", "train"], []],
       ["Day 11–12", "Yala", "Leopard jeep safari", "Moderate", ["yala"], []],
-      ["Day 13", "Yala to the airport", "A long drive home (book an evening flight)", "Easy", [], []]]},
+      ["Day 13", "Yala to the airport", "A long drive home (book an evening flight)", "Easy", [], []]
+    ]},
     "grand-island": {"r": ["airport", "sigiriya", "anuradhapura", "trinco", "kandy", "ella", "arugam", "yala"], "d": [
       ["Day 1", "Airport to Sigiriya", "Land, then drive to the rock country", "Easy", [], []],
       ["Day 2", "Sigiriya", "Climb the palace on a rock at dawn, then the cave temple at Dambulla", "Hard", ["sigiriya", "dambulla"], []],
@@ -51,14 +55,16 @@
       ["Day 13–15", "Ella", "Drive to Nanu Oya with a tea factory on the way, then the train to Ella, then easy hill walks", "Easy", ["tea", "train"], []],
       ["Day 16–19", "Arugam Bay", "Four slow days by the surf bay", "Easy", ["elephant-rock-muhudu"], ["arugam-bay-surf"]],
       ["Day 20–21", "Yala", "Leopards at gate opening", "Moderate", ["yala"], []],
-      ["Day 22", "Yala to the airport", "A long drive home (book an evening flight)", "Easy", [], []]]},
-    "culture-calm": {"r": ["airport", "sigiriya", "trinco", "kandy", "ella"], "d": [
+      ["Day 22", "Yala to the airport", "A long drive home (book an evening flight)", "Easy", [], []]
+    ]},
+    "culture-calm": {"r": ["airport", "sigiriya", "trinco", "kandy", "nuwara"], "d": [
       ["Day 1", "Airport to Sigiriya", "Land, then a quiet first night", "Easy", [], []],
       ["Day 2", "Sigiriya", "Cave temple at Dambulla, then a slow afternoon", "Easy", ["dambulla"], []],
       ["Day 3–5", "Trincomalee", "Three Ayurveda days by the calm east-coast sea", "Easy", [], []],
       ["Day 6–8", "Trincomalee", "Three calm beach days", "Easy", ["nilaveli-marble-beach"], ["koneswaram-temple"]],
       ["Day 9–10", "Kandy", "Over the hills to Kandy, the Temple of the Tooth and the lake", "Easy", ["tooth"], []],
-      ["Day 11–12", "Ella", "Drive to Nanu Oya with a tea factory on the way, then the train to Ella, then a rest day", "Easy", ["tea", "train"], []],
-      ["Day 13", "Ella to the airport", "A long drive home (book an evening flight)", "Easy", [], []]]}
+      ["Day 11–12", "Nuwara Eliya", "Up to the tea hills with a tea factory on the way, then a slow day in the cool air", "Easy", ["tea"], []],
+      ["Day 13", "Nuwara Eliya to the airport", "Slow morning, then the drive home (book an afternoon or evening flight)", "Easy", [], []]
+    ]}
   }
 }

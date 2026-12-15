@@ -68,3 +68,20 @@ Same answers, and the trip's main feeling is also the guest's first tile (compar
 **History went down in Jul–Sep.** Heart of the Island, First Love and Kings, Temples & Tea are now open as "OK" months. As history trips, they win the first-tile pick over trips that are great then (Kandy Perahera, In the Footsteps of Sita). Proposed rule (to ask Dulan): the first-tile pick prefers a trip that is great in the guest's month; an "OK" one wins only when no great one fits.
 
 **Still weak:** May and October (almost no great trip for any tile).
+
+## 5. After "Address all" (Dulan, 2026-12-15)
+
+Built: the 5 route fixes, the 2 short lines, Rapids great only Jul–Aug, and the rule "a great-month trip for the guest's group goes before an OK one". New trips: drafts only (`new-trips-draft-2026-12-15.md`).
+
+Sample compare: 319 of 31,416 answers change trip (plus 712 that keep the trip with other nights, from the new routes).
+
+Coverage, same script (main feeling = first tile, great month), Jun / Jul / Aug / Sep:
+
+| First tile | Before the fixes | After |
+| --- | --- | --- |
+| History | 22 / 56 / 56 / 56% | 28 / 56 / 56 / 56% |
+| Adventure | 44 / 44 / 44 / 44% | 0 / 44 / 44 / 0% (Rapids is only OK in Jun and Sep now) |
+| Wildlife | 50 / 50 / 50 / 33% | 50 / 50 / 50 / 39% |
+| Others | unchanged | unchanged |
+
+History in Jul–Aug stays at 56%: for 10 nights no great history trip is close to the nights, so Heart of the Island (OK) still wins under the nights rule.
