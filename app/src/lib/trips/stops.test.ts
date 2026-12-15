@@ -27,6 +27,12 @@ describe("stops in the database", () => {
     for (let i = 0; i < 2; i++) // safe to run twice
       for (const s of readFileSync("src/db/migrations/0056_stops_in_db.sql", "utf8").split("--> statement-breakpoint")) if (s.trim() && !/CREATE TABLE|ALTER TABLE/.test(s)) await pg.exec(s);
     expect(await readStops(db)).toEqual(fromSeed);
+    // a live database without one of the stops: the migration stops with an error, never plans with fewer stops
+    await pg.exec(`UPDATE places SET stop_kind = NULL; DELETE FROM stop_words; UPDATE experiences SET day_swap_to = NULL, day_swap_months = NULL; UPDATE places SET id = id || '-old' WHERE id = 'tangalle';`);
+    let err = "";
+    try { for (const s of readFileSync("src/db/migrations/0056_stops_in_db.sql", "utf8").split("--> statement-breakpoint")) if (s.trim() && !/CREATE TABLE|ALTER TABLE/.test(s)) await pg.exec(s); }
+    catch (e) { err = String(e); }
+    expect(err).toMatch(/a stop, day word or day swap is missing/);
   }, 120_000);
 
   it("planning before the stops are loaded fails loudly, never quietly", () => {

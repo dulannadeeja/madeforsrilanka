@@ -8,23 +8,33 @@ import * as schema from "@/db/schema";
 type AnyDb = ReturnType<typeof import("drizzle-orm/postgres-js").drizzle<typeof schema>>;
 // One database per server process. Kept on globalThis because Next.js can load this file more than once
 // (pages and API routes); with the in-memory test database that would mean two different databases.
-const g = globalThis as unknown as { mfslDb?: Promise<AnyDb> };
+const g = globalThis as unknown as { mfslDb?: Promise<AnyDb>; mfslStopsAt?: number; mfslStopsRead?: Promise<void> };
 
-export function getDb(): Promise<AnyDb> {
-  if (g.mfslDb) return g.mfslDb;
-  g.mfslDb = (async () => withStops(await open()))();
-  return g.mfslDb;
+/** How long a server keeps the stops before reading them again: a change in the database reaches every server within a minute. */
+const STOPS_FOR_MS = 60_000;
+
+export async function getDb(): Promise<AnyDb> {
+  // A failed start (a slow cold database, a timeout) is not kept: the next call tries again (code review, 2026-12-15).
+  g.mfslDb ??= (async () => withStops(await open()))().catch((e) => { g.mfslDb = undefined; throw e; });
+  const db = await g.mfslDb;
+  if (Date.now() - (g.mfslStopsAt ?? 0) > STOPS_FOR_MS) await withStops(db).catch(() => db); // a failed re-read keeps the last stops
+  return db;
+}
+
+/** Read the stops again now (refreshSite calls it). */
+export async function reloadStops() {
+  g.mfslStopsAt = 0;
+  return getDb();
 }
 
 /** The stops, day words and day swaps are loaded with the database, so every page that reads data plans with them (lib/trips/stops.ts). */
-/** Read the stops again (after a change in the database; refreshSite calls it). */
-export async function reloadStops() {
-  return withStops(await getDb());
-}
-
 async function withStops(db: AnyDb): Promise<AnyDb> {
-  const [{ readStops }, { setStops }] = await Promise.all([import("./stops"), import("@/lib/trips/stops")]);
-  setStops(await readStops(db));
+  g.mfslStopsRead ??= (async () => {
+    const [{ readStops }, { setStops }] = await Promise.all([import("./stops"), import("@/lib/trips/stops")]);
+    setStops(await readStops(db));
+    g.mfslStopsAt = Date.now();
+  })().finally(() => { g.mfslStopsRead = undefined; });
+  await g.mfslStopsRead;
   return db;
 }
 

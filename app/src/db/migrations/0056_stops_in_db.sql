@@ -89,3 +89,14 @@ INSERT INTO "stop_words" ("position", "word", "place_id") SELECT 20, 'Sinharaja'
 UPDATE "experiences" SET "day_swap_to" = 'udawalawe', "day_swap_months" = ARRAY[8, 9]::smallint[] WHERE "id" = 'yala';
 --> statement-breakpoint
 UPDATE "experiences" SET "day_swap_to" = NULL, "day_swap_months" = ARRAY[8, 9]::smallint[] WHERE "id" = 'whales';
+--> statement-breakpoint
+-- On a filled database (the live one), every stop, day word and day swap must be there; else stop here, never plan with fewer stops.
+-- A new, empty database skips this check: the seed fills these rows (code review, 2026-12-15).
+DO $$ BEGIN
+  IF EXISTS (SELECT 1 FROM "places") AND (
+    (SELECT count(*) FROM "places" WHERE "stop_kind" IS NOT NULL) <> 17
+    OR (SELECT count(*) FROM "stop_words") <> 21
+    OR (SELECT count(*) FROM "experiences" WHERE "day_swap_months" IS NOT NULL) <> 2) THEN
+    RAISE EXCEPTION 'migration 0056: a stop, day word or day swap is missing (want 17 stops, 21 words, 2 swaps)';
+  END IF;
+END $$;
