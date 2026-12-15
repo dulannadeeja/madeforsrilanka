@@ -95,6 +95,18 @@ export function firstPick<R>(rows: readonly R[], slugOf: (r: R) => string, marke
   mainOf: (slug: string) => Feel | null | undefined): R | null {
   return first ? rows.find((r) => mainOf(slugOf(r)) === first && !markedOf(r)) ?? null : null;
 }
+/** The one way to choose the trip, on home and in Kotiya (review step D, Dulan 2026-12-15): the first-tile rule (`goodPick`, then `firstPick`),
+ * else the best row. `rows` are the trips left after the filter, best first (home: every ranked trip; Kotiya: the trips that fit the nights).
+ * `g` and `ok` are each side's own: home has no nights (n null) and accepts any ranked trip; Kotiya passes the nights and checks them.
+ * null: no row and no "good for" trip. */
+export function pickTrip<R>(trips: readonly MatchTrip[], rows: readonly R[], slugOf: (r: R) => string, markedOf: (r: R) => boolean,
+  g: { first?: string | null; honey: boolean; n: number | null; months: readonly number[] | null }, ok: (slug: string, e: GoodFor) => boolean): { slug: string; how: "first" | "best" } | null {
+  const gp = goodPick(trips, g, ok);
+  if (gp) return { slug: gp, how: "first" };
+  const fp = firstPick(rows, slugOf, markedOf, g.first, (slug) => trips.find((x) => x.slug === slug)?.main);
+  if (fp) return { slug: slugOf(fp), how: "first" };
+  return rows.length ? { slug: slugOf(rows[0]), how: "best" } : null;
+}
 /** Things to do that count for the Ayurveda tile, besides treatment days. */
 const AYUR_THINGS = ["ayurveda"];
 /** Pace by group (Dulan, 2026-12-06), the same on home and in the planner: slow travellers and families with a child under 12
@@ -248,9 +260,10 @@ export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, 
   const scored = familyLast(ask.who, rankTrips({ ...ask, calm: ask.calm ?? groupCalm(ask.who) }, trips, things), (r) => r.T);
   if (!scored.length) return [];
   type R = (typeof scored)[number];
-  // Best fit: the first-tile rule (goodPick, then firstPick; Dulan 2026-12-14), else the best score.
-  const gp = goodPick(trips, { first: feel[0], honey: !!ask.hm || ask.who === "honeymoon", n: null, months: when ? monthsOf(when) : null }, (slug) => scored.some((r) => r.T.slug === slug));
-  const b = scored.find((r) => r.T.slug === gp) ?? firstPick(scored, (r) => r.T.slug, (r) => r.marked, feel[0], (slug) => trips.find((x) => x.slug === slug)?.main) ?? scored[0], ok = (r: R) => !feel.length || r.fit >= b.fit / 2;
+  // Best fit: the one choice of home and Kotiya (pickTrip: "good for", then the first tile's main feeling; review step D), else the best score.
+  const p = pickTrip(trips, scored, (r) => r.T.slug, (r) => r.marked, { first: feel[0], honey: !!ask.hm || ask.who === "honeymoon", n: null, months: when ? monthsOf(when) : null },
+    (slug) => scored.some((r) => r.T.slug === slug));
+  const b = scored.find((r) => r.T.slug === p?.slug) ?? scored[0], ok = (r: R) => !feel.length || r.fit >= b.fit / 2;
   const sh = scored.find((r) => ok(r) && r.T.nights <= b.T.nights - 2), lo = scored.find((r) => ok(r) && r.T.nights >= b.T.nights + 2);
   const pick: [R, Role][] = [[b, "best"]];
   if (sh) pick.push([sh, "shorter"]);

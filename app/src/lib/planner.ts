@@ -4,7 +4,7 @@
  */
 import { inSeason } from "./calendar";
 import { RULES } from "@/lib/kotiya-rules";
-import { ayurFirst, familyLast, firstPick, goodPick, groupCalm, honeymoonOnly, paceOf, rankTrips, tooFast, tripAllowed, type MatchThing, type MatchTrip } from "@/lib/match";
+import { ayurFirst, familyLast, groupCalm, honeymoonOnly, paceOf, pickTrip, rankTrips, tooFast, tripAllowed, type MatchThing, type MatchTrip } from "@/lib/match";
 export { paceOf, tooFast };
 import { priceTrip, type HotelLevel, type PriceSettings, type ExperiencePrice, type TicketPrice, type VehicleCost } from "@/lib/pricing";
 import { cutBlocker, planHeld, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
@@ -306,14 +306,12 @@ function choose(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData): {
   // The first-tile rule (Dulan, 2026-12-14; replaces the Ayurveda night ranges, the honeymoon trip and the tea and wildlife trips): Honeymooners
   // pick from their own trips, else the first tile from the trips with its main feeling, among the trips that fit the nights and the month.
   const inRank = new Set(ranked(a, m, n, trips).map((r) => r.T.slug)), fits = new Set(L.map((r) => r.slug));
-  const gp = goodPick(m.trips, { first: a.feel?.[0], honey: isHoneymoon(a), n, months: typeof a.mon === "number" ? [a.mon] : null },
-    (slug, e) => !!trips[slug] && inRank.has(slug) && (!!e.anyNights || fits.has(slug)));
-  if (gp) return { t: by(gp), how: "first" };
-  const fp = firstPick(L, (r) => r.slug, (r) => r.marked, a.feel?.[0], (slug) => m.trips.find((x) => x.slug === slug)?.main);
-  if (fp) return { t: by(fp.slug), how: "first" };
+  // The same choice as home (pickTrip, review step D): "good for", then the first tile's main feeling, then the best that fits.
   // "Anything special?" never changes the trip (Dulan, 2026-12-14; replaces the 2026-12-06 chip rule): the best trip for the tiles stays; a chip's
   // thing it can add is pre-ticked (`chipAdds`), and one it cannot add is named on the result ("Not on this trip: …", `Plan.spAsk`).
-  if (L.length) return { t: by(L[0].slug), how: "best" };
+  const p = pickTrip(m.trips, L, (r) => r.slug, (r) => r.marked, { first: a.feel?.[0], honey: isHoneymoon(a), n, months: typeof a.mon === "number" ? [a.mon] : null },
+    (slug, e) => !!trips[slug] && inRank.has(slug) && (!!e.anyNights || fits.has(slug)));
+  if (p) return { t: by(p.slug), how: p.how };
   // No trip reaches the nights (builder, 2026-12-14, to confirm): the trip for this group and month that comes closest
   // (it is cut or stretched as far as it goes; the nights line says "closest"), the better score on a tie.
   const reach = (t: PlannerTrip) => { const lo = t.nights - canCut(a, t), hi = Math.min(t.nights + MAX_LONGER, STRETCH * t.nights); return n < lo ? lo - n : n > hi ? n - hi : 0; };
