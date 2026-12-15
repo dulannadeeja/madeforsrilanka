@@ -5,8 +5,9 @@ import { applyPick, chooseTrip, cleanAnswers, kotiyaNights, planQuery, todayOf, 
 import { MAX_BEACH_STAY, stayNights, tripFacts } from "@/lib/trips/days";
 import { derive, firstPlan, planFromQuery, planToQuery } from "@/lib/trips/plan";
 
-// Faults proven in the third Kotiya review (2026-12-14: a local guide, a guest expert and a code expert, all AI reviewers).
-describe("third Kotiya review (2026-12-14)", () => {
+// The plan Kotiya sends to the trip page: its link, nights, extras and facts (faults found in the third Kotiya review, 2026-12-14).
+// Kotiya's choice rules are in the rule book, kotiya-scenarios.test.ts.
+describe("the plan Kotiya sends to the trip page", () => {
   it("on a train day the longest drive is the road to the station, not Kandy to Ella (5 h 30)", async () => {
     const P = await getPlannerData();
     let trains = 0;
@@ -70,47 +71,4 @@ describe("third Kotiya review (2026-12-14)", () => {
     for (const [b, n] of d.beachParts) expect((own[b] ?? 0) + n, `${b} +${n}`).toBeLessThanOrEqual(MAX_BEACH_STAY);
     expect(d.nights).toBe(td.nights + d.seaMax);
   }, 120_000);
-});
-
-describe("Ayurveda as the 2nd or 3rd tile (Dulan, 2026-12-14)", () => {
-  it("the first tile's trip wins: no trip with treatments, on home and in Kotiya; the Ayurveda extra is still in the price", async () => {
-    const { matchTrips, tripAllowed } = await import("@/lib/match"), { planPrice } = await import("@/lib/planner");
-    const P = await getPlannerData();
-    for (const first of ["adv", "wild", "tea", "beach"] as const) for (const mon of [1, 9]) for (const len of [8, 10, 14, 16, 24]) {
-      const a = { who: "solo", mon, len, feel: [first, "ayur"], level: "Boutique", pace: [] } as unknown as Answers;
-      const t = chooseTrip(a, P.trips, P.match, P.things), at = `${first} ${mon} ${len}: ${t.slug}`;
-      expect(!t.treatment || t.slug === "winter-sun", at).toBe(true); // A Month in the Sun's treatments are an option (ticked here)
-      if (!t.treatment) expect(planPrice(a, t, P.settings, P.prices, P.vehicles).lines.some((l) => /ayurveda/i.test(l.key)), at).toBe(true);
-    }
-    expect(matchTrips({ feel: ["adv", "ayur"], when: [1] }, P.match.trips, P.match.things)[0].slug).not.toBe("ayurveda-retreat");
-    expect(tripAllowed({ slug: "ayurveda-retreat", treatment: {} }, { feel: ["wild", "ayur"] })).toBe(false);
-    expect(tripAllowed({ slug: "ayurveda-retreat", treatment: {} }, { feel: ["ayur", "wild"] })).toBe(true);
-  }, 300_000);
-});
-
-describe("south-west beaches in May–Sep (Dulan, 2026-12-14)", () => {
-  it("a trip with 4 or more south-west beach nights scores half, so the summer trips win; Oct–Apr unchanged", async () => {
-    const { rankTrips, SW_ROUGH } = await import("@/lib/match");
-    const P = await getPlannerData(), score = (slug: string, m: number) => rankTrips({ feel: ["beach"], who: "couples", when: [m] }, P.match.trips, P.match.things).find((r) => r.T.slug === slug)?.score ?? 0;
-    const may = score("full-island", 4), jan = score("full-island", 0), okJan = 0.7; // Two Weeks in Paradise: 5 nights in Mirissa
-    expect(may).toBeGreaterThan(0);
-    expect(may).toBeLessThanOrEqual(jan * okJan * SW_ROUGH + 1e-9);
-    for (const m of [4, 5, 6, 7, 8]) {
-      const a = { who: "couple", mon: m, len: 14, feel: ["beach"], level: "Boutique", pace: [] } as unknown as Answers;
-      expect(chooseTrip(a, P.trips, P.match, P.things).slug, `month ${m}`).not.toBe("full-island");
-    }
-  }, 300_000);
-});
-
-describe("Tea Hills first (Dulan, 2026-12-14)", () => {
-  it("only a trip that sleeps in the hills, at any length, on home and in Kotiya (plan 60)", async () => {
-    const { rankTrips } = await import("@/lib/match");
-    const P = await getPlannerData(), hill = (slug: string) => P.trips[slug].stays!.some((s) => ["nuwara", "ella"].includes(s.place));
-    for (const who of ["couple", "slow", "solo", "friends"]) for (const mon of [0, 5, 9]) for (const len of [3, 5, 10, 14, 21, 28]) {
-      const a = { who, mon, len, feel: ["tea", "hist"], sp: ["train"], pace: ["noclimb"], level: "Boutique" } as unknown as Answers;
-      const t = chooseTrip(a, P.trips, P.match, P.things);
-      expect(hill(t.slug), `${who} ${mon} ${len}: ${t.slug}`).toBe(true);
-    }
-    for (const r of rankTrips({ feel: ["tea"], when: [5] }, P.match.trips, P.match.things)) expect(hill(r.T.slug), r.T.slug).toBe(true);
-  }, 300_000);
 });
