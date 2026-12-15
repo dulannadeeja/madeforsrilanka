@@ -49,7 +49,10 @@ it("saves every home answer, grouped and flagged", async () => {
   for (const feel of feelSets) for (const who of WHO) for (const pill of PILLS) {
     if (!feel.length && !who && !pill) continue; // home shows nothing before an answer
     n++;
-    const res = matchTrips({ feel, who, when: pill }, M.trips, M.things), by = (role: string) => res.find((r) => r.role === role)?.slug ?? "-";
+    const res = matchTrips({ feel, who, when: pill }, M.trips, M.things), also = res.filter((r) => r.role === "also").map((r) => `also:${r.slug}`);
+    // a missing shorter or longer card shows an "Also good" trip in its place ("also:slug"); "-" only when there is no third card at all
+    const slot = Object.fromEntries(["best", "shorter", "longer"].map((role) => [role, res.find((r) => r.role === role)?.slug ?? (role === "best" ? "-" : also.shift() ?? "-")]));
+    const by = (role: string) => slot[role];
     const key = `${feel.join("+") || "-"}|${who ?? "-"}|${pill ?? "-"}`;
     lines.push(`${key} => ${by("best")},${by("shorter")},${by("longer")}`);
     const gk = `${feel[0] ?? "-"}|${who ?? "-"}|${pill ?? "-"}`, g = groups.get(gk) ?? { n: 0, best: [], shorter: [], longer: [] };

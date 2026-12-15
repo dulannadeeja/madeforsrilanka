@@ -14,3 +14,16 @@ The builder checked every count below with `zcat answers.txt.gz | grep -c`. Thes
 | 6 | The shorter trip has a different feeling | `beach\|couples\|jun-sep => summer-island,rapids-peaks-mist,full-island` | 51 |
 
 Travel facts the experts used (operator to confirm): whale boats mid-Nov to Apr; the south-west sea is rough May–Sep and wet in Oct; Yala closes about Sep to mid-Oct.
+
+## After the fixes (same day; `after-fixes/`)
+
+| # | Before | After |
+| --- | --- | --- |
+| 1 | Whale trip Best fit in Oct–Nov 37; Christmas Best fit in Dec–Mar 115; Little Trackers in Dec–Mar answers | 0; 0; 0 |
+| 2 | Family-named trips: slow 422, couples 128, no group 829 | 0 for each (families only) |
+| 3 | 1,352 "empty" slots | Not a real fault: an "Also good" card fills the place (the baseline now writes `also:<trip>`). 2 answers have fewer than 3 cards (Ayurveda first, families) |
+| 4 | Shown in all answers: Barefoot South Coast 26, Heart of the Island 82, Kings, Temples & Tea 99, Giants at the Water 352 | 287, 236, 192, 761; Gentle Island in Jun–Sep 24 → 184 |
+| 5 | A Month in the Sun in 2,160 answers | 2,063; as the longer card without a beach or Ayurveda tile: 56 |
+| 6 | Beach couples in Jun–Sep: rafting trip as shorter | A Week on the Sunrise Coast |
+
+Kotiya (the planner) sample compare: 1,284 of 31,416 answers changed trip, all because family-named trips now go last for couples (318), slow (182), honeymooners (58) and no group (726).

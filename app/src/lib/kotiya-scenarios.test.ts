@@ -257,8 +257,35 @@ describe("The one choice (pickTrip in match.ts): good-for entry, then main feeli
     expect(best(["wild"], "couples", "dec-mar")).toBe("wildlife-birds");
     expect(best(["wild"], "families", "dec-mar")).toBe("wildlife-whales");
   });
-  it("familyNamed: solo and friends get a family-named trip only when no other trip fits; families and couples keep them", () => {
-    const FAMILY_NAMED = ["family-adventure", "family-island", "summer-family", "little-trackers"];
+  it("pillHalf: a season of several months shows a trip only when it is great or OK in half of them, and its Best fit is great in half (or its first-tile trip OK in all)", () => {
+    const S = { "dec-mar": [11, 0, 1, 2], "oct-nov": [9, 10] } as const;
+    for (const [pill, mo] of Object.entries(S)) for (const feel of [["wild"], ["beach"], ["hist"], ["tea"]]) for (const who of ["families", "couples", null]) {
+      const res = matchTrips({ feel, who, when: pill } as never, M.trips, M.things), T = (slug: string) => M.trips.find((t) => t.slug === slug)!.season;
+      for (const r of res) { const s = T(r.slug); if (s) expect(mo.filter((m) => s.great.includes(m) || s.ok.includes(m)).length * 2, `${pill} ${feel} ${who} ${r.slug}`).toBeGreaterThanOrEqual(mo.length); }
+      const s = T(res[0].slug);
+      // great in half of them, or (the first tile's own trip) at least OK in all of them
+      if (s) expect(mo.filter((m) => s.great.includes(m)).length * 2 >= mo.length || mo.every((m) => s.great.includes(m) || s.ok.includes(m)), `${pill} ${feel} ${who} best ${res[0].slug}`).toBe(true);
+    }
+    expect(best(["beach"], "families", "dec-mar")).not.toBe("christmas"); // Christmas is great in December only
+    expect(best(["wild"], "families", "oct-nov")).toBe("little-trackers"); // not the whale trip (OK in November only)
+    expect(best(["beach"], "families", "oct-nov")).not.toBe("green-season-east"); // the east coast: OK in October only
+    expect(best(["tea"], "couples", "oct-nov")).toBe("hills-sea-breeze"); // tea trips are OK in Oct and Nov: the tea trip still wins
+    // the Honeymooners' own trip wins even when it is only OK (its month note shows); a trip scores as great only when great in half
+    expect(best(["beach"], "honeymoon", "oct-nov")).toBe("honeymoon");
+    const xmas = (when: string) => rankTrips({ feel: ["wild"], who: "couples", when } as never, M.trips, M.things).find((r) => r.trip.slug === "christmas")?.parts.month;
+    expect(xmas("dec-mar")).toBe(RULES.monthOk.value); // great in December only: 1 of 4
+    expect(xmas([11] as never)).toBe(1); // Kotiya's one month is unchanged
+  });
+  it("otherTrips: home's shorter and longer cards are trips whose main feeling is one of the guest's tiles, when one fits", () => {
+    const three = (feel: string[], who: string, when: string) => matchTrips({ feel, who, when } as never, M.trips, M.things);
+    const main = (slug: string) => M.trips.find((t) => t.slug === slug)!.main;
+    for (const [feel, who, when] of [[["hist"], "slow", "dec-mar"], [["tea"], "slow", "jun-sep"], [["beach"], "couples", "jun-sep"]] as const)
+      for (const r of three([...feel], who, when).filter((x) => x.role === "shorter" || x.role === "longer")) expect(main(r.slug), `${feel} ${who} ${when} ${r.role} ${r.slug}`).toBe(feel[0]);
+  });
+  it("familyNamed: every group but families (and guests with no group) get a family-named trip only when no other trip fits", () => {
+    const FAMILY_NAMED = M.trips.filter((t) => t.flags?.includes("family-named")).map((t) => t.slug);
+    for (const who of ["couples", "honeymoon", "slow", null]) for (const when of ["dec-mar", "jun-sep", "oct-nov", null]) for (const feel of [["wild"], ["tea"], ["hist"]])
+      expect(matchTrips({ feel, who, when } as never, M.trips, M.things).map((r) => r.slug).filter((x) => FAMILY_NAMED.includes(x)), `${who} ${when} ${feel}`).toEqual([]);
     for (const who of ["solo", "friends"] as const) for (const mon of [0, 3, 4, 6, 9]) for (const len of [8, 12, 18, 24]) for (const feel of [["wild"], ["wild", "beach"]] as const)
       expect(FAMILY_NAMED, `${who} ${feel} ${mon} ${len}`).not.toContain(trip({ who, mon, len, feel: [...feel] }));
     expect(FAMILY_NAMED).toContain(trip({ ...FAMILY, mon: 6, len: 14, feel: ["wild"] }));

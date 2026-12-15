@@ -116,7 +116,7 @@ export function pickTrip<R>(trips: readonly MatchTrip[], rows: readonly R[], slu
   const great = (r: R) => {
     const t = trips.find((x) => x.slug === slugOf(r)), s = t?.season;
     const who = g.who === "honeymoon" ? "couples" : g.who;
-    return (!who || !!t?.whoFor.includes(who)) && (!s || !g.months?.length || g.months.some((m) => s.great.includes(m)));
+    return (!who || !!t?.whoFor.includes(who)) && greatIn(s, g.months);
   };
   const both = (f: (r: R) => boolean) => firstPick(rows, slugOf, markedOf, g.first, mainOf, (r) => great(r) && f(r)) ?? firstPick(rows, slugOf, markedOf, g.first, mainOf, f);
   const anyMain = both(() => true), nearMain = near ? both(near) : anyMain;
@@ -162,6 +162,11 @@ const withWords = <E extends { id: string }>(list: (E & Words)[]): (E & Worded)[
   get says() { return e.rules.map((k) => RULES[k].says).join(" "); },
   get decided() { return [...new Set(e.rules.map((k) => RULES[k].decided))].join("; "); },
 } : { rules: [], ...e }) as E & Worded);
+/** How many of the guest's months are great (or great or OK) for a trip. A season pill of several months needs at least `RULES.pillHalf`
+ * of them (Dulan, 2026-12-15, home-answers review); one month (Kotiya) needs that month, as before. */
+const share = (mo: readonly number[], hit: (m: number) => boolean) => mo.filter(hit).length >= Math.max(1, Math.ceil(mo.length * RULES.pillHalf.value - 1e-9));
+export const greatIn = (s: MatchTrip["season"] | undefined, mo: readonly number[] | null | undefined) => !s || !mo?.length || share(mo, (m) => s.great.includes(m));
+const shownIn = (s: MatchTrip["season"], mo: readonly number[] | null | undefined) => !s || !mo?.length || share(mo, (m) => s.great.includes(m) || s.ok.includes(m));
 /** What the filter knows about a trip and the answers. */
 type BanAsk = { trip: MatchTrip; tripDays: readonly { place: string }[]; feel: readonly string[]; hm: boolean; ayur: boolean; who: string | null | undefined;
   months: readonly number[] | null; ayurSummer: boolean };
@@ -178,8 +183,8 @@ export const BANS = withWords<{ id: string; bans: (a: BanAsk) => boolean }>([
     bans: (a) => a.feel[0] === "tea" && !a.tripDays.some((d) => isHill(d.place)) },
   { id: "families", says: "Families get only trips listed for families.", decided: "Dulan, 2026-12-05",
     bans: (a) => a.who === "families" && !a.trip.whoFor.includes("families") },
-  { id: "month", says: "A trip with a season is left out in a month that is neither great nor OK for it.", decided: "Dulan, 2026-12-05",
-    bans: (a) => !!a.trip.season && !!a.months && !a.months.some((x) => a.trip.season!.great.includes(x) || a.trip.season!.ok.includes(x)) },
+  { id: "month", says: "A trip with a season is left out in a month that is neither great nor OK for it; for a season of several months, when it is great or OK in fewer than half of them.", decided: "Dulan, 2026-12-05; several months: Dulan, 2026-12-15, home-answers review",
+    bans: (a) => !shownIn(a.trip.season, a.months) },
 ]);
 /** The first rule that bans this trip, or null. */
 export const banOf = (a: BanAsk) => BANS.find((b) => b.bans(a))?.id ?? null;
@@ -215,8 +220,8 @@ export const SCORE = withWords<{ id: string; part: (c: ScoreAsk) => number }>([
   { id: "group", rules: ["groupNotListed"],
     part: (c) => (!c.who || c.trip.whoFor.includes(c.who) ? 1 : RULES.groupNotListed.value) },
   // A month neither great nor OK is a ban (BANS), so here: great 1, OK `RULES.monthOk`; no month and a trip great in only 1–2 months `RULES.shortSeasonNoMonth`.
-  { id: "month", rules: ["monthOk", "shortSeasonNoMonth"],
-    part: (c) => (!c.trip.season ? 1 : c.when ? (monthsOf(c.when).some((x) => c.trip.season!.great.includes(x)) ? 1 : RULES.monthOk.value) : c.trip.season.great.length <= 2 ? RULES.shortSeasonNoMonth.value : 1) },
+  { id: "month", rules: ["monthOk", "shortSeasonNoMonth", "pillHalf"],
+    part: (c) => (!c.trip.season ? 1 : c.when ? (greatIn(c.trip.season, monthsOf(c.when)) ? 1 : RULES.monthOk.value) : c.trip.season.great.length <= 2 ? RULES.shortSeasonNoMonth.value : 1) },
   { id: "shortSeason", rules: ["shortSeasonWider"],
     part: (c) => (c.only && c.when ? RULES.shortSeasonWider.value : 1) },
   { id: "tripLength", rules: ["shortTrip", "longTrip"],
@@ -293,10 +298,11 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
 }
 type Ranked = ReturnType<typeof rankTrips>[number];
 
-/** Family-named trips last for solo and friends (Dulan, 2026-12-15): their rows leave out the family-named trips, unless nothing else is left.
- * `who` is the match group ("solo", "friends"). The same rule on home (matchTrips) and in Kotiya (fitsFor). */
+/** Family-named trips last for every group but families (Dulan, 2026-12-15; all groups and no group since the home-answers review):
+ * their rows leave out the family-named trips, unless nothing else is left. `who` is the match group ("solo", "couples"…; null: no group, "none").
+ * The same rule on home (matchTrips) and in Kotiya (fitsFor). */
 export function familyLast<R>(who: string | null | undefined, rows: R[], tripOf: (r: R) => Flagged | undefined): R[] {
-  if (!who || !RULES.familyNamed.value.who.includes(who)) return rows;
+  if (!RULES.familyNamed.value.who.includes(who ?? "none")) return rows;
   const rest = rows.filter((r) => !hasFlag(tripOf(r), "family-named"));
   return rest.length ? rest : rows;
 }
@@ -304,12 +310,16 @@ export function familyLast<R>(who: string | null | undefined, rows: R[], tripOf:
 /** Home's 3 cards: the best fit, a shorter and a longer trip (2+ nights apart, `RULES.otherTrips`), else the next good ones. */
 function pickThree(scored: Ranked[], best: Ranked, feel: readonly Feel[]): [Ranked, Role][] {
   const O = RULES.otherTrips.value, ok = (r: Ranked) => !feel.length || r.fit >= best.fit * O.fit;
-  const shorter = scored.find((r) => ok(r) && r.trip.nights <= best.trip.nights - O.nights);
-  const longer = scored.find((r) => ok(r) && r.trip.nights >= best.trip.nights + O.nights);
+  // Shorter and longer: a trip whose main feeling is one of the guest's tiles first, so a history guest's longer trip is not a beach month
+  // (Dulan, 2026-12-15, home-answers review); none: any trip that fits well enough, as before.
+  const mine = (r: Ranked) => !feel.length || feel.includes(r.trip.main as Feel);
+  const find = (is: (r: Ranked) => boolean) => scored.find((r) => ok(r) && mine(r) && is(r)) ?? scored.find((r) => ok(r) && is(r));
+  const shorter = find((r) => r.trip.nights <= best.trip.nights - O.nights);
+  const longer = find((r) => r.trip.nights >= best.trip.nights + O.nights);
   const pick: [Ranked, Role][] = [[best, "best"]];
   if (shorter) pick.push([shorter, "shorter"]);
   if (longer) pick.push([longer, "longer"]);
-  for (const r of scored) { if (pick.length >= 3) break; if (ok(r) && !pick.some((p) => p[0] === r)) pick.push([r, "also"]); }
+  for (const is of [mine, () => true]) for (const r of scored) { if (pick.length >= 3) break; if (ok(r) && is(r) && !pick.some((p) => p[0] === r)) pick.push([r, "also"]); }
   return pick;
 }
 
@@ -338,8 +348,16 @@ export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, 
   if (!scored.length) return [];
   // Best fit: the one choice of home and Kotiya (pickTrip), else the best score.
   const g = { first: feel[0], honey: !!ask.hm || ask.who === "honeymoon", n: null, months: when ? monthsOf(when) : null, who: ask.who };
-  const p = pickTrip(trips, scored, (r) => r.trip.slug, (r) => r.marked, g, (slug) => scored.some((r) => r.trip.slug === slug));
-  const best = scored.find((r) => r.trip.slug === p?.slug) ?? scored[0];
+  // A season of several months (not Kotiya's one month; Dulan, 2026-12-15, home-answers review): a "good for" trip must be great in at least
+  // half of them (the Honeymooners' own trip excepted: it shows its month note); the first tile's main-feeling trip still wins (a great one first,
+  // `pickTrip`) when it is great in half of them or at least OK in all of them; else the best trip
+  // that is great in half of them, when one is left.
+  const pill = (g.months?.length ?? 0) > 1, greatHalf = (r: Ranked) => !pill || greatIn(r.trip.season, g.months);
+  const p = pickTrip(trips, scored, (r) => r.trip.slug, (r) => r.marked, g, (slug, e) => scored.some((r) => r.trip.slug === slug && (e.for === "honeymoon" || greatHalf(r))));
+  const okAll = (r: Ranked) => !pill || !r.trip.season || g.months!.every((m) => r.trip.season!.great.includes(m) || r.trip.season!.ok.includes(m));
+  const honeyOwn = (r: Ranked) => g.honey && !!r.trip.goodFor?.some((e) => e.for === "honeymoon");
+  const best = (p?.how === "first" ? scored.find((r) => r.trip.slug === p.slug && (greatHalf(r) || okAll(r) || honeyOwn(r))) : undefined)
+    ?? scored.find(greatHalf) ?? scored.find((r) => r.trip.slug === p?.slug) ?? scored[0];
   const used = new Set<string>();
   return pickThree(scored, best, feel).map(([r, role]) => {
     // 2 lines, one for each tile tapped (a lone tile fills both). Different lines on each card (Dulan, 2026-12-06):

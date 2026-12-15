@@ -242,7 +242,7 @@ export function fitsFor(a: Answers, trips: Record<string, PlannerTrip>, m: Match
       return { slug: r.trip.slug, nights: r.trip.nights, fit: r.fit, marked: r.marked, s };
     })
     .sort((x, y) => y.s - x.s || Math.abs(x.nights - n) - Math.abs(y.nights - n) || (x.slug < y.slug ? -1 : 1));
-  return familyLast(a.who ? MATCH_WHO[a.who] : null, list, (r) => trips[r.slug]); // family-named trips last for solo and friends (Dulan, 2026-12-15)
+  return familyLast(a.who ? MATCH_WHO[a.who] : null, list, (r) => trips[r.slug]); // family-named trips last for every group but families (Dulan, 2026-12-15)
 }
 
 

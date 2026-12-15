@@ -50,9 +50,9 @@ describe("Oct–Nov trips", () => {
     const D = await getPlannerData();
     expect(chooseTrip(family(), D.trips, D.match, D.things).slug).toBe("little-trackers");
   }, 120_000);
-  it("Kotiya's price = the trip page = Book, for 2 adults at each hotel level, on both trips", async () => {
+  it("Kotiya's price = the trip page = Book, for a family and for 2 slow travellers at each hotel level, on both trips", async () => {
     const D = await getPlannerData();
-    for (const [slug, a0] of [["little-trackers", family({ who: "couple", kids: undefined, ages: undefined })], ["culture-temples", { who: "slow", ssize: 2, mon: 9, len: 5, feel: ["hist"], do: [] } as Answers]] as const)
+    for (const [slug, a0] of [["little-trackers", family()] /* a family-named trip: couples no longer get it (Dulan, 2026-12-15, home-answers review) */, ["culture-temples", { who: "slow", ssize: 2, mon: 9, len: 5, feel: ["hist"], do: [] } as Answers]] as const)
       for (const level of ["Simple", "Boutique", "Luxury"] as const) {
         const a = { ...a0, level, tpick: slug }, t = chooseTrip(a, D.trips, D.match, D.things);
         expect(t.slug, `${slug} ${level}`).toBe(slug);
