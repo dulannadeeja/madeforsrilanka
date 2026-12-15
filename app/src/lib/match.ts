@@ -77,7 +77,7 @@ const summer = (when: When | null | undefined) => { const m = when ? monthsOf(wh
  * picks the trip for min–max nights in these months (at least half of the guest's months). noMonth: also with no month; anyNights: picked even
  * when Kotiya cannot set it to the nights (it then says its own length); home: home's Best fit (home asks no nights). rank: the order they are checked. */
 export type GoodFor = { for: string; rank: number; min?: number; max?: number; months?: number[]; noMonth?: boolean; anyNights?: boolean; home?: boolean };
-/** The first-tile rule, part 1 (Dulan, 2026-12-14; replaces the Ayurveda night ranges, the honeymoon trips and the tea and wildlife trips):
+/** The first-tile rule, part 1 (Dulan, 2026-12-14):
  * the first entry, by rank, for the guest's first tile or the Honeymooners group whose nights and months fit, and whose trip `ok` accepts
  * (home: the trip is ranked; Kotiya: it fits the nights unless `anyNights`). n null: home (only `home` entries, no nights). */
 export function goodPick(trips: readonly MatchTrip[], g: { first?: string | null; honey: boolean; n: number | null; months: readonly number[] | null },
@@ -159,7 +159,7 @@ export const banOf = (a: BanAsk) => BANS.find((b) => b.bans(a))?.id ?? null;
 
 /** Focus weight: a trip with no fitting day keeps 60% of its score (tested over 1,110 asks, 2026-12-05). */
 const FB = RULES.focusBase.value;
-/** "Fewer hotel changes": a trip with too many one-night stops scores x0.4 (-60%; was x0.6; Dulan 2026-12-14, the number is the builder's, to confirm). */
+/** "Fewer hotel changes": a trip with too many one-night stops scores x0.4 (-60%; Dulan 2026-12-14, the number is the builder's, to confirm). */
 export const FEWER = RULES.fewerHotelChanges.value;
 /** What a score part knows about a trip and the answers. */
 type ScoreAsk = { T: MatchTrip; D: readonly (MatchDay & { coast: number; place: string })[]; days: readonly MatchDay[]; route: { variant?: string } | null;

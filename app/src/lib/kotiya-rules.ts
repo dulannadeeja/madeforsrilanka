@@ -25,7 +25,7 @@ export const RULES = {
   octoberWetShare: r(2, "October, no Beaches tile: a trip loses twice its share of nights on the wet coast.", "Dulan, 2026-12-13 (number: builder)"),
   roughSea: r({ nights: 4, factor: 0.5 }, "May–Sep: a trip with 4+ south-west beach nights scores half.", "Dulan, 2026-12-14"),
   // --- Pace and the guest's own answers ---
-  fewerHotelChanges: r(0.4, "\"Fewer hotel changes\": a trip with mostly one-night stops.", "Dulan, 2026-12-14 (x0.4, was x0.6)"),
+  fewerHotelChanges: r(0.4, "\"Fewer hotel changes\": a trip with mostly one-night stops.", "Dulan, 2026-12-14"),
   noHardClimbs: r(0.6, "\"No hard climbs\": a trip with a Hard day.", "Dulan, 2026-12-06"),
   beenBefore: r(0.6, "\"Been here before\": a trip on the classic loop.", "Dulan, 2026-12-06"),
   favourite: r(1.05, "Kotiya's favourite trip.", "Dulan, 2026-12-05"),

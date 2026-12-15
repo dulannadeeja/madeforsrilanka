@@ -14,7 +14,7 @@ import { AYUR_SUMMER_LONG, FEEL_TAGS, LEVELS, NEEDS, type Feel, type Need } from
 export { AYUR_SUMMER_LONG, FEEL_TAGS, LEVELS, NEEDS, type Feel, type Need };
 import { hasFlag, type Flagged } from "@/lib/trips/flags";
 
-/** "honeymoon": Honeymooners, a group of its own (Dulan, 2026-12-10; replaces the couple's honeymoon question). */
+/** "honeymoon": Honeymooners, a group of its own (Dulan, 2026-12-10). */
 export type Who = "friends" | "couple" | "honeymoon" | "family" | "slow" | "solo";
 export type Answers = {
   who?: Who; kids?: string; ages?: "u5" | "5-12" | "teen" | "mix"; size?: number; ssize?: number; mob?: 0 | 1;
@@ -303,11 +303,11 @@ function choose(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData): {
   if (!n) return { t: startTrip(trips)!, how: "start" };
   const L = fitsFor(a, trips, m);
   if (a.tpick && L.some((r) => r.slug === a.tpick)) return { t: by(a.tpick), how: "pick" };
-  // The first-tile rule (Dulan, 2026-12-14; replaces the Ayurveda night ranges, the honeymoon trip and the tea and wildlife trips): Honeymooners
+  // The first-tile rule (Dulan, 2026-12-14): Honeymooners
   // pick from their own trips, else the first tile from the trips with its main feeling, among the trips that fit the nights and the month.
   const inRank = new Set(ranked(a, m, n, trips).map((r) => r.T.slug)), fits = new Set(L.map((r) => r.slug));
   // The same choice as home (pickTrip, review step D): "good for", then the first tile's main feeling, then the best that fits.
-  // "Anything special?" never changes the trip (Dulan, 2026-12-14; replaces the 2026-12-06 chip rule): the best trip for the tiles stays; a chip's
+  // "Anything special?" never changes the trip (Dulan, 2026-12-14): the best trip for the tiles stays; a chip's
   // thing it can add is pre-ticked (`chipAdds`), and one it cannot add is named on the result ("Not on this trip: …", `Plan.spAsk`).
   const p = pickTrip(m.trips, L, (r) => r.slug, (r) => r.marked, { first: a.feel?.[0], honey: isHoneymoon(a), n, months: typeof a.mon === "number" ? [a.mon] : null },
     (slug, e) => !!trips[slug] && inRank.has(slug) && (!!e.anyNights || fits.has(slug)));
@@ -317,7 +317,7 @@ function choose(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData): {
   const reach = (t: PlannerTrip) => { const lo = t.nights - canCut(a, t), hi = Math.min(t.nights + MAX_LONGER, STRETCH * t.nights); return n < lo ? lo - n : n > hi ? n - hi : 0; };
   const near = ranked(a, m, n, trips).filter((r) => !!trips[r.T.slug]).map((r) => trips[r.T.slug]).reduce<PlannerTrip | null>((x, y) => (!x || reach(y) < reach(x) ? y : x), null);
   if (near) return { t: near, how: "closest" };
-  // The start trips (flags start-summer / start-main; Dulan, 2026-12-15), shortest first: on a tie the shorter one, as the old lists were ordered.
+  // The start trips (flags start-summer / start-main; Dulan, 2026-12-15), shortest first, so on a tie the shorter one wins.
   const core = Object.values(trips).filter((t) => hasFlag(t, isSummer(a.mon) ? "start-summer" : "start-main")).sort((x, y) => x.nights - y.nights || (x.slug < y.slug ? -1 : 1)).filter((t) => allowed(a, t));
   return { t: core.reduce((x, y) => (Math.abs(y.nights - n) < Math.abs(x.nights - n) ? y : x)), how: "closest" };
 }
