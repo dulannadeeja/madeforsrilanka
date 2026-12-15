@@ -54,7 +54,8 @@ Dulan froze it on 2026-12-15 after clearing every doubt (see `decisions.md`, the
 
 Dulan asked for it on 2026-12-15 and answered the 5 "how" questions. It is not started yet: run it in a new session.
 - Plan and answers: `research/kotiya-testing/full-test-plan-2026-12-15.md`
-- Scope: home and the planner. Experts: all 4. Side effects: list every one, Dulan decides. New trips: an idea list only. Suggestions: one at a time.
+- Scope: home and the planner, with every kind of group (23 group types × every tile and pair × every month × 3–35 nights; pairwise for the other answers; every thing to do ticked once; 80 real-life groups). Experts: all 4. Side effects: list every one, Dulan decides. New trips: an idea list only. Suggestions: one at a time, every proven fault, with full reports (see the plan's "Reports" section).
+- Rule for the test: group size and hotel level never change the trip, only the price.
 - Kotiya stays frozen while testing. Every fix is measured on a scratch branch before it is proposed.
 - No AI in Kotiya (Dulan, 2026-12-15: "No need ai").
 
