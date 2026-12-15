@@ -87,9 +87,9 @@ describe("trip match rules", () => {
     const th = { park: { name: "Park", feelings: ["wild"], months: [0, 1, 2] }, lake: { name: "Lake", feelings: ["wild"], months: null } };
     const R = (when: number[]) => rankTrips({ feel: ["wild"], when }, [T("park", ["park"]), T("lake", ["lake"])], th);
     expect(R([0])[0].score).toBeCloseTo(R([0])[1].score);
-    const off = R([6]), park = off.find((r) => r.T.slug === "park")!, lake = off.find((r) => r.T.slug === "lake")!;
+    const off = R([6]), park = off.find((r) => r.trip.slug === "park")!, lake = off.find((r) => r.trip.slug === "lake")!;
     expect(park.closed).toEqual(["park"]);
     expect(park.score).toBeCloseTo(lake.score * 0.85);
-    expect(R([2, 6]).find((r) => r.T.slug === "park")!.closed).toEqual([]); // a chip with one open month: no loss
+    expect(R([2, 6]).find((r) => r.trip.slug === "park")!.closed).toEqual([]); // a chip with one open month: no loss
   });
 });

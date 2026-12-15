@@ -11,6 +11,8 @@ import { ayxAllowed, treatmentFor, treatmentOptional } from "./treatment";
 import { secondVisits, swapDays, swapIds } from "./swap";
 
 export type Style = "Couple" | "Family" | "Honeymoon" | "Friends" | "Solo";
+/** The guest's plan for one trip. Short field names (`xn`, `nd`, `cut`, `sug`) are the keys of the trip page link, kept short on
+ * purpose (review, 2026-12-15): links Kotiya and our emails already sent must keep working, so they are never renamed. */
 export type Plan = {
   adults: number; kids: number[]; rooms: number | null; style: Style; level: HotelLevel; hs: Record<string, HotelLevel>; own: boolean;
   nd: number; // nights changed: > 0 beach nights at the end, < 0 shorter

@@ -81,7 +81,11 @@ export type PlannerTrip = { slug: string; name: string; nights: number; maxShort
   swapped?: { months: number[]; ids: string[]; trip: PlannerTrip };
   /** Set when tripsFor used `swapped`: Kotiya's link carries `swap=`, so the trip page swaps the same days. */
   swap?: string[] };
-export type PlannerThing = { chip?: string | null; chipRank?: number | null; openInstead?: string[]; id: string; name: string; place?: string | null; kids: boolean; effort: string | null; feelings: string[]; months: number[] | null; offNote: string | null; image: string | null; timeText: string | null; popularity: number };
+export type PlannerThing = {
+  id: string; name: string; place?: string | null; kids: boolean; effort: string | null; feelings: string[]; months: number[] | null;
+  offNote: string | null; image: string | null; timeText: string | null; popularity: number;
+  chip?: string | null; chipRank?: number | null; openInstead?: string[];
+};
 
 /**
  * "Help me choose": the whole holiday with flights → nights in Sri Lanka (1–2 days kept for flights).
@@ -90,7 +94,8 @@ export type PlannerThing = { chip?: string | null; chipRank?: number | null; ope
 export const HOLIDAYS = [5, 7, 10, 19, 28] as const;
 /** What calls you (Dulan, 2026-12-04): the 6 tiles and their photos, in order. The words are Plan.feel.<id>.name and .sub in messages. */
 /** The 6 feelings that are also Things to do filters; the planner and home add Ayurveda (TRIP_FEELS). */
-export const FEELS: [Feel, string][] = [["wild", "yala-main"], ["beach", "feel-beach-hiriketiya-surf"], ["hist", "feel-sigiriya-sunset"], ["tea", "feel-tea-gregory-lake"], ["adv", "feel-adventure-ella-zipline"], ["loc", "feel-local-cooking"]];
+export const FEELS: [Feel, string][] = [["wild", "yala-main"], ["beach", "feel-beach-hiriketiya-surf"], ["hist", "feel-sigiriya-sunset"],
+  ["tea", "feel-tea-gregory-lake"], ["adv", "feel-adventure-ella-zipline"], ["loc", "feel-local-cooking"]];
 /** The tiles of "What calls you?" on home and in the planner: the 6 feelings and Ayurveda (Dulan, 2026-12-10). Its photo is a SAMPLE (a garden) until a real Ayurveda photo comes. */
 export const TRIP_FEELS: [Feel, string][] = [...FEELS, ["ayur", "things/peradeniya-gardens-1"]];
 /** Up to 3 tiles (Dulan, 2026-12-10); a 4th tap takes off the oldest. */
@@ -218,18 +223,24 @@ const ranked = (a: Answers, m: MatchData, n: number, trips: Record<string, Plann
 /**
  * The trips the match ranks for these answers (Dulan, 2026-12-06; the mockup's kFits): the same score as home "Plan your kind of trip"
  * for the guest's month, group and tiles, without its length factor. Only trips that can be set to the guest's nights count
- * (shorter by as many nights as Kotiya can cut (canCut), or up to RULES.maxLonger nights longer, at most RULES.stretch times its nights, when the trip can hold them (canHold), and at least RULES.shrink times its nights); each night added or taken off lowers the score (`RULES.nightChange`).
+ * (shorter by as many nights as Kotiya can cut (canCut), or up to RULES.maxLonger nights longer, at most RULES.stretch times its nights,
+ * when the trip can hold them (canHold), and at least RULES.shrink times its nights); each night added or taken off lowers the score
+ * (`RULES.nightChange`).
  */
 export function fitsFor(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData) {
   trips = tripsFor(trips, a.mon, wantsAyur(a)); // the route of the guest's month (Dulan, 2026-12-12)
   const n = nights(a), been = !!a.sp?.includes("been");
   if (!n) return [];
   const list = ranked(a, m, n, trips)
-    .filter((r) => !!trips[r.T.slug])
-    .filter((r) => canHold(a, trips[r.T.slug], n) && n >= r.T.nights - canCut(a, trips[r.T.slug]))
-    .filter((r) => n <= RULES.stretch.value * r.T.nights)
-    .filter((r) => n >= RULES.shrink.value * r.T.nights)
-    .map((r) => ({ slug: r.T.slug, nights: r.T.nights, fit: r.fit, marked: r.marked, s: (r.score / r.lf) * Math.max(RULES.nightChange.value.floor, 1 - RULES.nightChange.value.perNight * Math.abs(n - r.T.nights)) * (been && classicLoop(r.T) ? RULES.beenBefore.value : 1) }))
+    .filter((r) => !!trips[r.trip.slug])
+    .filter((r) => canHold(a, trips[r.trip.slug], n) && n >= r.trip.nights - canCut(a, trips[r.trip.slug]))
+    .filter((r) => n <= RULES.stretch.value * r.trip.nights)
+    .filter((r) => n >= RULES.shrink.value * r.trip.nights)
+    .map((r) => {
+      const change = Math.max(RULES.nightChange.value.floor, 1 - RULES.nightChange.value.perNight * Math.abs(n - r.trip.nights));
+      const s = (r.score / r.parts.tripLength) * change * (been && classicLoop(r.trip) ? RULES.beenBefore.value : 1); // home's trip length divided out
+      return { slug: r.trip.slug, nights: r.trip.nights, fit: r.fit, marked: r.marked, s };
+    })
     .sort((x, y) => y.s - x.s || Math.abs(x.nights - n) - Math.abs(y.nights - n) || (x.slug < y.slug ? -1 : 1));
   return familyLast(a.who ? MATCH_WHO[a.who] : null, list, (r) => trips[r.slug]); // family-named trips last for solo and friends (Dulan, 2026-12-15)
 }
@@ -247,7 +258,10 @@ function addOk(a: Answers, x: PlannerThing | undefined): x is PlannerThing {
 const spIn = (t: PlannerTrip, c: Exclude<Special, "been">, things: Record<string, PlannerThing>) => t.chip === c || chipThings(c, things).some((id) => t.included.includes(id));
 const spAdd = (a: Answers, t: PlannerTrip, c: Exclude<Special, "been">, things: Record<string, PlannerThing>) => chipThings(c, things).find((id) => t.adds.includes(id) && addOk(a, things[id]));
 /** A chip the guest's plan really has: in the trip, or its thing kept in "Anything you'd love to do?". */
-export const specialMet = (a: Answers, t: PlannerTrip, c: Exclude<Special, "been">, things: Record<string, PlannerThing>) => { const id = spAdd(a, t, c, things); return spIn(t, c, things) || (!!id && !!a.do?.includes(id)); };
+export const specialMet = (a: Answers, t: PlannerTrip, c: Exclude<Special, "been">, things: Record<string, PlannerThing>) => {
+  const id = spAdd(a, t, c, things);
+  return spIn(t, c, things) || (!!id && !!a.do?.includes(id));
+};
 export const hasSpecial = (a: Answers, t: PlannerTrip, c: Exclude<Special, "been">, things: Record<string, PlannerThing>) => spIn(t, c, things) || !!spAdd(a, t, c, things);
 /** The things Kotiya adds for ticked chips the trip does not already have, and the honeymoon trip's extra for the first tile
  * (ticked in "Anything you'd love to do?"). */
@@ -277,7 +291,7 @@ export type TripWhy = { slug: string; how: ChosenHow; tiles: Feel[]; month: "gre
 
 export function whyTrip(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData): TripWhy {
   const { t, how } = choose(a, trips, m), n = nights(a), feel = (a.feel ?? []) as Feel[];
-  const r = n ? ranked(a, m, n, tripsFor(trips, a.mon, wantsAyur(a))).find((x) => x.T.slug === t.slug) : undefined;
+  const r = n ? ranked(a, m, n, tripsFor(trips, a.mon, wantsAyur(a))).find((x) => x.trip.slug === t.slug) : undefined;
   const mt = m.trips.find((x) => x.slug === t.slug), mon = typeof a.mon === "number" ? a.mon : null;
   const month = mon === null || !mt?.season ? null : mt.season.great.includes(mon) ? "great" : mt.season.ok.includes(mon) ? "ok" : null;
   // "tiles" and "focus" are how well the trip fits, not a rule that lowers it
@@ -307,7 +321,7 @@ function choose(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData): {
   if (a.tpick && L.some((r) => r.slug === a.tpick)) return { t: by(a.tpick), how: "pick" };
   // The first-tile rule (Dulan, 2026-12-14): Honeymooners
   // pick from their own trips, else the first tile from the trips with its main feeling, among the trips that fit the nights and the month.
-  const inRank = new Set(ranked(a, m, n, trips).map((r) => r.T.slug)), fits = new Set(L.map((r) => r.slug));
+  const inRank = new Set(ranked(a, m, n, trips).map((r) => r.trip.slug)), fits = new Set(L.map((r) => r.slug));
   // The same choice as home (pickTrip, review step D): "good for", then the first tile's main feeling, then the best that fits.
   // "Anything special?" never changes the trip, except "Been here before" (it lowers the classic loop; Dulan, 2026-12-14 and 2026-12-15): the best trip for the tiles stays; a chip's
   // thing it can add is pre-ticked (`chipAdds`), and one it cannot add is named on the result ("Not on this trip: …", `Plan.spAsk`).
@@ -317,7 +331,7 @@ function choose(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData): {
   // No trip reaches the nights (Dulan, 2026-12-15): the trip for this group and month that comes closest
   // (it is cut or stretched as far as it goes; the nights line says "closest"), the better score on a tie.
   const reach = (t: PlannerTrip) => { const lo = t.nights - canCut(a, t), hi = Math.min(t.nights + RULES.maxLonger.value, RULES.stretch.value * t.nights); return n < lo ? lo - n : n > hi ? n - hi : 0; };
-  const near = ranked(a, m, n, trips).filter((r) => !!trips[r.T.slug]).map((r) => trips[r.T.slug]).reduce<PlannerTrip | null>((x, y) => (!x || reach(y) < reach(x) ? y : x), null);
+  const near = ranked(a, m, n, trips).filter((r) => !!trips[r.trip.slug]).map((r) => trips[r.trip.slug]).reduce<PlannerTrip | null>((x, y) => (!x || reach(y) < reach(x) ? y : x), null);
   if (near) return { t: near, how: "closest" };
   // The start trips (flags start-summer / start-main; Dulan, 2026-12-15), shortest first, so on a tie the shorter one wins.
   const all = startTrips(trips, isSummer(a.mon) ? "start-summer" : "start-main"), core = all.filter((t) => allowed(a, t));
@@ -432,7 +446,9 @@ function beachKmOf(t: PlannerTrip, c: PlannerCost, nd: number, xn: Record<string
 /** The price of the chosen trip with every answer applied (the price engine's priceTrip). */
 export function planPrice(a: Answers, t: PlannerTrip, s: PriceSettings, prices: Record<string, ExperiencePrice>, vehicles: Record<string, VehicleCost> = {}) {
   const [ad] = people(a), { nd, xn, cut } = kotiyaNights(a, t), c = t.cost, drop = noClimb(a) ? t.hardInc : [], stopNights = sum(xn);
-  const cost = c && { km: c.km - (noClimb(a) && t.hardInc.length ? c.noClimbKm ?? 0 : 0) + (nd > 0 ? beachKmOf(t, c, nd, xn, cut) : 0) + (a.do ?? []).reduce((x, id) => x + (c.addKm[id] ?? 0), 0), tickets: c.tickets.filter((k) => !drop.some((x) => x.id === k.id)), vehicles };
+  const km = c && c.km - (noClimb(a) && t.hardInc.length ? c.noClimbKm ?? 0 : 0) + (nd > 0 ? beachKmOf(t, c, nd, xn, cut) : 0)
+    + (a.do ?? []).reduce((x, id) => x + (c.addKm[id] ?? 0), 0);
+  const cost = c && { km: km as number, tickets: c.tickets.filter((k) => !drop.some((x) => x.id === k.id)), vehicles };
   return priceTrip({ ...(cost ? { cost } : {}), adults: ad, childAges: childAges(a), level: a.level ?? "Boutique", beachNights: Math.max(0, nd), shorterBy: Math.max(0, -nd) + sum(cut), stopNights,
     tickets: (t.tickets ?? []).filter((k) => !drop.some((x) => x.id === k.id)),
     honeymoon: isHoneymoon(a), ayurvedaAddon: wantsAyur(a) && !t.treatment, treatment: treatmentFor(t, t.treatment, wantsAyur(a)), addOnIds: a.do ?? [], removed: drop }, t.nights, s, prices);

@@ -23,7 +23,7 @@ const trip = (x: Partial<Answers>) => chooseTrip(ask(x), P.trips, P.match, P.thi
 const main = (slug: string) => M.trips.find((t: MatchTrip) => t.slug === slug)?.main;
 const best = (feel: string[], who: string | null, when: string | number[] | null) => matchTrips({ feel, who, when } as never, M.trips, M.things)[0].slug;
 /** The score parts of every ranked trip for one home-style ask: slug → part id → value. */
-const parts = (a: Partial<Ask> & { feel: Ask["feel"] }) => Object.fromEntries(rankTrips(a as Ask, M.trips, M.things).map((r) => [r.T.slug, r.parts]));
+const parts = (a: Partial<Ask> & { feel: Ask["feel"] }) => Object.fromEntries(rankTrips(a as Ask, M.trips, M.things).map((r) => [r.trip.slug, r.parts]));
 /** Kotiya's ranking value for one trip at the guest's nights (fitsFor), or undefined when it does not fit. */
 const fit = (a: Answers, slug: string) => fitsFor(a, tripsFor(P.trips, a.mon as number), P.match).find((r) => r.slug === slug)?.s;
 const FAMILY = { who: "family", kids: "2,1", ages: "5-12" } as const;
@@ -121,7 +121,7 @@ describe("Stage 2, the score (SCORE in match.ts): parts multiplied in order", ()
   it("group, groupNotListed: a trip not listed for the guest's group scores half; no group, no change", () => {
     const solo = parts({ feel: ["hist"], who: "solo", when: [1] });
     expect(solo["deep-dive"].group).toBe(RULES.groupNotListed.value);
-    for (const r of rankTrips({ feel: ["hist"], who: "solo", when: [1] }, M.trips, M.things)) expect(r.parts.group, r.T.slug).toBe(r.T.whoFor.includes("solo") ? 1 : RULES.groupNotListed.value);
+    for (const r of rankTrips({ feel: ["hist"], who: "solo", when: [1] }, M.trips, M.things)) expect(r.parts.group, r.trip.slug).toBe(r.trip.whoFor.includes("solo") ? 1 : RULES.groupNotListed.value);
     expect(Object.values(parts({ feel: ["hist"], when: [1] })).every((p) => p.group === 1)).toBe(true);
   });
   it("month, monthOk, shortSeasonNoMonth: an OK month scores x0.7, a great one 1; no month and a trip great in only 1–2 months x0.6", () => {
@@ -138,9 +138,9 @@ describe("Stage 2, the score (SCORE in match.ts): parts multiplied in order", ()
   it("tripLength, shortTrip, longTrip: a trip under 5 nights x0.8, over 16 nights x0.85 (home only: Kotiya divides it out)", () => {
     const { shortTrip: s, longTrip: l } = RULES;
     for (const r of rankTrips({ feel: ["beach"], who: "couples", when: [1] }, M.trips, M.things))
-      expect(r.parts.tripLength, r.T.slug).toBe(r.T.nights < s.value.under ? s.value.factor : r.T.nights > l.value.over ? l.value.factor : 1);
-    const ranked = rankTrips({ feel: ["beach"], who: "couples", when: [1] }, P.match.trips, P.match.things).find((r) => r.T.slug === "beach-romance")!;
-    near(fit(ask({ who: "couple", mon: 1, len: ranked.T.nights, feel: ["beach"] }), "beach-romance"), ranked.score / ranked.lf);
+      expect(r.parts.tripLength, r.trip.slug).toBe(r.trip.nights < s.value.under ? s.value.factor : r.trip.nights > l.value.over ? l.value.factor : 1);
+    const ranked = rankTrips({ feel: ["beach"], who: "couples", when: [1] }, P.match.trips, P.match.things).find((r) => r.trip.slug === "beach-romance")!;
+    near(fit(ask({ who: "couple", mon: 1, len: ranked.trip.nights, feel: ["beach"] }), "beach-romance"), ranked.score / ranked.parts.tripLength);
   });
   it("closedThings, closedThing: -15% for each included thing closed in all the guest's months", () => {
     const oct = parts({ feel: ["wild"], who: "couples", when: [9] });
@@ -250,12 +250,12 @@ describe("The one choice (pickTrip in match.ts): good-for entry, then main feeli
   });
   it("otherTrips: the other trips shown fit at least half as well as the best; home's shorter and longer cards differ by 2+ nights", () => {
     for (const feel of [["beach"], ["wild"], ["hist", "tea"]] as const) for (const when of ["dec-mar", "jun-sep"]) {
-      const q = { feel: [...feel], who: "couples", when } as never, row = Object.fromEntries(rankTrips(q, M.trips, M.things).map((r) => [r.T.slug, r]));
+      const q = { feel: [...feel], who: "couples", when } as never, row = Object.fromEntries(rankTrips(q, M.trips, M.things).map((r) => [r.trip.slug, r]));
       const [b, ...rest] = matchTrips(q, M.trips, M.things).map((r) => row[r.slug]);
       expect(rest.length, `${feel} ${when}`).toBeGreaterThan(0);
       for (const r of rest) {
-        expect(r.fit, `${feel} ${when} ${r.T.slug}`).toBeGreaterThanOrEqual(b.fit * RULES.otherTrips.value.fit);
-        expect(Math.abs(r.T.nights - b.T.nights), `${feel} ${when} ${r.T.slug}`).toBeGreaterThanOrEqual(RULES.otherTrips.value.nights);
+        expect(r.fit, `${feel} ${when} ${r.trip.slug}`).toBeGreaterThanOrEqual(b.fit * RULES.otherTrips.value.fit);
+        expect(Math.abs(r.trip.nights - b.trip.nights), `${feel} ${when} ${r.trip.slug}`).toBeGreaterThanOrEqual(RULES.otherTrips.value.nights);
       }
     }
     for (const mon of [0, 6]) for (const feel of [["beach"], ["wild"]] as const) {

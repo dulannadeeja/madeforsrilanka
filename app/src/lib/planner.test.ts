@@ -129,20 +129,24 @@ describe("Kotiya planner matches the mockup", () => {
     expect(bad).toEqual([]);
     void [outside, kept]; // no longer counted (rules clean-up step 5, Dulan 2026-12-14)
   });
-  it("a tick never changes the trip: every golden set with each single tick the chosen trip offers (Dulan, 2026-12-11)", () => {
-    const bad: string[] = []; let tried = 0;
-    for (const g of G) {
+  // Split in 8 parts (review, 2026-12-15): each part is its own test, so the time and any failure show per part.
+  const ticks = { tried: 0 }, PARTS = 8;
+  it.each([...Array(PARTS).keys()].map((i) => ({ i, part: i + 1 })))("a tick never changes the trip: golden sets, part $part of 8, with each single tick the chosen trip offers (Dulan, 2026-12-11)", ({ i }) => {
+    const bad: string[] = [];
+    for (const g of G.filter((_, j) => j % PARTS === i)) {
       const a: Answers = { ...conv(g.k), level: "Boutique", do: [] };
       if (!nights(a)) continue;
       const t = chooseTrip(a, trips, M, things), also = alsoTrips(a, trips, M, things).map((x) => x.slug).join();
       for (const id of new Set(t.adds)) {
-        const b = { ...a, do: [id] }; tried++;
+        const b = { ...a, do: [id] }; ticks.tried++;
         if (chooseTrip(b, trips, M, things).slug !== t.slug || alsoTrips(b, trips, M, things).map((x) => x.slug).join() !== also) bad.push(`${t.slug} tick ${id} ${JSON.stringify(g.k)}`);
       }
     }
     expect(bad.slice(0, 5)).toEqual([]);
-    expect(tried).toBeGreaterThan(6500); // 6,567 with the first-tile rule (Dulan, 2026-12-14: more sets get a trip with the main feeling, which offers other extras); 6,952 since the three new trips went live (Dulan, 2026-12-13; they win some sets and offer fewer extras); 7,212 since the slow trips were rebuilt (answer 8, Dulan 2026-12-13); 7,557 since Leopards & Whales was rebuilt (2026-12-13), its sets are skipped; 8,182 golden set × tick pairs (9,148 before the 4 Elpitiya things left the add-ons, 2026-12-12)
-  }, 90_000); // about 32 s on a busy machine, over the 30 s default (it timed out before the Elpitiya change too)
+  }, 60_000);
+  it("a tick never changes the trip: every golden set was tried", () => {
+    expect(ticks.tried).toBeGreaterThan(6500); // 6,567 with the first-tile rule (Dulan, 2026-12-14: more sets get a trip with the main feeling, which offers other extras); 6,952 since the three new trips went live (Dulan, 2026-12-13; they win some sets and offer fewer extras); 7,212 since the slow trips were rebuilt (answer 8, Dulan 2026-12-13); 7,557 since Leopards & Whales was rebuilt (2026-12-13), its sets are skipped; 8,182 golden set × tick pairs (9,148 before the 4 Elpitiya things left the add-ons, 2026-12-12)
+  }); // about 32 s on a busy machine, over the 30 s default (it timed out before the Elpitiya change too)
   it("offers Ayurveda trips only with Ayurveda ticked, and honeymoon trips only for a honeymoon (Dulan, 2026-12-10)", () => {
     for (const g of G) {
       const a: Answers = { ...conv(g.k), level: "Boutique", do: g.do };

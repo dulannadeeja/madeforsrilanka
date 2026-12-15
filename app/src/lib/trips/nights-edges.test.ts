@@ -46,7 +46,7 @@ describe("1. the tile weights", () => {
   it("liking.ts and match.ts read the same tile weights from the rules table: 1, 0.6, 0.4 (2026-12-14)", () => {
     const src = (f: string) => readFileSync(new URL(f, import.meta.url), "utf8");
     expect(RULES.tileWeights.value).toEqual([1, 0.6, 0.4]);
-    for (const f of ["../match.ts", "./liking.ts"]) expect(src(f), f).toMatch(/RULES\.tileWeights\.value\[/);
+    for (const f of ["../match.ts", "./liking.ts"]) expect(src(f), f).toMatch(/RULES\.tileWeights\.value\b/);
   });
   it("by behaviour: first, second, third tile; a fourth tile counts nothing; Beaches tail the same", () => {
     const x = thing({ feelings: ["wild"] });
@@ -672,11 +672,14 @@ describe("16. a new beach never gets just 1 night (Dulan, 2026-12-12)", () => {
     expect(planLonger(S2, 2, A(["beach"]), { beachLike: 9 })).toEqual({ xn: {}, nd: 2, sug: {} });
     expect(planLonger([stay({ place: "kandy" }), stay({ day: 1, place: "mirissa", nights: 3 })], 1, A([]))).toEqual({ xn: {}, nd: 1, sug: {} });
   });
-  it("every trip × the sweeps' tile sets × +1…+14: no 1-night new beach at all; a trip that can't hold the nights stops 1 short and fitsFor agrees; Kotiya = trip page = Book", async () => {
-    const bad: string[] = [], held: string[] = []; let n = 0, booked = 0;
-    for (const t of Object.values(D.trips)) for (const [feel, o] of SWEEP) for (let x = 1; x <= 14; x++) {
+  // Split by tile set (review, 2026-12-15): each set is its own test, so a failure names it and the time shows per set.
+  const swept = { n: 0, booked: 0 };
+  const sweepName = ([feel, o]: [Feel[], Partial<Answers>]) => `${feel.join("+") || "no tile"}${o.sp ? " + surf" : ""}`;
+  it.each(SWEEP.map((x) => ({ set: x, name: sweepName(x) })))("every trip × tiles $name × +1…+14: no 1-night new beach at all; a trip that can't hold the nights stops 1 short and fitsFor agrees; Kotiya = trip page = Book", async ({ set: [feel, o] }) => {
+    const bad: string[] = [], held: string[] = [];
+    for (const t of Object.values(D.trips)) for (let x = 1; x <= 14; x++) {
       const a = ask(t, t.nights + x, feel.length ? feel : undefined, o), k = kotiyaNights(a, t, D.things), at = `${t.slug} ${feel}${o.sp ? "+surf" : ""} +${x}`;
-      n++;
+      swept.n++;
       if (oneNightNewBeach(t.stays!, { xn: k.xn, nd: k.nd, sug: {} }, t.east)) bad.push(`${at}: 1 night at a new beach ${JSON.stringify({ xn: k.xn, nd: k.nd })}`);
       const got = nightsDelta(a, t);
       // Held: 1 short with no stop left with room (Dulan, 2026-12-12), or the beaches full at 6 nights each (Dulan, 2026-12-14).
@@ -694,13 +697,15 @@ describe("16. a new beach never gets just 1 night (Dulan, 2026-12-12)", () => {
       const d = pageOf(t, a), p = planPrice(a, t, D.settings, D.prices, D.vehicles);
       if (d.price.total !== p.total || d.nights !== t.nights + got) bad.push(`${at}: page ${d.nights}n ${d.price.total}, Kotiya ${p.total}`);
       for (const [b, nb] of d.beachParts) if (nb === 1 && !t.stays!.some((s) => s.place === b)) bad.push(`${at}: page has 1 night at ${b}`);
-      if (n % 60 === 0 || got < x) { const q = await quote(`trip=${t.slug}&${planQuery(a, t, D.things)}`); if (q?.total !== p.total) bad.push(`${at}: Book ${q?.total}, Kotiya ${p.total}`); booked++; }
+      if (swept.n % 60 === 0 || got < x) { const q = await quote(`trip=${t.slug}&${planQuery(a, t, D.things)}`); if (q?.total !== p.total) bad.push(`${at}: Book ${q?.total}, Kotiya ${p.total}`); swept.booked++; }
     }
-    expect(n).toBe(29 * SWEEP.length * 14); // 26 listed trips with Culture & Temples and Little Trackers (Dulan, 2026-12-12), 29 with the three new trips (Dulan, 2026-12-13)
     expect(bad).toEqual([]);
     void [held, HELD]; // no longer counted (step 6): every held plan is still checked above
-    expect(booked).toBeGreaterThan(10);
-  }, 600_000);
+  }, 120_000);
+  it("every trip × the sweeps' tile sets: every ask was checked, some through Book", () => {
+    expect(swept.n).toBe(29 * SWEEP.length * 14); // 26 listed trips with Culture & Temples and Little Trackers (Dulan, 2026-12-12), 29 with the three new trips (Dulan, 2026-12-13)
+    expect(swept.booked).toBeGreaterThan(10);
+  });
   it("a tick never stops Kotiya short (Dulan, 2026-12-12): the three review cases reach the nights", () => {
     for (const [slug, who, feel, x, tick] of [["tea-hills-trains", "couple", ["beach", "tea"], 7, "peradeniya-gardens"], ["slow-gentle", "couple", ["hist", "loc", "adv"], 13, "whales"], // was ella-rock; with the new route (answer 8, Dulan 2026-12-13) that tick no longer fills the stops
       ["culture-temples", "couple", ["tea"], 7, "mihintale"]] as [string, Answers["who"], Feel[], number, string][]) { // was green-season-east hist +10 trinco-whales; with the extras of 2026-12-13 that tick no longer fills the stops
@@ -720,23 +725,26 @@ describe("16. a new beach never gets just 1 night (Dulan, 2026-12-12)", () => {
       expect(planQuery(a, t, D.things).toString(), at).toContain(tick); // the ticked thing stays in the trip
     }
   });
-  it("every trip × tile sets × +1…+14 × each single tick the trip offers: canHold ⇒ Kotiya reaches the nights, no 1-night new beach; Kotiya = trip page = Book (sampled)", async () => {
-    const SETS: Feel[][] = [[], ["beach"], ["beach", "wild"], ["beach", "hist"], ["beach", "tea"], ["tea", "hist"], ["wild"], ["tea"], ["hist"], ["loc"], ["adv"], ["wild", "beach"], ["hist", "loc", "adv"]];
-    const bad: string[] = []; let n = 0, priced = 0, booked = 0;
-    for (const t of Object.values(D.trips)) for (const feel of SETS) for (let x = 1; x <= 14; x++) for (const tick of [...new Set(t.adds)]) {
+  const SETS: Feel[][] = [[], ["beach"], ["beach", "wild"], ["beach", "hist"], ["beach", "tea"], ["tea", "hist"], ["wild"], ["tea"], ["hist"], ["loc"], ["adv"], ["wild", "beach"], ["hist", "loc", "adv"]];
+  const ticked = { n: 0, priced: 0, booked: 0 };
+  it.each(SETS.map((feel) => ({ feel, name: feel.join("+") || "no tile" })))("every trip × tiles $name × +1…+14 × each single tick the trip offers: canHold ⇒ Kotiya reaches the nights, no 1-night new beach; Kotiya = trip page = Book (sampled)", async ({ feel }) => {
+    const bad: string[] = [];
+    for (const t of Object.values(D.trips)) for (let x = 1; x <= 14; x++) for (const tick of [...new Set(t.adds)]) {
       const a = ask(t, t.nights + x, feel.length ? feel : undefined, { do: [tick] }), k = kotiyaNights(a, t), got = nightsDelta(a, t), at = `${t.slug} ${feel} +${x} ${tick}`;
-      n++;
+      ticked.n++;
       // canHold (tiles only) => Kotiya reaches the nights; with a tick Kotiya may reach further than the tiles alone (the trip is then not offered there).
       if (canHold(a, t, t.nights + x) && got !== x) bad.push(`${at}: canHold true, Kotiya +${got}`);
       if (oneNightNewBeach(t.stays!, { xn: k.xn, nd: k.nd, sug: {} }, t.east)) bad.push(`${at}: 1 night at a new beach`);
-      if (n % 97 === 0) {
-        const d = pageOf(t, a), p = planPrice(a, t, D.settings, D.prices, D.vehicles); priced++;
+      if (ticked.n % 97 === 0) {
+        const d = pageOf(t, a), p = planPrice(a, t, D.settings, D.prices, D.vehicles); ticked.priced++;
         if (d.price.total !== p.total || d.nights !== t.nights + got) bad.push(`${at}: page ${d.nights}n ${d.price.total}, Kotiya ${p.total}`);
-        if (priced % 8 === 0) { const q = await quote(`trip=${t.slug}&${planQuery(a, t, D.things)}`); if (q?.total !== p.total) bad.push(`${at}: Book ${q?.total}, Kotiya ${p.total}`); booked++; }
+        if (ticked.priced % 8 === 0) { const q = await quote(`trip=${t.slug}&${planQuery(a, t, D.things)}`); if (q?.total !== p.total) bad.push(`${at}: Book ${q?.total}, Kotiya ${p.total}`); ticked.booked++; }
       }
     }
     expect(bad.slice(0, 20)).toEqual([]);
-    expect(n).toBeGreaterThan(60_000);
-    expect(booked).toBeGreaterThan(50);
-  }, 600_000);
+  }, 120_000);
+  it("every trip × tile sets × each single tick: every ask was checked, some through Book", () => {
+    expect(ticked.n).toBeGreaterThan(60_000);
+    expect(ticked.booked).toBeGreaterThan(50);
+  });
 });

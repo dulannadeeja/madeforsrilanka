@@ -28,7 +28,10 @@ export function buildStays(days: Day[], things: Record<string, StayThingInfo | u
     if (isDeparture(d)) return;
     const [from, place] = P[day], train = d.included.some((id) => REPLACES_DRIVE.has(id));
     // a thing at the start or on the way counts only its detour, as the trip page counts it (dayLoad)
-    const mk = (id: string, included: boolean): StayThing => { const x = things[id], l = thingLoad(id, place, ld, from); return { id, feelings: x?.feelings ?? [], popularity: x?.popularity ?? 0, total: l.total, drive: l.drive, slot: x?.slot ?? null, slotFixed: x?.slotFixed ?? false, included }; };
+    const mk = (id: string, included: boolean): StayThing => {
+      const x = things[id], l = thingLoad(id, place, ld, from);
+      return { id, feelings: x?.feelings ?? [], popularity: x?.popularity ?? 0, total: l.total, drive: l.drive, slot: x?.slot ?? null, slotFixed: x?.slotFixed ?? false, included };
+    };
     stays.push({ day, place, nights: dayLength(d.dayLabel), road: from !== place && !train ? (leg(from, place, ld.legs, ld.coords)?.minutes ?? 0) : 0, treatment: isTreatment(d),
       things: [...d.included.map((id) => mk(id, true)), ...d.addOns.map((id) => mk(id, false))] });
   });
@@ -37,7 +40,9 @@ export function buildStays(days: Day[], things: Record<string, StayThingInfo | u
 
 /** A stay as sent to the browser: its things without `feelings` and `popularity`, which Kotiya's `things` already has (smaller page). */
 export type SlimStay = Omit<Stay, "things"> & { things: Omit<StayThing, "feelings" | "popularity">[] };
-export const slimStays = (stays: Stay[]): SlimStay[] => stays.map((s) => ({ ...s, things: s.things.map((x) => ({ id: x.id, total: x.total, drive: x.drive, slot: x.slot, slotFixed: x.slotFixed, included: x.included })) }));
+export const slimStays = (stays: Stay[]): SlimStay[] => stays.map((s) => ({
+  ...s, things: s.things.map((x) => ({ id: x.id, total: x.total, drive: x.drive, slot: x.slot, slotFixed: x.slotFixed, included: x.included })),
+}));
 /** The stays back with each thing's feelings and popularity, looked up in `things` (the same values buildStays used). */
 export const fullStays = (stays: SlimStay[], things: Record<string, { feelings: string[]; popularity: number } | undefined>): Stay[] =>
   stays.map((s) => ({ ...s, things: s.things.map((x) => ({ ...x, feelings: things[x.id]?.feelings ?? [], popularity: things[x.id]?.popularity ?? 0 })) }));
@@ -186,7 +191,8 @@ const hasRoom = (s: Stay, xn: Record<string, number>, own: Record<string, number
   s.place !== "airport" && !s.treatment && (xn[s.place] ?? 0) < RULES.addedPerStop.value && !(BEACH.includes(s.place) && own[s.place] >= RULES.beachStay.value);
 /** The stop's best liked add-on not yet ticked or suggested (only liked add-ons are suggested; popularity only orders them). */
 const bestAdd = (s: Stay, ask: LikeAsk, sug: Record<string, string[]>) =>
-  s.things.filter((x) => !x.included && !ask.ticks.includes(x.id) && !(sug[s.place] ?? []).includes(x.id) && liked(x, ask) > 0).reduce<StayThing | null>((b, x) => (!b || thingValue(x, ask) > thingValue(b, ask) ? x : b), null);
+  s.things.filter((x) => !x.included && !ask.ticks.includes(x.id) && !(sug[s.place] ?? []).includes(x.id) && liked(x, ask) > 0)
+    .reduce<StayThing | null>((b, x) => (!b || thingValue(x, ask) > thingValue(b, ask) ? x : b), null);
 
 /**
  * The stop with the biggest gain = its liking + its best add-on (the first in trip order on a tie). `likedOnly`: only a stop with a liked
@@ -246,7 +252,9 @@ export function byLiking(stays: Stay[], extra: number, ask: LikeAsk, o: { east?:
   const sea = beachTailLike(ask), own: Record<string, number> = {};
   for (const s of stays) own[s.place] = (own[s.place] ?? 0) + s.nights;
   const first = beachPlan(own, 1, o.east)[0][0];
-  const tail = sea > 0 ? sea + (o.beachLike ?? Math.max(0, ...stays.filter((s) => s.place === first).flatMap((s) => s.things.filter((x) => !x.included && liked(x, ask) > 0).map((x) => RULES.popularLiked.value * x.popularity / 100)))) : 0; // beachLike: a test seam (nights-edges.test.ts)
+  // beachLike: a test seam (nights-edges.test.ts)
+  const extrasThere = stays.filter((s) => s.place === first).flatMap((s) => s.things.filter((x) => !x.included && liked(x, ask) > 0));
+  const tail = sea > 0 ? sea + (o.beachLike ?? Math.max(0, ...extrasThere.map((x) => RULES.popularLiked.value * x.popularity / 100))) : 0;
   // Only an add-on the guest likes is suggested (Dulan, 2026-12-11); popularity only orders them.
   const best = (s: Stay) => bestAdd(s, ask, sug);
   // At most RULES.beachStay nights in one beach hotel (beachPlan): a beach stop that is full gets no more.

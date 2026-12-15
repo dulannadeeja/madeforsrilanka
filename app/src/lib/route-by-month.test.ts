@@ -28,7 +28,7 @@ describe("route by the guest's month", () => {
     expect(daysFor(T, [6]).flatMap((d) => d.included)).toContain("arugam-bay-surf");
     expect(daysFor(T, [0]).flatMap((d) => d.included)).toContain("weligama-surf");
     expect(daysFor(T, null)).toBe(T.days);
-    const closed = (mon: number) => rankTrips({ feel: [], when: [mon] }, m.trips, m.things).find((r) => r.T.slug === "surf-chill")?.closed;
+    const closed = (mon: number) => rankTrips({ feel: [], when: [mon] }, m.trips, m.things).find((r) => r.trip.slug === "surf-chill")?.closed;
     expect(closed(6)).toEqual([]);
     expect(closed(0)).toEqual([]);
   }, 120_000);
