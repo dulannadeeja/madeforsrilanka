@@ -84,3 +84,11 @@ Only after "yes": unfreeze that one rule (a dated line in decisions.md), build i
 - No AI in Kotiya (Dulan, 2026-12-15: "No need ai").
 - No new trips unless Dulan asks: a missing trip goes into `suggestions.md` as an idea only.
 - No second expert round after the fixes (Dulan, 2026-12-15).
+
+## Dulan's answers (2026-12-15, "Ask me how")
+
+1. Scope: **home + planner**; trip pages get the script check only.
+2. Experts: **all 4** (ground guide, travel agent, guest panel, competitor check).
+3. Side effects: **allowed only when every one is listed, grouped and none is worse; Dulan decides** from the numbers.
+4. Faults that need a new trip: **an idea list only**, with what each would fix; nothing built unless Dulan asks.
+5. Suggestions come **one at a time**, the most important first.
