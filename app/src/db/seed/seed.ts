@@ -11,6 +11,7 @@ import data from "./mockup-data.json";
 import xll from "./xll.json"; // approximate map pins for things to do (the mockup's XLL), samples
 import xsea from "./xsea.json"; // months each thing runs, and why not (the mockup's XSEA, XWHY)
 import PLAIN from "./plain-names.json"; // plain, search-friendly trip names shown first (Dulan, 2026-12-03)
+import STOPS from "./stops.json"; // stops, day words and day swaps (Dulan, 2026-12-15)
 import { flagsOf, goodForOf, mainFeelOf, openInsteadOf, thingChipOf, tripChipOf } from "./first-tile"; // main feeling, good-for, flags and chips (Dulan, 2026-12-14 and 2026-12-15)
 import NEW from "./things-new.json"; // 84 things to do from research/things-to-do, samples (Dulan, 2026-12-05)
 import POP from "./popularity.json"; // popularity 0-100 for Kotiya's picks (Dulan, 2026-12-05)
@@ -32,7 +33,7 @@ const MOST_LOVED = ["the-classic", "full-island", "deep-dive", "family-island", 
 export async function seed(db: Db) {
   await db.transaction(async (tx) => {
     // Trip days and places go before things to do: the database stops a thing from being deleted while they use it (migration 0014).
-    for (const table of [t.tripDays, t.tripRoutes, t.tripGroups, t.trips, t.places, t.experienceOptions, t.experiences, t.hotels,
+    for (const table of [t.tripDays, t.tripRoutes, t.tripGroups, t.trips, t.stopWords, t.places, t.experienceOptions, t.experiences, t.hotels,
       t.roadLegs, t.areas, t.seasonTypes, t.monthNotes, t.priceSettings, t.vehicles, t.driverGuides]) {
       await tx.delete(table);
     }
@@ -58,6 +59,8 @@ export async function seed(db: Db) {
     for (const x of await tx.select({ id: t.experiences.id }).from(t.experiences)) {
       const c = thingChipOf(x.id), o = openInsteadOf(x.id);
       if (c.chip || o.length) await tx.update(t.experiences).set({ chip: c.chip, chipRank: c.chipRank, openInstead: o }).where(eq(t.experiences.id, x.id));
+      const sw = (STOPS.swaps as Record<string, { to: string | null; months: number[] }>)[x.id]; // day swaps (Dulan, 2026-12-15)
+      if (sw) await tx.update(t.experiences).set({ daySwapTo: sw.to, daySwapMonths: sw.months }).where(eq(t.experiences.id, x.id));
     }
     for (const [id, v] of Object.entries(SLOTS)) {
       if (!Array.isArray(v)) continue;
@@ -88,7 +91,14 @@ export async function seed(db: Db) {
       if (rows.some((r) => r.id === id)) continue;
       rows.push({ id, name: v[0], lat: v[1], lng: v[2] });
     }
+    // Stops: kind, coast and extra-night order on the place, the day words in order (Dulan, 2026-12-15: stops in the database)
+    for (const [id, s] of Object.entries(STOPS.stops as Record<string, { kind: string; coast?: string; extraNights?: number }>)) {
+      const r = rows.find((x) => x.id === id);
+      if (!r) throw new Error(`stops.json: stop ${id} is not a place`);
+      Object.assign(r, { stopKind: s.kind, coast: s.coast ?? null, extraNights: s.extraNights ?? null });
+    }
     await tx.insert(t.places).values(rows);
+    await tx.insert(t.stopWords).values((STOPS.words as [string, string][]).map(([word, placeId], position) => ({ position, word, placeId })));
 
     // Road legs: km and minutes (LEGS), towns passed (PASS), tolls (HTOLL). One row per sorted pair.
     const legs = new Map<string, typeof t.roadLegs.$inferInsert>();

@@ -6,10 +6,11 @@ import { chipThings, SPECIALS, type Special } from "@/lib/planner";
 import TRIP_FLAGS from "@/db/seed/trip-flags.json";
 import MOCKUP from "@/db/seed/mockup-data.json";
 import THING_CHIPS from "@/db/seed/thing-chips.json";
-import { BEACH, BEACH_ORDER, EAST_STOPS, HILL_STOPS, PLACE_WORDS, SW_BEACH } from "@/lib/trips/stops";
+import { BEACH, BEACH_ORDER, DAY_SWAPS, EAST_STOPS, HILL_STOPS, PLACE_WORDS, SW_BEACH } from "@/lib/trips/stops";
+import STOPS from "@/db/seed/stops.json";
 
 // The lists of trips, things and stops live in data, not in the code (Dulan, 2026-12-15): trips.flags and trips.chip, experiences.chip,
-// chip_rank and open_instead (seed/trip-flags.json, seed/thing-chips.json, migration 0055) and lib/trips/stops.json.
+// chip_rank and open_instead (seed/trip-flags.json, seed/thing-chips.json, migration 0055) and the stops in places, stop_words and experiences.day_swap_* (migration 0056).
 describe("lists in data", () => {
   it("the trips carry the same lists the code had (2026-12-15)", async () => {
     const D = await getPlannerData(), M = await getMatchData();
@@ -41,14 +42,17 @@ describe("lists in data", () => {
       .toEqual({ yala: ["udawalawe"], minneriya: ["kaudulla", "hurulu"], rafting: ["kitulgala-canyoning"] });
   }, 120_000);
 
-  it("the stops carry the same lists the code had (2026-12-15)", () => {
-    expect([...BEACH].sort()).toEqual(["arugam", "bentota", "galle", "hikkaduwa", "mirissa", "tangalle", "trinco"]);
-    expect(BEACH_ORDER).toEqual({ south: ["mirissa", "galle", "hikkaduwa"], east: ["trinco", "arugam"] });
-    expect(SW_BEACH).toEqual(["mirissa", "galle", "hikkaduwa", "bentota", "tangalle"]);
-    expect(EAST_STOPS).toEqual(["trinco", "arugam"]);
-    expect(HILL_STOPS).toEqual(["nuwara", "ella"]);
-    expect(PLACE_WORDS.length).toBe(21);
-  });
+  it("the stops from the database carry the same lists the code had (2026-12-15)", async () => {
+    await getPlannerData(); // loads the database, and the stops with it (getDb)
+    const sorted = (x: readonly string[]) => [...x].sort();
+    expect(sorted(BEACH)).toEqual(["arugam", "bentota", "galle", "hikkaduwa", "mirissa", "tangalle", "trinco"]);
+    expect({ south: [...BEACH_ORDER.south], east: [...BEACH_ORDER.east] }).toEqual({ south: ["mirissa", "galle", "hikkaduwa"], east: ["trinco", "arugam"] });
+    expect(sorted(SW_BEACH)).toEqual(["bentota", "galle", "hikkaduwa", "mirissa", "tangalle"]);
+    expect(sorted(EAST_STOPS)).toEqual(["arugam", "trinco"]);
+    expect(sorted(HILL_STOPS)).toEqual(["ella", "nuwara"]);
+    expect(PLACE_WORDS.map((w) => w.join(":"))).toEqual(STOPS.words.map((w) => w.join(":"))); // in order: the first match wins
+    expect(Object.fromEntries(Object.entries(DAY_SWAPS))).toEqual({ whales: { to: null, months: [8, 9] }, yala: { to: "udawalawe", months: [8, 9] } });
+  }, 120_000);
 
   it("every trip and thing named in the data exists, and each chip keeps a thing a trip still offers", async () => {
     const D = await getPlannerData(), live = new Set(Object.values(D.trips).flatMap((t) => [...t.adds, ...t.included]));

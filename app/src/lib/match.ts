@@ -112,7 +112,7 @@ const WEIGHT = TILE_WEIGHT;
 const hasFeel = (things: Record<string, MatchThing>, id: string, f: Feel) =>
   !!things[id] && (f === "ayur" ? AYUR_THINGS.includes(id) : things[id].feelings.some((t) => FEEL_TAGS[f].includes(t)));
 /** Coast nights count as beach only in that coast's season (Dulan, 2026-12-05; mockup kmInSeason): east Apr–Sep, south and west Oct–Apr. */
-/** A night in the tea hills (Dulan, 2026-12-14: Tea Hills first needs one) and the east coast: from stops.json (Dulan, 2026-12-15). */
+/** A night in the tea hills (Dulan, 2026-12-14: Tea Hills first needs one) and the east coast: from the database (places.stop_kind, coast; Dulan, 2026-12-15). */
 const isHill = (place: string) => HILL_STOPS.includes(placeOf(place) ?? "");
 const isEastStop = (place: string) => EAST_STOPS.includes(placeOf(place) ?? "");
 /** May–Sep: x`SW_ROUGH` for a trip with `SW_ROUGH_NIGHTS` or more south-west beach nights (Dulan, 2026-12-14). */

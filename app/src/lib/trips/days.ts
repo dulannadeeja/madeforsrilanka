@@ -12,7 +12,7 @@ export type Day = { dayLabel: string; placeText: string; title: string; effort: 
 export type Leg = { km: number; minutes: number; passBy?: string | null };
 export type LatLng = [number, number];
 
-// The stops (town words, beaches, coasts) live in data: stops.json, read by stops.ts (Dulan, 2026-12-15).
+// The stops (town words, beaches, coasts) live in the database (places, stop_words), loaded by stops.ts (Dulan, 2026-12-15).
 import { BEACH, BEACH_ORDER, PLACE_WORDS } from "./stops";
 export { BEACH, BEACH_ORDER, PLACE_WORDS };
 

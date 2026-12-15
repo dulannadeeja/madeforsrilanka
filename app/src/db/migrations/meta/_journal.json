@@ -393,6 +393,13 @@
       "when": 1797308156163,
       "tag": "0055_lists_into_data",
       "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1797311299641,
+      "tag": "0056_stops_in_db",
+      "breakpoints": true
     }
   ]
 }

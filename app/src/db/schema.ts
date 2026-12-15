@@ -35,6 +35,18 @@ export const places = pgTable("places", {
   thingsToDo: text("things_to_do").array().notNull().default([]), // experience ids shown under "Things to do here"
   alsoHere: text("also_here").array().notNull().default([]), // famous sights listed under "Also in <place>"
   isSample: boolean("is_sample").notNull().default(true),
+  // A route stop (Dulan, 2026-12-15, stops in the database; lib/trips/stops.ts): beach, hill or other (null: not a stop); a beach's coast
+  // (east or south-west) and the order its coast's beaches get extra beach nights (null: none).
+  stopKind: text("stop_kind"),
+  coast: text("coast"),
+  extraNights: smallint("extra_nights"),
+});
+
+/** Town names in day text → our stop ids; the first match by position wins (Dulan, 2026-12-15; lib/trips/stops.ts). */
+export const stopWords = pgTable("stop_words", {
+  position: smallint("position").primaryKey(),
+  word: text("word").notNull(),
+  placeId: text("place_id").notNull(), // a place id (stops.test.ts checks it; no foreign key, so old migration tests can rebuild places)
 });
 
 /** Road legs between two stops: km, minutes, towns you pass, expressway toll. Stored once per pair (a < b). */
@@ -89,6 +101,10 @@ export const experiences = pgTable("experiences", {
   chipRank: smallint("chip_rank"),
   // Closed in the guest's month: the nearby things to offer instead, the first one open then (Dulan, 2026-12-06 and 2026-12-11).
   openInstead: text("open_instead").array().notNull().default([]),
+  // In these months the included thing swaps on its trip day (Dulan, 2026-12-13/14; in the database since 2026-12-15; lib/trips/swap.ts):
+  // day_swap_to takes its place (null: it becomes an extra of that day). day_swap_months null: never swaps.
+  daySwapTo: text("day_swap_to"),
+  daySwapMonths: smallint("day_swap_months").array(),
   easierChoice: text("easier_choice"), // shown on a hard day when "Easy walking" is ticked
   details: jsonb("details"), // highlights, included, not included, timeline, bring, access, age, tip…
   // Ticket cost when it is included in a trip (USD, our cost; Dulan, 2026-12-04). Removing it takes this off the trip's tickets line.

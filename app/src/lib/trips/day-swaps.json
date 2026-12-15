@@ -1,5 +1,0 @@
-{
-  "_note": "Included things that change in some months (Dulan, 2026-12-13 and 2026-12-14; swap.ts). to: the thing that takes its place that day (null: it becomes an extra of the day). months: 0–11. Change these here, not in the code.",
-  "yala": { "to": "udawalawe", "months": [8, 9] },
-  "whales": { "to": null, "months": [8, 9] }
-}
