@@ -46,6 +46,8 @@ export const RULES = {
     "Dulan, 2026-12-05 (the nights: builder)"),
   // --- Nights (Kotiya only) ---
   nightChange: r({ perNight: 0.05, floor: 0.5 }, (v) => `Each night added or taken off costs ${pct(v.perNight)} of the score (at most ${pct(1 - v.floor)}).`, "Dulan, 2026-12-06"),
+  mainFeelChange: r({ share: 0.2, nights: 1 }, (v) => `The first tile's main-feeling trip wins only when its nights change by at most ${pct(v.share)} of its own nights (${v.nights} night${v.nights === 1 ? " is" : "s are"} always fine); else the best trip within that limit whose main feeling is another of the guest's tiles (none: the main-feeling trip after all).`,
+    "Dulan, 2026-12-15 (1 night always fine: builder, to confirm with Dulan)"),
   stretch: r(2, (v) => `A trip is stretched to at most ${v} times its own nights.`, "Dulan, 2026-12-14"),
   shrink: r(0.5, (v) => `A trip is cut to at least ${pct(v)} of its own nights (the closest-trip fallback and Ayurveda "any nights" entries aside).`, "Dulan, 2026-12-15"),
   familyNamed: r({ who: ["solo", "friends"] },

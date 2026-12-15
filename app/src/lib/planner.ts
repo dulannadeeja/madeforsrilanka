@@ -325,8 +325,11 @@ function choose(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData): {
   // The same choice as home (pickTrip, review step D): "good for", then the first tile's main feeling, then the best that fits.
   // "Anything special?" never changes the trip, except "Been here before" (it lowers the classic loop; Dulan, 2026-12-14 and 2026-12-15): the best trip for the tiles stays; a chip's
   // thing it can add is pre-ticked (`chipAdds`), and one it cannot add is named on the result ("Not on this trip: …", `Plan.spAsk`).
-  const p = pickTrip(m.trips, L, (r) => r.slug, (r) => r.marked, { first: a.feel?.[0], honey: isHoneymoon(a), n, months: typeof a.mon === "number" ? [a.mon] : null },
-    (slug, e) => !!trips[slug] && inRank.has(slug) && (!!e.anyNights || fits.has(slug)));
+  const p = pickTrip(m.trips, L, (r) => r.slug, (r) => r.marked, { first: a.feel?.[0], tiles: a.feel ?? [], honey: isHoneymoon(a), n, months: typeof a.mon === "number" ? [a.mon] : null },
+    (slug, e) => !!trips[slug] && inRank.has(slug) && (!!e.anyNights || fits.has(slug)),
+    // "Been here before" wins over the nights: a classic-loop trip is never the near trip for them (Dulan, 2026-12-15)
+    (r) => !(a.sp?.includes("been") && classicLoop(trips[r.slug]))
+      && Math.abs(n - r.nights) <= Math.max(RULES.mainFeelChange.value.nights, RULES.mainFeelChange.value.share * r.nights)); // no big stretch or cut for the main feeling (Dulan, 2026-12-15)
   if (p) return { t: by(p.slug), how: p.how };
   // No trip reaches the nights (Dulan, 2026-12-15): the trip for this group and month that comes closest
   // (it is cut or stretched as far as it goes; the nights line says "closest"), the better score on a tie.

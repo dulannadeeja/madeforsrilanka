@@ -218,6 +218,20 @@ describe("The one choice (pickTrip in match.ts): good-for entry, then main feeli
   it("firstPick: Tea hills + Wildlife, February, 10 nights: Gentle Island, not the surf trip (the case found on 2026-12-14)", () => {
     expect(trip({ who: "couple", mon: 1, len: 10, feel: ["tea", "wild"] })).toBe("slow-gentle");
   });
+  it("mainFeelChange: the main-feeling trip wins only with a small change in nights, else the best score (expert review, 2026-12-15)", () => {
+    // C09: 21 nights, Beaches first: The Long Way Round (21n) instead of A Month in the Sun cut from 28n
+    expect(trip({ who: "couple", mon: 0, len: 21, feel: ["beach", "hist", "tea"] })).toBe("grand-island");
+    // C45: slow, 10 nights, history: Heart of the Island (11n), not Culture & Temples (5n) doubled
+    expect(trip({ who: "slow", mon: 10, len: 10, feel: ["hist"] })).toBe("deep-dive");
+    // C26: family, kids under 5, 10 nights: Little Explorers (12n), not Leopards & Whales (5n) doubled
+    expect(trip({ ...FAMILY, ages: "u5", mon: 3, len: 10, feel: ["wild", "beach"] })).toBe("family-island");
+    // C08: 9 nights, history: First Love (7n) +2 is more than a fifth; Heart of the Island (11n) −2 is within
+    expect(trip({ who: "couple", mon: 10, len: 9, feel: ["hist"] })).toBe("deep-dive");
+    // "Been here before" wins over the nights (Dulan, 2026-12-15): not Heart of the Island (classic loop), In the Footsteps of Sita stretched
+    expect(trip({ who: "couple", mon: 1, len: 10, feel: ["hist"], sp: ["been"] })).toBe("ramayana-trail");
+    // within a fifth the main feeling still wins: First Love at its own 7 nights
+    expect(trip({ who: "couple", mon: 0, len: 7, feel: ["hist"] })).toBe("the-classic");
+  });
   it("goodPick, firstPick: home's Best fit follows the same rule (home asks no nights)", () => {
     expect(best(["ayur"], "couples", null)).toBe("ayurveda-retreat");
     expect(best(["beach"], "honeymoon", "dec-mar")).toBe("honeymoon");

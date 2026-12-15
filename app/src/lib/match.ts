@@ -92,22 +92,32 @@ export function goodPick(trips: readonly MatchTrip[], g: { first?: string | null
   return pick((e) => e.for === g.first || (e.for === "honeymoon" && g.honey));
 }
 /** The first-tile rule, part 2 (Dulan, 2026-12-14): no "good for" entry fits, so the first tile picks the best of the trips with its main feeling
- * (`MatchTrip.main`) that no season rule marks down (`marked`: the October rule or the rough south-west sea; confirmed by Dulan, 2026-12-15).
- * `rows` are the trips left after the filter, best first. null: no trip has that main feeling, so all trips compete. */
+ * (`MatchTrip.main`) that no season rule marks down (`marked`: the October rule or the rough south-west sea; confirmed by Dulan, 2026-12-15)
+ * and that `near` accepts (Kotiya: nights changed by at most `RULES.mainFeelChange` of the trip's own; Dulan, 2026-12-15, expert review;
+ * `pickTrip` says what happens when none is near).
+ * `rows` are the trips left after the filter, best first. null: no such trip, so all trips compete. */
 export function firstPick<R>(rows: readonly R[], slugOf: (r: R) => string, markedOf: (r: R) => boolean, first: string | null | undefined,
-  mainOf: (slug: string) => Feel | null | undefined): R | null {
-  return first ? rows.find((r) => mainOf(slugOf(r)) === first && !markedOf(r)) ?? null : null;
+  mainOf: (slug: string) => Feel | null | undefined, near: (r: R) => boolean = () => true): R | null {
+  return first ? rows.find((r) => mainOf(slugOf(r)) === first && !markedOf(r) && near(r)) ?? null : null;
 }
 /** The one way to choose the trip, on home and in Kotiya (review step D, Dulan 2026-12-15): the first-tile rule (`goodPick`, then `firstPick`),
  * else the best row. `rows` are the trips left after the filter, best first (home: every ranked trip; Kotiya: the trips that fit the nights).
- * `g` and `ok` are each side's own: home has no nights (n null) and accepts any ranked trip; Kotiya passes the nights and checks them.
+ * `g`, `ok` and `near` are each side's own: home has no nights (n null) and accepts any ranked trip; Kotiya passes the nights and checks them.
  * null: no row and no "good for" trip. */
 export function pickTrip<R>(trips: readonly MatchTrip[], rows: readonly R[], slugOf: (r: R) => string, markedOf: (r: R) => boolean,
-  g: { first?: string | null; honey: boolean; n: number | null; months: readonly number[] | null }, ok: (slug: string, e: GoodFor) => boolean): { slug: string; how: "first" | "best" } | null {
+  g: { first?: string | null; tiles?: readonly string[]; honey: boolean; n: number | null; months: readonly number[] | null }, ok: (slug: string, e: GoodFor) => boolean,
+  near?: (r: R) => boolean): { slug: string; how: "first" | "best" } | null {
   const gp = goodPick(trips, g, ok);
   if (gp) return { slug: gp, how: "first" };
-  const fp = firstPick(rows, slugOf, markedOf, g.first, (slug) => trips.find((x) => x.slug === slug)?.main);
-  if (fp) return { slug: slugOf(fp), how: "first" };
+  const mainOf = (slug: string) => trips.find((x) => x.slug === slug)?.main;
+  const anyMain = firstPick(rows, slugOf, markedOf, g.first, mainOf), nearMain = near ? firstPick(rows, slugOf, markedOf, g.first, mainOf, near) : anyMain;
+  if (nearMain) return { slug: slugOf(nearMain), how: "first" };
+  // The main-feeling trip needs a big change in nights: the best trip that needs only a small one and has another of the guest's tiles
+  // as its main feeling; if none does, the main-feeling trip
+  // after all (Dulan, 2026-12-15: "prefer a trip that fits the nights").
+  const close = anyMain && near ? rows.find((r) => near(r) && !markedOf(r) && !!g.tiles?.includes(mainOf(slugOf(r)) ?? "")) : undefined;
+  if (close) return { slug: slugOf(close), how: "best" };
+  if (anyMain) return { slug: slugOf(anyMain), how: "first" };
   return rows.length ? { slug: slugOf(rows[0]), how: "best" } : null;
 }
 /** Things to do that count for the Ayurveda tile, besides treatment days. */
