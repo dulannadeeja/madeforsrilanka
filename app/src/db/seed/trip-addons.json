@@ -890,6 +890,31 @@
      "ravana-falls"
     ]
    }
+  },
+  "big-kids-island": {
+   "main": {
+    "1": [
+     "pidurangala"
+    ],
+    "2": [
+     "peradeniya-gardens",
+     "kandy-dance-show",
+     "udawattakele"
+    ],
+    "3": [
+     "ella-rock",
+     "nine-arches",
+     "ravana-falls"
+    ],
+    "4": [
+     "elephant-rock-muhudu",
+     "lahugala-elephants",
+     "kumana-safari"
+    ],
+    "5": [
+     "elephant-transit-home"
+    ]
+   }
   }
  }
 }

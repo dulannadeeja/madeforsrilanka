@@ -17,7 +17,7 @@ describe("lists in data", () => {
     const flagged = (f: string) => Object.values(D.trips).filter((t) => t.flags?.includes(f)).map((t) => t.slug).sort();
     expect(flagged("honeymoon-only")).toEqual(["honeymoon", "summer-honeymoon"]);
     expect(flagged("honeymoon-trip")).toEqual(["beach-romance", "honeymoon", "summer-honeymoon"]);
-    expect(flagged("family-named")).toEqual(["family-island", "little-trackers", "summer-family"]); // Family Adventure is flagged too, but hidden
+    expect(flagged("family-named")).toEqual(["big-kids-island", "family-island", "little-trackers", "summer-family"]); // Family Adventure is flagged too, but hidden
     expect(flagged("classic-loop")).toEqual(["deep-dive", "family-island", "full-island", "honeymoon", "the-classic"]);
     expect(flagged("start-summer")).toEqual(["green-season-east", "summer-family", "summer-island"]);
     expect(flagged("start-main")).toEqual(["deep-dive", "full-island", "grand-island", "the-classic", "winter-sun"]);

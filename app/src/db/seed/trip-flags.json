@@ -7,6 +7,7 @@
   "family-island": {"flags": ["family-named", "classic-loop"]},
   "summer-family": {"flags": ["family-named", "start-summer"]},
   "little-trackers": {"flags": ["family-named"]},
+  "big-kids-island": {"flags": ["family-named"]},
   "the-classic": {"flags": ["classic-loop", "start-main"]},
   "deep-dive": {"flags": ["classic-loop", "start-main"]},
   "full-island": {"flags": ["classic-loop", "start-main"]},

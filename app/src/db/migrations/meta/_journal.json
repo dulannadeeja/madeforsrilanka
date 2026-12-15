@@ -414,6 +414,13 @@
       "when": 1797336812617,
       "tag": "0058_new_wildlife_trip",
       "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1797353911156,
+      "tag": "0059_teen_family_trip",
+      "breakpoints": true
     }
   ]
 }
