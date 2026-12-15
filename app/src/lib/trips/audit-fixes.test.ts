@@ -91,9 +91,10 @@ describe("expert audit fixes (Dulan, 2026-12-14)", () => {
 
   it("7, 8. the taster and Rapids' season; no extra on Ride the Waves' landing day", () => {
     expect(TD["slow-coast-healing"].treatment?.label).toBe("Ayurveda taster, 3 days");
-    const R = (D0.FT as Record<string, unknown[]>).R as number[][];
-    expect([...R[0], ...R[1]].some((m) => m === 9 || m === 10)).toBe(false);
-    expect((D0.TFT as Record<string, string>)["rapids-peaks-mist"]).toBe("R");
+    // Rapids: no October or November (hill rain); since the summer route also Jun–Sep (season Q, Dulan 2026-12-15).
+    const Q = (D0.FT as Record<string, unknown[]>).Q as number[][];
+    expect([...Q[0], ...Q[1]].some((m) => m === 9 || m === 10)).toBe(false);
+    expect((D0.TFT as Record<string, string>)["rapids-peaks-mist"]).toBe("Q");
     for (const r of TD["surf-chill"].routes) expect(r.days[0].addOns, r.variant).toEqual([]);
   });
 
@@ -120,6 +121,7 @@ describe("expert audit fixes (Dulan, 2026-12-14)", () => {
     expect(await snap()).not.toBe(want);
     const file = readFileSync("src/db/migrations/0053_audit_fixes.sql", "utf8");
     for (let i = 0; i < 2; i++) for (const s of file.split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
+    for (const s of readFileSync("src/db/migrations/0057_summer_routes.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0057: summer routes and seasons (Dulan, 2026-12-15)
     expect(await snap()).toBe(want);
   }, 120_000);
 });

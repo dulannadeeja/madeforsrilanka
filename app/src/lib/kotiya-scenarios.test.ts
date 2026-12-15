@@ -69,8 +69,9 @@ describe("Stage 1, the filter (BANS in match.ts): a banned trip is never scored"
     }
   });
   it("month: a trip with a season is left out in a month neither great nor OK for it", () => {
-    expect(Object.keys(parts({ feel: ["hist"], who: "couples", when: [5] }))).not.toContain("the-classic"); // great Dec–Apr, June not OK
-    expect(Object.keys(parts({ feel: ["hist"], who: "couples", when: [0] }))).toContain("the-classic");
+    expect(Object.keys(parts({ feel: ["beach"], who: "couples", when: [5] }))).not.toContain("beach-romance"); // great Dec–Apr, June not OK
+    expect(Object.keys(parts({ feel: ["beach"], who: "couples", when: [0] }))).toContain("beach-romance");
+    expect(Object.keys(parts({ feel: ["hist"], who: "couples", when: [5] }))).toContain("the-classic"); // June is OK since the summer seasons (Dulan, 2026-12-15)
     expect(Object.keys(parts({ feel: ["beach"], who: "couples", when: [0] }))).not.toContain("summer-island"); // great May–Aug
   });
 });
@@ -100,9 +101,10 @@ describe("Stage 2, the score (SCORE in match.ts): parts multiplied in order", ()
   it("roughSea: in May–Sep a trip with 4+ south-west beach nights scores half, so the summer trips win; Oct–Apr unchanged", () => {
     const may = parts({ feel: ["beach"], who: "couples", when: [4] }), jan = parts({ feel: ["beach"], who: "couples", when: [0] });
     expect(may["beach-romance"].roughSea).toBe(RULES.roughSea.value.factor);
-    expect(may["full-island"].roughSea).toBe(RULES.roughSea.value.factor); // Two Weeks in Paradise: 5 nights in Mirissa
+    expect(may["full-island"].roughSea).toBe(1); // Two Weeks in Paradise: its May–Sep route has its beach days on the east coast (Dulan, 2026-12-15)
+    expect(jan["full-island"].roughSea).toBe(1);
     expect(Object.values(jan).every((p) => p.roughSea === 1)).toBe(true);
-    for (const mon of [4, 5, 6, 7, 8]) expect(trip({ who: "couple", mon, len: 14, feel: ["beach"] }), `month ${mon}`).not.toBe("full-island");
+    for (const mon of [4, 5, 6, 7, 8]) { const t = trip({ who: "couple", mon, len: 14, feel: ["beach"] }), p = parts({ feel: ["beach"], who: "couples", when: [mon] })[t]; expect(p, `month ${mon}: ${t}`).toBeDefined(); expect(p.roughSea, `month ${mon}: ${t}`).toBe(1); }
   });
   it("tiles, tileBase, tileWeights, tileFull, thingIncluded, thingExtra, treatmentDay: 0.15 + how well the trip fills the tapped tiles, the first tile counting most", () => {
     const wild = parts({ feel: ["wild"], who: "couples", when: [1] });
@@ -193,7 +195,7 @@ describe("The one choice (pickTrip in match.ts): good-for entry, then main feeli
       } else expect(HONEY, `${at}: ${got}`).toContain(got);
     }
     expect(AYUR).toContain(trip({ who: "honeymoon", mon: 0, len: 12, feel: ["ayur", "beach"] }));
-    expect(trip({ who: "honeymoon", mon: 6, len: 12, feel: ["ayur", "beach"] })).toBe("summer-honeymoon"); // no Ayurveda trip fits in July
+    expect(trip({ who: "honeymoon", mon: 6, len: 12, feel: ["ayur", "beach"] })).toBe("culture-calm"); // July: Temples, Tea & Calm's east-coast Ayurveda route (Dulan, 2026-12-15)
   }, 120_000);
   it("goodPick: Wildlife first in Nov–Apr: Leopards & Whales for 5–8 nights, Wings & Wild for 9–14", () => {
     expect(trip({ who: "couple", mon: 0, len: 7, feel: ["wild"] })).toBe("wildlife-whales");

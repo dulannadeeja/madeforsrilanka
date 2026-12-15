@@ -324,10 +324,10 @@ describe("Ayurveda tile and Honeymooners", () => {
     expect(people({ who: "honeymoon" })).toEqual([2, 0]);
     expect(steps({ who: "honeymoon" })).not.toContain("kids");
   });
-  it("Ayurveda goes before the honeymoon trip, outside summer", () => {
+  it("Ayurveda goes before the honeymoon trip, also in summer", () => {
     // The "good for" list checks Ayurveda before the Honeymooners' trips (seed/good-for.json, Dulan 2026-12-14).
     expect(matchTrips({ feel: ["ayur"], who: "honeymoon", when: [1] }, M.trips, M.things)[0].slug).toBe("ayurveda-retreat");
-    expect(matchTrips({ feel: ["ayur"], who: "honeymoon", when: [6] }, M.trips, M.things)[0].slug).toBe("summer-honeymoon");
+    expect(matchTrips({ feel: ["ayur"], who: "honeymoon", when: [6] }, M.trips, M.things)[0].slug).toBe("culture-calm"); // Temples, Tea & Calm's May–Sep route (Dulan, 2026-12-15)
   });
   it("a third tile counts, the first most; a fourth is not kept", () => {
     const two = matchTrips({ feel: ["hist", "tea"], who: "couples", when: [1] }, M.trips, M.things)[0].slug;

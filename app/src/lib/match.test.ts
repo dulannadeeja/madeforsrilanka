@@ -28,7 +28,9 @@ const line = (y: ReturnType<typeof matchTrips>[number]["why"][number]) => "coast
 const NO_ELPITIYA = ["south-coast-escape", "adventure-4x4", "beach-romance", "family-island", "surf-chill", "ayurveda-beach", "grand-island", "winter-sun",
   "ayurveda-retreat", "wildlife-birds", "culture-calm",
   "full-island", "family-adventure", "slow-gentle"]; // these 3 only lost the cooking and river-tube add-ons
-const REBUILT = ["tea-hills-trains", "deep-dive", "hills-sea-breeze", "culture-temples", "little-trackers", ...NO_ELPITIYA, "wildlife-whales", "slow-gentle", "summer-family"]; // wildlife-whales: south only (Dulan, 2026-12-13); slow-gentle, summer-family: no 1-night stops (answer 8, Dulan 2026-12-13)
+// Summer routes and seasons (Dulan, 2026-12-15, migration 0057): 6 trips get a May–Sep east-coast route, 4 open Jun–Sep as OK months.
+const SUMMER = ["full-island", "slow-gentle", "family-island", "grand-island", "culture-calm", "rapids-peaks-mist", "the-classic", "deep-dive", "hills-sea-breeze", "kings-temples-tea"];
+const REBUILT = [...SUMMER, "tea-hills-trains", "deep-dive", "hills-sea-breeze", "culture-temples", "little-trackers", ...NO_ELPITIYA, "wildlife-whales", "slow-gentle", "summer-family"]; // wildlife-whales: south only (Dulan, 2026-12-13); slow-gentle, summer-family: no 1-night stops (answer 8, Dulan 2026-12-13)
 // Groups added or removed on purpose (Dulan, 2026-12-11, who-for check, migration 0034).
 const REGROUPED: Record<string, string[]> = { "summer-family": ["couples", "slow"], "full-island": ["friends"], "ramayana-trail": ["couples", "friends", "solo", "slow"],
   "beach-romance": ["slow"], "surf-chill": ["couples"], "kandy-perahera": ["slow", "solo"], "kandy-stopover": ["slow", "friends"], christmas: ["friends"] };

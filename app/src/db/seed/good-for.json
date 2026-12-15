@@ -4,6 +4,7 @@
     {"trip": "winter-sun", "for": "ayur", "min": 21, "noMonth": true, "anyNights": true},
     {"trip": "ayurveda-retreat", "for": "ayur", "min": 10, "max": 20, "months": [9, 10, 11, 0, 1, 2, 3], "noMonth": true, "anyNights": true, "home": true},
     {"trip": "culture-calm", "for": "ayur", "min": 8, "max": 9, "months": [9, 10, 11, 0, 1, 2, 3], "noMonth": true, "anyNights": true},
+    {"trip": "culture-calm", "for": "ayur", "min": 8, "max": 13, "months": [4, 5, 6, 7, 8], "home": true},
     {"trip": "slow-coast-healing", "for": "ayur", "max": 7, "noMonth": true, "anyNights": true},
     {"trip": "beach-romance", "for": "honeymoon", "max": 6, "months": [9, 10, 11, 0, 1, 2, 3], "noMonth": true},
     {"trip": "honeymoon", "for": "honeymoon", "min": 7, "max": 14, "months": [9, 10, 11, 0, 1, 2, 3], "noMonth": true, "home": true},

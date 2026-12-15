@@ -16,6 +16,7 @@ import { flagsOf, goodForOf, mainFeelOf, openInsteadOf, thingChipOf, tripChipOf 
 import NEW from "./things-new.json"; // 84 things to do from research/things-to-do, samples (Dulan, 2026-12-05)
 import POP from "./popularity.json"; // popularity 0-100 for Kotiya's picks (Dulan, 2026-12-05)
 import ADDED from "./things-added.json"; // things and "On your trip" options added later, samples (Dulan, 2026-12-12)
+import SUMMER from "./summer-routes.json"; // summer routes on the east coast, May-Sep (Dulan, 2026-12-15)
 import TADD from "./trip-addons.json"; // researched things as add-ons on trip days (Dulan, 2026-12-05)
 import OLDPH from "./old-thing-photos.json"; // example photos for the first 18, replacing AI placeholders (Dulan, 2026-12-05)
 import TICKETS from "./ticket-prices.json"; // sample ticket prices of included activities (Dulan, 2026-12-04)
@@ -154,6 +155,14 @@ export async function seed(db: Db) {
         if (D.TROUTE[x.slug]) routes.push({ tripSlug: x.slug, variant: "main", placeIds: D.TROUTE[x.slug] });
         if (D.TDAYS[x.slug]) addDays(x.slug, "main", D.TDAYS[x.slug]);
       }
+    }
+    // Summer routes (Dulan, 2026-12-15): the main route runs Oct–Apr, route "s" May–Sep
+    for (const [slug, x] of Object.entries<any>(SUMMER.trips)) {
+      const main = routes.find((r) => r.tripSlug === slug && r.variant === "main");
+      if (!main) throw new Error(`Summer route for ${slug}: no main route`);
+      Object.assign(main, { label: SUMMER.mainLabel, months: SUMMER.mainMonths });
+      routes.push({ tripSlug: slug, variant: "s", label: SUMMER.label, placeIds: x.r, months: SUMMER.months });
+      addDays(slug, "s", x.d);
     }
     await tx.insert(t.tripRoutes).values(routes);
     // Add-ons from the researched things to do, by stop (Dulan, 2026-12-05; seed/trip-addons.json)

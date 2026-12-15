@@ -33,8 +33,8 @@ describe("Oct–Nov trips", () => {
       expect(r.score, String(mon)).toBeGreaterThan(0);
       expect(r.score, String(mon)).toBeLessThan(at(9)!.score);
     }
-    // Shown on home in an OK month: Sep, families + Wildlife ("Also"); Dec, families + Tea hills ("Shorter").
-    for (const [mon, feel] of [[8, "wild"], [11, "tea"]] as const) expect(matchTrips({ feel: [feel], who: "families", when: [mon] }, m.trips, m.things).map((x) => x.slug), String(mon)).toContain("little-trackers");
+    // Shown on home in an OK month: Sep, families + Local life (Wildlife: the summer-route trips now rank higher, Dulan 2026-12-15); Dec, families + Tea hills ("Shorter").
+    for (const [mon, feel] of [[8, "loc"], [11, "tea"]] as const) expect(matchTrips({ feel: [feel], who: "families", when: [mon] }, m.trips, m.things).map((x) => x.slug), String(mon)).toContain("little-trackers");
     for (const mon of [0, 1, 2, 3, 4, 5, 6, 7]) expect(at(mon)?.parts.month ?? 0, String(mon)).toBe(0);
   }, 120_000);
   it("Kotiya never gives Little Trackers to a family in Jan–Aug, as the trip or in 'Also good'", async () => {
