@@ -233,7 +233,7 @@ export function noLoneNewBeach(stays: Stay[], l: Longer, ask: LikeAsk, east = fa
 export const NIGHT_STEPS: readonly { id: string; says: string; decided: string; run: (stays: Stay[], l: Longer, ask: LikeAsk, east?: boolean) => Longer }[] = [
   { id: "beachFull", says: "At most 6 nights in each beach: the rest go to the liked stops with room, else the last stop with room.", decided: "Dulan, 2026-12-14",
     run: (stays, l, ask, east) => seaFull(stays, l, ask, east) },
-  { id: "beachHome", says: "A beach night after the trip at a beach the trip slept at (not its last stop) goes back into that stop.", decided: "builder, 2026-12-14 (third review), to confirm with Dulan",
+  { id: "beachHome", says: "A beach night after the trip at a beach the trip slept at (not its last stop) goes back into that stop.", decided: "builder, 2026-12-14 (third review); confirmed by Dulan, 2026-12-15",
     run: (stays, l, _ask, east) => seaHome(stays, l, east) },
   { id: "noLoneNewBeach", says: "A new beach never gets just 1 night: it goes to a liked stop with room, else the last stop with room.", decided: "Dulan, 2026-12-12",
     run: (stays, l, ask, east) => noLoneNewBeach(stays, l, ask, east) },

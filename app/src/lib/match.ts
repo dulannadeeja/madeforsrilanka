@@ -83,7 +83,7 @@ export function goodPick(trips: readonly MatchTrip[], g: { first?: string | null
   return all.find((x) => fits(x) && ok(x.slug, x.e))?.slug ?? null;
 }
 /** The first-tile rule, part 2 (Dulan, 2026-12-14): no "good for" entry fits, so the first tile picks the best of the trips with its main feeling
- * (`MatchTrip.main`) that no season rule marks down (`marked`: the October rule or the rough south-west sea; builder, 2026-12-14, to confirm).
+ * (`MatchTrip.main`) that no season rule marks down (`marked`: the October rule or the rough south-west sea; confirmed by Dulan, 2026-12-15).
  * `rows` are the trips left after the filter, best first. null: no trip has that main feeling, so all trips compete. */
 export function firstPick<R>(rows: readonly R[], slugOf: (r: R) => string, markedOf: (r: R) => boolean, first: string | null | undefined,
   mainOf: (slug: string) => Feel | null | undefined): R | null {
@@ -193,7 +193,7 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
     const oc = oct ? Math.max(0, 1 - RULES.octoberWetShare.value * D.reduce((x, d) => x + (d.coast && !inSeason(d.place, when) ? d.coast : 0), 0) / T.nights) : 1; // twice the share: 4 of 14 nights there = x0.43 (builder, to confirm)
     // South-west sea in May–Sep (Dulan, 2026-12-14, third review): rough, so a trip with 4 or more beach nights on that coast scores half
     // when most of the guest's months are May–Sep; it is still offered when nothing else fits. October keeps its own rule above
-    // (inland trips first; builder, to confirm with Dulan: a half score there too would lift the east-coast trips the October rule keeps out).
+    // (inland trips first; confirmed by Dulan, 2026-12-15: a half score there too would lift the east-coast trips the October rule keeps out).
     const swNights = D.reduce((x, d) => x + (d.coast && !EAST_COAST.test(d.place) ? d.coast : 0), 0);
     const sw = !!mo && mo.filter((x) => x >= 4 && x <= 8).length * 2 > mo.length && swNights >= SW_ROUGH_NIGHTS ? SW_ROUGH : 1;
     const cm = (calm?.fewer && tooFast(paceOf(days, T.nights, calm.nights ?? T.nights, { stays: calm.stays?.(T.slug), ask: calm.ask, east: isEast(T.seasonType, route?.variant) })) ? FEWER : 1) * (calm?.noClimb && days.some((d) => d.effort === "Hard") ? RULES.noHardClimbs.value : 1);
