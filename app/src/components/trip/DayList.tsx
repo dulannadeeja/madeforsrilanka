@@ -1,11 +1,12 @@
 "use client";
 import { AddPrice } from "@/components/ui/AddPrice";
+import { RULES } from "@/lib/kotiya-rules";
 import { useMoney } from "@/lib/pricing/useMoney";
 import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { dayDrive, dayLength, driveTime, leg, MAX_ADDED_NIGHTS } from "@/lib/trips/days";
+import { dayDrive, dayLength, driveTime, leg } from "@/lib/trips/days";
 import { monthSpan, offSeasonExtra } from "@/lib/seasons";
 import { dayNotes, dayTitle, thingNameKey } from "@/lib/trips/month-words";
 import { useMonths } from "@/i18n/months";
@@ -95,7 +96,7 @@ function NightButton({ r }: { r: Row }) {
   const setN = (n: number) => T.set({ xn: { ...T.xn, [r.to]: n } });
   return (
     <span className="flex flex-wrap gap-2">
-      {added < MAX_ADDED_NIGHTS && <button type="button" onClick={() => setN(added + 1)} className={outline}><span className="min-w-0"><span aria-hidden>+ </span>{td("addNight", { place: placeName(T.t, r.to) })} <AddPrice usd={T.nightPrice(r.to)} /></span></button>}
+      {added < RULES.addedPerStop.value && <button type="button" onClick={() => setN(added + 1)} className={outline}><span className="min-w-0"><span aria-hidden>+ </span>{td("addNight", { place: placeName(T.t, r.to) })} <AddPrice usd={T.nightPrice(r.to)} /></span></button>}
       {added > 0 && <button type="button" onClick={() => setN(added - 1)} className="inline-flex min-h-[44px] items-center px-1 font-medium underline underline-offset-4">{td("removeNight")}</button>}
     </span>
   );
@@ -113,7 +114,7 @@ function ExtraDay({ r }: { r: Row }) {
 function LongDay({ r }: { r: Row }) {
   const T = useTrip(), td = useTranslations("Trip.Days"), tdr = useTranslations("Drive"), l = T.long[r.i], cl = T.order[r.i]?.clashes ?? [];
   if (!l && !cl.length) return null;
-  const canNight = (T.xn[r.to] ?? 0) < MAX_ADDED_NIGHTS, first = T.rows.findIndex((x) => x.to === r.to);
+  const canNight = (T.xn[r.to] ?? 0) < RULES.addedPerStop.value, first = T.rows.findIndex((x) => x.to === r.to);
   const name = (id: string) => T.t.experiences[id]?.name ?? id, b = (c: React.ReactNode) => <b className="font-semibold">{c}</b>;
   const out = [...new Set([...(l?.added ?? []), ...cl.map((c) => c.id)])];
   return (

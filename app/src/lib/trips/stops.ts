@@ -40,7 +40,8 @@ export function stopData(): StopData {
   return G.mfslStops.data;
 }
 
-/** A list that reads the loaded stops each time it is used. */
+/** A list that reads the loaded stops each time it is used. A Proxy (review, 2026-12-15: kept on purpose): 17 files use these lists like
+ * plain arrays and objects, they follow a re-read at once, and a use before the stops are loaded fails loudly (stopData), never silently empty. */
 function list<K extends keyof Lists>(k: K, target: object): Lists[K] {
   const now = () => { stopData(); return G.mfslStops!.lists[k] as object; };
   return new Proxy(target, {

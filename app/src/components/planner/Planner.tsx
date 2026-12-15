@@ -1,5 +1,6 @@
 "use client";
 import { AddPrice } from "@/components/ui/AddPrice";
+import { RULES } from "@/lib/kotiya-rules";
 import { useMoney } from "@/lib/pricing/useMoney";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,13 +9,13 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { useTranslations } from "next-intl";
 import { MONTH_IDS, useMonths } from "@/i18n/months";
 import { experiencePrice, get, PEAK_NOTE_MONTHS } from "@/lib/pricing";
-import { MAX_LONGER, tripsFor, alsoTrips, chooseTrip, whyTrip, isHoneymoon, chipAdds, hasSpecial, specialMet, specials, classicLoop, SPECIALS, NEEDS, needsOf, type Special, type Need, noClimb, kotiyaAsk, kotiyaNights, nightsNote, canCut, paceOf, swapsFor, tooFast, childAges, TRIP_FEELS, MAX_FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor,
-  toFeel, GROUP, AGES, PACES, cleanAnswers, todayOf, applyPick, undoAfter, pickTripAnswers, toggleDo, wantsAyur, startTrip, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
+import { tripsFor, alsoTrips, chooseTrip, whyTrip, isHoneymoon, chipAdds, hasSpecial, specialMet, specials, classicLoop, SPECIALS, NEEDS, needsOf, type Special, type Need, noClimb, kotiyaAsk, kotiyaNights, nightsNote, canCut, paceOf, swapsFor, tooFast, childAges, TRIP_FEELS, MAX_FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor, toFeel, GROUP, AGES, PACES, cleanAnswers, todayOf, applyPick, undoAfter, pickTripAnswers, toggleDo, wantsAyur, startTrip, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
 import { readAnswers, useKotiya } from "@/lib/useKotiya";
 import type { PlannerData, PlannerWire } from "@/lib/data/planner";
 import { fullStays } from "@/lib/trips/liking";
 import { daysFor, honeymoonOnly } from "@/lib/match";
 import { hasFlag } from "@/lib/trips/flags";
+import { inSeason } from "@/lib/calendar";
 import { Icon } from "@/components/ui/Icon";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { TalkSheet } from "@/components/site/TalkToUs";
@@ -321,7 +322,7 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
                 className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-left ${on ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>
                 <span aria-hidden>{on ? "✓" : "+"}</span>{on ? tp("extraAdded") : tp("extraAdd")} <AddPrice usd={xp(id)} /></button></div>); })}
           {n0 && t.treatment && (wantsAyur(a) || !treatmentOptional(t)) && nd < 0 && nn !== n0 && (() => { // why a cure trip can't be shorter, and a shorter cure trip (Dulan, 2026-12-06)
-            const o = Object.values(data.trips).find((x) => x.treatment && x.slug !== t.slug && x.nights - canCut(a, x) <= n0 && n0 <= x.nights + MAX_LONGER);
+            const o = Object.values(data.trips).find((x) => x.treatment && x.slug !== t.slug && x.nights - canCut(a, x) <= n0 && n0 <= x.nights + RULES.maxLonger.value);
             // The Retreat's fixedMin line above already says its shortest length (Dulan, 2026-12-12): only the other cure trip here.
             if (note === "fixed" && !o) return null;
             return <p className="text-mute">{note !== "fixed" && <>{tp("cureMin", { n: nn, cure: t.treatment.label })} </>}{o && <>{tp.rich("cureOther", { n: n0, cure: o.treatment!.label, trip: () => <button type="button" onClick={() => pickTrip(o.slug)} className="min-h-[44px] text-ink underline underline-offset-2">{o.name}</button> })}</>}</p>; })()}
@@ -337,7 +338,7 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
               {a.sp?.includes("been") && !classicLoop(t) && <p className="text-mute">{tp("spBeen")}</p>}
             </>; })()}
           {typeof a.mon === "number" && mt?.season?.ok.includes(a.mon) && ( // the month note in an "OK" month (Dulan, 2026-12-06)
-            <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("monthNote", { month: months.long(a.mon), note: (mt.season.okNote ?? tp("okRain")).replace(/^./, (c) => c.toLowerCase()) })}{mt.seasonType === "W" && a.mon >= 3 && a.mon <= 9 ? " " + tp("eastEnd", { month: months.long(a.mon) }) : ""}</p>)}
+            <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("monthNote", { month: months.long(a.mon), note: (mt.season.okNote ?? tp("okRain")).replace(/^./, (c) => c.toLowerCase()) })}{mt.seasonType === "W" && inSeason("east-end-note", a.mon) ? " " + tp("eastEnd", { month: months.long(a.mon) }) : ""}</p>)}
           {noClimb(a) && t.hardInc.length > 0 && <p className="text-mute">{tp("noClimb")}</p>}
           {pace && <p className="text-mute">{tp("moves", { n: pace.stops - 1, m: pace.nights })}{tooFast(pace) ? " " + tp("fewerMoves") : ""}</p>}
           {hard.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("oneHard", { list: hard.join(", ") })}</p>}

@@ -4,8 +4,8 @@ import { getPlannerData, type PlannerData } from "@/lib/data/planner";
 import { getMatchData } from "@/lib/data/match";
 import { RULES } from "@/lib/kotiya-rules";
 import { BANS, SCORE, matchTrips, rankTrips, tripAllowed, type Ask, type MatchTrip } from "@/lib/match";
-import { MAX_LONGER, chooseTrip, fitsFor, kotiyaNights, nightsDelta, nightsNote, planPrice, thingsFor, tripsFor, whyTrip, type Answers } from "@/lib/planner";
-import { BEACH, MAX_ADDED_NIGHTS, MAX_BEACH_STAY, beachPlan, beachRoom } from "@/lib/trips/days";
+import { alsoTrips, chooseTrip, fitsFor, startTrip, kotiyaNights, nightsDelta, nightsNote, planPrice, thingsFor, tripsFor, whyTrip, type Answers } from "@/lib/planner";
+import { BEACH, BEACH_ORDER, beachPlan, beachRoom } from "@/lib/trips/days";
 import { NIGHT_STEPS, beachTailLike, oneNightNewBeach, planLonger, thingValue, type LikeAsk, type Stay, type StayThing } from "@/lib/trips/liking";
 
 /**
@@ -104,7 +104,7 @@ describe("Stage 2, the score (SCORE in match.ts): parts multiplied in order", ()
     expect(Object.values(jan).every((p) => p.roughSea === 1)).toBe(true);
     for (const mon of [4, 5, 6, 7, 8]) expect(trip({ who: "couple", mon, len: 14, feel: ["beach"] }), `month ${mon}`).not.toBe("full-island");
   });
-  it("tiles, tileWeights, tileFull, thingIncluded, thingExtra, treatmentDay: 0.15 + how well the trip fills the tapped tiles, the first tile counting most", () => {
+  it("tiles, tileBase, tileWeights, tileFull, thingIncluded, thingExtra, treatmentDay: 0.15 + how well the trip fills the tapped tiles, the first tile counting most", () => {
     const wild = parts({ feel: ["wild"], who: "couples", when: [1] });
     for (const p of Object.values(wild)) { expect(p.tiles).toBeGreaterThanOrEqual(0.15); expect(p.tiles).toBeLessThanOrEqual(1.15 + 1e-9); }
     expect(wild["wildlife-birds"].tiles).toBeGreaterThan(wild["beach-romance"].tiles);
@@ -182,6 +182,19 @@ describe("The one choice (pickTrip in match.ts): good-for entry, then main feeli
     expect(trip({ who: "honeymoon", mon: 6, len: 10, feel: ["beach"] })).toBe("summer-honeymoon");
     expect(trip({ who: "honeymoon", mon: 0, len: 12, feel: ["ayur"] })).toBe("ayurveda-retreat"); // Ayurveda first goes before the honeymoon trips
   });
+  it("goodPick: Honeymooners with Ayurveda first get the couple's Ayurveda trip, else their honeymoon trip; the honeymoon trip leads \"Also good\"", () => {
+    const AYUR = ["slow-coast-healing", "culture-calm", "ayurveda-retreat", "winter-sun"], HONEY = ["beach-romance", "honeymoon", "summer-honeymoon"];
+    for (const mon of [0, 3, 6, 8, 11]) for (const len of [5, 8, 12]) { // nights the honeymoon trips are listed for
+      const at = `${mon} ${len}`, hm = ask({ who: "honeymoon", mon, len, feel: ["ayur", "beach"] });
+      const couple = trip({ who: "couple", mon, len, feel: ["ayur", "beach"] }), got = trip({ who: "honeymoon", mon, len, feel: ["ayur", "beach"] });
+      if (AYUR.includes(couple)) {
+        expect(got, at).toBe(couple);
+        expect(HONEY, at).toContain(alsoTrips(hm, P.trips, P.match, P.things)[0]?.slug);
+      } else expect(HONEY, `${at}: ${got}`).toContain(got);
+    }
+    expect(AYUR).toContain(trip({ who: "honeymoon", mon: 0, len: 12, feel: ["ayur", "beach"] }));
+    expect(trip({ who: "honeymoon", mon: 6, len: 12, feel: ["ayur", "beach"] })).toBe("summer-honeymoon"); // no Ayurveda trip fits in July
+  }, 120_000);
   it("goodPick: Wildlife first in Nov–Apr: Leopards & Whales for 5–8 nights, Wings & Wild for 9–14", () => {
     expect(trip({ who: "couple", mon: 0, len: 7, feel: ["wild"] })).toBe("wildlife-whales");
     expect(trip({ who: "couple", mon: 0, len: 10, feel: ["wild"] })).toBe("wildlife-birds");
@@ -227,6 +240,30 @@ describe("The one choice (pickTrip in match.ts): good-for entry, then main feeli
       expect(M.trips.find((x) => x.slug === t)!.whoFor, `${mon} ${len} ${ages}: ${t}`).toContain("families");
     }
   }, 300_000);
+  it("start: before the nights, the shortest start trip; a data slip with no start flags gives the shortest trip, never a crash", () => {
+    const first = startTrip(P.trips)!;
+    expect(first.flags, first.slug).toContain("start-main");
+    for (const t of Object.values(P.trips)) if (t.flags?.includes("start-main")) expect(first.nights, t.slug).toBeLessThanOrEqual(t.nights);
+    const bare = Object.fromEntries(Object.entries(P.trips).map(([k, t]) => [k, { ...t, flags: [] }]));
+    expect(startTrip(bare)!.nights).toBe(Math.min(...Object.values(P.trips).map((t) => t.nights)));
+    expect(chooseTrip(ask({ who: "couple", mon: 0, feel: ["beach"] }), bare, P.match, P.things).slug).toBeTruthy();
+  });
+  it("otherTrips: the other trips shown fit at least half as well as the best; home's shorter and longer cards differ by 2+ nights", () => {
+    for (const feel of [["beach"], ["wild"], ["hist", "tea"]] as const) for (const when of ["dec-mar", "jun-sep"]) {
+      const q = { feel: [...feel], who: "couples", when } as never, row = Object.fromEntries(rankTrips(q, M.trips, M.things).map((r) => [r.T.slug, r]));
+      const [b, ...rest] = matchTrips(q, M.trips, M.things).map((r) => row[r.slug]);
+      expect(rest.length, `${feel} ${when}`).toBeGreaterThan(0);
+      for (const r of rest) {
+        expect(r.fit, `${feel} ${when} ${r.T.slug}`).toBeGreaterThanOrEqual(b.fit * RULES.otherTrips.value.fit);
+        expect(Math.abs(r.T.nights - b.T.nights), `${feel} ${when} ${r.T.slug}`).toBeGreaterThanOrEqual(RULES.otherTrips.value.nights);
+      }
+    }
+    for (const mon of [0, 6]) for (const feel of [["beach"], ["wild"]] as const) {
+      const a = ask({ who: "couple", mon, len: 10, feel: [...feel] }), L = fitsFor(a, tripsFor(P.trips, mon), P.match);
+      const best = L.find((r) => r.slug === chooseTrip(a, P.trips, P.match, P.things).slug)!;
+      for (const t of alsoTrips(a, P.trips, P.match, P.things)) expect(L.find((r) => r.slug === t.slug)!.fit, t.slug).toBeGreaterThanOrEqual(best.fit * RULES.otherTrips.value.fit);
+    }
+  });
 });
 
 describe("Kotiya's limits (planner.ts): the guest's nights and answers", () => {
@@ -244,7 +281,6 @@ describe("Kotiya's limits (planner.ts): the guest's nights and answers", () => {
     }
   });
   it("maxLonger: at most 14 nights added to a trip", () => {
-    expect(MAX_LONGER).toBe(RULES.maxLonger.value);
     for (const len of [21, 28, 35]) for (const r of fitsFor(ask({ who: "couple", mon: 1, len, feel: ["beach"] }), tripsFor(P.trips, 1), P.match))
       expect(len - r.nights, `${len}: ${r.slug}`).toBeLessThanOrEqual(RULES.maxLonger.value);
   });
@@ -300,16 +336,22 @@ describe("Where the nights go (liking.ts, NIGHT_STEPS)", () => {
   it("NIGHT_STEPS: the checks run in this order: a full beach, the way back to a beach, a lone night at a new beach", () => {
     expect(NIGHT_STEPS.map((x) => x.id)).toEqual(["beachFull", "beachHome", "noLoneNewBeach"]);
   });
-  it("addedPerStop, beachStay: at most 3 nights added at a stop, never at the airport, at most 6 nights in one beach, never 1 night at a new beach", () => {
-    expect([MAX_ADDED_NIGHTS, MAX_BEACH_STAY]).toEqual([RULES.addedPerStop.value, RULES.beachStay.value]);
+  it("beachHome: a beach night after the trip goes back into a beach stop the trip slept at, unless that beach is the last stop", () => {
+    const b = BEACH_ORDER.south[0], home = NIGHT_STEPS.find((x) => x.id === "beachHome")!;
+    const before = S([], { place: b, nights: 2 }), hills = S([], { day: 3, place: "ella", nights: 2 });
+    expect(home.run([before, hills], { xn: {}, nd: 1, sug: {} }, like())).toEqual({ xn: { [b]: 1 }, nd: 0, sug: {} });
+    const last = [hills, S([], { day: 5, place: b, nights: 2 })];
+    expect(home.run(last, { xn: {}, nd: 1, sug: {} }, like())).toEqual({ xn: {}, nd: 1, sug: {} });
+  });
+  it("addedPerStop, beachStay, beachFull, noLoneNewBeach: at most 3 nights added at a stop, never at the airport, at most 6 nights in one beach, never 1 night at a new beach", () => {
     for (const { at, t, k } of plans()) {
-      for (const [place, n] of Object.entries(k.xn)) { expect(n, at).toBeLessThanOrEqual(MAX_ADDED_NIGHTS); expect(place, at).not.toBe("airport"); }
+      for (const [place, n] of Object.entries(k.xn)) { expect(n, at).toBeLessThanOrEqual(RULES.addedPerStop.value); expect(place, at).not.toBe("airport"); }
       if (!t.stays) continue;
       const own: Record<string, number> = {};
       for (const st of t.stays) own[st.place] = (own[st.place] ?? 0) + st.nights;
       for (const [p, n] of Object.entries(k.xn)) own[p] = (own[p] ?? 0) + n;
       const after = beachPlan(own, k.nd, t.east);
-      for (const [b, n] of after) expect((BEACH.includes(b) ? own[b] ?? 0 : 0) + n, `${at} ${b}`).toBeLessThanOrEqual(MAX_BEACH_STAY);
+      for (const [b, n] of after) expect((BEACH.includes(b) ? own[b] ?? 0 : 0) + n, `${at} ${b}`).toBeLessThanOrEqual(RULES.beachStay.value);
       expect(oneNightNewBeach(t.stays, { xn: k.xn, nd: k.nd, sug: {} }, t.east), at).toBe(false);
     }
   });
@@ -319,7 +361,7 @@ describe("Where the nights go (liking.ts, NIGHT_STEPS)", () => {
       const k = kotiyaNights(a, t), own: Record<string, number> = { ...k.xn };
       for (const s of t.stays!) own[s.place] = (own[s.place] ?? 0) + s.nights;
       expect(k.nd, `${mon} ${len} ${feel}`).toBeLessThanOrEqual(beachRoom(own, t.east));
-      for (const b of BEACH) if (k.xn[b]) expect(own[b], `${mon} ${len} ${feel}: ${b}`).toBeLessThanOrEqual(MAX_BEACH_STAY);
+      for (const b of BEACH) if (k.xn[b]) expect(own[b], `${mon} ${len} ${feel}: ${b}`).toBeLessThanOrEqual(RULES.beachStay.value);
       expect(t.nights + nightsDelta(a, t), `${mon} ${len} ${feel}: ${t.slug}`).toBe(len);
     }
   }, 300_000);
@@ -347,9 +389,9 @@ describe("Where the nights go (liking.ts, NIGHT_STEPS)", () => {
 });
 
 describe("The rule book is complete", () => {
-  it("every rule in BANS, SCORE and RULES has a test here, named at the start of its title", () => {
+  it("every rule in BANS, SCORE, RULES and NIGHT_STEPS has a test here, named at the start of its title", () => {
     const named = new Set([...readFileSync(new URL(import.meta.url).pathname, "utf8").matchAll(/^\s*it\("([^"]+?):\s/gm)].flatMap((m) => m[1].split(/,\s*/)));
-    const rules = [...BANS.map((b) => b.id), ...SCORE.map((s) => s.id), ...Object.keys(RULES)];
+    const rules = [...BANS.map((b) => b.id), ...SCORE.map((s) => s.id), ...Object.keys(RULES), ...NIGHT_STEPS.map((x) => x.id)];
     expect(rules.filter((id) => !named.has(id))).toEqual([]);
   });
 });

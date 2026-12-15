@@ -5,9 +5,9 @@
  * with rankTrips, with the same trip rule (tripAllowed) and the same pace by group (groupCalm), so the same answers give the same trip.
  * Checked against the mockup: match.test-data.json. Months are 0–11.
  */
-import { HOME_PILLS, inSeason as inMonths } from "./calendar";
-import { RULES } from "@/lib/kotiya-rules";
-import { AYUR_SUMMER_LONG, FEEL_TAGS, TILE_WEIGHT, type Feel } from "@/lib/trips/tiles";
+import { HOME_PILLS, inSeason } from "./calendar";
+import { RULES, type RuleName } from "@/lib/kotiya-rules";
+import { FEEL_TAGS, type Feel } from "@/lib/trips/tiles";
 import { BEACH, beachDays, beachPlan, dayLength, isDeparture, isEast, PLACE_WORDS, placeOf } from "@/lib/trips/days";
 import { EAST_STOPS, HILL_STOPS } from "@/lib/trips/stops";
 import { planLonger, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
@@ -58,7 +58,7 @@ export type Role = "best" | "shorter" | "longer" | "also";
 export type MatchResult = { slug: string; role: Role; why: Why[]; note: string | null; only: number[] | null };
 /** when: a "When?" chip, or a list of months (the planner's arrival month). */
 export type When = Season | readonly number[];
-/** calm (Dulan, 2026-12-06): fewer = x`FEWER` (-60% since 2026-12-14) for mostly one-night stops at `nights` (default the trip's), noClimb = -40% for a Hard day.
+/** calm (Dulan, 2026-12-06): fewer = x`RULES.fewerHotelChanges` for mostly one-night stops at `nights` (default the trip's), noClimb = x`RULES.noHardClimbs` for a Hard day.
  * The planner (Dulan, 2026-12-11) passes the guest's tiles (`ask`) and each trip's stays (`stays`, by slug), so the nights are placed and cut as Kotiya will. */
 export type Calm = { fewer: boolean; noClimb: boolean; nights?: number; ask?: LikeAsk; stays?: (slug: string) => Stay[] | undefined };
 /** feel: 1 to 3 tiles, the first counts most (Dulan, 2026-12-10). who: a home group key (friends, couples, honeymoon, families, slow, solo).
@@ -72,7 +72,7 @@ export const ayurFirst = (feel?: readonly string[] | null) => feel?.[0] === "ayu
 export const tripAllowed = (t: { slug: string; treatment?: unknown } & Flagged, ask: { hm?: boolean; ayur?: boolean; who?: string | null; feel?: readonly string[] }) =>
   (!!ask.ayur || ayurFirst(ask.feel) || !t.treatment || treatmentOptional(t)) && (!!ask.hm || ask.who === "honeymoon" || !honeymoonOnly(t));
 /** Summer for the planner's fixed trips: most of the guest's months are May–Sep. */
-const summer = (when: When | null | undefined) => { const m = when ? monthsOf(when) : []; return m.length > 0 && m.filter((x) => inMonths("south-west-monsoon", x)).length * 2 > m.length; };
+const summer = (when: When | null | undefined) => { const m = when ? monthsOf(when) : []; return m.length > 0 && m.filter((x) => inSeason("south-west-monsoon", x)).length * 2 > m.length; };
 /** One "good for" entry of a trip (Dulan, 2026-12-14; `seed/good-for.json`): the first tile (`for`, or "honeymoon" for the Honeymooners group)
  * picks the trip for min–max nights in these months (at least half of the guest's months). noMonth: also with no month; anyNights: picked even
  * when Kotiya cannot set it to the nights (it then says its own length); home: home's Best fit (home asks no nights). rank: the order they are checked. */
@@ -83,10 +83,13 @@ export type GoodFor = { for: string; rank: number; min?: number; max?: number; m
 export function goodPick(trips: readonly MatchTrip[], g: { first?: string | null; honey: boolean; n: number | null; months: readonly number[] | null },
   ok: (slug: string, e: GoodFor) => boolean): string | null {
   const all = trips.flatMap((t) => (t.goodFor ?? []).map((e) => ({ slug: t.slug, e }))).sort((x, y) => x.e.rank - y.e.rank);
-  const fits = ({ e }: { e: GoodFor }) => (e.for === g.first || (e.for === "honeymoon" && g.honey))
-    && (g.n === null ? !!e.home : (e.min ?? 0) <= g.n && g.n <= (e.max ?? Infinity))
+  const when = ({ e }: { e: GoodFor }) => (g.n === null ? !!e.home : (e.min ?? 0) <= g.n && g.n <= (e.max ?? Infinity))
     && (!g.months?.length ? !e.months || !!e.noMonth : !e.months || g.months.filter((m) => e.months!.includes(m)).length * 2 >= g.months.length);
-  return all.find((x) => fits(x) && ok(x.slug, x.e))?.slug ?? null;
+  const pick = (is: (e: GoodFor) => boolean) => all.find((x) => is(x.e) && when(x) && ok(x.slug, x.e))?.slug ?? null;
+  // Honeymooners with Ayurveda first get the Ayurveda trip a couple gets, and their honeymoon trip shows under "Also good";
+  // when no Ayurveda trip fits, they get the honeymoon trip (Dulan, 2026-12-15).
+  if (g.honey && ayurFirst([g.first ?? ""])) return pick((e) => e.for === g.first) ?? pick((e) => e.for === "honeymoon");
+  return pick((e) => e.for === g.first || (e.for === "honeymoon" && g.honey));
 }
 /** The first-tile rule, part 2 (Dulan, 2026-12-14): no "good for" entry fits, so the first tile picks the best of the trips with its main feeling
  * (`MatchTrip.main`) that no season rule marks down (`marked`: the October rule or the rough south-west sea; confirmed by Dulan, 2026-12-15).
@@ -118,34 +121,39 @@ export function groupCalm(who: string | null | undefined, o: { young?: boolean; 
 }
 const monthsOf = (w: When): readonly number[] => (typeof w === "string" ? SEASONS[w] : w);
 
-/** The tiles' weights in tap order: 100%, 60%, 40% (up to 3 tiles, Dulan 2026-12-10). */
-const WEIGHT = TILE_WEIGHT;
 /** A thing gives a tile: Ayurveda by its list, the others by the thing's feeling tags. */
 const hasFeel = (things: Record<string, MatchThing>, id: string, f: Feel) =>
   !!things[id] && (f === "ayur" ? AYUR_THINGS.includes(id) : things[id].feelings.some((t) => FEEL_TAGS[f].includes(t)));
-/** Coast nights count as beach only in that coast's season (Dulan, 2026-12-05; mockup kmInSeason): east Apr–Sep, south and west Oct–Apr. */
 /** A night in the tea hills (Dulan, 2026-12-14: Tea Hills first needs one) and the east coast: from the database (places.stop_kind, coast; Dulan, 2026-12-15). */
 const isHill = (place: string) => HILL_STOPS.includes(placeOf(place) ?? "");
 const isEastStop = (place: string) => EAST_STOPS.includes(placeOf(place) ?? "");
-/** May–Sep: x`SW_ROUGH` for a trip with `SW_ROUGH_NIGHTS` or more south-west beach nights (Dulan, 2026-12-14). */
-export const SW_ROUGH = RULES.roughSea.value.factor, SW_ROUGH_NIGHTS = RULES.roughSea.value.nights;
-const inSeason = (place: string, when: When | null | undefined) => {
+/** Coast nights count as beach only in that coast's season (Dulan, 2026-12-05): east Apr–Sep, south and west Oct–Apr. */
+const beachInSeason = (place: string, when: When | null | undefined) => {
   if (!when) return true;
   const m = monthsOf(when);
-  return m.some((x) => inMonths(isEastStop(place) ? "east-coast-good" : "west-coast-good", x));
+  return m.some((x) => inSeason(isEastStop(place) ? "east-coast-good" : "west-coast-good", x));
 };
 
+/** A rule with numbers takes its words and who decided from the rules table (`rules`), read each time, so they follow the numbers
+ * (also after `setRules`). A rule without numbers keeps its own words. */
+type Words = { rules: readonly RuleName[] } | { says: string; decided: string };
+type Worded = { rules: readonly RuleName[]; readonly says: string; readonly decided: string };
+const withWords = <E extends { id: string }>(list: (E & Words)[]): (E & Worded)[] => list.map((e) => ("rules" in e ? {
+  ...e,
+  get says() { return e.rules.map((k) => RULES[k].says).join(" "); },
+  get decided() { return [...new Set(e.rules.map((k) => RULES[k].decided))].join("; "); },
+} : { rules: [], ...e }) as E & Worded);
 /** What the filter knows about a trip and the answers. */
 type BanAsk = { T: MatchTrip; D: readonly { place: string }[]; feel: readonly string[]; hm: boolean; ayur: boolean; who: string | null | undefined;
   months: readonly number[] | null; ayurSummer: boolean };
 /** Stage 1, the filter (rules clean-up step 2, Dulan 2026-12-14): every rule that rules a trip out, in one list. A trip any rule bans is never
  * scored, on home and in the planner. The scores (stage 2) only order the trips that are left. */
-export const BANS: readonly { id: string; says: string; decided: string; bans: (a: BanAsk) => boolean }[] = [
+export const BANS = withWords<{ id: string; bans: (a: BanAsk) => boolean }>([
   { id: "ayurveda", says: "Trips with Ayurveda treatments only when Ayurveda is the first tile (or ticked), unless the treatments are an option.", decided: "Dulan, 2026-12-10, 2026-12-14",
     bans: (a) => !tripAllowed(a.T, { ayur: a.ayur, feel: a.feel, hm: true }) },
   { id: "honeymoon", says: "Honeymoon trips only for honeymooners.", decided: "Dulan, 2026-12-10",
     bans: (a) => !tripAllowed(a.T, { ayur: true, hm: a.hm }) },
-  { id: "winterSunSummer", says: "With Ayurveda in May–Sep, Winter Sun only for 29 nights or more.", decided: "Dulan, 2026-12-13",
+  { id: "winterSunSummer", rules: ["winterSunSummer"],
     bans: (a) => a.ayurSummer && hasFlag(a.T, "ayur-summer-long") },
   { id: "teaHills", says: "Tea Hills first: only trips that sleep in the hills.", decided: "Dulan, 2026-12-14",
     bans: (a) => a.feel[0] === "tea" && !a.D.some((d) => isHill(d.place)) },
@@ -153,53 +161,49 @@ export const BANS: readonly { id: string; says: string; decided: string; bans: (
     bans: (a) => a.who === "families" && !a.T.whoFor.includes("families") },
   { id: "month", says: "A trip with a season is left out in a month that is neither great nor OK for it.", decided: "Dulan, 2026-12-05",
     bans: (a) => !!a.T.season && !!a.months && !a.months.some((x) => a.T.season!.great.includes(x) || a.T.season!.ok.includes(x)) },
-];
+]);
 /** The first rule that bans this trip, or null. */
 export const banOf = (a: BanAsk) => BANS.find((b) => b.bans(a))?.id ?? null;
 
-/** Focus weight: a trip with no fitting day keeps 60% of its score (tested over 1,110 asks, 2026-12-05). */
-const FB = RULES.focusBase.value;
-/** "Fewer hotel changes": a trip with too many one-night stops scores x0.4 (-60%; Dulan 2026-12-14, the number is the builder's, to confirm). */
-export const FEWER = RULES.fewerHotelChanges.value;
 /** What a score part knows about a trip and the answers. */
 type ScoreAsk = { T: MatchTrip; D: readonly (MatchDay & { coast: number; place: string })[]; days: readonly MatchDay[]; route: { variant?: string } | null;
   feel: readonly Feel[]; when: When | null | undefined; mo: readonly number[] | null; who: string | null | undefined; hm: boolean; calm: Ask["calm"];
   things: Record<string, MatchThing>; fit: number; focus: number; closed: readonly string[]; only: number[] | null };
 /** Stage 2, the score (rules clean-up, review step C, Dulan 2026-12-15): every part of a trip's score, in one list, multiplied in this order.
  * A part of 1 changes nothing; under 1 lowers the trip, over 1 lifts it. Each trip keeps its parts (`parts`), so a reason can name them. */
-export const SCORE: readonly { id: string; says: string; decided: string; part: (c: ScoreAsk) => number }[] = [
-  { id: "fewerHotelChanges", says: "\"Fewer hotel changes\": a trip with mostly one-night stops scores x0.4.", decided: "Dulan, 2026-12-14",
-    part: (c) => (c.calm?.fewer && tooFast(paceOf([...c.days], c.T.nights, c.calm.nights ?? c.T.nights, { stays: c.calm.stays?.(c.T.slug), ask: c.calm.ask, east: isEast(c.T.seasonType, c.route?.variant) })) ? FEWER : 1) },
-  { id: "noHardClimbs", says: "\"No hard climbs\": a trip with a Hard day scores x0.6.", decided: "Dulan, 2026-12-06",
+export const SCORE = withWords<{ id: string; part: (c: ScoreAsk) => number }>([
+  { id: "fewerHotelChanges", rules: ["fewerHotelChanges"],
+    part: (c) => (c.calm?.fewer && tooFast(paceOf([...c.days], c.T.nights, c.calm.nights ?? c.T.nights, { stays: c.calm.stays?.(c.T.slug), ask: c.calm.ask, east: isEast(c.T.seasonType, c.route?.variant) })) ? RULES.fewerHotelChanges.value : 1) },
+  { id: "noHardClimbs", rules: ["noHardClimbs"],
     part: (c) => (c.calm?.noClimb && c.days.some((d) => d.effort === "Hard") ? RULES.noHardClimbs.value : 1) },
   // October (Dulan, 2026-12-13): a guest who did not pick Beaches gets inland trips first: a trip loses twice the share of its nights spent at a
   // coast out of its season (in October the east coast), so beach trips don't win on their other things (4 of 14 nights there = x0.43).
-  { id: "october", says: "October, no Beaches tile: a trip loses twice its share of nights on the wet coast.", decided: "Dulan, 2026-12-13 (number: builder)",
-    part: (c) => (c.mo && c.mo.some((x) => inMonths("october", x)) && !c.feel.includes("beach")
-      ? Math.max(0, 1 - RULES.octoberWetShare.value * c.D.reduce((x, d) => x + (d.coast && !inSeason(d.place, c.when) ? d.coast : 0), 0) / c.T.nights) : 1) },
+  { id: "october", rules: ["octoberWetShare"],
+    part: (c) => (c.mo && c.mo.some((x) => inSeason("october", x)) && !c.feel.includes("beach")
+      ? Math.max(0, 1 - RULES.octoberWetShare.value * c.D.reduce((x, d) => x + (d.coast && !beachInSeason(d.place, c.when) ? d.coast : 0), 0) / c.T.nights) : 1) },
   // South-west sea in May–Sep (Dulan, 2026-12-14): rough, so a trip with 4 or more beach nights on that coast scores half when most of the guest's
   // months are May–Sep; still offered when nothing else fits. October keeps its own rule (confirmed by Dulan, 2026-12-15).
-  { id: "roughSea", says: "May–Sep: a trip with 4+ south-west beach nights scores half.", decided: "Dulan, 2026-12-14",
-    part: (c) => (!!c.mo && c.mo.filter((x) => inMonths("south-west-monsoon", x)).length * 2 > c.mo.length
-      && c.D.reduce((x, d) => x + (d.coast && !isEastStop(d.place) ? d.coast : 0), 0) >= SW_ROUGH_NIGHTS ? SW_ROUGH : 1) },
-  { id: "tiles", says: "How well the trip fills the tapped tiles (0.15 + the weighted fill, 0–1).", decided: "Dulan, 2026-12-05", part: (c) => 0.15 + c.fit },
+  { id: "roughSea", rules: ["roughSea"],
+    part: (c) => (!!c.mo && c.mo.filter((x) => inSeason("south-west-monsoon", x)).length * 2 > c.mo.length
+      && c.D.reduce((x, d) => x + (d.coast && !isEastStop(d.place) ? d.coast : 0), 0) >= RULES.roughSea.value.nights ? RULES.roughSea.value.factor : 1) },
+  { id: "tiles", rules: ["tileBase"], part: (c) => RULES.tileBase.value + c.fit },
   // Focus (Dulan, 2026-12-05): the share of the trip's days with something that fits a tapped tile, so a mostly-wildlife trip beats a mixed one.
-  { id: "focus", says: "The share of days with something for the tiles (a trip with none keeps 60%).", decided: "builder, 2026-12-05 (tested over 1,110 asks)", part: (c) => FB + (1 - FB) * c.focus },
-  { id: "group", says: "A trip not listed for the guest's group scores half.", decided: "Dulan, 2026-12-05",
+  { id: "focus", rules: ["focusBase"], part: (c) => RULES.focusBase.value + (1 - RULES.focusBase.value) * c.focus },
+  { id: "group", rules: ["groupNotListed"],
     part: (c) => (!c.who || c.T.whoFor.includes(c.who) ? 1 : RULES.groupNotListed.value) },
-  // A month neither great nor OK is a ban (BANS), so here: great 1, OK x0.7; no month and a trip great in only 1–2 months x0.6.
-  { id: "month", says: "An OK month (not great) scores x0.7; no month and a short-season trip x0.6.", decided: "Dulan, 2026-12-05",
+  // A month neither great nor OK is a ban (BANS), so here: great 1, OK `RULES.monthOk`; no month and a trip great in only 1–2 months `RULES.shortSeasonNoMonth`.
+  { id: "month", rules: ["monthOk", "shortSeasonNoMonth"],
     part: (c) => (!c.T.season ? 1 : c.when ? (monthsOf(c.when).some((x) => c.T.season!.great.includes(x)) ? 1 : RULES.monthOk.value) : c.T.season.great.length <= 2 ? RULES.shortSeasonNoMonth.value : 1) },
-  { id: "shortSeason", says: "A trip great in only 1–2 months, when the guest's time has other months too, scores x0.6.", decided: "Dulan, 2026-12-06",
+  { id: "shortSeason", rules: ["shortSeasonWider"],
     part: (c) => (c.only && c.when ? RULES.shortSeasonWider.value : 1) },
-  { id: "tripLength", says: "Home only: a trip under 5 nights x0.8, over 16 nights x0.85.", decided: "Dulan, 2026-12-05",
+  { id: "tripLength", rules: ["shortTrip", "longTrip"],
     part: (c) => (c.T.nights < RULES.shortTrip.value.under ? RULES.shortTrip.value.factor : c.T.nights > RULES.longTrip.value.over ? RULES.longTrip.value.factor : 1) },
-  { id: "closedThings", says: "-15% for each included thing closed in all the guest's months.", decided: "Dulan, 2026-12-06", part: (c) => RULES.closedThing.value ** c.closed.length },
-  { id: "favourite", says: "Kotiya's favourite trip scores x1.05.", decided: "Dulan, 2026-12-05", part: (c) => (c.T.isPick ? RULES.favourite.value : 1) },
+  { id: "closedThings", rules: ["closedThing"], part: (c) => RULES.closedThing.value ** c.closed.length },
+  { id: "favourite", rules: ["favourite"], part: (c) => (c.T.isPick ? RULES.favourite.value : 1) },
   // Honeymoon (Dulan, 2026-12-10): up to +25% for the share of days with a romantic thing to do.
-  { id: "romance", says: "Honeymooners: up to +25% for the share of romantic days.", decided: "Dulan, 2026-12-10",
+  { id: "romance", rules: ["romance"],
     part: (c) => 1 + RULES.romance.value * (c.hm && c.D.length ? c.D.filter((d) => [...d.included, ...d.addOns].some((id) => c.things[id]?.feelings.includes("rom"))).length / c.D.length : 0) },
-];
+]);
 export type ScorePart = (typeof SCORE)[number]["id"];
 
 /** Every trip with its score, best first (score 0 left out: a bad month, or not for families). The mockup's kRank. */
@@ -209,7 +213,7 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
   const hm = !!ask.hm || ask.who === "honeymoon", who = ask.who === "honeymoon" ? "couples" : ask.who;
   const has = (id: string, f: Feel) => hasFeel(things, id, f);
   // May–Sep with Ayurveda: the Retreat keeps up to 28 nights; Winter Sun only from 29 (the planner's nights; home has none) (Dulan, 2026-12-13).
-  const ayurSummer = (!!ask.ayur || ayurFirst(feel)) && summer(when) && (calm?.nights ?? 0) < AYUR_SUMMER_LONG;
+  const ayurSummer = (!!ask.ayur || ayurFirst(feel)) && summer(when) && (calm?.nights ?? 0) < RULES.winterSunSummer.value;
   const mo0 = when ? monthsOf(when) : null;
   // Stage 1, the filter (rules clean-up step 2): a trip a rule in BANS rules out is never scored.
   return trips.map((T) => {
@@ -222,14 +226,14 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
     const per: number[] = []; // each tile's fill, 0–1, in tap order (the reasons, rules clean-up step 3)
     feel.forEach((f, j) => {
       // Ayurveda: 2 points for each treatment day (a "Day 2–11" day counts its nights).
-      let p = f === "beach" ? D.reduce((a, d) => a + (inSeason(d.place, when) ? d.coast : 0), 0) : f === "ayur" ? D.reduce((a, d) => a + (d.treat ? RULES.treatmentDay.value * dayLength(d.dayLabel) : 0), 0) : 0;
-      all.forEach((id) => { if (has(id, f) && (f !== "beach" || D.some((d) => (d.included.includes(id) || d.addOns.includes(id)) && inSeason(d.place, when)))) p += inc.has(id) ? RULES.thingIncluded.value : RULES.thingExtra.value; }); // beach things too: only in that coast's season
+      let p = f === "beach" ? D.reduce((a, d) => a + (beachInSeason(d.place, when) ? d.coast : 0), 0) : f === "ayur" ? D.reduce((a, d) => a + (d.treat ? RULES.treatmentDay.value * dayLength(d.dayLabel) : 0), 0) : 0;
+      all.forEach((id) => { if (has(id, f) && (f !== "beach" || D.some((d) => (d.included.includes(id) || d.addOns.includes(id)) && beachInSeason(d.place, when)))) p += inc.has(id) ? RULES.thingIncluded.value : RULES.thingExtra.value; }); // beach things too: only in that coast's season
       per.push(Math.min(p, RULES.tileFull.value) / RULES.tileFull.value);
-      fs += WEIGHT[j] * per[j]; ws += WEIGHT[j];
+      fs += RULES.tileWeights.value[j] * per[j]; ws += RULES.tileWeights.value[j];
     });
     // Focus (Dulan, 2026-12-05): the share of the trip's days with something that fits a tapped tile, so a mostly-wildlife trip beats a mixed one
-    const fitDay = (d: (typeof D)[number]) => feel.some((f) => (f === "beach" && d.coast > 0 && inSeason(d.place, when)) || (f === "ayur" && !!d.treat) ||
-      [...d.included, ...d.addOns].some((id) => has(id, f) && (f !== "beach" || inSeason(d.place, when))));
+    const fitDay = (d: (typeof D)[number]) => feel.some((f) => (f === "beach" && d.coast > 0 && beachInSeason(d.place, when)) || (f === "ayur" && !!d.treat) ||
+      [...d.included, ...d.addOns].some((id) => has(id, f) && (f !== "beach" || beachInSeason(d.place, when))));
     const focus = feel.length && D.length ? D.filter(fitDay).length / D.length : 1;
     const mo = when ? monthsOf(when) : null, ft = T.season;
     // Short-season trips (Dulan, 2026-12-06): great in only 1–2 months. Only for a time that has a great month and other months too,
@@ -263,8 +267,8 @@ export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, 
   // Best fit: the one choice of home and Kotiya (pickTrip: "good for", then the first tile's main feeling; review step D), else the best score.
   const p = pickTrip(trips, scored, (r) => r.T.slug, (r) => r.marked, { first: feel[0], honey: !!ask.hm || ask.who === "honeymoon", n: null, months: when ? monthsOf(when) : null },
     (slug) => scored.some((r) => r.T.slug === slug));
-  const b = scored.find((r) => r.T.slug === p?.slug) ?? scored[0], ok = (r: R) => !feel.length || r.fit >= b.fit / 2;
-  const sh = scored.find((r) => ok(r) && r.T.nights <= b.T.nights - 2), lo = scored.find((r) => ok(r) && r.T.nights >= b.T.nights + 2);
+  const b = scored.find((r) => r.T.slug === p?.slug) ?? scored[0], ok = (r: R) => !feel.length || r.fit >= b.fit * RULES.otherTrips.value.fit;
+  const sh = scored.find((r) => ok(r) && r.T.nights <= b.T.nights - RULES.otherTrips.value.nights), lo = scored.find((r) => ok(r) && r.T.nights >= b.T.nights + RULES.otherTrips.value.nights);
   const pick: [R, Role][] = [[b, "best"]];
   if (sh) pick.push([sh, "shorter"]);
   if (lo) pick.push([lo, "longer"]);
@@ -276,12 +280,12 @@ export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, 
     const lines = (f: Feel | null) => {
       const L: (Why & { key: string })[] = [];
       if (f === "beach") {
-        const d = r.D.filter((x) => x.coast && inSeason(x.place, when)).sort((x, y) => y.coast - x.coast)[0];
+        const d = r.D.filter((x) => x.coast && beachInSeason(x.place, when)).sort((x, y) => y.coast - x.coast)[0];
         if (d) L.push({ key: `coast:${d.place}`, day: d.dayLabel, add: false, coast: d.coast, place: d.place });
       }
       if (f === "ayur") { const d = r.D.find((x) => x.treat); if (d) L.push({ key: "treat", day: d.dayLabel, add: false, treat: true }); }
       for (const d of r.D) for (const [id, add] of [...d.included.map((x) => [x, false] as const), ...d.addOns.map((x) => [x, true] as const)]) {
-        if ((!f || has(id, f)) && (f !== "beach" || inSeason(d.place, when)) && (f || !add) && !L.some((y) => y.key === id) && things[id]) L.push({ key: id, day: d.dayLabel, add, thing: id, name: things[id].name });
+        if ((!f || has(id, f)) && (f !== "beach" || beachInSeason(d.place, when)) && (f || !add) && !L.some((y) => y.key === id) && things[id]) L.push({ key: id, day: d.dayLabel, add, thing: id, name: things[id].name });
       }
       return L;
     };

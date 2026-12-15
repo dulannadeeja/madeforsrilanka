@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { RULES } from "@/lib/kotiya-rules";
 import en from "../../../messages/en.json";
 import { getPlannerData } from "@/lib/data/planner";
-import { chooseTrip, fitsFor, STRETCH, type Answers, type Feel } from "@/lib/planner";
-import { FEWER, matchTrips } from "@/lib/match";
+import { chooseTrip, fitsFor, type Answers, type Feel } from "@/lib/planner";
+import { matchTrips } from "@/lib/match";
 import { dayNotes, dayTitle } from "./month-words";
 
 // The second expert audit, a different group of guests (Dulan, 2026-12-14, decisions.md).
@@ -29,7 +30,7 @@ describe("second expert audit fixes (Dulan, 2026-12-14)", () => {
 
   it("a trip is stretched to at most double its nights (48 Hours: up to 4)", async () => {
     const P = await getPlannerData();
-    expect(STRETCH).toBe(2);
+    expect(RULES.stretch.value).toBe(2);
     const a: Answers = { who: "friends", size: 6, feel: ["loc", "ayur", "tea"] as Feel[], mon: 0, len: 5, level: "Luxury", do: [] }; // plan 24 of the audit
     expect(chooseTrip(a, P.trips, P.match, P.things).slug).not.toBe("kandy-stopover");
     for (const len of [3, 4, 5, 6, 9, 13, 20, 30]) for (const feel of [["loc"], ["hist", "tea"], ["beach", "wild"], ["adv"]] as Feel[][])
@@ -37,6 +38,6 @@ describe("second expert audit fixes (Dulan, 2026-12-14)", () => {
   });
 
   it("\"Fewer hotel changes\" scores a too-fast trip x0.4 (was x0.6)", () => {
-    expect(FEWER).toBe(0.4);
+    expect(RULES.fewerHotelChanges.value).toBe(0.4);
   });
 });

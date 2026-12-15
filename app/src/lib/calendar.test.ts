@@ -7,7 +7,7 @@ describe("season calendar", () => {
   it("holds the months the code had (2026-12-15)", () => {
     expect(SEASON_MONTHS).toEqual({
       "east-coast-good": [3, 4, 5, 6, 7, 8], "west-coast-good": [9, 10, 11, 0, 1, 2, 3], "south-west-monsoon": [4, 5, 6, 7, 8],
-      "east-monsoon": [10, 11, 0, 1, 2], october: [9], "rough-sea-words": [4, 5, 6, 7, 8, 9], "hill-rain": [9, 10],
+      "east-monsoon": [10, 11, 0, 1, 2], october: [9], "rough-sea-words": [4, 5, 6, 7, 8, 9], "east-end-note": [3, 4, 5, 6, 7, 8, 9], "hill-rain": [9, 10],
       "minneriya-early": [4, 5], perahera: [6, 7] });
     expect(HOME_PILLS).toEqual({ "dec-mar": [11, 0, 1, 2], "apr-may": [3, 4], "jun-sep": [5, 6, 7, 8], "oct-nov": [9, 10] });
     expect([inSeason("october", 9), inSeason("october", 8), inSeason("october", null), inSeason("october", "flex")]).toEqual([true, false, false, false]);
@@ -19,9 +19,11 @@ describe("season calendar", () => {
   });
 
   it("the engine code writes no month range of its own", () => {
-    for (const f of ["src/lib/match.ts", "src/lib/planner.ts", "src/lib/thing-picks.ts", "src/lib/trips/month-words.ts", "src/lib/trips/liking.ts"]) {
+    for (const f of ["src/lib/match.ts", "src/lib/planner.ts", "src/lib/thing-picks.ts", "src/lib/trips/month-words.ts", "src/lib/trips/liking.ts",
+      "src/components/planner/Planner.tsx", "src/components/home/PlanKind.tsx"]) {
       const code = readFileSync(f, "utf8").split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*\*)/.test(l)).join("\n");
-      expect(code.match(/\b(mon|m|x)\s*[<>]=?\s*\d+\s*&&|\.includes\(\d+\)|=\s*\[\d+(, \d+)*\];/g) ?? [], f).toEqual([]);
+      const ranges = (code.match(/\b(mon|m|x)\s*[<>]=?\s*\d+\s*&&|\.includes\(\d+\)|=\s*\[\d+(, \d+)*\];/g) ?? []).filter((x) => !/>=\s*0\s*&&|<=\s*11\s*&&/.test(x)); // 0–11: "is a real month"
+      expect(ranges, f).toEqual([]);
     }
   });
 });

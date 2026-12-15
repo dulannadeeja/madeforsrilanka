@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { getMatchData } from "@/lib/data/match";
-import { RULES } from "@/lib/kotiya-rules";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { RULES, resetRules, setRules } from "@/lib/kotiya-rules";
 import { BANS, SCORE, rankTrips } from "@/lib/match";
 import type { Feel } from "@/lib/trips/tiles";
 import MAIN_FEEL from "@/db/seed/main-feel.json";
@@ -17,6 +19,26 @@ describe("Kotiya's rules table and filter", () => {
     expect(new Set(BANS.map((b) => b.id)).size).toBe(BANS.length);
     for (const s of SCORE) { expect(s.says.length, s.id).toBeGreaterThan(10); expect(s.decided, s.id).toMatch(/2026-1[12]-\d\d/); }
     expect(new Set(SCORE.map((s) => s.id)).size).toBe(SCORE.length);
+  });
+
+  it("a rule's words follow its number, and setRules changes the number everywhere at once (review, 2026-12-15)", () => {
+    const fewer = SCORE.find((s) => s.id === "fewerHotelChanges")!;
+    expect(fewer.says).toContain("x0.4");
+    try {
+      setRules({ fewerHotelChanges: 0.3, roughSea: { nights: 5, factor: 0.5 } });
+      expect(RULES.fewerHotelChanges.value).toBe(0.3);
+      expect(fewer.says).toContain("x0.3");
+      expect(SCORE.find((s) => s.id === "roughSea")!.says).toContain("5+");
+      expect(() => setRules({ nope: 1 } as never)).toThrow(/Unknown Kotiya rule/);
+    } finally { resetRules(); }
+    expect(RULES.fewerHotelChanges.value).toBe(0.4);
+    expect(RULES.roughSea.value).toEqual({ nights: 4, factor: 0.5 });
+  });
+
+  it("no file keeps its own copy of a rule's number (review, 2026-12-15): code reads RULES.<name>.value where it uses it", () => {
+    const files = (d: string): string[] => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? files(p) : /\.tsx?$/.test(f) ? [p] : []; });
+    const copies = files(join(__dirname, "..")).flatMap((f) => (readFileSync(f, "utf8").match(/^(?:export )?(?:const|let|var) .*\b\w+(?::[^=,]+)? = RULES\.\w+\.value\b.*$/gm) ?? []).map((l) => `${f}: ${l}`));
+    expect(copies).toEqual([]);
   });
 
   it("a trip's score is its SCORE parts multiplied in order, and each trip keeps its parts (review step C, 2026-12-15)", async () => {

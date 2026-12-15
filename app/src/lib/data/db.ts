@@ -17,7 +17,8 @@ export async function getDb(): Promise<AnyDb> {
   // A failed start (a slow cold database, a timeout) is not kept: the next call tries again (code review, 2026-12-15).
   g.mfslDb ??= (async () => withStops(await open()))().catch((e) => { g.mfslDb = undefined; throw e; });
   const db = await g.mfslDb;
-  if (Date.now() - (g.mfslStopsAt ?? 0) > STOPS_FOR_MS) await withStops(db).catch(() => db); // a failed re-read keeps the last stops
+  // A failed re-read keeps the last stops, says so in the log, and tries again after a minute (not on every page).
+  if (Date.now() - (g.mfslStopsAt ?? 0) > STOPS_FOR_MS) await withStops(db).catch((e) => { console.error("Kotiya stops: re-read failed, keeping the last ones:", e instanceof Error ? e.message : e); g.mfslStopsAt = Date.now(); return db; });
   return db;
 }
 

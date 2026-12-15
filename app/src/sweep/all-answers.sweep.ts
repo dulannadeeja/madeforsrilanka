@@ -8,13 +8,14 @@
  * Each answer is checked against the rules in decisions.md; a broken rule is a failure, with up to 5 example answers each.
  */
 import { it } from "vitest";
+import { RULES } from "@/lib/kotiya-rules";
 import { writeFileSync } from "node:fs";
 import { getPlannerData } from "@/lib/data/planner";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
 import { canHold, chooseTrip, fitsFor, kotiyaNights, nightsNote, NEEDS, PACES, planPrice, planQuery, SPECIALS, thingsFor, tripsFor,
   wantsAyur, type Answers, type Feel, type Pace, type PlannerTrip, type Who } from "@/lib/planner";
 import { tripAllowed } from "@/lib/match";
-import { BEACH, MAX_ADDED_NIGHTS, MAX_BEACH_STAY } from "@/lib/trips/days";
+import { BEACH } from "@/lib/trips/days";
 import { oneNightNewBeach, type Stay } from "@/lib/trips/liking";
 import { derive, planFromQuery } from "@/lib/trips/plan";
 
@@ -32,8 +33,8 @@ for (const a of FEELS) { feelSets.push([a]); for (const b of FEELS) if (b !== a)
 const paceSets = subsets(PACES);
 const sum = (r: Record<string | number, number>) => Object.values(r).reduce((x, k) => x + k, 0);
 /** Can this stop take 1 more night? Not the airport, not a treatment stay, a beach under 6 nights (as nights-edges.test.ts). */
-const roomAt = (stays: Stay[], s: Stay, xn: Record<string, number>) => s.place !== "airport" && !s.treatment && (xn[s.place] ?? 0) < MAX_ADDED_NIGHTS &&
-  !(BEACH.includes(s.place) && stays.filter((x) => x.place === s.place).reduce((n, x) => n + x.nights, 0) + (xn[s.place] ?? 0) >= MAX_BEACH_STAY);
+const roomAt = (stays: Stay[], s: Stay, xn: Record<string, number>) => s.place !== "airport" && !s.treatment && (xn[s.place] ?? 0) < RULES.addedPerStop.value &&
+  !(BEACH.includes(s.place) && stays.filter((x) => x.place === s.place).reduce((n, x) => n + x.nights, 0) + (xn[s.place] ?? 0) >= RULES.beachStay.value);
 /** A small seeded random, so a sample run can be repeated. */
 let seed = 12345 + PART * 7919;
 const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);

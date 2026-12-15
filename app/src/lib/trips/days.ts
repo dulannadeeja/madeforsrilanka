@@ -55,8 +55,6 @@ export function stopNumbers(route: string[], days: Pick<Day, "placeText">[]) {
   });
 }
 
-/** The most nights in one beach hotel; more go to a second beach (Dulan, 2026-12-11). */
-export const MAX_BEACH_STAY = RULES.beachStay.value;
 /** Beaches for extra nights, in order: the south coast, or the east coast in its season. */
 /** The trip sleeps on the east coast: a trip of season type S, or the "s" (summer) route of a trip with a route per season.
  * The one rule for the trip page, Kotiya and home (beach nights, the beaches' order). */
@@ -75,7 +73,7 @@ export function beachPlan(own: Record<string, number>, extra: number, east = fal
   let left = extra;
   for (const [i, b] of order.entries()) {
     if (left <= 0) break;
-    const n = i === order.length - 1 ? left : Math.min(left, Math.max(0, MAX_BEACH_STAY - (own[b] ?? 0)));
+    const n = i === order.length - 1 ? left : Math.min(left, Math.max(0, RULES.beachStay.value - (own[b] ?? 0)));
     if (n > 0) parts.push([b, n]);
     left -= n;
   }
@@ -86,7 +84,7 @@ export function beachPlan(own: Record<string, number>, extra: number, east = fal
 
 /** How many beach nights the beaches can still take at 6 nights each (Dulan, 2026-12-14). */
 export const beachRoom = (own: Record<string, number>, east = false) =>
-  (east ? BEACH_ORDER.east : BEACH_ORDER.south).reduce((t, b) => t + Math.max(0, MAX_BEACH_STAY - (own[b] ?? 0)), 0);
+  (east ? BEACH_ORDER.east : BEACH_ORDER.south).reduce((t, b) => t + Math.max(0, RULES.beachStay.value - (own[b] ?? 0)), 0);
 
 /** How many days are stays: all but a last "to the airport" day. */
 export const stayDays = (days: Pick<Day, "placeText">[]) => (days.length && isDeparture(days[days.length - 1]) ? days.length - 1 : days.length);
@@ -207,14 +205,12 @@ export function tripFacts(days: Day[], legs: Record<string, Leg>, coords: Record
   return { hard: days.filter((d) => d.effort === "Hard").length, km, longest, arrive, depart };
 }
 
-/** The most nights a guest can add at one stop (Dulan, 2026-12-06). */
-export const MAX_ADDED_NIGHTS = RULES.addedPerStop.value;
 /** Add nights at stops ("Add a night in Ella", Dulan 2026-12-06): the first day that ends at each stop gets them; later day labels move on. */
 export function addNights(days: Day[], xn: Record<string, number>) {
   if (!Object.values(xn).some((n) => n > 0)) return days;
   const d = days.map((x) => ({ ...x })), st = stayDays(d), P = dayPlaces(d);
   const len = d.map((x, i) => (i < st ? dayLength(x.dayLabel) || 1 : 1)), done = new Set<string>();
-  for (let i = 0; i < st; i++) { const p = P[i][1]; if (xn[p] > 0 && !done.has(p)) { len[i] += Math.min(MAX_ADDED_NIGHTS, xn[p]); done.add(p); } }
+  for (let i = 0; i < st; i++) { const p = P[i][1]; if (xn[p] > 0 && !done.has(p)) { len[i] += Math.min(RULES.addedPerStop.value, xn[p]); done.add(p); } }
   relabel(d, len);
   return d;
 }

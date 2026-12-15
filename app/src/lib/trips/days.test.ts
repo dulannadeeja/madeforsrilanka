@@ -1,9 +1,10 @@
 import { afterAll, describe, expect, it } from "vitest";
+import { RULES } from "@/lib/kotiya-rules";
 /** Stay cases the second-beach rule changed on purpose (Dulan, 2026-12-11). */
 const RESPREAD = 13; // 20 before the trips with Elpitiya nights left this check (2026-12-12)
 import golden from "./golden.test-data.json";
 import data from "@/db/seed/mockup-data.json";
-import { BEACH_ORDER, beachPlan, MAX_BEACH_STAY, dayLength, dayPlaces, driveTime, cutNights, maxShorter, shorten, stayNights, stopNumbers, tripFacts, type Day, type Leg, type LatLng } from "./days";
+import { BEACH_ORDER, beachPlan, dayLength, dayPlaces, driveTime, cutNights, maxShorter, shorten, stayNights, stopNumbers, tripFacts, type Day, type Leg, type LatLng } from "./days";
 import { sayEn } from "@/i18n/say";
 
 // Golden results from the mockup's own functions (website/fresh-short.html), made by loading it in a browser.
@@ -52,7 +53,7 @@ describe("trip days match the mockup", () => {
         for (const p of Object.keys({ ...got, ...want })) if (!(order as readonly string[]).includes(p) && p !== "airport") expect(got[p] ?? 0).toBe((want[p] ?? 0) + (fly === "true" && p === Object.keys(own).pop() ? 1 : 0));
         const parts = beachPlan(own, +bn, east);
         expect(parts.reduce((a, x) => a + x[1], 0)).toBe(+bn);
-        parts.slice(0, -1).forEach(([b, n]) => expect((own[b] ?? 0) + n).toBeLessThanOrEqual(MAX_BEACH_STAY));
+        parts.slice(0, -1).forEach(([b, n]) => expect((own[b] ?? 0) + n).toBeLessThanOrEqual(RULES.beachStay.value));
       }
       const f = tripFacts(days, legs, coords);
       expect(f.hard).toBe(g.facts.hard);

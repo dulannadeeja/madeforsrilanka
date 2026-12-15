@@ -61,6 +61,18 @@
       ],
       "says": "May–Oct: south-west beach days say the sea can be rough."
     },
+    "east-end-note": {
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "says": "Apr–Oct: a south-west trip in an OK month tells the guest they can ask to end on the east coast (Plan.eastEnd)."
+    },
     "hill-rain": {
       "months": [
         9,

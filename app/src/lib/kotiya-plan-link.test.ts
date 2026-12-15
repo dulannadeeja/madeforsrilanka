@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { RULES } from "@/lib/kotiya-rules";
 import { getPlannerData } from "@/lib/data/planner";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
 import { applyPick, chooseTrip, cleanAnswers, kotiyaNights, planQuery, todayOf, type Answers, type PlannerTrip } from "@/lib/planner";
-import { MAX_BEACH_STAY, stayNights, tripFacts } from "@/lib/trips/days";
+import { stayNights, tripFacts } from "@/lib/trips/days";
 import { derive, firstPlan, planFromQuery, planToQuery } from "@/lib/trips/plan";
 
 // The plan Kotiya sends to the trip page: its link, nights, extras and facts (faults found in the third Kotiya review, 2026-12-14).
@@ -68,7 +69,7 @@ describe("the plan Kotiya sends to the trip page", () => {
   it("a hand-made link can't put more than 6 nights in one beach (nd above the beach room)", async () => {
     const td = (await getTripDetail("full-island")) as TripDetail, d = derive(td, planFromQuery(td, "adults=2&nd=14"));
     const own = stayNights(td.routes[0].days); // no xn or cut in this link
-    for (const [b, n] of d.beachParts) expect((own[b] ?? 0) + n, `${b} +${n}`).toBeLessThanOrEqual(MAX_BEACH_STAY);
+    for (const [b, n] of d.beachParts) expect((own[b] ?? 0) + n, `${b} +${n}`).toBeLessThanOrEqual(RULES.beachStay.value);
     expect(d.nights).toBe(td.nights + d.seaMax);
   }, 120_000);
 });

@@ -1,7 +1,8 @@
 /** A trip plan (the guest's choices) → days, stays and the price. Used by the trip page in the browser and by booking on the server. */
 import { costModelOn, withMargin, experiencePrice, ticketCost, get, hotelAdjustment, peakNights, priceTrip, rooms as roomCount, heads as headCount, type HotelLevel, type TripPlan } from "@/lib/pricing";
+import { RULES } from "@/lib/kotiya-rules";
 import { tripCost, tripTickets } from "./cost-info";
-import { addNights, beachPlan, beachRoom, cutNights, dayLength, dayPlaces, isDeparture, isEast, isTreatment, maxShorter, MAX_ADDED_NIGHTS, shorten, stayNights, stopNumbers, untreated, type Day } from "@/lib/trips/days";
+import { addNights, beachPlan, beachRoom, cutNights, dayLength, dayPlaces, isDeparture, isEast, isTreatment, maxShorter, shorten, stayNights, stopNumbers, untreated, type Day } from "@/lib/trips/days";
 import { dayLoad, longer, type DayLoad, type LoadData } from "@/lib/trips/day-load";
 import { orderDay, type Clash, type Placed } from "@/lib/trips/day-order";
 import type { TripDetail } from "@/lib/data/trip";
@@ -74,7 +75,7 @@ export function planFromQuery(t: TripDetail, search: string): Plan {
     const [place, id] = pair.split(":");
     if (place && id && t.places[place] && rd.some((d, i) => !isDeparture(d) && P[i][1] === place && d.addOns.includes(id))) (p.sug ??= {})[place] = id;
   }
-  for (const pair of (q.get("xn") ?? "").split(",")) { const [place, n] = pair.split(":"), k = Number(n); if (place && t.places[place] && Number.isInteger(k) && k >= 1 && k <= MAX_ADDED_NIGHTS) (p.xn ??= {})[place] = k; }
+  for (const pair of (q.get("xn") ?? "").split(",")) { const [place, n] = pair.split(":"), k = Number(n); if (place && t.places[place] && Number.isInteger(k) && k >= 1 && k <= RULES.addedPerStop.value) (p.xn ??= {})[place] = k; }
   for (const pair of (q.get("hs") ?? "").split(",")) { const [place, lv] = pair.split(":"); if (place && (LEVELS as string[]).includes(lv)) p.hs[place] = lv as HotelLevel; }
   // A hand-made nd can't ask for more nights off than the route (after Kotiya's cut) allows, so the nights stepper and its hint start from the truth.
   if (p.nd < 0) { const days = treated(t, p, (t.routes.find((r) => r.variant === p.variant) ?? t.routes[0])?.days ?? []); p.nd = Math.max(p.nd, -maxShorter(cutNights(days, p.cut ?? {}).days)); }
