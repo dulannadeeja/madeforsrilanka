@@ -31,16 +31,24 @@ export function labelMinutes(t: string | null | undefined) {
   return m ? +m[1] : NO_LABEL;
 }
 
-/** One thing on a day at a stop: its time in all, and the driving in it. */
-export function thingLoad(id: string, at: string, d: LoadData) {
+/** One thing on a day at a stop: its time in all, and the driving in it.
+ * On a moving day (`from` set), a thing at the start or on the way costs only its detour from the road, not a trip there and back
+ * from the night's stop (the Dambulla caves between Anuradhapura and Kandy, a dawn safari before leaving; second audit, 2026-12-14). */
+export function thingLoad(id: string, at: string, d: LoadData, from?: string) {
   if (FROM_STOP[id] && d.things[id]?.driveStop === at) return FROM_STOP[id];
   const x = d.things[id], own = labelMinutes(x?.timeText);
   if (own >= FULL_DAY || REPLACES_DRIVE.has(id)) return { total: own, drive: 0 };
+  const p = d.points?.[id], pt = p?.lat != null && p.lng != null ? ([p.lat, p.lng] as LatLng) : null;
+  const est = (a: string, b: string) => leg(a, b, {}, { ...d.coords, "\u0000thing": pt })?.minutes;
   let side = 0;
   if (x?.driveStop === at && x.driveMinutes != null) side = 2 * x.driveMinutes;
-  else {
-    const p = d.points?.[id];
-    if (p?.lat != null && p.lng != null) side = 2 * (leg(at, "\u0000thing", {}, { ...d.coords, "\u0000thing": [p.lat, p.lng] })?.minutes ?? 0);
+  else if (pt) side = 2 * (est(at, "\u0000thing") ?? 0);
+  if (from && from !== at) {
+    // the detour on the way, all three legs by the same map estimate so they compare fairly
+    const a = pt ? est(from, "\u0000thing") : x?.driveStop === from ? x.driveMinutes ?? undefined : undefined;
+    const b = pt ? est("\u0000thing", at) : undefined, ab = est(from, at);
+    if (pt && a != null && b != null && ab != null) side = Math.min(side, Math.max(0, a + b - ab));
+    else if (!pt && a != null) side = Math.min(side, 2 * a);
   }
   return { total: own + side, drive: side };
 }
@@ -49,9 +57,14 @@ export function thingLoad(id: string, at: string, d: LoadData) {
 export function dayLoad(r: { dayLabel: string; from: string; to: string }, things: string[], d: LoadData): DayLoad {
   const n = dayLength(r.dayLabel) || 1, train = things.some((id) => REPLACES_DRIVE.has(id));
   const road = r.from !== r.to && !train ? (leg(r.from, r.to, d.legs, d.coords)?.minutes ?? 0) : 0;
-  const days = Array.from({ length: n }, (_, i) => ({ total: i ? 0 : road, drive: i ? 0 : road }));
-  const list = things.map((id) => thingLoad(id, r.to, d)).sort((a, b) => b.total - a.total);
-  for (const a of list) {
+  return spreadLoad(road, things.map((id) => thingLoad(id, r.to, d, r.from)), n);
+}
+
+/** Spread things over `nights` days, the road on day 1: biggest first, each to the first day with room, else the least loaded.
+ * The one rule for the trip page (dayLoad) and Kotiya (liking.ts fitsWith). */
+export function spreadLoad(road: number, loads: { total: number; drive: number }[], nights: number): DayLoad {
+  const days = Array.from({ length: Math.max(1, nights) }, (_, i) => ({ total: i ? 0 : road, drive: i ? 0 : road }));
+  for (const a of [...loads].sort((p, q) => q.total - p.total)) {
     const fit = days.find((x) => x.total + a.total <= DAY_LIMIT && x.drive + a.drive <= DRIVE_LIMIT)
       ?? days.reduce((m, x) => (x.total < m.total ? x : m), days[0]);
     fit.total += a.total; fit.drive += a.drive;

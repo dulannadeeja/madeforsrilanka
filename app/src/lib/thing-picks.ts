@@ -1,3 +1,4 @@
+import { inSeason } from "./calendar";
 import { FEEL_TAGS, type Feel, type Who } from "./planner";
 
 /** What a thing needs for Kotiya's picks (Things to do page). */
@@ -25,7 +26,7 @@ export function pickThings(ask: PickAsk, things: PickThing[], n = 5): PickThing[
   const ok = (x: PickThing) => (ask.mon == null || !x.months || x.months.includes(ask.mon))
     && (ask.who !== "family" || (x.kids && x.effort !== "Hard")) && (ask.who !== "slow" || x.effort === "Easy") && (!ask.noClimb || x.effort !== "Hard");
   const monsoon = (x: PickThing) => ask.mon != null && x.feelings.includes("beach") && !x.peakMonths?.includes(ask.mon)
-    && ((["south", "west"].includes(x.region ?? "") && ask.mon >= 4 && ask.mon <= 8) || (x.region === "east" && (ask.mon >= 10 || ask.mon <= 2)));
+    && ((["south", "west"].includes(x.region ?? "") && inSeason("south-west-monsoon", ask.mon)) || (x.region === "east" && inSeason("east-monsoon", ask.mon)));
   const has = (x: PickThing, f: Feel) => FEEL_TAGS[f].some((g) => x.feelings.includes(g));
   const main = (x: PickThing, f: Feel) => FEEL_TAGS[f].includes(x.feelings[0]);
   const pop = (x: PickThing) => x.popularity + (ask.mon != null && x.peakMonths?.includes(ask.mon) ? 10 : 0);

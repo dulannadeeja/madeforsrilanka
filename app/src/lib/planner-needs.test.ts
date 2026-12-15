@@ -6,7 +6,7 @@ import { planFromQuery, planToQuery } from "@/lib/trips/plan";
 
 // Needs in "Anything special?" (Dulan, 2026-12-06): step-free room, vegan food, a pool.
 describe("needs", () => {
-  const ask = (sp: Answers["sp"]): Answers => ({ who: "couple", hm: 0, pace: [], mob: 0, mon: 1, len: 10, feel: ["hist"], sp, level: "Boutique" });
+  const ask = (sp: Answers["sp"]): Answers => ({ who: "couple", pace: [], mob: 0, mon: 1, len: 10, feel: ["hist"], sp, level: "Boutique" });
   it("never change the trip, and go with the plan to the trip page", async () => {
     const D = await getPlannerData(), pick = (a: Answers) => chooseTrip(a, D.trips, D.match, D.things);
     const plain = pick(ask([])), told = pick(ask(["stepfree", "vegan", "pool"]));

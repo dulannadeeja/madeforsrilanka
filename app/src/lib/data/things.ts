@@ -6,6 +6,7 @@ import { getDb } from "./db";
 import { getCatalog, type TripSummary } from "./catalog";
 import { dayPlaces, leg, type Leg, type LatLng } from "@/lib/trips/days";
 import { costModelOn, optionSelling } from "@/lib/pricing";
+import { ROUTE_ORDER } from "@/lib/trips/tiles";
 
 export type ExpOption = { name: string; detail: string | null; priceFor2Usd: number; extraPersonUsd: number };
 export type ExpDetails = { hl?: string[]; inc?: string[]; exc?: string[]; st?: [string, string][]; br?: string; ac?: string; age?: string; tip?: string; pk?: string; sh?: string[];
@@ -52,7 +53,7 @@ export const getThings = cache(async () => {
   const use: Record<string, { included: Set<string>; adds: Set<string>; stays: Set<string> }> = {};
   for (const tr of catalog.trips) { // (all trips; lists below leave out trips shown only under one theme)
     const u = (use[tr.slug] = { included: new Set<string>(), adds: new Set<string>(), stays: new Set<string>() });
-    const order = ["main", "w", "s"], R = routes.filter((x) => x.tripSlug === tr.slug).sort((a, b) => order.indexOf(a.variant) - order.indexOf(b.variant));
+    const order = ROUTE_ORDER, R = routes.filter((x) => x.tripSlug === tr.slug).sort((a, b) => order.indexOf(a.variant) - order.indexOf(b.variant));
     for (const [ri, r] of R.entries()) {
       const D = days.filter((d) => d.tripSlug === tr.slug && d.variant === r.variant);
       // Tickets and extras from the route the trip page opens with; nights from every route (as in the mockup).

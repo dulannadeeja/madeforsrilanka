@@ -7,6 +7,9 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { TalkButton } from "@/components/site/TalkToUs";
 import { KotiyaContinue } from "@/components/planner/KotiyaContinue";
+import { StopsInit } from "@/components/site/StopsInit";
+import { getDb } from "@/lib/data/db";
+import { stopData } from "@/lib/trips/stops";
 
 const onest = Onest({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600"], variable: "--font-onest", display: "swap" });
 const sinhala = Noto_Sans_Sinhala({ subsets: ["sinhala"], weight: ["500"], variable: "--font-noto-sinhala", display: "swap" });
@@ -20,10 +23,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const [locale, t] = await Promise.all([getLocale(), getTranslations("Site")]);
+  const [locale, t] = await Promise.all([getLocale(), getTranslations("Site"), getDb()]);
   return (
     <html lang={locale} className={`${onest.variable} ${sinhala.variable}`}>
       <body>
+        <StopsInit data={stopData()} />
         <NextIntlClientProvider>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">{t("skip")}</a>
         <SiteHeader />

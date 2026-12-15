@@ -35,7 +35,7 @@ export async function basketBooking(raw: string, f: FormData, say: SayError): Pr
   const hotel = clean(f.get("hotel"), 120);
   if (p.days.length && hotel.length < 2) return { error: say("hotel"), field: "hotel" };
 
-  const T = p.trip ? await quote(p.trip.query) : null;
+  const T = p.trip ? await quote(`${p.trip.query}&from=${arrival}`) : null; // the arrival prices Christmas–New Year nights (decisions.md 2026-12-11)
   if (p.trip && !T) return { error: say("tripNotFoundBasket") };
   const days = [];
   for (const d of p.days) {
@@ -49,8 +49,9 @@ export async function basketBooking(raw: string, f: FormData, say: SayError): Pr
   const summary = [...(T?.summary ?? []), ...days.map(({ d, date }) => P("Quote.dayLine", { name: d.name, date: { date }, people: d.ppl })), ...(n ? [P("Quote.pickupHotel", { hotel })] : [])];
   const lines = [...(T?.lines ?? []), ...days.flatMap(({ q, date }) => q.lines.map((l) => ({ ...l, label: P("Quote.withDate", { label: l.label, date: { date } }) })))];
   const total = (T?.total ?? 0) + days.reduce((a, x) => a + x.q.total, 0), dueNow = (T?.dueNow ?? 0) + days.reduce((a, x) => a + x.q.total, 0);
-  // The two ways of adding up must agree; if not, something changed while the guest was paying.
-  if (total !== p.sums.total || dueNow !== p.sums.now) return { error: say("priceChanged") };
+  // The two ways of adding up must agree; if not, something changed while the guest was paying. The basket has no date, so leave out Christmas nights.
+  const T0 = T && T.query.includes("&pk=") ? await quote(p.trip!.query) : T, xmas = (T?.total ?? 0) - (T0?.total ?? 0), xmasNow = (T?.dueNow ?? 0) - (T0?.dueNow ?? 0);
+  if (total - xmas !== p.sums.total || dueNow - xmasNow !== p.sums.now) return { error: say("priceChanged") };
   // The price changed since the guest opened checkout (decisions.md 2026-12-05): show it; pressing Book again books at the new price.
   const seen = f.get("seen") == null ? null : Number(f.get("seen"));
   if (changedWhileBooking(seen, total)) return { error: say("bookPriceChanged", { from: formatMoney(seen!), to: formatMoney(total) }), price: total };

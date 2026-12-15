@@ -29,9 +29,9 @@
     "germanSoon": "German pages are coming",
     "tripNames": {
       "the-classic": "1-Week Sri Lanka Tour with Driver-Guide",
-      "deep-dive": "11-Day Sri Lanka Tour: Old Cities & Hills",
+      "deep-dive": "12-Day Sri Lanka Tour: Old Cities & Hills",
       "full-island": "2-Week Sri Lanka Tour with Beach Days",
-      "grand-island": "3-Week Sri Lanka Tour with Beach Week"
+      "grand-island": "3-Week Sri Lanka Tour with Beach Days"
     },
     "allTrips": "All ready trips",
     "kotiya": "Plan with Kotiya",
@@ -251,13 +251,13 @@
           "title": "Lunch and stories with a local family",
           "text": "Rice and curry on banana leaves, tea after, and maybe a street cricket game with the neighbours."
         },
-        "falls": {
-          "title": "A waterfall most tourists never find",
-          "text": "The coach drives past. We take the track, walk ten minutes, and jump in."
+        "stilt": {
+          "title": "Stilt fishermen at sea",
+          "text": "Early, before the buses. Men fishing from poles in the surf, the old way, and time to watch."
         },
-        "river": {
-          "title": "Floating down a quiet river on a tube",
-          "text": "Warm water, jungle on both banks, life jacket on, and nothing to do but drift."
+        "boat": {
+          "title": "A slow boat through the mangroves",
+          "text": "The Madu River: mangrove tunnels, small islands and birds on the banks, in a quiet boat."
         }
       },
       "placeholder": "Placeholder photo",
@@ -453,7 +453,7 @@
   "PlanKind": {
     "onlyIn": "Only in {months}",
     "step1": "What calls you?",
-    "step1Hint": "Pick 1 or 2.",
+    "step1Hint": "Pick 1 to 3.",
     "step2": "Who's coming?",
     "step2Hint": "Optional",
     "step3": "When?",
@@ -464,7 +464,8 @@
       "hist": "Climb the palace on a rock",
       "tea": "Walk by a lake in the tea hills",
       "adv": "Fly over the hills on a zipline",
-      "loc": "Cook rice and curry with a family"
+      "loc": "Lunch and stories with a local family",
+      "ayur": "Unwind with daily Ayurveda treatments"
     },
     "when": {
       "dec-mar": "Dec–Mar",
@@ -482,6 +483,7 @@
     "why": "{day} · {what}",
     "addOn": "{name} (add-on)",
     "coast": "{nights, plural, one {On the coast} other {# days on the coast}} · {place}",
+    "treat": "Ayurveda treatments",
     "from": "from {price} for 2",
     "kotiya": "Kotiya, our leopard guide",
     "nights": "{nights} nights",
@@ -493,8 +495,9 @@
         "beach": "Whales and warm sea! I'll bring my sunglasses.",
         "hist": "A palace on a rock! The climb is fun.",
         "tea": "Cool tea hills, high above the clouds. Lovely.",
-        "adv": "Hidden waterfalls! Hold on, the road is bumpy.",
-        "loc": "Rice and curry with a family. My favourite kind of day."
+        "adv": "Waterfalls and back roads! Hold on, the road is bumpy.",
+        "loc": "Rice and curry with a family. My favourite kind of day.",
+        "ayur": "Ayurveda days? Warm oils and long naps. I'm in."
       },
       "frag": {
         "wild": "leopards",
@@ -502,11 +505,13 @@
         "hist": "old kings",
         "tea": "tea hills",
         "adv": "waterfalls",
-        "loc": "village food"
+        "loc": "local food",
+        "ayur": "Ayurveda"
       },
       "pair0": "{A} and {b}? Great mix. I know trips for both.",
       "pair1": "Ooh, {a} and {b}. Let me find the right trip.",
       "pair2": "{A} plus {b}. Good taste! Look at these trips.",
+      "three": "{A}, {b} and {c}? A lovely mix. Here are the trips I'd start with.",
       "when": {
         "dec-mar": "December to March? A good time for the south coast beaches.",
         "apr-may": "April and May? The east coast beaches start their season.",
@@ -528,10 +533,10 @@
         "also": "Also try First Love. Climb the palace on a rock at Sigiriya, then ride the Ella train through tea hills."
       },
       "deep-dive": {
-        "best": "Heart of the Island is my best fit: big sights at a slower pace, with old cities and hidden falls.",
-        "shorter": "Less time? Heart of the Island is 10 nights of big sights, from Polonnaruwa ruins to hidden falls.",
-        "longer": "More time? Heart of the Island has 10 nights, so Polonnaruwa by bike and hidden falls by 4×4 fit in.",
-        "also": "Also look at Heart of the Island. Cycle through old city ruins, then find hidden waterfalls by 4×4."
+        "best": "Heart of the Island is my best fit: big sights at a slower pace, with old cities and Galle Fort.",
+        "shorter": "Less time? Heart of the Island is 11 nights of big sights, from Polonnaruwa ruins to Galle Fort.",
+        "longer": "More time? Heart of the Island has 11 nights, so Polonnaruwa by bike and slow days in Galle fit in.",
+        "also": "Also look at Heart of the Island. Cycle through old city ruins, then end slowly in Galle."
       },
       "full-island": {
         "best": "Two Weeks in Paradise is my best fit: a full round trip, then five beach days to finish.",
@@ -552,9 +557,9 @@
         "also": "Also try Leopards & Whales. I know Yala well, so I say: spot a leopard at sunrise!"
       },
       "slow-gentle": {
-        "best": "Gentle Island is my best fit for an easy pace: no climbs, short drives and lots of rest.",
-        "shorter": "Less time? Gentle Island is 12 nights with no climbs, short drives and six days in Mirissa.",
-        "longer": "More time? Gentle Island has 12 nights: two days in Kandy, then six days of rest in Mirissa.",
+        "best": "Gentle Island is my best fit for an easy pace: no climbs, few hotel changes and lots of rest.",
+        "shorter": "Less time? Gentle Island is 12 nights with no climbs: three days in Mirissa, then three in Galle.",
+        "longer": "More time? Gentle Island has 12 nights: three days in Kandy, three in Ella, then six days by the sea.",
         "also": "Also try Gentle Island. No climbs, no rush. Tea hills, the Ella train, then a long beach rest."
       },
       "green-season-east": {
@@ -575,16 +580,22 @@
         "longer": "More time? Misty Hills & the Blue Train has 4 nights: a tea factory tasting, then the Ella train.",
         "also": "Also try Misty Hills & the Blue Train. Cool tea hills, a tea tasting and a ride on the Ella train."
       },
+      "hills-sea-breeze": {
+        "best": "Misty Hills & Sea Breeze is my best fit: cool tea hills, the Ella train, then two quiet nights at Galle Fort.",
+        "shorter": "Less time? Misty Hills & Sea Breeze is 6 nights: Kandy, the Ella train and Galle Fort.",
+        "longer": "More time? Misty Hills & Sea Breeze has 6 nights and only 3 hotels: hills first, then the sea.",
+        "also": "Also try Misty Hills & Sea Breeze. The Ella train through tea hills, then sunset on the Galle Fort walls."
+      },
       "beach-romance": {
-        "best": "Barefoot South Coast is my best fit for beach time: Galle Fort, two days in Mirissa, then Elpitiya.",
+        "best": "Barefoot South Coast is my best fit for beach time: Galle Fort, then two days in Mirissa.",
         "shorter": "Less time? Barefoot South Coast is 4 nights: Galle Fort at sunset, then two days in Mirissa.",
-        "longer": "More time? Barefoot South Coast has 4 nights: Galle, two days in Mirissa, then Elpitiya.",
-        "also": "Also try Barefoot South Coast. Start at Galle Fort, and you can add hidden waterfalls by 4×4."
+        "longer": "More time? Barefoot South Coast has 4 nights: two in Galle, then two days in Mirissa.",
+        "also": "Also try Barefoot South Coast. Start at Galle Fort, and end with slow beach days in Mirissa."
       },
       "family-island": {
         "best": "Little Explorers is my best fit for families: easy days, a Yala leopard and turtles to snorkel with.",
         "shorter": "Less time? Little Explorers is 12 nights: Sigiriya, Dambulla, Kandy, Yala and turtles in Mirissa.",
-        "longer": "More time? Little Explorers has 12 nights: two days in Ella, three in Mirissa, then a cooking day.",
+        "longer": "More time? Little Explorers has 12 nights: two days in Ella, three in Mirissa, then baby sea turtles.",
         "also": "With kids? Little Explorers has turtles to snorkel with and a leopard to spot at Yala."
       },
       "surf-chill": {
@@ -606,21 +617,21 @@
         "also": "Also try 48 Hours in the Hill Capital. Visit the Temple of the Tooth, then taste tea at a factory."
       },
       "grand-island": {
-        "best": "The Long Way Round is my best fit for everything, slowly: old cities, tea hills and a beach week.",
-        "shorter": "Less time? The Long Way Round is 21 nights, with old cities, tea hills, Yala and a beach week.",
-        "longer": "More time? The Long Way Round has 21 nights: Anuradhapura, Sigiriya, Polonnaruwa, then a Mirissa beach week.",
-        "also": "Also try The Long Way Round. It has a village homestay night after Yala, and slow days for old cities."
+        "best": "The Long Way Round is my best fit for everything, slowly: old cities, tea hills and ten beach days.",
+        "shorter": "Less time? The Long Way Round is 21 nights, with old cities, tea hills, Yala and ten beach days.",
+        "longer": "More time? The Long Way Round has 21 nights: Sigiriya, Anuradhapura, Polonnaruwa, then six days in Mirissa.",
+        "also": "Also try The Long Way Round. It has a rock temple near Tangalle after Yala, and slow days for old cities."
       },
       "winter-sun": {
-        "best": "A Month in the Sun is my best fit for four easy weeks: Ayurveda days and two beach weeks.",
-        "shorter": "Less time? A Month in the Sun is 28 nights of easy days, with Ayurveda and two beach weeks.",
-        "longer": "More time? A Month in the Sun has 28 nights: a week in Elpitiya, a week in Mirissa, eight days in Galle.",
-        "also": "Also try A Month in the Sun. Slow weeks in Elpitiya, Mirissa and Galle, with no rush at all."
+        "best": "A Month in the Sun is my best fit for four easy weeks: the hills and three beach weeks.",
+        "shorter": "Less time? A Month in the Sun is 28 nights of easy days, with three beach weeks.",
+        "longer": "More time? A Month in the Sun has 28 nights: easy days in the hills and three slow weeks by the sea.",
+        "also": "Also try A Month in the Sun. Slow beach weeks on the south coast, or on the east coast from May to September."
       },
       "ayurveda-retreat": {
         "best": "Heal & Restore is my best fit for real Ayurveda: 10 treatment days, not just a spa day.",
-        "shorter": "Less time? Heal & Restore is 14 nights, with 10 Ayurveda treatment days, Galle and Mirissa.",
-        "longer": "More time? Heal & Restore has 14 nights: 10 Ayurveda treatment days, plus Galle and two days in Mirissa.",
+        "shorter": "Less time? Heal & Restore is 14 nights, with 10 Ayurveda treatment days, then Galle.",
+        "longer": "More time? Heal & Restore has 14 nights: 10 Ayurveda treatment days in Bentota, then three days in Galle.",
         "also": "Also try Heal & Restore. Ten Ayurveda treatment days. Even a leopard needs a rest like that!"
       },
       "summer-island": {
@@ -630,10 +641,10 @@
         "also": "Also try Sunrise Coast & Ancient Kings. Elephants at Minneriya, then the Ella train."
       },
       "summer-family": {
-        "best": "With kids? Elephants & Sandcastles is my best fit: short drives, elephants and days in Trincomalee.",
-        "shorter": "Less time? Elephants & Sandcastles is 14 nights: Minneriya, Trincomalee, Kandy, Ella, then Udawalawe.",
+        "best": "With kids, or want easy days? Elephants & Sandcastles is my best fit: elephants, the train and days in Trincomalee.",
+        "shorter": "Less time? Elephants & Sandcastles is 14 nights: Minneriya, Trincomalee, Kandy, Ella, Udawalawe, then Bentota.",
         "longer": "More time? Elephants & Sandcastles has 14 nights, with two elephant outings: Minneriya and Udawalawe.",
-        "also": "Also try Elephants & Sandcastles. Two elephant outings and short drives, for June to September."
+        "also": "Also try Elephants & Sandcastles. Two elephant outings and stops on the longer drives, for June to September."
       },
       "summer-honeymoon": {
         "best": "Honeymoon on the Sunrise Coast is my best fit for June to September: a rock, temples and a calm sea.",
@@ -649,7 +660,7 @@
       },
       "wildlife-birds": {
         "best": "Wings & Wild is my best fit for wildlife and birds: three days in Yala, plus Udawalawe elephants.",
-        "shorter": "Less time? Wings & Wild is 10 nights: Elpitiya, Udawalawe elephants and Yala leopards.",
+        "shorter": "Less time? Wings & Wild is 10 nights: Sinharaja rainforest, Udawalawe elephants and Yala leopards.",
         "longer": "More time? Wings & Wild has 10 nights, with three days in Yala, and you can add flamingos and birds.",
         "also": "Also try Wings & Wild. Spot a leopard at sunrise in Yala, my home, and add flamingos and birds."
       },
@@ -658,6 +669,48 @@
         "shorter": "Less time? Temples, Tea & Calm is 12 nights: temples, tea hills, the Ella train and Ayurveda days.",
         "longer": "More time? Temples, Tea & Calm has 12 nights: two days in Kandy, three Ayurveda days, a calm beach.",
         "also": "Also try Temples, Tea & Calm. Visit the Dambulla caves and taste tea, then slow down at the beach."
+      },
+      "culture-temples": {
+        "best": "Culture & Temples is my best fit: the sacred city of Anuradhapura, a cave temple, then three slow nights in Kandy.",
+        "shorter": "Less time? Culture & Temples is 5 nights and only 2 hotels: Anuradhapura, Dambulla and Kandy.",
+        "longer": "More time? Culture & Temples has 5 slow nights: two in the old capital, then three in Kandy.",
+        "also": "Also try Culture & Temples. Old domes in Anuradhapura, the Dambulla caves and the Temple of the Tooth."
+      },
+      "little-trackers": {
+        "best": "Little Trackers is my best fit for families in Oct–Nov: elephants at a wild lake, a rock palace and the hill train.",
+        "shorter": "Less time? Little Trackers is 10 nights: Sigiriya, Kandy, Ella, an elephant safari and Galle Fort.",
+        "longer": "More time? Little Trackers has 10 nights: three at Sigiriya, the hill train to Ella and two in Galle.",
+        "also": "With kids in Oct–Nov? Little Trackers has two elephant days, easy walks and indoor plans for showers."
+      },
+      "kings-temples-tea": {
+        "best": "Kings, Temples & Tea is my best fit: the rock, the old royal cities, Kandy, the Ella train, then the sea.",
+        "shorter": "Less time? Kings, Temples & Tea is 12 nights and 5 hotels, and none of them for just one night.",
+        "longer": "More time? Kings, Temples & Tea has 12 nights: old cities, Kandy, the hill train, then slow beach days.",
+        "also": "Also try Kings, Temples & Tea. Sigiriya, Anuradhapura, the Temple of the Tooth and the Ella train."
+      },
+      "slow-coast-healing": {
+        "best": "Slow Coast Healing is my best fit: a 3-day Ayurveda taster by a river, then yoga at Galle Fort.",
+        "shorter": "Less time? Slow Coast Healing is just 7 nights: Ayurveda days in Bentota, then Galle Fort.",
+        "longer": "More time? Slow Coast Healing has 7 slow nights by the sea, with an Ayurveda taster and yoga.",
+        "also": "Also try Slow Coast Healing. A river boat through the mangroves, an Ayurveda taster, then the fort."
+      },
+      "rapids-peaks-mist": {
+        "best": "Rapids, Peaks & Mist is my best fit: jungle waterfalls, World's End at dawn and Ella Rock.",
+        "shorter": "Less time? Rapids, Peaks & Mist is 10 nights: Kandy, the tea hills, Ella hikes, then the beach.",
+        "longer": "More time? Rapids, Peaks & Mist has 10 nights of waterfalls, misty peaks and hikes, then beach days.",
+        "also": "Also try Rapids, Peaks & Mist. Slide down waterfalls, walk Horton Plains and climb Ella Rock."
+      },
+      "giants-at-the-water": {
+        "best": "Giants at the Water is my best fit: the elephant gathering at Minneriya, the Ella train and a leopard safari.",
+        "shorter": "Less time? Giants at the Water is 9 nights: Minneriya's elephants, Kandy, Ella, then Yala.",
+        "longer": "More time? Giants at the Water has 9 nights of elephants, tea hills and a jeep safari at Yala.",
+        "also": "Also try Giants at the Water. Hundreds of elephants at Minneriya, then the hills and Yala."
+      },
+      "big-kids-island": {
+        "best": "Big Kids' Island is my best fit: Sigiriya Rock, the Ella train, surf lessons at Arugam Bay and an elephant safari.",
+        "shorter": "Less time? Big Kids' Island is 12 nights of active days for families with teens.",
+        "longer": "More time? Big Kids' Island has 12 nights: the rock, the hills, the surf and a safari.",
+        "also": "Also try Big Kids' Island. Active summer days for families with teenagers."
       }
     },
     "picksTitle": "Kotiya's picks",
@@ -736,7 +789,7 @@
       "guest": "Guest name"
     },
     "from": {
-      "elpitiya": "Elpitiya",
+      "southcoast": "South coast",
       "uk": "UK",
       "germany": "Germany",
       "australia": "Australia",
@@ -751,7 +804,7 @@
       "falls1": {
         "when": "Day trip · 4×4",
         "caption": "The last muddy kilometre to the falls",
-        "seen": "Hidden waterfalls by 4×4"
+        "seen": "Ella by jeep: bridge, peak and falls"
       },
       "ella": {
         "when": "Day 4 · Ella",
@@ -801,7 +854,7 @@
       "falls2": {
         "when": "Day trip · 4×4",
         "caption": "Off the tar road",
-        "seen": "Hidden waterfalls by 4×4"
+        "seen": "Ella by jeep: bridge, peak and falls"
       },
       "tea": {
         "when": "Day 3 · tea country",
@@ -832,7 +885,7 @@
         "falls": {
           "title": "4×4, jungle track",
           "sub": "Our own footage",
-          "seen": "Hidden waterfalls by 4×4"
+          "seen": "Ella by jeep: bridge, peak and falls"
         },
         "yala": {
           "title": "Yala, at sunrise",
@@ -1121,16 +1174,21 @@
       "h2": "Ask us on WhatsApp, email or a call back"
     },
     "Days": {
+      "seaWeek": "A slow week by the sea",
+      "yalaSwapTitle": "Elephants at Udawalawe",
+      "yalaSwap": "Yala closes for about 6 weeks each year; your guide checks the date. In September and October, this day's safari is at Udawalawe instead.",
       "explore": "Explore {place}",
       "freeTime": "Free time in {place}",
       "ownHotel": "Your own hotel",
       "hotelLine": "{hotel}, or similar · {level}",
       "sub": "{title} · {km} km · about {time} by road",
+      "subTrain": "{title} · about {time} by road to Nanu Oya, then the train",
       "easyEasier": "Easy · easier choice",
       "start": "Start:",
       "pickup": "Airport pickup when you land",
       "fromHotel": "From your hotel in {place}",
       "drive": "About {time} by road · {km} km",
+      "driveTrain": "About {time} by road to Nanu Oya · {km} km, then the train to {place}",
       "passBy": " · you pass by {place}",
       "ticketInc": "✓ Ticket included",
       "removed": "Removed · <b>{price}</b> less",
@@ -1144,12 +1202,15 @@
       "night": "{n, plural, =1 {Night} other {# nights}} in <place></place>",
       "dinner": "Dinner on your own tonight",
       "breakfast": "Breakfast included",
-      "villageLunch": "Breakfast included · village lunch included",
       "easier": "<b>Easier choice for you:</b> {alt}.",
       "easierDefault": "a gentle morning nearby, chosen with your driver-guide",
       "easy": "Easy",
       "beachLabel": "Day {range} · Beach at the end",
       "beachTitle": "{n} extra nights by the sea",
+      "beachLabel2": "Day {range} · A second beach",
+      "beachStay": "{n, plural, one {# night} other {# nights}} by the sea in {place}",
+      "beachFirst": "Your first beach hotel",
+      "beachMove": "A new beach hotel after {from}: at most 6 nights in one place",
       "east": "On the dry east coast",
       "south": "In the south, near Mirissa or Galle",
       "withBreakfast": "{text} · Breakfast included",
@@ -1167,6 +1228,7 @@
       "sample": "Sample day plan. We fit it around you.",
       "added": "({n} added)",
       "addNight": "Add a night in {place}",
+      "extraDay": "Your extra day: {thing}",
       "removeNight": "Remove the added night",
       "long": "<b>This day becomes about {time}</b> ({drive} of it driving). A good day is up to 10 h.",
       "longSub": "about {time} · long day",
@@ -1175,7 +1237,14 @@
       "slotDay": "Day {n} · {slot}",
       "nextMorning": "Next morning · {slot}",
       "clash": "<b>{name} does not fit this day:</b> {why, select, late {you arrive after the drive, too late for it} hard {the day already has a hard climb} other {{other} is at that time}}.",
-      "clashFull": "<b>{name} does not fit this day:</b> there is no free time left for it."
+      "clashFull": "<b>{name} does not fit this day:</b> there is no free time left for it.",
+      "whalesSwapTitle": "Slow days by the sea",
+      "whalesSwap": "The blue whale boats sail from November to April, so in September and October the whale trip is an extra, not included.",
+      "minneriyaEarlyTitle": "Elephants at the old lake",
+      "minneriyaEarlyName": "See elephants at Minneriya lake",
+      "roughSea": "From May to October the sea on this coast can be rough. Swim only where the lifeguard says it is safe.",
+      "rainSwap": "October and November bring heavy rain to the hills. If it rains hard, your guide swaps this for a drier plan.",
+      "perahera": "The Perahera dates change each year; we check them with you before booking."
     },
     "Map": {
       "mapOf": "Map of {name}",
@@ -1205,6 +1274,7 @@
       },
       "total": "Total",
       "aboutPP": "about {price} per person",
+      "xmasNote": "Hotel nights from 20 Dec to 5 Jan cost more. You see the exact price when you pick your date.",
       "who": "Who's coming",
       "adults": "Adults",
       "children": "Children",
@@ -1239,14 +1309,20 @@
       "beachGroup": "How many beach nights",
       "east": "On the east coast, dry from June to September.",
       "south": "In the south, near Mirissa or Galle.",
+      "beachFull": "The beaches on this trip are full: at most 6 nights in one hotel.",
       "easy": "Easy walking only: no climbs or long stairs",
       "easyNote": "Hard days now show an easier choice. Tell us about any other needs when you book.",
+      "land": "Long flight? Start with a rest night near the airport (+{price})",
+      "landOn": "Your first night is in Negombo, 15 minutes from the airport. Day 2 starts the trip, fresh. One night longer.",
+      "landOff": "We meet you at the airport and drive to your first stop the same day.",
       "fly": "Flying on to another country? We end near the airport.",
       "flyOn": "Your last night is in Negombo, 15 minutes from the airport. Same price.",
       "flyOff": "Your last night moves to a hotel by the airport, so you catch your flight easily.",
       "ayuIn": "Ayurveda treatments are part of this trip",
       "ayuAdd": "Add 3 Ayurveda days, + {price}",
       "ayuNote": "Three treatment mornings with an Ayurveda doctor, fitted into your trip. Partner to confirm.",
+      "ayuTrip": "Add {what}, + {price} per adult",
+      "ayuTripNote": "Your quiet week by the sea becomes a week of Ayurveda, with a doctor and daily treatments. Partner to confirm.",
       "speaks": "Your driver-guide speaks",
       "langs": {
         "English": "English",
@@ -1258,7 +1334,7 @@
       "luxury4x4": "Luxury 4×4",
       "upPrice": "+ {price}",
       "added": "+ {price} · added",
-      "bookingHere": "<b>Booking here?</b> A village cooking lunch is free. Same price as other sites.",
+      "bookingHere": "<b>Booking here?</b> A cooking lunch with a local family is free. Same price as other sites.",
       "bookDeposit": "Book with a {n}% deposit",
       "depositToday": "Deposit today: {price}. The rest when you arrive.",
       "pdf": "Download as PDF",
@@ -1273,6 +1349,8 @@
       "title": "Where you stay",
       "ownIntro": "Book any hotel near these stops. Pick one with a driver room if you can; we arrange your driver-guide's room and meals either way.",
       "beforeFlight": "{nights} · before your flight",
+      "afterLanding": "{nights} · after you land",
+      "landAndFlight": "{nights} · after you land and before your flight",
       "ownPrice": "Your price has no hotels. It adds the driver-guide's stay: {price} a night × {n} nights.",
       "sendHotels": "Send us your hotels in My booking, up to 14 days before you arrive.",
       "within": "Hotels within about {km} km of a stop: no change. Further away: we tell you the extra driving cost before you pay ({price} per 100 km).",
@@ -1296,7 +1374,6 @@
     "q": {
       "who": "Who's coming?",
       "mon": "When do you arrive?",
-      "hm": "Is this your honeymoon?",
       "kids": "How many of you?",
       "ages": "How old are the children?",
       "size": "How many of you?",
@@ -1324,7 +1401,6 @@
         "slow": "Easy days it is.",
         "friends": "Great group."
       },
-      "hm": "A couple, lovely.",
       "kids": "A family trip, lovely.",
       "ages": "Thanks.",
       "size": "Friends, fun!",
@@ -1345,8 +1421,6 @@
       "soloCost": "Travelling alone: the car, driver-guide and room cost the same for 1 or 2, so solo trips cost about {price} a night with Simple hotels (sample price)."
     },
     "opt": {
-      "hmYes": "Yes, it is",
-      "hmNo": "No",
       "kids": "{a, plural, one {# adult} other {# adults}}, {c, plural, one {# child} other {# children}}",
       "ages": {
         "u5": "Under 5",
@@ -1389,10 +1463,9 @@
       "otherSizeKids": "Any number of adults and children",
       "otherSizeSmall": "2 to 8 people"
     },
-    "ayur": "I'd like Ayurveda treatment days",
     "continueWith": "Continue with {feels}",
-    "pickOne": "Pick one or two",
-    "feelSwap": "Two at most, so I took off {feel}.",
+    "pickOne": "Pick up to 3",
+    "feelSwap": "Three at most, so I took off {feel}.",
     "already": "<b>Already included:</b> {list}",
     "slowNothing": "The gentle highlights are already in your trip. Nothing extra to add.",
     "nothing": "Nothing extra fits this trip and month. Your trip already has the best of it.",
@@ -1404,14 +1477,14 @@
     "levelLine": "{note} · about {price} a room a night",
     "who": {
       "couple": "A couple",
-      "coupleHm": "A couple, honeymoon",
       "family": "Family with kids",
       "friendsN": "{n} friends",
       "friends": "Friends",
       "slowTwo": "Two of us, slow and easy",
       "slowN": "{n} people, slow and easy",
       "slow": "Slow and easy",
-      "solo": "Just me"
+      "solo": "Just me",
+      "honeymoon": "Honeymooners"
     },
     "row": {
       "who": "Who",
@@ -1423,7 +1496,6 @@
       "do": "To do",
       "level": "Hotels"
     },
-    "feelAyur": "{feels} + Ayurveda",
     "picked": "{n} picked",
     "nothingExtra": "Nothing extra",
     "rowNone": "None",
@@ -1437,9 +1509,20 @@
     "tripNights": "{trip} · {n} nights",
     "alsoGood": "Also good for you:",
     "setTo": "Set to your {n} nights: {how}.",
+    "moreAt": "{n, plural, one {# more night} other {# more nights}} in {places}",
+    "fewerAt": "{n, plural, one {# fewer night} other {# fewer nights}} in {places}",
+    "andMore": "and {n} more",
+    "extraDay": "Your extra day in {place}: {thing}",
+    "extraAdd": "Add",
+    "extraAdded": "Added",
     "extraSea": "{n, plural, one {# extra night} other {# extra nights}} by the sea",
+    "extraBoth": "{stops} and {sea}",
     "fewerRest": "{n, plural, one {# fewer rest night} other {# fewer rest nights}}",
     "closest": "The closest we can make it is {n} nights. Change it on the trip page.",
+    "keepFor": "To keep {thing}, this trip needs at least {n} nights.",
+    "fixedMin": "{trip} needs at least {n} nights.",
+    "ayurShortest": "Our shortest Ayurveda trip is {n} nights.",
+    "fixedMax": "{trip} can be at most {n} nights.",
     "oneHard": "One hard day: {list}. Tell us and we swap it for an easy morning.",
     "line": "{feels} · {level} hotels · {people}",
     "kidsIn": " ({n, plural, one {# child} other {# children}})",
@@ -1450,6 +1533,7 @@
     "includesPicked": "Car, driver-guide and every km · hotels · tickets and site guides · things you picked",
     "notRunning": "Not running in {month}: {list}. Your driver-guide plans something else that day.",
     "swapNote": "Open nearby instead: {list}.",
+    "yalaSwap": "Yala closes for about 6 weeks each year; your guide checks the date. In September and October, your safari day is at Udawalawe instead.",
     "moves": "{n, plural, =0 {One hotel for all {m} nights.} one {# hotel change in {m} nights.} other {# hotel changes in {m} nights.}}",
     "fewerMoves": "Most stops are one night. For fewer moves, ask us to skip a stop, or choose a trip with longer stays.",
     "noClimb": "No hard climbs: the Sigiriya climb is taken out, and that day is a slow day by the pool, with a view of Sigiriya Rock. Its ticket is off the price.",
@@ -1503,11 +1587,15 @@
       },
       "loc": {
         "name": "Local life",
-        "sub": "Village food and homestays"
+        "sub": "Local food and people"
+      },
+      "ayur": {
+        "name": "Ayurveda",
+        "sub": "Treatments and long rests"
       }
     },
     "spHas": "This trip has: {list}.",
-    "spAsk": "Not on this trip: {list}. Ask us to add a day.",
+    "spAsk": "Not on this trip: {list}. Ask your guide for a good spot on the way.",
     "spNone": "No ready trip yet for {list}. We plan it with you. <talk>Ask us on WhatsApp</talk>.",
     "spBeen": "Been here before? This trip goes beyond the classic loop.",
     "spSkip": "Skip",
@@ -1545,7 +1633,13 @@
       "both": "{a} and {b}"
     },
     "cureMin": "This trip needs at least {n} nights ({cure}).",
-    "cureOther": "For {n} nights, see <trip></trip> ({cure})."
+    "cureOther": "For {n} nights, see <trip></trip> ({cure}).",
+    "why": {
+      "lead": "Why this trip:",
+      "great": "{month} is one of its best months",
+      "ok": "{month} works for it",
+      "honey": "Made for honeymooners"
+    }
   },
   "Things": {
     "metaTitle": "Things to do in Sri Lanka: day trips with hotel pickup · MadeForSriLanka",
@@ -1670,7 +1764,7 @@
     "who": "Who takes you",
     "photo": "Photo",
     "guideName": "Your driver-guide · name here",
-    "guideLine": "From our crew in Elpitiya. Knows this place well.",
+    "guideLine": "From our crew on the south coast. Knows this place well.",
     "ask": "Ask us about this on WhatsApp",
     "onTrips": "On these trips",
     "tripLine": "{nights} nights · {how} · from <money></money> for 2",
@@ -2072,7 +2166,7 @@
       "details": "Your details"
     },
     "p": {
-      "who1": "MadeForSriLanka plans and runs private trips in Sri Lanka, with your own driver-guide. We are based on the south coast, near Galle and Elpitiya.",
+      "who1": "MadeForSriLanka plans and runs private trips in Sri Lanka, with your own driver-guide. We are based on the south coast of Sri Lanka.",
       "who2": "Our company registration is in progress. We add the company name and number here when it is done.",
       "pay1": "Round trips: you pay a {dep}% deposit when you book. You pay the rest when you arrive, by a card link or in cash to your driver-guide (US dollars, euros or Sri Lankan rupees). Your driver-guide gives you a receipt.",
       "pay2": "Day trips and car hire for one day: you pay the full price when you book.",
@@ -2117,7 +2211,7 @@
       "choices": "Your choices"
     },
     "p": {
-      "who1": "MadeForSriLanka plans and runs private trips in Sri Lanka. We are based on the south coast, near Galle and Elpitiya.",
+      "who1": "MadeForSriLanka plans and runs private trips in Sri Lanka. We are based on the south coast of Sri Lanka.",
       "who2": "Our company registration is in progress. We add the company name and number here when it is done.",
       "who3": "Questions about your details: write to hello@madeforsrilanka.com.",
       "keep1": "When you book: your name, email, WhatsApp number, the country you live in (for card payments), your trip plan and your payments. We need these to plan and run your trip, send your booking, receipts and trip messages, and keep our money records.",
@@ -2226,6 +2320,7 @@
     "people": "{adults, plural, one {# adult} other {# adults}}{kids, plural, =0 {} one {, # child (age {ages})} other {, # children (ages {ages})}}",
     "ownHotels": "Your own hotels",
     "hotels": "{level} hotels · {rooms, plural, one {# room} other {# rooms}}",
+    "land": "Starts with a rest night near the airport",
     "fly": "Ends near the airport for your onward flight",
     "mob": "Easy walking: easier choices on hard days",
     "german": "German-speaking driver-guide (we confirm before you pay)",
@@ -2274,11 +2369,11 @@
     "carJust": "Car, just for you",
     "carFor2": "Car, picked for 2",
     "hotels": "Hotels",
-    "hotelsSub": "{level}{changed, plural, =0 {} other { + # changed}} · {nights, plural, one {# night} other {# nights}} · {rooms, plural, one {# room} other {# rooms}}",
+    "hotelsSub": "{level}{changed, plural, =0 {} other { + # changed}} · {nights, plural, one {# night} other {# nights}} · {rooms, plural, one {# room} other {# rooms}}{peak, plural, =0 {} one { · # Christmas–New Year night} other { · # Christmas–New Year nights}}",
     "stay": "Driver-guide's stay",
     "staySub": "{nights, plural, one {# night} other {# nights}} · {rate} a night",
     "tickets": "Tickets and site guides",
-    "ticketsKids": "under 2 free · ages 2–11 half price · 12+ adult price",
+    "ticketsKids": "under 6 free · ages 6–11 child price · 12+ adult price",
     "ticketsPlain": "for the places marked included",
     "ticketsWithout": "without {names} · {rest}",
     "ayurveda": "Ayurveda, 3 days",
@@ -2337,7 +2432,16 @@
     "airport": "The airport",
     "flyOn": "Short drive to the airport for your onward flight",
     "flyHome": "Drive to the airport for your flight",
-    "activity": "An activity"
+    "activity": "An activity",
+    "seaWeek": "A slow week by the sea",
+    "yalaSwapTitle": "Elephants at Udawalawe",
+    "whalesSwapTitle": "Slow days by the sea",
+    "whalesSwap": "The blue whale boats sail from November to April, so in September and October the whale trip is an extra, not included.",
+    "minneriyaEarlyTitle": "Elephants at the old lake",
+    "minneriyaEarlyName": "See elephants at Minneriya lake",
+    "roughSea": "From May to October the sea on this coast can be rough. Swim only where the lifeguard says it is safe.",
+    "rainSwap": "October and November bring heavy rain to the hills. If it rains hard, your guide swaps this for a drier plan.",
+    "perahera": "The Perahera dates change each year; we check them with you before booking."
   },
   "Mail": {
     "foot": "MadeForSriLanka · private Sri Lanka trips with your own driver-guide",

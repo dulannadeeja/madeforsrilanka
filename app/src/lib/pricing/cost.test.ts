@@ -107,7 +107,7 @@ describe("cost model: km of a trip", () => {
 describe("cost model: planner, things to do and car hire", () => {
   it("the planner adds the beach and extras' km", () => {
     const t: PlannerTrip = { slug: "x", name: "X", nights: 7, maxShort: 0, stops: "", included: [], adds: [], hard: [], hardInc: [], treatment: null,
-      cost: { km: 1000, tickets: [], beachKm: 300, addKm: { walk: 20 } } };
+      cost: { km: 1000, tickets: [], addKm: { walk: 20 }, beach: { last: "kandy", east: false, legs: {} } } };
     const p = planPrice({ who: "couple", level: "Simple", do: ["walk"] } as never, t, on, {}, VEHICLE_COSTS);
     expect(p).toEqual(priceTrip({ adults: 2, level: "Simple", addOnIds: ["walk"], cost: { km: 1020, tickets: [], vehicles: VEHICLE_COSTS }, beachNights: 0, shorterBy: 0,
       childAges: [], honeymoon: false, ayurvedaAddon: false, treatment: null }, 7, on, {}));

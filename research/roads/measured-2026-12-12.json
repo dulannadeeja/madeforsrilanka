@@ -1,0 +1,260 @@
+{
+ "source": "OpenStreetMap data via the OSRM public router (router.project-osrm.org)",
+ "measured": "2026-12-12",
+ "stops": {
+  "airport|bentota": [
+   113,
+   104
+  ],
+  "anuradhapura|bentota": [
+   256,
+   279
+  ],
+  "arugam|bentota": [
+   332,
+   311
+  ],
+  "bentota|ella": [
+   213,
+   224
+  ],
+  "bentota|galle": [
+   55,
+   62
+  ],
+  "bentota|hikkaduwa": [
+   37,
+   40
+  ],
+  "bentota|kandy": [
+   176,
+   177
+  ],
+  "bentota|mirissa": [
+   93,
+   84
+  ],
+  "bentota|nuwara": [
+   210,
+   224
+  ],
+  "bentota|polonnaruwa": [
+   278,
+   274
+  ],
+  "bentota|sigiriya": [
+   229,
+   226
+  ],
+  "bentota|sinharaja": [
+   78,
+   102
+  ],
+  "bentota|tangalle": [
+   127,
+   106
+  ],
+  "bentota|trinco": [
+   317,
+   323
+  ],
+  "bentota|udawalawe": [
+   191,
+   177
+  ],
+  "bentota|yala": [
+   215,
+   199
+  ],
+  "airport|sinharaja": [
+   155,
+   164
+  ],
+  "anuradhapura|sinharaja": [
+   260,
+   332
+  ],
+  "arugam|sinharaja": [
+   259,
+   300
+  ],
+  "ella|sinharaja": [
+   146,
+   181
+  ],
+  "galle|sinharaja": [
+   123,
+   133
+  ],
+  "hikkaduwa|sinharaja": [
+   112,
+   128
+  ],
+  "kandy|sinharaja": [
+   164,
+   216
+  ],
+  "mirissa|sinharaja": [
+   147,
+   154
+  ],
+  "nuwara|sinharaja": [
+   170,
+   211
+  ],
+  "polonnaruwa|sinharaja": [
+   281,
+   327
+  ],
+  "sigiriya|sinharaja": [
+   233,
+   279
+  ],
+  "sinharaja|tangalle": [
+   125,
+   159
+  ],
+  "sinharaja|trinco": [
+   321,
+   377
+  ],
+  "sinharaja|udawalawe": [
+   85,
+   130
+  ],
+  "sinharaja|yala": [
+   162,
+   207
+  ],
+  "airport|tangalle": [
+   215,
+   178
+  ],
+  "anuradhapura|tangalle": [
+   358,
+   353
+  ],
+  "arugam|tangalle": [
+   217,
+   227
+  ],
+  "ella|tangalle": [
+   136,
+   143
+  ],
+  "galle|tangalle": [
+   73,
+   63
+  ],
+  "hikkaduwa|tangalle": [
+   93,
+   82
+  ],
+  "kandy|tangalle": [
+   278,
+   250
+  ],
+  "mirissa|tangalle": [
+   52,
+   51
+  ],
+  "nuwara|tangalle": [
+   199,
+   212
+  ],
+  "polonnaruwa|tangalle": [
+   300,
+   335
+  ],
+  "sigiriya|tangalle": [
+   331,
+   299
+  ],
+  "tangalle|trinco": [
+   419,
+   397
+  ],
+  "tangalle|udawalawe": [
+   76,
+   92
+  ],
+  "tangalle|yala": [
+   101,
+   114
+  ]
+ },
+ "things": {
+  "hiriketiya": {
+   "stop": "tangalle",
+   "km": 14.7,
+   "min": 17,
+   "straight_km": 11.8
+  },
+  "rekawa-turtle-watch": {
+   "stop": "tangalle",
+   "km": 2.2,
+   "min": 4,
+   "straight_km": 1.5
+  },
+  "madu-river": {
+   "stop": "hikkaduwa",
+   "km": 18.6,
+   "min": 21,
+   "straight_km": 16.7
+  },
+  "tube": {
+   "stop": "hikkaduwa",
+   "km": 34.5,
+   "min": 42,
+   "straight_km": 20.8
+  },
+  "cook": {
+   "stop": "hikkaduwa",
+   "km": 28.1,
+   "min": 30,
+   "straight_km": 17.8
+  },
+  "homestay": {
+   "stop": "hikkaduwa",
+   "km": 31.7,
+   "min": 37,
+   "straight_km": 20.7
+  },
+  "kosgoda-turtles": {
+   "stop": "bentota",
+   "km": 8.6,
+   "min": 10,
+   "straight_km": 7.8
+  },
+  "bentota-watersports": {
+   "stop": "bentota",
+   "km": 1.2,
+   "min": 3,
+   "straight_km": 0.9
+  },
+  "lunuganga": {
+   "stop": "bentota",
+   "km": 5.3,
+   "min": 8,
+   "straight_km": 3.3
+  },
+  "sinharaja": {
+   "stop": "sinharaja",
+   "km": 0.7,
+   "min": 2,
+   "straight_km": 0.5
+  },
+  "ratnapura-gem-mining": {
+   "stop": "sinharaja",
+   "km": 56.3,
+   "min": 74,
+   "straight_km": 27.2
+  },
+  "falls": {
+   "stop": "sinharaja",
+   "km": 72.1,
+   "min": 103,
+   "straight_km": 21.6
+  }
+ }
+}

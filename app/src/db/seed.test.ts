@@ -16,10 +16,12 @@ beforeAll(async () => {
 }, 60_000);
 
 describe("database + sample data", () => {
-  it("has the 23 listed trips, 7 hidden ones and the right names", async () => {
+  it("has the 31 listed trips, 6 hidden ones and the right names", async () => { // 24 with Misty Hills & Sea Breeze (decisions.md 2026-12-11), 26 with Culture & Temples and Little Trackers (2026-12-12), 29 with the three new trips (Dulan, 2026-12-13), 30 with Giants at the Water, 31 with Big Kids' Island (Dulan, 2026-12-15)
     const all = await db.select().from(t.trips);
-    expect(all.filter((x) => !x.isHidden).length).toBe(23);
-    expect(all.filter((x) => x.isHidden).length).toBe(7);
+    expect(all.filter((x) => !x.isHidden).length).toBe(31);
+    expect(all.find((x) => x.slug === "little-trackers")).toMatchObject({ name: "Little Trackers", nights: 10, seasonType: "O", whoFor: ["families"], isHidden: false });
+    expect(all.filter((x) => x.isHidden).length).toBe(6);
+    expect(all.find((x) => x.slug === "culture-temples")).toMatchObject({ name: "Culture & Temples", nights: 5, isHidden: false, redirectTo: null });
     const fl = all.find((x) => x.slug === "the-classic")!;
     expect(fl.name).toBe("First Love");
     expect(fl.nights).toBe(7);
@@ -43,14 +45,15 @@ describe("database + sample data", () => {
     expect(pl.find((p) => p.id === "tangalle")?.lat).toBeTypeOf("number");
   });
 
-  it("has 3 hotel levels per stop, 102 things to do (18 + 84 from research), prices and vehicles; prices are real (owner, 2026-12-02), hotels stay samples", async () => {
+  it("has 3 hotel levels per stop, 105 things to do (18 + 84 from research + Seetha Amman, 2026-12-12 + Mulkirigala and the Ella jeep day, no Elpitiya), prices and vehicles; prices are real (owner, 2026-12-02), hotels stay samples", async () => {
     const h = await db.select().from(t.hotels);
     expect(h.filter((x) => x.placeId === "kandy").map((x) => x.level).sort()).toEqual(["Boutique", "Luxury", "Simple"]);
-    expect((await db.select().from(t.experiences)).length).toBe(102);
+    expect((await db.select().from(t.experiences)).length).toBe(105);
     const ps = await db.select().from(t.priceSettings);
     expect(ps.find((p) => p.key === "driver.stay_per_night")!.valueUsd).toBe(25);
     const cost = new Set(COST_SETTINGS.map((c) => c.key)); // cost model numbers are samples until the owner sends real ones (decisions.md 2026-12-04)
-    expect(ps.filter((p) => !cost.has(p.key)).every((p) => !p.isSample)).toBe(true);
+    expect(ps.filter((p) => !cost.has(p.key) && p.key !== "hotel.peak_percent").every((p) => !p.isSample)).toBe(true);
+    expect(ps.find((p) => p.key === "hotel.peak_percent")!.isSample).toBe(true); // Christmas–New Year %, a sample until Dulan gives it (decisions.md 2026-12-11)
     expect(ps.filter((p) => cost.has(p.key)).map((p) => p.key).sort()).toEqual([...cost].sort());
     expect(ps.filter((p) => cost.has(p.key)).every((p) => p.isSample)).toBe(true);
     expect(ps.find((p) => p.key === "pricing.cost_model")!.valueUsd).toBe(0); // off until then

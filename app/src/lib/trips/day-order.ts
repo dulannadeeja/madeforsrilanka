@@ -35,7 +35,7 @@ export function orderDay(r: { dayLabel: string; from: string; to: string }, plan
   const who = Array.from({ length: n + 1 }, () => SLOTS.map(() => [] as string[]));
   if (road) START.forEach((h, i) => { if (h < arrive) { used[0][i] = CAP[i]; who[0][i].push(DRIVE); } });
   const hardOn = Array.from({ length: n + 1 }, () => false), placed: Placed[] = [], clashes: Clash[] = [];
-  const mins = (id: string) => Math.max(30, thingLoad(id, r.to, d as LoadData).total);
+  const mins = (id: string) => Math.max(30, thingLoad(id, r.to, d as LoadData, r.from).total);
   const fits = (day: number, s: number, m: number) => {
     if (s === 4 && used[day][4] === 0 && m <= 300) return true; // one long evening outing, back by about 10 pm
     if (m <= CAP[s]) return used[day][s] + m <= CAP[s];

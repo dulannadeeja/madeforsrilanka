@@ -32,11 +32,14 @@ describe("measured roads", () => {
   });
   it("the migration fills the live database with the same roads and side trips", () => {
     const sql = readFileSync(new URL("../migrations/0029_road_sources.sql", import.meta.url), "utf8");
+    // Bentota, Tangalle and Sinharaja, and the side trips that moved when Elpitiya went, come with migration 0044 (Dulan, 2026-12-12; no-elpitiya-migration.test.ts).
+    const M12 = JSON.parse(readFileSync(new URL("../../../../research/roads/measured-2026-12-12.json", import.meta.url), "utf8")) as { stops: Record<string, unknown>; things: Record<string, unknown> };
     for (const [k, from] of Object.entries(ROADS.legs)) {
+      if (k in M12.stops) continue;
       const [a, b] = k.split("|"), v = legs[k] ?? legs[b + "|" + a];
       expect(sql).toContain(`VALUES ('${a}','${b}',${v[0]},${v[1]},'${from}','${ROADS.measured}')`);
     }
     for (const [id, [stop, km, min]] of things)
-      expect(sql).toContain(`SET "km_from_stay" = ${km}, "km_checked_at" = '${ROADS.measured}', "drive_stop" = '${stop}', "drive_minutes" = ${min} WHERE "id" = '${id}'`);
+      if (!(id in M12.things)) expect(sql).toContain(`SET "km_from_stay" = ${km}, "km_checked_at" = '${ROADS.measured}', "drive_stop" = '${stop}', "drive_minutes" = ${min} WHERE "id" = '${id}'`);
   });
 });

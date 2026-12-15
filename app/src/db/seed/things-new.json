@@ -3,7 +3,7 @@
  "experiences": [
   {
    "id": "pidurangala",
-   "name": "Watch sunrise facing the palace rock",
+   "name": "Sunrise on Pidurangala Rock",
    "placeLabel": "Pidurangala Rock",
    "region": "cultural",
    "timeText": "2 h",
@@ -90,8 +90,14 @@
    "bestMonths": "Oct–Dec",
    "effort": "Easy",
    "goodWithKids": true,
-   "months": null,
-   "offNote": null,
+   "months": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "offNote": "Elephants gather here about August to December. In other months the herds spread out.",
    "lat": 8.1611,
    "lng": 80.905,
    "feelings": [
@@ -143,8 +149,8 @@
     ],
     "sample": true
    },
-   "ticketAdultUsd": 25,
-   "ticketChildUsd": 15,
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
    "ticketIsSample": true,
    "kmFromStay": 28,
    "isSample": true,
@@ -309,8 +315,8 @@
     ],
     "sample": true
    },
-   "ticketAdultUsd": 30,
-   "ticketChildUsd": 15,
+   "ticketAdultUsd": null,
+   "ticketChildUsd": null,
    "ticketIsSample": true,
    "kmFromStay": 2,
    "isSample": true,
@@ -2029,7 +2035,7 @@
   },
   {
    "id": "ravana-falls",
-   "name": "Cool off at Ravana Falls",
+   "name": "See Ravana Falls and the cave",
    "placeLabel": "Ella",
    "region": "hills",
    "timeText": "30 min",
@@ -2049,6 +2055,7 @@
    "details": {
     "hl": [
      "Roadside waterfall a short drive from Ella",
+     "Then the Ravana cave temple nearby, up a flight of steps",
      "Stop for photos; do not swim near the drop"
     ],
     "inc": [
@@ -2426,10 +2433,17 @@
    "region": "south",
    "timeText": "4 h",
    "fromPriceUsd": 70,
-   "bestMonths": "All year",
+   "bestMonths": "Nov–Apr",
    "effort": "Easy",
    "goodWithKids": true,
-   "months": null,
+   "months": [
+    10,
+    11,
+    0,
+    1,
+    2,
+    3
+   ],
    "offNote": null,
    "lat": 6.0082,
    "lng": 80.2444,
@@ -2513,7 +2527,8 @@
     11,
     0,
     1,
-    2
+    2,
+    3
    ],
    "offNote": null,
    "lat": 5.9739,
@@ -2596,10 +2611,17 @@
    "region": "south",
    "timeText": "3 h",
    "fromPriceUsd": 70,
-   "bestMonths": "All year",
+   "bestMonths": "Nov–Apr",
    "effort": "Easy",
    "goodWithKids": true,
-   "months": null,
+   "months": [
+    10,
+    11,
+    0,
+    1,
+    2,
+    3
+   ],
    "offNote": null,
    "lat": 5.9643,
    "lng": 80.7076,
@@ -3380,11 +3402,18 @@
    "region": "south",
    "timeText": "2 h",
    "fromPriceUsd": 40,
-   "bestMonths": "All year",
+   "bestMonths": "Nov–Apr",
    "effort": "Easy",
    "goodWithKids": true,
-   "months": null,
-   "offNote": null,
+   "months": [
+    10,
+    11,
+    0,
+    1,
+    2,
+    3
+   ],
+   "offNote": "May–Oct the monsoon sea is rough on this coast, so snorkel boats don’t go out.",
    "lat": 6.145,
    "lng": 80.0925,
    "feelings": [
@@ -3449,11 +3478,18 @@
    "region": "south",
    "timeText": "3 h",
    "fromPriceUsd": 130,
-   "bestMonths": "All year",
+   "bestMonths": "Nov–Apr",
    "effort": "Moderate",
    "goodWithKids": false,
-   "months": null,
-   "offNote": null,
+   "months": [
+    10,
+    11,
+    0,
+    1,
+    2,
+    3
+   ],
+   "offNote": "May–Oct the monsoon sea is rough on this coast, so dives don’t run.",
    "lat": 6.1408,
    "lng": 80.1028,
    "feelings": [
@@ -3547,14 +3583,14 @@
     ],
     "inc": [
      "Your private driver-guide",
-     "Hotel pickup and drop-off in Elpitiya",
+     "Hotel pickup and drop-off near the rainforest",
      "Entry ticket"
     ],
     "exc": [
      "Tips"
     ],
     "tip": "Best time: early morning.",
-    "pk": "Hotel pickup, Elpitiya",
+    "pk": "Hotel pickup, near Sinharaja",
     "ph": [
      {
       "src": "things/sinharaja-1",
@@ -3591,7 +3627,7 @@
     ],
     "sample": true
    },
-   "ticketAdultUsd": 11,
+   "ticketAdultUsd": null,
    "ticketChildUsd": null,
    "ticketIsSample": true,
    "kmFromStay": 33,
@@ -3676,7 +3712,7 @@
     ],
     "sample": true
    },
-   "ticketAdultUsd": 12,
+   "ticketAdultUsd": null,
    "ticketChildUsd": null,
    "ticketIsSample": true,
    "kmFromStay": 10,
@@ -3936,10 +3972,11 @@
    "region": "east",
    "timeText": "3 h",
    "fromPriceUsd": 115,
-   "bestMonths": "May–Sep",
+   "bestMonths": "Apr–Sep",
    "effort": "Easy",
    "goodWithKids": true,
    "months": [
+    3,
     4,
     5,
     6,
@@ -4029,7 +4066,7 @@
    "timeText": "3 h",
    "fromPriceUsd": 135,
    "bestMonths": "May–Sep",
-   "effort": null,
+   "effort": "Easy",
    "goodWithKids": true,
    "months": [
     4,
@@ -4340,11 +4377,18 @@
    "region": "east",
    "timeText": "3 h",
    "fromPriceUsd": 60,
-   "bestMonths": "All year",
+   "bestMonths": "Apr–Sep",
    "effort": "Easy",
    "goodWithKids": true,
-   "months": null,
-   "offNote": null,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "offNote": "Oct–Mar the bay is rough and rainy.",
    "lat": 7.9295,
    "lng": 81.5614,
    "feelings": [
@@ -4418,11 +4462,18 @@
    "region": "east",
    "timeText": "2 h",
    "fromPriceUsd": 40,
-   "bestMonths": "All year",
+   "bestMonths": "Apr–Sep",
    "effort": "Easy",
    "goodWithKids": true,
-   "months": null,
-   "offNote": null,
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "offNote": "The singing fish are heard from about April to September.",
    "lat": 7.7192,
    "lng": 81.7075,
    "feelings": [
@@ -4496,15 +4547,17 @@
    "region": "east",
    "timeText": "1½ h",
    "fromPriceUsd": 70,
-   "bestMonths": "May–Sep",
+   "bestMonths": "Apr–Oct",
    "effort": "Moderate",
    "goodWithKids": true,
    "months": [
+    3,
     4,
     5,
     6,
     7,
-    8
+    8,
+    9
    ],
    "offNote": null,
    "lat": 6.85,
@@ -4670,7 +4723,7 @@
    "timeText": "2 h",
    "fromPriceUsd": 100,
    "bestMonths": "All year",
-   "effort": null,
+   "effort": "Easy",
    "goodWithKids": true,
    "months": null,
    "offNote": null,
@@ -5063,7 +5116,7 @@
    "timeText": "2 h",
    "fromPriceUsd": 135,
    "bestMonths": "All year",
-   "effort": null,
+   "effort": "Easy",
    "goodWithKids": true,
    "months": null,
    "offNote": null,
@@ -5106,7 +5159,7 @@
    "timeText": "6 h",
    "fromPriceUsd": 180,
    "bestMonths": "All year",
-   "effort": null,
+   "effort": "Easy",
    "goodWithKids": true,
    "months": null,
    "offNote": null,
@@ -5860,8 +5913,19 @@
    "bestMonths": "May–Oct",
    "effort": "Moderate",
    "goodWithKids": false,
-   "months": null,
-   "offNote": "Off-season Nov to Apr has weaker wind (a second afternoon season Dec to Mar was mentioned)",
+   "months": [
+    11,
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "offNote": "Too little wind in April and November.",
    "lat": 8.2402,
    "lng": 79.7412,
    "feelings": [
@@ -6319,6 +6383,16 @@
    "priceFor2Usd": 55,
    "extraPersonUsd": 30,
    "isSample": true
+  },
+  {
+   "experienceId": "hurulu",
+   "position": 9,
+   "name": "On your trip",
+   "detail": "Local operator",
+   "priceFor2Usd": 55,
+   "extraPersonUsd": 30,
+   "isSample": true,
+   "onTrip": true
   },
   {
    "experienceId": "anuradhapura",

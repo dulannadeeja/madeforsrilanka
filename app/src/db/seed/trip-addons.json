@@ -1,6 +1,24 @@
 {
- "_about": "Add-ons from the 84 researched things, added to trip days by stop (Dulan, 2026-12-05). Key: trip slug -> variant -> day position (0-based) -> ids. Made by the add-ons placement script.",
+ "_about": "Add-ons from the researched things, placed on trip days near the stop and along the way (Dulan, 2026-12-05 and 2026-12-13): a thing within 1 h 30 of the day's stop (or of where the day starts), in the trip's months, only when that day stays under the long-day limits with it, up to 3 a day (2 a night on longer stops, at most 6), once per trip; never on the landing day or the flight home; never Pinnawala or hidden things; no Hard extras on family trips. Key: trip slug -> variant -> day position (0-based) -> ids.",
  "days": {
+  "quick-taste": {
+   "main": {
+    "1": [
+     "pidurangala"
+    ],
+    "2": [
+     "peradeniya-gardens",
+     "kandy-dance-show"
+    ],
+    "3": [
+     "unawatuna-jungle-beach",
+     "stilt-fishermen"
+    ],
+    "4": [
+     "koggala-kayak"
+    ]
+   }
+  },
   "the-classic": {
    "main": {
     "1": [
@@ -20,7 +38,8 @@
      "bundala"
     ],
     "5": [
-     "unawatuna-jungle-beach"
+     "unawatuna-jungle-beach",
+     "stilt-fishermen"
     ]
    }
   },
@@ -31,34 +50,30 @@
      "kaudulla"
     ],
     "2": [
-     "pasikudah-water-sports",
-     "wasgamuwa"
+     "aukana",
+     "ayurveda",
+     "ritigala"
     ],
     "3": [
      "peradeniya-gardens",
      "kandy-dance-show",
-     "pinnawala"
+     "udawattakele",
+     "knuckles-trek"
     ],
     "4": [
-     "adams-peak",
-     "horton-plains",
-     "tea-plucking"
+     "nine-arches",
+     "ravana-falls",
+     "ella-rock"
     ],
     "5": [
-     "ella-rock",
-     "nine-arches"
-    ],
-    "6": [
      "kataragama",
      "bundala"
     ],
-    "7": [
-     "sinharaja"
-    ],
-    "8": [
+    "6": [
      "unawatuna-jungle-beach",
-     "stilt-fishermen",
-     "koggala-kayak"
+     "thalpe-yoga",
+     "koggala-kayak",
+     "unawatuna-nights"
     ]
    }
   },
@@ -69,14 +84,14 @@
      "kaudulla"
     ],
     "2": [
-     "pasikudah-water-sports",
+     "hurulu",
      "wasgamuwa",
-     "batticaloa-lagoon"
+     "aukana"
     ],
     "3": [
      "peradeniya-gardens",
      "kandy-dance-show",
-     "pinnawala"
+     "udawattakele"
     ],
     "4": [
      "adams-peak",
@@ -95,7 +110,8 @@
     "7": [
      "weligama-surf",
      "hiriketiya",
-     "coconut-tree-hill"
+     "coconut-tree-hill",
+     "secret-beach"
     ],
     "8": [
      "unawatuna-jungle-beach",
@@ -132,22 +148,75 @@
     ]
    }
   },
-  "wildlife-whales": {
+  "family-adventure": {
    "main": {
     "1": [
      "pidurangala",
-     "kaudulla"
+     "aukana",
+     "ayurveda"
     ],
     "2": [
-     "kataragama",
-     "bundala"
+     "peradeniya-gardens",
+     "kandy-dance-show",
+     "esala-perahera"
     ],
     "3": [
-     "elephant-transit-home"
+     "nine-arches",
+     "ravana-falls",
+     "udawattakele"
+    ],
+    "5": [
+     "weligama-surf",
+     "coconut-tree-hill",
+     "secret-beach"
+    ]
+   }
+  },
+  "wildlife-whales": {
+   "main": {
+    "3": [
+     "kataragama",
+     "bundala"
     ],
     "4": [
      "weligama-surf",
      "hiriketiya"
+    ]
+   }
+  },
+  "culture-temples": {
+   "main": {
+    "2": [
+     "esala-perahera"
+    ],
+    "3": [
+     "knuckles-trek"
+    ]
+   }
+  },
+  "south-coast-escape": {
+   "main": {
+    "1": [
+     "weligama-surf"
+    ],
+    "2": [
+     "unawatuna-jungle-beach",
+     "stilt-fishermen",
+     "koggala-kayak"
+    ]
+   }
+  },
+  "adventure-4x4": {
+   "main": {
+    "2": [
+     "arugam-bay-surf",
+     "elephant-rock-muhudu",
+     "lahugala-elephants"
+    ],
+    "4": [
+     "unawatuna-jungle-beach",
+     "stilt-fishermen",
+     "koggala-kayak"
     ]
    }
   },
@@ -156,29 +225,28 @@
     "1": [
      "peradeniya-gardens",
      "kandy-dance-show",
-     "pinnawala",
-     "knuckles-trek"
+     "knuckles-trek",
+     "udawattakele"
     ],
     "2": [
-     "adams-peak",
-     "horton-plains",
-     "tea-plucking"
-    ],
-    "3": [
      "ella-rock",
      "nine-arches",
-     "ravana-falls"
+     "ravana-falls",
+     "spice-garden-matale"
     ],
-    "4": [
+    "3": [
      "weligama-surf",
      "hiriketiya",
      "coconut-tree-hill",
      "secret-beach"
     ],
-    "5": [
+    "4": [
      "unawatuna-jungle-beach",
      "stilt-fishermen",
-     "koggala-kayak"
+     "koggala-kayak",
+     "unawatuna-nights",
+     "thalpe-yoga",
+     "madu-river"
     ]
    }
   },
@@ -197,12 +265,13 @@
      "nilaveli-marble-beach",
      "pigeon-island-snorkel",
      "koneswaram-temple",
-     "kanniya-hot-springs"
+     "kanniya-hot-springs",
+     "ritigala"
     ],
     "4": [
      "peradeniya-gardens",
      "kandy-dance-show",
-     "pinnawala"
+     "esala-perahera"
     ]
    }
   },
@@ -211,7 +280,7 @@
     "1": [
      "peradeniya-gardens",
      "kandy-dance-show",
-     "pinnawala"
+     "esala-perahera"
     ],
     "2": [
      "adams-peak",
@@ -220,6 +289,11 @@
     "3": [
      "ella-rock",
      "nine-arches"
+    ],
+    "4": [
+     "weligama-surf",
+     "coconut-tree-hill",
+     "secret-beach"
     ],
     "5": [
      "unawatuna-jungle-beach",
@@ -231,23 +305,47 @@
   "tea-hills-trains": {
    "main": {
     "1": [
-     "adams-peak",
-     "horton-plains",
-     "tea-plucking"
+     "peradeniya-gardens",
+     "kandy-dance-show",
+     "udawattakele"
     ],
     "2": [
-     "ella-rock",
-     "nine-arches"
+     "nine-arches",
+     "ravana-falls",
+     "ella-rock"
+    ]
+   }
+  },
+  "hills-sea-breeze": {
+   "main": {
+    "1": [
+     "peradeniya-gardens",
+     "kandy-dance-show",
+     "udawattakele"
+    ],
+    "2": [
+     "nine-arches",
+     "ravana-falls",
+     "ella-rock"
+    ],
+    "3": [
+     "stilt-fishermen",
+     "thalpe-yoga",
+     "koggala-kayak",
+     "unawatuna-jungle-beach"
     ]
    }
   },
   "beach-romance": {
    "main": {
     "1": [
-     "weligama-surf"
+     "unawatuna-jungle-beach",
+     "koggala-kayak",
+     "stilt-fishermen"
     ],
     "2": [
-     "sinharaja"
+     "weligama-surf",
+     "secret-beach"
     ]
    }
   },
@@ -255,7 +353,8 @@
    "main": {
     "1": [
      "pidurangala",
-     "kaudulla"
+     "kaudulla",
+     "namal-uyana"
     ],
     "2": [
      "aukana",
@@ -265,7 +364,7 @@
     "3": [
      "peradeniya-gardens",
      "kandy-dance-show",
-     "pinnawala"
+     "udawattakele"
     ],
     "4": [
      "adams-peak",
@@ -285,10 +384,12 @@
      "weligama-surf",
      "hiriketiya",
      "coconut-tree-hill",
-     "secret-beach"
+     "secret-beach",
+     "unawatuna-jungle-beach"
     ],
     "8": [
-     "sinharaja"
+     "stilt-fishermen",
+     "koggala-kayak"
     ]
    }
   },
@@ -304,18 +405,18 @@
      "bundala"
     ],
     "3": [
-     "weligama-surf",
      "hiriketiya",
      "coconut-tree-hill",
-     "secret-beach"
+     "secret-beach",
+     "rekawa-turtle-watch"
     ],
     "4": [
-     "sinharaja"
+     "unawatuna-nights",
+     "thalpe-yoga"
     ],
     "5": [
      "unawatuna-jungle-beach",
-     "stilt-fishermen",
-     "koggala-kayak"
+     "madu-river"
     ]
    },
    "s": {
@@ -336,6 +437,19 @@
     ]
    }
   },
+  "ayurveda-beach": {
+   "main": {
+    "2": [
+     "weligama-surf",
+     "coconut-tree-hill"
+    ],
+    "3": [
+     "unawatuna-jungle-beach",
+     "stilt-fishermen",
+     "koggala-kayak"
+    ]
+   }
+  },
   "kandy-perahera": {
    "main": {
     "1": [
@@ -343,9 +457,14 @@
      "kandy-dance-show"
     ],
     "2": [
-     "pinnawala",
-     "esala-perahera",
-     "knuckles-trek"
+     "knuckles-trek",
+     "udawattakele",
+     "spice-garden-matale"
+    ],
+    "3": [
+     "ayurveda",
+     "namal-uyana",
+     "hurulu"
     ],
     "4": [
      "pidurangala",
@@ -359,120 +478,119 @@
     "1": [
      "peradeniya-gardens",
      "kandy-dance-show",
-     "pinnawala"
+     "esala-perahera"
     ]
    }
   },
   "grand-island": {
    "main": {
     "1": [
-     "anuradhapura",
-     "wilpattu-leopard-safari",
-     "mihintale"
-    ],
-    "2": [
      "pidurangala",
      "kaudulla",
      "aukana"
     ],
-    "3": [
+    "2": [
      "ayurveda",
      "ritigala",
      "namal-uyana"
     ],
-    "4": [
-     "pasikudah-water-sports",
-     "wasgamuwa",
-     "batticaloa-lagoon"
+    "3": [
+     "wilpattu-leopard-safari",
+     "mihintale",
+     "hurulu"
     ],
-    "5": [
+    "4": [
      "peradeniya-gardens",
      "kandy-dance-show",
-     "pinnawala",
-     "knuckles-trek"
+     "knuckles-trek",
+     "udawattakele"
     ],
-    "6": [
-     "adams-peak",
-     "horton-plains",
-     "tea-plucking"
-    ],
-    "7": [
+    "5": [
      "ella-rock",
      "nine-arches",
      "ravana-falls"
     ],
-    "8": [
+    "6": [
      "kataragama",
      "bundala"
     ],
-    "9": [
-     "sinharaja"
+    "7": [
+     "rekawa-turtle-watch"
     ],
-    "10": [
+    "8": [
      "weligama-surf",
      "hiriketiya",
-     "coconut-tree-hill"
+     "coconut-tree-hill",
+     "secret-beach"
     ],
-    "11": [
+    "9": [
      "unawatuna-jungle-beach",
      "stilt-fishermen",
-     "koggala-kayak"
+     "koggala-kayak",
+     "unawatuna-nights"
     ]
    }
   },
   "winter-sun": {
-   "main": {
+   "w": {
     "1": [
      "peradeniya-gardens",
      "kandy-dance-show",
-     "pinnawala",
      "knuckles-trek",
      "udawattakele",
      "spice-garden-matale"
     ],
     "2": [
-     "adams-peak",
-     "horton-plains",
-     "tea-plucking"
-    ],
-    "3": [
      "ella-rock",
      "nine-arches",
      "ravana-falls"
     ],
     "4": [
-     "sinharaja"
-    ],
-    "5": [
      "weligama-surf",
      "hiriketiya",
      "coconut-tree-hill",
      "secret-beach",
      "rekawa-turtle-watch"
     ],
-    "6": [
+    "5": [
      "unawatuna-jungle-beach",
      "stilt-fishermen",
      "koggala-kayak",
      "unawatuna-nights",
-     "thalpe-yoga"
+     "thalpe-yoga",
+     "madu-river"
+    ]
+   },
+   "s": {
+    "1": [
+     "knuckles-trek"
+    ],
+    "2": [
+     "ella-rock",
+     "udawattakele",
+     "spice-garden-matale"
+    ],
+    "3": [
+     "gal-oya-boat-safari"
+    ],
+    "4": [
+     "kaudulla"
+    ],
+    "7": [
+     "aukana",
+     "ayurveda",
+     "ritigala"
     ]
    }
   },
   "ayurveda-retreat": {
    "main": {
-    "1": [
-     "sinharaja"
-    ],
     "2": [
      "unawatuna-jungle-beach",
      "stilt-fishermen",
-     "koggala-kayak"
-    ],
-    "3": [
-     "weligama-surf",
-     "hiriketiya",
-     "coconut-tree-hill"
+     "koggala-kayak",
+     "thalpe-yoga",
+     "unawatuna-nights"
     ]
    }
   },
@@ -491,13 +609,14 @@
      "nilaveli-marble-beach",
      "pigeon-island-snorkel",
      "koneswaram-temple",
-     "kanniya-hot-springs"
+     "kanniya-hot-springs",
+     "ritigala"
     ],
     "4": [
      "peradeniya-gardens",
      "kandy-dance-show",
-     "pinnawala",
-     "esala-perahera"
+     "esala-perahera",
+     "knuckles-trek"
     ],
     "5": [
      "horton-plains",
@@ -518,32 +637,26 @@
      "kaudulla"
     ],
     "2": [
-     "aukana",
-     "ayurveda",
-     "ritigala"
-    ],
-    "3": [
      "trinco-whales",
      "nilaveli-marble-beach",
      "pigeon-island-snorkel",
      "koneswaram-temple",
-     "kanniya-hot-springs"
+     "kanniya-hot-springs",
+     "aukana"
     ],
-    "4": [
+    "3": [
      "peradeniya-gardens",
      "kandy-dance-show",
-     "pinnawala",
-     "esala-perahera"
+     "esala-perahera",
+     "udawattakele"
     ],
-    "5": [
-     "horton-plains",
-     "tea-plucking",
-     "gregory-lake"
-    ],
-    "6": [
+    "4": [
      "ella-rock",
      "nine-arches",
      "ravana-falls"
+    ],
+    "5": [
+     "elephant-transit-home"
     ]
    }
   },
@@ -552,6 +665,11 @@
     "1": [
      "peradeniya-gardens",
      "kandy-dance-show"
+    ],
+    "2": [
+     "ayurveda",
+     "namal-uyana",
+     "hurulu"
     ],
     "3": [
      "pidurangala",
@@ -562,7 +680,8 @@
      "nilaveli-marble-beach",
      "pigeon-island-snorkel",
      "koneswaram-temple",
-     "kanniya-hot-springs"
+     "kanniya-hot-springs",
+     "aukana"
     ]
    }
   },
@@ -575,7 +694,7 @@
     "2": [
      "peradeniya-gardens",
      "kandy-dance-show",
-     "pinnawala"
+     "udawattakele"
     ],
     "3": [
      "ella-rock",
@@ -601,18 +720,16 @@
   },
   "wildlife-birds": {
    "main": {
-    "1": [
-     "sinharaja"
-    ],
     "3": [
      "kataragama",
-     "bundala"
+     "elephant-transit-home"
     ],
     "5": [
-     "pidurangala",
-     "kaudulla",
-     "aukana",
-     "ayurveda"
+     "weligama-surf",
+     "hiriketiya",
+     "coconut-tree-hill",
+     "secret-beach",
+     "unawatuna-jungle-beach"
     ]
    }
   },
@@ -625,27 +742,177 @@
     "2": [
      "peradeniya-gardens",
      "kandy-dance-show",
-     "pinnawala",
-     "knuckles-trek"
+     "knuckles-trek",
+     "udawattakele"
     ],
     "3": [
-     "adams-peak",
-     "horton-plains",
-     "tea-plucking"
-    ],
-    "4": [
      "ella-rock",
-     "nine-arches"
+     "nine-arches",
+     "ravana-falls"
     ],
     "5": [
-     "sinharaja"
-    ],
-    "6": [
      "weligama-surf",
      "hiriketiya",
      "coconut-tree-hill",
      "secret-beach",
      "rekawa-turtle-watch"
+    ]
+   }
+  },
+  "island-to-island": {
+   "main": {
+    "1": [
+     "pidurangala",
+     "aukana"
+    ],
+    "2": [
+     "peradeniya-gardens",
+     "kandy-dance-show"
+    ],
+    "3": [
+     "ella-rock",
+     "nine-arches",
+     "ravana-falls"
+    ]
+   }
+  },
+  "little-trackers": {
+   "main": {
+    "2": [
+     "aukana"
+    ],
+    "3": [
+     "spice-garden-matale"
+    ],
+    "9": [
+     "koggala-kayak"
+    ]
+   }
+  },
+  "kings-temples-tea": {
+   "main": {
+    "1": [
+     "pidurangala",
+     "aukana",
+     "ayurveda",
+     "ritigala"
+    ],
+    "4": [
+     "peradeniya-gardens",
+     "kandy-dance-show",
+     "udawattakele"
+    ],
+    "5": [
+     "knuckles-trek",
+     "spice-garden-matale"
+    ],
+    "6": [
+     "ella-rock",
+     "nine-arches",
+     "ravana-falls"
+    ],
+    "7": [
+     "weligama-surf",
+     "coconut-tree-hill",
+     "secret-beach"
+    ],
+    "8": [
+     "unawatuna-jungle-beach",
+     "stilt-fishermen",
+     "rekawa-turtle-watch",
+     "unawatuna-nights"
+    ]
+   }
+  },
+  "slow-coast-healing": {
+   "main": {
+    "2": [
+     "unawatuna-jungle-beach",
+     "stilt-fishermen",
+     "koggala-kayak"
+    ],
+    "3": [
+     "unawatuna-nights",
+     "weligama-surf",
+     "coconut-tree-hill",
+     "rekawa-turtle-watch"
+    ]
+   }
+  },
+  "rapids-peaks-mist": {
+   "main": {
+    "1": [
+     "peradeniya-gardens",
+     "kandy-dance-show",
+     "udawattakele",
+     "spice-garden-matale"
+    ],
+    "2": [
+     "tea-plucking",
+     "gregory-lake"
+    ],
+    "4": [
+     "nine-arches",
+     "ravana-falls"
+    ],
+    "6": [
+     "weligama-surf",
+     "coconut-tree-hill",
+     "secret-beach"
+    ],
+    "7": [
+     "unawatuna-jungle-beach",
+     "stilt-fishermen",
+     "rekawa-turtle-watch",
+     "unawatuna-nights"
+    ]
+   }
+  },
+  "giants-at-the-water": {
+   "main": {
+    "1": [
+     "pidurangala",
+     "kaudulla"
+    ],
+    "2": [
+     "aukana",
+     "ayurveda"
+    ],
+    "3": [
+     "peradeniya-gardens",
+     "kandy-dance-show",
+     "esala-perahera",
+     "udawattakele"
+    ],
+    "4": [
+     "ella-rock",
+     "nine-arches",
+     "ravana-falls"
+    ]
+   }
+  },
+  "big-kids-island": {
+   "main": {
+    "1": [
+     "pidurangala"
+    ],
+    "2": [
+     "peradeniya-gardens",
+     "kandy-dance-show",
+     "udawattakele"
+    ],
+    "3": [
+     "ella-rock",
+     "nine-arches",
+     "ravana-falls"
+    ],
+    "4": [
+     "elephant-rock-muhudu",
+     "lahugala-elephants",
+     "kumana-safari"
+    ],
+    "5": [
+     "elephant-transit-home"
     ]
    }
   }

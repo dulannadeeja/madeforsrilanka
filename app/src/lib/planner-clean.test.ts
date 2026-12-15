@@ -3,7 +3,7 @@ import { cleanAnswers, type Answers } from "@/lib/planner";
 
 // Saved answers against today's planner (Dulan, 2026-12-09): only the answer that no longer exists is removed.
 const today = { extras: new Set(["yala", "train"]), trips: new Set(["the-classic"]) };
-const ok: Answers = { who: "couple", hm: 0, pace: ["fewer"], mon: 1, len: 10, feel: ["hist", "beach"], sp: ["surf", "vegan"], do: ["yala"], level: "Boutique", tpick: "the-classic" };
+const ok: Answers = { who: "couple", pace: ["fewer"], mon: 1, len: 10, feel: ["hist", "beach"], sp: ["surf", "vegan"], do: ["yala"], level: "Boutique", tpick: "the-classic" };
 const bad = (p: Record<string, unknown>) => ({ ...ok, ...p }) as Answers;
 
 describe("cleanAnswers", () => {
@@ -19,7 +19,7 @@ describe("cleanAnswers", () => {
     expect(cleanAnswers(bad({ sp: ["surf", "jetski"] }), today).sp).toBeUndefined();
     expect(cleanAnswers(bad({ pace: ["fast"] }), today).pace).toBeUndefined();
     const g = cleanAnswers(bad({ who: "team", kids: "2,1", ages: "u5" }), today);
-    expect([g.who, g.kids, g.ages, g.hm]).toEqual([undefined, undefined, undefined, undefined]);
+    expect([g.who, g.kids, g.ages]).toEqual([undefined, undefined, undefined]);
     expect(g.mon).toBe(1);
   });
   it("no feelings, or an unknown one, asks the feelings again", () => {
