@@ -2,6 +2,8 @@
 
 This is Dulan's private Sri Lanka tour website: private round trips with one driver-guide, sold online with real prices. It is a separate business from SNS Rent Car. No SNS rules apply here.
 
+**New session? Read `HANDOVER.md` first** (state, what is frozen, open items).
+
 ## Talking to Dulan
 
 - Dulan reads English as a second language.
