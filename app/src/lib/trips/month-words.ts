@@ -8,14 +8,15 @@ import { dayLength, type Day } from "./days";
 /** South-west coast beach stops: the sea is often rough May–Oct (south-west monsoon). From stops.json. */
 export { SW_BEACH } from "./stops";
 import { SW_BEACH } from "./stops";
-export const ROUGH_MONTHS = [4, 5, 6, 7, 8, 9];
+import { SEASON_MONTHS } from "@/lib/calendar"; // the months of each rule (calendar.json)
+export const ROUGH_MONTHS = SEASON_MONTHS["rough-sea-words"];
 /** Hill hikes and river sports that heavy rain can stop in Oct–Nov: the guide swaps them for a drier plan. */
 export const RAIN_THINGS = ["ella-rock", "horton-plains", "kitulgala-canyoning"];
-export const RAIN_MONTHS = [9, 10];
+export const RAIN_MONTHS = SEASON_MONTHS["hill-rain"];
 /** Minneriya's big gathering is mostly Jul–Oct; in May–Jun the safari shows elephants at the old lake. */
-export const GATHER_EARLY = [4, 5];
+export const GATHER_EARLY = SEASON_MONTHS["minneriya-early"];
 /** The Kandy Perahera is in July or August; its dates change each year (second audit, Dulan 2026-12-14). */
-export const PERAHERA_MONTHS = [6, 7];
+export const PERAHERA_MONTHS = SEASON_MONTHS["perahera"];
 export const PERAHERA = "esala-perahera";
 
 type W = (key: string) => string;

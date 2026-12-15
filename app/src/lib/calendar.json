@@ -1,0 +1,108 @@
+{
+  "_note": "One season calendar for every month rule of Kotiya, home and the trip page (Dulan, 2026-12-15, review step B). Months are 0-11 (0 = January). Change a season here and every rule that uses it follows. The months are as they were in the code on 2026-12-15; where two seasons look alike but differ, that is how they were decided. homePills: the season pills on home, in their order.",
+  "seasons": {
+    "east-coast-good": {
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "says": "Apr–Sep: the east-coast beaches are in season (a beach night counts for the Beaches tile)."
+    },
+    "west-coast-good": {
+      "months": [
+        9,
+        10,
+        11,
+        0,
+        1,
+        2,
+        3
+      ],
+      "says": "Oct–Apr: the south and west beaches are in season."
+    },
+    "south-west-monsoon": {
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "says": "May–Sep: the south-west monsoon. Start trips are the summer ones; 4+ south-west beach nights score half; no beach picks on the south and west coasts."
+    },
+    "east-monsoon": {
+      "months": [
+        10,
+        11,
+        0,
+        1,
+        2
+      ],
+      "says": "Nov–Mar: the north-east monsoon. No beach picks on the east coast."
+    },
+    "october": {
+      "months": [
+        9
+      ],
+      "says": "October: without the Beaches tile, a trip loses twice its share of nights on the wet coast."
+    },
+    "rough-sea-words": {
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "says": "May–Oct: south-west beach days say the sea can be rough."
+    },
+    "hill-rain": {
+      "months": [
+        9,
+        10
+      ],
+      "says": "Oct–Nov: heavy rain can stop hill hikes and river sports."
+    },
+    "minneriya-early": {
+      "months": [
+        4,
+        5
+      ],
+      "says": "May–Jun: Minneriya shows elephants at the old lake, before the big gathering."
+    },
+    "perahera": {
+      "months": [
+        6,
+        7
+      ],
+      "says": "Jul–Aug: the Kandy Perahera (its dates change each year)."
+    }
+  },
+  "homePills": {
+    "dec-mar": [
+      11,
+      0,
+      1,
+      2
+    ],
+    "apr-may": [
+      3,
+      4
+    ],
+    "jun-sep": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "oct-nov": [
+      9,
+      10
+    ]
+  }
+}

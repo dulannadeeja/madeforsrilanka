@@ -2,6 +2,7 @@
  * Kotiya, the trip planner (website/kotiya-plan.md; the mockup's kSteps, kTrip, kND, kDoAll, kPrice; Dulan 2026-11-28 to 2026-12-01).
  * A few taps → one ready trip, set to the guest's nights, with things to add and the exact price.
  */
+import { inSeason } from "./calendar";
 import { RULES } from "@/lib/kotiya-rules";
 import { ayurFirst, familyLast, firstPick, goodPick, groupCalm, honeymoonOnly, paceOf, rankTrips, tooFast, tripAllowed, type MatchThing, type MatchTrip } from "@/lib/match";
 export { paceOf, tooFast };
@@ -38,7 +39,7 @@ export const SPECIALS: Special[] = ["surf", "birds", "train", "snorkel", "ramaya
 export const chipThings = (c: Exclude<Special, "been">, things: Record<string, PlannerThing>) =>
   Object.values(things).filter((x) => x.chip === c).sort((x, y) => (x.chipRank ?? 0) - (y.chipRank ?? 0)).map((x) => x.id);
 /** May–Sep (months 4–8). */
-const isSummer = (m: Answers["mon"]) => typeof m === "number" && m >= 4 && m <= 8;
+const isSummer = (m: Answers["mon"]) => inSeason("south-west-monsoon", m); // calendar.json
 export { honeymoonOnly };
 /** The match's trip rule (tripAllowed in match.ts, the same on home, Dulan 2026-12-10) for these answers. */
 const allowed = (a: Answers, t: PlannerTrip | undefined) => !!t && tripAllowed(t, { hm: isHoneymoon(a), ayur: ayurFirst(a.feel) });

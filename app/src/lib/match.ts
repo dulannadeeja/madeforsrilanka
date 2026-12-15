@@ -5,6 +5,7 @@
  * with rankTrips, with the same trip rule (tripAllowed) and the same pace by group (groupCalm), so the same answers give the same trip.
  * Checked against the mockup: match.test-data.json. Months are 0–11.
  */
+import { HOME_PILLS, inSeason as inMonths } from "./calendar";
 import { RULES } from "@/lib/kotiya-rules";
 import { AYUR_SUMMER_LONG, FEEL_TAGS, TILE_WEIGHT, type Feel } from "@/lib/trips/tiles";
 import { BEACH, beachDays, beachPlan, dayLength, isDeparture, isEast, PLACE_WORDS, placeOf } from "@/lib/trips/days";
@@ -14,7 +15,8 @@ import { treatmentOptional } from "@/lib/trips/treatment";
 import { hasFlag, type Flagged } from "@/lib/trips/flags";
 
 /** The "When?" chips (Dulan, 2026-12-05). The planner opens on the first month. The words are PlanKind.when.<key> in messages. */
-export const SEASONS = { "dec-mar": [11, 0, 1, 2], "apr-may": [3, 4], "jun-sep": [5, 6, 7, 8], "oct-nov": [9, 10] } as const;
+/** Home's season pills (`calendar.json`). */
+export const SEASONS = HOME_PILLS;
 export type Season = keyof typeof SEASONS;
 
 /** treat: an Ayurveda treatment day (its title says treatment or Ayurveda), for the Ayurveda tile (Dulan, 2026-12-10). */
@@ -70,7 +72,7 @@ export const ayurFirst = (feel?: readonly string[] | null) => feel?.[0] === "ayu
 export const tripAllowed = (t: { slug: string; treatment?: unknown } & Flagged, ask: { hm?: boolean; ayur?: boolean; who?: string | null; feel?: readonly string[] }) =>
   (!!ask.ayur || ayurFirst(ask.feel) || !t.treatment || treatmentOptional(t)) && (!!ask.hm || ask.who === "honeymoon" || !honeymoonOnly(t));
 /** Summer for the planner's fixed trips: most of the guest's months are May–Sep. */
-const summer = (when: When | null | undefined) => { const m = when ? monthsOf(when) : []; return m.length > 0 && m.filter((x) => x >= 4 && x <= 8).length * 2 > m.length; };
+const summer = (when: When | null | undefined) => { const m = when ? monthsOf(when) : []; return m.length > 0 && m.filter((x) => inMonths("south-west-monsoon", x)).length * 2 > m.length; };
 /** One "good for" entry of a trip (Dulan, 2026-12-14; `seed/good-for.json`): the first tile (`for`, or "honeymoon" for the Honeymooners group)
  * picks the trip for min–max nights in these months (at least half of the guest's months). noMonth: also with no month; anyNights: picked even
  * when Kotiya cannot set it to the nights (it then says its own length); home: home's Best fit (home asks no nights). rank: the order they are checked. */
@@ -118,7 +120,7 @@ export const SW_ROUGH = RULES.roughSea.value.factor, SW_ROUGH_NIGHTS = RULES.rou
 const inSeason = (place: string, when: When | null | undefined) => {
   if (!when) return true;
   const m = monthsOf(when);
-  return isEastStop(place) ? m.some((x) => x >= 3 && x <= 8) : m.some((x) => x >= 9 || x <= 3);
+  return m.some((x) => inMonths(isEastStop(place) ? "east-coast-good" : "west-coast-good", x));
 };
 
 /** What the filter knows about a trip and the answers. */
@@ -193,13 +195,13 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
     const cf = RULES.closedThing.value ** closed.length;
     // October (Dulan, 2026-12-13): a guest who did not pick Beaches gets inland trips first: a trip loses the share of its nights
     // spent at a coast out of its season (in October the east coast), so beach trips don't win on their other things.
-    const oct = !!mo && mo.includes(9) && !feel.includes("beach");
+    const oct = !!mo && mo.some((x) => inMonths("october", x)) && !feel.includes("beach");
     const oc = oct ? Math.max(0, 1 - RULES.octoberWetShare.value * D.reduce((x, d) => x + (d.coast && !inSeason(d.place, when) ? d.coast : 0), 0) / T.nights) : 1; // twice the share: 4 of 14 nights there = x0.43 (builder, to confirm)
     // South-west sea in May–Sep (Dulan, 2026-12-14, third review): rough, so a trip with 4 or more beach nights on that coast scores half
     // when most of the guest's months are May–Sep; it is still offered when nothing else fits. October keeps its own rule above
     // (inland trips first; confirmed by Dulan, 2026-12-15: a half score there too would lift the east-coast trips the October rule keeps out).
     const swNights = D.reduce((x, d) => x + (d.coast && !isEastStop(d.place) ? d.coast : 0), 0);
-    const sw = !!mo && mo.filter((x) => x >= 4 && x <= 8).length * 2 > mo.length && swNights >= SW_ROUGH_NIGHTS ? SW_ROUGH : 1;
+    const sw = !!mo && mo.filter((x) => inMonths("south-west-monsoon", x)).length * 2 > mo.length && swNights >= SW_ROUGH_NIGHTS ? SW_ROUGH : 1;
     const cm = (calm?.fewer && tooFast(paceOf(days, T.nights, calm.nights ?? T.nights, { stays: calm.stays?.(T.slug), ask: calm.ask, east: isEast(T.seasonType, route?.variant) })) ? FEWER : 1) * (calm?.noClimb && days.some((d) => d.effort === "Hard") ? RULES.noHardClimbs.value : 1);
     // Honeymoon (Dulan, 2026-12-10): up to +25% for the share of days with a romantic thing to do.
     const rom = hm && D.length ? D.filter((d) => [...d.included, ...d.addOns].some((id) => things[id]?.feelings.includes("rom"))).length / D.length : 0;
