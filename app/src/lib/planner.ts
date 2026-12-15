@@ -277,15 +277,18 @@ export function chooseTrip(a: Answers, trips: Record<string, PlannerTrip>, m: Ma
 /** How Kotiya chose the trip (the reasons, rules clean-up step 3, Dulan 2026-12-14): the guest's own pick, the first-tile rule
  * (`firstPick`: the Honeymooners' trips, or a trip with the first tile's main feeling), the best score, the closest trip when none reaches the nights, or the start trip before the nights. */
 export type ChosenHow = "pick" | "first" | "best" | "closest" | "start";
-/** Kotiya's reasons for a trip: how it was chosen, the tiles it has something for (in tap order), and the month (great or OK; null: all year or no month). */
-export type TripWhy = { slug: string; how: ChosenHow; tiles: Feel[]; month: "great" | "ok" | null };
+/** Kotiya's reasons for a trip: how it was chosen, the tiles it has something for (in tap order), the month (great or OK; null: all year or no
+ * month), and the score parts that lowered it (`SCORE` ids in match.ts, e.g. "roughSea"; review step C, 2026-12-15; not shown to guests yet). */
+export type TripWhy = { slug: string; how: ChosenHow; tiles: Feel[]; month: "great" | "ok" | null; lower: string[] };
 
 export function whyTrip(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData): TripWhy {
   const { t, how } = choose(a, trips, m), n = nights(a), feel = (a.feel ?? []) as Feel[];
   const r = n ? ranked(a, m, n, tripsFor(trips, a.mon, wantsAyur(a))).find((x) => x.T.slug === t.slug) : undefined;
   const mt = m.trips.find((x) => x.slug === t.slug), mon = typeof a.mon === "number" ? a.mon : null;
   const month = mon === null || !mt?.season ? null : mt.season.great.includes(mon) ? "great" : mt.season.ok.includes(mon) ? "ok" : null;
-  return { slug: t.slug, how, tiles: r ? feel.filter((_, j) => (r.per[j] ?? 0) > 0) : [], month };
+  // "tiles" and "focus" are how well the trip fits, not a rule that lowers it
+  const lower = r ? Object.entries(r.parts).filter(([id, v]) => v < 1 && id !== "tiles" && id !== "focus").map(([id]) => id) : [];
+  return { slug: t.slug, how, tiles: r ? feel.filter((_, j) => (r.per[j] ?? 0) > 0) : [], month, lower };
 }
 
 /** The trip Kotiya shows before the nights are known, and prices the solo night with: the shortest main start trip (flag start-main;

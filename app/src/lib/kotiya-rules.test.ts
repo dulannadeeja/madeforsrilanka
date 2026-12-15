@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getMatchData } from "@/lib/data/match";
 import { RULES } from "@/lib/kotiya-rules";
-import { BANS, rankTrips } from "@/lib/match";
+import { BANS, SCORE, rankTrips } from "@/lib/match";
 import type { Feel } from "@/lib/trips/tiles";
 import MAIN_FEEL from "@/db/seed/main-feel.json";
 import GOOD_FOR from "@/db/seed/good-for.json";
@@ -15,6 +15,23 @@ describe("Kotiya's rules table and filter", () => {
     }
     for (const b of BANS) expect(b.decided, b.id).toMatch(/2026-1[12]-\d\d/);
     expect(new Set(BANS.map((b) => b.id)).size).toBe(BANS.length);
+    for (const s of SCORE) { expect(s.says.length, s.id).toBeGreaterThan(10); expect(s.decided, s.id).toMatch(/2026-1[12]-\d\d/); }
+    expect(new Set(SCORE.map((s) => s.id)).size).toBe(SCORE.length);
+  });
+
+  it("a trip's score is its SCORE parts multiplied in order, and each trip keeps its parts (review step C, 2026-12-15)", async () => {
+    const M = await getMatchData();
+    for (const ask of [{ feel: ["beach"] as Feel[], who: "couples", when: [6] }, { feel: ["hist", "wild"] as Feel[], who: "families", when: [9] }, { feel: ["tea"] as Feel[], who: null, when: null }])
+      for (const r of rankTrips(ask, M.trips, M.things)) {
+        expect(Object.keys(r.parts), r.T.slug).toEqual(SCORE.map((s) => s.id));
+        expect(r.score).toBe(SCORE.reduce((m, s) => m * r.parts[s.id], 1));
+      }
+    // the parts name the reason: in May a south-west beach trip is lowered by the rough sea, in January it is not
+    const may = rankTrips({ feel: ["beach"], who: "couples", when: [4] }, M.trips, M.things), jan = rankTrips({ feel: ["beach"], who: "couples", when: [0] }, M.trips, M.things);
+    const rough = may.filter((r) => r.parts.roughSea < 1).map((r) => r.T.slug);
+    expect(rough).toContain("beach-romance");
+    expect(rankTrips({ feel: ["hist"], who: "couples", when: [9] }, M.trips, M.things).filter((r) => r.parts.october < 1).map((r) => r.T.slug)).toContain("green-season-east");
+    expect(jan.filter((r) => rough.includes(r.T.slug)).every((r) => r.parts.roughSea === 1)).toBe(true);
   });
 
   it("the main feelings and the \"good for\" list name real trips and tiles (Dulan, 2026-12-14)", async () => {

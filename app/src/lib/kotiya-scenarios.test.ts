@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { getPlannerData, type PlannerData } from "@/lib/data/planner";
 import { getMatchData } from "@/lib/data/match";
 import { matchTrips, type MatchTrip } from "@/lib/match";
+import { SCORE } from "@/lib/match";
 import { chooseTrip, kotiyaNights, whyTrip, type Answers } from "@/lib/planner";
 import { BEACH, MAX_ADDED_NIGHTS, MAX_BEACH_STAY, beachPlan } from "@/lib/trips/days";
 import { NIGHT_STEPS, oneNightNewBeach } from "@/lib/trips/liking";
@@ -135,6 +136,7 @@ describe("Kotiya's rules, as scenarios (Dulan, 2026-12-14)", () => {
         const a = ask({ who: "couple", mon, len: 10, feel: [...feel] }), w = whyTrip(a, P.trips, P.match);
         expect(w.slug).toBe(chooseTrip(a, P.trips, P.match, P.things).slug);
         expect(w.tiles.every((f) => (feel as readonly string[]).includes(f))).toBe(true);
+        expect(w.lower.every((id) => SCORE.some((s) => s.id === id) && id !== "tiles" && id !== "focus"), `${feel} ${mon}: ${w.lower}`).toBe(true);
       }
     });
   });
