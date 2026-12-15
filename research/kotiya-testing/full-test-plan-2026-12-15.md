@@ -6,16 +6,38 @@ Kotiya is **frozen** (decisions.md, 2026-12-15). This plan only **tests and prop
 
 Limits (Dulan): no long runs. Every step runs in under about 3 minutes. Scripts do the bulk work; AI reads only short reports.
 
-## Step 1. Script: every answer, both sides (no AI, about 5 minutes in total)
+## Step 1. Script: every answer, home and planner (no AI, each part under 3 minutes, about 12 minutes in total)
 
 | Part | What it covers | Size | Exists? |
 | --- | --- | --- | --- |
 | 1a Home | Feeling tiles × group × season pill | 9,099 answers | Yes (`kotiya-freeze.test.ts`, `src/sweep/home.sweep.ts`) |
-| 1b Planner, core | Group (6, families with 4 age choices) × first tile (7) × month (12) × nights (5, 8, 11, 14, 21) | about 4,500 answers | New script, like the home sweep |
+| 1b Planner, group types | See Step 1e (layers A–D) | about 75,000 answers | New scripts, like the home sweep |
 | 1c Planner, sample | The existing grid sample (part 7 of 200) | 31,416 answers | Yes (sample compare) |
 | 1d Trip pages | Every trip × route × month: long days, prices above 0, closed included things, add-ons in season | 31 trips | Mostly in the tests; one summary script |
 
 Each part writes: all answers (saved), groups (first tile × group × season or month) and flags.
+
+## Step 1e. Planner: cover as many kinds of groups as we can (Dulan, 2026-12-15)
+
+The planner asks much more than home: group, size, children's ages, pace, hotel level, "Anything special?" chips, needs, ticked things, month and nights. All mixes would be millions of answers. Four layers cover the kinds of groups without testing every mix:
+
+**Layer A: every group type, on the core grid (script).** 23 group types, each run on 7 single tiles + 42 tile pairs × 12 months + "no month" × 5 trip lengths (4, 7, 10, 14, 21 nights): about 73,000 answers, in 3 parts of about 2 minutes each.
+
+| Group | Types |
+| --- | --- |
+| Couples | couple; honeymooners |
+| Solo | 1 traveller |
+| Friends | 2, 4, 6, 8 people |
+| Slow travellers | 1, 2, 5, 8 people |
+| Families | 4 children's ages (under 5, 5–12, teens, mixed) × 3 sizes (1 adult + 1 child; 2 + 2; 4 adults + 3 children, such as grandparents) = 12 |
+
+**Layer B: every pair of the other answers (script, "pairwise").** Pace (8 mixes), hotel level (3), chips (none + 8), needs (none + 3), ticked things (none, 1, 3) and the group types. "Pairwise" means every pair of values (for example "teens + diving chip" or "step-free room + slow pace") appears in at least one test. That needs about 1,500 answers instead of millions. Testers use it because most faults come from one answer or two answers together.
+
+**Layer C: what should NOT change the trip (script, cheap).** The same answers with another group size, or another hotel level, should give the same trip and nights; only the price changes. The script checks this for every Layer A answer at one other size and one other level, and lists every answer where the trip changes. This covers the sizes without multiplying the grid.
+
+**Layer D: real-life groups (guest panel expert + script).** The guest-panel expert writes about 40 real groups the grid can miss, for example grandparents with two grandchildren aged 5–12, honeymooners who surf, a wheelchair user and a friend, 6 friends on a 21-night budget trip, or a solo traveller aged 70. The script runs each one through all the planner's questions. For each one, the expert judges the whole result: trip, nights, hotel changes, long days, price for the group, and the "Good to know" box. A sample also checks that the price matches: Kotiya = trip page = Book.
+
+Home vs the planner: for the same group, first tile and month, the planner's trip (at the home trip's own nights) should be home's Best fit. Every difference is listed.
 
 ## Step 2. Script: flags (no AI)
 
