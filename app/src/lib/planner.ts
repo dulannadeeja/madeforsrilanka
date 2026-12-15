@@ -218,11 +218,13 @@ const ranked = (a: Answers, m: MatchData, n: number, trips: Record<string, Plann
     calm: { fewer: fewerMoves(a), noClimb: noClimb(a), nights: n, ask: likeAsk(a, false), stays: (slug) => trips[slug]?.stays } }, m.trips, m.things);
 /** How far Kotiya may stretch a trip: at most this many times its own nights (Dulan, 2026-12-14). */
 export const STRETCH = RULES.stretch.value;
+/** How far Kotiya may cut a trip: to at least this share of its own nights (Dulan, 2026-12-15). */
+export const SHRINK = RULES.shrink.value;
 
 /**
  * The trips the match ranks for these answers (Dulan, 2026-12-06; the mockup's kFits): the same score as home "Plan your kind of trip"
  * for the guest's month, group and tiles, without its length factor. Only trips that can be set to the guest's nights count
- * (shorter by as many nights as Kotiya can cut (canCut), or up to MAX_LONGER nights longer, at most STRETCH times its nights, when the trip can hold them (canHold)); each night added or taken off costs 5% of the score (at most half).
+ * (shorter by as many nights as Kotiya can cut (canCut), or up to MAX_LONGER nights longer, at most STRETCH times its nights, when the trip can hold them (canHold), and at least SHRINK times its nights); each night added or taken off costs 5% of the score (at most half).
  */
 export function fitsFor(a: Answers, trips: Record<string, PlannerTrip>, m: MatchData) {
   trips = tripsFor(trips, a.mon, wantsAyur(a)); // the route of the guest's month (Dulan, 2026-12-12)
@@ -232,6 +234,7 @@ export function fitsFor(a: Answers, trips: Record<string, PlannerTrip>, m: Match
     .filter((r) => !!trips[r.T.slug])
     .filter((r) => canHold(a, trips[r.T.slug], n) && n >= r.T.nights - canCut(a, trips[r.T.slug]))
     .filter((r) => n <= STRETCH * r.T.nights) // a trip is stretched to at most double its nights (Dulan, 2026-12-14)
+    .filter((r) => n >= SHRINK * r.T.nights) // and cut to at least half its nights (Dulan, 2026-12-15)
     .map((r) => ({ slug: r.T.slug, nights: r.T.nights, fit: r.fit, marked: r.marked, s: (r.score / r.lf) * Math.max(RULES.nightChange.value.floor, 1 - RULES.nightChange.value.perNight * Math.abs(n - r.T.nights)) * (been && CLASSIC_LOOP.includes(r.T.slug) ? RULES.beenBefore.value : 1) }))
     .sort((x, y) => y.s - x.s || Math.abs(x.nights - n) - Math.abs(y.nights - n) || (x.slug < y.slug ? -1 : 1));
 }

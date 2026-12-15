@@ -113,6 +113,13 @@ describe("Kotiya's rules, as scenarios (Dulan, 2026-12-14)", () => {
         if (w.how !== "closest") expect(P.trips[w.slug].nights * 2, `${feel} ${len}: ${w.slug}`).toBeGreaterThanOrEqual(len);
       }
     });
+    it("shrink: a trip is cut to at least half its own nights, unless no trip fits (Dulan, 2026-12-15)", () => {
+      expect(trip({ who: "couple", mon: 5, len: 13, feel: ["beach", "wild"] })).not.toBe("winter-sun"); // was cut from 28 to 13
+      for (const feel of [["beach"], ["hist"], ["wild"], ["tea"], ["beach", "wild"]] as const) for (const mon of MONTHS) for (const len of [4, 6, 9, 13]) {
+        const a = ask({ who: "couple", mon, len, feel: [...feel] }), w = whyTrip(a, P.trips, P.match);
+        if (w.how !== "closest") expect(P.trips[w.slug].nights, `${feel} ${mon} ${len}: ${w.slug}`).toBeLessThanOrEqual(len * 2);
+      }
+    });
     it("the reasons are always for the trip shown, and name only tiles the guest picked", () => {
       for (const feel of [["beach"], ["hist", "loc"], ["ayur"]] as const) for (const mon of MONTHS) {
         const a = ask({ who: "couple", mon, len: 10, feel: [...feel] }), w = whyTrip(a, P.trips, P.match);

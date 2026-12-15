@@ -33,6 +33,7 @@ export const RULES = {
   // --- Nights (Kotiya only) ---
   nightChange: r({ perNight: 0.05, floor: 0.5 }, "Each night added or taken off costs 5% of the score (at most half).", "Dulan, 2026-12-06"),
   stretch: r(2, "A trip is stretched to at most double its own nights.", "Dulan, 2026-12-14"),
+  shrink: r(0.5, "A trip is cut to at least half its own nights (the closest-trip fallback and Ayurveda \"any nights\" entries aside).", "Dulan, 2026-12-15"),
   maxLonger: r(14, "At most 14 nights added to a trip.", "Dulan, 2026-12-06"),
   addedPerStop: r(3, "At most 3 nights added at one stop.", "Dulan, 2026-12-06"),
   beachStay: r(6, "At most 6 nights in one beach hotel.", "Dulan, 2026-12-11"),
