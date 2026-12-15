@@ -25,7 +25,8 @@ describe("plain trip names", () => {
     const sql52 = readFileSync(new URL("../migrations/0052_new_trips.sql", import.meta.url), "utf8"), NEW52 = ["kings-temples-tea", "slow-coast-healing", "rapids-peaks-mist"];
     for (const [slug, n] of Object.entries(names)) {
       const q = n.replace(/'/g, "''");
-      if (NEW52.includes(slug)) expect(sql52, slug).toContain(`'${q}'`); // 0052: the three new trips (Dulan, 2026-12-13)
+      if (slug === "giants-at-the-water") expect(readFileSync(new URL("../migrations/0058_new_wildlife_trip.sql", import.meta.url), "utf8")).toContain(`"plain_name":${JSON.stringify(n).replace(/'/g, "''")}`); // 0058 (Dulan, 2026-12-15)
+      else if (NEW52.includes(slug)) expect(sql52, slug).toContain(`'${q}'`); // 0052: the three new trips (Dulan, 2026-12-13)
       else if (sql47.includes(`WHERE "slug" = '${slug}'`)) expect(sql47).toMatch(new RegExp(`SET "plain_name" = '${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}'::text, [^;]*WHERE "slug" = '${slug}'`));
       else expect(sql).toContain(`SET "plain_name" = '${q}' WHERE "slug" = '${slug}'`);
     }

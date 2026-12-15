@@ -407,6 +407,13 @@
       "when": 1797329584227,
       "tag": "0057_summer_routes",
       "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1797336812617,
+      "tag": "0058_new_wildlife_trip",
+      "breakpoints": true
     }
   ]
 }

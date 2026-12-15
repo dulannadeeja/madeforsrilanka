@@ -867,6 +867,29 @@
      "unawatuna-nights"
     ]
    }
+  },
+  "giants-at-the-water": {
+   "main": {
+    "1": [
+     "pidurangala",
+     "kaudulla"
+    ],
+    "2": [
+     "aukana",
+     "ayurveda"
+    ],
+    "3": [
+     "peradeniya-gardens",
+     "kandy-dance-show",
+     "esala-perahera",
+     "udawattakele"
+    ],
+    "4": [
+     "ella-rock",
+     "nine-arches",
+     "ravana-falls"
+    ]
+   }
   }
  }
 }

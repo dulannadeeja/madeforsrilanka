@@ -703,7 +703,7 @@ describe("16. a new beach never gets just 1 night (Dulan, 2026-12-12)", () => {
     void [held, HELD]; // no longer counted (step 6): every held plan is still checked above
   }, 120_000);
   it("every trip × the sweeps' tile sets: every ask was checked, some through Book", () => {
-    expect(swept.n).toBe(29 * SWEEP.length * 14); // 26 listed trips with Culture & Temples and Little Trackers (Dulan, 2026-12-12), 29 with the three new trips (Dulan, 2026-12-13)
+    expect(swept.n).toBe(30 * SWEEP.length * 14); // 26 listed trips with Culture & Temples and Little Trackers (Dulan, 2026-12-12), 29 with the three new trips (Dulan, 2026-12-13), 30 with Giants at the Water (2026-12-15)
     expect(swept.booked).toBeGreaterThan(10);
   });
   it("a tick never stops Kotiya short (Dulan, 2026-12-12): the three review cases reach the nights", () => {

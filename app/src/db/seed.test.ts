@@ -16,9 +16,9 @@ beforeAll(async () => {
 }, 60_000);
 
 describe("database + sample data", () => {
-  it("has the 29 listed trips, 6 hidden ones and the right names", async () => { // 24 with Misty Hills & Sea Breeze (decisions.md 2026-12-11), 26 with Culture & Temples and Little Trackers (2026-12-12), 29 with the three new trips (Dulan, 2026-12-13)
+  it("has the 30 listed trips, 6 hidden ones and the right names", async () => { // 24 with Misty Hills & Sea Breeze (decisions.md 2026-12-11), 26 with Culture & Temples and Little Trackers (2026-12-12), 29 with the three new trips (Dulan, 2026-12-13), 30 with Giants at the Water (Dulan, 2026-12-15)
     const all = await db.select().from(t.trips);
-    expect(all.filter((x) => !x.isHidden).length).toBe(29);
+    expect(all.filter((x) => !x.isHidden).length).toBe(30);
     expect(all.find((x) => x.slug === "little-trackers")).toMatchObject({ name: "Little Trackers", nights: 10, seasonType: "O", whoFor: ["families"], isHidden: false });
     expect(all.filter((x) => x.isHidden).length).toBe(6);
     expect(all.find((x) => x.slug === "culture-temples")).toMatchObject({ name: "Culture & Temples", nights: 5, isHidden: false, redirectTo: null });
