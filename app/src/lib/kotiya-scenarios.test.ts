@@ -51,6 +51,16 @@ describe("Kotiya's rules, as scenarios (Dulan, 2026-12-14)", () => {
     });
   });
 
+  describe("family-named trips (Dulan, 2026-12-15)", () => {
+    const FAMILY_NAMED = ["family-adventure", "family-island", "summer-family", "little-trackers"];
+    it("solo and friends get a family-named trip only when no other trip fits; families and couples keep them", () => {
+      for (const who of ["solo", "friends"] as const) for (const mon of [0, 3, 4, 6, 9]) for (const len of [8, 12, 18, 24]) for (const feel of [["wild"], ["wild", "beach"]] as const)
+        expect(FAMILY_NAMED, `${who} ${feel} ${mon} ${len}`).not.toContain(trip({ who, mon, len, feel: [...feel] }));
+      expect(FAMILY_NAMED).toContain(trip({ ...FAMILY, mon: 6, len: 14, feel: ["wild"] }));
+      for (const who of ["solo", "friends"] as const) for (const when of ["dec-mar", "jun-sep", null]) expect(FAMILY_NAMED).not.toContain(best(["wild"], who, when));
+    });
+  });
+
   describe("the first-tile rule (good-for list, then main feeling)", () => {
     it("Ayurveda first by nights: 3 → Slow Coast Healing, 8–9 → Temples, Tea & Calm, 10–20 → Heal & Restore, 21+ → A Month in the Sun", () => {
       expect(trip({ who: "couple", mon: 0, len: 3, feel: ["ayur"] })).toBe("slow-coast-healing");

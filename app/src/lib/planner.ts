@@ -3,7 +3,7 @@
  * A few taps → one ready trip, set to the guest's nights, with things to add and the exact price.
  */
 import { RULES } from "@/lib/kotiya-rules";
-import { ayurFirst, firstPick, goodPick, groupCalm, HONEYMOON_ONLY, paceOf, rankTrips, tooFast, tripAllowed, type MatchThing, type MatchTrip } from "@/lib/match";
+import { ayurFirst, familyLast, firstPick, goodPick, groupCalm, HONEYMOON_ONLY, paceOf, rankTrips, tooFast, tripAllowed, type MatchThing, type MatchTrip } from "@/lib/match";
 export { paceOf, tooFast };
 import { priceTrip, type HotelLevel, type PriceSettings, type ExperiencePrice, type TicketPrice, type VehicleCost } from "@/lib/pricing";
 import { cutBlocker, planHeld, planShorter, type LikeAsk, type Stay } from "@/lib/trips/liking";
@@ -230,13 +230,14 @@ export function fitsFor(a: Answers, trips: Record<string, PlannerTrip>, m: Match
   trips = tripsFor(trips, a.mon, wantsAyur(a)); // the route of the guest's month (Dulan, 2026-12-12)
   const n = nights(a), been = !!a.sp?.includes("been");
   if (!n) return [];
-  return ranked(a, m, n, trips)
+  const list = ranked(a, m, n, trips)
     .filter((r) => !!trips[r.T.slug])
     .filter((r) => canHold(a, trips[r.T.slug], n) && n >= r.T.nights - canCut(a, trips[r.T.slug]))
     .filter((r) => n <= STRETCH * r.T.nights) // a trip is stretched to at most double its nights (Dulan, 2026-12-14)
     .filter((r) => n >= SHRINK * r.T.nights) // and cut to at least half its nights (Dulan, 2026-12-15)
     .map((r) => ({ slug: r.T.slug, nights: r.T.nights, fit: r.fit, marked: r.marked, s: (r.score / r.lf) * Math.max(RULES.nightChange.value.floor, 1 - RULES.nightChange.value.perNight * Math.abs(n - r.T.nights)) * (been && CLASSIC_LOOP.includes(r.T.slug) ? RULES.beenBefore.value : 1) }))
     .sort((x, y) => y.s - x.s || Math.abs(x.nights - n) - Math.abs(y.nights - n) || (x.slug < y.slug ? -1 : 1));
+  return familyLast(a.who ? MATCH_WHO[a.who] : null, list, (r) => r.slug); // family-named trips last for solo and friends (Dulan, 2026-12-15)
 }
 
 

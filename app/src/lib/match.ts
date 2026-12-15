@@ -203,11 +203,20 @@ export function rankTrips(ask: Ask, trips: MatchTrip[], things: Record<string, M
   }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score || a.T.nights - b.T.nights || (a.T.slug < b.T.slug ? -1 : 1));
 }
 
+/** Family-named trips last for solo and friends (Dulan, 2026-12-15): their rows leave out the family-named trips, unless nothing else is left.
+ * `who` is the match group ("solo", "friends"). The same rule on home (matchTrips) and in Kotiya (fitsFor). */
+export function familyLast<R>(who: string | null | undefined, rows: R[], slugOf: (r: R) => string): R[] {
+  const F = RULES.familyNamed.value;
+  if (!who || !F.who.includes(who)) return rows;
+  const rest = rows.filter((r) => !F.trips.includes(slugOf(r)));
+  return rest.length ? rest : rows;
+}
+
 export function matchTrips(ask: Ask, trips: MatchTrip[], things: Record<string, MatchThing>): MatchResult[] {
   const { feel, when } = ask;
   const has = (id: string, f: Feel) => hasFeel(things, id, f);
   // Pace by group (groupCalm): home "Slow and easy" gets fewer moves and no hard climbs, families fewer moves.
-  const scored = rankTrips({ ...ask, calm: ask.calm ?? groupCalm(ask.who) }, trips, things);
+  const scored = familyLast(ask.who, rankTrips({ ...ask, calm: ask.calm ?? groupCalm(ask.who) }, trips, things), (r) => r.T.slug);
   if (!scored.length) return [];
   type R = (typeof scored)[number];
   // Best fit: the first-tile rule (goodPick, then firstPick; Dulan 2026-12-14), else the best score.
