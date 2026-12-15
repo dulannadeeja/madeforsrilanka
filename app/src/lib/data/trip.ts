@@ -8,6 +8,7 @@ import { tripMonths } from "@/lib/seasons";
 import type { CostData } from "@/lib/trips/cost-info";
 import type { Day, Leg, LatLng } from "@/lib/trips/days";
 import type { ExperiencePrice, HotelLevel, PriceSettings, TicketPrice } from "@/lib/pricing";
+import { ROUTE_ORDER } from "@/lib/trips/tiles";
 
 export type PlaceInfo = { id: string; name: string; area: string | null; what: string | null; howLong: string | null; howHard: string | null;
   bestTimeOfDay: string | null; image: string | null; isPage: boolean; parentId: string | null };
@@ -28,6 +29,8 @@ export type TripDetail = {
   /** The trip's best months (its season type's great months); null = all year. Extras outside them get "Only …" (decisions.md 2026-12-06). */
   months: number[] | null;
   treatment: { label: string; perPersonUsd: number } | null;
+  /** The trip's flags (trips.flags: treatment-optional …; Dulan, 2026-12-15). */
+  flags: string[];
   routes: TripRoute[];
   places: Record<string, PlaceInfo>; coords: Record<string, LatLng | null>; legs: Record<string, Leg>;
   hotels: Record<string, Partial<Record<HotelLevel, string>>>; experiences: Record<string, ExpInfo>;
@@ -53,7 +56,7 @@ export const getTripDetail = cache(async (slug: string): Promise<TripDetail | { 
   ]);
   const byVariant = (v: string): Day[] => days.filter((d) => d.variant === v).map((d) => ({ dayLabel: d.dayLabel, placeText: d.placeText, title: d.title,
     effort: d.effort, included: d.included, addOns: d.addOns, note: d.note }));
-  const order = ["main", "w", "s"];
+  const order = ROUTE_ORDER;
   const R: TripRoute[] = routes.sort((a, b) => order.indexOf(a.variant) - order.indexOf(b.variant))
     .map((r) => ({ variant: r.variant, label: r.label, placeIds: r.placeIds, days: byVariant(r.variant) }));
 
@@ -87,7 +90,7 @@ export const getTripDetail = cache(async (slug: string): Promise<TripDetail | { 
     slug, name: trip.name, plainName: trip.plainName, plainLine: trip.plainLine, nights: trip.nights, image: trip.image, lead: trip.lead, bestFor: trip.bestFor,
     pickThisIf: trip.pickThisIf, bestMonthsText: trip.bestMonthsText, seasonType: trip.seasonType, isMostLoved: !!loved?.tripSlugs.includes(slug),
     months: tripMonths(trip.seasonType ? catalog.seasonTypes[trip.seasonType] : null),
-    treatment: trip.treatmentLabel ? { label: trip.treatmentLabel, perPersonUsd: trip.treatmentPerPersonUsd ?? 0 } : null,
+    treatment: trip.treatmentLabel ? { label: trip.treatmentLabel, perPersonUsd: trip.treatmentPerPersonUsd ?? 0 } : null, flags: trip.flags ?? [],
     routes: R, places: P, coords, legs: L, hotels: H, experiences: X, similar, gentle: gentle ? { slug: gentle.slug, name: gentle.name } : null, settings: catalog.settings, prices: catalog.experiences, tickets: catalog.tickets, lockedTickets: catalog.lockedTickets, costData: catalog.costData,
   };
 });

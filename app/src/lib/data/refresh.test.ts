@@ -10,9 +10,9 @@ const secret = "s".repeat(32);
 const call = (auth?: string) => POST(new Request("http://x.test/api/refresh", { method: "POST", headers: auth ? { authorization: auth } : {} }));
 
 describe("refresh every page now", () => {
-  it("rebuilds every page, from the root layout down", () => {
+  it("rebuilds every page, from the root layout down", async () => {
     revalidatePath.mockClear();
-    expect(refreshSite().refreshedAt).toMatch(/^\d{4}-\d\d-\d\dT/);
+    expect((await refreshSite()).refreshedAt).toMatch(/^\d{4}-\d\d-\d\dT/);
     expect(revalidatePath).toHaveBeenCalledWith("/", "layout");
   });
   it("only with the right secret; off when no strong secret is set", () => {

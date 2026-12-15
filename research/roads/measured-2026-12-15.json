@@ -1,0 +1,519 @@
+{
+ "source": "OpenStreetMap data: Nominatim for the points, the OSRM public router for roads; raw map numbers, before the time factor (decisions.md 2026-12-06)",
+ "measured": "2026-12-15",
+ "points": {
+  "negombo": {
+   "lat": 7.2094282,
+   "lng": 79.833117,
+   "osm": "Negombo, Gampaha District, Western Province, 11500, Sri Lanka"
+  },
+  "passikudah": {
+   "lat": 7.9224499,
+   "lng": 81.5650752,
+   "osm": "Pasikudah, Batticaloa District, Eastern Province, 30414, Sri Lanka"
+  },
+  "jaffna": {
+   "lat": 9.665093,
+   "lng": 80.0093029,
+   "osm": "Jaffna, Jaffna District, Northern Province, 40000, Sri Lanka"
+  },
+  "kitulgala": {
+   "lat": 6.9922888,
+   "lng": 80.4188232,
+   "osm": "Wildfeat Adventure Kitulgala Camp, Gingathena Road, Kithulgala, Kegalle District, Sabaraga"
+  },
+  "mihintale": {
+   "lat": 8.3583002,
+   "lng": 80.5121579,
+   "osm": "Mihintale, Anuradhapura District, North Central Province, 40150, Sri Lanka"
+  },
+  "minneriya-np": {
+   "lat": 8.0161446,
+   "lng": 80.850139,
+   "osm": "Minneriya National Park, Katukeliyawa, Polonnaruwa District, North Central Province, Sri L"
+  },
+  "kaudulla-np": {
+   "lat": 8.1758109,
+   "lng": 80.9145547,
+   "osm": "Kaudulla National Park, Galoya, Polonnaruwa District, North Central Province, Sri Lanka"
+  }
+ },
+ "roads": {
+  "negombo|airport": [
+   8,
+   14
+  ],
+  "negombo|anuradhapura": [
+   172,
+   188
+  ],
+  "negombo|arugam": [
+   349,
+   359
+  ],
+  "negombo|bentota": [
+   112,
+   98
+  ],
+  "negombo|ella": [
+   236,
+   241
+  ],
+  "negombo|galle": [
+   157,
+   128
+  ],
+  "negombo|hikkaduwa": [
+   146,
+   123
+  ],
+  "negombo|kandy": [
+   116,
+   122
+  ],
+  "negombo|mirissa": [
+   181,
+   149
+  ],
+  "negombo|nuwara": [
+   163,
+   188
+  ],
+  "negombo|polonnaruwa": [
+   197,
+   208
+  ],
+  "negombo|sigiriya": [
+   148,
+   160
+  ],
+  "negombo|sinharaja": [
+   154,
+   158
+  ],
+  "negombo|tangalle": [
+   216,
+   173
+  ],
+  "negombo|trinco": [
+   236,
+   258
+  ],
+  "negombo|udawalawe": [
+   205,
+   218
+  ],
+  "negombo|yala": [
+   303,
+   263
+  ],
+  "passikudah|airport": [
+   267,
+   295
+  ],
+  "passikudah|anuradhapura": [
+   171,
+   200
+  ],
+  "passikudah|arugam": [
+   145,
+   172
+  ],
+  "passikudah|bentota": [
+   347,
+   355
+  ],
+  "passikudah|ella": [
+   181,
+   206
+  ],
+  "passikudah|galle": [
+   350,
+   359
+  ],
+  "passikudah|hikkaduwa": [
+   370,
+   378
+  ],
+  "passikudah|kandy": [
+   189,
+   225
+  ],
+  "passikudah|mirissa": [
+   329,
+   348
+  ],
+  "passikudah|nuwara": [
+   197,
+   238
+  ],
+  "passikudah|polonnaruwa": [
+   70,
+   82
+  ],
+  "passikudah|sigiriya": [
+   123,
+   144
+  ],
+  "passikudah|sinharaja": [
+   324,
+   382
+  ],
+  "passikudah|tangalle": [
+   289,
+   319
+  ],
+  "passikudah|trinco": [
+   104,
+   141
+  ],
+  "passikudah|udawalawe": [
+   249,
+   306
+  ],
+  "passikudah|yala": [
+   244,
+   293
+  ],
+  "jaffna|airport": [
+   375,
+   420
+  ],
+  "jaffna|anuradhapura": [
+   201,
+   229
+  ],
+  "jaffna|arugam": [
+   490,
+   556
+  ],
+  "jaffna|bentota": [
+   455,
+   480
+  ],
+  "jaffna|ella": [
+   411,
+   492
+  ],
+  "jaffna|galle": [
+   500,
+   511
+  ],
+  "jaffna|hikkaduwa": [
+   489,
+   506
+  ],
+  "jaffna|kandy": [
+   316,
+   363
+  ],
+  "jaffna|mirissa": [
+   523,
+   532
+  ],
+  "jaffna|nuwara": [
+   388,
+   454
+  ],
+  "jaffna|polonnaruwa": [
+   281,
+   318
+  ],
+  "jaffna|sigiriya": [
+   250,
+   291
+  ],
+  "jaffna|sinharaja": [
+   458,
+   533
+  ],
+  "jaffna|tangalle": [
+   559,
+   556
+  ],
+  "jaffna|trinco": [
+   233,
+   266
+  ],
+  "jaffna|udawalawe": [
+   501,
+   562
+  ],
+  "jaffna|yala": [
+   515,
+   614
+  ],
+  "kitulgala|airport": [
+   90,
+   110
+  ],
+  "kitulgala|anuradhapura": [
+   195,
+   236
+  ],
+  "kitulgala|arugam": [
+   247,
+   287
+  ],
+  "kitulgala|bentota": [
+   137,
+   143
+  ],
+  "kitulgala|ella": [
+   127,
+   148
+  ],
+  "kitulgala|galle": [
+   182,
+   173
+  ],
+  "kitulgala|hikkaduwa": [
+   171,
+   168
+  ],
+  "kitulgala|kandy": [
+   61,
+   74
+  ],
+  "kitulgala|mirissa": [
+   205,
+   194
+  ],
+  "kitulgala|nuwara": [
+   72,
+   81
+  ],
+  "kitulgala|polonnaruwa": [
+   198,
+   229
+  ],
+  "kitulgala|sigiriya": [
+   149,
+   181
+  ],
+  "kitulgala|sinharaja": [
+   118,
+   156
+  ],
+  "kitulgala|tangalle": [
+   201,
+   215
+  ],
+  "kitulgala|trinco": [
+   237,
+   278
+  ],
+  "kitulgala|udawalawe": [
+   160,
+   186
+  ],
+  "kitulgala|yala": [
+   237,
+   263
+  ],
+  "mihintale|airport": [
+   190,
+   213
+  ],
+  "mihintale|anuradhapura": [
+   17,
+   21
+  ],
+  "mihintale|arugam": [
+   305,
+   348
+  ],
+  "mihintale|bentota": [
+   270,
+   273
+  ],
+  "mihintale|ella": [
+   227,
+   285
+  ],
+  "mihintale|galle": [
+   315,
+   304
+  ],
+  "mihintale|hikkaduwa": [
+   304,
+   298
+  ],
+  "mihintale|kandy": [
+   131,
+   156
+  ],
+  "mihintale|mirissa": [
+   339,
+   324
+  ],
+  "mihintale|nuwara": [
+   203,
+   247
+  ],
+  "mihintale|polonnaruwa": [
+   97,
+   111
+  ],
+  "mihintale|sigiriya": [
+   66,
+   84
+  ],
+  "mihintale|sinharaja": [
+   273,
+   325
+  ],
+  "mihintale|tangalle": [
+   374,
+   349
+  ],
+  "mihintale|trinco": [
+   91,
+   98
+  ],
+  "mihintale|udawalawe": [
+   316,
+   355
+  ],
+  "mihintale|yala": [
+   330,
+   406
+  ],
+  "minneriya-np|airport": [
+   167,
+   190
+  ],
+  "minneriya-np|anuradhapura": [
+   71,
+   95
+  ],
+  "minneriya-np|arugam": [
+   248,
+   290
+  ],
+  "minneriya-np|bentota": [
+   247,
+   250
+  ],
+  "minneriya-np|ella": [
+   209,
+   260
+  ],
+  "minneriya-np|galle": [
+   292,
+   281
+  ],
+  "minneriya-np|hikkaduwa": [
+   281,
+   276
+  ],
+  "minneriya-np|kandy": [
+   108,
+   133
+  ],
+  "minneriya-np|mirissa": [
+   316,
+   302
+  ],
+  "minneriya-np|nuwara": [
+   180,
+   225
+  ],
+  "minneriya-np|polonnaruwa": [
+   40,
+   52
+  ],
+  "minneriya-np|sigiriya": [
+   23,
+   40
+  ],
+  "minneriya-np|sinharaja": [
+   250,
+   303
+  ],
+  "minneriya-np|tangalle": [
+   351,
+   326
+  ],
+  "minneriya-np|trinco": [
+   96,
+   120
+  ],
+  "minneriya-np|udawalawe": [
+   293,
+   332
+  ],
+  "minneriya-np|yala": [
+   295,
+   361
+  ],
+  "kaudulla-np|airport": [
+   182,
+   213
+  ],
+  "kaudulla-np|anuradhapura": [
+   86,
+   118
+  ],
+  "kaudulla-np|arugam": [
+   248,
+   297
+  ],
+  "kaudulla-np|bentota": [
+   262,
+   273
+  ],
+  "kaudulla-np|ella": [
+   208,
+   267
+  ],
+  "kaudulla-np|galle": [
+   307,
+   304
+  ],
+  "kaudulla-np|hikkaduwa": [
+   296,
+   298
+  ],
+  "kaudulla-np|kandy": [
+   123,
+   156
+  ],
+  "kaudulla-np|mirissa": [
+   330,
+   324
+  ],
+  "kaudulla-np|nuwara": [
+   195,
+   247
+  ],
+  "kaudulla-np|polonnaruwa": [
+   40,
+   59
+  ],
+  "kaudulla-np|sigiriya": [
+   40,
+   66
+  ],
+  "kaudulla-np|sinharaja": [
+   265,
+   325
+  ],
+  "kaudulla-np|tangalle": [
+   366,
+   349
+  ],
+  "kaudulla-np|trinco": [
+   81,
+   109
+  ],
+  "kaudulla-np|udawalawe": [
+   308,
+   355
+  ],
+  "kaudulla-np|yala": [
+   295,
+   368
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "_note": "Things to do and Kotiya (Dulan, 2026-12-15: lists into data; migration 0055). chips: the things each 'Anything special?' chip ticks, in order (the first one a trip can add is ticked). openInstead: when an included thing is closed in the guest's month, the nearby things to offer, the first one open then.",
+  "chips": {
+    "surf": ["weligama-surf", "hiriketiya", "arugam-bay-surf"],
+    "birds": ["bundala", "sinharaja", "anawilundawa-birdwatching"],
+    "train": ["train", "coast-train-colombo-galle"],
+    "snorkel": ["snorkel", "pigeon-island-snorkel", "hikkaduwa-snorkel"],
+    "ramayana": ["ravana-falls"],
+    "diving": ["south-diving"],
+    "north": ["jaffna-city-temples", "jaffna-food"]
+  },
+  "openInstead": { "yala": ["udawalawe"], "minneriya": ["kaudulla", "hurulu"], "rafting": ["kitulgala-canyoning"] }
+}

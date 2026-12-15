@@ -5,20 +5,31 @@ import * as t from "@/db/schema";
 import { getDb } from "./db";
 import { costModelOn, optionSelling, priceTrip, settingsFromRows, type HotelLevel, type ExperiencePrice, type TicketPrice, type TripCost } from "@/lib/pricing";
 import type { SeasonType } from "@/lib/seasons";
-import { beachDays, hardDays, type Day } from "@/lib/trips/days";
-import { tripCost } from "@/lib/trips/cost-info";
+import type { GoodFor } from "@/lib/match";
+import { beachDays, hardDays, isEast, type Day } from "@/lib/trips/days";
+import { tripCost, tripTickets } from "@/lib/trips/cost-info";
 import { getCostData } from "./cost";
+import { treatmentFor, treatmentOptional } from "@/lib/trips/treatment";
+import { ROUTE_ORDER } from "@/lib/trips/tiles";
 
 export type TripSummary = {
   slug: string; name: string; plainName: string | null; plainLine: string | null; nights: number; image: string | null; pickThisIf: string | null;
   bestMonthsText: string | null; startStops: string[]; whoFor: string[]; themes: string[]; isPick: boolean;
   listOnlyUnderTheme: string | null; seasonType: string | null;
+  /** The trip's main feeling (a tile id), or null (Dulan, 2026-12-14). */
+  mainFeel: string | null;
+  /** When the first tile picks this trip (Dulan, 2026-12-14). */
+  goodFor: GoodFor[];
   /** The trip has Ayurveda treatments (the match shows it only when Ayurveda is ticked). */
   treatment: boolean;
+  /** The trip's flags (trips.flags; Dulan, 2026-12-15). */
+  flags: string[];
   /** price per person for 2 adults, per hotel level, and with own hotels */
   from: Record<HotelLevel, number> & { own: number };
   totalFor2: Record<HotelLevel, number>;
   totalForGroup: { one: number; family: number };
+  /** An optional treatment's price per adult (A Month in the Sun), not in the prices above; else 0 (Dulan, 2026-12-13). */
+  optionalTreatPerAdult: number;
   /** On the first route the trip page shows (main, else winter, else summer): nights at a beach stop and days marked Hard. Null when the trip has no day plan. */
   beachDays: number | null; hardDays: number | null;
 };
@@ -34,7 +45,7 @@ export const getCatalog = cache(async () => {
     getCostData(),
   ]);
   const firstRoute = (slug: string) => {
-    const mine = dayRows.filter((d) => d.tripSlug === slug), v = ["main", "w", "s"].find((x) => mine.some((d) => d.variant === x));
+    const mine = dayRows.filter((d) => d.tripSlug === slug), v = ROUTE_ORDER.find((x) => mine.some((d) => d.variant === x));
     return v ? mine.filter((d) => d.variant === v) : [];
   };
   const settings = settingsFromRows(settingsRows);
@@ -54,25 +65,29 @@ export const getCatalog = cache(async () => {
   const costOn = costModelOn(settings);
   // With the cost model on, "from" prices use the first route's km and tickets (decisions.md 2026-12-04).
   const asDays = (slug: string): Day[] => firstRoute(slug).map((d) => ({ dayLabel: d.dayLabel, placeText: d.placeText, title: d.title, effort: d.effort, included: d.included, addOns: d.addOns, note: d.note }));
-  const costs: Record<string, TripCost> = costOn ? Object.fromEntries(trips.map((tr) => [tr.slug, tripCost(asDays(tr.slug), { data: costData, east: tr.seasonType === "S" })])) : {};
+  const costs: Record<string, TripCost> = costOn ? Object.fromEntries(trips.map((tr) => [tr.slug, tripCost(asDays(tr.slug), { data: costData, east: isEast(tr.seasonType) })])) : {};
+  // Tickets of each trip's included activities (first route), at our cost (decisions.md 2026-12-11).
+  const allTickets = { ...tickets, ...lockedTickets };
+  const tripTicketsOf: Record<string, TicketPrice[]> = Object.fromEntries(trips.map((tr) => [tr.slug, tripTickets(asDays(tr.slug), allTickets)]));
   const price = (tr: typeof trips[number], level: HotelLevel, own = false, adults = 2, childAges: number[] = []) =>
-    priceTrip({ adults, childAges, level, ownHotels: own, treatment: tr.treatmentLabel ? { label: tr.treatmentLabel, perPersonUsd: tr.treatmentPerPersonUsd ?? 0 } : null,
+    priceTrip({ adults, childAges, level, ownHotels: own, tickets: tripTicketsOf[tr.slug], treatment: treatmentFor(tr, tr.treatmentLabel ? { label: tr.treatmentLabel, perPersonUsd: tr.treatmentPerPersonUsd ?? 0 } : null, false), // an optional treatment is not ticked on cards (Dulan, 2026-12-13)
       ...(costOn ? { cost: costs[tr.slug] } : {}) }, tr.nights, settings);
   const listed: TripSummary[] = trips.filter((x) => !x.isHidden).map((x) => {
     const p = { Simple: price(x, "Simple"), Boutique: price(x, "Boutique"), Luxury: price(x, "Luxury") };
     return {
       slug: x.slug, name: x.name, plainName: x.plainName, plainLine: x.plainLine, nights: x.nights, image: x.image, pickThisIf: x.pickThisIf,
       bestMonthsText: x.bestMonthsText, startStops: x.startStops, whoFor: x.whoFor, themes: x.themes, isPick: x.isPick,
-      listOnlyUnderTheme: x.listOnlyUnderTheme, seasonType: x.seasonType, treatment: !!x.treatmentLabel,
+      listOnlyUnderTheme: x.listOnlyUnderTheme, seasonType: x.seasonType, mainFeel: x.mainFeel ?? null, goodFor: (x.goodFor ?? []) as GoodFor[], treatment: !!x.treatmentLabel, flags: x.flags ?? [],
       from: { Simple: p.Simple.perPerson, Boutique: p.Boutique.perPerson, Luxury: p.Luxury.perPerson, own: price(x, "Simple", true).perPerson },
       totalFor2: { Simple: p.Simple.total, Boutique: p.Boutique.total, Luxury: p.Luxury.total },
       // Home "Plan your kind of trip" shows the price for the group picked (Dulan, 2026-12-07): 1 adult, or 2 adults + 1 child (sample age 8).
       totalForGroup: { one: price(x, "Simple", false, 1).total, family: price(x, "Simple", false, 2, [8]).total },
+      optionalTreatPerAdult: treatmentOptional(x) ? x.treatmentPerPersonUsd ?? 0 : 0,
       ...(() => { const d = firstRoute(x.slug); return d.length ? { beachDays: beachDays(d), hardDays: hardDays(d) } : { beachDays: null, hardDays: null }; })(),
     };
   });
   const redirects = Object.fromEntries(trips.filter((x) => x.redirectTo).map((x) => [x.slug, x.redirectTo!]));
   const seasonTypes: Record<string, SeasonType> = Object.fromEntries(seasons.map((s) => [s.code, s]));
   const monthNotes: Record<number, string> = Object.fromEntries(notes.map((n) => [n.month, n.note]));
-  return { trips: listed, groups, seasonTypes, monthNotes, settings, experiences, tickets, lockedTickets, costData, costs, redirects };
+  return { trips: listed, groups, seasonTypes, monthNotes, settings, experiences, tickets, lockedTickets, costData, costs, tripTickets: tripTicketsOf, redirects };
 });

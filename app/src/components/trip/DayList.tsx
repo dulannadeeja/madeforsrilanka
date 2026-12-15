@@ -1,12 +1,14 @@
 "use client";
 import { AddPrice } from "@/components/ui/AddPrice";
+import { RULES } from "@/lib/kotiya-rules";
 import { useMoney } from "@/lib/pricing/useMoney";
 import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { dayLength, driveTime, leg, MAX_ADDED_NIGHTS } from "@/lib/trips/days";
+import { dayDrive, dayLength, driveTime, leg } from "@/lib/trips/days";
 import { monthSpan, offSeasonExtra } from "@/lib/seasons";
+import { dayNotes, dayTitle, thingNameKey } from "@/lib/trips/month-words";
 import { useMonths } from "@/i18n/months";
 import { FoldingDay } from "@/components/ui/FoldingDay";
 import { Icon } from "@/components/ui/Icon";
@@ -18,7 +20,8 @@ type Stop = { key: string; name: string; id?: string; place?: string; inc?: bool
 /** What a day holds: tickets included, extras to add, or free time (the mockup's tStopsOf). */
 export function stopsOf(T: Pick<TripCtx, "t" | "plan">, r: Row, td: DaysT): Stop[] {
   const X = T.t.experiences, Pl = T.t.places, L: Stop[] = [];
-  r.included.forEach((id) => X[id] && L.push({ key: "x:" + id, name: X[id].name, id, inc: true }));
+  const nm = (id: string) => { const k = thingNameKey(id, T.plan.mon); return k ? (td as unknown as (x: string) => string)(k) : X[id].name; }; // Minneriya in May–Jun (Dulan, 2026-12-14)
+  r.included.forEach((id) => X[id] && L.push({ key: "x:" + id, name: nm(id), id, inc: true }));
   // A hidden extra is offered only when the plan already has it (a saved link); it is never offered new.
   r.addOns.forEach((id) => X[id] && (!X[id].hidden || T.plan.adds.includes(id)) && L.push({ key: "x:" + id, name: X[id].name, id, add: true }));
   // Rough time slots and their order (decisions.md 2026-12-06): our planned things and added extras by when they happen, then the other extras.
@@ -71,7 +74,8 @@ export function RemoveButton({ id, sheet = false }: { id: string; sheet?: boolea
 
 /** "· Only Jul–Oct" when an extra does not run in every one of the trip's best months (decisions.md 2026-12-06). */
 function OnlyIn({ id }: { id: string }) {
-  const T = useTrip(), td = useTranslations("Trip.Days"), months = useMonths(), off = offSeasonExtra(T.t.experiences[id]?.months, T.t.months);
+  const T = useTrip(), td = useTranslations("Trip.Days"), months = useMonths();
+  const off = offSeasonExtra(T.t.experiences[id]?.months, T.plan.mon !== undefined ? [T.plan.mon] : T.t.months); // the guest's month when Kotiya sent it (Dulan, 2026-12-14)
   return off ? <b className="font-medium text-ink"> · {td("onlyIn", { months: monthSpan(off, months.short) })}</b> : null;
 }
 
@@ -84,7 +88,7 @@ const nightText = (T: TripCtx, place: string, td: DaysT, tl: (l: "Simple" | "Bou
   return h ? td("hotelLine", { hotel: h, level: tl(lv) }) : "";
 };
 
-const outline = "inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full bg-card px-4 text-left shadow-[inset_0_0_0_1px_var(--color-sand)]";
+const outline = "inline-flex min-h-[44px] w-fit max-w-full items-center gap-2 rounded-full bg-card px-4 text-left shadow-[inset_0_0_0_1px_var(--color-sand)]";
 /** "Add a night in Ella · +USD 120", or "Remove the added night" (Dulan, 2026-12-06). Only on the first day that sleeps at the stop. */
 function NightButton({ r }: { r: Row }) {
   const T = useTrip(), td = useTranslations("Trip.Days"), added = T.xn[r.to] ?? 0;
@@ -92,10 +96,17 @@ function NightButton({ r }: { r: Row }) {
   const setN = (n: number) => T.set({ xn: { ...T.xn, [r.to]: n } });
   return (
     <span className="flex flex-wrap gap-2">
-      {added < MAX_ADDED_NIGHTS && <button type="button" onClick={() => setN(added + 1)} className={outline}><span aria-hidden>+</span>{td("addNight", { place: placeName(T.t, r.to) })} <AddPrice usd={T.nightPrice(r.to)} /></button>}
+      {added < RULES.addedPerStop.value && <button type="button" onClick={() => setN(added + 1)} className={outline}><span className="min-w-0"><span aria-hidden>+ </span>{td("addNight", { place: placeName(T.t, r.to) })} <AddPrice usd={T.nightPrice(r.to)} /></span></button>}
       {added > 0 && <button type="button" onClick={() => setN(added - 1)} className="inline-flex min-h-[44px] items-center px-1 font-medium underline underline-offset-4">{td("removeNight")}</button>}
     </span>
   );
+}
+
+/** Kotiya's extra day at a stop with an added night: "Your extra day: Little Adam's Peak" with the add button; hidden once added (Dulan, 2026-12-11). Only on the first day that sleeps at the stop. */
+function ExtraDay({ r }: { r: Row }) {
+  const T = useTrip(), td = useTranslations("Trip.Days"), id = T.sug[r.to];
+  if (!id || !T.xn[r.to] || T.rows.findIndex((x) => x.to === r.to) !== r.i || T.plan.adds.includes(id) || !T.t.experiences[id] || !T.t.prices[id]) return null;
+  return <span className="grid gap-0.5"><span>{td("extraDay", { thing: T.t.experiences[id].name })}</span><AddButton id={id} /></span>;
 }
 
 /** "This day becomes about 11 h" with one-tap fixes, when the guest's changes made the day too long (decisions.md 2026-12-06). */
@@ -103,7 +114,7 @@ function NightButton({ r }: { r: Row }) {
 function LongDay({ r }: { r: Row }) {
   const T = useTrip(), td = useTranslations("Trip.Days"), tdr = useTranslations("Drive"), l = T.long[r.i], cl = T.order[r.i]?.clashes ?? [];
   if (!l && !cl.length) return null;
-  const canNight = (T.xn[r.to] ?? 0) < MAX_ADDED_NIGHTS, first = T.rows.findIndex((x) => x.to === r.to);
+  const canNight = (T.xn[r.to] ?? 0) < RULES.addedPerStop.value, first = T.rows.findIndex((x) => x.to === r.to);
   const name = (id: string) => T.t.experiences[id]?.name ?? id, b = (c: React.ReactNode) => <b className="font-semibold">{c}</b>;
   const out = [...new Set([...(l?.added ?? []), ...cl.map((c) => c.id)])];
   return (
@@ -111,7 +122,7 @@ function LongDay({ r }: { r: Row }) {
       {l && <p>{td.rich("long", { time: driveTime(l.minutes, tdr), drive: driveTime(l.driving, tdr), b })}</p>}
       {cl.map((c) => <p key={c.id}>{c.why === "slot" && !c.other ? td.rich("clashFull", { name: name(c.id), b }) : td.rich("clash", { name: name(c.id), why: c.why, other: c.other ? name(c.other) : "", b })}</p>)}
       <div className="flex flex-wrap gap-2">
-        {canNight && first >= 0 && <button type="button" onClick={() => T.set({ xn: { ...T.xn, [r.to]: (T.xn[r.to] ?? 0) + 1 } })} className={outline}>{td("addNight", { place: placeName(T.t, r.to) })} <AddPrice usd={T.nightPrice(r.to)} /></button>}
+        {canNight && first >= 0 && <button type="button" onClick={() => T.set({ xn: { ...T.xn, [r.to]: (T.xn[r.to] ?? 0) + 1 } })} className={outline}><span className="min-w-0">{td("addNight", { place: placeName(T.t, r.to) })} <AddPrice usd={T.nightPrice(r.to)} /></span></button>}
         {out.map((id) => <button key={id} type="button" onClick={() => T.set({ adds: T.plan.adds.filter((a) => a !== id) })} className={outline}>{td("takeOut", { name: T.t.experiences[id]?.name ?? id })}</button>)}
       </div>
     </div>
@@ -121,17 +132,17 @@ function LongDay({ r }: { r: Row }) {
 function DayRow({ r }: { r: Row }) {
   const formatMoney = useMoney(); // prices in the visitor's currency
   const T = useTrip(), { t, plan } = T, td = useTranslations("Trip.Days"), tr = useTranslations("Trip"), tl = useTranslations("Levels"), tdr = useTranslations("Drive");
-  const L = r.from !== r.to ? leg(r.from, r.to, t.legs, t.coords) : null, n = dayLength(r.dayLabel) || 1;
+  const D = dayDrive(r.from, r.to, r.included.filter((id) => !plan.drop.includes(id)), t.legs, t.coords), L = D.leg, n = dayLength(r.dayLabel) || 1;
   const hard = r.effort === "Hard", easier = plan.mob && hard;
   const alt = easier ? (r.included.map((id) => t.experiences[id]?.easierChoice).find(Boolean) ?? td("easierDefault")) : null;
   let k = 1;
   return (
     <div id={`day-${r.i}`} className="scroll-mt-40">
       <FoldingDay number={r.stop || undefined} label={`${r.dayLabel}: ${r.placeText.replace(/ to /g, ", ")}`}
-        subtitle={(L ? td("sub", { title: r.title, km: L.km, time: driveTime(L.minutes, tdr) }) : r.title) + (T.long[r.i] ? " · " + td("longSub", { time: driveTime(T.long[r.i].minutes, tdr) }) : "")} effort={easier ? td("easyEasier") : r.effort} open={r.i === 0}>
+        subtitle={(L ? td(D.train ? "subTrain" : "sub", { title: dayTitle(r, plan.mon, td as unknown as (k: string) => string), km: L.km, time: driveTime(L.minutes, tdr) }) : dayTitle(r, plan.mon, td as unknown as (k: string) => string)) + (T.long[r.i] ? " · " + td("longSub", { time: driveTime(T.long[r.i].minutes, tdr) }) : "")} effort={easier ? td("easyEasier") : r.effort} open={r.i === 0}>
         <ol className="grid gap-3">
           <Li dot={k++}><b className="font-semibold">{td("start")}</b><span>{r.i === 0 ? td("pickup") : td("fromHotel", { place: placeName(t, r.from) })}</span>
-            {L && <small className="text-small text-mute"><Icon name="car" size={14} className="inline align-[-2px]" /> {td("drive", { time: driveTime(L.minutes, tdr), km: L.km })}{L.passBy ? td("passBy", { place: L.passBy }) : ""}</small>}</Li>
+            {L && <small className="text-small text-mute"><Icon name="car" size={14} className="inline align-[-2px]" /> {td(D.train ? "driveTrain" : "drive", { time: driveTime(L.minutes, tdr), km: L.km, place: placeName(t, r.to) })}{!D.train && L.passBy ? td("passBy", { place: L.passBy }) : ""}</small>}</Li>
           {stopsOf(T, r, td).map((s) => { const href = placeHref(T, s); return (
             <Li key={s.key} dot={k++}>
               {s.when && <span className="text-small font-semibold uppercase tracking-wide text-mute">{s.when}</span>}
@@ -141,10 +152,11 @@ function DayRow({ r }: { r: Row }) {
               <button type="button" onClick={() => T.openStop(s.key)} className="inline-flex min-h-[44px] w-fit items-center gap-1 font-medium underline underline-offset-4">{tr("seeDetails")} <Icon name="chev" size={16} /></button>
             </Li>
           ); })}
-          <Li dot={<span aria-hidden>☾</span>}><b className="font-semibold">{td.rich("night", { n, place: () => t.places[r.to]?.isPage ? <Link href={`/places/${r.to}`} className="tap underline underline-offset-4">{placeName(t, r.to)}</Link> : placeName(t, r.to) })}</b><small className="text-small text-mute">{(T.xn[r.to] && T.rows.findIndex((x) => x.to === r.to) === r.i ? td("added", { n: T.xn[r.to] }) + " · " : "") + nightText(T, r.to, td, tl)}</small><NightButton r={r} /></Li>
+          <Li dot={<span aria-hidden>☾</span>}><b className="font-semibold">{td.rich("night", { n, place: () => t.places[r.to]?.isPage ? <Link href={`/places/${r.to}`} className="tap underline underline-offset-4">{placeName(t, r.to)}</Link> : placeName(t, r.to) })}</b><small className="text-small text-mute">{(T.xn[r.to] && T.rows.findIndex((x) => x.to === r.to) === r.i ? td("added", { n: T.xn[r.to] }) + " · " : "") + nightText(T, r.to, td, tl)}</small><NightButton r={r} /><ExtraDay r={r} /></Li>
         </ol>
-        <p>🍽 {r.i === 0 ? td("dinner") : r.included.includes("cook") ? td("villageLunch") : td("breakfast")}</p>
+        <p>🍽 {r.i === 0 ? td("dinner") : td("breakfast")}</p>
         <LongDay r={r} />
+        {dayNotes(r, plan.mon).map((k) => <p key={k} className="rounded-[16px] bg-tint p-3">{(td as unknown as (k: string) => string)(k)}</p>)}
         {alt && <p className="rounded-[16px] bg-tint p-3">{td.rich("easier", { b: (x) => <b>{x}</b>, alt })}</p>}
       </FoldingDay>
     </div>
@@ -157,14 +169,14 @@ function Tail({ label, title, line }: { label: string; title: string; line: stri
 }
 
 /** The drive on the last day: to the airport, or a short one to the airport hotel when flying on. */
-export function homeDrive({ rows, beach, east, plan, t }: Pick<ReturnType<typeof useTrip>, "rows" | "beach" | "east" | "plan" | "t">) {
-  const last = rows[rows.length - 1]?.to ?? "airport";
-  return plan.fly ? { km: 15, minutes: 20 } : leg(beach ? (east ? "trinco" : "mirissa") : last, "airport", t.legs, t.coords);
+export function homeDrive({ rows, beachParts, plan, t }: Pick<ReturnType<typeof useTrip>, "rows" | "beachParts" | "plan" | "t">) {
+  const last = beachParts[beachParts.length - 1]?.[0] ?? rows[rows.length - 1]?.to ?? "airport";
+  return plan.fly ? { km: 15, minutes: 20 } : leg(last, "airport", t.legs, t.coords);
 }
 
 /** Days 1–3 open to read; "See N more days" shows the rest. Beach nights, the airport night and the flight home come last. */
 export function DayList() {
-  const T = useTrip(), { rows, nights, beach, east, plan, departure, t } = T;
+  const T = useTrip(), { rows, nights, beach, beachParts, east, plan, departure, t } = T;
   const [all, setAll] = useState(false), td = useTranslations("Trip.Days"), tdr = useTranslations("Drive");
   const show = 3, more = rows.length > show && !all;
   const shown = rows.slice(0, show).reduce((a, r) => a + (dayLength(r.dayLabel) || 1), 0), left = nights + 1 - shown;
@@ -173,7 +185,12 @@ export function DayList() {
     <div className="rounded-[24px] bg-card px-5 py-1">
       {(more ? rows.slice(0, show) : rows).map((r) => <DayRow key={r.i + r.dayLabel} r={r} />)}
       {!more && <>
-        {beach > 0 && <Tail label={td("beachLabel", { range: `${nights - beach + 1}${beach > 1 ? "–" + nights : ""}` })} title={td("beachTitle", { n: beach })} line={td("withBreakfast", { text: east ? td("east") : td("south") })} />}
+        {/* Extra beach nights: at most 6 in one beach hotel, then a second beach (Dulan, 2026-12-11) */}
+        {beachParts.map(([place, n], i) => {
+          const first = nights - beach + 1 + beachParts.slice(0, i).reduce((a, x) => a + x[1], 0), range = `${first}${n > 1 ? "–" + (first + n - 1) : ""}`;
+          return <Tail key={place} label={td(i ? "beachLabel2" : "beachLabel", { range })} title={beachParts.length > 1 ? td("beachStay", { n, place: placeName(t, place) }) : td("beachTitle", { n })}
+            line={td("withBreakfast", { text: i ? td("beachMove", { from: placeName(t, beachParts[i - 1][0]) }) : beachParts.length > 1 ? td("beachFirst") : east ? td("east") : td("south") })} />;
+        })}
         {onward && <Tail label={td("airportLabel", { n: nights })} title={td("airportTitle")} line={td("airportLine", { from: beach ? td("theBeach") : placeName(t, last) })} />}
         <Tail label={td("lastLabel", { n: nights + 1, what: onward ? td("flyOn") : td("flyHome") })} title={onward ? td("onward") : departure?.title ?? td("toAirport")}
           line={td("withBreakfast", { text: home ? td("drive", { time: driveTime(home.minutes, tdr), km: home.km }) : td("shortDrive") })} />

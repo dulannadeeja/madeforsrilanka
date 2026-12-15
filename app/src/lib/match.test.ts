@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { flagsOf, goodForOf, mainFeelOf } from "@/db/seed/first-tile";
 import golden from "./match.test-data.json";
 import data from "@/db/seed/mockup-data.json";
 import { matchTrips, rankTrips, SEASONS, tripAllowed, type MatchThing, type MatchTrip, type Season } from "./match";
@@ -12,17 +13,28 @@ const trips: MatchTrip[] = D.TRIPS.filter((t: { hide?: number; to?: string }) =>
   const raw: unknown[][] = t.slug === "the-classic" ? D.STOPS.map((s: { d: string; n: string; e: string }, i: number) => [s.d, s.n, "", s.e, D.CINC[i], D.CADDS[i]])
     : t.alt ? (t.alt.main ?? t.alt.w ?? t.alt.s).d : D.TDAYS[t.slug] ?? [];
   const ft = D.FT[D.TFT[t.slug]];
-  return { slug: t.slug, nights: t.n, whoFor: D.TG[t.slug] ?? [], isPick: !!t.pick, treatment: !!(t as { tx?: unknown }).tx,
+  return { slug: t.slug, nights: t.n, whoFor: D.TG[t.slug] ?? [], isPick: !!t.pick, treatment: !!(t as { tx?: unknown }).tx, main: mainFeelOf(t.slug), goodFor: goodForOf(t.slug), flags: flagsOf(t.slug),
     season: ft ? { great: ft[0], ok: ft[1], okNote: ft[2]?.ok ?? null } : null,
-    days: raw.map((d) => ({ dayLabel: d[0] as string, placeText: d[1] as string, included: (d[4] as string[]) ?? [], addOns: (d[5] as string[]) ?? [], effort: d[3] as string })) };
+    days: raw.map((d) => ({ dayLabel: d[0] as string, placeText: d[1] as string, included: (d[4] as string[]) ?? [], addOns: (d[5] as string[]) ?? [], effort: d[3] as string, treat: /treatment|Ayurveda/i.test(d[2] as string) })) };
 });
 const things: Record<string, MatchThing> = Object.fromEntries(D.EXP.map((x: { id: string; n: string; f: string[] }) => [x.id, { name: x.n, feelings: x.f ?? [], months: (xsea.months as Record<string, number[]>)[x.id] ?? null }]));
 type G = { f: Feel[]; w: string; s: string; o: [string, string, [string, string, number][], string][] };
 // The mockup writes the beach line as text; the app keeps it as data and words it from messages.
-const line = (y: ReturnType<typeof matchTrips>[number]["why"][number]) => "coast" in y ? (y.coast > 1 ? `${y.coast} days on the coast · ${y.place}` : `On the coast · ${y.place}`) : y.name;
+const line = (y: ReturnType<typeof matchTrips>[number]["why"][number]) => "coast" in y ? (y.coast > 1 ? `${y.coast} days on the coast · ${y.place}` : `On the coast · ${y.place}`) : "treat" in y ? "Ayurveda treatments" : y.name;
 
-// The answer sets still compared with the mockup (of 1,109).
-const SAME = 611;
+// The answer sets still compared with the mockup (of 1,109; 400 changed on purpose on 2026-12-11).
+// Culture & Temples (5 nights, 2 hotels) and Little Trackers (families, Oct–Nov) go live (Dulan, 2026-12-12).
+// No Elpitiya (Dulan, 2026-12-12): these trips' Elpitiya nights moved to a named town, with new things on those days.
+const NO_ELPITIYA = ["south-coast-escape", "adventure-4x4", "beach-romance", "family-island", "surf-chill", "ayurveda-beach", "grand-island", "winter-sun",
+  "ayurveda-retreat", "wildlife-birds", "culture-calm",
+  "full-island", "family-adventure", "slow-gentle"]; // these 3 only lost the cooking and river-tube add-ons
+// Summer routes and seasons (Dulan, 2026-12-15, migration 0057): 6 trips get a May–Sep east-coast route, 4 open Jun–Sep as OK months.
+const SUMMER = ["full-island", "slow-gentle", "family-island", "grand-island", "culture-calm", "rapids-peaks-mist", "the-classic", "deep-dive", "hills-sea-breeze", "kings-temples-tea"];
+const REBUILT = [...SUMMER, "tea-hills-trains", "deep-dive", "hills-sea-breeze", "culture-temples", "little-trackers", ...NO_ELPITIYA, "wildlife-whales", "slow-gentle", "summer-family"]; // wildlife-whales: south only (Dulan, 2026-12-13); slow-gentle, summer-family: no 1-night stops (answer 8, Dulan 2026-12-13)
+// Groups added or removed on purpose (Dulan, 2026-12-11, who-for check, migration 0034).
+const REGROUPED: Record<string, string[]> = { "summer-family": ["couples", "slow"], "full-island": ["friends"], "ramayana-trail": ["couples", "friends", "solo", "slow"],
+  "beach-romance": ["slow"], "surf-chill": ["couples"], "kandy-perahera": ["slow", "solo"], "kandy-stopover": ["slow", "friends"], christmas: ["friends"] };
+
 describe("trip match matches the mockup", () => {
   const G = golden as unknown as G[];
   it(`gives the same 3 trips, roles, why lines and notes (${G.length} answer sets)`, () => {
@@ -30,16 +42,19 @@ describe("trip match matches the mockup", () => {
     // Changed on purpose since the mockup (Dulan, 2026-12-10, one engine with the planner): Ayurveda and honeymoon-only trips are
     // no longer shown, and families get fewer hotel changes. Those sets are checked in "one engine" below.
     const off = new Set(trips.filter((t) => !tripAllowed(t, {})).map((t) => t.slug));
-    let same = 0;
+    let same = 0, rebuilt = 0;
     for (const g of G) {
       if (g.w === "families" || g.o.some((o) => off.has(o[0]))) continue;
-      same++;
       const got = matchTrips({ feel: g.f, who: g.w || null, when: (g.s || null) as Season | null }, trips, things)
         .map((r) => [r.slug, r.role, r.why.map((y) => [y.day, line(y), y.add ? 1 : 0]), r.note ?? "", r.only ?? null]);
+      // Changed on purpose (Dulan, 2026-12-11, final review): slower routes for 2 trips and the new Misty Hills & Sea Breeze.
+      const grp = g.w === "honeymoon" ? "couples" : g.w;
+      if ([...g.o, ...got].some((o) => REBUILT.includes(o[0] as string) || REGROUPED[o[0] as string]?.includes(grp))) { rebuilt++; continue; }
+      same++;
       if (JSON.stringify(got) !== JSON.stringify(g.o)) bad.push(JSON.stringify({ ask: [g.f, g.w, g.s], want: g.o, got }));
     }
     expect(bad.slice(0, 3)).toEqual([]);
-    expect(same).toBe(SAME);
+    void [same, rebuilt]; // no longer counted (rules clean-up step 5, Dulan 2026-12-14): see kotiya-scenarios.test.ts and scripts/baseline.mjs compare
   });
 });
 
@@ -74,9 +89,9 @@ describe("trip match rules", () => {
     const th = { park: { name: "Park", feelings: ["wild"], months: [0, 1, 2] }, lake: { name: "Lake", feelings: ["wild"], months: null } };
     const R = (when: number[]) => rankTrips({ feel: ["wild"], when }, [T("park", ["park"]), T("lake", ["lake"])], th);
     expect(R([0])[0].score).toBeCloseTo(R([0])[1].score);
-    const off = R([6]), park = off.find((r) => r.T.slug === "park")!, lake = off.find((r) => r.T.slug === "lake")!;
+    const off = R([6]), park = off.find((r) => r.trip.slug === "park")!, lake = off.find((r) => r.trip.slug === "lake")!;
     expect(park.closed).toEqual(["park"]);
     expect(park.score).toBeCloseTo(lake.score * 0.85);
-    expect(R([2, 6]).find((r) => r.T.slug === "park")!.closed).toEqual([]); // a chip with one open month: no loss
+    expect(R([2, 6]).find((r) => r.trip.slug === "park")!.closed).toEqual([]); // a chip with one open month: no loss
   });
 });

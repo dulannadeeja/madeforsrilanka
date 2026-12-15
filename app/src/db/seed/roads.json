@@ -1,11 +1,11 @@
 {
- "_": "OpenStreetMap data (ODbL) via the OSRM public router, measured once on the date below; time = map x factor + 15%, rounded up to 10 min, or the researched time when longer (decisions.md 2026-12-06)",
+ "_": "OpenStreetMap data (ODbL) via the OSRM public router, measured once on the date below; time = map x factor + 15%, rounded up to 10 min, or the researched time when longer (decisions.md 2026-12-06) Bentota, Tangalle and Sinharaja measured on 2026-12-12 (research/roads/measured-2026-12-12.json), Elpitiya removed (decisions.md 2026-12-12).",
  "measured": "2026-12-06",
  "legs": {
   "airport|anuradhapura": "research",
   "airport|arugam": "map",
+  "airport|bentota": "map",
   "airport|ella": "map",
-  "airport|elpitiya": "research",
   "airport|galle": "research",
   "airport|hikkaduwa": "map",
   "airport|kandy": "research",
@@ -13,12 +13,14 @@
   "airport|nuwara": "map",
   "airport|polonnaruwa": "map",
   "airport|sigiriya": "research",
+  "airport|sinharaja": "map",
+  "airport|tangalle": "map",
   "airport|trinco": "research",
   "airport|udawalawe": "research",
   "airport|yala": "map",
   "anuradhapura|arugam": "map",
+  "anuradhapura|bentota": "map",
   "anuradhapura|ella": "map",
-  "anuradhapura|elpitiya": "map",
   "anuradhapura|galle": "map",
   "anuradhapura|hikkaduwa": "map",
   "anuradhapura|kandy": "map",
@@ -26,11 +28,13 @@
   "anuradhapura|nuwara": "map",
   "anuradhapura|polonnaruwa": "map",
   "anuradhapura|sigiriya": "map",
+  "anuradhapura|sinharaja": "map",
+  "anuradhapura|tangalle": "map",
   "anuradhapura|trinco": "map",
   "anuradhapura|udawalawe": "map",
   "anuradhapura|yala": "map",
+  "arugam|bentota": "map",
   "arugam|ella": "map",
-  "arugam|elpitiya": "map",
   "arugam|galle": "map",
   "arugam|hikkaduwa": "map",
   "arugam|kandy": "map",
@@ -38,10 +42,24 @@
   "arugam|nuwara": "map",
   "arugam|polonnaruwa": "map",
   "arugam|sigiriya": "map",
+  "arugam|sinharaja": "map",
+  "arugam|tangalle": "map",
   "arugam|trinco": "map",
   "arugam|udawalawe": "map",
   "arugam|yala": "map",
-  "ella|elpitiya": "research",
+  "bentota|ella": "map",
+  "bentota|galle": "map",
+  "bentota|hikkaduwa": "map",
+  "bentota|kandy": "map",
+  "bentota|mirissa": "map",
+  "bentota|nuwara": "map",
+  "bentota|polonnaruwa": "map",
+  "bentota|sigiriya": "map",
+  "bentota|sinharaja": "map",
+  "bentota|tangalle": "map",
+  "bentota|trinco": "map",
+  "bentota|udawalawe": "map",
+  "bentota|yala": "map",
   "ella|galle": "research",
   "ella|hikkaduwa": "map",
   "ella|kandy": "research",
@@ -49,25 +67,19 @@
   "ella|nuwara": "map",
   "ella|polonnaruwa": "map",
   "ella|sigiriya": "map",
+  "ella|sinharaja": "map",
+  "ella|tangalle": "map",
   "ella|trinco": "map",
   "ella|udawalawe": "map",
   "ella|yala": "map",
-  "elpitiya|galle": "research",
-  "elpitiya|hikkaduwa": "map",
-  "elpitiya|kandy": "map",
-  "elpitiya|mirissa": "research",
-  "elpitiya|nuwara": "map",
-  "elpitiya|polonnaruwa": "map",
-  "elpitiya|sigiriya": "map",
-  "elpitiya|trinco": "map",
-  "elpitiya|udawalawe": "research",
-  "elpitiya|yala": "map",
   "galle|hikkaduwa": "map",
   "galle|kandy": "map",
   "galle|mirissa": "research",
   "galle|nuwara": "map",
   "galle|polonnaruwa": "map",
   "galle|sigiriya": "map",
+  "galle|sinharaja": "map",
+  "galle|tangalle": "map",
   "galle|trinco": "map",
   "galle|udawalawe": "map",
   "galle|yala": "map",
@@ -76,6 +88,8 @@
   "hikkaduwa|nuwara": "map",
   "hikkaduwa|polonnaruwa": "map",
   "hikkaduwa|sigiriya": "map",
+  "hikkaduwa|sinharaja": "map",
+  "hikkaduwa|tangalle": "map",
   "hikkaduwa|trinco": "map",
   "hikkaduwa|udawalawe": "map",
   "hikkaduwa|yala": "map",
@@ -83,27 +97,44 @@
   "kandy|nuwara": "map",
   "kandy|polonnaruwa": "research",
   "kandy|sigiriya": "research",
+  "kandy|sinharaja": "map",
+  "kandy|tangalle": "map",
   "kandy|trinco": "research",
   "kandy|udawalawe": "map",
   "kandy|yala": "map",
   "mirissa|nuwara": "map",
   "mirissa|polonnaruwa": "map",
   "mirissa|sigiriya": "map",
+  "mirissa|sinharaja": "map",
+  "mirissa|tangalle": "map",
   "mirissa|trinco": "map",
   "mirissa|udawalawe": "research",
   "mirissa|yala": "map",
   "nuwara|polonnaruwa": "map",
   "nuwara|sigiriya": "map",
+  "nuwara|sinharaja": "map",
+  "nuwara|tangalle": "map",
   "nuwara|trinco": "map",
   "nuwara|udawalawe": "map",
   "nuwara|yala": "map",
   "polonnaruwa|sigiriya": "research",
+  "polonnaruwa|sinharaja": "map",
+  "polonnaruwa|tangalle": "map",
   "polonnaruwa|trinco": "map",
   "polonnaruwa|udawalawe": "map",
   "polonnaruwa|yala": "map",
+  "sigiriya|sinharaja": "map",
+  "sigiriya|tangalle": "map",
   "sigiriya|trinco": "map",
   "sigiriya|udawalawe": "map",
   "sigiriya|yala": "map",
+  "sinharaja|tangalle": "map",
+  "sinharaja|trinco": "map",
+  "sinharaja|udawalawe": "map",
+  "sinharaja|yala": "map",
+  "tangalle|trinco": "map",
+  "tangalle|udawalawe": "map",
+  "tangalle|yala": "map",
   "trinco|udawalawe": "map",
   "trinco|yala": "map",
   "udawalawe|yala": "map"
@@ -156,9 +187,9 @@
    150
   ],
   "bentota-watersports": [
-   "elpitiya",
-   61,
-   50
+   "bentota",
+   2,
+   10
   ],
   "bundala": [
    "yala",
@@ -196,9 +227,9 @@
    60
   ],
   "cook": [
-   "elpitiya",
-   1,
-   10
+   "hikkaduwa",
+   56,
+   40
   ],
   "cycling-colombo-countryside": [
    "airport",
@@ -251,9 +282,9 @@
    10
   ],
   "falls": [
-   "elpitiya",
-   33,
-   40
+   "sinharaja",
+   144,
+   140
   ],
   "gal-oya-boat-safari": [
    "arugam",
@@ -281,14 +312,14 @@
    10
   ],
   "hiriketiya": [
-   "mirissa",
-   67,
-   50
+   "tangalle",
+   29,
+   30
   ],
   "homestay": [
-   "elpitiya",
-   8,
-   20
+   "hikkaduwa",
+   63,
+   50
   ],
   "horton-plains": [
    "nuwara",
@@ -361,9 +392,9 @@
    10
   ],
   "kosgoda-turtles": [
-   "elpitiya",
-   43,
-   40
+   "bentota",
+   17,
+   20
   ],
   "kumana-safari": [
    "yala",
@@ -386,13 +417,13 @@
    60
   ],
   "lunuganga": [
-   "elpitiya",
-   50,
-   50
+   "bentota",
+   11,
+   20
   ],
   "madu-river": [
-   "elpitiya",
-   36,
+   "hikkaduwa",
+   37,
    30
   ],
   "mannar-baobab-adams-bridge": [
@@ -466,9 +497,9 @@
    180
   ],
   "ratnapura-gem-mining": [
-   "elpitiya",
-   231,
-   140
+   "sinharaja",
+   113,
+   100
   ],
   "ravana-falls": [
    "ella",
@@ -476,9 +507,9 @@
    20
   ],
   "rekawa-turtle-watch": [
-   "mirissa",
-   107,
-   70
+   "tangalle",
+   4,
+   10
   ],
   "ritigala": [
    "sigiriya",
@@ -496,9 +527,9 @@
    0
   ],
   "sinharaja": [
-   "elpitiya",
-   185,
-   140
+   "sinharaja",
+   1,
+   10
   ],
   "snorkel": [
    "hikkaduwa",
@@ -551,9 +582,9 @@
    10
   ],
   "tube": [
-   "elpitiya",
-   13,
-   20
+   "hikkaduwa",
+   69,
+   60
   ],
   "udawalawe": [
    "udawalawe",

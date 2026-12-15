@@ -16,7 +16,8 @@
     "db:setup": "tsx src/db/scripts.ts setup",
     "refresh": "tsx src/db/refresh.ts",
     "vercel-build": "npm run db:setup && next build",
-    "postinstall": "node -e \"require('fs').copyFileSync('node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs','public/maplibre-gl-worker.mjs')\""
+    "postinstall": "node -e \"require('fs').copyFileSync('node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs','public/maplibre-gl-worker.mjs')\"",
+    "sweep": "node scripts/sweep.mjs"
   },
   "dependencies": {
     "@protomaps/basemaps": "^5.7.2",

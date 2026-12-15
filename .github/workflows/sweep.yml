@@ -1,0 +1,42 @@
+# The weekly answer sweep (Dulan, 2026-12-13): checks Kotiya's rules on a quarter of every answer a guest can give, plus 20,000
+# random answers. A different quarter each week, so all 6.2 million answers are checked every 4 weeks. Report: the run's "sweep-report" file.
+name: answer sweep
+on:
+  schedule:
+    - cron: "17 21 * * 6" # Saturday 21:17 UTC = Sunday 02:47 in Sri Lanka
+  workflow_dispatch:
+    inputs:
+      slice:
+        description: "Quarter 0-3, or 'all' for every answer (takes hours)"
+        default: "week"
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - name: Sweep
+        env:
+          SLICE: ${{ github.event.inputs.slice || 'week' }}
+        run: |
+          if [ "$SLICE" = "all" ]; then npm run sweep
+          else
+            if [ "$SLICE" = "week" ]; then SLICE=$(( $(date +%V) % 4 )); fi
+            npm run sweep -- --slice "$SLICE" --slices 4
+          fi
+      - if: always()
+        run: cat sweep-report/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sweep-report
+          path: app/sweep-report/report.*

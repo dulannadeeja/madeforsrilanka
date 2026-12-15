@@ -509,5 +509,20 @@
   "sunrise",
   null,
   0
+ ],
+ "seetha-amman": [
+  "morning",
+  "afternoon",
+  0
+ ],
+ "mulkirigala": [
+  "morning",
+  "afternoon",
+  0
+ ],
+ "ella-jeep": [
+  "morning",
+  null,
+  1
  ]
 }

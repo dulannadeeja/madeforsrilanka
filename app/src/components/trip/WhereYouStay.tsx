@@ -26,7 +26,7 @@ export function WhereYouStay() {
       {P.own ? (
         <div className="mt-4 grid gap-3 rounded-[24px] bg-card p-5">
           <p>{ts("ownIntro")}</p>
-          <ul className="grid gap-1">{stops.map((p) => <li key={p} className="flex justify-between gap-3 border-b border-line py-2"><b className="font-semibold">{nameLink(p)}</b><span>{p === "airport" && P.fly ? ts("beforeFlight", { nights: tr("nights", { n: stay[p] }) }) : tr("nights", { n: stay[p] })}</span></li>)}</ul>
+          <ul className="grid gap-1">{stops.map((p) => <li key={p} className="flex justify-between gap-3 border-b border-line py-2"><b className="font-semibold">{nameLink(p)}</b><span>{p === "airport" && (P.fly || T.land) ? ts(P.fly && T.land ? "landAndFlight" : P.fly ? "beforeFlight" : "afterLanding", { nights: tr("nights", { n: stay[p] }) }) : tr("nights", { n: stay[p] })}</span></li>)}</ul>
           <ul className="grid list-disc gap-1 pl-5">
             <li>{ts("ownPrice", { price: formatMoney(stayRate), n })}</li>
             <li>{ts("sendHotels")}</li>
@@ -50,7 +50,7 @@ export function WhereYouStay() {
               <article key={p} className="overflow-hidden rounded-[20px] bg-card">
                 <div className="relative aspect-[16/9] bg-tint">{img && <Image src={`/img/${img}.jpg`} alt="" fill sizes="(min-width: 640px) 40vw, 100vw" className="object-cover" />}<span className="absolute bottom-2 left-2 rounded-full bg-ink/65 px-2.5 py-0.5 text-small text-white">{ts("photoOf", { place: placeName(t, p) })}</span></div>
                 <div className="grid gap-1 p-4">
-                  <span className="text-small text-mute">{nameLink(p)} · {p === "airport" && P.fly ? ts("beforeFlight", { nights: tr("nights", { n: stay[p] }) }) : tr("nights", { n: stay[p] })}</span>
+                  <span className="text-small text-mute">{nameLink(p)} · {p === "airport" && (P.fly || T.land) ? ts(P.fly && T.land ? "landAndFlight" : P.fly ? "beforeFlight" : "afterLanding", { nights: tr("nights", { n: stay[p] }) }) : tr("nights", { n: stay[p] })}</span>
                   <b className="text-[17px] font-semibold">{hn}</b><small className="text-small text-mute">{ts(P.hs[p] ? "orSimilarChanged" : "orSimilar", { level: tl(cur) })}</small>
                   {partner ? <span className="text-small text-mute">{ts("partner")}</span> :
                     <a href={gmap(hn, placeName(t, p))} target="_blank" rel="noopener" className="inline-flex min-h-[44px] items-center gap-1 text-small underline"><Icon name="pin" size={16} /> {ts("gmaps")}</a>}

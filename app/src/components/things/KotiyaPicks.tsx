@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import type { Thing } from "@/lib/data/things";
-import { FEELS, noClimb, type Answers, type Feel, type Who } from "@/lib/planner";
+import { FEELS, MAX_FEELS, noClimb, type Answers, type Feel, type Who } from "@/lib/planner";
 import { pickThings } from "@/lib/thing-picks";
 import { useKotiya } from "@/lib/useKotiya";
 import { useMonths } from "@/i18n/months";
@@ -13,7 +13,7 @@ import { Icon } from "@/components/ui/Icon";
 import { ThingRow } from "./ThingCard";
 
 const noop = () => () => {}, thisMonth = () => new Date().getMonth();
-const WHO: Who[] = ["couple", "family", "friends", "slow", "solo"];
+const WHO: Who[] = ["couple", "honeymoon", "family", "friends", "slow", "solo"];
 type Choice = { feel: Feel[]; mon?: number; who?: Who };
 const Chip = ({ on, off, onClick, children }: { on: boolean; off?: boolean; onClick: () => void; children: React.ReactNode }) =>
   <button type="button" aria-pressed={on} disabled={off} onClick={onClick} className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 font-medium ${on ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"} ${off ? "opacity-40" : ""}`}>{on && <Icon name="tick" size={16} />}{children}</button>;
@@ -52,7 +52,7 @@ export function KotiyaPicks({ things }: { things: Thing[] }) {
       <Sheet open={open} onClose={() => setDraft(null)} title={t("sheetTitle")}>
         <div className="grid gap-5">
           <fieldset><legend className="font-semibold">{t("qLike")} <span className="font-normal text-mute">{t("upTo2")}</span></legend>
-            <div className="mt-2 flex flex-wrap gap-2">{FEELS.map(([f]) => <Chip key={f} on={d.feel.includes(f)} off={!d.feel.includes(f) && d.feel.length >= 2} onClick={() => toggleFeel(f)}>{tp(`feel.${f}.name`)}</Chip>)}</div></fieldset>
+            <div className="mt-2 flex flex-wrap gap-2">{FEELS.map(([f]) => <Chip key={f} on={d.feel.includes(f)} off={!d.feel.includes(f) && d.feel.length >= MAX_FEELS} onClick={() => toggleFeel(f)}>{tp(`feel.${f}.name`)}</Chip>)}</div></fieldset>
           <fieldset><legend className="font-semibold">{t("qWhen")}</legend>
             <div className="mt-2 flex flex-wrap gap-2">{Array.from({ length: 12 }, (_, m) => <Chip key={m} on={d.mon === m} onClick={() => upd({ mon: d.mon === m ? undefined : m })}>{M.short(m)}</Chip>)}</div></fieldset>
           <fieldset><legend className="font-semibold">{t("qWho")}</legend>

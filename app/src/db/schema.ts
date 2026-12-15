@@ -35,6 +35,18 @@ export const places = pgTable("places", {
   thingsToDo: text("things_to_do").array().notNull().default([]), // experience ids shown under "Things to do here"
   alsoHere: text("also_here").array().notNull().default([]), // famous sights listed under "Also in <place>"
   isSample: boolean("is_sample").notNull().default(true),
+  // A route stop (Dulan, 2026-12-15, stops in the database; lib/trips/stops.ts): beach, hill or other (null: not a stop); a beach's coast
+  // (east or south-west) and the order its coast's beaches get extra beach nights (null: none).
+  stopKind: text("stop_kind"),
+  coast: text("coast"),
+  extraNights: smallint("extra_nights"),
+});
+
+/** Town names in day text → our stop ids; the first match by position wins (Dulan, 2026-12-15; lib/trips/stops.ts). */
+export const stopWords = pgTable("stop_words", {
+  position: smallint("position").primaryKey(),
+  word: text("word").notNull(),
+  placeId: text("place_id").notNull(), // a place id (stops.test.ts checks it; no foreign key, so old migration tests can rebuild places)
 });
 
 /** Road legs between two stops: km, minutes, towns you pass, expressway toll. Stored once per pair (a < b). */
@@ -83,6 +95,16 @@ export const experiences = pgTable("experiences", {
   isDayTrip: boolean("is_day_trip").notNull().default(false),
   // How popular it is with travellers, 0–100 (research/things-to-do/popularity.json): Kotiya's picks show the most popular match first (Dulan, 2026-12-05)
   popularity: smallint("popularity").notNull().default(0),
+  // "Anything special?" (Dulan, 2026-12-15: lists into data; seed/thing-chips.json): the chip this thing answers and its rank among that chip's
+  // things (the first one a trip can add is ticked). null: none.
+  chip: text("chip"),
+  chipRank: smallint("chip_rank"),
+  // Closed in the guest's month: the nearby things to offer instead, the first one open then (Dulan, 2026-12-06 and 2026-12-11).
+  openInstead: text("open_instead").array().notNull().default([]),
+  // In these months the included thing swaps on its trip day (Dulan, 2026-12-13/14; in the database since 2026-12-15; lib/trips/swap.ts):
+  // day_swap_to takes its place (null: it becomes an extra of that day). day_swap_months null: never swaps.
+  daySwapTo: text("day_swap_to"),
+  daySwapMonths: smallint("day_swap_months").array(),
   easierChoice: text("easier_choice"), // shown on a hard day when "Easy walking" is ticked
   details: jsonb("details"), // highlights, included, not included, timeline, bring, access, age, tip…
   // Ticket cost when it is included in a trip (USD, our cost; Dulan, 2026-12-04). Removing it takes this off the trip's tickets line.
@@ -178,6 +200,13 @@ export const trips = pgTable("trips", {
   listOnlyUnderTheme: text("list_only_under_theme"), // e.g. a trip shown only under "faith"
   treatmentLabel: text("treatment_label"), // e.g. "Ayurveda treatments, 10 days"
   treatmentPerPersonUsd: integer("treatment_per_person_usd"),
+  mainFeel: text("main_feel"), // the trip's main feeling, one of the 7 tiles; the first tile picks from these (Dulan, 2026-12-14). null: none
+  // When the first tile (or the Honeymooners group) picks this trip: nights, months, rank (Dulan, 2026-12-14; seed/good-for.json, match.ts goodPick)
+  goodFor: jsonb("good_for").$type<{ for: string; rank: number; min?: number; max?: number; months?: number[]; noMonth?: boolean; anyNights?: boolean; home?: boolean }[]>().notNull().default([]),
+  // What Kotiya and home know about the trip (Dulan, 2026-12-15: lists into data; seed/trip-flags.json). Flags: honeymoon-only, honeymoon-trip,
+  // family-named, classic-loop, start-summer, start-main, treatment-optional, ayur-summer-long, fixed-nights, ayur-shortest.
+  flags: text("flags").array().notNull().default([]),
+  chip: text("chip"), // the "Anything special?" chip this trip is made for (surf, birds, train, ramayana); null: none
   isSample: boolean("is_sample").notNull().default(true),
 });
 
@@ -187,6 +216,8 @@ export const tripRoutes = pgTable("trip_routes", {
   variant: text("variant").notNull().default("main"),
   label: text("label"),
   placeIds: text("place_ids").array().notNull(),
+  // The months (0–11) this route runs, for a trip with a route per season (Ride the Waves): home and Kotiya use the route of the guest's month (Dulan, 2026-12-12). null = any month.
+  months: smallint("months").array(),
 }, (t) => [primaryKey({ columns: [t.tripSlug, t.variant] })]);
 
 export const tripDays = pgTable("trip_days", {

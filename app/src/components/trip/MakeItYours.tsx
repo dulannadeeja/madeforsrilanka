@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRender } from "@/i18n/useRender";
-import { depositUsd, driverStayRate, get } from "@/lib/pricing";
+import { depositUsd, driverStayRate, get, PEAK_NOTE_MONTHS } from "@/lib/pricing";
 import { Stepper } from "@/components/ui/Stepper";
 import { ChipGroup } from "@/components/ui/Chip";
 import { Button, ButtonLink } from "@/components/ui/Button";
@@ -14,9 +14,10 @@ import { Icon } from "@/components/ui/Icon";
 import { TalkSheet } from "@/components/site/TalkToUs";
 import { SendPlan } from "@/components/booking/SendPlan";
 import { useTrip } from "./context";
-import { addedNights, LEVELS, planToQuery, type Style } from "./usePlan";
+import { LEVELS, planToQuery, type Style } from "./usePlan";
 import { AddTripButton } from "@/components/basket/BasketButtons";
 import { lineText, vehicleText } from "@/lib/trips/lines";
+import { treatmentOptional } from "@/lib/trips/treatment";
 
 export function PriceLines() {
   const formatMoney = useMoney(); // prices in the visitor's currency
@@ -31,6 +32,8 @@ export function PriceLines() {
       </dl>
       <div className="mt-3 flex items-center justify-between rounded-[16px] bg-lime px-4 py-3 text-[22px] font-medium"><span>{tk("total")}</span><span className="tabular-nums" data-total>{formatMoney(price.total)}</span></div>
       <p className="mt-2 text-small text-mute">{tk("aboutPP", { price: formatMoney(price.perPerson) })}</p>
+      {/* Christmas–New Year hotel nights are priced at Book, from the arrival date (decisions.md 2026-12-11) */}
+      {!plan.own && (!t.months || PEAK_NOTE_MONTHS.some((m) => t.months!.includes(m))) && <p className="mt-1 text-small text-mute">{tk("xmasNote")}</p>}
     </div>
   );
 }
@@ -45,11 +48,11 @@ function Check({ checked, onChange, disabled, children }: { checked: boolean; on
 /** "Make it yours": who's coming, hotels, nights, extras, the price and the buttons. */
 export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
   const formatMoney = useMoney(); // prices in the visitor's currency
-  const T = useTrip(), { plan: P, set, t, price, heads, rooms, nights, maxShort, changes, beachExtra, east } = T;
+  const T = useTrip(), { plan: P, set, t, price, heads, rooms, nights, maxShort, seaMax, changes, beachExtra, east } = T;
   const [talk, setTalk] = useState(false), r = useRender(formatMoney);
   const tr = useTranslations("Trip"), tk = useTranslations("Trip.Make"), tl = useTranslations("Levels");
   const setStyle = (s: Style) => set(s === "Solo" ? { style: s, adults: 1, kids: [], rooms: null } : s === "Couple" || s === "Honeymoon" ? { style: s, adults: Math.max(2, P.adults) } : { style: s });
-  const added = addedNights(P), setNd = (nd: number) => set({ nd: Math.max(-maxShort, Math.min(14, nd)) });
+  const setNd = (nd: number) => set({ nd: Math.max(-maxShort, Math.min(seaMax, nd)) });
   const ayu = get(t.settings, "extra.ayurveda_per_person_day") * 3 * P.adults;
   return (
     <div>
@@ -79,11 +82,13 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
           <Note>{tk(`levelNote.${P.level}`)}</Note></>}
       </Fld>
       <Fld>
-        <Stepper label={tk("nights")} unit={tk("nightUnit")} hint={P.nd < 0 ? tk("fewer", { n: -P.nd }) : P.nd > 0 ? tk("bySea", { n: P.nd }) : undefined} value={nights} min={t.nights - maxShort + added} max={t.nights + 14 + added} onChange={(v) => setNd(v - t.nights - added)} />
+        <Stepper label={tk("nights")} unit={tk("nightUnit")} hint={P.nd < 0 ? tk("fewer", { n: -P.nd }) : P.nd > 0 ? tk("bySea", { n: P.nd }) : undefined} value={nights} min={nights - P.nd - maxShort} max={nights - P.nd + seaMax} onChange={(v) => setNd(v - (nights - P.nd))} />
         {changes.length > 0 && <Note>{tk("shorter", { list: changes.map((c) => tk("change", { place: c.place, from: c.from, to: c.to })).join(", ") })}</Note>}
-        <Check checked={P.nd > 0} onChange={(v) => setNd(v ? 2 : 0)}>{tk("beach", { price: formatMoney(beachExtra) })}</Check>
+        {/* At most 6 nights in one beach (Dulan, 2026-12-14): only the choices the beaches can still take */}
+        <Check checked={P.nd > 0} disabled={P.nd <= 0 && seaMax < 2} onChange={(v) => setNd(v ? Math.min(2, seaMax) : 0)}>{tk("beach", { price: formatMoney(beachExtra) })}</Check>
+        {seaMax < 2 && P.nd <= 0 && <Note>{tk("beachFull")}</Note>}
         <div role="group" aria-label={tk("beachGroup")} className="flex flex-wrap gap-2">
-          {[2, 4, 7].map((n) => <button key={n} type="button" aria-pressed={P.nd === n} onClick={() => setNd(n)} className={`min-h-[44px] rounded-full px-4 ${P.nd === n ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>{tr("nights", { n })}</button>)}
+          {[2, 4, 7].filter((n) => n <= seaMax).map((n) => <button key={n} type="button" aria-pressed={P.nd === n} onClick={() => setNd(n)} className={`min-h-[44px] rounded-full px-4 ${P.nd === n ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>{tr("nights", { n })}</button>)}
         </div>
         <Note>{east ? tk("east") : tk("south")}</Note>
       </Fld>
@@ -91,13 +96,20 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
         <Check checked={P.mob} onChange={(v) => set({ mob: v })}>{tk("easy")}</Check>
         {P.mob && <Note>{tk("easyNote")}</Note>}
       </Fld>
+      {T.landOk && <Fld>{/* Soft Landing (Dulan, 2026-12-15): an optional first night by the airport; not where Day 1 already sleeps there */}
+        <Check checked={!!P.land} onChange={(v) => set({ land: v })}>{tk("land", { price: formatMoney(T.landPrice()) })}</Check>
+        <Note>{P.land ? tk("landOn") : tk("landOff")}</Note>
+      </Fld>}
       <Fld>
         <Check checked={P.fly} onChange={(v) => set({ fly: v })}>{tk("fly")}</Check>
         <Note>{P.fly ? tk("flyOn") : tk("flyOff")}</Note>
       </Fld>
       <Fld>
+        {t.treatment && treatmentOptional(t) ? <>{/* an optional treatment (Dulan, 2026-12-13): not ticked unless the guest picked Ayurveda */}
+          <Check checked={P.ayx} onChange={(v) => set({ ayx: v })}>{tk("ayuTrip", { what: t.treatment.label, price: formatMoney(t.treatment.perPersonUsd) })}</Check>
+          {P.ayx && <Note>{tk("ayuTripNote")}</Note>}</> : <>
         <Check checked={P.ayx || !!t.treatment} disabled={!!t.treatment} onChange={(v) => set({ ayx: v })}>{t.treatment ? tk("ayuIn") : tk("ayuAdd", { price: formatMoney(ayu) })}</Check>
-        {P.ayx && !t.treatment && <Note>{tk("ayuNote")}</Note>}
+        {P.ayx && !t.treatment && <Note>{tk("ayuNote")}</Note>}</>}
       </Fld>
       <Fld>{/* needs told in the planner or here (Dulan, 2026-12-06): no price change, the crew asks each hotel */}
         {NEEDS.map((c) => <Check key={c} checked={!!P.needs?.includes(c)} onChange={(v) => set({ needs: NEEDS.filter((x) => (x === c ? v : !!P.needs?.includes(x))) })}>{tk(`needs.${c}`)}</Check>)}

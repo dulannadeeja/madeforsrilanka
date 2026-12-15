@@ -11,8 +11,12 @@ import data from "./mockup-data.json";
 import xll from "./xll.json"; // approximate map pins for things to do (the mockup's XLL), samples
 import xsea from "./xsea.json"; // months each thing runs, and why not (the mockup's XSEA, XWHY)
 import PLAIN from "./plain-names.json"; // plain, search-friendly trip names shown first (Dulan, 2026-12-03)
+import STOPS from "./stops.json"; // stops, day words and day swaps (Dulan, 2026-12-15)
+import { flagsOf, goodForOf, mainFeelOf, openInsteadOf, thingChipOf, tripChipOf } from "./first-tile"; // main feeling, good-for, flags and chips (Dulan, 2026-12-14 and 2026-12-15)
 import NEW from "./things-new.json"; // 84 things to do from research/things-to-do, samples (Dulan, 2026-12-05)
 import POP from "./popularity.json"; // popularity 0-100 for Kotiya's picks (Dulan, 2026-12-05)
+import ADDED from "./things-added.json"; // things and "On your trip" options added later, samples (Dulan, 2026-12-12)
+import SUMMER from "./summer-routes.json"; // summer routes on the east coast, May-Sep (Dulan, 2026-12-15)
 import TADD from "./trip-addons.json"; // researched things as add-ons on trip days (Dulan, 2026-12-05)
 import OLDPH from "./old-thing-photos.json"; // example photos for the first 18, replacing AI placeholders (Dulan, 2026-12-05)
 import TICKETS from "./ticket-prices.json"; // sample ticket prices of included activities (Dulan, 2026-12-04)
@@ -30,7 +34,7 @@ const MOST_LOVED = ["the-classic", "full-island", "deep-dive", "family-island", 
 export async function seed(db: Db) {
   await db.transaction(async (tx) => {
     // Trip days and places go before things to do: the database stops a thing from being deleted while they use it (migration 0014).
-    for (const table of [t.tripDays, t.tripRoutes, t.tripGroups, t.trips, t.places, t.experienceOptions, t.experiences, t.hotels,
+    for (const table of [t.tripDays, t.tripRoutes, t.tripGroups, t.trips, t.stopWords, t.places, t.experienceOptions, t.experiences, t.hotels,
       t.roadLegs, t.areas, t.seasonTypes, t.monthNotes, t.priceSettings, t.vehicles, t.driverGuides]) {
       await tx.delete(table);
     }
@@ -40,13 +44,25 @@ export async function seed(db: Db) {
       id: x.id, name: x.n, placeLabel: x.pl, region: x.rg, timeText: x.t, fromPriceUsd: x.p, bestMonths: x.mo,
       effort: x.e, goodWithKids: !!x.k, goodForOlder: !!x.o, months: XSEA[x.id] ?? null, offNote: XWHY[x.id] ?? null, lat: XLL[x.id]?.[0] ?? null, lng: XLL[x.id]?.[1] ?? null, feelings: x.f ?? [], image: x.img, isDayTrip: !!x.day,
       easierChoice: D.TALT[x.id] ?? null, details: D.EXD[x.id] ?? null,
-      ...(() => { const k = (TICKETS as Record<string, unknown>)[x.id]; return Array.isArray(k) ? { ticketAdultUsd: k[0], ticketChildUsd: k[1], ticketGroupUsd: k[2], ticketLocked: TICKETS._locked.includes(x.id) } : {}; })(),
       placeId: Object.entries<any>(D.PLC).find(([, p]) => p.p && p.x?.length === 1 && p.x[0] === x.id)?.[0] ?? null,
     })));
     await tx.insert(t.experiences).values((NEW as any).experiences);
+    await tx.insert(t.experiences).values((ADDED as any).experiences); // Seetha Amman Temple (Dulan, 2026-12-12; migration 0037)
+    // No Elpitiya (Dulan, 2026-12-12; migration 0044): its 4 things stay in the database, hidden (old plans and quotes may name them).
+    await tx.update(t.experiences).set({ status: "hidden" }).where(inArray(t.experiences.id, (ADDED as any).hidden));
+    // Ticket costs of included activities (seed/ticket-prices.json): the first 18, and since 2026-12-12 the thing each trip is named for (migration 0038).
+    for (const [id, k] of Object.entries(TICKETS)) if (Array.isArray(k) && typeof k[0] === "number")
+      await tx.update(t.experiences).set({ ticketAdultUsd: k[0], ticketChildUsd: k[1] as number, ticketGroupUsd: k[2] as number, ticketLocked: TICKETS._locked.includes(id) }).where(eq(t.experiences.id, id));
     for (const [id, v] of Object.entries<any>(OLDPH.photos))
       await tx.update(t.experiences).set({ image: v.image, details: { ...(D.EXD[id] ?? {}), ph: v.ph } }).where(eq(t.experiences.id, id));
     for (const [id, p] of Object.entries(POP.scores)) await tx.update(t.experiences).set({ popularity: p }).where(eq(t.experiences.id, id));
+    // Chips and "open instead" (seed/thing-chips.json; Dulan, 2026-12-15, migration 0055).
+    for (const x of await tx.select({ id: t.experiences.id }).from(t.experiences)) {
+      const c = thingChipOf(x.id), o = openInsteadOf(x.id);
+      if (c.chip || o.length) await tx.update(t.experiences).set({ chip: c.chip, chipRank: c.chipRank, openInstead: o }).where(eq(t.experiences.id, x.id));
+      const sw = (STOPS.swaps as Record<string, { to: string | null; months: number[] }>)[x.id]; // day swaps (Dulan, 2026-12-15)
+      if (sw) await tx.update(t.experiences).set({ daySwapTo: sw.to, daySwapMonths: sw.months }).where(eq(t.experiences.id, x.id));
+    }
     for (const [id, v] of Object.entries(SLOTS)) {
       if (!Array.isArray(v)) continue;
       const [slot, alt, fixed] = v as [string, string | null, number];
@@ -76,7 +92,14 @@ export async function seed(db: Db) {
       if (rows.some((r) => r.id === id)) continue;
       rows.push({ id, name: v[0], lat: v[1], lng: v[2] });
     }
+    // Stops: kind, coast and extra-night order on the place, the day words in order (Dulan, 2026-12-15: stops in the database)
+    for (const [id, s] of Object.entries(STOPS.stops as Record<string, { kind: string; coast?: string; extraNights?: number }>)) {
+      const r = rows.find((x) => x.id === id);
+      if (!r) throw new Error(`stops.json: stop ${id} is not a place`);
+      Object.assign(r, { stopKind: s.kind, coast: s.coast ?? null, extraNights: s.extraNights ?? null });
+    }
     await tx.insert(t.places).values(rows);
+    await tx.insert(t.stopWords).values((STOPS.words as [string, string][]).map(([word, placeId], position) => ({ position, word, placeId })));
 
     // Road legs: km and minutes (LEGS), towns passed (PASS), tolls (HTOLL). One row per sorted pair.
     const legs = new Map<string, typeof t.roadLegs.$inferInsert>();
@@ -113,6 +136,7 @@ export async function seed(db: Db) {
       seasonType: D.TFT[x.slug] ?? null, bestMonthsText: D.TBEST[x.slug] ?? null, startStops: x.stops ?? [],
       whoFor: D.TG[x.slug] ?? [], themes: themesOf(x.slug), isPick: !!x.pick, isHidden: !!x.hide, redirectTo: x.to ?? null,
       listOnlyUnderTheme: x.india ? "faith" : null, treatmentLabel: x.tx?.[0] ?? null, treatmentPerPersonUsd: x.tx?.[1] ?? null,
+      mainFeel: mainFeelOf(x.slug), goodFor: goodForOf(x.slug), flags: flagsOf(x.slug), chip: tripChipOf(x.slug),
     })));
 
     // Routes and days (The Classic is built from its stops; trips with two routes keep both)
@@ -126,11 +150,19 @@ export async function seed(db: Db) {
         D.STOPS.forEach((s: any, i: number) => days.push({ tripSlug: x.slug, variant: "main", position: i, dayLabel: s.d,
           placeText: s.n, title: s.t, effort: s.e, included: D.CINC[i] ?? [], addOns: D.CADDS[i] ?? [], note: s.w }));
       } else if (x.alt) {
-        for (const [variant, a] of Object.entries<any>(x.alt)) { routes.push({ tripSlug: x.slug, variant, label: a.label, placeIds: a.r }); addDays(x.slug, variant, a.d); }
+        for (const [variant, a] of Object.entries<any>(x.alt)) { routes.push({ tripSlug: x.slug, variant, label: a.label, placeIds: a.r, months: a.mo ?? null }); addDays(x.slug, variant, a.d); }
       } else {
         if (D.TROUTE[x.slug]) routes.push({ tripSlug: x.slug, variant: "main", placeIds: D.TROUTE[x.slug] });
         if (D.TDAYS[x.slug]) addDays(x.slug, "main", D.TDAYS[x.slug]);
       }
+    }
+    // Summer routes (Dulan, 2026-12-15): the main route runs Oct–Apr, route "s" May–Sep
+    for (const [slug, x] of Object.entries<any>(SUMMER.trips)) {
+      const main = routes.find((r) => r.tripSlug === slug && r.variant === "main");
+      if (!main) throw new Error(`Summer route for ${slug}: no main route`);
+      Object.assign(main, { label: SUMMER.mainLabel, months: SUMMER.mainMonths });
+      routes.push({ tripSlug: slug, variant: "s", label: SUMMER.label, placeIds: x.r, months: SUMMER.months });
+      addDays(slug, "s", x.d);
     }
     await tx.insert(t.tripRoutes).values(routes);
     // Add-ons from the researched things to do, by stop (Dulan, 2026-12-05; seed/trip-addons.json)
@@ -158,8 +190,10 @@ export async function seed(db: Db) {
     // Prices are real (owner, 2026-12-02: "sell at the sample prices"). Hotel names, photos and driver-guides stay samples.
     for (const table of [t.priceSettings, t.vehicles, t.experienceOptions]) await tx.update(table).set({ isSample: false });
     await tx.insert(t.experienceOptions).values((NEW as any).options); // the 84 new things keep sample prices (decisions.md 2026-12-05)
+    await tx.insert(t.experienceOptions).values((ADDED as any).options); // and the ones added later (things-added.json)
     // Cost + margin values stay samples until the owner gives real ones (decisions.md 2026-12-04).
     await tx.update(t.priceSettings).set({ isSample: true }).where(inArray(t.priceSettings.key, COST_SETTINGS.map((c) => c.key)));
+    await tx.update(t.priceSettings).set({ isSample: true }).where(eq(t.priceSettings.key, "hotel.peak_percent")); // until Dulan gives the real % (decisions.md 2026-12-11)
     for (const [id, c] of Object.entries(VEHICLE_COSTS)) await tx.update(t.vehicles).set({ costDayUsd: c.dayUsd, costPerKmUsd: c.perKmUsd }).where(eq(t.vehicles.id, id));
   });
 }
