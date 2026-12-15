@@ -205,6 +205,16 @@ export function tripFacts(days: Day[], legs: Record<string, Leg>, coords: Record
   return { hard: days.filter((d) => d.effort === "Hard").length, km, longest, arrive, depart };
 }
 
+/** Soft Landing (Dulan, 2026-12-15): an optional first night by the airport, in Negombo, before the trip's Day 1; every later day moves on by one. */
+export const LAND_DAY: Day = { dayLabel: "Day 1", placeText: "Negombo, by the airport", title: "Land, then rest by the lagoon", effort: "Easy", included: [], addOns: [] };
+/** A route whose Day 1 already sleeps by the airport (The Classic) has its rest night: no Soft Landing there. */
+export const canLand = (days: Pick<Day, "placeText">[]) => days.length > 0 && dayPlaces(days)[0][1] !== "airport";
+export function landFirst(days: Day[]) {
+  const d = [{ ...LAND_DAY }, ...days.map((x) => ({ ...x }))], st = stayDays(d);
+  relabel(d, d.map((x, i) => (i < st ? dayLength(x.dayLabel) || 1 : 1)));
+  return d;
+}
+
 /** Add nights at stops ("Add a night in Ella", Dulan 2026-12-06): the first day that ends at each stop gets them; later day labels move on. */
 export function addNights(days: Day[], xn: Record<string, number>) {
   if (!Object.values(xn).some((n) => n > 0)) return days;

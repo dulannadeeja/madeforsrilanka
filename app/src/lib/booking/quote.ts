@@ -70,7 +70,7 @@ async function tripQuote(q: URLSearchParams): Promise<Quote | null> {
     kind: "trip", title: P("Quote.tripTitle", { name: t.name, n: v.nights }), lines, total: v.price.total, dueNow: depositUsd(v.price.total, s), payInFull: false,
     summary: [P("Quote.people", { adults: plan.adults, kids, ages: plan.kids.join(", ") }),
       plan.own ? P("Quote.ownHotels") : P("Quote.hotels", { level: P(`Levels.${plan.level}`), rooms: v.rooms }), vehicleText(v.heads),
-      ...(plan.fly ? [P("Quote.fly")] : []), ...(plan.mob ? [P("Quote.mob")] : []),
+      ...(plan.land ? [P("Quote.land")] : []), ...(plan.fly ? [P("Quote.fly")] : []), ...(plan.mob ? [P("Quote.mob")] : []),
       ...(plan.lang === "German" ? [P("Quote.german")] : []), ...(plan.style === "Honeymoon" ? [P("Quote.honeymoon")] : []), ...(plan.needs ?? []).map((c) => P(({ stepfree: "Quote.needStepfree", vegan: "Quote.needVegan", pool: "Quote.needPool" } as const)[c])),
       // Added nights and long days, for the guest and our crew (decisions.md 2026-12-06)
       ...(Object.keys(v.xn).length ? [P("Quote.addedNights", { list: Object.entries(v.xn).map(([k, n]) => `${t.places[k]?.name ?? k} ${n}`).join(", ") })] : []),

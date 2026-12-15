@@ -2,7 +2,7 @@
 import { costModelOn, withMargin, experiencePrice, ticketCost, get, hotelAdjustment, peakNights, priceTrip, rooms as roomCount, heads as headCount, type HotelLevel, type TripPlan } from "@/lib/pricing";
 import { RULES } from "@/lib/kotiya-rules";
 import { tripCost, tripTickets } from "./cost-info";
-import { addNights, beachPlan, beachRoom, cutNights, dayLength, dayPlaces, isDeparture, isEast, isTreatment, maxShorter, shorten, stayNights, stopNumbers, untreated, type Day } from "@/lib/trips/days";
+import { addNights, canLand, landFirst, beachPlan, beachRoom, cutNights, dayLength, dayPlaces, isDeparture, isEast, isTreatment, maxShorter, shorten, stayNights, stopNumbers, untreated, type Day } from "@/lib/trips/days";
 import { dayLoad, longer, type DayLoad, type LoadData } from "@/lib/trips/day-load";
 import { orderDay, type Clash, type Placed } from "@/lib/trips/day-order";
 import type { TripDetail } from "@/lib/data/trip";
@@ -25,6 +25,7 @@ export type Plan = {
   sug?: Record<string, string>; // Kotiya's suggestion for a stop's extra night, place → add-on id, e.g. { ella: "little-adams-peak" }
   swap?: string[]; // things swapped for the guest's month, from Kotiya's link (`swap=yala`: Udawalawe instead, Sep–Oct; swap.ts, Dulan 2026-12-13)
   mon?: number; // the guest's month (0–11) from Kotiya's link: day words by month (month-words.ts; Dulan, 2026-12-14)
+  land?: boolean; // Soft Landing (Dulan, 2026-12-15): a first night in Negombo, by the airport, before Day 1; +1 night, priced like an added night
   needs?: Need[]; // told in the planner (Dulan, 2026-12-06): step-free room, vegan food, a pool. No price change; the crew asks each hotel
 };
 
@@ -61,6 +62,7 @@ export function planFromQuery(t: TripDetail, search: string): Plan {
   if (q.get("lang") === "German") p.lang = "German";
   if (q.get("up") === "1") p.up = true;
   const variant = q.get("route"); if (variant && t.routes.some((r) => r.variant === variant)) p.variant = variant;
+  if (q.get("land") === "1" && canLand(t.routes.find((r) => r.variant === p.variant)?.days ?? [])) p.land = true; // not where Day 1 already sleeps by the airport
   const style = q.get("style"); if (style && ["Couple", "Family", "Honeymoon", "Friends", "Solo"].includes(style)) p.style = style as Style;
   // Swapped things (Yala in Sep–Oct, Dulan 2026-12-13): only ones the chosen route includes and that can swap.
   const sw = swapIds(t.routes.find((r) => r.variant === p.variant)?.days ?? []).filter((id) => (q.get("swap") ?? "").split(",").includes(id)); if (sw.length) p.swap = sw;
@@ -97,6 +99,7 @@ export function planToQuery(p: Plan) {
   if (p.mon !== undefined) q.set("mon", String(p.mon));
   if (p.kb) q.set("kb", "1");
   if (p.fly) q.set("fly", "1");
+  if (p.land) q.set("land", "1");
   if (p.ayx) q.set("ayx", "1");
   if (p.needs?.length) q.set("needs", p.needs.join(","));
   if (p.own) q.set("own", "1");
@@ -116,8 +119,8 @@ export function planToQuery(p: Plan) {
 /** Nights Kotiya took off, as asked in the link (what is done may be less: derive's `cutDone`). */
 export const cutTotal = (p: Pick<Plan, "cut">) => Object.values(p.cut ?? {}).reduce((a, n) => a + n, 0);
 
-/** Nights the guest added at stops. */
-export const addedNights = (p: Pick<Plan, "xn">) => Object.values(p.xn ?? {}).reduce((a, n) => a + n, 0);
+/** Nights the guest added: at stops, and the Soft Landing night by the airport (Dulan, 2026-12-15). */
+export const addedNights = (p: Pick<Plan, "xn" | "land">) => Object.values(p.xn ?? {}).reduce((a, n) => a + n, 0) + (p.land ? 1 : 0);
 
 /** The things a day holds as the plan has it: included ones not removed, and extras the guest added (each on the first day that offers it). */
 function thingsByDay(days: Day[], o: { drop?: string[]; adds?: string[] }) {
@@ -159,7 +162,9 @@ export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   // Added nights count only at a stop this route sleeps at (Dulan, 2026-12-06).
   const sleeps = new Set(dayPlaces(ncDays).filter((_, i) => i < ncDays.length - (ncDays.length > 0 && isDeparture(ncDays[ncDays.length - 1]) ? 1 : 0)).map((x) => x[1])); // not the drive to the airport
   if (p.xn && Object.keys(p.xn).some((k) => !sleeps.has(k) || !(p.xn![k] > 0))) p = { ...p, xn: Object.fromEntries(Object.entries(p.xn).filter(([k, n]) => sleeps.has(k) && n > 0)) };
-  const days = addNights(ncDays, p.xn ?? {}), dep = days.length > 0 && isDeparture(days[days.length - 1]);
+  const landOk = canLand(ncDays);
+  if (p.land && !landOk) p = { ...p, land: false };
+  const days0 = addNights(ncDays, p.xn ?? {}), days = p.land ? landFirst(days0) : days0, off = p.land ? 1 : 0, dep = days.length > 0 && isDeparture(days[days.length - 1]);
   // A removed activity counts only while this route (after any shortening) still includes it.
   const inc = new Set(days.flatMap((d) => d.included));
   if (p.drop.some((id) => !inc.has(id))) p = { ...p, drop: p.drop.filter((id) => inc.has(id)) };
@@ -183,7 +188,7 @@ export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   const plannedP = dayPlaces(route.days), plannedT = thingsByDay(route.days, {}), nowT = thingsByDay(days, { drop: p.drop, adds: p.adds });
   const long: Record<number, DayLoad & { added: string[] }> = {};
   rows.forEach((r, i) => {
-    const now = dayLoad(r, nowT[i], ld), pd = route.days[i] ? dayLoad({ dayLabel: route.days[i].dayLabel, from: plannedP[i][0], to: plannedP[i][1] }, plannedT[i], ld) : undefined;
+    const j = i - off, now = dayLoad(r, nowT[i], ld), pd = route.days[j] ? dayLoad({ dayLabel: route.days[j].dayLabel, from: plannedP[j][0], to: plannedP[j][1] }, plannedT[j], ld) : undefined; // Soft Landing: the planned days start one later
     if (longer(now, pd)) long[i] = { ...now, added: nowT[i].filter((id) => p.adds.includes(id)) };
   });
   // Order of things in each day (decisions.md 2026-12-06): our planned things are trusted; an added extra can clash.
@@ -193,7 +198,7 @@ export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   });
   /** Per-person price for a whole-trip hotel level (hotels changed one by one are left out). */
   const levelPrice = (level: HotelLevel) => priceTrip(toTripPlan(t, { ...pp, level, hs: {} }, stay, days, east, 0, cutDone), t.nights, t.settings, t.prices).perPerson;
-  const full = addNights(ct.days, p.xn ?? {}); // the beach price is for the full-length trip, with any added nights
+  const full = p.land ? landFirst(addNights(ct.days, p.xn ?? {})) : addNights(ct.days, p.xn ?? {}); // the beach price is for the full-length trip, with any added nights
   const beachExtra = priceTrip(toTripPlan(t, { ...p, nd: 2 }, stayNights(full, { beachNights: 2, east, flyOn: p.fly }), full, east, 0, cutDone), t.nights, t.settings, t.prices).total
     - priceTrip(toTripPlan(t, { ...p, nd: 0 }, stayNights(full, { east, flyOn: p.fly }), full, east, 0, cutDone), t.nights, t.settings, t.prices).total;
   const addPrice = (id: string) => (t.prices[id] ? experiencePrice(t.prices[id], h) : 0);
@@ -211,6 +216,8 @@ export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   /** What one more night at a stop adds to the total. */
   const np = new Map<string, number>();
   const nightPrice = (place: string) => np.get(place) ?? np.set(place, derive(t, { ...p, xn: { ...xn, [place]: (xn[place] ?? 0) + 1 } }).price.total - price.total).get(place)!;
-  return { seaMax, route, rows, departure: dep ? days[days.length - 1] : null, changes: [...ct.changes, ...sh.changes], cutDone, sug, maxShort, east, beach, beachParts, stay, price, heads: h, rooms: r, nights,
+  /** What the Soft Landing night adds to the total (Dulan, 2026-12-15), worked out the same way as an added night. */
+  const landPrice = () => (p.land ? price.total - derive(t, { ...p, land: false }).price.total : derive(t, { ...p, land: true }).price.total - price.total);
+  return { land: !!p.land, landOk, landPrice, seaMax, route, rows, departure: dep ? days[days.length - 1] : null, changes: [...ct.changes, ...sh.changes], cutDone, sug, maxShort, east, beach, beachParts, stay, price, heads: h, rooms: r, nights,
     levelPrice, beachExtra, addPrice, dropPrice, drop: p.drop, rate, dep, xn, long, nightPrice, order };
 }

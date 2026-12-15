@@ -96,6 +96,10 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
         <Check checked={P.mob} onChange={(v) => set({ mob: v })}>{tk("easy")}</Check>
         {P.mob && <Note>{tk("easyNote")}</Note>}
       </Fld>
+      {T.landOk && <Fld>{/* Soft Landing (Dulan, 2026-12-15): an optional first night by the airport; not where Day 1 already sleeps there */}
+        <Check checked={!!P.land} onChange={(v) => set({ land: v })}>{tk("land", { price: formatMoney(T.landPrice()) })}</Check>
+        <Note>{P.land ? tk("landOn") : tk("landOff")}</Note>
+      </Fld>}
       <Fld>
         <Check checked={P.fly} onChange={(v) => set({ fly: v })}>{tk("fly")}</Check>
         <Note>{P.fly ? tk("flyOn") : tk("flyOff")}</Note>
