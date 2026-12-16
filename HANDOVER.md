@@ -30,7 +30,7 @@ Change order: `decisions.md` → `website/DESIGN.md` → `app/`.
 | Item | State |
 | --- | --- |
 | Branch | `refactor/kotiya-rules` (worktree `/home/user/mfsl-build`), pushed |
-| Pull request | https://github.com/dulannadeeja/madeforsrilanka/pull/121 into `development`, open, mergeable. **Dulan merges.** Production updates only after the merge |
+| Pull requests | #121 was merged into `development` on 2026-12-15, and the live site is updated. No pull request is open. Branch `docs/no-ai-kotiya` (the no-AI decision, the test plan and this note) is pushed, with no pull request yet |
 | Preview | Vercel preview of the branch builds (READY) and shows the trips |
 | Database | Dulan added a **new Neon database** through the Vercel integration on 2026-12-15 (the old free one hit its quota). `vercel-build` runs `db:setup`, so a build migrates it and fills an empty database. Rows saved only in the old database (call-back requests, sent plans, test quotes) are not in the new one |
 | Tests | `npm run check`: 1,011 tests pass (with the freeze test); `npm run build` passes |
@@ -50,11 +50,20 @@ Dulan froze it on 2026-12-15 after clearing every doubt (see `decisions.md`, the
 - **The planner** is checked with the sample compare (`app/AGENTS.md`, about 80–150 s). The last saved sample is not in the repository. Make a fresh one before a change, then compare after it.
 - **Reports** from the home review: `research/kotiya-testing/home-2026-12-15/` (findings, 3 expert reviews, answers before and after the fixes). Sweep script: `app/src/sweep/home.sweep.ts`.
 
+## 5b. Next task: the full Kotiya test (planned, not run)
+
+Dulan asked for it on 2026-12-15 and answered the 5 "how" questions. It is not started yet: run it in a new session.
+- Plan and answers: `research/kotiya-testing/full-test-plan-2026-12-15.md`
+- Scope: home and the planner, with every kind of group (23 group types × every tile and pair × every month × 3–35 nights; pairwise for the other answers; every thing to do ticked once; 80 real-life groups). Experts: all 4. Side effects: list every one, Dulan decides. New trips: an idea list only. Suggestions: one at a time, every proven fault, with full reports (see the plan's "Reports" section).
+- Rule for the test: group size and hotel level never change the trip, only the price.
+- Kotiya stays frozen while testing. Every fix is measured on a scratch branch before it is proposed.
+- No AI in Kotiya (Dulan, 2026-12-15: "No need ai").
+
 ## 6. Open items (none blocks the freeze)
 
 | Item | Who | Note |
 | --- | --- | --- |
-| Merge PR #121 into `development` | Dulan | Then the live site updates |
+| Merge branch `docs/no-ai-kotiya` (docs only) | Dulan | Needs a pull request first |
 | Operator data checklist | Operator, then a data change | Yala's September closure dates; Minneriya or Kaudulla by month; Arugam Bay surf safety and coaches; teen age limits for surf and the Ella zipline; Ella rain in summer; Negombo hotels for Soft Landing |
 | Real hotels, prices, tickets, treatments | Owner | Replace the samples. Each is a data change (migration that fills existing rows; the live database is never re-seeded) |
 | May and October are weak months | Dulan | Few trips are great then. A new trip is a data change, but ask Dulan first |
