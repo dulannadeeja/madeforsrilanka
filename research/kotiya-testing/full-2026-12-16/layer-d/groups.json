@@ -1,0 +1,1934 @@
+[
+ {
+  "id": "G01",
+  "label": "Grandparents with two grandchildren aged 5 to 12 who want elephants and a beach.",
+  "answers": {
+   "who": "family",
+   "kids": "4,2",
+   "ages": "5-12",
+   "mon": 7,
+   "len": 14,
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "pace": [
+    "fewer"
+   ],
+   "sp": [],
+   "do": [
+    "elephant-transit-home",
+    "kosgoda-turtles"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Family trip, calm pace, few hotel changes, no Hard days; August is the dry south and east side so Yala-side stops are fine."
+ },
+ {
+  "id": "G02",
+  "label": "Parents with one toddler who need short drives and a hotel with a pool.",
+  "answers": {
+   "who": "family",
+   "kids": "2,1",
+   "ages": "u5",
+   "mon": 1,
+   "len": 10,
+   "feel": [
+    "beach"
+   ],
+   "pace": [
+    "fewer",
+    "easy"
+   ],
+   "sp": [
+    "pool"
+   ],
+   "do": [],
+   "level": "Boutique"
+  },
+  "expect": "Short drives, few moves, beach-heavy; no long days or hill climbs; pool shown in Good to know."
+ },
+ {
+  "id": "G03",
+  "label": "A single mum and her 15-year-old who want to learn surfing and see jungle.",
+  "answers": {
+   "who": "family",
+   "kids": "1,1",
+   "ages": "teen",
+   "mon": 3,
+   "len": 12,
+   "feel": [
+    "adv",
+    "wild"
+   ],
+   "pace": [],
+   "sp": [
+    "surf"
+   ],
+   "do": [
+    "weligama-surf",
+    "sinharaja"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Teen-friendly adventure with a surf stop on the south coast; April is fine for the south; normal pace."
+ },
+ {
+  "id": "G04",
+  "label": "Two parents with a 4-year-old and a 13-year-old at Christmas.",
+  "answers": {
+   "who": "family",
+   "kids": "2,2",
+   "ages": "mix",
+   "mon": 11,
+   "len": 16,
+   "feel": [
+    "hist",
+    "wild",
+    "beach"
+   ],
+   "pace": [],
+   "sp": [],
+   "do": [
+    "pinnawala",
+    "kandy-dance-show",
+    "madu-river"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Classic loop is fine for a first visit, December is peak so check price and the south coast side; pace calm because of the young child."
+ },
+ {
+  "id": "G05",
+  "label": "A family of five on a 3-week luxury trip, back in Sri Lanka after a first visit.",
+  "answers": {
+   "who": "family",
+   "kids": "2,3",
+   "ages": "5-12",
+   "mon": "none",
+   "len": 21,
+   "feel": [
+    "wild",
+    "tea",
+    "beach"
+   ],
+   "pace": [
+    "fewer"
+   ],
+   "sp": [
+    "been"
+   ],
+   "do": [
+    "horton-plains",
+    "unawatuna-jungle-beach"
+   ],
+   "level": "Luxury"
+  },
+  "expect": "Not the classic loop (been before); three weeks stretched without 1-night stops; luxury only changes the price."
+ },
+ {
+  "id": "G06",
+  "label": "Two adults, a grandmother and a baby on a short budget trip with some wellness.",
+  "answers": {
+   "who": "family",
+   "kids": "3,1",
+   "ages": "u5",
+   "mon": 5,
+   "len": 9,
+   "feel": [
+    "beach",
+    "ayur"
+   ],
+   "pace": [
+    "fewer"
+   ],
+   "sp": [],
+   "do": [],
+   "level": "Simple"
+  },
+  "expect": "Ayurveda tile with a baby: a gentle Ayurveda or calm coast trip; no heavy treatments for the child; June monsoon on the south-west so east or hills preferred."
+ },
+ {
+  "id": "G07",
+  "label": "Parents and two teens, one PADI-certified, who want diving and Sigiriya.",
+  "answers": {
+   "who": "family",
+   "kids": "2,2",
+   "ages": "teen",
+   "mon": 9,
+   "len": 14,
+   "feel": [
+    "adv",
+    "hist"
+   ],
+   "pace": [],
+   "sp": [
+    "diving"
+   ],
+   "do": [
+    "south-diving",
+    "pidurangala"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Teen adventure trip with a diving stop; October is shoulder season; moderate pace OK."
+ },
+ {
+  "id": "G08",
+  "label": "An extended family of 8 adults and 6 children of mixed ages for a reunion, one relative with a walking frame.",
+  "answers": {
+   "who": "family",
+   "kids": "8,6",
+   "ages": "mix",
+   "mon": 0,
+   "len": 20,
+   "feel": [
+    "loc",
+    "hist",
+    "wild"
+   ],
+   "pace": [
+    "fewer"
+   ],
+   "sp": [
+    "stepfree"
+   ],
+   "do": [
+    "village",
+    "anuradhapura"
+   ],
+   "level": "Simple"
+  },
+  "expect": "Largest family size; fewer hotel changes; step-free shown in Good to know; no Hard days; price is per big group."
+ },
+ {
+  "id": "G09",
+  "label": "A family with one 8-year-old on a one-week beach break in February.",
+  "answers": {
+   "who": "family",
+   "kids": "2,1",
+   "ages": "5-12",
+   "mon": 2,
+   "len": 7,
+   "feel": [
+    "beach"
+   ],
+   "pace": [],
+   "sp": [],
+   "do": [
+    "hikkaduwa-snorkel"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Short beach-led trip, easy; February is good on the south and west coast."
+ },
+ {
+  "id": "G10",
+  "label": "A dad with two teen daughters who love trains and tea and do not want hard hikes.",
+  "answers": {
+   "who": "family",
+   "kids": "1,2",
+   "ages": "teen",
+   "mon": 4,
+   "len": 11,
+   "feel": [
+    "tea",
+    "loc"
+   ],
+   "pace": [
+    "noclimb"
+   ],
+   "sp": [
+    "train"
+   ],
+   "do": [
+    "tea-plucking",
+    "ella-cooking"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Hill-country trip with a scenic train; no Hard climbs (no Ella Rock, Adam's Peak); May is wet in the south-west but the hills are fine."
+ },
+ {
+  "id": "G11",
+  "label": "Young parents with a 3-year-old taking 18 nights and ticking every gentle pace option.",
+  "answers": {
+   "who": "family",
+   "kids": "2,1",
+   "ages": "u5",
+   "mon": 6,
+   "len": 18,
+   "feel": [
+    "wild",
+    "hist",
+    "beach"
+   ],
+   "pace": [
+    "fewer",
+    "noclimb",
+    "easy"
+   ],
+   "sp": [],
+   "do": [],
+   "level": "Boutique"
+  },
+  "expect": "Slowest family pace; no 1-night stops; no Hard day; long days avoided; July favours east coast and cultural triangle."
+ },
+ {
+  "id": "G12",
+  "label": "A big family with four children aged 6 to 11 who spent a month planning wildlife and snorkelling.",
+  "answers": {
+   "who": "family",
+   "kids": "2,4",
+   "ages": "5-12",
+   "mon": 7,
+   "len": 28,
+   "feel": [
+    "wild",
+    "adv",
+    "beach"
+   ],
+   "pace": [],
+   "sp": [
+    "birds",
+    "snorkel"
+   ],
+   "do": [
+    "bundala",
+    "pigeon-island-snorkel",
+    "trinco-whales"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Long 28-night family trip; August east coast is great; children-friendly stops only."
+ },
+ {
+  "id": "G13",
+  "label": "A couple and their 16-year-old with only 5 nights, culture only, budget.",
+  "answers": {
+   "who": "family",
+   "kids": "2,1",
+   "ages": "teen",
+   "mon": 10,
+   "len": 5,
+   "feel": [
+    "hist"
+   ],
+   "pace": [],
+   "sp": [],
+   "do": [],
+   "level": "Simple"
+  },
+  "expect": "Very short family trip, cultural triangle loop or short classic; no excessive driving; November early season."
+ },
+ {
+  "id": "G14",
+  "label": "Three generations including a vegan grandmother and a 7-year-old.",
+  "answers": {
+   "who": "family",
+   "kids": "4,1",
+   "ages": "mix",
+   "mon": 8,
+   "len": 13,
+   "feel": [
+    "tea",
+    "wild"
+   ],
+   "pace": [
+    "easy"
+   ],
+   "sp": [
+    "vegan"
+   ],
+   "do": [
+    "gregory-lake",
+    "udawattakele"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Easy walking only, calm pace; vegan shown in Good to know; September fine for the hills."
+ },
+ {
+  "id": "G15",
+  "label": "A family on a sabbatical taking the maximum 35 nights with a luxury hotel level.",
+  "answers": {
+   "who": "family",
+   "kids": "2,2",
+   "ages": "5-12",
+   "mon": 3,
+   "len": 35,
+   "feel": [
+    "beach",
+    "loc",
+    "hist"
+   ],
+   "pace": [],
+   "sp": [],
+   "do": [
+    "colombo-tuk-tuk-tour",
+    "coast-train-colombo-galle"
+   ],
+   "level": "Luxury"
+  },
+  "expect": "Maximum nights: trip stretched sensibly without 1-night filler stops; luxury changes price only; April heat is fine."
+ },
+ {
+  "id": "G16",
+  "label": "A solo parent and a 2-year-old on the shortest 3-night break.",
+  "answers": {
+   "who": "family",
+   "kids": "1,1",
+   "ages": "u5",
+   "mon": 11,
+   "len": 3,
+   "feel": [
+    "beach"
+   ],
+   "pace": [
+    "fewer"
+   ],
+   "sp": [],
+   "do": [],
+   "level": "Simple"
+  },
+  "expect": "Shortest trip; one or two bases only; no long drive; budget."
+ },
+ {
+  "id": "G17",
+  "label": "Parents with a 5-year-old who are keen birdwatchers.",
+  "answers": {
+   "who": "family",
+   "kids": "2,1",
+   "ages": "mix",
+   "mon": 5,
+   "len": 10,
+   "feel": [
+    "wild"
+   ],
+   "pace": [],
+   "sp": [
+    "birds"
+   ],
+   "do": [
+    "bundala",
+    "sinharaja"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Birding stops; June is off-season in the south-west so Bundala or east; calm pace for the young child."
+ },
+ {
+  "id": "G18",
+  "label": "Three adults and three teens who all want surf, snorkel and no tough hikes.",
+  "answers": {
+   "who": "family",
+   "kids": "3,3",
+   "ages": "teen",
+   "mon": 1,
+   "len": 15,
+   "feel": [
+    "adv",
+    "beach",
+    "wild"
+   ],
+   "pace": [
+    "noclimb"
+   ],
+   "sp": [
+    "surf",
+    "snorkel"
+   ],
+   "do": [
+    "arugam-bay-surf",
+    "pigeon-island-snorkel"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "East coast in February is early season for Arugam Bay; surf chip leads; no Hard day."
+ },
+ {
+  "id": "G19",
+  "label": "A family where mum wants Ayurveda while the 9-year-old and dad see tea country.",
+  "answers": {
+   "who": "family",
+   "kids": "2,1",
+   "ages": "5-12",
+   "mon": 9,
+   "len": 12,
+   "feel": [
+    "ayur",
+    "tea"
+   ],
+   "pace": [],
+   "sp": [],
+   "do": [],
+   "level": "Boutique"
+  },
+  "expect": "Ayurveda tile plus a child: a trip that allows Ayurveda but should not force the child into treatments; family-friendly."
+ },
+ {
+  "id": "G20",
+  "label": "Two adults with five children all under five (twins and triplets) for a week.",
+  "answers": {
+   "who": "family",
+   "kids": "2,5",
+   "ages": "u5",
+   "mon": 4,
+   "len": 8,
+   "feel": [
+    "beach",
+    "wild"
+   ],
+   "pace": [
+    "fewer",
+    "easy"
+   ],
+   "sp": [
+    "pool"
+   ],
+   "do": [],
+   "level": "Boutique"
+  },
+  "expect": "Large child count; very easy pace; pool; no climbing; check the price per head for many small children."
+ },
+ {
+  "id": "G21",
+  "label": "A Tamil-heritage family with children aged 6 and 14 who want to visit Jaffna.",
+  "answers": {
+   "who": "family",
+   "kids": "2,2",
+   "ages": "mix",
+   "mon": 2,
+   "len": 24,
+   "feel": [
+    "hist",
+    "loc",
+    "wild"
+   ],
+   "pace": [],
+   "sp": [
+    "north"
+   ],
+   "do": [
+    "jaffna-city-temples",
+    "jaffna-food"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "North chip: a trip that includes Jaffna or a finding if none exists; February is dry in the north; long drives noted for children."
+ },
+ {
+  "id": "G22",
+  "label": "A Hindu family with a teenage son who want the Ramayana sites.",
+  "answers": {
+   "who": "family",
+   "kids": "2,1",
+   "ages": "teen",
+   "mon": 6,
+   "len": 9,
+   "feel": [
+    "adv"
+   ],
+   "pace": [
+    "noclimb"
+   ],
+   "sp": [
+    "ramayana"
+   ],
+   "do": [
+    "ravana-falls"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Ramayana chip leads to a Ramayana trip; no Hard climbs; July in hills is OK."
+ },
+ {
+  "id": "G23",
+  "label": "A solo dad with three children aged 6, 9 and 11 on a tight budget.",
+  "answers": {
+   "who": "family",
+   "kids": "1,3",
+   "ages": "5-12",
+   "mon": 0,
+   "len": 14,
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "pace": [
+    "fewer"
+   ],
+   "sp": [],
+   "do": [
+    "rekawa-turtle-watch",
+    "madu-river"
+   ],
+   "level": "Simple"
+  },
+  "expect": "Budget family trip with fewer moves; January is peak for the south coast."
+ },
+ {
+  "id": "G24",
+  "label": "Grandparents with two teen grandchildren in November, one grandparent using a stick.",
+  "answers": {
+   "who": "family",
+   "kids": "4,2",
+   "ages": "teen",
+   "mon": 10,
+   "len": 18,
+   "feel": [
+    "hist",
+    "tea",
+    "beach"
+   ],
+   "pace": [],
+   "sp": [
+    "train",
+    "stepfree"
+   ],
+   "do": [
+    "nine-arches",
+    "lunuganga"
+   ],
+   "level": "Luxury"
+  },
+  "expect": "Luxury hotels; step-free need in Good to know; train chip; no Hard days though the pace is not ticked."
+ },
+ {
+  "id": "G25",
+  "label": "A family with 6 nights in September who want elephants.",
+  "answers": {
+   "who": "family",
+   "kids": "2,2",
+   "ages": "5-12",
+   "mon": 8,
+   "len": 6,
+   "feel": [
+    "wild"
+   ],
+   "pace": [],
+   "sp": [],
+   "do": [
+    "kaudulla"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Short wildlife trip; September: Minneriya/Kaudulla gathering season is around August to October."
+ },
+ {
+  "id": "G26",
+  "label": "A vegan couple with a baby on a long relaxed trip.",
+  "answers": {
+   "who": "family",
+   "kids": "2,1",
+   "ages": "u5",
+   "mon": 3,
+   "len": 21,
+   "feel": [
+    "tea",
+    "loc",
+    "beach"
+   ],
+   "pace": [
+    "fewer"
+   ],
+   "sp": [
+    "vegan",
+    "pool"
+   ],
+   "do": [],
+   "level": "Boutique"
+  },
+  "expect": "Three weeks with few moves; vegan and pool in Good to know; baby friendly."
+ },
+ {
+  "id": "G27",
+  "label": "Two sisters' families together, 6 adults and 2 children, easy walking only.",
+  "answers": {
+   "who": "family",
+   "kids": "6,2",
+   "ages": "mix",
+   "mon": 5,
+   "len": 11,
+   "feel": [
+    "hist",
+    "wild"
+   ],
+   "pace": [
+    "easy"
+   ],
+   "sp": [],
+   "do": [
+    "mihintale",
+    "pinnawala"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Large group; easy walking; June cultural triangle is dry; no Hard days."
+ },
+ {
+  "id": "G28",
+  "label": "Parents and teens who have already done the classic loop and want something wilder.",
+  "answers": {
+   "who": "family",
+   "kids": "2,2",
+   "ages": "teen",
+   "mon": 11,
+   "len": 10,
+   "feel": [
+    "adv",
+    "wild",
+    "tea"
+   ],
+   "pace": [],
+   "sp": [
+    "been"
+   ],
+   "do": [
+    "kitulgala-canyoning",
+    "knuckles-trek"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Been chip: not the usual first-visit loop; Hard Knuckles tick may be fine for teens."
+ },
+ {
+  "id": "G29",
+  "label": "A mother and her 10-year-old with a flexible start date.",
+  "answers": {
+   "who": "family",
+   "kids": "1,1",
+   "ages": "5-12",
+   "mon": "none",
+   "len": 16,
+   "feel": [
+    "beach",
+    "hist"
+   ],
+   "pace": [
+    "fewer"
+   ],
+   "sp": [],
+   "do": [
+    "koneswaram-temple",
+    "nilaveli-marble-beach"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "No month: the planner should choose any sensible trip; east coast is seasonal so check the month note is gentle."
+ },
+ {
+  "id": "G30",
+  "label": "Mixed-age family with a 4-year-old and a 12-year-old who want to snorkel.",
+  "answers": {
+   "who": "family",
+   "kids": "3,2",
+   "ages": "mix",
+   "mon": 7,
+   "len": 14,
+   "feel": [
+    "loc",
+    "wild"
+   ],
+   "pace": [
+    "fewer",
+    "noclimb"
+   ],
+   "sp": [
+    "snorkel"
+   ],
+   "do": [
+    "hikkaduwa-snorkel",
+    "stilt-fishermen"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "August: south-west sea is rough so snorkel places may be closed; expect a 'not this month' line or east side."
+ },
+ {
+  "id": "G31",
+  "label": "A year-off family with one 14-year-old, easy walking, 35 nights.",
+  "answers": {
+   "who": "family",
+   "kids": "2,1",
+   "ages": "teen",
+   "mon": 0,
+   "len": 35,
+   "feel": [
+    "tea",
+    "hist",
+    "adv"
+   ],
+   "pace": [
+    "easy"
+   ],
+   "sp": [],
+   "do": [
+    "horton-plains",
+    "ritigala",
+    "ella-jeep"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Longest family trip with easy walking: stretched nights without Hard days; Ritigala and Horton Plains may carry a warning."
+ },
+ {
+  "id": "G32",
+  "label": "Two couples travelling with two toddlers, luxury, with a pool.",
+  "answers": {
+   "who": "family",
+   "kids": "2,2",
+   "ages": "u5",
+   "mon": 2,
+   "len": 12,
+   "feel": [
+    "wild",
+    "beach",
+    "tea"
+   ],
+   "pace": [
+    "fewer",
+    "noclimb"
+   ],
+   "sp": [
+    "birds",
+    "pool"
+   ],
+   "do": [],
+   "level": "Luxury"
+  },
+  "expect": "Calm pace, luxury price, no climb; a family trip rather than a honeymoon one."
+ },
+ {
+  "id": "G33",
+  "label": "A retired couple in their 60s who want beach days and a bit of history in February.",
+  "answers": {
+   "who": "couple",
+   "mon": 1,
+   "len": 10,
+   "feel": [
+    "beach",
+    "hist"
+   ],
+   "pace": [],
+   "sp": [],
+   "do": [
+    "lunuganga"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Classic first-visit trip, calm; 10 nights; south coast is in season."
+ },
+ {
+  "id": "G34",
+  "label": "A couple who dream of the Ella train ride and tea estates in July.",
+  "answers": {
+   "who": "couple",
+   "mon": 6,
+   "len": 14,
+   "feel": [
+    "wild",
+    "tea"
+   ],
+   "pace": [
+    "noclimb"
+   ],
+   "sp": [
+    "train"
+   ],
+   "do": [
+    "tea-plucking",
+    "nine-arches"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Hill-country trip with scenic train; no Hard climbs; July is dry in the hills."
+ },
+ {
+  "id": "G35",
+  "label": "Budget-minded couple with no dates and only a week.",
+  "answers": {
+   "who": "couple",
+   "mon": "none",
+   "len": 7,
+   "feel": [
+    "loc"
+   ],
+   "pace": [],
+   "sp": [],
+   "do": [
+    "village"
+   ],
+   "level": "Simple"
+  },
+  "expect": "Short trip; sensible default season; low price."
+ },
+ {
+  "id": "G36",
+  "label": "A couple of divers who want two diving stops in October on a luxury level.",
+  "answers": {
+   "who": "couple",
+   "mon": 9,
+   "len": 18,
+   "feel": [
+    "adv",
+    "wild",
+    "beach"
+   ],
+   "pace": [],
+   "sp": [
+    "diving",
+    "snorkel"
+   ],
+   "do": [
+    "south-diving",
+    "hikkaduwa-snorkel"
+   ],
+   "level": "Luxury"
+  },
+  "expect": "Diving chip leads; October is shoulder season for the south; luxury is price only."
+ },
+ {
+  "id": "G37",
+  "label": "A vegan couple in May who want Ayurveda for three weeks.",
+  "answers": {
+   "who": "couple",
+   "mon": 4,
+   "len": 21,
+   "feel": [
+    "hist",
+    "ayur"
+   ],
+   "pace": [
+    "fewer"
+   ],
+   "sp": [
+    "vegan"
+   ],
+   "do": [],
+   "level": "Boutique"
+  },
+  "expect": "21 nights with Ayurveda tile gives the long Ayurveda trip; vegan in Good to know; May is wet in the south-west."
+ },
+ {
+  "id": "G38",
+  "label": "A couple back in Sri Lanka who want the Ramayana trail without hard hikes.",
+  "answers": {
+   "who": "couple",
+   "mon": 11,
+   "len": 12,
+   "feel": [
+    "tea",
+    "adv"
+   ],
+   "pace": [
+    "noclimb"
+   ],
+   "sp": [
+    "ramayana",
+    "been"
+   ],
+   "do": [
+    "ravana-falls"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Ramayana chip; been-before drops the classic loop; December fine in the hills."
+ },
+ {
+  "id": "G39",
+  "label": "A couple with only 4 nights in April who want a beach and a pool.",
+  "answers": {
+   "who": "couple",
+   "mon": 3,
+   "len": 4,
+   "feel": [
+    "beach"
+   ],
+   "pace": [
+    "easy"
+   ],
+   "sp": [
+    "pool"
+   ],
+   "do": [],
+   "level": "Simple"
+  },
+  "expect": "Very short beach trip; one base; April is hot but fine."
+ },
+ {
+  "id": "G40",
+  "label": "Two bird-lovers who want the far north and the bird sites over 25 nights in September.",
+  "answers": {
+   "who": "couple",
+   "mon": 8,
+   "len": 25,
+   "feel": [
+    "wild",
+    "loc",
+    "hist"
+   ],
+   "pace": [],
+   "sp": [
+    "north",
+    "birds"
+   ],
+   "do": [
+    "jaffna-city-temples",
+    "vankalai-flamingos"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "North and birds chips (north chip is first in order? birds is first); long trip; north is dry in September."
+ },
+ {
+  "id": "G41",
+  "label": "Honeymooners who surf and want a luxury beach hotel in January.",
+  "answers": {
+   "who": "honeymoon",
+   "mon": 0,
+   "len": 12,
+   "feel": [
+    "beach",
+    "wild"
+   ],
+   "pace": [],
+   "sp": [
+    "surf"
+   ],
+   "do": [
+    "weligama-surf",
+    "hiriketiya"
+   ],
+   "level": "Luxury"
+  },
+  "expect": "Honeymoon trip with a south coast surf stop; romance beach; luxury price only."
+ },
+ {
+  "id": "G42",
+  "label": "Honeymooners in June, when the south-west is stormy, who want sea and cool hills.",
+  "answers": {
+   "who": "honeymoon",
+   "mon": 5,
+   "len": 10,
+   "feel": [
+    "beach",
+    "tea"
+   ],
+   "pace": [
+    "fewer"
+   ],
+   "sp": [],
+   "do": [],
+   "level": "Boutique"
+  },
+  "expect": "Summer honeymoon variant (east or hills); few hotel changes; not the south-west beach week."
+ },
+ {
+  "id": "G43",
+  "label": "Honeymooners who want the Ella train and a hidden beach in November.",
+  "answers": {
+   "who": "honeymoon",
+   "mon": 10,
+   "len": 14,
+   "feel": [
+    "hist",
+    "tea",
+    "beach"
+   ],
+   "pace": [],
+   "sp": [
+    "train"
+   ],
+   "do": [
+    "gregory-lake",
+    "secret-beach"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Honeymoon main trip with train; November early season."
+ },
+ {
+  "id": "G44",
+  "label": "A short luxury honeymoon with a private pool.",
+  "answers": {
+   "who": "honeymoon",
+   "mon": 2,
+   "len": 7,
+   "feel": [
+    "beach"
+   ],
+   "pace": [
+    "easy"
+   ],
+   "sp": [
+    "pool"
+   ],
+   "do": [],
+   "level": "Luxury"
+  },
+  "expect": "Beach romance short trip; 7 nights; pool shown; easy pace."
+ },
+ {
+  "id": "G45",
+  "label": "Newlyweds with open dates who want 3 weeks of Ayurveda and sea.",
+  "answers": {
+   "who": "honeymoon",
+   "mon": "none",
+   "len": 21,
+   "feel": [
+    "ayur",
+    "beach"
+   ],
+   "pace": [],
+   "sp": [],
+   "do": [],
+   "level": "Boutique"
+  },
+  "expect": "Ayurveda tile with honeymoon group: check which trip wins (honeymoon-only vs Ayurveda); 21 nights."
+ },
+ {
+  "id": "G46",
+  "label": "Diving honeymooners in August who prefer the east coast.",
+  "answers": {
+   "who": "honeymoon",
+   "mon": 7,
+   "len": 15,
+   "feel": [
+    "adv",
+    "wild"
+   ],
+   "pace": [],
+   "sp": [
+    "diving",
+    "snorkel"
+   ],
+   "do": [
+    "pigeon-island-snorkel",
+    "trinco-whales"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "East coast in August is the season; honeymoon trip that includes Trincomalee; snorkel and diving chips."
+ },
+ {
+  "id": "G47",
+  "label": "Budget honeymooners, vegan, no climbing, December.",
+  "answers": {
+   "who": "honeymoon",
+   "mon": 11,
+   "len": 9,
+   "feel": [
+    "loc",
+    "hist"
+   ],
+   "pace": [
+    "noclimb"
+   ],
+   "sp": [
+    "vegan"
+   ],
+   "do": [
+    "negombo-lagoon-catamaran"
+   ],
+   "level": "Simple"
+  },
+  "expect": "Honeymoon trip even on a budget; vegan note; no Hard day."
+ },
+ {
+  "id": "G48",
+  "label": "A year-long-engaged couple on a 35-night luxury honeymoon, one using a wheelchair part-time.",
+  "answers": {
+   "who": "honeymoon",
+   "mon": 3,
+   "len": 35,
+   "feel": [
+    "beach",
+    "wild",
+    "hist"
+   ],
+   "pace": [
+    "fewer"
+   ],
+   "sp": [
+    "been",
+    "stepfree"
+   ],
+   "do": [],
+   "level": "Luxury"
+  },
+  "expect": "Long honeymoon, step-free note, fewer moves; been chip removes the classic loop."
+ },
+ {
+  "id": "G49",
+  "label": "A 28-year-old backpacker on a budget who loves street food and temples.",
+  "answers": {
+   "who": "solo",
+   "mon": 0,
+   "len": 10,
+   "feel": [
+    "hist",
+    "loc"
+   ],
+   "pace": [],
+   "sp": [],
+   "do": [
+    "colombo-street-food-tour"
+   ],
+   "level": "Simple"
+  },
+  "expect": "Solo-friendly mid-length trip, budget; January is dry on the west and south."
+ },
+ {
+  "id": "G50",
+  "label": "A solo traveller aged 70 who wants trains and cool hills at a gentle pace.",
+  "answers": {
+   "who": "solo",
+   "mon": 4,
+   "len": 14,
+   "feel": [
+    "tea",
+    "wild"
+   ],
+   "pace": [
+    "easy"
+   ],
+   "sp": [
+    "train"
+   ],
+   "do": [
+    "tea-plucking",
+    "horton-plains"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Easy walking only; hill country; May hill weather is mixed; avoid Hard days and long drives."
+ },
+ {
+  "id": "G51",
+  "label": "A solo surfer and diver with 3 weeks in October.",
+  "answers": {
+   "who": "solo",
+   "mon": 9,
+   "len": 21,
+   "feel": [
+    "adv",
+    "beach"
+   ],
+   "pace": [],
+   "sp": [
+    "surf",
+    "diving"
+   ],
+   "do": [
+    "weligama-surf",
+    "south-diving"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Surf chip leads; solo trip; October south is shoulder season."
+ },
+ {
+  "id": "G52",
+  "label": "A solo traveller with 5 nights and no fixed month.",
+  "answers": {
+   "who": "solo",
+   "mon": "none",
+   "len": 5,
+   "feel": [
+    "beach"
+   ],
+   "pace": [],
+   "sp": [],
+   "do": [],
+   "level": "Simple"
+  },
+  "expect": "Short solo beach trip."
+ },
+ {
+  "id": "G53",
+  "label": "A solo woman who wants a vegan Ayurveda retreat and quiet tea hills.",
+  "answers": {
+   "who": "solo",
+   "mon": 2,
+   "len": 12,
+   "feel": [
+    "ayur",
+    "tea"
+   ],
+   "pace": [
+    "fewer"
+   ],
+   "sp": [
+    "vegan"
+   ],
+   "do": [],
+   "level": "Boutique"
+  },
+  "expect": "Ayurveda trip at 12 nights (mid retreat); vegan in Good to know; solo-friendly."
+ },
+ {
+  "id": "G54",
+  "label": "A solo pilgrim in July following the Ramayana trail without climbing.",
+  "answers": {
+   "who": "solo",
+   "mon": 6,
+   "len": 8,
+   "feel": [
+    "hist",
+    "adv"
+   ],
+   "pace": [
+    "noclimb"
+   ],
+   "sp": [
+    "ramayana"
+   ],
+   "do": [
+    "ravana-falls"
+   ],
+   "level": "Simple"
+  },
+  "expect": "Ramayana chip trip; no Hard days; 8 nights."
+ },
+ {
+  "id": "G55",
+  "label": "A solo photographer who wants a month including Jaffna and birds in August.",
+  "answers": {
+   "who": "solo",
+   "mon": 7,
+   "len": 30,
+   "feel": [
+    "wild",
+    "loc",
+    "hist"
+   ],
+   "pace": [],
+   "sp": [
+    "north",
+    "birds"
+   ],
+   "do": [
+    "jaffna-food",
+    "bundala",
+    "delft-nainativu-islands"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Long solo trip; north chip; August is good on the east and north."
+ },
+ {
+  "id": "G56",
+  "label": "A solo wheelchair user aged 40 on a short luxury trip.",
+  "answers": {
+   "who": "solo",
+   "mon": 11,
+   "len": 6,
+   "feel": [
+    "wild"
+   ],
+   "pace": [
+    "fewer"
+   ],
+   "sp": [
+    "stepfree"
+   ],
+   "do": [
+    "peradeniya-gardens"
+   ],
+   "level": "Luxury"
+  },
+  "expect": "Step-free in Good to know; fewer moves; no Hard days; short drives."
+ },
+ {
+  "id": "G57",
+  "label": "A solo traveller who has been before and wants slow hill country.",
+  "answers": {
+   "who": "solo",
+   "mon": 10,
+   "len": 16,
+   "feel": [
+    "tea",
+    "loc"
+   ],
+   "pace": [
+    "noclimb",
+    "easy"
+   ],
+   "sp": [
+    "been"
+   ],
+   "do": [
+    "ella-cooking",
+    "lipton-seat"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Been chip; no climb and easy; avoid the classic loop."
+ },
+ {
+  "id": "G58",
+  "label": "Two friends on a surf trip in April, budget.",
+  "answers": {
+   "who": "friends",
+   "size": 2,
+   "mon": 3,
+   "len": 10,
+   "feel": [
+    "adv",
+    "beach"
+   ],
+   "pace": [],
+   "sp": [
+    "surf"
+   ],
+   "do": [
+    "arugam-bay-surf"
+   ],
+   "level": "Simple"
+  },
+  "expect": "Friends trip, surf chip; April south is end of season, east beginning."
+ },
+ {
+  "id": "G59",
+  "label": "Two female friends who want the train and Horton Plains in February.",
+  "answers": {
+   "who": "friends",
+   "size": 2,
+   "mon": 1,
+   "len": 14,
+   "feel": [
+    "wild",
+    "tea"
+   ],
+   "pace": [],
+   "sp": [
+    "train"
+   ],
+   "do": [
+    "ella-zipline",
+    "horton-plains"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Hill country in February; friends 2."
+ },
+ {
+  "id": "G60",
+  "label": "Two friends with 5 nights in November.",
+  "answers": {
+   "who": "friends",
+   "size": 2,
+   "mon": 10,
+   "len": 5,
+   "feel": [
+    "beach",
+    "loc"
+   ],
+   "pace": [],
+   "sp": [],
+   "do": [],
+   "level": "Simple"
+  },
+  "expect": "Short friends trip."
+ },
+ {
+  "id": "G61",
+  "label": "Four friends in July who want wildlife and snorkelling.",
+  "answers": {
+   "who": "friends",
+   "size": 4,
+   "mon": 6,
+   "len": 12,
+   "feel": [
+    "adv",
+    "wild"
+   ],
+   "pace": [],
+   "sp": [
+    "birds",
+    "snorkel"
+   ],
+   "do": [
+    "bundala",
+    "pigeon-island-snorkel"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "East coast in July; friends 4."
+ },
+ {
+  "id": "G62",
+  "label": "Four friends over 40 who want the north in October, no hard hikes.",
+  "answers": {
+   "who": "friends",
+   "size": 4,
+   "mon": 9,
+   "len": 18,
+   "feel": [
+    "hist",
+    "adv",
+    "loc"
+   ],
+   "pace": [
+    "noclimb"
+   ],
+   "sp": [
+    "north"
+   ],
+   "do": [
+    "jaffna-city-temples",
+    "mannar-baobab-adams-bridge"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "North chip; October; no Hard."
+ },
+ {
+  "id": "G63",
+  "label": "Six friends on a 21-night budget trip.",
+  "answers": {
+   "who": "friends",
+   "size": 6,
+   "mon": 7,
+   "len": 21,
+   "feel": [
+    "adv",
+    "beach",
+    "loc"
+   ],
+   "pace": [],
+   "sp": [],
+   "do": [
+    "bentota-watersports",
+    "hiriketiya"
+   ],
+   "level": "Simple"
+  },
+  "expect": "Friends 6, long; budget; stretches nights without 1-night stops."
+ },
+ {
+  "id": "G64",
+  "label": "Six friends who dive, in January.",
+  "answers": {
+   "who": "friends",
+   "size": 6,
+   "mon": 0,
+   "len": 9,
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "pace": [
+    "fewer"
+   ],
+   "sp": [
+    "diving"
+   ],
+   "do": [
+    "south-diving",
+    "kosgoda-turtles"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Diving chip; friends trip; fewer moves."
+ },
+ {
+  "id": "G65",
+  "label": "Eight friends from a yoga club, vegan, wanting a pool.",
+  "answers": {
+   "who": "friends",
+   "size": 8,
+   "mon": 4,
+   "len": 14,
+   "feel": [
+    "hist",
+    "loc",
+    "tea"
+   ],
+   "pace": [],
+   "sp": [
+    "vegan",
+    "pool"
+   ],
+   "do": [
+    "colombo-cooking-class",
+    "village"
+   ],
+   "level": "Simple"
+  },
+  "expect": "Largest friends group; vegan and pool in Good to know; May monsoon in the south-west."
+ },
+ {
+  "id": "G66",
+  "label": "Eight friends on a month-long December surf trip.",
+  "answers": {
+   "who": "friends",
+   "size": 8,
+   "mon": 11,
+   "len": 28,
+   "feel": [
+    "adv",
+    "wild",
+    "beach"
+   ],
+   "pace": [],
+   "sp": [
+    "surf",
+    "snorkel"
+   ],
+   "do": [
+    "weligama-surf",
+    "kalpitiya-kitesurfing"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Maximum friends size, 28 nights; December peak."
+ },
+ {
+  "id": "G67",
+  "label": "Three friends who have been before and want the east coast in June.",
+  "answers": {
+   "who": "friends",
+   "size": 3,
+   "mon": 5,
+   "len": 16,
+   "feel": [
+    "beach",
+    "hist"
+   ],
+   "pace": [],
+   "sp": [
+    "been"
+   ],
+   "do": [
+    "koneswaram-temple"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Been chip; June east coast is the season."
+ },
+ {
+  "id": "G68",
+  "label": "Five friends in September who want to see Ramayana sites.",
+  "answers": {
+   "who": "friends",
+   "size": 5,
+   "mon": 8,
+   "len": 7,
+   "feel": [
+    "tea",
+    "adv"
+   ],
+   "pace": [
+    "noclimb"
+   ],
+   "sp": [
+    "ramayana"
+   ],
+   "do": [
+    "ravana-falls"
+   ],
+   "level": "Simple"
+  },
+  "expect": "Ramayana chip; no Hard."
+ },
+ {
+  "id": "G69",
+  "label": "Seven friends over 35 nights, luxury, with a north chip and a Ramayana chip.",
+  "answers": {
+   "who": "friends",
+   "size": 7,
+   "mon": 2,
+   "len": 35,
+   "feel": [
+    "loc",
+    "hist",
+    "wild"
+   ],
+   "pace": [],
+   "sp": [
+    "north",
+    "ramayana"
+   ],
+   "do": [
+    "jaffna-city-temples",
+    "ravana-falls"
+   ],
+   "level": "Luxury"
+  },
+  "expect": "Longest friends trip; two chips: the first in the SPECIALS order decides (ramayana before north); luxury is price only."
+ },
+ {
+  "id": "G70",
+  "label": "A wheelchair user and a friend in September.",
+  "answers": {
+   "who": "friends",
+   "size": 2,
+   "mon": 8,
+   "len": 11,
+   "feel": [
+    "hist",
+    "tea"
+   ],
+   "pace": [
+    "fewer",
+    "easy"
+   ],
+   "sp": [
+    "stepfree"
+   ],
+   "do": [
+    "peradeniya-gardens",
+    "gregory-lake"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Step-free in Good to know; easy pace; no Hard days; short drives; hills and Kandy."
+ },
+ {
+  "id": "G71",
+  "label": "A retired couple travelling slowly with a walking stick.",
+  "answers": {
+   "who": "slow",
+   "ssize": 2,
+   "mon": 1,
+   "len": 14,
+   "feel": [
+    "tea",
+    "hist"
+   ],
+   "pace": [
+    "easy"
+   ],
+   "sp": [
+    "train"
+   ],
+   "do": [
+    "tea-plucking",
+    "gregory-lake"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Slow trip, easy walking, no Hard days, few moves."
+ },
+ {
+  "id": "G72",
+  "label": "Two sisters in their 70s who want Ayurveda in May.",
+  "answers": {
+   "who": "slow",
+   "ssize": 2,
+   "mon": 4,
+   "len": 10,
+   "feel": [
+    "ayur",
+    "beach"
+   ],
+   "pace": [
+    "fewer"
+   ],
+   "sp": [
+    "vegan"
+   ],
+   "do": [],
+   "level": "Boutique"
+  },
+  "expect": "Ayurveda trip at 10 nights; slow group; vegan."
+ },
+ {
+  "id": "G73",
+  "label": "Five seniors from a church group, one in a wheelchair.",
+  "answers": {
+   "who": "slow",
+   "ssize": 5,
+   "mon": 10,
+   "len": 12,
+   "feel": [
+    "hist",
+    "loc"
+   ],
+   "pace": [
+    "noclimb",
+    "easy"
+   ],
+   "sp": [
+    "stepfree"
+   ],
+   "do": [
+    "anuradhapura",
+    "village"
+   ],
+   "level": "Simple"
+  },
+  "expect": "Slow group size 5; step-free; no climb; budget."
+ },
+ {
+  "id": "G74",
+  "label": "Eight retirees on a gentle 16-night tour with pools.",
+  "answers": {
+   "who": "slow",
+   "ssize": 8,
+   "mon": 3,
+   "len": 16,
+   "feel": [
+    "wild",
+    "tea",
+    "beach"
+   ],
+   "pace": [
+    "fewer"
+   ],
+   "sp": [
+    "pool"
+   ],
+   "do": [
+    "madu-river"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Largest slow group; few moves; April."
+ },
+ {
+  "id": "G75",
+  "label": "A wealthy older couple wanting a long Ayurveda stay with no fixed date.",
+  "answers": {
+   "who": "slow",
+   "ssize": 2,
+   "mon": "none",
+   "len": 21,
+   "feel": [
+    "ayur",
+    "tea"
+   ],
+   "pace": [],
+   "sp": [],
+   "do": [],
+   "level": "Luxury"
+  },
+  "expect": "Winter-sun/long Ayurveda; luxury; slow."
+ },
+ {
+  "id": "G76",
+  "label": "A couple who winter abroad for 35 nights and have been before.",
+  "answers": {
+   "who": "slow",
+   "ssize": 2,
+   "mon": 6,
+   "len": 35,
+   "feel": [
+    "wild",
+    "hist",
+    "tea"
+   ],
+   "pace": [
+    "fewer",
+    "easy"
+   ],
+   "sp": [
+    "been"
+   ],
+   "do": [],
+   "level": "Boutique"
+  },
+  "expect": "Longest slow trip; been chip; no 1-night stops."
+ },
+ {
+  "id": "G77",
+  "label": "Three friends in their 80s who want 6 quiet beach nights in September.",
+  "answers": {
+   "who": "slow",
+   "ssize": 3,
+   "mon": 8,
+   "len": 6,
+   "feel": [
+    "beach"
+   ],
+   "pace": [
+    "fewer",
+    "noclimb"
+   ],
+   "sp": [],
+   "do": [],
+   "level": "Simple"
+  },
+  "expect": "Short slow trip; one or two bases; September south-west is off-season, east side OK."
+ },
+ {
+  "id": "G78",
+  "label": "Four older travellers wanting train rides and street food, easy walking.",
+  "answers": {
+   "who": "slow",
+   "ssize": 4,
+   "mon": 0,
+   "len": 9,
+   "feel": [
+    "loc",
+    "hist",
+    "tea"
+   ],
+   "pace": [
+    "easy"
+   ],
+   "sp": [
+    "train",
+    "vegan"
+   ],
+   "do": [
+    "coast-train-colombo-galle",
+    "colombo-street-food-tour"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Train chip; vegan; January."
+ },
+ {
+  "id": "G79",
+  "label": "A birdwatching club of six in December.",
+  "answers": {
+   "who": "slow",
+   "ssize": 6,
+   "mon": 11,
+   "len": 13,
+   "feel": [
+    "wild",
+    "beach"
+   ],
+   "pace": [
+    "noclimb"
+   ],
+   "sp": [
+    "birds",
+    "snorkel"
+   ],
+   "do": [
+    "bundala",
+    "hikkaduwa-snorkel"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "Birds chip; slow group of 6; December south coast is in season."
+ },
+ {
+  "id": "G80",
+  "label": "Two slow travellers (one with a pacemaker) who want Jaffna in March.",
+  "answers": {
+   "who": "slow",
+   "ssize": 2,
+   "mon": 2,
+   "len": 11,
+   "feel": [
+    "adv",
+    "hist"
+   ],
+   "pace": [],
+   "sp": [
+    "north"
+   ],
+   "do": [
+    "delft-nainativu-islands"
+   ],
+   "level": "Boutique"
+  },
+  "expect": "North chip; slow so long drives to the north should be flagged; no Hard day."
+ }
+]
