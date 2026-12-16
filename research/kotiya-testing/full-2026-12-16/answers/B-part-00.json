@@ -1,0 +1,25 @@
+{
+ "layer": "B",
+ "part": 0,
+ "parts": 1,
+ "pairwise": {
+  "params": {
+   "group": 23,
+   "tiles": 49,
+   "month": 13,
+   "nights": 6,
+   "pace": 8,
+   "level": 3,
+   "chip": 9,
+   "need": 4
+  },
+  "required": 4960,
+  "covered": 4960,
+  "rows": 1127
+ },
+ "answers": 1127,
+ "priced": 1127,
+ "fails": {},
+ "loadMs": 4576,
+ "ms": 17895
+}

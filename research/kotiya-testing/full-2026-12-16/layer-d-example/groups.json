@@ -1,0 +1,5 @@
+[
+ { "id": "x1", "label": "Runner example (not an expert group): grandparents and two grandchildren aged 5-12, March, 10 nights", "answers": { "who": "family", "kids": "2,2", "ages": "5-12", "pace": ["fewer"], "mon": 2, "len": 10, "feel": ["wild", "beach"], "sp": ["stepfree"], "level": "Boutique" } },
+ { "id": "x2", "label": "Runner example (not an expert group): honeymooners who surf, August, 12 nights", "answers": { "who": "honeymoon", "pace": [], "mon": 7, "len": 12, "feel": ["beach", "adv"], "sp": ["surf"], "level": "Luxury" } },
+ { "id": "x3", "label": "Runner example (not an expert group): solo traveller, easy walking, November, 7 nights", "answers": { "who": "solo", "pace": ["easy"], "mon": 10, "len": 7, "feel": ["hist"], "sp": [], "level": "Simple" } }
+]

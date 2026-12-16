@@ -1,0 +1,1194 @@
+{
+ "trips": {
+  "the-classic": {
+   "name": "First Love",
+   "nights": 7,
+   "main": "hist",
+   "whoFor": [
+    "couples",
+    "families",
+    "friends",
+    "solo"
+   ],
+   "flags": [
+    "classic-loop",
+    "start-main"
+   ],
+   "season": {
+    "great": [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    "ok": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "okNote": "Some rain is possible this month, and the south-west sea can be rough from May to October"
+   }
+  },
+  "deep-dive": {
+   "name": "Heart of the Island",
+   "nights": 11,
+   "main": "hist",
+   "whoFor": [
+    "slow",
+    "couples"
+   ],
+   "flags": [
+    "classic-loop",
+    "start-main"
+   ],
+   "season": {
+    "great": [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    "ok": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "okNote": "Some rain is possible this month, and the south-west sea can be rough from May to October"
+   }
+  },
+  "full-island": {
+   "name": "Two Weeks in Paradise",
+   "nights": 14,
+   "main": "hist",
+   "whoFor": [
+    "couples",
+    "families",
+    "solo",
+    "friends"
+   ],
+   "flags": [
+    "classic-loop",
+    "start-main"
+   ],
+   "season": {
+    "great": [
+     11,
+     0,
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8
+    ],
+    "ok": [
+     4,
+     9,
+     10
+    ],
+    "okNote": "Some rain is possible this month"
+   }
+  },
+  "honeymoon": {
+   "name": "Honeymoon Bliss",
+   "nights": 9,
+   "main": null,
+   "whoFor": [
+    "couples"
+   ],
+   "flags": [
+    "honeymoon-only",
+    "honeymoon-trip",
+    "classic-loop"
+   ],
+   "season": {
+    "great": [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    "ok": [
+     4,
+     9,
+     10
+    ],
+    "okNote": "Some rain is possible this month"
+   }
+  },
+  "wildlife-whales": {
+   "name": "Leopards & Whales",
+   "nights": 5,
+   "main": "wild",
+   "whoFor": [
+    "couples",
+    "families",
+    "friends",
+    "solo"
+   ],
+   "flags": [],
+   "season": {
+    "great": [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    "ok": [
+     4,
+     10
+    ],
+    "okNote": "Whales are less likely this month"
+   }
+  },
+  "culture-temples": {
+   "name": "Culture & Temples",
+   "nights": 5,
+   "main": "hist",
+   "whoFor": [
+    "slow",
+    "solo"
+   ],
+   "flags": [],
+   "season": null
+  },
+  "slow-gentle": {
+   "name": "Gentle Island",
+   "nights": 12,
+   "main": "tea",
+   "whoFor": [
+    "slow",
+    "couples"
+   ],
+   "flags": [],
+   "season": {
+    "great": [
+     11,
+     0,
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8
+    ],
+    "ok": [
+     4,
+     9,
+     10
+    ],
+    "okNote": "Some rain is possible this month"
+   }
+  },
+  "green-season-east": {
+   "name": "A Week on the Sunrise Coast",
+   "nights": 8,
+   "main": "beach",
+   "whoFor": [
+    "couples",
+    "families",
+    "friends"
+   ],
+   "flags": [
+    "start-summer"
+   ],
+   "season": {
+    "great": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "ok": [
+     3,
+     4,
+     9
+    ],
+    "okNote": "Good, with some showers"
+   }
+  },
+  "ramayana-trail": {
+   "name": "In the Footsteps of Sita",
+   "nights": 7,
+   "main": "hist",
+   "whoFor": [
+    "families",
+    "couples",
+    "friends",
+    "solo"
+   ],
+   "flags": [],
+   "season": {
+    "great": [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7,
+     8
+    ],
+    "ok": [
+     4,
+     5,
+     9,
+     10,
+     11
+    ],
+    "okNote": "Some rain in the hills this month"
+   }
+  },
+  "tea-hills-trains": {
+   "name": "Misty Hills & the Blue Train",
+   "nights": 4,
+   "main": "tea",
+   "whoFor": [
+    "couples",
+    "solo",
+    "slow"
+   ],
+   "flags": [],
+   "season": {
+    "great": [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7,
+     8
+    ],
+    "ok": [
+     4,
+     5,
+     9,
+     10,
+     11
+    ],
+    "okNote": "Some rain in the hills this month"
+   }
+  },
+  "hills-sea-breeze": {
+   "name": "Misty Hills & Sea Breeze",
+   "nights": 6,
+   "main": "tea",
+   "whoFor": [
+    "couples",
+    "solo",
+    "slow"
+   ],
+   "flags": [],
+   "season": {
+    "great": [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    "ok": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "okNote": "Some rain is possible this month, and the south-west sea can be rough from May to October"
+   }
+  },
+  "beach-romance": {
+   "name": "Barefoot South Coast",
+   "nights": 4,
+   "main": "beach",
+   "whoFor": [
+    "couples",
+    "slow"
+   ],
+   "flags": [
+    "honeymoon-trip"
+   ],
+   "season": {
+    "great": [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    "ok": [
+     4,
+     9,
+     10
+    ],
+    "okNote": "Some rain is possible this month"
+   }
+  },
+  "family-island": {
+   "name": "Little Explorers",
+   "nights": 12,
+   "main": "wild",
+   "whoFor": [
+    "families"
+   ],
+   "flags": [
+    "family-named",
+    "classic-loop"
+   ],
+   "season": {
+    "great": [
+     11,
+     0,
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8
+    ],
+    "ok": [
+     4,
+     9,
+     10
+    ],
+    "okNote": "Some rain is possible this month"
+   }
+  },
+  "surf-chill": {
+   "name": "Ride the Waves",
+   "nights": 10,
+   "main": "beach",
+   "whoFor": [
+    "friends",
+    "solo",
+    "couples"
+   ],
+   "flags": [],
+   "season": {
+    "great": [
+     10,
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    "ok": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "okNote": "From May to September we surf at Arugam Bay instead"
+   }
+  },
+  "kandy-perahera": {
+   "name": "Night of a Thousand Drums",
+   "nights": 6,
+   "main": "hist",
+   "whoFor": [
+    "families",
+    "couples",
+    "friends",
+    "slow",
+    "solo"
+   ],
+   "flags": [],
+   "season": {
+    "great": [
+     6,
+     7
+    ],
+    "ok": [],
+    "okNote": null
+   }
+  },
+  "kandy-stopover": {
+   "name": "48 Hours in the Hill Capital",
+   "nights": 2,
+   "main": "hist",
+   "whoFor": [
+    "solo",
+    "couples",
+    "slow",
+    "friends"
+   ],
+   "flags": [],
+   "season": {
+    "great": [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7,
+     8
+    ],
+    "ok": [
+     4,
+     5,
+     9,
+     10,
+     11
+    ],
+    "okNote": "Some rain in the hills this month"
+   }
+  },
+  "grand-island": {
+   "name": "The Long Way Round",
+   "nights": 21,
+   "main": "hist",
+   "whoFor": [
+    "slow",
+    "couples"
+   ],
+   "flags": [
+    "start-main"
+   ],
+   "season": {
+    "great": [
+     11,
+     0,
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8
+    ],
+    "ok": [
+     4,
+     9,
+     10
+    ],
+    "okNote": "Some rain is possible this month"
+   }
+  },
+  "winter-sun": {
+   "name": "A Month in the Sun",
+   "nights": 28,
+   "main": "beach",
+   "whoFor": [
+    "slow",
+    "couples"
+   ],
+   "flags": [
+    "start-main",
+    "treatment-optional",
+    "ayur-summer-long",
+    "ayurveda"
+   ],
+   "season": {
+    "great": [
+     11,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "ok": [
+     9,
+     10
+    ],
+    "okNote": "Some rain is possible in October and November"
+   }
+  },
+  "ayurveda-retreat": {
+   "name": "Heal & Restore",
+   "nights": 14,
+   "main": "ayur",
+   "whoFor": [
+    "slow",
+    "couples",
+    "solo"
+   ],
+   "flags": [
+    "fixed-nights",
+    "ayurveda"
+   ],
+   "season": {
+    "great": [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    "ok": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "okNote": "Treatments run all year; the sea is rough May–Oct"
+   }
+  },
+  "summer-island": {
+   "name": "Sunrise Coast & Ancient Kings",
+   "nights": 12,
+   "main": "beach",
+   "whoFor": [
+    "couples",
+    "friends",
+    "solo"
+   ],
+   "flags": [
+    "start-summer"
+   ],
+   "season": {
+    "great": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "ok": [
+     3,
+     4,
+     9
+    ],
+    "okNote": "Good, with some showers"
+   }
+  },
+  "summer-family": {
+   "name": "Elephants & Sandcastles",
+   "nights": 14,
+   "main": "wild",
+   "whoFor": [
+    "families",
+    "couples",
+    "slow"
+   ],
+   "flags": [
+    "family-named",
+    "start-summer"
+   ],
+   "season": {
+    "great": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "ok": [
+     3,
+     4,
+     9
+    ],
+    "okNote": "Good, with some showers"
+   }
+  },
+  "summer-honeymoon": {
+   "name": "Honeymoon on the Sunrise Coast",
+   "nights": 10,
+   "main": null,
+   "whoFor": [
+    "couples"
+   ],
+   "flags": [
+    "honeymoon-only",
+    "honeymoon-trip"
+   ],
+   "season": {
+    "great": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "ok": [
+     3,
+     4,
+     9
+    ],
+    "okNote": "Good, with some showers"
+   }
+  },
+  "christmas": {
+   "name": "Christmas by the Indian Ocean",
+   "nights": 12,
+   "main": "wild",
+   "whoFor": [
+    "couples",
+    "families",
+    "friends"
+   ],
+   "flags": [],
+   "season": {
+    "great": [
+     11
+    ],
+    "ok": [
+     0
+    ],
+    "okNote": "Only the first days of January"
+   }
+  },
+  "wildlife-birds": {
+   "name": "Wings & Wild",
+   "nights": 10,
+   "main": "wild",
+   "whoFor": [
+    "solo",
+    "couples",
+    "friends"
+   ],
+   "flags": [],
+   "season": {
+    "great": [
+     10,
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    "ok": [
+     4,
+     9
+    ],
+    "okNote": "Fewer migrant birds this month"
+   }
+  },
+  "culture-calm": {
+   "name": "Temples, Tea & Calm",
+   "nights": 12,
+   "main": "ayur",
+   "whoFor": [
+    "solo",
+    "couples",
+    "slow"
+   ],
+   "flags": [
+    "ayurveda"
+   ],
+   "season": {
+    "great": [
+     11,
+     0,
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8
+    ],
+    "ok": [
+     4,
+     9,
+     10
+    ],
+    "okNote": "Some rain is possible this month"
+   }
+  },
+  "little-trackers": {
+   "name": "Little Trackers",
+   "nights": 10,
+   "main": "wild",
+   "whoFor": [
+    "families"
+   ],
+   "flags": [
+    "family-named"
+   ],
+   "season": {
+    "great": [
+     9,
+     10
+    ],
+    "ok": [
+     8,
+     11
+    ],
+    "okNote": "Showers are likely this month. We keep indoor plans ready"
+   }
+  },
+  "kings-temples-tea": {
+   "name": "Kings, Temples & Tea",
+   "nights": 12,
+   "main": "hist",
+   "whoFor": [
+    "couples",
+    "slow",
+    "solo"
+   ],
+   "flags": [],
+   "season": {
+    "great": [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    "ok": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "okNote": "Some rain is possible this month, and the south-west sea can be rough from May to October"
+   }
+  },
+  "slow-coast-healing": {
+   "name": "Slow Coast Healing",
+   "nights": 7,
+   "main": "ayur",
+   "whoFor": [
+    "slow",
+    "couples",
+    "solo"
+   ],
+   "flags": [
+    "fixed-nights",
+    "ayur-shortest",
+    "ayurveda"
+   ],
+   "season": {
+    "great": [
+     11,
+     0,
+     1,
+     2,
+     3
+    ],
+    "ok": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "okNote": "Treatments run all year; the sea is rough May–Oct"
+   }
+  },
+  "rapids-peaks-mist": {
+   "name": "Rapids, Peaks & Mist",
+   "nights": 10,
+   "main": "adv",
+   "whoFor": [
+    "friends",
+    "solo",
+    "couples"
+   ],
+   "flags": [],
+   "season": {
+    "great": [
+     11,
+     0,
+     1,
+     2,
+     3,
+     6,
+     7
+    ],
+    "ok": [
+     4,
+     5,
+     8
+    ],
+    "okNote": "Some rain is possible this month, and the river at Kitulgala can be high from May to September"
+   }
+  },
+  "giants-at-the-water": {
+   "name": "Giants at the Water",
+   "nights": 9,
+   "main": "wild",
+   "whoFor": [
+    "couples",
+    "friends",
+    "solo",
+    "families"
+   ],
+   "flags": [],
+   "season": {
+    "great": [
+     6,
+     7,
+     8
+    ],
+    "ok": [
+     5,
+     9
+    ],
+    "okNote": "The elephant gathering is smaller this month"
+   }
+  },
+  "big-kids-island": {
+   "name": "Big Kids' Island",
+   "nights": 12,
+   "main": "adv",
+   "whoFor": [
+    "families"
+   ],
+   "flags": [
+    "family-named"
+   ],
+   "season": {
+    "great": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "ok": [
+     3,
+     4,
+     9
+    ],
+    "okNote": "Good, with some showers"
+   }
+  }
+ },
+ "groups": [
+  {
+   "id": "couple",
+   "label": "Couple",
+   "answers": {
+    "who": "couple"
+   },
+   "otherSize": null,
+   "young": false
+  },
+  {
+   "id": "honeymoon",
+   "label": "Honeymooners",
+   "answers": {
+    "who": "honeymoon"
+   },
+   "otherSize": null,
+   "young": false
+  },
+  {
+   "id": "solo",
+   "label": "Solo, 1 traveller",
+   "answers": {
+    "who": "solo"
+   },
+   "otherSize": null,
+   "young": false
+  },
+  {
+   "id": "friends-2",
+   "label": "Friends, 2 people",
+   "answers": {
+    "who": "friends",
+    "size": 2
+   },
+   "otherSize": {
+    "who": "friends",
+    "size": 4
+   },
+   "young": false
+  },
+  {
+   "id": "friends-4",
+   "label": "Friends, 4 people",
+   "answers": {
+    "who": "friends",
+    "size": 4
+   },
+   "otherSize": {
+    "who": "friends",
+    "size": 2
+   },
+   "young": false
+  },
+  {
+   "id": "friends-6",
+   "label": "Friends, 6 people",
+   "answers": {
+    "who": "friends",
+    "size": 6
+   },
+   "otherSize": {
+    "who": "friends",
+    "size": 2
+   },
+   "young": false
+  },
+  {
+   "id": "friends-8",
+   "label": "Friends, 8 people",
+   "answers": {
+    "who": "friends",
+    "size": 8
+   },
+   "otherSize": {
+    "who": "friends",
+    "size": 2
+   },
+   "young": false
+  },
+  {
+   "id": "slow-1",
+   "label": "Slow travellers, 1 person",
+   "answers": {
+    "who": "slow",
+    "ssize": 1
+   },
+   "otherSize": {
+    "who": "slow",
+    "ssize": 2
+   },
+   "young": false
+  },
+  {
+   "id": "slow-2",
+   "label": "Slow travellers, 2 people",
+   "answers": {
+    "who": "slow",
+    "ssize": 2
+   },
+   "otherSize": {
+    "who": "slow",
+    "ssize": 5
+   },
+   "young": false
+  },
+  {
+   "id": "slow-5",
+   "label": "Slow travellers, 5 people",
+   "answers": {
+    "who": "slow",
+    "ssize": 5
+   },
+   "otherSize": {
+    "who": "slow",
+    "ssize": 2
+   },
+   "young": false
+  },
+  {
+   "id": "slow-8",
+   "label": "Slow travellers, 8 people",
+   "answers": {
+    "who": "slow",
+    "ssize": 8
+   },
+   "otherSize": {
+    "who": "slow",
+    "ssize": 2
+   },
+   "young": false
+  },
+  {
+   "id": "family-u5-1+1",
+   "label": "Family, 1 adult(s) + 1 child(ren), ages u5",
+   "answers": {
+    "who": "family",
+    "kids": "1,1",
+    "ages": "u5"
+   },
+   "otherSize": {
+    "who": "family",
+    "kids": "2,2",
+    "ages": "u5"
+   },
+   "young": true
+  },
+  {
+   "id": "family-u5-2+2",
+   "label": "Family, 2 adult(s) + 2 child(ren), ages u5",
+   "answers": {
+    "who": "family",
+    "kids": "2,2",
+    "ages": "u5"
+   },
+   "otherSize": {
+    "who": "family",
+    "kids": "4,3",
+    "ages": "u5"
+   },
+   "young": true
+  },
+  {
+   "id": "family-u5-4+3",
+   "label": "Family, 4 adult(s) + 3 child(ren), ages u5",
+   "answers": {
+    "who": "family",
+    "kids": "4,3",
+    "ages": "u5"
+   },
+   "otherSize": {
+    "who": "family",
+    "kids": "1,1",
+    "ages": "u5"
+   },
+   "young": true
+  },
+  {
+   "id": "family-5-12-1+1",
+   "label": "Family, 1 adult(s) + 1 child(ren), ages 5-12",
+   "answers": {
+    "who": "family",
+    "kids": "1,1",
+    "ages": "5-12"
+   },
+   "otherSize": {
+    "who": "family",
+    "kids": "2,2",
+    "ages": "5-12"
+   },
+   "young": true
+  },
+  {
+   "id": "family-5-12-2+2",
+   "label": "Family, 2 adult(s) + 2 child(ren), ages 5-12",
+   "answers": {
+    "who": "family",
+    "kids": "2,2",
+    "ages": "5-12"
+   },
+   "otherSize": {
+    "who": "family",
+    "kids": "4,3",
+    "ages": "5-12"
+   },
+   "young": true
+  },
+  {
+   "id": "family-5-12-4+3",
+   "label": "Family, 4 adult(s) + 3 child(ren), ages 5-12",
+   "answers": {
+    "who": "family",
+    "kids": "4,3",
+    "ages": "5-12"
+   },
+   "otherSize": {
+    "who": "family",
+    "kids": "1,1",
+    "ages": "5-12"
+   },
+   "young": true
+  },
+  {
+   "id": "family-teen-1+1",
+   "label": "Family, 1 adult(s) + 1 child(ren), ages teen",
+   "answers": {
+    "who": "family",
+    "kids": "1,1",
+    "ages": "teen"
+   },
+   "otherSize": {
+    "who": "family",
+    "kids": "2,2",
+    "ages": "teen"
+   },
+   "young": false
+  },
+  {
+   "id": "family-teen-2+2",
+   "label": "Family, 2 adult(s) + 2 child(ren), ages teen",
+   "answers": {
+    "who": "family",
+    "kids": "2,2",
+    "ages": "teen"
+   },
+   "otherSize": {
+    "who": "family",
+    "kids": "4,3",
+    "ages": "teen"
+   },
+   "young": false
+  },
+  {
+   "id": "family-teen-4+3",
+   "label": "Family, 4 adult(s) + 3 child(ren), ages teen",
+   "answers": {
+    "who": "family",
+    "kids": "4,3",
+    "ages": "teen"
+   },
+   "otherSize": {
+    "who": "family",
+    "kids": "1,1",
+    "ages": "teen"
+   },
+   "young": false
+  },
+  {
+   "id": "family-mix-1+1",
+   "label": "Family, 1 adult(s) + 1 child(ren), ages mix",
+   "answers": {
+    "who": "family",
+    "kids": "1,1",
+    "ages": "mix"
+   },
+   "otherSize": {
+    "who": "family",
+    "kids": "2,2",
+    "ages": "mix"
+   },
+   "young": true
+  },
+  {
+   "id": "family-mix-2+2",
+   "label": "Family, 2 adult(s) + 2 child(ren), ages mix",
+   "answers": {
+    "who": "family",
+    "kids": "2,2",
+    "ages": "mix"
+   },
+   "otherSize": {
+    "who": "family",
+    "kids": "4,3",
+    "ages": "mix"
+   },
+   "young": true
+  },
+  {
+   "id": "family-mix-4+3",
+   "label": "Family, 4 adult(s) + 3 child(ren), ages mix",
+   "answers": {
+    "who": "family",
+    "kids": "4,3",
+    "ages": "mix"
+   },
+   "otherSize": {
+    "who": "family",
+    "kids": "1,1",
+    "ages": "mix"
+   },
+   "young": true
+  }
+ ],
+ "needs": [
+  "stepfree",
+  "vegan",
+  "pool"
+ ]
+}
