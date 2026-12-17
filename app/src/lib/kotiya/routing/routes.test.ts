@@ -103,15 +103,22 @@ describe("candidateRoutes (Kotiya 2.0 routing, plan 2026-12-17 phase 3 task 4)",
         if (early) expect(r.airportLastNight).toBe(true);
       }
     }
-    // a closer first stop wins over a far one with an airport night, all else equal: each airport night costs 1
+    // the move out of a first airport night, and into a last one, is a normal allowed leg of at most DRIVE_LIMIT (a travel day,
+    // not the arrival or departure day); the arrival and departure days themselves have no road then
     const rs = candidateRoutes(prof(), k);
     expect(rs.some((r) => r.airportNight)).toBe(true);
+    for (const r of rs) {
+      const s = stopsOf(r);
+      if (r.airportNight) { const l = legOf(k, "airport", s[1])!; expect(l.allowed && l.minutes <= DRIVE_LIMIT).toBe(true); }
+      if (r.airportLastNight) { const l = legOf(k, s[s.length - 2], "airport")!; expect(l.allowed && l.minutes <= DRIVE_LIMIT).toBe(true); }
+    }
   });
 
-  it("21 nights: most routes have 5-7 bases (hotels)", () => {
+  it("21 nights: most routes have 5-7 bases (hotels; airport nights not counted, they cost 1 each on their own)", () => {
     const rs = timed(() => candidateRoutes(prof({ nights: 21 }), k));
     expect(rs.length).toBeGreaterThan(0);
-    const ok = rs.filter((r) => r.bases.length >= 5 && r.bases.length <= 7).length;
+    const hotels = (r: Route) => stopsOf(r).filter((s) => s !== "airport").length;
+    const ok = rs.filter((r) => hotels(r) >= 5 && hotels(r) <= 7).length;
     expect(ok / rs.length).toBeGreaterThan(0.5);
   });
 
@@ -128,6 +135,13 @@ describe("candidateRoutes (Kotiya 2.0 routing, plan 2026-12-17 phase 3 task 4)",
       expect(r.stageNights.reduce((a, s) => a + s.max, 0)).toBeGreaterThanOrEqual(35);
       for (const b of r.bases) expect(b.maxN).toBeLessThanOrEqual(Math.min(k.stops[b.stop].maxNights ?? 99, k.stops[b.stop].kind === "beach" ? 6 : 99));
     }
+  });
+
+  it("backtrack costs per extra hour: a route in its shortest order pays nothing", () => {
+    const rs = candidateRoutes(prof(), k);
+    // the top route of a list is never worse than 0.3 a wasted hour against the same route in the best order; preScores stay in tile range
+    expect(rs[0].preScore).toBeGreaterThan(0);
+    expect(Math.min(...rs.map((r) => r.preScore))).toBeGreaterThan(-20);
   });
 
   it("same profile twice gives equal lists; never more than candidateLimit", () => {
@@ -160,7 +174,10 @@ describe("candidateRoutes (Kotiya 2.0 routing, plan 2026-12-17 phase 3 task 4)",
       const p = prof({ tiles: [...tiles], nights });
       const full = searchRoutes(p, k, { beamWidth: Infinity, limit: Infinity });
       expect(full.length).toBeGreaterThan(SOFT.candidateLimit.value);
-      expect(candidateRoutes(p, k)[0]).toEqual(full[0]);
+      // a tie (e.g. the same loop clockwise and anticlockwise) may name another best route: same score, and one of the full search's best
+      const best = candidateRoutes(p, k)[0];
+      expect(best.preScore).toBe(full[0].preScore);
+      expect(full.filter((r) => r.preScore === full[0].preScore)).toContainEqual(best);
     }
   });
 

@@ -50,8 +50,6 @@ function loadData(k: Knowledge): LoadData {
   return { legs, coords, things, points };
 }
 
-const isAirportDay = (d: ItineraryDay) => d.stop === "airport" || d.from === "airport";
-
 /** The thing is closed in month m: month rows win; with none, `months` (Kotiya 1) is the fallback. */
 const closedIn = (t: KThing, m: number) => (Object.keys(t.monthScores).length ? !!t.monthScores[m]?.closed : t.months != null && !t.months.includes(m));
 
@@ -192,9 +190,12 @@ export const HARD: HardRule[] = [
   },
   {
     id: "airportDays", kind: "hard", ref: "H14", decided: "decisions.md 2026-12-18",
-    says: `A day that starts or ends at the airport has at most ${SOFT.airportDrive.value} minutes of road. With an early flight the last night is at the airport.`,
+    // "Arrival day and departure day" (Dulan 2026-12-18 point 3; controller ruling 2026-12-18): only the first and the last day.
+    // After a night at the airport the next drive is a normal travel day (dayLimit), and so is the drive into a last airport night.
+    says: `The arrival day (day 1) and the departure day (the last day) have at most ${SOFT.airportDrive.value} minutes of road. With an early flight the last night is at the airport.`,
     check: (it, k, g) => {
-      const long = it.days.filter((d) => isAirportDay(d) && roadOf(d, k) > SOFT.airportDrive.value).map((d) => `day ${d.n}`);
+      const ends = it.days.length ? [...new Set([it.days[0], it.days[it.days.length - 1]])] : [];
+      const long = ends.filter((d) => roadOf(d, k) > SOFT.airportDrive.value).map((d) => `day ${d.n}`);
       const last = it.stays[it.stays.length - 1];
       return g.earlyFlight && last?.stop !== "airport" ? [...long, "last night"] : long;
     },

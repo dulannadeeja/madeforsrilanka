@@ -228,7 +228,7 @@ describe("validate", () => {
     expect(rules(trip(), k, guest({ chips: [] }))).toEqual([]);
   });
 
-  it("airportDays: a day that starts or ends at the airport has at most 180 minutes of road; an early flight needs the last night at the airport", () => {
+  it("airportDays: the arrival day and the departure day have at most 180 minutes of road; an early flight needs the last night at the airport", () => {
     const k = know();
     const set = (a: string, m: number) => { k.legs.find((x) => (x.a === "airport" && x.b === a) || (x.a === a && x.b === "airport"))!.minutes = m; };
     set("kandy", 180); set("ella", 180);
@@ -243,6 +243,16 @@ describe("validate", () => {
       days: [...trip().days.slice(0, 6), day(7, "airport", "ella"), day(8, "airport", null, [])] });
     expect(rules(nearAirport, k, guest({ earlyFlight: true }))).toEqual([]);
     expect(rules(nearAirport, k, guest({ earlyFlight: false }))).toEqual([]);
+    // Arrival and departure days only (controller ruling 2026-12-18): a night at the airport, then a 210-minute day 2 to Kandy passes,
+    // and so does a 210-minute drive into a last night at the airport; day 1 and the last day have no road.
+    set("kandy", 210); set("ella", 210);
+    const airportNights = trip({
+      stays: [{ stop: "airport", nights: 1, transport: "driver", hotel: null }, { stop: "kandy", nights: 3, transport: "driver", hotel: null }, { stop: "ella", nights: 2, transport: "driver", hotel: null }, { stop: "airport", nights: 1, transport: "driver", hotel: null }],
+      days: [day(1, "airport", "airport", []), day(2, "kandy", "airport"), day(3, "kandy", null), day(4, "kandy", null), day(5, "ella", "kandy"), day(6, "ella", null), day(7, "airport", "ella", []), day(8, "airport", null, [])],
+    });
+    expect(validate(airportNights, k, guest({ earlyFlight: true })).filter((v) => v.rule === "airportDays")).toEqual([]);
+    // without the airport nights the same 210-minute roads fail on day 1 and on the last day
+    expect(validate(trip(), k, guest()).filter((v) => v.rule === "airportDays").map((v) => v.at)).toEqual(["day 1", "day 8"]);
   });
 
   it("plannableOnly: every included or extra item is plannable (live, checked, paid or discovery)", () => {

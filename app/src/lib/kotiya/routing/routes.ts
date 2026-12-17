@@ -41,10 +41,15 @@ export function candidateRoutes(p: Profile, k: Knowledge): Route[] {
 export function searchRoutes(p: Profile, k: Knowledge, o: SearchOptions): Route[] {
   if (p.nights == null) throw new RangeError("candidateRoutes needs the trip's nights; set them first");
   const c = context(p, p.nights, k);
-  const all = variants(c);
-  // Skeletons out of season are used only when no in-season route is found (S06-08).
-  const found = beam(c, all.filter((v) => v.inSeason), o);
-  const out = found.length ? found : beam(c, all.filter((v) => !v.inSeason), o);
+  // Skeletons out of season are used only when no in-season route is found (S06-08). A skeleton is stretched with second
+  // bases (Q2) only when no route fits the nights without it: trips no route type covers, or a needed stop only a shorter
+  // route type has (controller ruling 2026-12-18).
+  let out: Route[] = [];
+  for (const season of [true, false]) {
+    for (const stretch of [false, true]) {
+      if (!out.length) out = beam(c, variants(c, stretch).filter((v) => v.inSeason === season), o);
+    }
+  }
   const text = (r: Route) => `${r.skeleton}|${r.direction}|${r.bases.map((b) => b.stop).join(",")}`;
   const seen = new Set<string>();
   return out
@@ -103,7 +108,7 @@ const drive = (c: Ctx, a: string, b: string): number | null => {
 };
 const clusterCount = (k: Knowledge, region: string) => Object.values(k.clusters).filter((x) => x.region === region && x.stops.length > 0).length;
 
-function variants(c: Ctx): Variant[] {
+function variants(c: Ctx, stretch: boolean): Variant[] {
   const { k, p, nights } = c;
   const out: Variant[] = [];
   for (const id of Object.keys(k.skeletons).sort()) {
@@ -115,7 +120,7 @@ function variants(c: Ctx): Variant[] {
     // each subset of the optional stages (S08-06)
     for (let mask = 0; mask < 1 << optional.length; mask++) {
       const chosen = core.filter((g, i) => g.required || (mask >> optional.indexOf(i)) & 1);
-      const needs = nights > gateMax + chosen.reduce((a, g) => a + g.maxNights, 0);
+      const needs = stretch && nights > gateMax + chosen.reduce((a, g) => a + g.maxNights, 0);
       const stages = chosen.map((g) => ({
         region: g.region, min: g.minNights, max: g.maxNights,
         // a second base when the nights need it (Q2), or when the region has two clusters and the stage max is 5+
@@ -153,7 +158,13 @@ function beam(c: Ctx, vs: Variant[], o: SearchOptions): Route[] {
   return done;
 }
 
-/** Keep the best `width` partial routes of every skeleton by preScore (ties by the joined stop ids), so special routes are not lost. */
+/**
+ * Keep the best `width` partial routes of every skeleton by preScore (ties by the joined stop ids), so special routes are not lost.
+ * Per skeleton, not one beam of `width` for all (builder; controller ruling 2026-12-18): one shared beam filled with the
+ * south-coast pairs (about 44 options a stage) and lost the best route on the seeded data (8 nights: 7.7 against 9.2).
+ * For the same reason the search does not stop at `candidateLimit` found routes (that favoured skeletons with fewer stages):
+ * the work is bounded by the beam, and the list is cut to `candidateLimit` after sorting.
+ */
 function select(ps: Partial[], width: number): Partial[] {
   const key = (q: Partial) => `${q.bases.map((b) => b.stop).join(",")}|${q.v.direction}|${q.v.stages.map((g) => g.region).join(",")}`;
   const by = new Map<string, { q: Partial; t: string }[]>();
@@ -247,11 +258,14 @@ function finish(c: Ctx, q: Partial): Route | null {
   if (q.spare.some((x) => x > 0 && hi - x >= c.nights)) return null;
   const stops = bases.map((b) => b.stop);
   if (!c.reqs.every((ss) => ss.some((s) => stops.includes(s)))) return null;
-  // Going back along the road costs `backtrack` a minute over the shortest order of the same bases (S05-09).
-  score -= SOFT.backtrack.value * (pathMinutes(c, stops) - shortest(c, stops));
-  // Hotels per trip length, soft (Dulan 2026-12-18).
+  // Going back along the road costs `backtrack` per extra hour over the shortest order of the same bases (S05-09; per hour,
+  // controller ruling 2026-12-18: per minute, one extra hour cost 18 and outweighed every tile).
+  score -= (SOFT.backtrack.value * (pathMinutes(c, stops) - shortest(c, stops))) / 60;
+  // Hotels per trip length, soft (Dulan 2026-12-18). Airport nights are not counted: they have their own cost of 1 each above
+  // (builder reading, to confirm with Dulan; counted, most 21-night routes would be "8 hotels" only because of two airport nights).
   const pref = BASES_PREFERRED.find((x) => c.nights <= x.maxNights) ?? BASES_PREFERRED[BASES_PREFERRED.length - 1];
-  if (bases.length < pref.min || bases.length > pref.max) score -= 0.5;
+  const hotels = stops.filter((s) => s !== AIRPORT).length;
+  if (hotels < pref.min || hotels > pref.max) score -= 0.5;
   return { skeleton: q.v.skeleton, direction: q.v.direction, airportNight: q.airportNight, airportLastNight, bases, stageNights, preScore: score, inSeason: q.v.inSeason };
 }
 
