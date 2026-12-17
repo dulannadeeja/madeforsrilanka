@@ -1,0 +1,1778 @@
+{
+ "mirissa": [
+  {
+   "month": 0,
+   "score": 88,
+   "closed": false,
+   "note": "Dry and sunny. Calm sea."
+  },
+  {
+   "month": 1,
+   "score": 92,
+   "closed": false,
+   "note": "Dry and sunny. Calm sea."
+  },
+  {
+   "month": 2,
+   "score": 86,
+   "closed": false,
+   "note": "Hot and dry. Good sea."
+  },
+  {
+   "month": 3,
+   "score": 66,
+   "closed": false,
+   "note": "Getting hotter. Sea is still fine."
+  },
+  {
+   "month": 4,
+   "score": 32,
+   "closed": false,
+   "note": "Rough sea. Whale boats mostly stop."
+  },
+  {
+   "month": 5,
+   "score": 22,
+   "closed": false,
+   "note": "Heavy rain. Rough sea."
+  },
+  {
+   "month": 6,
+   "score": 24,
+   "closed": false,
+   "note": "Rain and wind. Rough sea."
+  },
+  {
+   "month": 7,
+   "score": 28,
+   "closed": false,
+   "note": "Rain and wind. Sea still rough."
+  },
+  {
+   "month": 8,
+   "score": 40,
+   "closed": false,
+   "note": "Rain eases. Sea is mixed."
+  },
+  {
+   "month": 9,
+   "score": 48,
+   "closed": false,
+   "note": "Inter-monsoon. Showers most days."
+  },
+  {
+   "month": 10,
+   "score": 62,
+   "closed": false,
+   "note": "Weather improves. Season is starting."
+  },
+  {
+   "month": 11,
+   "score": 84,
+   "closed": false,
+   "note": "Dry season. Whale season starts. Busy."
+  }
+ ],
+ "galle": [
+  {
+   "month": 0,
+   "score": 85,
+   "closed": false,
+   "note": "Dry and sunny. Calm sea."
+  },
+  {
+   "month": 1,
+   "score": 88,
+   "closed": false,
+   "note": "Dry and sunny. Calm sea."
+  },
+  {
+   "month": 2,
+   "score": 84,
+   "closed": false,
+   "note": "Hot and dry. Good sea."
+  },
+  {
+   "month": 3,
+   "score": 68,
+   "closed": false,
+   "note": "Getting hotter. Sea is still fine."
+  },
+  {
+   "month": 4,
+   "score": 38,
+   "closed": false,
+   "note": "Rain starts. Fort walls still fine."
+  },
+  {
+   "month": 5,
+   "score": 28,
+   "closed": false,
+   "note": "Heavy rain. Fort walks are wet."
+  },
+  {
+   "month": 6,
+   "score": 30,
+   "closed": false,
+   "note": "Rain and wind. Rough sea."
+  },
+  {
+   "month": 7,
+   "score": 32,
+   "closed": false,
+   "note": "Rain and wind. Sea still rough."
+  },
+  {
+   "month": 8,
+   "score": 42,
+   "closed": false,
+   "note": "Rain eases. Sea is mixed."
+  },
+  {
+   "month": 9,
+   "score": 50,
+   "closed": false,
+   "note": "Inter-monsoon. Showers most days."
+  },
+  {
+   "month": 10,
+   "score": 62,
+   "closed": false,
+   "note": "Weather improves. Season is starting."
+  },
+  {
+   "month": 11,
+   "score": 82,
+   "closed": false,
+   "note": "Dry season. Very busy, book early."
+  }
+ ],
+ "hikkaduwa": [
+  {
+   "month": 0,
+   "score": 90,
+   "closed": false,
+   "note": "Dry. Clear water for snorkelling."
+  },
+  {
+   "month": 1,
+   "score": 92,
+   "closed": false,
+   "note": "Dry and sunny. Calm sea."
+  },
+  {
+   "month": 2,
+   "score": 86,
+   "closed": false,
+   "note": "Hot and dry. Good sea."
+  },
+  {
+   "month": 3,
+   "score": 64,
+   "closed": false,
+   "note": "Getting hotter. Sea is still fine."
+  },
+  {
+   "month": 4,
+   "score": 30,
+   "closed": false,
+   "note": "Monsoon starts. Rain and rough sea."
+  },
+  {
+   "month": 5,
+   "score": 20,
+   "closed": false,
+   "note": "Heavy rain. Strong waves, no snorkelling."
+  },
+  {
+   "month": 6,
+   "score": 22,
+   "closed": false,
+   "note": "Rain and wind. Rough sea."
+  },
+  {
+   "month": 7,
+   "score": 26,
+   "closed": false,
+   "note": "Rain and wind. Sea still rough."
+  },
+  {
+   "month": 8,
+   "score": 38,
+   "closed": false,
+   "note": "Rain eases. Sea is mixed."
+  },
+  {
+   "month": 9,
+   "score": 48,
+   "closed": false,
+   "note": "Inter-monsoon. Showers most days."
+  },
+  {
+   "month": 10,
+   "score": 64,
+   "closed": false,
+   "note": "Weather improves. Season is starting."
+  },
+  {
+   "month": 11,
+   "score": 86,
+   "closed": false,
+   "note": "Dry season. Very busy, book early."
+  }
+ ],
+ "bentota": [
+  {
+   "month": 0,
+   "score": 88,
+   "closed": false,
+   "note": "Dry and sunny. Calm sea."
+  },
+  {
+   "month": 1,
+   "score": 90,
+   "closed": false,
+   "note": "Dry. Calm sea, river trips run."
+  },
+  {
+   "month": 2,
+   "score": 86,
+   "closed": false,
+   "note": "Hot and dry. Good sea."
+  },
+  {
+   "month": 3,
+   "score": 66,
+   "closed": false,
+   "note": "Getting hotter. Sea is still fine."
+  },
+  {
+   "month": 4,
+   "score": 34,
+   "closed": false,
+   "note": "Monsoon starts. Rain and rough sea."
+  },
+  {
+   "month": 5,
+   "score": 24,
+   "closed": false,
+   "note": "Heavy rain. River is high."
+  },
+  {
+   "month": 6,
+   "score": 26,
+   "closed": false,
+   "note": "Rain and wind. Rough sea."
+  },
+  {
+   "month": 7,
+   "score": 30,
+   "closed": false,
+   "note": "Rain and wind. Sea still rough."
+  },
+  {
+   "month": 8,
+   "score": 40,
+   "closed": false,
+   "note": "Rain eases. Sea is mixed."
+  },
+  {
+   "month": 9,
+   "score": 50,
+   "closed": false,
+   "note": "Inter-monsoon. Showers most days."
+  },
+  {
+   "month": 10,
+   "score": 62,
+   "closed": false,
+   "note": "Weather improves. Season is starting."
+  },
+  {
+   "month": 11,
+   "score": 84,
+   "closed": false,
+   "note": "Dry season. Very busy, book early."
+  }
+ ],
+ "tangalle": [
+  {
+   "month": 0,
+   "score": 88,
+   "closed": false,
+   "note": "Dry. Quiet beaches, calm days."
+  },
+  {
+   "month": 1,
+   "score": 90,
+   "closed": false,
+   "note": "Dry and sunny. Calm sea."
+  },
+  {
+   "month": 2,
+   "score": 84,
+   "closed": false,
+   "note": "Hot and dry. Good sea."
+  },
+  {
+   "month": 3,
+   "score": 62,
+   "closed": false,
+   "note": "Getting hotter. Sea is still fine."
+  },
+  {
+   "month": 4,
+   "score": 32,
+   "closed": false,
+   "note": "Monsoon starts. Rain and rough sea."
+  },
+  {
+   "month": 5,
+   "score": 22,
+   "closed": false,
+   "note": "Strong swell. Swimming is unsafe."
+  },
+  {
+   "month": 6,
+   "score": 24,
+   "closed": false,
+   "note": "Rain and wind. Rough sea."
+  },
+  {
+   "month": 7,
+   "score": 28,
+   "closed": false,
+   "note": "Rain and wind. Sea still rough."
+  },
+  {
+   "month": 8,
+   "score": 38,
+   "closed": false,
+   "note": "Rain eases. Sea is mixed."
+  },
+  {
+   "month": 9,
+   "score": 46,
+   "closed": false,
+   "note": "Inter-monsoon. Showers most days."
+  },
+  {
+   "month": 10,
+   "score": 62,
+   "closed": false,
+   "note": "Weather improves. Season is starting."
+  },
+  {
+   "month": 11,
+   "score": 84,
+   "closed": false,
+   "note": "Dry season. Very busy, book early."
+  }
+ ],
+ "ahangama": [
+  {
+   "month": 0,
+   "score": 95,
+   "closed": false,
+   "note": "Peak surf and dry. Very busy."
+  },
+  {
+   "month": 1,
+   "score": 95,
+   "closed": false,
+   "note": "Dry and sunny. Calm sea."
+  },
+  {
+   "month": 2,
+   "score": 88,
+   "closed": false,
+   "note": "Hot and dry. Good sea."
+  },
+  {
+   "month": 3,
+   "score": 66,
+   "closed": false,
+   "note": "Surf fading. Sea is changing."
+  },
+  {
+   "month": 4,
+   "score": 30,
+   "closed": false,
+   "note": "Monsoon starts. Rain and rough sea."
+  },
+  {
+   "month": 5,
+   "score": 20,
+   "closed": false,
+   "note": "Heavy rain. Rough sea."
+  },
+  {
+   "month": 6,
+   "score": 20,
+   "closed": false,
+   "note": "Rain and wind. Rough sea."
+  },
+  {
+   "month": 7,
+   "score": 24,
+   "closed": false,
+   "note": "Rain and wind. Sea still rough."
+  },
+  {
+   "month": 8,
+   "score": 38,
+   "closed": false,
+   "note": "Rain eases. Sea is mixed."
+  },
+  {
+   "month": 9,
+   "score": 52,
+   "closed": false,
+   "note": "Surf starts. Showers most days."
+  },
+  {
+   "month": 10,
+   "score": 70,
+   "closed": false,
+   "note": "Weather improves. Season is starting."
+  },
+  {
+   "month": 11,
+   "score": 92,
+   "closed": false,
+   "note": "Peak surf season. Book early."
+  }
+ ],
+ "hiriketiya": [
+  {
+   "month": 0,
+   "score": 95,
+   "closed": false,
+   "note": "Peak surf and dry. Small bay is full."
+  },
+  {
+   "month": 1,
+   "score": 94,
+   "closed": false,
+   "note": "Dry and sunny. Calm sea."
+  },
+  {
+   "month": 2,
+   "score": 88,
+   "closed": false,
+   "note": "Hot and dry. Good sea."
+  },
+  {
+   "month": 3,
+   "score": 64,
+   "closed": false,
+   "note": "Getting hotter. Sea is still fine."
+  },
+  {
+   "month": 4,
+   "score": 30,
+   "closed": false,
+   "note": "Monsoon starts. Rain and rough sea."
+  },
+  {
+   "month": 5,
+   "score": 20,
+   "closed": false,
+   "note": "Rough sea. Strong currents."
+  },
+  {
+   "month": 6,
+   "score": 20,
+   "closed": false,
+   "note": "Rain and wind. Rough sea."
+  },
+  {
+   "month": 7,
+   "score": 24,
+   "closed": false,
+   "note": "Rain and wind. Sea still rough."
+  },
+  {
+   "month": 8,
+   "score": 36,
+   "closed": false,
+   "note": "Rain eases. Sea is mixed."
+  },
+  {
+   "month": 9,
+   "score": 50,
+   "closed": false,
+   "note": "Inter-monsoon. Showers most days."
+  },
+  {
+   "month": 10,
+   "score": 70,
+   "closed": false,
+   "note": "Weather improves. Season is starting."
+  },
+  {
+   "month": 11,
+   "score": 92,
+   "closed": false,
+   "note": "Peak surf season. Small bay is full."
+  }
+ ],
+ "trinco": [
+  {
+   "month": 0,
+   "score": 22,
+   "closed": false,
+   "note": "North-east monsoon. Rain, rough sea."
+  },
+  {
+   "month": 1,
+   "score": 32,
+   "closed": false,
+   "note": "Rain eases but sea is still rough."
+  },
+  {
+   "month": 2,
+   "score": 52,
+   "closed": false,
+   "note": "Drier. Sea is calming."
+  },
+  {
+   "month": 3,
+   "score": 72,
+   "closed": false,
+   "note": "Getting dry. Season is starting."
+  },
+  {
+   "month": 4,
+   "score": 86,
+   "closed": false,
+   "note": "Dry and calm. Whale and snorkel season."
+  },
+  {
+   "month": 5,
+   "score": 90,
+   "closed": false,
+   "note": "Dry and sunny. Calm sea."
+  },
+  {
+   "month": 6,
+   "score": 92,
+   "closed": false,
+   "note": "Hot, dry and calm."
+  },
+  {
+   "month": 7,
+   "score": 90,
+   "closed": false,
+   "note": "Hot, dry and calm."
+  },
+  {
+   "month": 8,
+   "score": 80,
+   "closed": false,
+   "note": "Still dry. Calm sea."
+  },
+  {
+   "month": 9,
+   "score": 48,
+   "closed": false,
+   "note": "Inter-monsoon. Showers and swell."
+  },
+  {
+   "month": 10,
+   "score": 24,
+   "closed": false,
+   "note": "Monsoon rain. Boat trips stop."
+  },
+  {
+   "month": 11,
+   "score": 18,
+   "closed": false,
+   "note": "Monsoon rain. Roads can flood."
+  }
+ ],
+ "arugam": [
+  {
+   "month": 0,
+   "score": 24,
+   "closed": false,
+   "note": "North-east monsoon. Rain, rough sea."
+  },
+  {
+   "month": 1,
+   "score": 34,
+   "closed": false,
+   "note": "Rain eases but sea is still rough."
+  },
+  {
+   "month": 2,
+   "score": 52,
+   "closed": false,
+   "note": "Drier. Sea is calming."
+  },
+  {
+   "month": 3,
+   "score": 70,
+   "closed": false,
+   "note": "Getting dry. Season is starting."
+  },
+  {
+   "month": 4,
+   "score": 88,
+   "closed": false,
+   "note": "Dry and sunny. Calm sea."
+  },
+  {
+   "month": 5,
+   "score": 92,
+   "closed": false,
+   "note": "Dry. Surf season at its peak."
+  },
+  {
+   "month": 6,
+   "score": 94,
+   "closed": false,
+   "note": "Dry. Surf season at its peak."
+  },
+  {
+   "month": 7,
+   "score": 92,
+   "closed": false,
+   "note": "Hot, dry and calm."
+  },
+  {
+   "month": 8,
+   "score": 82,
+   "closed": false,
+   "note": "Still dry. Calm sea."
+  },
+  {
+   "month": 9,
+   "score": 46,
+   "closed": false,
+   "note": "Inter-monsoon. Showers and swell."
+  },
+  {
+   "month": 10,
+   "score": 22,
+   "closed": false,
+   "note": "Rain. Most surf camps are quiet."
+  },
+  {
+   "month": 11,
+   "score": 18,
+   "closed": false,
+   "note": "Rain. Most surf camps are quiet."
+  }
+ ],
+ "pasikudah": [
+  {
+   "month": 0,
+   "score": 20,
+   "closed": false,
+   "note": "North-east monsoon. Rain, rough sea."
+  },
+  {
+   "month": 1,
+   "score": 30,
+   "closed": false,
+   "note": "Rain eases but sea is still rough."
+  },
+  {
+   "month": 2,
+   "score": 52,
+   "closed": false,
+   "note": "Drier. Sea is calming."
+  },
+  {
+   "month": 3,
+   "score": 70,
+   "closed": false,
+   "note": "Getting dry. Season is starting."
+  },
+  {
+   "month": 4,
+   "score": 86,
+   "closed": false,
+   "note": "Dry and sunny. Calm sea."
+  },
+  {
+   "month": 5,
+   "score": 90,
+   "closed": false,
+   "note": "Dry. Very calm, shallow bay."
+  },
+  {
+   "month": 6,
+   "score": 92,
+   "closed": false,
+   "note": "Dry. Very calm, shallow bay."
+  },
+  {
+   "month": 7,
+   "score": 90,
+   "closed": false,
+   "note": "Hot, dry and calm."
+  },
+  {
+   "month": 8,
+   "score": 82,
+   "closed": false,
+   "note": "Still dry. Calm sea."
+  },
+  {
+   "month": 9,
+   "score": 46,
+   "closed": false,
+   "note": "Inter-monsoon. Showers and swell."
+  },
+  {
+   "month": 10,
+   "score": 22,
+   "closed": false,
+   "note": "Monsoon rain. Currents in the bay."
+  },
+  {
+   "month": 11,
+   "score": 16,
+   "closed": false,
+   "note": "Monsoon rain. Currents in the bay."
+  }
+ ],
+ "nuwara": [
+  {
+   "month": 0,
+   "score": 90,
+   "closed": false,
+   "note": "Dry and clear. Cold nights. Pack warm."
+  },
+  {
+   "month": 1,
+   "score": 92,
+   "closed": false,
+   "note": "Dry and clear. Cold nights."
+  },
+  {
+   "month": 2,
+   "score": 84,
+   "closed": false,
+   "note": "Mostly dry. Clear views."
+  },
+  {
+   "month": 3,
+   "score": 72,
+   "closed": false,
+   "note": "Spring season. Busy, many local visitors."
+  },
+  {
+   "month": 4,
+   "score": 42,
+   "closed": false,
+   "note": "Rain begins. Mist is thick."
+  },
+  {
+   "month": 5,
+   "score": 34,
+   "closed": false,
+   "note": "Wet and misty. Windy."
+  },
+  {
+   "month": 6,
+   "score": 36,
+   "closed": false,
+   "note": "Wet and windy. Cool."
+  },
+  {
+   "month": 7,
+   "score": 44,
+   "closed": false,
+   "note": "Cloudy with some clear days."
+  },
+  {
+   "month": 8,
+   "score": 56,
+   "closed": false,
+   "note": "Some clear days. Mixed weather."
+  },
+  {
+   "month": 9,
+   "score": 42,
+   "closed": false,
+   "note": "Heavy afternoon rain."
+  },
+  {
+   "month": 10,
+   "score": 46,
+   "closed": false,
+   "note": "Wet. Rain most afternoons."
+  },
+  {
+   "month": 11,
+   "score": 84,
+   "closed": false,
+   "note": "Dry spell starts. Cold nights."
+  }
+ ],
+ "ella": [
+  {
+   "month": 0,
+   "score": 88,
+   "closed": false,
+   "note": "Dry and clear. Cold nights."
+  },
+  {
+   "month": 1,
+   "score": 90,
+   "closed": false,
+   "note": "Dry and clear. Cold nights."
+  },
+  {
+   "month": 2,
+   "score": 84,
+   "closed": false,
+   "note": "Mostly dry. Clear views."
+  },
+  {
+   "month": 3,
+   "score": 62,
+   "closed": false,
+   "note": "Mixed. Showers in the afternoon."
+  },
+  {
+   "month": 4,
+   "score": 42,
+   "closed": false,
+   "note": "Rain begins. Mist is thick."
+  },
+  {
+   "month": 5,
+   "score": 40,
+   "closed": false,
+   "note": "Wet and misty. Windy."
+  },
+  {
+   "month": 6,
+   "score": 50,
+   "closed": false,
+   "note": "Wet and windy. Cool."
+  },
+  {
+   "month": 7,
+   "score": 58,
+   "closed": false,
+   "note": "Dry spells. Good views on many days."
+  },
+  {
+   "month": 8,
+   "score": 60,
+   "closed": false,
+   "note": "Dry spells. Good views on many days."
+  },
+  {
+   "month": 9,
+   "score": 42,
+   "closed": false,
+   "note": "Heavy afternoon rain."
+  },
+  {
+   "month": 10,
+   "score": 44,
+   "closed": false,
+   "note": "Wet. Rain most afternoons."
+  },
+  {
+   "month": 11,
+   "score": 80,
+   "closed": false,
+   "note": "Dry spell starts. Cold nights."
+  }
+ ],
+ "haputale": [
+  {
+   "month": 0,
+   "score": 90,
+   "closed": false,
+   "note": "Dry and clear. Cold nights."
+  },
+  {
+   "month": 1,
+   "score": 90,
+   "closed": false,
+   "note": "Dry and clear. Cold nights."
+  },
+  {
+   "month": 2,
+   "score": 82,
+   "closed": false,
+   "note": "Mostly dry. Clear views."
+  },
+  {
+   "month": 3,
+   "score": 58,
+   "closed": false,
+   "note": "Mixed. Showers in the afternoon."
+  },
+  {
+   "month": 4,
+   "score": 40,
+   "closed": false,
+   "note": "Rain begins. Mist is thick."
+  },
+  {
+   "month": 5,
+   "score": 36,
+   "closed": false,
+   "note": "Wet and misty. Windy."
+  },
+  {
+   "month": 6,
+   "score": 46,
+   "closed": false,
+   "note": "Wet and windy. Cool."
+  },
+  {
+   "month": 7,
+   "score": 56,
+   "closed": false,
+   "note": "Clear mornings. Views often open."
+  },
+  {
+   "month": 8,
+   "score": 58,
+   "closed": false,
+   "note": "Clear mornings. Views often open."
+  },
+  {
+   "month": 9,
+   "score": 40,
+   "closed": false,
+   "note": "Heavy afternoon rain."
+  },
+  {
+   "month": 10,
+   "score": 42,
+   "closed": false,
+   "note": "Wet. Rain most afternoons."
+  },
+  {
+   "month": 11,
+   "score": 84,
+   "closed": false,
+   "note": "Dry spell starts. Cold nights."
+  }
+ ],
+ "anuradhapura": [
+  {
+   "month": 0,
+   "score": 66,
+   "closed": false,
+   "note": "Cooler. Some rain at first."
+  },
+  {
+   "month": 1,
+   "score": 84,
+   "closed": false,
+   "note": "Dry and warm. Good light."
+  },
+  {
+   "month": 2,
+   "score": 88,
+   "closed": false,
+   "note": "Dry and hot. Start early."
+  },
+  {
+   "month": 3,
+   "score": 72,
+   "closed": false,
+   "note": "Hot. Storms in the evening."
+  },
+  {
+   "month": 4,
+   "score": 72,
+   "closed": false,
+   "note": "Vesak. Busy with pilgrims."
+  },
+  {
+   "month": 5,
+   "score": 78,
+   "closed": false,
+   "note": "Poson festival. Pilgrims fill the town."
+  },
+  {
+   "month": 6,
+   "score": 80,
+   "closed": false,
+   "note": "Dry and hot."
+  },
+  {
+   "month": 7,
+   "score": 80,
+   "closed": false,
+   "note": "Dry and hot."
+  },
+  {
+   "month": 8,
+   "score": 74,
+   "closed": false,
+   "note": "Dry. Still hot."
+  },
+  {
+   "month": 9,
+   "score": 44,
+   "closed": false,
+   "note": "Inter-monsoon. Heavy storms."
+  },
+  {
+   "month": 10,
+   "score": 34,
+   "closed": false,
+   "note": "Rainy. Roads can flood."
+  },
+  {
+   "month": 11,
+   "score": 50,
+   "closed": false,
+   "note": "Rain eases. Cooler."
+  }
+ ],
+ "polonnaruwa": [
+  {
+   "month": 0,
+   "score": 64,
+   "closed": false,
+   "note": "Cooler. Some rain at first."
+  },
+  {
+   "month": 1,
+   "score": 84,
+   "closed": false,
+   "note": "Dry and warm. Good light."
+  },
+  {
+   "month": 2,
+   "score": 88,
+   "closed": false,
+   "note": "Dry and hot. Start early."
+  },
+  {
+   "month": 3,
+   "score": 70,
+   "closed": false,
+   "note": "Hot. Storms in the evening."
+  },
+  {
+   "month": 4,
+   "score": 72,
+   "closed": false,
+   "note": "Hot, dry spells. Some rain."
+  },
+  {
+   "month": 5,
+   "score": 78,
+   "closed": false,
+   "note": "Dry and hot."
+  },
+  {
+   "month": 6,
+   "score": 80,
+   "closed": false,
+   "note": "Dry and hot."
+  },
+  {
+   "month": 7,
+   "score": 80,
+   "closed": false,
+   "note": "Dry and hot."
+  },
+  {
+   "month": 8,
+   "score": 74,
+   "closed": false,
+   "note": "Dry. Still hot."
+  },
+  {
+   "month": 9,
+   "score": 44,
+   "closed": false,
+   "note": "Inter-monsoon. Heavy storms."
+  },
+  {
+   "month": 10,
+   "score": 32,
+   "closed": false,
+   "note": "Rainy. Roads can flood."
+  },
+  {
+   "month": 11,
+   "score": 48,
+   "closed": false,
+   "note": "Rain eases. Cooler."
+  }
+ ],
+ "sigiriya": [
+  {
+   "month": 0,
+   "score": 66,
+   "closed": false,
+   "note": "Cooler. Some rain at first."
+  },
+  {
+   "month": 1,
+   "score": 86,
+   "closed": false,
+   "note": "Dry and warm. Good light."
+  },
+  {
+   "month": 2,
+   "score": 88,
+   "closed": false,
+   "note": "Dry and hot. Start early."
+  },
+  {
+   "month": 3,
+   "score": 72,
+   "closed": false,
+   "note": "Hot. Storms in the evening."
+  },
+  {
+   "month": 4,
+   "score": 72,
+   "closed": false,
+   "note": "Hot, dry spells. Some rain."
+  },
+  {
+   "month": 5,
+   "score": 80,
+   "closed": false,
+   "note": "Dry and hot."
+  },
+  {
+   "month": 6,
+   "score": 82,
+   "closed": false,
+   "note": "Dry and hot. Elephant gathering nearby."
+  },
+  {
+   "month": 7,
+   "score": 82,
+   "closed": false,
+   "note": "Dry and hot. Elephant gathering nearby."
+  },
+  {
+   "month": 8,
+   "score": 76,
+   "closed": false,
+   "note": "Dry and hot. Elephant gathering nearby."
+  },
+  {
+   "month": 9,
+   "score": 46,
+   "closed": false,
+   "note": "Inter-monsoon. Heavy storms."
+  },
+  {
+   "month": 10,
+   "score": 34,
+   "closed": false,
+   "note": "Rainy. Roads can flood."
+  },
+  {
+   "month": 11,
+   "score": 50,
+   "closed": false,
+   "note": "Rain eases. Cooler."
+  }
+ ],
+ "kandy": [
+  {
+   "month": 0,
+   "score": 80,
+   "closed": false,
+   "note": "Dry and mild."
+  },
+  {
+   "month": 1,
+   "score": 86,
+   "closed": false,
+   "note": "Dry and mild."
+  },
+  {
+   "month": 2,
+   "score": 86,
+   "closed": false,
+   "note": "Warm. Good for walking."
+  },
+  {
+   "month": 3,
+   "score": 70,
+   "closed": false,
+   "note": "Warm. Showers in the evening."
+  },
+  {
+   "month": 4,
+   "score": 56,
+   "closed": false,
+   "note": "Rain begins. Showers most days."
+  },
+  {
+   "month": 5,
+   "score": 50,
+   "closed": false,
+   "note": "Wet and cloudy."
+  },
+  {
+   "month": 6,
+   "score": 66,
+   "closed": false,
+   "note": "Esala Perahera nights. Very busy."
+  },
+  {
+   "month": 7,
+   "score": 72,
+   "closed": false,
+   "note": "Perahera ends early. Mixed weather."
+  },
+  {
+   "month": 8,
+   "score": 62,
+   "closed": false,
+   "note": "Mixed. Showers in the afternoon."
+  },
+  {
+   "month": 9,
+   "score": 46,
+   "closed": false,
+   "note": "Heavy rain most afternoons."
+  },
+  {
+   "month": 10,
+   "score": 50,
+   "closed": false,
+   "note": "Wet. Lake walks are damp."
+  },
+  {
+   "month": 11,
+   "score": 72,
+   "closed": false,
+   "note": "Dry spell starts. Nice evenings."
+  }
+ ],
+ "udawalawe": [
+  {
+   "month": 0,
+   "score": 68,
+   "closed": false,
+   "note": "Some rain. Elephants still seen."
+  },
+  {
+   "month": 1,
+   "score": 76,
+   "closed": false,
+   "note": "Drier. Elephants near water."
+  },
+  {
+   "month": 2,
+   "score": 76,
+   "closed": false,
+   "note": "Dry. Good elephant viewing."
+  },
+  {
+   "month": 3,
+   "score": 66,
+   "closed": false,
+   "note": "Inter-monsoon showers."
+  },
+  {
+   "month": 4,
+   "score": 68,
+   "closed": false,
+   "note": "Short showers. Park is green."
+  },
+  {
+   "month": 5,
+   "score": 82,
+   "closed": false,
+   "note": "Dry. Elephants gather at the lake."
+  },
+  {
+   "month": 6,
+   "score": 88,
+   "closed": false,
+   "note": "Dry season. Many elephants."
+  },
+  {
+   "month": 7,
+   "score": 90,
+   "closed": false,
+   "note": "Dry season. Many elephants."
+  },
+  {
+   "month": 8,
+   "score": 84,
+   "closed": false,
+   "note": "Dry. Dusty and busy."
+  },
+  {
+   "month": 9,
+   "score": 50,
+   "closed": false,
+   "note": "Heavy showers. Tracks are muddy."
+  },
+  {
+   "month": 10,
+   "score": 44,
+   "closed": false,
+   "note": "Rainy. Fewer jeeps go."
+  },
+  {
+   "month": 11,
+   "score": 56,
+   "closed": false,
+   "note": "Showers. Quiet park."
+  }
+ ],
+ "yala": [
+  {
+   "month": 0,
+   "score": 62,
+   "closed": false,
+   "note": "Dry. Leopard sightings are possible."
+  },
+  {
+   "month": 1,
+   "score": 76,
+   "closed": false,
+   "note": "Dry. Leopard sightings are possible."
+  },
+  {
+   "month": 2,
+   "score": 80,
+   "closed": false,
+   "note": "Dry. Many animals at the water holes."
+  },
+  {
+   "month": 3,
+   "score": 68,
+   "closed": false,
+   "note": "Inter-monsoon showers."
+  },
+  {
+   "month": 4,
+   "score": 72,
+   "closed": false,
+   "note": "Drier. Good sightings."
+  },
+  {
+   "month": 5,
+   "score": 84,
+   "closed": false,
+   "note": "Dry season. Animals near water."
+  },
+  {
+   "month": 6,
+   "score": 86,
+   "closed": false,
+   "note": "Dry season. Park is busy."
+  },
+  {
+   "month": 7,
+   "score": 70,
+   "closed": false,
+   "note": "Very dry. Park may close for a break."
+  },
+  {
+   "month": 8,
+   "score": 38,
+   "closed": false,
+   "note": "Park often closes about now. Check dates."
+  },
+  {
+   "month": 9,
+   "score": 28,
+   "closed": false,
+   "note": "Park often closes for part of Oct. Check."
+  },
+  {
+   "month": 10,
+   "score": 44,
+   "closed": false,
+   "note": "Rain returns. Muddy tracks."
+  },
+  {
+   "month": 11,
+   "score": 56,
+   "closed": false,
+   "note": "Showers. Quiet park, green views."
+  }
+ ],
+ "sinharaja": [
+  {
+   "month": 0,
+   "score": 78,
+   "closed": false,
+   "note": "Drier. Fewer leeches."
+  },
+  {
+   "month": 1,
+   "score": 82,
+   "closed": false,
+   "note": "Drier. Good for bird walks."
+  },
+  {
+   "month": 2,
+   "score": 78,
+   "closed": false,
+   "note": "Drier. Good for bird walks."
+  },
+  {
+   "month": 3,
+   "score": 56,
+   "closed": false,
+   "note": "Showers. Leeches are active."
+  },
+  {
+   "month": 4,
+   "score": 36,
+   "closed": false,
+   "note": "Wet. Leeches and mud."
+  },
+  {
+   "month": 5,
+   "score": 30,
+   "closed": false,
+   "note": "Wet. Leeches and mud."
+  },
+  {
+   "month": 6,
+   "score": 34,
+   "closed": false,
+   "note": "Wet. Trails are slippery."
+  },
+  {
+   "month": 7,
+   "score": 56,
+   "closed": false,
+   "note": "Drier spell. Good walking."
+  },
+  {
+   "month": 8,
+   "score": 62,
+   "closed": false,
+   "note": "Drier spell. Good walking."
+  },
+  {
+   "month": 9,
+   "score": 40,
+   "closed": false,
+   "note": "Heavy rain. Trails are slippery."
+  },
+  {
+   "month": 10,
+   "score": 38,
+   "closed": false,
+   "note": "Wet. Rain most days."
+  },
+  {
+   "month": 11,
+   "score": 60,
+   "closed": false,
+   "note": "Mixed. Some dry days."
+  }
+ ],
+ "kitulgala": [
+  {
+   "month": 0,
+   "score": 76,
+   "closed": false,
+   "note": "Dry. River is calm for rafting."
+  },
+  {
+   "month": 1,
+   "score": 78,
+   "closed": false,
+   "note": "Dry. Rafting runs most days."
+  },
+  {
+   "month": 2,
+   "score": 74,
+   "closed": false,
+   "note": "Dry. Rafting runs most days."
+  },
+  {
+   "month": 3,
+   "score": 58,
+   "closed": false,
+   "note": "Showers. River rises."
+  },
+  {
+   "month": 4,
+   "score": 44,
+   "closed": false,
+   "note": "Heavy rain. River often too high."
+  },
+  {
+   "month": 5,
+   "score": 40,
+   "closed": false,
+   "note": "Heavy rain. Trips may stop."
+  },
+  {
+   "month": 6,
+   "score": 54,
+   "closed": false,
+   "note": "River is lively. Rafting runs."
+  },
+  {
+   "month": 7,
+   "score": 66,
+   "closed": false,
+   "note": "River is good. Rafting runs."
+  },
+  {
+   "month": 8,
+   "score": 70,
+   "closed": false,
+   "note": "River is good. Rafting runs."
+  },
+  {
+   "month": 9,
+   "score": 56,
+   "closed": false,
+   "note": "Heavy rain. Trips may stop."
+  },
+  {
+   "month": 10,
+   "score": 40,
+   "closed": false,
+   "note": "Wet. Landslide risk on roads."
+  },
+  {
+   "month": 11,
+   "score": 64,
+   "closed": false,
+   "note": "Drier. Rafting resumes."
+  }
+ ],
+ "kalpitiya": [
+  {
+   "month": 0,
+   "score": 80,
+   "closed": false,
+   "note": "Calm lagoon season. Dolphins likely."
+  },
+  {
+   "month": 1,
+   "score": 86,
+   "closed": false,
+   "note": "Calm lagoon season. Dolphins likely."
+  },
+  {
+   "month": 2,
+   "score": 80,
+   "closed": false,
+   "note": "Calm season ends. Dolphins likely."
+  },
+  {
+   "month": 3,
+   "score": 44,
+   "closed": false,
+   "note": "Wind changes. Few kite days."
+  },
+  {
+   "month": 4,
+   "score": 72,
+   "closed": false,
+   "note": "Kite wind starts. Strong breeze."
+  },
+  {
+   "month": 5,
+   "score": 86,
+   "closed": false,
+   "note": "Kite season. Strong wind daily."
+  },
+  {
+   "month": 6,
+   "score": 90,
+   "closed": false,
+   "note": "Kite season. Strong wind daily."
+  },
+  {
+   "month": 7,
+   "score": 90,
+   "closed": false,
+   "note": "Kite season. Strong wind daily."
+  },
+  {
+   "month": 8,
+   "score": 80,
+   "closed": false,
+   "note": "Kite wind fades late in month."
+  },
+  {
+   "month": 9,
+   "score": 54,
+   "closed": false,
+   "note": "Inter-monsoon. Little wind."
+  },
+  {
+   "month": 10,
+   "score": 40,
+   "closed": false,
+   "note": "Rain. Dolphin trips start late Nov."
+  },
+  {
+   "month": 11,
+   "score": 72,
+   "closed": false,
+   "note": "Calm lagoon season starts. Dolphins likely."
+  }
+ ],
+ "wilpattu": [
+  {
+   "month": 0,
+   "score": 40,
+   "closed": false,
+   "note": "Sources differ. Some tracks may flood."
+  },
+  {
+   "month": 1,
+   "score": 60,
+   "closed": false,
+   "note": "Drying. Park is opening up."
+  },
+  {
+   "month": 2,
+   "score": 72,
+   "closed": false,
+   "note": "Dry. Good for leopards."
+  },
+  {
+   "month": 3,
+   "score": 76,
+   "closed": false,
+   "note": "Dry. Good for leopards."
+  },
+  {
+   "month": 4,
+   "score": 84,
+   "closed": false,
+   "note": "Dry. Many sightings at the lakes."
+  },
+  {
+   "month": 5,
+   "score": 90,
+   "closed": false,
+   "note": "Peak dry season. Many sightings."
+  },
+  {
+   "month": 6,
+   "score": 92,
+   "closed": false,
+   "note": "Peak dry season. Many sightings."
+  },
+  {
+   "month": 7,
+   "score": 92,
+   "closed": false,
+   "note": "Peak dry season. Many sightings."
+  },
+  {
+   "month": 8,
+   "score": 86,
+   "closed": false,
+   "note": "Dry. Lakes are low."
+  },
+  {
+   "month": 9,
+   "score": 60,
+   "closed": false,
+   "note": "Rain starts. Tracks get muddy."
+  },
+  {
+   "month": 10,
+   "score": 34,
+   "closed": false,
+   "note": "Sources differ. Flooding is possible."
+  },
+  {
+   "month": 11,
+   "score": 30,
+   "closed": false,
+   "note": "Sources differ. Flooding is possible."
+  }
+ ],
+ "airport": [
+  {
+   "month": 0,
+   "score": 72,
+   "closed": false,
+   "note": "Warm and dry. Good arrival month."
+  },
+  {
+   "month": 1,
+   "score": 74,
+   "closed": false,
+   "note": "Warm and dry."
+  },
+  {
+   "month": 2,
+   "score": 74,
+   "closed": false,
+   "note": "Hot and humid."
+  },
+  {
+   "month": 3,
+   "score": 68,
+   "closed": false,
+   "note": "Hot. Showers in the evening."
+  },
+  {
+   "month": 4,
+   "score": 60,
+   "closed": false,
+   "note": "Rain starts on the west coast."
+  },
+  {
+   "month": 5,
+   "score": 58,
+   "closed": false,
+   "note": "Wet. Short heavy showers."
+  },
+  {
+   "month": 6,
+   "score": 62,
+   "closed": false,
+   "note": "Wet and windy."
+  },
+  {
+   "month": 7,
+   "score": 64,
+   "closed": false,
+   "note": "Wet and windy."
+  },
+  {
+   "month": 8,
+   "score": 64,
+   "closed": false,
+   "note": "Mixed. Showers."
+  },
+  {
+   "month": 9,
+   "score": 56,
+   "closed": false,
+   "note": "Heavy showers."
+  },
+  {
+   "month": 10,
+   "score": 58,
+   "closed": false,
+   "note": "Rain most days."
+  },
+  {
+   "month": 11,
+   "score": 70,
+   "closed": false,
+   "note": "Dry spell starts. Busy flights."
+  }
+ ]
+}
