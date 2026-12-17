@@ -1,95 +1,92 @@
-# Kotiya 2.0: design (2026-12-16)
+# Kotiya 2.0: design (2026-12-16, revised 2026-12-17)
 
-The decisions are in `decisions.md` (lines of 2026-12-16). This file explains the design. Where they differ, `decisions.md` wins.
-Source of the idea: a ChatGPT chat Dulan shared ("modular constraint-based itinerary engine", "destination-first"). Its rule summary of today's Kotiya was checked against `app/src/lib/kotiya-rules.ts` and is correct.
+**Authority:** the 207 decisions in `research/kotiya-2/chatgpt-207-decisions-2026-12-16.md` (IDs S01-01 … S12-24) are the master specification. `decisions.md` (lines of 2026-12-16 and 2026-12-17) records where Dulan changed them; `decisions.md` wins. This file explains the design and cites IDs.
 
-## 1. The change in one line
+## 1. What changes
 
 | Today (Kotiya 1) | Kotiya 2.0 |
 | --- | --- |
-| Pick one of 31 trips, then stretch or cut it (2× / half) | Build the trip from **stop blocks** along an approved **route skeleton**, then check it |
-| Package-first | **Destination-first**: Sri Lanka knowledge in the database, the engine builds |
-| One trip + "Also good" | **3 built trips: Best match, Slower pace, Alternative** (a ready trip only when building fails) |
-| Rules spread across `match.ts`, `planner.ts`, `liking.ts` | **Hard rules** (never broken, checked by an independent checker) and **soft wishes** (the score) |
-| Freeze test: "did the answer change?" | **Property tests**: "is every answer valid?" (`fast-check`), plus snapshot tests per version |
+| Pick one of 31 trips, then stretch (2×) or cut (½) it | **Build** the trip: route skeleton → stops → nights → days filled from things to do → check → price (S08-01) |
+| Package-first | **Destination-first**: Sri Lanka knowledge in the database |
+| One trip + "Also good" | **Best match, Slower pace, Alternative** (S01-06, S08-14); fewer if fewer are valid (S08-15) |
+| Rules spread over `match.ts`, `planner.ts`, `liking.ts` | **Central versioned rule registry**: hard, conditional, soft (S10-01, 02) |
+| Price engine with sample prices, levels Simple / Boutique / Luxury | **Full commercial engine**, separate from planning, with feedback (S11-01…27), sample costs until real ones |
+| Booking closed until `BOOKING_OPEN=1` | **Conditional deposit right after the trip is made**, live with 2.0, also on sample prices (Dulan 2026-12-17) |
 
-No AI inside the engine (2026-12-15). An AI local-expert agent writes knowledge **content** before the site runs (blocks, nights, skeletons), marked sample; Dulan approves.
+Unchanged: no AI in the engine; TypeScript, Next.js, Postgres; OSM + OSRM + MapLibre; road times OSRM × hill factor + 15% plus our own corrections; Google later; the 31 trips stay as products and expert benchmarks (S01-05, S08-16); home shows 3 ready trips; no admin dashboard and no guest accounts in v1.
 
-## 2. Three layers
+## 2. Three assets
 
-| Layer | Holds | Changed by | Where |
-| --- | --- | --- | --- |
-| Knowledge | Regions, stops, stay blocks, links between stops, skeletons, roads, things to do, tags, hotels, seasons, prices | Data change (later: admin screen) | Postgres |
-| Rules | Hard rules (ids, limits) and soft-wish weights, with a version | Dulan decides, builder codes | `app/src/lib/kotiya/rules/` |
-| Engine | Profile → routes → nights → things → check → rank → price → explain | Builder | `app/src/lib/kotiya/` |
-
-## 3. Knowledge model (new and changed tables)
-
-| Table | Columns (main) | Notes |
+| Asset | Holds | Where |
 | --- | --- | --- |
-| `regions` | `id`, `name`, `kind` (culture, hills, wildlife, coast, adventure, gateway) | Skeletons are lists of regions |
-| `places` (existing) | + `region_id`, `min_nights`, `max_nights`, `stop_months` (months it works as a base; null = all year), `status` (`draft`/`live`) | A stop = a place with `stop_kind` set |
-| `stay_blocks` | `id`, `stop_id`, `nights`, `title`, `days` (jsonb: per day `title`, `text`, `included[]`, `extras[]`, `effort`), `months`, `is_sample`, `status` | "Sigiriya, 3 nights". The unit Kotiya builds from |
-| `stop_links` | `a`, `b`, `allowed` (bool), `months` (null = all), `via` (`road`, `train`), `note` | Which stop may follow which; minutes and km stay in `road_legs` |
-| `skeletons` | `id`, `name` (feeling name), `regions` (ordered `region_id[]`), `months`, `who_for[]`, `min_nights`, `max_nights`, `status` | 8–12, AI expert drafts, Dulan approves |
-| `trip_stays` | `trip_slug`, `variant`, `position`, `block_id` | The 31 ready trips as lists of blocks |
-| `tags`, `thing_tags` | `tags(id, kind: tile/chip/beach-style/need, name)`; `thing_tags(thing_id, tag_id, strength: main/extra)` | Replaces free-text `feelings` and `chip` |
-| `experiences` (existing) | + `min_age`, `rain_ok`, `indoor`, `minutes` | Filters for add-ons and families |
-| `thing_drives` | `thing_id`, `stop_id`, `km`, `minutes`, `source`, `checked_on` | Drive from every stop within 2 h 30, OSRM-measured |
-| `road_checks` | `a`, `b`, `checked_on`, `depart_hour`, `month`, `minutes`, `source` (`google`), `note` | Google is a check only; a person sets `road_legs.minutes` |
-| `quotes`, `bookings` (existing) | + `itinerary` (jsonb), `rules_version`, `data_version` | A saved plan never changes |
+| **Knowledge** | Regions, clusters, locations (with roles), connections, seasons, things to do, hotels, suppliers, rates | Postgres |
+| **Intelligence** | Profile → routing → nights → day scheduling → validator + repair → ranking → explain; versioned rule registry | `app/src/lib/kotiya/` |
+| **Operations** | Commercial engine, quotations, deposits, bookings, payments, actual costs | `app/src/lib/kotiya/commercial/`, existing booking code via adapters (S11-27) |
 
-26 stops in version 1: the 17 we have + Ahangama, Hiriketiya, Pasikudah, Weligama, Madiha/Polhena, Kalpitiya, Haputale, Kitulgala, Wilpattu (sample hotels, OSRM roads). No Jaffna.
+## 3. Knowledge model (reuse existing tables where they fit)
+
+| Area | Tables | Key fields (IDs) |
+| --- | --- | --- |
+| Locations | `regions`; `clusters`; `places` + `region_id`, `cluster_id`, `roles[]` (stay, excursion, en-route, transport), `min_nights`, `ideal_nights`, `max_nights`, `max_strict` (bool), `status` | S02-01…09; one stay base per cluster preferred (S02-03); recommended max with validated exceptions (S02-05); new locations live after automatic validation (S02-08) |
+| Seasons | `location_months(place_id, month, score 0–100, closed, note)`; `experience_months(…)`; `events(id, name, place, dates, verified)`; `overrides(target, from, to, closed, note, by, at)` | S06-01…16 (hard restrictions separate from scores) |
+| Things to do | `experiences` + `minutes`, `min_age`, `rain_ok`, `indoor`, `iconic`, `quality`; `tags` (kind: feeling, chip, need, coastal) + `thing_tags(strength: primary/secondary)`; `thing_alternatives`; `thing_drives(thing, stop, km, minutes, source, checked_on)` | S03-01…13 (independent coordinates, local / excursion / en-route discovery) |
+| Connections | `road_legs` (existing: km, minutes, source) + `allowed`, `months`, `scenic`, `version`; `train_legs` | S05-01…16 (6 h driving, 10 h days; pace preferences 3 / 4 / 5 h; backtracking penalised) |
+| Routes | `skeletons(id, name, stages jsonb: [{region, required, min_nights, max_nights}], directions, months, who_for)` | S08-02…07 (8–12 families, optional stages, clockwise / anticlockwise) |
+| Hotels | `hotels` (existing) + `type` (hotel, resort, villa, bungalow, guesthouse, homestay), `rank`, `capacity`; `hotel_rooms(type, max_adults, max_children, beds)`; meal plans | S04-01…15 |
+| Commercial | `suppliers`; `rates(supplier, item, model: person/room/property/group/vehicle/session, currency, amount, valid_from, valid_to, season, meal_plan, is_sample)`; `margins(category, target, minimum)`; `allowances`; `discounts`; `fx_snapshots`; `vehicles` (existing); `transfer_services` | S11-01…18 |
+| Products | `itineraries(id, snapshot jsonb, rules_version, data_version, algo_version)`; `quotations(itinerary_id, version, lines, totals, currency, valid_to)`; `bookings` (existing) + `reservation_status`, `payment_status`; `payments` (existing); `actual_costs` | S07-17, S11-15…25 |
+| Rules | `rule_versions(version, rules jsonb, reason, by, at)` | S10-02, S10-15, S10-19 |
+
+26 launch stops (2026-12-16): the 17 we have + Ahangama, Hiriketiya, Pasikudah, Weligama, Madiha/Polhena, Kalpitiya, Haputale, Kitulgala, Wilpattu. No Jaffna.
 
 ## 4. The itinerary contract
 
-One format for ready trips and built trips, used by Kotiya, the trip page, Book, quotes and "Your trip":
+One format for ready and built trips; saved as a snapshot (S07-17, S10-17).
 
 ```ts
 type Itinerary = {
-  id: string;                                   // stable hash of the content
+  id: string;
   source: { kind: "ready"; trip: string; variant: string } | { kind: "built"; skeleton: string };
-  name: string; plainLine: string;              // ready: the trip's; built: skeleton name + stops and nights
-  month: number | null; totalNights: number;
-  stays: { stop: string; nights: number; block: string | null }[];
-  days: { n: number; stop: string; from: string | null; driveMin: number; included: string[]; extras: string[]; effort: "Easy" | "Moderate" | "Hard" }[];
-  rulesVersion: string; dataVersion: string;
+  name: string; plainLine: string;
+  start: string | null; month: number | null; totalNights: number;   // start = arrival date when known (S06-05, S06-06)
+  stays: { stop: string; nights: number; transport: "driver" | "transfer"; hotel: string | null }[];
+  days: { n: number; stop: string; from: string | null; driveMin: number;
+          items: { thing: string; slot: string; minutes: number; kind: "included" | "extra" | "free" }[] }[];
+  provisional: string[];                                             // missing data that makes it provisional (S10-10)
+  rulesVersion: string; dataVersion: string; algoVersion: string;
 };
 ```
 
-## 5. The engine (`app/src/lib/kotiya/`, one app, clear folders)
+## 5. The engine (`app/src/lib/kotiya/`, one app with clear folders)
 
-| Folder | Job | In → out |
+| Folder | Job | IDs |
 | --- | --- | --- |
-| `profile/` | Answers → `Profile` (hard needs: nights, month, ages, pace; soft wishes: tile weights, chips, beach styles) | `Answers` → `Profile` |
-| `knowledge/` | Load and check the knowledge | db → `Knowledge` |
-| `routing/` | Skeletons allowed for the profile → stop sequences (bounded search over `stop_links`, regions in skeleton order, each region 0–2 stops) | `Profile, Knowledge` → `Route[]` |
-| `nights/` | For each route, the best split of nights over stay blocks (dynamic programming over the block lengths each stop has) | `Route` → `Stay[]` or none |
-| `things/` | Days from the blocks; add-ons per day ranked for the guest (filters, score, variety) | `Stay[]` → `Itinerary` |
-| `validate/` | Independent checker: every hard rule, returns `Violation[]`. A plan with any violation is never shown | `Itinerary` → `Violation[]` |
-| `rank/` | Soft-wish score; pick Best match, Slower pace (fewest hotel changes and drive hours within 90% of the best score), Alternative (best plan with a different skeleton or 2+ different stops) | `Itinerary[]` → 3 |
-| `pricing/` | Adapter to the existing price engine | `Itinerary` → price |
-| `explain/` | "Why this trip" lines from the score parts | |
+| `profile/` | Answers → hard needs (nights, dates, ages, needs, must-dos, mandatory / excluded stops) + soft wishes (8 tiles, weights 1.0 / 0.6 / 0.4, pace, budget) | S09-01…20 |
+| `knowledge/` | Load, validate data, versions | S02-08, S03-11, S05-16 |
+| `routing/` | Skeletons for the profile → candidate stop sequences, bounded graph search, early filtering, candidate limits, deterministic | S08-04…12 |
+| `nights/` | Best split of nights over the stops (dynamic programming, diminishing value per extra night, min / ideal / max, no needless 1-night stops) | S07-02…07 |
+| `schedule/` | Fill each day: included and extra things by interest, popularity, quality, convenience, variety; en-route detours; protected free time by pace; one shared schedule over transfer days; must-dos mandatory | S03-03…10, S07-08…11 |
+| `validate/` | Independent checker of every hard and conditional rule; never shows a failing plan | S08-18, S10-03, S10-06 |
+| `repair/` | Ordered, bounded repairs (swap thing, move night, other route), never relaxing a must-do silently | S10-07…09 |
+| `rank/` | Weighted score; Best match, Slower pace, Alternative with meaningful differences | S08-11, S08-14 |
+| `commercial/` | Costs per item and model, margins, allowances, discounts, vehicles, transfer-only, hotels and rooms, currencies, quotation; feasibility feedback to the planner | S11-01…18 |
+| `explain/` | Short guest reasons; detailed internal diagnostics | S10-16 |
+| `rules/` | Registry: each rule = id, type, says, decided, version, test | S10-01…05, S10-19 |
 
-Fallback when nothing passes: the closest ready trip that passes the checker; if none, "Talk to us".
+Computation limit: return the best validated candidates found, else "Talk to us" (S08-19, S12-17).
 
-## 6. Rules
+## 6. Rules carried over
 
-- Every Kotiya 1 rule carries over (Dulan, 2026-12-16). A table in `research/kotiya-2/rules-carry-over.md` lists each as **hard** (validator) or **soft** (score), with keep / change / drop advice; Dulan reviews it once.
-- Replaced: `RULES.stretch`, `RULES.shrink`, `NIGHT_STEPS`, `pickTrip`'s package choice (by blocks, stop min/max nights and skeletons).
-- Hard-rule examples: nights add up; each stop within its min/max; links allowed in the month; day ≤ 10 h and ≤ 6 h driving except airport days; things open in the month; age limits; beach hotel ≤ 6 nights; last stop > 6 h from the airport → a Negombo night; Ayurveda trips only with Ayurveda first; honeymoon-only blocks only for honeymooners.
+Every Kotiya 1 rule carries over (Dulan, 2026-12-16) into the registry as hard, conditional or soft. `research/kotiya-2/rules-carry-over.md` lists each with keep / change / drop advice; Dulan reviews it once. Replaced by design: `RULES.stretch`, `RULES.shrink`, `NIGHT_STEPS`, the package choice in `pickTrip`, fixed day texts.
 
-## 7. Pages
+## 7. Guest flow
 
-- Home "Plan your kind of trip": 3 **ready** trips, picked by the new engine (the ready trip whose itinerary scores best for the answers).
-- Kotiya (`/plan`): 3 built trips (cards: name, plain line, price, 2 why lines). Optional beach-style chip row when Beaches is a tile (DESIGN.md first).
-- Built trip page: the trip page layout at `/trips/built?it=<encoded itinerary>`; Book and quotes price it again on the server from the itinerary.
-- Old links (`/trips/<slug>?xn=…&cut=…`), saved plans and held quotes keep working at their price.
+1. Questions (progressive, S09-09…10): group, 1–3 of 8 tiles (Coastal Living added), nights, month or dates; then pace (Relaxed / Balanced / Active) and 2 needs ticks (no hard climbs, easy walking), hotel level, must-dos, budget (optional).
+2. Result: up to 3 built trips with price and 2 reasons each.
+3. Built trip page = the trip page layout (days, stays, hotels with 2 alternatives, map, price, change nights, add extras), revalidated on every change (S07-12, S03-08).
+4. Book: conditional deposit right away; quote says "price and hotels pending confirmation by our crew" (Dulan 2026-12-17); booking and payment status tracked apart (S11-23).
+5. Home: 3 ready trips picked by the engine. Old links and held quotes keep their price.
 
-## 8. Road checks
+## 8. Go live (Dulan 2026-12-17: live when built)
 
-Monthly script: Google Routes API, traffic-aware, for every linked stop pair (both directions, 3 departure hours). Free up to 5,000 a month, then USD 10 per 1,000; budget alert. Results go to `road_checks`. A report lists legs where our time is short by more than 15 min or off by more than 20%. A person sets the new `road_legs.minutes`. Google numbers are never copied as our times. Google is not used for finding places.
-
-## 9. Go live
-
-When built and its tests pass (Dulan, "Live when built"). The release gate: zero hard-rule violations over the property tests and sweeps, nights always equal to the asked nights (or a stated reason), Kotiya price equal to the Book price, p95 build time under 1 s per answer set.
+Acceptance (S12-16…21): zero known hard-rule failures; commercial integrity (Kotiya price = quote = Book); 100+ real-life cases scored by AI expert reviewers, average 8/10, no point under 6/10; ≥ 95% success on known-feasible benchmarks; 2 s standard and 5 s complex generation; 1,000 simulated profiles first, growing in batches; every fixed bug gets a permanent test.
