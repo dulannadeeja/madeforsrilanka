@@ -1,0 +1,288 @@
+{
+ "_sources": {
+  "mirissa": [
+   "https://weatherandclimate.com/sri-lanka/galle",
+   "https://www.weather2travel.com/climate-guides/sri-lanka/galle.php",
+   "https://weather-and-climate.com/galle-May-averages"
+  ],
+  "galle": [
+   "https://weatherandclimate.com/sri-lanka/galle",
+   "https://www.weather2travel.com/climate-guides/sri-lanka/galle.php",
+   "https://weather-and-climate.com/galle-May-averages"
+  ],
+  "hikkaduwa": [
+   "https://weatherandclimate.com/sri-lanka/galle",
+   "https://www.weather2travel.com/climate-guides/sri-lanka/galle.php",
+   "https://weather-and-climate.com/galle-May-averages"
+  ],
+  "bentota": [
+   "https://weatherandclimate.com/sri-lanka/galle",
+   "https://www.weather2travel.com/climate-guides/sri-lanka/galle.php",
+   "https://weather-and-climate.com/galle-May-averages"
+  ],
+  "tangalle": [
+   "https://weatherandclimate.com/sri-lanka/galle",
+   "https://www.weather2travel.com/climate-guides/sri-lanka/galle.php",
+   "https://weather-and-climate.com/galle-May-averages"
+  ],
+  "ahangama": [
+   "https://weatherandclimate.com/sri-lanka/galle",
+   "https://www.weather2travel.com/climate-guides/sri-lanka/galle.php",
+   "https://weather-and-climate.com/galle-May-averages"
+  ],
+  "hiriketiya": [
+   "https://weatherandclimate.com/sri-lanka/galle",
+   "https://www.weather2travel.com/climate-guides/sri-lanka/galle.php",
+   "https://weather-and-climate.com/galle-May-averages"
+  ],
+  "trinco": [
+   "https://www.weather2travel.com/sri-lanka/trincomalee/climate",
+   "https://www.climatestotravel.com/climate/sri-lanka/trincomalee"
+  ],
+  "arugam": [
+   "https://www.weather2travel.com/sri-lanka/trincomalee/climate",
+   "https://www.climatestotravel.com/climate/sri-lanka/trincomalee"
+  ],
+  "pasikudah": [
+   "https://www.weather2travel.com/sri-lanka/trincomalee/climate",
+   "https://www.climatestotravel.com/climate/sri-lanka/trincomalee"
+  ],
+  "nuwara": [
+   "https://www.weather2travel.com/sri-lanka/nuwara-eliya/climate",
+   "https://www.weatherapi.com/history/q/nuwara-eliya-2844611"
+  ],
+  "ella": [
+   "https://www.weather2travel.com/sri-lanka/nuwara-eliya/climate",
+   "https://www.weatherapi.com/history/q/nuwara-eliya-2844611"
+  ],
+  "haputale": [
+   "https://www.weather2travel.com/sri-lanka/nuwara-eliya/climate",
+   "https://www.weatherapi.com/history/q/nuwara-eliya-2844611"
+  ],
+  "anuradhapura": [
+   "https://www.climatestotravel.com/climate/sri-lanka/anuradhapura",
+   "https://weather2travel.com/sri-lanka/anuradhapura/climate"
+  ],
+  "polonnaruwa": [
+   "https://www.climatestotravel.com/climate/sri-lanka/anuradhapura",
+   "https://weather2travel.com/sri-lanka/anuradhapura/climate"
+  ],
+  "sigiriya": [
+   "https://www.climatestotravel.com/climate/sri-lanka/anuradhapura",
+   "https://weather2travel.com/sri-lanka/anuradhapura/climate"
+  ],
+  "kandy": [
+   "https://weather2travel.com/sri-lanka/kandy/climate",
+   "https://weather-and-climate.com/average-monthly-precipitation-Rainfall,kandy,Sri-Lanka",
+   "https://weatherandclimate.com/sri-lanka/kandy"
+  ],
+  "udawalawe": [],
+  "yala": [
+   "https://www.sundaytimes.lk/online/news-online/yala-national-park-temporarily-closed-from-september-1-october-31/2-1096395",
+   "https://newsfirst.lk/2026/09/07/yala-national-park-blocks-1-and-2-to-close-temporarily-from-september-14"
+  ],
+  "sinharaja": [],
+  "kitulgala": [],
+  "kalpitiya": [
+   "https://www.kiteworldwide.com/en/kiteholidays/sri-lanka-kalpitiya/",
+   "https://www.holidify.com/places/kalpitiya/best-time-to-visit.html"
+  ],
+  "wilpattu": [
+   "https://www.climatestotravel.com/climate/sri-lanka/anuradhapura",
+   "https://weather2travel.com/sri-lanka/anuradhapura/climate"
+  ],
+  "airport": []
+ },
+ "mirissa": {
+  "10": {
+   "score": 50,
+   "note": "Nov is wet: about 300 mm at Galle, sea unsettled"
+  },
+  "11": {
+   "score": 74,
+   "note": "Dec still has 180 mm at Galle, less dry than Jan-Feb"
+  }
+ },
+ "galle": {
+  "10": {
+   "score": 50,
+   "note": "Nov is wet: about 300 mm at Galle, sea unsettled"
+  },
+  "11": {
+   "score": 72,
+   "note": "Dec still has 180 mm at Galle, less dry than Jan-Feb"
+  }
+ },
+ "hikkaduwa": {
+  "10": {
+   "score": 50,
+   "note": "Nov is wet: about 300 mm at Galle, sea unsettled"
+  },
+  "11": {
+   "score": 76,
+   "note": "Dec still has 180 mm at Galle, less dry than Jan-Feb"
+  }
+ },
+ "bentota": {
+  "10": {
+   "score": 50,
+   "note": "Nov is wet: about 300 mm at Galle, sea unsettled"
+  },
+  "11": {
+   "score": 74,
+   "note": "Dec still has 180 mm at Galle, less dry than Jan-Feb"
+  }
+ },
+ "tangalle": {
+  "5": {
+   "score": 34,
+   "note": "Drier side of south coast in monsoon, but sea still rough"
+  },
+  "6": {
+   "score": 34,
+   "note": "Drier side of south coast in monsoon, but sea still rough"
+  },
+  "7": {
+   "score": 34,
+   "note": "Drier side of south coast in monsoon, but sea still rough"
+  },
+  "10": {
+   "score": 52,
+   "note": "Nov is wet: about 300 mm at Galle, sea unsettled"
+  },
+  "11": {
+   "score": 74,
+   "note": "Dec still has 180 mm at Galle, less dry than Jan-Feb"
+  }
+ },
+ "ahangama": {
+  "10": {
+   "score": 56,
+   "note": "Nov is wet: about 300 mm at Galle, sea unsettled"
+  },
+  "11": {
+   "score": 80,
+   "note": "Dec still has 180 mm at Galle, less dry than Jan-Feb"
+  }
+ },
+ "hiriketiya": {
+  "10": {
+   "score": 56,
+   "note": "Nov is wet: about 300 mm at Galle, sea unsettled"
+  },
+  "11": {
+   "score": 82,
+   "note": "Dec still has 180 mm at Galle, less dry than Jan-Feb"
+  }
+ },
+ "trinco": {
+  "2": {
+   "score": 64,
+   "note": "Mar only 56 mm, sea calming; draft too low"
+  }
+ },
+ "pasikudah": {
+  "2": {
+   "score": 62,
+   "note": "Mar only about 55 mm, sea calming; draft too low"
+  }
+ },
+ "nuwara": {
+  "11": {
+   "score": 68,
+   "note": "Dec has about 210 mm and 15 rainy days"
+  }
+ },
+ "ella": {
+  "11": {
+   "score": 68,
+   "note": "Dec is wet (north-east monsoon), clear views rare"
+  }
+ },
+ "haputale": {
+  "11": {
+   "score": 70,
+   "note": "Dec is wet; views often lost in cloud"
+  }
+ },
+ "anuradhapura": {
+  "3": {
+   "score": 62,
+   "note": "Apr is the second rainy peak, about 170 mm, and hot"
+  },
+  "11": {
+   "score": 40,
+   "note": "Dec about 224 mm, nearly as wet as Oct-Nov"
+  }
+ },
+ "polonnaruwa": {
+  "3": {
+   "score": 60,
+   "note": "Apr is a rainy peak, about 170 mm, and hot"
+  },
+  "11": {
+   "score": 36,
+   "note": "Dec is the wettest month on the east side of dry zone"
+  }
+ },
+ "sigiriya": {
+  "3": {
+   "score": 62,
+   "note": "Apr is a rainy peak, about 170 mm, and hot"
+  },
+  "11": {
+   "score": 42,
+   "note": "Dec is very wet, about 220 mm"
+  }
+ },
+ "kandy": {
+  "10": {
+   "score": 40,
+   "note": "Nov about 300 mm: wettest month; draft had it above Oct"
+  },
+  "11": {
+   "score": 62,
+   "note": "Dec still wet, about 170-200 mm"
+  }
+ },
+ "sinharaja": {
+  "0": {
+   "score": 66,
+   "note": "Jan still wet; driest months are Feb-Mar"
+  },
+  "11": {
+   "score": 46,
+   "note": "Dec is among the wettest months, leeches and mud"
+  }
+ },
+ "kalpitiya": {
+  "3": {
+   "score": 60,
+   "note": "Apr is dry and calm; only the kite wind is weak"
+  },
+  "9": {
+   "score": 44,
+   "note": "Oct is the wettest month on the west dry zone, 250+ mm"
+  }
+ },
+ "wilpattu": {
+  "9": {
+   "score": 44,
+   "note": "Oct is rainy (about 260 mm); tracks wet, animals spread out"
+  }
+ },
+ "airport": {
+  "4": {
+   "score": 50,
+   "note": "May is the wettest month at Negombo, about 300 mm"
+  },
+  "9": {
+   "score": 44,
+   "note": "Oct is very wet at Negombo, over 300 mm"
+  },
+  "10": {
+   "score": 48,
+   "note": "Nov is very wet at Negombo, about 250 mm"
+  }
+ }
+}
