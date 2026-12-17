@@ -69,6 +69,7 @@ describe("No Elpitiya (migration 0044)", () => {
     for (const s of readFileSync("src/db/migrations/0059_teen_family_trip.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0059: the summer trip for families with teens (Dulan, 2026-12-15)
     for (const s of readFileSync("src/db/migrations/0060_kotiya2_knowledge.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0060: regions and stay roles for the stops this test rebuilt (Kotiya 2.0)
     for (const s of readFileSync("src/db/migrations/0061_kotiya2_data.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0061: nights, roles and clusters of the stops this test rebuilt (Kotiya 2.0)
+    for (const s of readFileSync("src/db/migrations/0062_kotiya2_stop_nights.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0062: the widened stop limits (Dulan, 2026-12-17)
     expect(await snap()).toBe(before);
     // Nothing names Elpitiya any more, not even the 4 hidden things (their place is "South coast").
     // Every table, so no text is missed.

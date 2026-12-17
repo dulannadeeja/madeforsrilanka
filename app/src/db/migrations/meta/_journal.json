@@ -435,6 +435,13 @@
       "when": 1797511587236,
       "tag": "0061_kotiya2_data",
       "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1797514516130,
+      "tag": "0062_kotiya2_stop_nights",
+      "breakpoints": true
     }
   ]
 }

@@ -98,7 +98,7 @@
     ],
     "minNights": 1,
     "idealNights": 2,
-    "maxNights": 3,
+    "maxNights": 4,
     "maxStrict": false,
     "sources": [
       "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate"
@@ -162,7 +162,7 @@
     ],
     "minNights": 1,
     "idealNights": 1,
-    "maxNights": 1,
+    "maxNights": 2,
     "maxStrict": false,
     "sources": [
       "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
@@ -184,7 +184,7 @@
     ],
     "minNights": 1,
     "idealNights": 2,
-    "maxNights": 2,
+    "maxNights": 3,
     "maxStrict": false,
     "sources": [
       "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
@@ -205,7 +205,7 @@
     ],
     "minNights": 1,
     "idealNights": 1,
-    "maxNights": 2,
+    "maxNights": 3,
     "maxStrict": false,
     "sources": [
       "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
@@ -225,9 +225,9 @@
       "stay",
       "day-trip-base"
     ],
-    "minNights": 2,
+    "minNights": 1,
     "idealNights": 3,
-    "maxNights": 5,
+    "maxNights": 6,
     "maxStrict": false,
     "sources": [
       "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
@@ -248,7 +248,7 @@
     ],
     "minNights": 1,
     "idealNights": 2,
-    "maxNights": 3,
+    "maxNights": 6,
     "maxStrict": false,
     "sources": [
       "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
@@ -290,7 +290,7 @@
     ],
     "minNights": 2,
     "idealNights": 3,
-    "maxNights": 5,
+    "maxNights": 6,
     "maxStrict": false,
     "sources": [
       "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
@@ -311,7 +311,7 @@
     ],
     "minNights": 2,
     "idealNights": 3,
-    "maxNights": 5,
+    "maxNights": 6,
     "maxStrict": false,
     "sources": [
       "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
@@ -332,7 +332,7 @@
     ],
     "minNights": 2,
     "idealNights": 3,
-    "maxNights": 4,
+    "maxNights": 6,
     "maxStrict": false,
     "sources": [
       "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",

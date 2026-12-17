@@ -116,11 +116,24 @@ it("0061 loads the approved knowledge: the seed and the migration give the same 
   const snap = async () => JSON.stringify(await Promise.all(KNOWLEDGE.map(async (q) => (await pg.query(q)).rows)));
   const seeded = await snap();
   const m61 = sqlOf(/^0061_.*\.sql$/);
+  const m62 = sqlOf(/^0062_.*\.sql$/);
   const replay = async () => { for (const s of m61) await pg.exec(s); };
+  const replay62 = async () => { for (const s of m62) await pg.exec(s); };
 
   // Replay on the seeded database: nothing changes, twice.
   await replay(); expect(await snap()).toBe(seeded);
   await replay(); expect(await snap()).toBe(seeded);
+  await replay62(); expect(await snap()).toBe(seeded); // 0062 (widened nights) is guarded: same, twice
+  await replay62(); expect(await snap()).toBe(seeded);
+
+  // Dulan 2026-12-17: the 9 widened stop limits are in the seeded rows.
+  const WIDE: Record<string, [number, number]> = { udawalawe: [1, 2], mirissa: [1, 6], trinco: [2, 6], sinharaja: [1, 3], yala: [1, 3], kandy: [1, 4], galle: [1, 6], tangalle: [2, 6], bentota: [2, 6] };
+  for (const [id, [mn, mx]] of Object.entries(WIDE)) {
+    const row = (await pg.query<{ min_nights: number; ideal_nights: number; max_nights: number }>(`SELECT min_nights, ideal_nights, max_nights FROM places WHERE id = '${id}'`)).rows[0];
+    expect([id, row.min_nights, row.max_nights]).toEqual([id, mn, mx]);
+    expect(row.ideal_nights).toBeGreaterThanOrEqual(mn);
+    expect(row.ideal_nights).toBeLessThanOrEqual(mx);
+  }
 
   // The live database before 0061's data: 0060's tables and data, nothing else. Delete what 0061 inserts, reset what it updates.
   const NEW = NEW7.map((x) => `'${x}'`).join(","), OLD = OLD17.map((x) => `'${x}'`).join(",");
@@ -137,5 +150,6 @@ it("0061 loads the approved knowledge: the seed and the migration give the same 
     UPDATE places SET stay_kind = NULL, cluster_id = NULL, roles = ARRAY['stay'], min_nights = NULL, ideal_nights = NULL, max_nights = NULL, max_strict = false WHERE id IN (${OLD});`);
   expect(await snap()).not.toBe(seeded);
   await replay(); await replay();
+  await replay62(); await replay62(); // 0061 puts back the old limits; 0062 widens them
   expect(await snap()).toBe(seeded);
 }, 120_000);

@@ -26,6 +26,8 @@ Checker fix found on the way: the checker first had no map points, so it counted
 
 Test: the same property test (2000 answer sets, seed 42). With the approved Phase 2 stop nights loaded (decisions.md 2026-12-17), the `stopNights` rule now judges today's trips. It found 120 new keys (`stopNights|<trip>|<stop>`), all in `known-violations.json`. No other rule changed. The stop nights were not changed and the rule was not weakened.
 
+Dulan widened 9 stop limits on 2026-12-17 (decisions.md). After that, 81 `stopNights` keys remain (was 120; 39 were never seen again and were removed), so `known-violations.json` has 105 keys (was 144). The Min-max column in the table below shows the old limits; the counts above are the current ones.
+
 Words: "min-max" are the stop's nights from the approved data. "Nights seen" are the nights at the stop in the trips the test built (all visits added together). "Designed" = the nights on the ready trip's own page.
 
 Checked first for an adapter bug (wrong night count, a pass-through stop counted as a night, a stay split in two): none. The adapter counts the same days the trip page shows (`derive()`), so the numbers match what a guest sees. No adapter change.
