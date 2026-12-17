@@ -1,0 +1,38 @@
+// Knowledge the Kotiya 2.0 engine plans with: plain data, no dates (plan 2026-12-17, task 3).
+
+export type KStop = {
+  id: string;
+  region: string | null;
+  cluster: string | null;
+  roles: string[];
+  kind: "beach" | "hill" | "other";
+  coast: "east" | "south-west" | null;
+  minNights: number | null;
+  idealNights: number | null;
+  maxNights: number | null;
+  maxStrict: boolean;
+  // month 0-11 -> suitability 0-100 and whether it is closed; empty until location_months has rows
+  months: Record<number, { score: number; closed: boolean }>;
+};
+
+export type KLeg = { a: string; b: string; minutes: number; km: number; allowed: boolean };
+
+export type KThing = {
+  id: string;
+  stop: string | null;
+  minutes: number | null;
+  timeText: string | null;
+  // months it runs, 0-11; null = all year
+  months: number[] | null;
+  effort: "Easy" | "Moderate" | "Hard" | null;
+  minAge: number | null;
+  driveStop: string | null;
+  driveMinutes: number | null;
+};
+
+export type Knowledge = {
+  stops: Record<string, KStop>;
+  legs: KLeg[];
+  things: Record<string, KThing>;
+  version: string;
+};

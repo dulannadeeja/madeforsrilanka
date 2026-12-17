@@ -1,0 +1,43 @@
+import { it, expect, beforeAll } from "vitest";
+import { PGlite } from "@electric-sql/pglite";
+import { drizzle } from "drizzle-orm/pglite";
+import { migrate } from "drizzle-orm/pglite/migrator";
+import * as t from "@/db/schema";
+import { seed } from "@/db/seed/seed";
+import { loadKnowledge, legOf, type Db } from "./load";
+
+let db: Db;
+beforeAll(async () => {
+  const d = drizzle(new PGlite(), { schema: t });
+  await migrate(d, { migrationsFolder: "src/db/migrations" });
+  await seed(d);
+  db = d as unknown as Db;
+}, 60_000);
+
+// Kotiya 2.0 knowledge loader (plan 2026-12-17, task 3)
+it("loads 17 stops with regions, legs in either order, things, and a stable version", async () => {
+  const k = await loadKnowledge(db);
+  const stops = Object.values(k.stops);
+  expect(stops).toHaveLength(17);
+  for (const s of stops) { expect(s.region).toBeTruthy(); expect(s.roles).toContain("stay"); expect(["beach", "hill", "other"]).toContain(s.kind); }
+  expect(k.stops.ella.kind).toBe("hill");
+  expect(k.stops.ella.months).toEqual({}); // location_months is empty until Phase 2
+
+  const kl = legOf(k, "kandy", "ella");
+  expect(kl).toBeDefined();
+  expect(kl).toEqual(legOf(k, "ella", "kandy"));
+  expect(kl!.minutes).toBeGreaterThan(0);
+  expect(legOf(k, "kandy", "nowhere")).toBeUndefined();
+
+  expect(Object.keys(k.things).length).toBeGreaterThan(0);
+  expect(k.version).toMatch(/^[0-9a-f]{12}$/);
+  expect((await loadKnowledge(db)).version).toBe(k.version);
+});
+
+it("months come from location_months and change the version", async () => {
+  const before = await loadKnowledge(db);
+  await db.insert(t.locationMonths).values({ placeId: "ella", month: 3, score: 80, closed: false });
+  const k = await loadKnowledge(db);
+  expect(k.stops.ella.months).toEqual({ 3: { score: 80, closed: false } });
+  expect(k.version).not.toBe(before.version);
+});
