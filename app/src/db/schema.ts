@@ -49,7 +49,9 @@ export const places = pgTable("places", {
   maxNights: smallint("max_nights"),
   maxStrict: boolean("max_strict").notNull().default(false),
   status: text("status").notNull().default("live"),
-});
+  // Kotiya 2.0 stop kind (beach, hill or other) of the 24 launch stops. Kotiya 1 reads only stop_kind, so the 7 new stops stay invisible to it.
+  stayKind: text("stay_kind"),
+}, (t) => [check("places_stay_kind_check", sql`${t.stayKind} in ('beach', 'hill', 'other')`)]);
 
 /** Town names in day text → our stop ids; the first match by position wins (Dulan, 2026-12-15; lib/trips/stops.ts). */
 export const stopWords = pgTable("stop_words", {
@@ -510,6 +512,9 @@ export const skeletons = pgTable("skeletons", {
   months: smallint("months").array().notNull().default([]),
   whoFor: text("who_for").array().notNull().default([]),
   status: text("status").notNull().default("draft"),
+  plainLine: text("plain_line"),
+  nightsMin: smallint("nights_min"),
+  nightsMax: smallint("nights_max"),
   isSample: boolean("is_sample").notNull().default(true),
 });
 
@@ -535,6 +540,19 @@ export const thingDrives = pgTable("thing_drives", {
   source: text("source"),
   checkedOn: date("checked_on"),
 }, (t) => [primaryKey({ columns: [t.thingId, t.stopId] })]);
+
+/** A festival or event that changes a stop's month (Poson, Vesak...). Unverified drafts until Dulan checks the dates. */
+export const events = pgTable("events", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  placeId: text("place_id"), // the stop it happens in; null = island-wide
+  months: smallint("months").array().notNull(), // 0–11
+  verified: boolean("verified").notNull().default(false),
+  source: text("source"),
+  isSample: boolean("is_sample").notNull().default(true),
+}, (t) => [
+  check("events_months_check", sql`${t.months} <@ ARRAY[0,1,2,3,4,5,6,7,8,9,10,11]::smallint[]`),
+]);
 
 /** One Itinerary snapshot (ready trip, built trip, quote or booking) with the versions that made it. */
 export const itineraries = pgTable("itineraries", {

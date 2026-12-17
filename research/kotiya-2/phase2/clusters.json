@@ -1,0 +1,20 @@
+{
+  "galle-coast": {
+    "name": "Galle coast",
+    "region": "south-coast",
+    "stops": [
+      "hikkaduwa",
+      "galle",
+      "ahangama"
+    ]
+  },
+  "deep-south-bays": {
+    "name": "Deep south bays",
+    "region": "south-coast",
+    "stops": [
+      "mirissa",
+      "hiriketiya",
+      "tangalle"
+    ]
+  }
+}

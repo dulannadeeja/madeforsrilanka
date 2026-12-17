@@ -37,7 +37,7 @@ Unchanged: no AI in the engine; TypeScript, Next.js, Postgres; OSM + OSRM + MapL
 | Products | `itineraries(id, snapshot jsonb, rules_version, data_version, algo_version)`; `quotations(itinerary_id, version, lines, totals, currency, valid_to)`; `bookings` (existing) + `reservation_status`, `payment_status`; `payments` (existing); `actual_costs` | S07-17, S11-15…25 |
 | Rules | `rule_versions(version, rules jsonb, reason, by, at)` | S10-02, S10-15, S10-19 |
 
-26 launch stops (2026-12-16): the 17 we have + Ahangama, Hiriketiya, Pasikudah, Weligama, Madiha/Polhena, Kalpitiya, Haputale, Kitulgala, Wilpattu. No Jaffna.
+24 launch stops (Dulan 2026-12-17, replaces the 26 of 2026-12-16): the 17 we have + Ahangama, Hiriketiya, Pasikudah, Kalpitiya, Haputale, Kitulgala, Wilpattu; Weligama and Madiha/Polhena are day trips from Mirissa. No Jaffna. 8 regions (adds north-west).
 
 ## 4. The itinerary contract
 

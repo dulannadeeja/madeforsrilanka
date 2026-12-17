@@ -1,0 +1,121 @@
+{
+ "ahangama": [
+  {
+   "level": "Simple",
+   "name": "Sample Simple stay, Ahangama",
+   "isSample": true
+  },
+  {
+   "level": "Boutique",
+   "name": "Sample Boutique stay, Ahangama",
+   "isSample": true
+  },
+  {
+   "level": "Luxury",
+   "name": "Sample Luxury stay, Ahangama",
+   "isSample": true
+  }
+ ],
+ "hiriketiya": [
+  {
+   "level": "Simple",
+   "name": "Sample Simple stay, Hiriketiya",
+   "isSample": true
+  },
+  {
+   "level": "Boutique",
+   "name": "Sample Boutique stay, Hiriketiya",
+   "isSample": true
+  },
+  {
+   "level": "Luxury",
+   "name": "Sample Luxury stay, Hiriketiya",
+   "isSample": true
+  }
+ ],
+ "pasikudah": [
+  {
+   "level": "Simple",
+   "name": "Sample Simple stay, Pasikudah",
+   "isSample": true
+  },
+  {
+   "level": "Boutique",
+   "name": "Sample Boutique stay, Pasikudah",
+   "isSample": true
+  },
+  {
+   "level": "Luxury",
+   "name": "Sample Luxury stay, Pasikudah",
+   "isSample": true
+  }
+ ],
+ "kalpitiya": [
+  {
+   "level": "Simple",
+   "name": "Sample Simple stay, Kalpitiya",
+   "isSample": true
+  },
+  {
+   "level": "Boutique",
+   "name": "Sample Boutique stay, Kalpitiya",
+   "isSample": true
+  },
+  {
+   "level": "Luxury",
+   "name": "Sample Luxury stay, Kalpitiya",
+   "isSample": true
+  }
+ ],
+ "haputale": [
+  {
+   "level": "Simple",
+   "name": "Sample Simple stay, Haputale",
+   "isSample": true
+  },
+  {
+   "level": "Boutique",
+   "name": "Sample Boutique stay, Haputale",
+   "isSample": true
+  },
+  {
+   "level": "Luxury",
+   "name": "Sample Luxury stay, Haputale",
+   "isSample": true
+  }
+ ],
+ "kitulgala": [
+  {
+   "level": "Simple",
+   "name": "Sample Simple stay, Kitulgala",
+   "isSample": true
+  },
+  {
+   "level": "Boutique",
+   "name": "Sample Boutique stay, Kitulgala",
+   "isSample": true
+  },
+  {
+   "level": "Luxury",
+   "name": "Sample Luxury stay, Kitulgala",
+   "isSample": true
+  }
+ ],
+ "wilpattu": [
+  {
+   "level": "Simple",
+   "name": "Sample Simple stay, Wilpattu",
+   "isSample": true
+  },
+  {
+   "level": "Boutique",
+   "name": "Sample Boutique stay, Wilpattu",
+   "isSample": true
+  },
+  {
+   "level": "Luxury",
+   "name": "Sample Luxury stay, Wilpattu",
+   "isSample": true
+  }
+ ]
+}

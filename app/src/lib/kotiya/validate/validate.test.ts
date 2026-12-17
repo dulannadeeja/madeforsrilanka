@@ -20,11 +20,14 @@ beforeAll(async () => {
 }, 60_000);
 
 const thing = (id: string, over: Partial<KThing> = {}): KThing => ({
-  id, live: true, stop: null, minutes: null, timeText: "2 h", months: null, effort: "Easy", minAge: null, driveStop: null, driveMinutes: null, lat: null, lng: null, ...over,
+  id, live: true, stop: null, minutes: null, timeText: "2 h", months: null, effort: "Easy", minAge: null, driveStop: null, driveMinutes: null, lat: null, lng: null, monthScores: {}, tags: {}, ...over,
 });
 // seeded knowledge plus a few test things (own ids, so the seed does not matter)
 const know = (): Knowledge => {
   const k = structuredClone(seeded);
+  // These tests set the nights and months they need; the approved Phase 2 data (nights, month scores) is checked by the property test and Task 6b's data check.
+  for (const st of Object.values(k.stops)) { st.minNights = null; st.maxNights = null; st.months = {}; }
+  for (const th of Object.values(k.things)) th.monthScores = {};
   for (const x of [thing("t-short"), thing("t-nine", { timeText: "9 h" }), thing("t-hour", { timeText: "1 h" }), thing("t-70", { timeText: "70 min" }),
     thing("t-summer", { months: [6, 7] }), thing("t-kids", { minAge: 8 }), thing("train", { timeText: "3 h" })]) k.things[x.id] = x;
   return k;
@@ -140,6 +143,17 @@ describe("validate", () => {
     expect(rules({ ...it, month: null }, k, guest())).toEqual([]); // no month: skipped
     k.stops.ella.months = { 0: { score: 0, closed: true } };
     expect(rules(trip(), k, guest())).toEqual(["openInMonth"]);
+  });
+
+  it("openInMonth: a thing with month rows uses them, not Kotiya 1 months (rafting open all year)", () => {
+    const k = know();
+    const open12 = Object.fromEntries(Array.from({ length: 12 }, (_, m) => [m, { score: 70, closed: false }]));
+    k.things["t-summer"].months = [4, 5, 6, 7, 8, 9, 10, 11];
+    k.things["t-summer"].monthScores = open12;
+    const it = withDays(trip().days.map((d) => (d.n === 2 ? day(2, "kandy", null, ["t-summer"]) : d)));
+    expect(rules(it, k, guest())).toEqual([]); // January: months says closed, month rows say open
+    k.things["t-summer"].monthScores = { ...open12, 0: { score: 0, closed: true } };
+    expect(rules(it, k, guest())).toEqual(["openInMonth"]);
   });
 
   it("ageLimit: a guest younger than a thing's minimum age is a violation", () => {

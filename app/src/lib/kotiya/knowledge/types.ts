@@ -37,11 +37,37 @@ export type KThing = {
   // map point of the thing (decimal degrees); null = none. The day-load rule needs it for side trips.
   lat: number | null;
   lng: number | null;
+  // month 0-11 -> score 0-100 and whether it is closed; empty when experience_months has no rows for the thing
+  monthScores: Record<number, { score: number; closed: boolean }>;
+  // tag id -> how strongly the thing fits it (thing_tags strength 2 = primary, 1 = secondary)
+  tags: Record<string, "primary" | "secondary">;
 };
+
+// A stage of a route skeleton: a region, whether it is needed and its nights
+export type SkeletonStage = { region: string; required: boolean; minNights: number; maxNights: number };
+
+// A cluster: stops close together in one region (Kotiya picks one base and visits the others as day trips)
+export type KCluster = { region: string; stops: string[] };
+
+export type KSkeleton = {
+  name: string;
+  plainLine: string;
+  nights: { min: number; max: number };
+  stages: SkeletonStage[];
+  directions: string[];
+  months: number[];
+  whoFor: string[];
+};
+
+// kind: feeling (the 8 tiles), chip or need
+export type KTag = { kind: string; name: string };
 
 export type Knowledge = {
   stops: Record<string, KStop>;
   legs: KLeg[];
   things: Record<string, KThing>;
+  clusters: Record<string, KCluster>;
+  skeletons: Record<string, KSkeleton>;
+  tags: Record<string, KTag>;
   version: string;
 };

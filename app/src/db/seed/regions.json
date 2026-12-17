@@ -1,12 +1,13 @@
 {
-  "_note": "Kotiya 2.0 regions (builder, to confirm with Dulan; decisions.md 2026-12-17). kind = what the region is for. stops = the stop ids in the region (all 17 stops of stops.json, each in exactly one). Nights, months, clusters and skeletons stay empty until Phase 2.",
+  "_note": "Kotiya 2.0 regions (builder, to confirm with Dulan; decisions.md 2026-12-17). kind = what the region is for. stops = the stop ids in the region (all 24 launch stops of kotiya2/stops.json, each in exactly one). Nights, months, clusters and skeletons are in seed/kotiya2/ (Phase 2).",
   "regions": {
     "gateway": { "name": "Gateway", "kind": "gateway", "stops": ["airport"] },
     "culture": { "name": "Cultural Triangle", "kind": "culture", "stops": ["anuradhapura", "polonnaruwa", "sigiriya", "kandy"] },
-    "hills": { "name": "Hill Country", "kind": "hills", "stops": ["nuwara", "ella"] },
+    "hills": { "name": "Hill Country", "kind": "hills", "stops": ["nuwara", "ella", "haputale"] },
     "wildlife": { "name": "Wildlife", "kind": "wildlife", "stops": ["udawalawe", "yala"] },
-    "rainforest": { "name": "Rainforest", "kind": "rainforest", "stops": ["sinharaja"] },
-    "south-coast": { "name": "South Coast", "kind": "coast", "stops": ["mirissa", "galle", "hikkaduwa", "bentota", "tangalle"] },
-    "east-coast": { "name": "East Coast", "kind": "coast", "stops": ["trinco", "arugam"] }
+    "rainforest": { "name": "Rainforest and rivers", "kind": "rainforest", "stops": ["sinharaja", "kitulgala"] },
+    "south-coast": { "name": "South Coast", "kind": "coast", "stops": ["mirissa", "galle", "hikkaduwa", "bentota", "tangalle", "ahangama", "hiriketiya"] },
+    "east-coast": { "name": "East Coast", "kind": "coast", "stops": ["trinco", "arugam", "pasikudah"] },
+    "north-west": { "name": "North West", "kind": "wildlife", "stops": ["kalpitiya", "wilpattu"] }
   }
 }

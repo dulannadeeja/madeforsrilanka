@@ -27,8 +27,8 @@ const whileHidden = async (id: string, f: () => Promise<void>) => { const db = a
 describe("things to do: the live / hidden switch", () => {
   it("every thing is live after seeding except the 4 Elpitiya things and the elephant ride, and only live or hidden is allowed", async () => {
     const db = await getDb(), all = await db.select().from(t.experiences);
-    expect(all.length).toBe(105); // + Seetha Amman (2026-12-12), + Mulkirigala and the Ella jeep day (no Elpitiya, 2026-12-12)
-    expect(all.filter((x) => x.status !== "live").map((x) => x.id).sort()).toEqual(["cook", "elephant-ride", "falls", "homestay", "tube"]); // no Elpitiya (Dulan, 2026-12-12); no elephant rides (Dulan, 2026-12-13)
+    expect(all.length).toBe(106); // + Phase 2 day trip polhena-snorkel, hidden (Dulan approved drafts 2026-12-17); + Seetha Amman (2026-12-12), + Mulkirigala and the Ella jeep day (no Elpitiya, 2026-12-12)
+    expect(all.filter((x) => x.status !== "live").map((x) => x.id).sort()).toEqual(["cook", "elephant-ride", "falls", "homestay", "polhena-snorkel", "tube"]); // no Elpitiya (Dulan, 2026-12-12); no elephant rides (Dulan, 2026-12-13)
     expect(await fails(sql`UPDATE experiences SET status = 'gone' WHERE id = 'tooth'`)).toMatch(/experiences_status_check/);
   }, 60_000);
 });

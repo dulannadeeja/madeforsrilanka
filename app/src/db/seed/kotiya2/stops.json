@@ -1,0 +1,525 @@
+{
+  "airport": {
+    "name": "Airport (Negombo)",
+    "lat": 7.18,
+    "lng": 79.884,
+    "kind": "other",
+    "coast": null,
+    "region": "gateway",
+    "cluster": null,
+    "roles": [
+      "stay",
+      "gateway"
+    ],
+    "minNights": 0,
+    "idealNights": 1,
+    "maxNights": 1,
+    "maxStrict": true,
+    "sources": [
+      "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate"
+    ],
+    "isSample": true
+  },
+  "anuradhapura": {
+    "name": "Anuradhapura",
+    "lat": 8.311,
+    "lng": 80.404,
+    "kind": "other",
+    "coast": null,
+    "region": "culture",
+    "cluster": null,
+    "roles": [
+      "stay"
+    ],
+    "minNights": 0,
+    "idealNights": 1,
+    "maxNights": 2,
+    "maxStrict": false,
+    "sources": [
+      "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
+      "research/kotiya-2/stops-research-2026-12-16.md"
+    ],
+    "isSample": true
+  },
+  "polonnaruwa": {
+    "name": "Polonnaruwa",
+    "lat": 7.94,
+    "lng": 81,
+    "kind": "other",
+    "coast": null,
+    "region": "culture",
+    "cluster": null,
+    "roles": [
+      "stay"
+    ],
+    "minNights": 0,
+    "idealNights": 1,
+    "maxNights": 2,
+    "maxStrict": false,
+    "sources": [
+      "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
+      "research/kotiya-2/stops-research-2026-12-16.md"
+    ],
+    "isSample": true
+  },
+  "sigiriya": {
+    "name": "Sigiriya",
+    "lat": 7.957,
+    "lng": 80.76,
+    "kind": "other",
+    "coast": null,
+    "region": "culture",
+    "cluster": null,
+    "roles": [
+      "stay",
+      "day-trip-base"
+    ],
+    "minNights": 1,
+    "idealNights": 2,
+    "maxNights": 3,
+    "maxStrict": false,
+    "sources": [
+      "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
+      "research/kotiya-2/stops-research-2026-12-16.md"
+    ],
+    "isSample": true
+  },
+  "kandy": {
+    "name": "Kandy",
+    "lat": 7.291,
+    "lng": 80.634,
+    "kind": "other",
+    "coast": null,
+    "region": "culture",
+    "cluster": null,
+    "roles": [
+      "stay",
+      "day-trip-base"
+    ],
+    "minNights": 1,
+    "idealNights": 2,
+    "maxNights": 4,
+    "maxStrict": false,
+    "sources": [
+      "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate"
+    ],
+    "isSample": true
+  },
+  "nuwara": {
+    "name": "Nuwara Eliya",
+    "lat": 6.97,
+    "lng": 80.783,
+    "kind": "hill",
+    "coast": null,
+    "region": "hills",
+    "cluster": null,
+    "roles": [
+      "stay",
+      "day-trip-base"
+    ],
+    "minNights": 1,
+    "idealNights": 2,
+    "maxNights": 2,
+    "maxStrict": false,
+    "sources": [
+      "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
+      "research/kotiya-2/stops-research-2026-12-16.md"
+    ],
+    "isSample": true
+  },
+  "ella": {
+    "name": "Ella",
+    "lat": 6.867,
+    "lng": 81.046,
+    "kind": "hill",
+    "coast": null,
+    "region": "hills",
+    "cluster": null,
+    "roles": [
+      "stay"
+    ],
+    "minNights": 1,
+    "idealNights": 2,
+    "maxNights": 3,
+    "maxStrict": false,
+    "sources": [
+      "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
+      "research/kotiya-2/stops-research-2026-12-16.md"
+    ],
+    "isSample": true
+  },
+  "udawalawe": {
+    "name": "Udawalawe",
+    "lat": 6.474,
+    "lng": 80.888,
+    "kind": "other",
+    "coast": null,
+    "region": "wildlife",
+    "cluster": null,
+    "roles": [
+      "stay",
+      "safari-base"
+    ],
+    "minNights": 1,
+    "idealNights": 1,
+    "maxNights": 2,
+    "maxStrict": false,
+    "sources": [
+      "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
+      "research/kotiya-2/stops-research-2026-12-16.md"
+    ],
+    "isSample": true
+  },
+  "yala": {
+    "name": "Yala",
+    "lat": 6.3,
+    "lng": 81.42,
+    "kind": "other",
+    "coast": null,
+    "region": "wildlife",
+    "cluster": null,
+    "roles": [
+      "stay",
+      "safari-base"
+    ],
+    "minNights": 1,
+    "idealNights": 2,
+    "maxNights": 3,
+    "maxStrict": false,
+    "sources": [
+      "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
+      "research/kotiya-2/stops-research-2026-12-16.md"
+    ],
+    "isSample": true
+  },
+  "sinharaja": {
+    "name": "Sinharaja",
+    "lat": 6.4404,
+    "lng": 80.4208,
+    "kind": "other",
+    "coast": null,
+    "region": "rainforest",
+    "cluster": null,
+    "roles": [
+      "stay"
+    ],
+    "minNights": 1,
+    "idealNights": 1,
+    "maxNights": 3,
+    "maxStrict": false,
+    "sources": [
+      "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
+      "research/kotiya-2/stops-research-2026-12-16.md"
+    ],
+    "isSample": true
+  },
+  "mirissa": {
+    "name": "Mirissa",
+    "lat": 5.948,
+    "lng": 80.458,
+    "kind": "beach",
+    "coast": "south-west",
+    "region": "south-coast",
+    "cluster": "deep-south-bays",
+    "roles": [
+      "stay",
+      "day-trip-base"
+    ],
+    "minNights": 1,
+    "idealNights": 3,
+    "maxNights": 6,
+    "maxStrict": false,
+    "sources": [
+      "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
+      "research/kotiya-2/stops-research-2026-12-16.md"
+    ],
+    "isSample": true
+  },
+  "galle": {
+    "name": "Galle",
+    "lat": 6.033,
+    "lng": 80.217,
+    "kind": "beach",
+    "coast": "south-west",
+    "region": "south-coast",
+    "cluster": "galle-coast",
+    "roles": [
+      "stay"
+    ],
+    "minNights": 1,
+    "idealNights": 2,
+    "maxNights": 6,
+    "maxStrict": false,
+    "sources": [
+      "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
+      "research/kotiya-2/stops-research-2026-12-16.md"
+    ],
+    "isSample": true
+  },
+  "hikkaduwa": {
+    "name": "Hikkaduwa",
+    "lat": 6.14,
+    "lng": 80.103,
+    "kind": "beach",
+    "coast": "south-west",
+    "region": "south-coast",
+    "cluster": "galle-coast",
+    "roles": [
+      "stay"
+    ],
+    "minNights": 1,
+    "idealNights": 2,
+    "maxNights": 3,
+    "maxStrict": false,
+    "sources": [
+      "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
+      "research/kotiya-2/stops-research-2026-12-16.md"
+    ],
+    "isSample": true
+  },
+  "bentota": {
+    "name": "Bentota",
+    "lat": 6.4215,
+    "lng": 79.9979,
+    "kind": "beach",
+    "coast": "south-west",
+    "region": "south-coast",
+    "cluster": null,
+    "roles": [
+      "stay"
+    ],
+    "minNights": 2,
+    "idealNights": 3,
+    "maxNights": 6,
+    "maxStrict": false,
+    "sources": [
+      "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
+      "research/kotiya-2/stops-research-2026-12-16.md"
+    ],
+    "isSample": true
+  },
+  "tangalle": {
+    "name": "Tangalle",
+    "lat": 6.0251,
+    "lng": 80.7949,
+    "kind": "beach",
+    "coast": "south-west",
+    "region": "south-coast",
+    "cluster": "deep-south-bays",
+    "roles": [
+      "stay"
+    ],
+    "minNights": 2,
+    "idealNights": 3,
+    "maxNights": 6,
+    "maxStrict": false,
+    "sources": [
+      "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
+      "research/kotiya-2/stops-research-2026-12-16.md"
+    ],
+    "isSample": true
+  },
+  "trinco": {
+    "name": "Trincomalee",
+    "lat": 8.587,
+    "lng": 81.215,
+    "kind": "beach",
+    "coast": "east",
+    "region": "east-coast",
+    "cluster": null,
+    "roles": [
+      "stay"
+    ],
+    "minNights": 2,
+    "idealNights": 3,
+    "maxNights": 6,
+    "maxStrict": false,
+    "sources": [
+      "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
+      "research/kotiya-2/stops-research-2026-12-16.md"
+    ],
+    "isSample": true
+  },
+  "arugam": {
+    "name": "Arugam Bay",
+    "lat": 6.84,
+    "lng": 81.836,
+    "kind": "beach",
+    "coast": "east",
+    "region": "east-coast",
+    "cluster": null,
+    "roles": [
+      "stay"
+    ],
+    "minNights": 2,
+    "idealNights": 3,
+    "maxNights": 5,
+    "maxStrict": false,
+    "sources": [
+      "existing stop: name and coordinates from app/src/db/seed/mockup-data.json; nights and roles are an estimate",
+      "research/kotiya-2/stops-research-2026-12-16.md"
+    ],
+    "isSample": true
+  },
+  "ahangama": {
+    "name": "Ahangama",
+    "lat": 5.973,
+    "lng": 80.364,
+    "kind": "beach",
+    "coast": "south-west",
+    "region": "south-coast",
+    "cluster": "galle-coast",
+    "roles": [
+      "stay"
+    ],
+    "minNights": 2,
+    "idealNights": 3,
+    "maxNights": 4,
+    "maxStrict": false,
+    "sources": [
+      "research/kotiya-2/stops-research-2026-12-16.md",
+      "https://www.lonelyplanet.com/articles/best-surfing-in-sri-lanka",
+      "https://www.stokedfortravel.com/ahangama-surf-guide-sri-lanka/",
+      "coordinates: estimate"
+    ],
+    "isSample": true
+  },
+  "hiriketiya": {
+    "name": "Hiriketiya",
+    "lat": 5.967,
+    "lng": 80.693,
+    "kind": "beach",
+    "coast": "south-west",
+    "region": "south-coast",
+    "cluster": "deep-south-bays",
+    "roles": [
+      "stay"
+    ],
+    "minNights": 2,
+    "idealNights": 3,
+    "maxNights": 4,
+    "maxStrict": false,
+    "sources": [
+      "research/kotiya-2/stops-research-2026-12-16.md",
+      "https://beyondwildplaces.com/ahangama-or-weligama-or-mirissa-or-hiriketiya-which-is-better/",
+      "coordinates: estimate"
+    ],
+    "isSample": true
+  },
+  "pasikudah": {
+    "name": "Pasikudah",
+    "lat": 7.927,
+    "lng": 81.562,
+    "kind": "beach",
+    "coast": "east",
+    "region": "east-coast",
+    "cluster": null,
+    "roles": [
+      "stay"
+    ],
+    "minNights": 2,
+    "idealNights": 3,
+    "maxNights": 4,
+    "maxStrict": false,
+    "sources": [
+      "research/kotiya-2/stops-research-2026-12-16.md",
+      "https://www.holidify.com/places/pasikuda/best-time-to-visit.html",
+      "coordinates: estimate"
+    ],
+    "isSample": true
+  },
+  "haputale": {
+    "name": "Haputale",
+    "lat": 6.766,
+    "lng": 80.958,
+    "kind": "hill",
+    "coast": null,
+    "region": "hills",
+    "cluster": null,
+    "roles": [
+      "stay",
+      "day-trip-base"
+    ],
+    "minNights": 1,
+    "idealNights": 1,
+    "maxNights": 2,
+    "maxStrict": false,
+    "sources": [
+      "research/kotiya-2/stops-research-2026-12-16.md",
+      "https://pickyourtrail.com/blog/sri-lanka-hill-stations",
+      "bluelankatours.com/destinations/haputale",
+      "coordinates: estimate"
+    ],
+    "isSample": true
+  },
+  "kitulgala": {
+    "name": "Kitulgala",
+    "lat": 6.989,
+    "lng": 80.417,
+    "kind": "other",
+    "coast": null,
+    "region": "rainforest",
+    "cluster": null,
+    "roles": [
+      "stay"
+    ],
+    "minNights": 1,
+    "idealNights": 1,
+    "maxNights": 1,
+    "maxStrict": false,
+    "sources": [
+      "research/kotiya-2/stops-research-2026-12-16.md",
+      "https://timeout.com/sri-lanka/things-to-do/paddle-on-in-kithulgala",
+      "https://lakpura.com/pages/kitulgala",
+      "coordinates: estimate"
+    ],
+    "isSample": true
+  },
+  "kalpitiya": {
+    "name": "Kalpitiya",
+    "lat": 8.231,
+    "lng": 79.766,
+    "kind": "other",
+    "coast": null,
+    "region": "north-west",
+    "cluster": null,
+    "roles": [
+      "stay"
+    ],
+    "minNights": 2,
+    "idealNights": 2,
+    "maxNights": 3,
+    "maxStrict": false,
+    "sources": [
+      "research/kotiya-2/stops-research-2026-12-16.md",
+      "https://www.iksurfmag.com/features/destinations/kalpitiya/",
+      "kind other and coast null: estimate (kite and lagoon stop, season May to Oct, not a swim-beach stop)",
+      "coordinates: estimate"
+    ],
+    "isSample": true
+  },
+  "wilpattu": {
+    "name": "Wilpattu",
+    "lat": 8.45,
+    "lng": 80.0,
+    "kind": "other",
+    "coast": null,
+    "region": "north-west",
+    "cluster": null,
+    "roles": [
+      "stay",
+      "safari-base"
+    ],
+    "minNights": 1,
+    "idealNights": 1,
+    "maxNights": 2,
+    "maxStrict": false,
+    "sources": [
+      "research/kotiya-2/stops-research-2026-12-16.md",
+      "https://holidify.com/places/wilpattu-national-park/best-time-to-visit.html",
+      "https://www.srilankatailormade.com/jetwing-hotspots/wilpattu-national-park-2",
+      "coordinates: estimate (park area)"
+    ],
+    "isSample": true
+  }
+}

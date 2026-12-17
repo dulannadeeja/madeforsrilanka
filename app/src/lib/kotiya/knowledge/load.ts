@@ -1,7 +1,7 @@
-import { asc, isNotNull } from "drizzle-orm";
+import { asc, eq, isNotNull } from "drizzle-orm";
 import * as t from "@/db/schema";
 import { dataVersion } from "../version";
-import type { Knowledge, KLeg, KStop, KThing } from "./types";
+import type { Knowledge, KCluster, KLeg, KSkeleton, KStop, KTag, KThing } from "./types";
 
 // Any Drizzle database (Neon in production, PGlite in tests), as the other data loaders take it.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -12,14 +12,19 @@ const cmp = (x: string, y: string) => (x < y ? -1 : x > y ? 1 : 0);
 /**
  * Read the knowledge from the database into plain data (strings, numbers, booleans, arrays), sorted
  * the same way every time, so the same data always gives the same version.
- * Stops: places with a stop_kind (kind and coast as Kotiya 1 reads them, lib/data/stops.ts).
+ * Stops: places with a stay_kind (the 24 launch stops; the 17 old ones have stay_kind = stop_kind). Kotiya 1 reads stop_kind (lib/data/stops.ts), which the 7 new stops do not have, so it does not see them.
  */
 export async function loadKnowledge(db: Db): Promise<Knowledge> {
-  const [places, months, legRows, exps] = await Promise.all([
-    db.select().from(t.places).where(isNotNull(t.places.stopKind)).orderBy(asc(t.places.id)),
+  const [places, months, legRows, exps, expMonths, clusterRows, skelRows, tagRows, thingTagRows] = await Promise.all([
+    db.select().from(t.places).where(isNotNull(t.places.stayKind)).orderBy(asc(t.places.id)),
     db.select().from(t.locationMonths),
     db.select().from(t.roadLegs),
     db.select().from(t.experiences).orderBy(asc(t.experiences.id)),
+    db.select().from(t.experienceMonths),
+    db.select().from(t.clusters).orderBy(asc(t.clusters.id)),
+    db.select().from(t.skeletons).where(eq(t.skeletons.status, "live")).orderBy(asc(t.skeletons.id)),
+    db.select().from(t.tags).orderBy(asc(t.tags.id)),
+    db.select().from(t.thingTags),
   ]);
 
   const stops: Record<string, KStop> = {};
@@ -29,7 +34,7 @@ export async function loadKnowledge(db: Db): Promise<Knowledge> {
       region: p.regionId ?? null,
       cluster: p.clusterId ?? null,
       roles: [...(p.roles ?? [])].sort(cmp),
-      kind: p.stopKind as KStop["kind"],
+      kind: p.stayKind as KStop["kind"],
       coast: (p.coast as KStop["coast"]) ?? null,
       minNights: p.minNights ?? null,
       idealNights: p.idealNights ?? null,
@@ -65,10 +70,41 @@ export async function loadKnowledge(db: Db): Promise<Knowledge> {
       driveMinutes: e.driveMinutes ?? null,
       lat: e.lat ?? null,
       lng: e.lng ?? null,
+      monthScores: {},
+      tags: {},
+    };
+  }
+  for (const m of expMonths as (typeof t.experienceMonths.$inferSelect)[]) {
+    if (things[m.experienceId]) things[m.experienceId].monthScores[m.month] = { score: m.score, closed: m.closed };
+  }
+
+  const tags: Record<string, KTag> = {};
+  for (const g of tagRows as (typeof t.tags.$inferSelect)[]) tags[g.id] = { kind: g.kind, name: g.name };
+  for (const x of thingTagRows as (typeof t.thingTags.$inferSelect)[]) {
+    if (things[x.thingId] && tags[x.tagId]) things[x.thingId].tags[x.tagId] = x.strength >= 2 ? "primary" : "secondary";
+  }
+
+  // a cluster lists its stops in a fixed order: by id
+  const clusters: Record<string, KCluster> = {};
+  for (const c of clusterRows as (typeof t.clusters.$inferSelect)[]) clusters[c.id] = { region: c.regionId, stops: [] };
+  for (const s of Object.values(stops)) if (s.cluster && clusters[s.cluster]) clusters[s.cluster].stops.push(s.id);
+  for (const c of Object.values(clusters)) c.stops.sort(cmp);
+
+  // only live skeletons; the order of stages, directions and who-for is the designed order, months are sorted
+  const skeletons: Record<string, KSkeleton> = {};
+  for (const s of skelRows as (typeof t.skeletons.$inferSelect)[]) {
+    skeletons[s.id] = {
+      name: s.name,
+      plainLine: s.plainLine ?? "",
+      nights: { min: s.nightsMin ?? 0, max: s.nightsMax ?? 0 },
+      stages: s.stages.map((g) => ({ region: g.region, required: g.required, minNights: g.minNights, maxNights: g.maxNights })),
+      directions: [...s.directions],
+      months: [...s.months].sort((x, y) => x - y),
+      whoFor: [...s.whoFor],
     };
   }
 
-  return { stops, legs, things, version: dataVersion({ stops, legs, things }) };
+  return { stops, legs, things, clusters, skeletons, tags, version: dataVersion({ stops, legs, things, clusters, skeletons, tags }) };
 }
 
 /** The leg between two stops, in either order. */

@@ -1,0 +1,65 @@
+{
+ "ahangama": {
+  "coconut-tree-hill": 30,
+  "galle": 30,
+  "hikkaduwa-snorkel": 60,
+  "hiriketiya": 70,
+  "koggala-kayak": 20,
+  "kosgoda-turtles": 90,
+  "madu-river": 80,
+  "mulkirigala": 80,
+  "rekawa-turtle-watch": 80,
+  "secret-beach": 30,
+  "snorkel": 60,
+  "south-diving": 60,
+  "stilt-fishermen": 10,
+  "thalpe-yoga": 20,
+  "unawatuna-jungle-beach": 30,
+  "unawatuna-nights": 30,
+  "weligama-surf": 20,
+  "whales": 30
+ },
+ "hiriketiya": {
+  "coconut-tree-hill": 50,
+  "galle": 90,
+  "hiriketiya": 10,
+  "koggala-kayak": 80,
+  "mulkirigala": 40,
+  "rekawa-turtle-watch": 30,
+  "secret-beach": 60,
+  "stilt-fishermen": 80,
+  "thalpe-yoga": 80,
+  "unawatuna-jungle-beach": 90,
+  "unawatuna-nights": 90,
+  "weligama-surf": 60,
+  "whales": 50
+ },
+ "pasikudah": {
+  "batticaloa-lagoon": 60,
+  "pasikudah-water-sports": 10
+ },
+ "kalpitiya": {
+  "kalpitiya-dolphins": 30,
+  "kalpitiya-kitesurfing": 40
+ },
+ "haputale": {
+  "adams": 60,
+  "ella-cooking": 50,
+  "ella-jeep": 60,
+  "ella-rock": 70,
+  "ella-zipline": 50,
+  "horton-plains": 90,
+  "lipton-seat": 50,
+  "nine-arches": 70,
+  "ravana-falls": 70
+ },
+ "kitulgala": {
+  "kitulgala-canyoning": 20,
+  "rafting": 10
+ },
+ "wilpattu": {
+  "anuradhapura": 60,
+  "mihintale": 90,
+  "wilpattu-leopard-safari": 0
+ }
+}

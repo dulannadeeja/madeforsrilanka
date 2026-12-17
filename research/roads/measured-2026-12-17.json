@@ -1,0 +1,3338 @@
+{
+ "source": "OpenStreetMap data via the OSRM public router (router.project-osrm.org)",
+ "measured": "2026-12-17",
+ "wilpattu_entrance": {
+  "lat": 8.3076,
+  "lng": 80.148,
+  "label": "Wilpattu National Park Main Entrance, Wilpattu Sanctuary Road, Hunuwilagama, Anuradhapura District, North Cent",
+  "note": "routed from the park's main entrance (Hunuwilagama side), not the park centre in stops.json"
+ },
+ "stops": {
+  "ahangama|airport": [
+   172,
+   148
+  ],
+  "ahangama|anuradhapura": [
+   314,
+   323
+  ],
+  "ahangama|arugam": [
+   266,
+   263
+  ],
+  "ahangama|bentota": [
+   83,
+   77
+  ],
+  "ahangama|ella": [
+   185,
+   179
+  ],
+  "ahangama|galle": [
+   19,
+   21
+  ],
+  "ahangama|haputale": [
+   202,
+   192
+  ],
+  "ahangama|hikkaduwa": [
+   38,
+   44
+  ],
+  "ahangama|hiriketiya": [
+   45,
+   52
+  ],
+  "ahangama|kalpitiya": [
+   296,
+   286
+  ],
+  "ahangama|kandy": [
+   234,
+   221
+  ],
+  "ahangama|kitulgala": [
+   198,
+   197
+  ],
+  "ahangama|mirissa": [
+   14,
+   16
+  ],
+  "ahangama|nuwara": [
+   248,
+   248
+  ],
+  "ahangama|pasikudah": [
+   338,
+   356
+  ],
+  "ahangama|polonnaruwa": [
+   336,
+   318
+  ],
+  "ahangama|sigiriya": [
+   287,
+   270
+  ],
+  "ahangama|sinharaja": [
+   136,
+   147
+  ],
+  "ahangama|tangalle": [
+   63,
+   60
+  ],
+  "ahangama|trinco": [
+   375,
+   367
+  ],
+  "ahangama|udawalawe": [
+   125,
+   128
+  ],
+  "ahangama|wilpattu": [
+   316,
+   301
+  ],
+  "ahangama|yala": [
+   150,
+   150
+  ],
+  "airport|hiriketiya": [
+   207,
+   177
+  ],
+  "anuradhapura|hiriketiya": [
+   349,
+   352
+  ],
+  "arugam|hiriketiya": [
+   230,
+   234
+  ],
+  "bentota|hiriketiya": [
+   117,
+   106
+  ],
+  "ella|hiriketiya": [
+   149,
+   150
+  ],
+  "galle|hiriketiya": [
+   64,
+   62
+  ],
+  "haputale|hiriketiya": [
+   165,
+   163
+  ],
+  "hikkaduwa|hiriketiya": [
+   84,
+   81
+  ],
+  "hiriketiya|kalpitiya": [
+   331,
+   315
+  ],
+  "hiriketiya|kandy": [
+   269,
+   250
+  ],
+  "hiriketiya|kitulgala": [
+   233,
+   226
+  ],
+  "hiriketiya|mirissa": [
+   31,
+   36
+  ],
+  "hiriketiya|nuwara": [
+   212,
+   219
+  ],
+  "hiriketiya|pasikudah": [
+   302,
+   327
+  ],
+  "hiriketiya|polonnaruwa": [
+   313,
+   342
+  ],
+  "hiriketiya|sigiriya": [
+   322,
+   299
+  ],
+  "hiriketiya|sinharaja": [
+   138,
+   166
+  ],
+  "hiriketiya|tangalle": [
+   16,
+   18
+  ],
+  "hiriketiya|trinco": [
+   410,
+   396
+  ],
+  "hiriketiya|udawalawe": [
+   89,
+   99
+  ],
+  "hiriketiya|wilpattu": [
+   351,
+   330
+  ],
+  "hiriketiya|yala": [
+   113,
+   121
+  ],
+  "airport|pasikudah": [
+   268,
+   296
+  ],
+  "anuradhapura|pasikudah": [
+   171,
+   201
+  ],
+  "arugam|pasikudah": [
+   146,
+   174
+  ],
+  "bentota|pasikudah": [
+   347,
+   356
+  ],
+  "ella|pasikudah": [
+   182,
+   208
+  ],
+  "galle|pasikudah": [
+   351,
+   361
+  ],
+  "haputale|pasikudah": [
+   203,
+   232
+  ],
+  "hikkaduwa|pasikudah": [
+   371,
+   379
+  ],
+  "kalpitiya|pasikudah": [
+   285,
+   337
+  ],
+  "kandy|pasikudah": [
+   189,
+   227
+  ],
+  "kitulgala|pasikudah": [
+   252,
+   309
+  ],
+  "mirissa|pasikudah": [
+   330,
+   349
+  ],
+  "nuwara|pasikudah": [
+   198,
+   240
+  ],
+  "pasikudah|polonnaruwa": [
+   70,
+   83
+  ],
+  "pasikudah|sigiriya": [
+   124,
+   145
+  ],
+  "pasikudah|sinharaja": [
+   325,
+   384
+  ],
+  "pasikudah|tangalle": [
+   290,
+   320
+  ],
+  "pasikudah|trinco": [
+   105,
+   142
+  ],
+  "pasikudah|udawalawe": [
+   249,
+   308
+  ],
+  "pasikudah|wilpattu": [
+   204,
+   243
+  ],
+  "pasikudah|yala": [
+   245,
+   294
+  ],
+  "airport|kalpitiya": [
+   134,
+   160
+  ],
+  "anuradhapura|kalpitiya": [
+   121,
+   140
+  ],
+  "arugam|kalpitiya": [
+   380,
+   454
+  ],
+  "bentota|kalpitiya": [
+   239,
+   243
+  ],
+  "ella|kalpitiya": [
+   292,
+   364
+  ],
+  "galle|kalpitiya": [
+   284,
+   274
+  ],
+  "haputale|kalpitiya": [
+   281,
+   347
+  ],
+  "hikkaduwa|kalpitiya": [
+   273,
+   269
+  ],
+  "kalpitiya|kandy": [
+   168,
+   206
+  ],
+  "kalpitiya|kitulgala": [
+   217,
+   261
+  ],
+  "kalpitiya|mirissa": [
+   307,
+   295
+  ],
+  "kalpitiya|nuwara": [
+   236,
+   293
+  ],
+  "kalpitiya|polonnaruwa": [
+   215,
+   255
+  ],
+  "kalpitiya|sigiriya": [
+   182,
+   222
+  ],
+  "kalpitiya|sinharaja": [
+   280,
+   303
+  ],
+  "kalpitiya|tangalle": [
+   343,
+   319
+  ],
+  "kalpitiya|trinco": [
+   226,
+   255
+  ],
+  "kalpitiya|udawalawe": [
+   309,
+   363
+  ],
+  "kalpitiya|wilpattu": [
+   98,
+   117
+  ],
+  "kalpitiya|yala": [
+   429,
+   409
+  ],
+  "airport|haputale": [
+   191,
+   220
+  ],
+  "anuradhapura|haputale": [
+   252,
+   309
+  ],
+  "arugam|haputale": [
+   149,
+   162
+  ],
+  "bentota|haputale": [
+   190,
+   198
+  ],
+  "ella|haputale": [
+   24,
+   30
+  ],
+  "galle|haputale": [
+   214,
+   197
+  ],
+  "haputale|hikkaduwa": [
+   234,
+   215
+  ],
+  "haputale|kandy": [
+   119,
+   148
+  ],
+  "haputale|kitulgala": [
+   116,
+   140
+  ],
+  "haputale|mirissa": [
+   193,
+   185
+  ],
+  "haputale|nuwara": [
+   47,
+   59
+  ],
+  "haputale|polonnaruwa": [
+   186,
+   226
+  ],
+  "haputale|sigiriya": [
+   207,
+   254
+  ],
+  "haputale|sinharaja": [
+   123,
+   155
+  ],
+  "haputale|tangalle": [
+   153,
+   156
+  ],
+  "haputale|trinco": [
+   291,
+   348
+  ],
+  "haputale|udawalawe": [
+   105,
+   131
+  ],
+  "haputale|wilpattu": [
+   268,
+   331
+  ],
+  "haputale|yala": [
+   124,
+   147
+  ],
+  "airport|kitulgala": [
+   91,
+   122
+  ],
+  "anuradhapura|kitulgala": [
+   197,
+   244
+  ],
+  "arugam|kitulgala": [
+   248,
+   295
+  ],
+  "bentota|kitulgala": [
+   140,
+   152
+  ],
+  "ella|kitulgala": [
+   128,
+   156
+  ],
+  "galle|kitulgala": [
+   185,
+   183
+  ],
+  "hikkaduwa|kitulgala": [
+   174,
+   178
+  ],
+  "kandy|kitulgala": [
+   63,
+   82
+  ],
+  "kitulgala|mirissa": [
+   209,
+   204
+  ],
+  "kitulgala|nuwara": [
+   74,
+   89
+  ],
+  "kitulgala|polonnaruwa": [
+   199,
+   237
+  ],
+  "kitulgala|sigiriya": [
+   151,
+   188
+  ],
+  "kitulgala|sinharaja": [
+   121,
+   166
+  ],
+  "kitulgala|tangalle": [
+   204,
+   225
+  ],
+  "kitulgala|trinco": [
+   239,
+   286
+  ],
+  "kitulgala|udawalawe": [
+   164,
+   195
+  ],
+  "kitulgala|wilpattu": [
+   199,
+   251
+  ],
+  "kitulgala|yala": [
+   240,
+   273
+  ],
+  "airport|wilpattu": [
+   155,
+   175
+  ],
+  "anuradhapura|wilpattu": [
+   39,
+   45
+  ],
+  "arugam|wilpattu": [
+   324,
+   395
+  ],
+  "bentota|wilpattu": [
+   259,
+   258
+  ],
+  "ella|wilpattu": [
+   255,
+   323
+  ],
+  "galle|wilpattu": [
+   304,
+   289
+  ],
+  "hikkaduwa|wilpattu": [
+   293,
+   284
+  ],
+  "kandy|wilpattu": [
+   155,
+   189
+  ],
+  "mirissa|wilpattu": [
+   328,
+   310
+  ],
+  "nuwara|wilpattu": [
+   223,
+   276
+  ],
+  "polonnaruwa|wilpattu": [
+   134,
+   161
+  ],
+  "sigiriya|wilpattu": [
+   101,
+   128
+  ],
+  "sinharaja|wilpattu": [
+   301,
+   318
+  ],
+  "tangalle|wilpattu": [
+   363,
+   334
+  ],
+  "trinco|wilpattu": [
+   144,
+   159
+  ],
+  "udawalawe|wilpattu": [
+   306,
+   367
+  ],
+  "wilpattu|yala": [
+   450,
+   424
+  ]
+ },
+ "things": {
+  "ahangama": {
+   "adams": [
+    188.1,
+    184
+   ],
+   "adams-peak": [
+    250.0,
+    262
+   ],
+   "anawilundawa-birdwatching": [
+    231.0,
+    211
+   ],
+   "anuradhapura": [
+    315.6,
+    326
+   ],
+   "arugam-bay-surf": [
+    264.6,
+    261
+   ],
+   "aukana": [
+    288.1,
+    272
+   ],
+   "ayurveda": [
+    287.1,
+    270
+   ],
+   "balloon": [
+    287.1,
+    270
+   ],
+   "batticaloa-lagoon": [
+    335.1,
+    349
+   ],
+   "bentota-watersports": [
+    82.0,
+    76
+   ],
+   "bundala": [
+    130.2,
+    115
+   ],
+   "coast-train-colombo-galle": [
+    138.7,
+    122
+   ],
+   "coconut-tree-hill": [
+    15.5,
+    18
+   ],
+   "colombo-cooking-class": [
+    139.6,
+    123
+   ],
+   "colombo-national-museum": [
+    132.3,
+    119
+   ],
+   "colombo-street-food-tour": [
+    134.6,
+    121
+   ],
+   "colombo-tuk-tuk-tour": [
+    139.6,
+    123
+   ],
+   "cycling-colombo-countryside": [
+    139.6,
+    123
+   ],
+   "dambulla": [
+    270.2,
+    250
+   ],
+   "delft-nainativu-islands": [
+    566.4,
+    719
+   ],
+   "elephant-rock-muhudu": [
+    262.8,
+    260
+   ],
+   "elephant-transit-home": [
+    110.3,
+    101
+   ],
+   "ella-cooking": [
+    187.8,
+    183
+   ],
+   "ella-jeep": [
+    184.9,
+    179
+   ],
+   "ella-rock": [
+    183.2,
+    177
+   ],
+   "ella-zipline": [
+    187.8,
+    183
+   ],
+   "esala-perahera": [
+    235.1,
+    223
+   ],
+   "gal-oya-boat-safari": [
+    267.0,
+    272
+   ],
+   "galle": [
+    20.2,
+    23
+   ],
+   "gangaramaya-temple": [
+    137.6,
+    120
+   ],
+   "gregory-lake": [
+    244.2,
+    243
+   ],
+   "hikkaduwa-snorkel": [
+    38.5,
+    45
+   ],
+   "hiriketiya": [
+    47.2,
+    55
+   ],
+   "horton-plains": [
+    234.3,
+    233
+   ],
+   "hurulu": [
+    295.1,
+    274
+   ],
+   "jaffna-city-temples": [
+    516.3,
+    522
+   ],
+   "jaffna-food": [
+    518.6,
+    525
+   ],
+   "kalpitiya-dolphins": [
+    288.2,
+    282
+   ],
+   "kalpitiya-kitesurfing": [
+    297.0,
+    300
+   ],
+   "kandy-dance-show": [
+    235.1,
+    223
+   ],
+   "kanniya-hot-springs": [
+    373.1,
+    367
+   ],
+   "kataragama": [
+    135.5,
+    121
+   ],
+   "kaudulla": [
+    318.2,
+    310
+   ],
+   "kitulgala-canyoning": [
+    194.1,
+    186
+   ],
+   "knuckles-trek": [
+    274.6,
+    283
+   ],
+   "koggala-kayak": [
+    6.9,
+    13
+   ],
+   "koneswaram-temple": [
+    378.8,
+    372
+   ],
+   "kosgoda-turtles": [
+    72.1,
+    70
+   ],
+   "kumana-safari": [
+    194.3,
+    284
+   ],
+   "lahugala-elephants": [
+    243.0,
+    258
+   ],
+   "lipton-seat": [
+    214.2,
+    212
+   ],
+   "lotus-tower": [
+    137.7,
+    120
+   ],
+   "lunuganga": [
+    75.5,
+    77
+   ],
+   "madu-river": [
+    63.1,
+    63
+   ],
+   "mannar-baobab-adams-bridge": [
+    419.1,
+    435
+   ],
+   "mihintale": [
+    328.2,
+    318
+   ],
+   "minneriya": [
+    319.0,
+    303
+   ],
+   "mulkirigala": [
+    61.1,
+    59
+   ],
+   "namal-uyana": [
+    270.2,
+    247
+   ],
+   "negombo-lagoon-catamaran": [
+    169.6,
+    141
+   ],
+   "nilaveli-marble-beach": [
+    386.7,
+    384
+   ],
+   "nine-arches": [
+    188.5,
+    184
+   ],
+   "pasikudah-water-sports": [
+    339.0,
+    357
+   ],
+   "peradeniya-gardens": [
+    228.8,
+    214
+   ],
+   "pidurangala": [
+    289.8,
+    276
+   ],
+   "pigeon-island-snorkel": [
+    386.3,
+    383
+   ],
+   "pinnawala": [
+    206.4,
+    188
+   ],
+   "polonnaruwa": [
+    335.8,
+    318
+   ],
+   "rafting": [
+    199.0,
+    199
+   ],
+   "ratnapura-gem-mining": [
+    159.8,
+    149
+   ],
+   "ravana-falls": [
+    180.2,
+    173
+   ],
+   "rekawa-turtle-watch": [
+    63.9,
+    62
+   ],
+   "ritigala": [
+    312.2,
+    311
+   ],
+   "secret-beach": [
+    15.0,
+    19
+   ],
+   "seetha-amman": [
+    247.0,
+    252
+   ],
+   "sigiriya": [
+    287.1,
+    270
+   ],
+   "sinharaja": [
+    136.8,
+    148
+   ],
+   "snorkel": [
+    38.0,
+    43
+   ],
+   "south-diving": [
+    38.4,
+    44
+   ],
+   "spice-garden-matale": [
+    264.2,
+    245
+   ],
+   "stilt-fishermen": [
+    5.4,
+    6
+   ],
+   "tea": [
+    245.7,
+    247
+   ],
+   "tea-plucking": [
+    246.7,
+    246
+   ],
+   "thalpe-yoga": [
+    12.2,
+    13
+   ],
+   "tooth": [
+    235.1,
+    223
+   ],
+   "train": [
+    275.6,
+    300
+   ],
+   "trinco-whales": [
+    378.6,
+    371
+   ],
+   "udawalawe": [
+    123.1,
+    123
+   ],
+   "udawattakele": [
+    235.1,
+    223
+   ],
+   "unawatuna-jungle-beach": [
+    15.0,
+    18
+   ],
+   "unawatuna-nights": [
+    15.0,
+    18
+   ],
+   "vankalai-flamingos": [
+    413.1,
+    427
+   ],
+   "village": [
+    292.7,
+    272
+   ],
+   "wasgamuwa": [
+    316.5,
+    390
+   ],
+   "weligama-surf": [
+    8.7,
+    10
+   ],
+   "whales": [
+    14.6,
+    17
+   ],
+   "wilpattu-leopard-safari": [
+    316.4,
+    301
+   ],
+   "yala": [
+    163.1,
+    190
+   ]
+  },
+  "hiriketiya": {
+   "adams": [
+    151.8,
+    155
+   ],
+   "adams-peak": [
+    188.5,
+    234
+   ],
+   "anawilundawa-birdwatching": [
+    265.8,
+    240
+   ],
+   "anuradhapura": [
+    350.4,
+    355
+   ],
+   "arugam-bay-surf": [
+    228.3,
+    232
+   ],
+   "aukana": [
+    322.9,
+    301
+   ],
+   "ayurveda": [
+    321.9,
+    299
+   ],
+   "balloon": [
+    321.9,
+    299
+   ],
+   "batticaloa-lagoon": [
+    298.8,
+    320
+   ],
+   "bentota-watersports": [
+    116.7,
+    105
+   ],
+   "bundala": [
+    74.5,
+    83
+   ],
+   "coast-train-colombo-galle": [
+    173.5,
+    151
+   ],
+   "coconut-tree-hill": [
+    30.0,
+    35
+   ],
+   "colombo-cooking-class": [
+    174.4,
+    152
+   ],
+   "colombo-national-museum": [
+    167.1,
+    148
+   ],
+   "colombo-street-food-tour": [
+    169.4,
+    150
+   ],
+   "colombo-tuk-tuk-tour": [
+    174.4,
+    152
+   ],
+   "cycling-colombo-countryside": [
+    174.4,
+    152
+   ],
+   "dambulla": [
+    305.0,
+    279
+   ],
+   "delft-nainativu-islands": [
+    601.2,
+    748
+   ],
+   "elephant-rock-muhudu": [
+    226.6,
+    231
+   ],
+   "elephant-transit-home": [
+    74.0,
+    72
+   ],
+   "ella-cooking": [
+    151.5,
+    154
+   ],
+   "ella-jeep": [
+    148.6,
+    150
+   ],
+   "ella-rock": [
+    146.9,
+    148
+   ],
+   "ella-zipline": [
+    151.5,
+    154
+   ],
+   "esala-perahera": [
+    269.9,
+    252
+   ],
+   "gal-oya-boat-safari": [
+    230.7,
+    243
+   ],
+   "galle": [
+    64.8,
+    64
+   ],
+   "gangaramaya-temple": [
+    172.4,
+    149
+   ],
+   "gregory-lake": [
+    207.9,
+    214
+   ],
+   "hikkaduwa-snorkel": [
+    85.0,
+    83
+   ],
+   "hiriketiya": [
+    2.4,
+    3
+   ],
+   "horton-plains": [
+    198.1,
+    204
+   ],
+   "hurulu": [
+    329.8,
+    303
+   ],
+   "jaffna-city-temples": [
+    551.1,
+    551
+   ],
+   "jaffna-food": [
+    553.4,
+    554
+   ],
+   "kalpitiya-dolphins": [
+    323.0,
+    311
+   ],
+   "kalpitiya-kitesurfing": [
+    331.8,
+    329
+   ],
+   "kandy-dance-show": [
+    269.9,
+    252
+   ],
+   "kanniya-hot-springs": [
+    407.9,
+    396
+   ],
+   "kataragama": [
+    99.2,
+    92
+   ],
+   "kaudulla": [
+    353.0,
+    339
+   ],
+   "kitulgala-canyoning": [
+    228.9,
+    215
+   ],
+   "knuckles-trek": [
+    309.4,
+    312
+   ],
+   "koggala-kayak": [
+    51.2,
+    60
+   ],
+   "koneswaram-temple": [
+    413.6,
+    401
+   ],
+   "kosgoda-turtles": [
+    106.9,
+    99
+   ],
+   "kumana-safari": [
+    158.0,
+    255
+   ],
+   "lahugala-elephants": [
+    206.7,
+    229
+   ],
+   "lipton-seat": [
+    177.9,
+    183
+   ],
+   "lotus-tower": [
+    172.5,
+    149
+   ],
+   "lunuganga": [
+    110.3,
+    106
+   ],
+   "madu-river": [
+    97.9,
+    92
+   ],
+   "mannar-baobab-adams-bridge": [
+    453.9,
+    464
+   ],
+   "mihintale": [
+    363.0,
+    347
+   ],
+   "minneriya": [
+    353.8,
+    332
+   ],
+   "mulkirigala": [
+    23.8,
+    27
+   ],
+   "namal-uyana": [
+    305.0,
+    276
+   ],
+   "negombo-lagoon-catamaran": [
+    204.4,
+    170
+   ],
+   "nilaveli-marble-beach": [
+    421.5,
+    413
+   ],
+   "nine-arches": [
+    152.2,
+    155
+   ],
+   "pasikudah-water-sports": [
+    302.7,
+    328
+   ],
+   "peradeniya-gardens": [
+    263.6,
+    243
+   ],
+   "pidurangala": [
+    324.6,
+    305
+   ],
+   "pigeon-island-snorkel": [
+    421.1,
+    412
+   ],
+   "pinnawala": [
+    241.2,
+    217
+   ],
+   "polonnaruwa": [
+    312.7,
+    342
+   ],
+   "rafting": [
+    233.8,
+    228
+   ],
+   "ratnapura-gem-mining": [
+    134.0,
+    135
+   ],
+   "ravana-falls": [
+    144.0,
+    144
+   ],
+   "rekawa-turtle-watch": [
+    18.2,
+    21
+   ],
+   "ritigala": [
+    347.0,
+    340
+   ],
+   "secret-beach": [
+    33.1,
+    40
+   ],
+   "seetha-amman": [
+    210.7,
+    223
+   ],
+   "sigiriya": [
+    321.9,
+    299
+   ],
+   "sinharaja": [
+    138.6,
+    168
+   ],
+   "snorkel": [
+    84.5,
+    81
+   ],
+   "south-diving": [
+    84.1,
+    81
+   ],
+   "spice-garden-matale": [
+    299.0,
+    275
+   ],
+   "stilt-fishermen": [
+    50.5,
+    57
+   ],
+   "tea": [
+    209.4,
+    218
+   ],
+   "tea-plucking": [
+    210.4,
+    217
+   ],
+   "thalpe-yoga": [
+    64.9,
+    63
+   ],
+   "tooth": [
+    269.9,
+    252
+   ],
+   "train": [
+    239.3,
+    271
+   ],
+   "trinco-whales": [
+    413.4,
+    401
+   ],
+   "udawalawe": [
+    86.8,
+    94
+   ],
+   "udawattakele": [
+    269.9,
+    252
+   ],
+   "unawatuna-jungle-beach": [
+    64.1,
+    64
+   ],
+   "unawatuna-nights": [
+    64.1,
+    64
+   ],
+   "vankalai-flamingos": [
+    447.9,
+    456
+   ],
+   "village": [
+    327.5,
+    301
+   ],
+   "wasgamuwa": [
+    280.2,
+    361
+   ],
+   "weligama-surf": [
+    36.9,
+    43
+   ],
+   "whales": [
+    30.7,
+    35
+   ],
+   "wilpattu-leopard-safari": [
+    351.2,
+    330
+   ],
+   "yala": [
+    126.9,
+    161
+   ]
+  },
+  "pasikudah": {
+   "adams": [
+    178.8,
+    204
+   ],
+   "adams-peak": [
+    270.8,
+    336
+   ],
+   "anawilundawa-birdwatching": [
+    258.2,
+    321
+   ],
+   "anuradhapura": [
+    174.4,
+    206
+   ],
+   "arugam-bay-surf": [
+    144.8,
+    172
+   ],
+   "aukana": [
+    155.1,
+    181
+   ],
+   "ayurveda": [
+    123.6,
+    145
+   ],
+   "balloon": [
+    123.6,
+    145
+   ],
+   "batticaloa-lagoon": [
+    34.7,
+    47
+   ],
+   "bentota-watersports": [
+    346.6,
+    355
+   ],
+   "bundala": [
+    242.5,
+    280
+   ],
+   "coast-train-colombo-galle": [
+    285.3,
+    310
+   ],
+   "coconut-tree-hill": [
+    328.4,
+    347
+   ],
+   "colombo-cooking-class": [
+    285.7,
+    310
+   ],
+   "colombo-national-museum": [
+    287.3,
+    313
+   ],
+   "colombo-street-food-tour": [
+    287.2,
+    312
+   ],
+   "colombo-tuk-tuk-tour": [
+    285.7,
+    310
+   ],
+   "cycling-colombo-countryside": [
+    285.7,
+    310
+   ],
+   "dambulla": [
+    137.9,
+    159
+   ],
+   "delft-nainativu-islands": [
+    404.7,
+    595
+   ],
+   "elephant-rock-muhudu": [
+    143.0,
+    171
+   ],
+   "elephant-transit-home": [
+    252.0,
+    298
+   ],
+   "ella-cooking": [
+    181.9,
+    207
+   ],
+   "ella-jeep": [
+    182.0,
+    208
+   ],
+   "ella-rock": [
+    183.6,
+    209
+   ],
+   "ella-zipline": [
+    181.9,
+    207
+   ],
+   "esala-perahera": [
+    187.0,
+    224
+   ],
+   "gal-oya-boat-safari": [
+    122.3,
+    149
+   ],
+   "galle": [
+    351.4,
+    363
+   ],
+   "gangaramaya-temple": [
+    286.6,
+    313
+   ],
+   "gregory-lake": [
+    201.7,
+    245
+   ],
+   "hikkaduwa-snorkel": [
+    371.5,
+    381
+   ],
+   "hiriketiya": [
+    303.4,
+    328
+   ],
+   "horton-plains": [
+    228.7,
+    267
+   ],
+   "hurulu": [
+    116.3,
+    132
+   ],
+   "jaffna-city-temples": [
+    354.5,
+    398
+   ],
+   "jaffna-food": [
+    356.9,
+    401
+   ],
+   "kalpitiya-dolphins": [
+    277.3,
+    333
+   ],
+   "kalpitiya-kitesurfing": [
+    286.2,
+    351
+   ],
+   "kandy-dance-show": [
+    187.0,
+    224
+   ],
+   "kanniya-hot-springs": [
+    107.2,
+    148
+   ],
+   "kataragama": [
+    208.0,
+    241
+   ],
+   "kaudulla": [
+    107.5,
+    134
+   ],
+   "kitulgala-canyoning": [
+    251.7,
+    302
+   ],
+   "knuckles-trek": [
+    190.5,
+    242
+   ],
+   "koggala-kayak": [
+    337.7,
+    358
+   ],
+   "koneswaram-temple": [
+    107.9,
+    147
+   ],
+   "kosgoda-turtles": [
+    355.3,
+    364
+   ],
+   "kumana-safari": [
+    267.2,
+    404
+   ],
+   "lahugala-elephants": [
+    165.9,
+    216
+   ],
+   "lipton-seat": [
+    203.7,
+    249
+   ],
+   "lotus-tower": [
+    285.3,
+    310
+   ],
+   "lunuganga": [
+    352.0,
+    363
+   ],
+   "madu-river": [
+    371.5,
+    375
+   ],
+   "mannar-baobab-adams-bridge": [
+    273.4,
+    325
+   ],
+   "mihintale": [
+    166.5,
+    193
+   ],
+   "minneriya": [
+    89.0,
+    105
+   ],
+   "mulkirigala": [
+    287.5,
+    315
+   ],
+   "namal-uyana": [
+    135.9,
+    154
+   ],
+   "negombo-lagoon-catamaran": [
+    266.7,
+    290
+   ],
+   "nilaveli-marble-beach": [
+    119.0,
+    162
+   ],
+   "nine-arches": [
+    179.2,
+    204
+   ],
+   "pasikudah-water-sports": [
+    0.6,
+    2
+   ],
+   "peradeniya-gardens": [
+    195.4,
+    234
+   ],
+   "pidurangala": [
+    122.8,
+    146
+   ],
+   "pigeon-island-snorkel": [
+    118.5,
+    161
+   ],
+   "pinnawala": [
+    219.9,
+    248
+   ],
+   "polonnaruwa": [
+    70.3,
+    83
+   ],
+   "rafting": [
+    252.6,
+    311
+   ],
+   "ratnapura-gem-mining": [
+    291.0,
+    324
+   ],
+   "ravana-falls": [
+    186.5,
+    213
+   ],
+   "rekawa-turtle-watch": [
+    289.4,
+    321
+   ],
+   "ritigala": [
+    133.5,
+    168
+   ],
+   "secret-beach": [
+    331.5,
+    353
+   ],
+   "seetha-amman": [
+    204.8,
+    257
+   ],
+   "sigiriya": [
+    123.6,
+    145
+   ],
+   "sinharaja": [
+    325.4,
+    386
+   ],
+   "snorkel": [
+    371.0,
+    380
+   ],
+   "south-diving": [
+    370.7,
+    379
+   ],
+   "spice-garden-matale": [
+    183.3,
+    205
+   ],
+   "stilt-fishermen": [
+    343.0,
+    358
+   ],
+   "tea": [
+    202.1,
+    247
+   ],
+   "tea-plucking": [
+    201.7,
+    245
+   ],
+   "thalpe-yoga": [
+    351.4,
+    361
+   ],
+   "tooth": [
+    187.1,
+    224
+   ],
+   "train": [
+    180.0,
+    228
+   ],
+   "trinco-whales": [
+    107.7,
+    146
+   ],
+   "udawalawe": [
+    247.5,
+    302
+   ],
+   "udawattakele": [
+    188.5,
+    228
+   ],
+   "unawatuna-jungle-beach": [
+    350.6,
+    362
+   ],
+   "unawatuna-nights": [
+    350.6,
+    362
+   ],
+   "vankalai-flamingos": [
+    267.7,
+    317
+   ],
+   "village": [
+    113.9,
+    130
+   ],
+   "wasgamuwa": [
+    146.9,
+    226
+   ],
+   "weligama-surf": [
+    327.6,
+    346
+   ],
+   "whales": [
+    329.1,
+    348
+   ],
+   "wilpattu-leopard-safari": [
+    204.1,
+    243
+   ],
+   "yala": [
+    236.0,
+    311
+   ]
+  },
+  "kalpitiya": {
+   "adams": [
+    292.5,
+    364
+   ],
+   "adams-peak": [
+    251.0,
+    320
+   ],
+   "anawilundawa-birdwatching": [
+    71.5,
+    92
+   ],
+   "anuradhapura": [
+    121.1,
+    143
+   ],
+   "arugam-bay-surf": [
+    378.7,
+    453
+   ],
+   "aukana": [
+    140.5,
+    169
+   ],
+   "ayurveda": [
+    182.0,
+    222
+   ],
+   "balloon": [
+    182.0,
+    222
+   ],
+   "batticaloa-lagoon": [
+    311.4,
+    366
+   ],
+   "bentota-watersports": [
+    237.9,
+    242
+   ],
+   "bundala": [
+    409.7,
+    374
+   ],
+   "coast-train-colombo-galle": [
+    164.7,
+    183
+   ],
+   "coconut-tree-hill": [
+    308.8,
+    297
+   ],
+   "colombo-cooking-class": [
+    164.8,
+    183
+   ],
+   "colombo-national-museum": [
+    165.8,
+    185
+   ],
+   "colombo-street-food-tour": [
+    166.3,
+    185
+   ],
+   "colombo-tuk-tuk-tour": [
+    164.8,
+    183
+   ],
+   "cycling-colombo-countryside": [
+    164.8,
+    183
+   ],
+   "dambulla": [
+    169.7,
+    209
+   ],
+   "delft-nainativu-islands": [
+    373.1,
+    560
+   ],
+   "elephant-rock-muhudu": [
+    377.0,
+    452
+   ],
+   "elephant-transit-home": [
+    293.9,
+    336
+   ],
+   "ella-cooking": [
+    289.3,
+    359
+   ],
+   "ella-jeep": [
+    292.4,
+    364
+   ],
+   "ella-rock": [
+    293.9,
+    365
+   ],
+   "ella-zipline": [
+    289.3,
+    359
+   ],
+   "esala-perahera": [
+    168.1,
+    206
+   ],
+   "gal-oya-boat-safari": [
+    345.0,
+    419
+   ],
+   "galle": [
+    284.5,
+    276
+   ],
+   "gangaramaya-temple": [
+    165.2,
+    184
+   ],
+   "gregory-lake": [
+    236.8,
+    294
+   ],
+   "hikkaduwa-snorkel": [
+    273.4,
+    271
+   ],
+   "hiriketiya": [
+    333.8,
+    320
+   ],
+   "horton-plains": [
+    264.0,
+    328
+   ],
+   "hurulu": [
+    173.9,
+    211
+   ],
+   "jaffna-city-temples": [
+    322.9,
+    362
+   ],
+   "jaffna-food": [
+    325.3,
+    365
+   ],
+   "kalpitiya-dolphins": [
+    11.5,
+    20
+   ],
+   "kalpitiya-kitesurfing": [
+    8.5,
+    24
+   ],
+   "kandy-dance-show": [
+    168.1,
+    206
+   ],
+   "kanniya-hot-springs": [
+    222.6,
+    254
+   ],
+   "kataragama": [
+    415.0,
+    380
+   ],
+   "kaudulla": [
+    197.1,
+    247
+   ],
+   "kitulgala-canyoning": [
+    212.9,
+    250
+   ],
+   "knuckles-trek": [
+    200.8,
+    257
+   ],
+   "koggala-kayak": [
+    294.7,
+    289
+   ],
+   "koneswaram-temple": [
+    229.6,
+    260
+   ],
+   "kosgoda-turtles": [
+    246.6,
+    251
+   ],
+   "kumana-safari": [
+    473.7,
+    543
+   ],
+   "lahugala-elephants": [
+    357.1,
+    449
+   ],
+   "lipton-seat": [
+    293.1,
+    367
+   ],
+   "lotus-tower": [
+    163.9,
+    182
+   ],
+   "lunuganga": [
+    243.3,
+    250
+   ],
+   "madu-river": [
+    262.7,
+    262
+   ],
+   "mannar-baobab-adams-bridge": [
+    201.2,
+    250
+   ],
+   "mihintale": [
+    136.7,
+    160
+   ],
+   "minneriya": [
+    197.9,
+    239
+   ],
+   "mulkirigala": [
+    340.5,
+    317
+   ],
+   "namal-uyana": [
+    167.7,
+    203
+   ],
+   "negombo-lagoon-catamaran": [
+    128.9,
+    150
+   ],
+   "nilaveli-marble-beach": [
+    232.8,
+    266
+   ],
+   "nine-arches": [
+    292.9,
+    365
+   ],
+   "pasikudah-water-sports": [
+    285.5,
+    339
+   ],
+   "peradeniya-gardens": [
+    168.0,
+    207
+   ],
+   "pidurangala": [
+    182.7,
+    228
+   ],
+   "pigeon-island-snorkel": [
+    232.3,
+    266
+   ],
+   "pinnawala": [
+    153.7,
+    192
+   ],
+   "polonnaruwa": [
+    214.7,
+    255
+   ],
+   "rafting": [
+    217.7,
+    263
+   ],
+   "ratnapura-gem-mining": [
+    228.8,
+    266
+   ],
+   "ravana-falls": [
+    296.9,
+    369
+   ],
+   "rekawa-turtle-watch": [
+    343.3,
+    321
+   ],
+   "ritigala": [
+    168.2,
+    219
+   ],
+   "secret-beach": [
+    308.3,
+    298
+   ],
+   "seetha-amman": [
+    242.4,
+    306
+   ],
+   "sigiriya": [
+    182.0,
+    222
+   ],
+   "sinharaja": [
+    280.9,
+    305
+   ],
+   "snorkel": [
+    273.0,
+    269
+   ],
+   "south-diving": [
+    272.6,
+    268
+   ],
+   "spice-garden-matale": [
+    175.7,
+    217
+   ],
+   "stilt-fishermen": [
+    291.4,
+    282
+   ],
+   "tea": [
+    237.2,
+    296
+   ],
+   "tea-plucking": [
+    236.3,
+    293
+   ],
+   "thalpe-yoga": [
+    284.5,
+    275
+   ],
+   "tooth": [
+    168.0,
+    205
+   ],
+   "train": [
+    230.3,
+    304
+   ],
+   "trinco-whales": [
+    229.4,
+    259
+   ],
+   "udawalawe": [
+    306.7,
+    357
+   ],
+   "udawattakele": [
+    167.4,
+    204
+   ],
+   "unawatuna-jungle-beach": [
+    283.7,
+    275
+   ],
+   "unawatuna-nights": [
+    283.7,
+    275
+   ],
+   "vankalai-flamingos": [
+    195.2,
+    243
+   ],
+   "village": [
+    171.6,
+    208
+   ],
+   "wasgamuwa": [
+    254.7,
+    356
+   ],
+   "weligama-surf": [
+    302.4,
+    289
+   ],
+   "whales": [
+    307.8,
+    295
+   ],
+   "wilpattu-leopard-safari": [
+    98.5,
+    117
+   ],
+   "yala": [
+    442.6,
+    449
+   ]
+  },
+  "haputale": {
+   "adams": [
+    24.0,
+    30
+   ],
+   "adams-peak": [
+    91.9,
+    133
+   ],
+   "anawilundawa-birdwatching": [
+    252.6,
+    284
+   ],
+   "anuradhapura": [
+    255.6,
+    314
+   ],
+   "arugam-bay-surf": [
+    148.2,
+    160
+   ],
+   "aukana": [
+    214.0,
+    269
+   ],
+   "ayurveda": [
+    206.5,
+    254
+   ],
+   "balloon": [
+    206.5,
+    254
+   ],
+   "batticaloa-lagoon": [
+    199.3,
+    226
+   ],
+   "bentota-watersports": [
+    189.0,
+    197
+   ],
+   "bundala": [
+    111.3,
+    121
+   ],
+   "coast-train-colombo-galle": [
+    182.3,
+    195
+   ],
+   "coconut-tree-hill": [
+    191.6,
+    183
+   ],
+   "colombo-cooking-class": [
+    176.5,
+    196
+   ],
+   "colombo-national-museum": [
+    172.9,
+    192
+   ],
+   "colombo-street-food-tour": [
+    175.3,
+    194
+   ],
+   "colombo-tuk-tuk-tour": [
+    176.5,
+    196
+   ],
+   "cycling-colombo-countryside": [
+    176.5,
+    196
+   ],
+   "dambulla": [
+    188.8,
+    233
+   ],
+   "delft-nainativu-islands": [
+    485.9,
+    704
+   ],
+   "elephant-rock-muhudu": [
+    146.4,
+    159
+   ],
+   "elephant-transit-home": [
+    90.7,
+    104
+   ],
+   "ella-cooking": [
+    20.8,
+    25
+   ],
+   "ella-jeep": [
+    23.9,
+    30
+   ],
+   "ella-rock": [
+    25.5,
+    31
+   ],
+   "ella-zipline": [
+    20.8,
+    25
+   ],
+   "esala-perahera": [
+    119.7,
+    150
+   ],
+   "gal-oya-boat-safari": [
+    150.5,
+    171
+   ],
+   "galle": [
+    214.6,
+    199
+   ],
+   "gangaramaya-temple": [
+    181.2,
+    193
+   ],
+   "gregory-lake": [
+    43.7,
+    54
+   ],
+   "hikkaduwa-snorkel": [
+    234.7,
+    217
+   ],
+   "hiriketiya": [
+    166.6,
+    165
+   ],
+   "horton-plains": [
+    33.8,
+    44
+   ],
+   "hurulu": [
+    214.5,
+    259
+   ],
+   "jaffna-city-temples": [
+    435.7,
+    506
+   ],
+   "jaffna-food": [
+    438.0,
+    510
+   ],
+   "kalpitiya-dolphins": [
+    272.9,
+    343
+   ],
+   "kalpitiya-kitesurfing": [
+    281.8,
+    361
+   ],
+   "kandy-dance-show": [
+    119.7,
+    150
+   ],
+   "kanniya-hot-springs": [
+    289.0,
+    348
+   ],
+   "kataragama": [
+    103.5,
+    112
+   ],
+   "kaudulla": [
+    223.5,
+    278
+   ],
+   "kitulgala-canyoning": [
+    116.0,
+    133
+   ],
+   "knuckles-trek": [
+    159.2,
+    210
+   ],
+   "koggala-kayak": [
+    200.9,
+    194
+   ],
+   "koneswaram-temple": [
+    294.6,
+    353
+   ],
+   "kosgoda-turtles": [
+    197.6,
+    206
+   ],
+   "kumana-safari": [
+    162.7,
+    276
+   ],
+   "lahugala-elephants": [
+    126.6,
+    157
+   ],
+   "lipton-seat": [
+    13.6,
+    23
+   ],
+   "lotus-tower": [
+    181.3,
+    194
+   ],
+   "lunuganga": [
+    194.3,
+    204
+   ],
+   "madu-river": [
+    213.8,
+    216
+   ],
+   "mannar-baobab-adams-bridge": [
+    354.6,
+    433
+   ],
+   "mihintale": [
+    247.7,
+    302
+   ],
+   "minneriya": [
+    205.0,
+    248
+   ],
+   "mulkirigala": [
+    150.7,
+    151
+   ],
+   "namal-uyana": [
+    189.5,
+    231
+   ],
+   "negombo-lagoon-catamaran": [
+    213.2,
+    214
+   ],
+   "nilaveli-marble-beach": [
+    302.6,
+    364
+   ],
+   "nine-arches": [
+    24.4,
+    31
+   ],
+   "pasikudah-water-sports": [
+    203.3,
+    234
+   ],
+   "peradeniya-gardens": [
+    113.8,
+    142
+   ],
+   "pidurangala": [
+    209.3,
+    260
+   ],
+   "pigeon-island-snorkel": [
+    302.1,
+    363
+   ],
+   "pinnawala": [
+    136.7,
+    178
+   ],
+   "polonnaruwa": [
+    186.4,
+    226
+   ],
+   "rafting": [
+    116.9,
+    142
+   ],
+   "ratnapura-gem-mining": [
+    89.4,
+    95
+   ],
+   "ravana-falls": [
+    28.4,
+    35
+   ],
+   "rekawa-turtle-watch": [
+    152.6,
+    157
+   ],
+   "ritigala": [
+    231.6,
+    295
+   ],
+   "secret-beach": [
+    194.7,
+    189
+   ],
+   "seetha-amman": [
+    46.5,
+    63
+   ],
+   "sigiriya": [
+    206.5,
+    254
+   ],
+   "sinharaja": [
+    123.7,
+    156
+   ],
+   "snorkel": [
+    234.2,
+    216
+   ],
+   "south-diving": [
+    233.8,
+    215
+   ],
+   "spice-garden-matale": [
+    142.5,
+    181
+   ],
+   "stilt-fishermen": [
+    206.2,
+    194
+   ],
+   "tea": [
+    45.2,
+    58
+   ],
+   "tea-plucking": [
+    46.2,
+    57
+   ],
+   "thalpe-yoga": [
+    214.6,
+    197
+   ],
+   "tooth": [
+    119.7,
+    150
+   ],
+   "train": [
+    75.0,
+    111
+   ],
+   "trinco-whales": [
+    294.4,
+    352
+   ],
+   "udawalawe": [
+    103.5,
+    126
+   ],
+   "udawattakele": [
+    119.7,
+    150
+   ],
+   "unawatuna-jungle-beach": [
+    213.8,
+    198
+   ],
+   "unawatuna-nights": [
+    213.8,
+    198
+   ],
+   "vankalai-flamingos": [
+    348.8,
+    426
+   ],
+   "village": [
+    212.1,
+    256
+   ],
+   "wasgamuwa": [
+    148.9,
+    229
+   ],
+   "weligama-surf": [
+    190.8,
+    182
+   ],
+   "whales": [
+    192.3,
+    184
+   ],
+   "wilpattu-leopard-safari": [
+    267.5,
+    331
+   ],
+   "yala": [
+    131.5,
+    182
+   ]
+  },
+  "kitulgala": {
+   "adams": [
+    128.3,
+    157
+   ],
+   "adams-peak": [
+    56.2,
+    83
+   ],
+   "anawilundawa-birdwatching": [
+    152.4,
+    185
+   ],
+   "anuradhapura": [
+    199.7,
+    249
+   ],
+   "arugam-bay-surf": [
+    247.1,
+    293
+   ],
+   "aukana": [
+    160.2,
+    195
+   ],
+   "ayurveda": [
+    150.7,
+    188
+   ],
+   "balloon": [
+    150.7,
+    188
+   ],
+   "batticaloa-lagoon": [
+    248.5,
+    302
+   ],
+   "bentota-watersports": [
+    139.2,
+    151
+   ],
+   "bundala": [
+    220.6,
+    238
+   ],
+   "coast-train-colombo-galle": [
+    89.3,
+    114
+   ],
+   "coconut-tree-hill": [
+    210.1,
+    206
+   ],
+   "colombo-cooking-class": [
+    89.5,
+    114
+   ],
+   "colombo-national-museum": [
+    89.2,
+    115
+   ],
+   "colombo-street-food-tour": [
+    91.0,
+    116
+   ],
+   "colombo-tuk-tuk-tour": [
+    89.5,
+    114
+   ],
+   "cycling-colombo-countryside": [
+    89.5,
+    114
+   ],
+   "dambulla": [
+    132.9,
+    168
+   ],
+   "delft-nainativu-islands": [
+    430.0,
+    638
+   ],
+   "elephant-rock-muhudu": [
+    245.3,
+    292
+   ],
+   "elephant-transit-home": [
+    148.8,
+    168
+   ],
+   "ella-cooking": [
+    125.2,
+    152
+   ],
+   "ella-jeep": [
+    128.2,
+    156
+   ],
+   "ella-rock": [
+    129.8,
+    158
+   ],
+   "ella-zipline": [
+    125.2,
+    152
+   ],
+   "esala-perahera": [
+    63.9,
+    85
+   ],
+   "gal-oya-boat-safari": [
+    248.4,
+    298
+   ],
+   "galle": [
+    185.8,
+    185
+   ],
+   "gangaramaya-temple": [
+    89.0,
+    115
+   ],
+   "gregory-lake": [
+    72.7,
+    86
+   ],
+   "hikkaduwa-snorkel": [
+    174.7,
+    180
+   ],
+   "hiriketiya": [
+    235.0,
+    229
+   ],
+   "horton-plains": [
+    96.5,
+    117
+   ],
+   "hurulu": [
+    158.6,
+    193
+   ],
+   "jaffna-city-temples": [
+    379.8,
+    441
+   ],
+   "jaffna-food": [
+    382.2,
+    444
+   ],
+   "kalpitiya-dolphins": [
+    209.7,
+    256
+   ],
+   "kalpitiya-kitesurfing": [
+    218.5,
+    274
+   ],
+   "kandy-dance-show": [
+    63.9,
+    85
+   ],
+   "kanniya-hot-springs": [
+    236.7,
+    286
+   ],
+   "kataragama": [
+    225.9,
+    244
+   ],
+   "kaudulla": [
+    181.7,
+    229
+   ],
+   "kitulgala-canyoning": [
+    4.3,
+    11
+   ],
+   "knuckles-trek": [
+    103.4,
+    144
+   ],
+   "koggala-kayak": [
+    195.9,
+    198
+   ],
+   "koneswaram-temple": [
+    242.3,
+    291
+   ],
+   "kosgoda-turtles": [
+    147.8,
+    160
+   ],
+   "kumana-safari": [
+    284.6,
+    407
+   ],
+   "lahugala-elephants": [
+    225.5,
+    290
+   ],
+   "lipton-seat": [
+    128.9,
+    160
+   ],
+   "lotus-tower": [
+    88.5,
+    113
+   ],
+   "lunuganga": [
+    144.5,
+    159
+   ],
+   "madu-river": [
+    164.0,
+    171
+   ],
+   "mannar-baobab-adams-bridge": [
+    298.7,
+    368
+   ],
+   "mihintale": [
+    191.8,
+    236
+   ],
+   "minneriya": [
+    182.5,
+    221
+   ],
+   "mulkirigala": [
+    187.5,
+    220
+   ],
+   "namal-uyana": [
+    133.7,
+    166
+   ],
+   "negombo-lagoon-catamaran": [
+    92.3,
+    119
+   ],
+   "nilaveli-marble-beach": [
+    250.3,
+    302
+   ],
+   "nine-arches": [
+    128.7,
+    157
+   ],
+   "pasikudah-water-sports": [
+    252.5,
+    310
+   ],
+   "peradeniya-gardens": [
+    57.9,
+    76
+   ],
+   "pidurangala": [
+    153.4,
+    195
+   ],
+   "pigeon-island-snorkel": [
+    249.8,
+    302
+   ],
+   "pinnawala": [
+    66.5,
+    88
+   ],
+   "polonnaruwa": [
+    199.4,
+    237
+   ],
+   "rafting": [
+    0.8,
+    3
+   ],
+   "ratnapura-gem-mining": [
+    83.7,
+    98
+   ],
+   "ravana-falls": [
+    132.8,
+    161
+   ],
+   "rekawa-turtle-watch": [
+    203.9,
+    226
+   ],
+   "ritigala": [
+    175.8,
+    229
+   ],
+   "secret-beach": [
+    209.5,
+    207
+   ],
+   "seetha-amman": [
+    78.3,
+    99
+   ],
+   "sigiriya": [
+    150.7,
+    188
+   ],
+   "sinharaja": [
+    121.8,
+    168
+   ],
+   "snorkel": [
+    174.2,
+    178
+   ],
+   "south-diving": [
+    173.8,
+    177
+   ],
+   "spice-garden-matale": [
+    86.6,
+    115
+   ],
+   "stilt-fishermen": [
+    192.7,
+    191
+   ],
+   "tea": [
+    70.6,
+    87
+   ],
+   "tea-plucking": [
+    70.1,
+    83
+   ],
+   "thalpe-yoga": [
+    185.8,
+    184
+   ],
+   "tooth": [
+    63.8,
+    84
+   ],
+   "train": [
+    101.6,
+    140
+   ],
+   "trinco-whales": [
+    242.1,
+    290
+   ],
+   "udawalawe": [
+    161.6,
+    190
+   ],
+   "udawattakele": [
+    63.8,
+    84
+   ],
+   "unawatuna-jungle-beach": [
+    185.0,
+    184
+   ],
+   "unawatuna-nights": [
+    185.0,
+    184
+   ],
+   "vankalai-flamingos": [
+    293.0,
+    360
+   ],
+   "village": [
+    156.3,
+    190
+   ],
+   "wasgamuwa": [
+    172.6,
+    274
+   ],
+   "weligama-surf": [
+    203.7,
+    198
+   ],
+   "whales": [
+    209.1,
+    204
+   ],
+   "wilpattu-leopard-safari": [
+    198.9,
+    251
+   ],
+   "yala": [
+    253.5,
+    313
+   ]
+  },
+  "wilpattu": {
+   "adams": [
+    255.1,
+    324
+   ],
+   "adams-peak": [
+    238.1,
+    303
+   ],
+   "anawilundawa-birdwatching": [
+    92.2,
+    107
+   ],
+   "anuradhapura": [
+    38.7,
+    47
+   ],
+   "arugam-bay-surf": [
+    323.0,
+    393
+   ],
+   "aukana": [
+    59.8,
+    75
+   ],
+   "ayurveda": [
+    101.3,
+    128
+   ],
+   "balloon": [
+    101.3,
+    128
+   ],
+   "batticaloa-lagoon": [
+    230.7,
+    272
+   ],
+   "bentota-watersports": [
+    258.6,
+    257
+   ],
+   "bundala": [
+    430.4,
+    389
+   ],
+   "coast-train-colombo-galle": [
+    185.4,
+    198
+   ],
+   "coconut-tree-hill": [
+    329.5,
+    312
+   ],
+   "colombo-cooking-class": [
+    185.5,
+    198
+   ],
+   "colombo-national-museum": [
+    186.6,
+    200
+   ],
+   "colombo-street-food-tour": [
+    187.0,
+    200
+   ],
+   "colombo-tuk-tuk-tour": [
+    185.5,
+    198
+   ],
+   "cycling-colombo-countryside": [
+    185.5,
+    198
+   ],
+   "dambulla": [
+    89.0,
+    115
+   ],
+   "delft-nainativu-islands": [
+    290.7,
+    464
+   ],
+   "elephant-rock-muhudu": [
+    321.3,
+    392
+   ],
+   "elephant-transit-home": [
+    291.7,
+    339
+   ],
+   "ella-cooking": [
+    254.8,
+    320
+   ],
+   "ella-jeep": [
+    255.0,
+    323
+   ],
+   "ella-rock": [
+    256.6,
+    325
+   ],
+   "ella-zipline": [
+    254.8,
+    320
+   ],
+   "esala-perahera": [
+    155.2,
+    189
+   ],
+   "gal-oya-boat-safari": [
+    289.1,
+    342
+   ],
+   "galle": [
+    305.2,
+    291
+   ],
+   "gangaramaya-temple": [
+    185.9,
+    199
+   ],
+   "gregory-lake": [
+    224.0,
+    277
+   ],
+   "hikkaduwa-snorkel": [
+    294.1,
+    286
+   ],
+   "hiriketiya": [
+    354.5,
+    335
+   ],
+   "horton-plains": [
+    251.1,
+    312
+   ],
+   "hurulu": [
+    93.2,
+    117
+   ],
+   "jaffna-city-temples": [
+    240.5,
+    266
+   ],
+   "jaffna-food": [
+    242.8,
+    270
+   ],
+   "kalpitiya-dolphins": [
+    91.0,
+    112
+   ],
+   "kalpitiya-kitesurfing": [
+    99.8,
+    130
+   ],
+   "kandy-dance-show": [
+    155.2,
+    189
+   ],
+   "kanniya-hot-springs": [
+    140.2,
+    158
+   ],
+   "kataragama": [
+    321.4,
+    392
+   ],
+   "kaudulla": [
+    116.3,
+    153
+   ],
+   "kitulgala-canyoning": [
+    194.6,
+    240
+   ],
+   "knuckles-trek": [
+    180.2,
+    230
+   ],
+   "koggala-kayak": [
+    315.4,
+    304
+   ],
+   "koneswaram-temple": [
+    147.2,
+    164
+   ],
+   "kosgoda-turtles": [
+    267.3,
+    266
+   ],
+   "kumana-safari": [
+    380.6,
+    555
+   ],
+   "lahugala-elephants": [
+    301.4,
+    390
+   ],
+   "lipton-seat": [
+    280.2,
+    351
+   ],
+   "lotus-tower": [
+    184.6,
+    197
+   ],
+   "lunuganga": [
+    264.0,
+    265
+   ],
+   "madu-river": [
+    283.4,
+    277
+   ],
+   "mannar-baobab-adams-bridge": [
+    118.7,
+    154
+   ],
+   "mihintale": [
+    54.3,
+    64
+   ],
+   "minneriya": [
+    117.1,
+    145
+   ],
+   "mulkirigala": [
+    361.3,
+    332
+   ],
+   "namal-uyana": [
+    87.0,
+    109
+   ],
+   "negombo-lagoon-catamaran": [
+    149.6,
+    165
+   ],
+   "nilaveli-marble-beach": [
+    150.3,
+    170
+   ],
+   "nine-arches": [
+    255.5,
+    325
+   ],
+   "pasikudah-water-sports": [
+    204.8,
+    245
+   ],
+   "peradeniya-gardens": [
+    155.2,
+    191
+   ],
+   "pidurangala": [
+    102.0,
+    134
+   ],
+   "pigeon-island-snorkel": [
+    149.8,
+    170
+   ],
+   "pinnawala": [
+    140.8,
+    176
+   ],
+   "polonnaruwa": [
+    133.9,
+    161
+   ],
+   "rafting": [
+    199.5,
+    253
+   ],
+   "ratnapura-gem-mining": [
+    226.6,
+    269
+   ],
+   "ravana-falls": [
+    259.5,
+    329
+   ],
+   "rekawa-turtle-watch": [
+    364.0,
+    336
+   ],
+   "ritigala": [
+    87.5,
+    125
+   ],
+   "secret-beach": [
+    329.0,
+    313
+   ],
+   "seetha-amman": [
+    229.5,
+    290
+   ],
+   "sigiriya": [
+    101.3,
+    128
+   ],
+   "sinharaja": [
+    301.6,
+    320
+   ],
+   "snorkel": [
+    293.7,
+    284
+   ],
+   "south-diving": [
+    293.3,
+    283
+   ],
+   "spice-garden-matale": [
+    134.4,
+    160
+   ],
+   "stilt-fishermen": [
+    312.1,
+    297
+   ],
+   "tea": [
+    224.4,
+    280
+   ],
+   "tea-plucking": [
+    223.4,
+    277
+   ],
+   "thalpe-yoga": [
+    305.3,
+    290
+   ],
+   "tooth": [
+    155.1,
+    189
+   ],
+   "train": [
+    217.4,
+    288
+   ],
+   "trinco-whales": [
+    147.0,
+    163
+   ],
+   "udawalawe": [
+    304.5,
+    361
+   ],
+   "udawattakele": [
+    154.6,
+    188
+   ],
+   "unawatuna-jungle-beach": [
+    304.4,
+    290
+   ],
+   "unawatuna-nights": [
+    304.4,
+    290
+   ],
+   "vankalai-flamingos": [
+    112.8,
+    147
+   ],
+   "village": [
+    90.8,
+    114
+   ],
+   "wasgamuwa": [
+    173.9,
+    262
+   ],
+   "weligama-surf": [
+    323.1,
+    304
+   ],
+   "whales": [
+    328.6,
+    310
+   ],
+   "wilpattu-leopard-safari": [
+    0.0,
+    0
+   ],
+   "yala": [
+    349.4,
+    462
+   ]
+  }
+ },
+ "things_at_gate": {
+  "ids": [
+   "wilpattu-leopard-safari"
+  ],
+  "note": "location replaced by the Wilpattu main entrance for thing drives only (controller ruling, Task 5 check); seed coordinates unchanged"
+ }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "polhena-snorkel",
+    "name": "Polhena reef and Matara coast",
+    "fromStop": "mirissa",
+    "lat": 5.9378,
+    "lng": 80.5367,
+    "minutes": 150,
+    "sources": [
+      "research/kotiya-2/stops-research-2026-12-16.md",
+      "https://www.lakpura.com/tr/pages/polhena-beach",
+      "minutes and coordinates: estimate"
+    ],
+    "isSample": true
+  }
+]
