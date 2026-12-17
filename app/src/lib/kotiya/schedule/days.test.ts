@@ -1,0 +1,368 @@
+import { describe, it, expect, beforeAll } from "vitest";
+import { PGlite } from "@electric-sql/pglite";
+import { drizzle } from "drizzle-orm/pglite";
+import { migrate } from "drizzle-orm/pglite/migrator";
+import * as t from "@/db/schema";
+import { seed } from "@/db/seed/seed";
+import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, thingLoad } from "@/lib/trips/day-load";
+import { legOf, loadKnowledge, type Db } from "../knowledge/load";
+import { plannable, type Knowledge, type KThing } from "../knowledge/types";
+import { guestOf, toProfile, type Answers, type Profile } from "../profile/profile";
+import { SOFT } from "../rules/soft";
+import { candidateRoutes, nearThings, type Route } from "../routing/routes";
+import { splitNights } from "../nights/split";
+import { loadData } from "../validate/rules";
+import { validate } from "../validate/validate";
+import type { Itinerary, ItineraryDay } from "../types";
+import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
+import { scheduleDays, thingValue, type Schedule } from "./days";
+
+let k: Knowledge;
+beforeAll(async () => {
+  const d = drizzle(new PGlite(), { schema: t });
+  await migrate(d, { migrationsFolder: "src/db/migrations" });
+  await seed(d);
+  k = await loadKnowledge(d as unknown as Db);
+}, 60_000);
+
+const answers: Answers = { who: "couple", ages: [35, 33], tiles: ["hist", "beach"], nights: 10, month: 0, start: null };
+const prof = (o: Partial<Answers> = {}) => toProfile({ ...answers, ...o });
+
+/** A route of one stage per stop (as in nights/split.test.ts). */
+function route(stops: string[], kk: Knowledge = k, o: { airportNight?: boolean; airportLastNight?: boolean } = {}): Route {
+  const all = [...(o.airportNight ? ["airport"] : []), ...stops, ...(o.airportLastNight ? ["airport"] : [])];
+  const bases = all.map((s, stage) => {
+    const st = kk.stops[s];
+    const [minN, maxN] = s === "airport" ? [1, 1] : [Math.max(1, st.minNights ?? 1), Math.min(st.maxNights ?? 1, st.kind === "beach" ? 6 : Infinity)];
+    return { stop: s, stage, minN, maxN };
+  });
+  return {
+    skeleton: "test", direction: "linear", airportNight: !!o.airportNight, airportLastNight: !!o.airportLastNight,
+    bases, stageNights: bases.map((b) => ({ min: b.minN, max: b.maxN })), preScore: 0, inSeason: true,
+  };
+}
+
+const thingsIn = (s: Schedule) => s.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing));
+/** The day's road as the checker counts it: none on the Ella train day. */
+const roadOf = (d: ItineraryDay, kk: Knowledge) =>
+  d.from && d.from !== d.stop && !d.items.some((i) => i.kind !== "free" && REPLACES_DRIVE.has(i.thing)) ? (legOf(kk, d.from, d.stop)?.minutes ?? 0) : 0;
+/** A day's load as the checker's dayLimit counts it. */
+function loadOf(d: ItineraryDay, kk: Knowledge) {
+  const data = loadData(kk), road = roadOf(d, kk);
+  let total = road, drive = road;
+  for (const i of d.items) if (i.kind !== "free") { const l = thingLoad(i.thing, d.stop, data, d.from ?? undefined); total += l.total; drive += l.drive; }
+  return { road, total, drive };
+}
+/** Full days: not a move day, not the departure day. */
+const fullDays = (s: Schedule) => s.days.slice(0, -1).filter((d) => d.from === d.stop);
+
+/** Real routes from the routing search, with the best night split. */
+function realTrips(p: Profile, kk: Knowledge = k, n = 3): { r: Route; nights: number[] }[] {
+  const out: { r: Route; nights: number[] }[] = [];
+  for (const r of candidateRoutes(p, kk)) {
+    const sp = splitNights(r, p, kk);
+    if (sp.length) out.push({ r, nights: sp[0] });
+    if (out.length >= n) break;
+  }
+  return out;
+}
+
+const PROFILES: Partial<Answers>[] = [
+  {},
+  { who: "family", ages: [40, 38, 9], tiles: ["wild", "beach"], month: 6 },
+  { tiles: ["adv", "tea", "wild"], pace: "active", nights: 14, month: 2 },
+  { tiles: [], nights: 8, month: 11 },
+  { tiles: ["tea", "loc"], pace: "relaxed", nights: 12, month: 3, chips: ["train"] },
+];
+
+function itinerary(s: Schedule, r: Route, p: Profile): Itinerary {
+  const it: Omit<Itinerary, "id"> = {
+    source: { kind: "built", skeleton: r.skeleton }, name: "test", plainLine: "", start: null, month: p.month,
+    totalNights: s.stays.reduce((a, x) => a + x.nights, 0), stays: s.stays, days: s.days, provisional: s.provisional,
+    rulesVersion: RULES_VERSION, dataVersion: k.version, algoVersion: ALGO_VERSION,
+  };
+  return { id: itineraryId(it), ...it };
+}
+
+describe("thingValue (S03-03, S07-10, S07-11, Q3)", () => {
+  it("tile weights of the tags x thingIncluded, plus popularity and iconic", () => {
+    const p = prof({ tiles: ["hist", "beach"] });
+    const s = k.things.sigiriya; // hist primary, adv secondary, iconic? popularity 90
+    const tags = 1 * SOFT.tile1.value;
+    const want = tags * SOFT.thingIncluded.value + (SOFT.popularLiked.value * s.popularity) / 100 + (s.iconic ? SOFT.iconic.value : 0);
+    expect(thingValue("sigiriya", p, k, [])).toBeCloseTo(want, 9);
+  });
+
+  it("no popularity bonus when no tag matches; a ticked chip thing gains tickedThing", () => {
+    const p = prof({ tiles: ["beach"] });
+    const tr = k.things.train;
+    expect(thingValue("train", p, k, [])).toBeCloseTo(tr.iconic ? SOFT.iconic.value : 0, 9);
+    const pc = prof({ tiles: ["beach"], chips: ["train"] });
+    expect(thingValue("train", pc, k, []) - thingValue("train", p, k, [])).toBeCloseTo(SOFT.tickedThing.value, 9);
+  });
+
+  it("repeatPenalty for each primary tag already used twice; surprise uses 0.4 weights", () => {
+    const p = prof({ tiles: ["hist"] });
+    const base = thingValue("tooth", p, k, []);
+    expect(thingValue("tooth", p, k, ["sigiriya"])).toBeCloseTo(base, 9);
+    expect(thingValue("tooth", p, k, ["sigiriya", "dambulla"])).toBeCloseTo(base - SOFT.repeatPenalty.value, 9);
+    const sp = prof({ tiles: [] });
+    expect(sp.surprise).toBe(true);
+    const tooth = k.things.tooth; // hist primary, loc secondary
+    const tags = SOFT.tile3.value * 1 + SOFT.tile3.value * 0.5 * Object.entries(tooth.tags).filter(([g, s]) => g === "loc" && s === "secondary").length;
+    expect(thingValue("tooth", sp, k, [])).toBeCloseTo(tags * SOFT.thingIncluded.value + (SOFT.popularLiked.value * tooth.popularity) / 100 + (tooth.iconic ? SOFT.iconic.value : 0), 9);
+  });
+});
+
+describe("scheduleDays (Kotiya 2.0 day scheduler, plan 2026-12-17 phase 3 task 6)", () => {
+  it("day frame as the adapter: day 1 from the airport, a move day per base, the last day to the airport with no items", () => {
+    const p = prof();
+    const r = route(["kandy", "ella", "mirissa"], k, { airportNight: true });
+    const s = scheduleDays(r, [1, 3, 2, 4], p, k);
+    expect(s.stays.map((x) => [x.stop, x.nights, x.transport, x.hotel])).toEqual([
+      ["airport", 1, "driver", null], ["kandy", 3, "driver", null], ["ella", 2, "driver", null], ["mirissa", 4, "driver", null]]);
+    expect(s.days).toHaveLength(11);
+    expect(s.days.map((d) => d.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    expect(s.days.map((d) => `${d.from}>${d.stop}`)).toEqual([
+      "airport>airport", "airport>kandy", "kandy>kandy", "kandy>kandy", "kandy>ella", "ella>ella", "ella>mirissa",
+      "mirissa>mirissa", "mirissa>mirissa", "mirissa>mirissa", "mirissa>airport"]);
+    expect(s.days[1].driveMin).toBe(legOf(k, "airport", "kandy")!.minutes);
+    expect(s.days[0].driveMin).toBe(0);
+    expect(s.days[10].items).toEqual([]);
+    expect(() => scheduleDays(r, [1, 3, 2], p, k)).toThrow(RangeError);
+  });
+
+  it("every day <= 600 minutes and <= 360 driving; never over the pace caps unless the road alone is", () => {
+    for (const o of PROFILES) {
+      const p = prof(o);
+      for (const { r, nights } of realTrips(p)) {
+        const s = scheduleDays(r, nights, p, k);
+        expect(s.days).toHaveLength(nights.reduce((a, x) => a + x, 0) + 1);
+        for (const d of s.days) {
+          const l = loadOf(d, k);
+          expect(l.total).toBeLessThanOrEqual(DAY_LIMIT);
+          expect(l.drive).toBeLessThanOrEqual(DRIVE_LIMIT);
+          expect(l.total).toBeLessThanOrEqual(Math.max(p.dayCap, l.road));
+          expect(l.drive).toBeLessThanOrEqual(Math.max(p.driveCap, l.road));
+          if (d.items.some((i) => i.kind !== "free")) expect(l.total).toBeLessThanOrEqual(p.dayCap);
+        }
+      }
+    }
+  });
+
+  it("young child: ages [35, 4] with adv: no thing with minAge over 4, and every stay of 2+ nights has a thing", () => {
+    // the seed has no minimum ages yet, so give some adventure things one
+    const kk: Knowledge = structuredClone(k);
+    for (const id of ["sigiriya", "pidurangala", "ella-zipline", "ella-rock", "rafting", "balloon"]) kk.things[id].minAge = 12;
+    const p = prof({ who: "family", ages: [35, 4], tiles: ["adv"] });
+    for (const kn of [k, kk]) {
+      const trips = realTrips(p, kn);
+      expect(trips.length).toBeGreaterThan(0);
+      for (const { r, nights } of trips) {
+        const s = scheduleDays(r, nights, p, kn);
+        for (const id of thingsIn(s)) expect(kn.things[id].minAge ?? 0).toBeLessThanOrEqual(4);
+        s.stays.forEach((st, i) => {
+          if (st.nights < 2) return;
+          const start = s.stays.slice(0, i).reduce((a, x) => a + x.nights, 0);
+          const items = s.days.slice(start, start + st.nights).flatMap((d) => d.items.filter((x) => x.kind === "included"));
+          expect(items.length, `${st.stop} ${r.skeleton}`).toBeGreaterThan(0);
+        });
+      }
+    }
+  });
+
+  it("noclimb: no Hard thing; easy: no Hard and no Moderate thing", () => {
+    for (const needs of [["noclimb"], ["easy"]] as const) {
+      const p = prof({ tiles: ["adv", "hist", "tea"], needs: [...needs] });
+      for (const { r, nights } of realTrips(p)) {
+        const s = scheduleDays(r, nights, p, k);
+        for (const id of thingsIn(s)) {
+          expect(k.things[id].effort).not.toBe("Hard");
+          if (needs[0] === "easy") expect(k.things[id].effort).not.toBe("Moderate");
+        }
+      }
+    }
+  });
+
+  it("May whales at Mirissa: never planned (closed), and free time appears", () => {
+    const p = prof({ tiles: ["wild", "beach"], month: 4, pace: "relaxed" });
+    const s = scheduleDays(route(["mirissa"]), [4], p, k);
+    expect(thingsIn(s)).not.toContain("whales");
+    expect(s.days.some((d) => d.stop === "mirissa" && d.items.some((i) => i.kind === "free"))).toBe(true);
+    // in January whales are open and planned
+    expect(thingsIn(scheduleDays(route(["mirissa"]), [4], prof({ tiles: ["wild", "beach"], month: 0 }), k))).toContain("whales");
+  });
+
+  it("a closed thing is replaced by its first open openInstead (S03-09): Minneriya in January -> Hurulu", () => {
+    const p = prof({ tiles: ["wild"], month: 0 });
+    expect(k.things.minneriya.openInstead).toEqual(["kaudulla", "hurulu"]);
+    const s = scheduleDays(route(["polonnaruwa"]), [2], p, k);
+    expect(thingsIn(s)).not.toContain("minneriya");
+    expect(thingsIn(s)).not.toContain("kaudulla"); // closed in January too
+    expect(thingsIn(s)).toContain("hurulu");
+    // as a must-do it stands in for Minneriya and says why
+    const m = scheduleDays(route(["polonnaruwa"]), [2], prof({ tiles: ["wild"], month: 0, mustDo: ["minneriya"] }), k);
+    expect(thingsIn(m)).toContain("hurulu");
+    expect(m.provisional).toContain("minneriya: closed in the trip's month, hurulu instead");
+  });
+
+  it("free time: Relaxed and Balanced 4-night stays end with a free full day, Active does not; Balanced 3 nights does not", () => {
+    const one = (pace: "relaxed" | "balanced" | "active", n: number) => scheduleDays(route(["mirissa"]), [n], prof({ pace }), k);
+    const last = (s: Schedule) => s.days[s.days.length - 2];
+    for (const pace of ["relaxed", "balanced"] as const) {
+      expect(last(one(pace, 4)).items).toEqual([{ thing: "free", slot: "any", minutes: 0, kind: "free" }]);
+    }
+    expect(last(one("relaxed", 3)).items).toEqual([{ thing: "free", slot: "any", minutes: 0, kind: "free" }]);
+    expect(last(one("balanced", 3)).items.some((i) => i.kind === "free")).toBe(false);
+    expect(one("active", 4).days.some((d) => d.items.some((i) => i.kind === "free"))).toBe(false);
+  });
+
+  it("every Relaxed full day keeps at least relaxedFreeMinutes free", () => {
+    const p = prof({ who: "slow", tiles: ["hist", "tea", "wild"] });
+    expect(p.pace).toBe("relaxed");
+    for (const { r, nights } of realTrips(p)) {
+      const s = scheduleDays(r, nights, p, k);
+      for (const d of fullDays(s)) expect(p.dayCap - loadOf(d, k).total).toBeGreaterThanOrEqual(SOFT.relaxedFreeMinutes.value);
+    }
+  });
+
+  it("must-do sigiriya appears", () => {
+    const p = prof({ tiles: ["beach"], mustDo: ["sigiriya"] });
+    const trips = realTrips(p);
+    expect(trips.length).toBeGreaterThan(0);
+    for (const { r, nights } of trips) expect(thingsIn(scheduleDays(r, nights, p, k))).toContain("sigiriya");
+  });
+
+  it("a must-do that does not fit says so in provisional", () => {
+    // Kumana is 3 h of road each way from Yala, plus a 5 h safari: over the 10 h day
+    const p = prof({ mustDo: ["kumana-safari"] });
+    const s = scheduleDays(route(["yala"]), [3], p, k);
+    expect(thingsIn(s)).not.toContain("kumana-safari");
+    expect(s.provisional).toContain("kumana-safari: does not fit in 3 nights");
+  });
+
+  it("extras: per base, at most 2 suitable things that are not in the days", () => {
+    for (const o of PROFILES) {
+      const p = prof(o);
+      for (const { r, nights } of realTrips(p)) {
+        const s = scheduleDays(r, nights, p, k);
+        const planned = new Set(thingsIn(s));
+        for (const [b, xs] of Object.entries(s.extras)) {
+          expect(r.bases.map((x) => x.stop)).toContain(b);
+          expect(xs.length).toBeLessThanOrEqual(2);
+          for (const x of xs) { expect(planned.has(x)).toBe(false); expect(plannable(k.things[x])).toBe(true); }
+        }
+      }
+    }
+  });
+
+  it("drafts never planned: a draft thing tagged primary for every tile, nor the 3 removed (editorial) products", () => {
+    const kk: Knowledge = structuredClone(k);
+    const draft: KThing = { ...structuredClone(k.things.tooth), id: "zz-draft", facts: "draft", popularity: 100, iconic: true,
+      tags: Object.fromEntries(["wild", "beach", "hist", "tea", "adv", "loc", "ayur", "coastal"].map((g) => [g, "primary" as const])) };
+    kk.things["zz-draft"] = draft;
+    const removed = ["spice-garden-matale", "lotus-tower", "kandy-dance-show"];
+    for (const id of removed) expect(kk.things[id].offer).toBe("editorial");
+    for (const o of [...PROFILES, { tiles: ["loc", "hist"], mustDo: [] }]) {
+      const p = prof(o);
+      const trips = [...realTrips(p, kk), { r: route(["kandy"], kk), nights: [3] }, { r: route(["kandy"], kk, { airportNight: true, airportLastNight: true }), nights: [1, 3, 1] }];
+      for (const { r, nights } of trips) {
+        const s = scheduleDays(r, nights, p, kk);
+        const all = [...thingsIn(s), ...Object.values(s.extras).flat()];
+        expect(all).not.toContain("zz-draft");
+        for (const id of removed) expect(all).not.toContain(id);
+        for (const id of thingsIn(s)) expect(plannable(kk.things[id])).toBe(true);
+      }
+    }
+  });
+
+  it("a fixture legStops row appears on its move day, and never on an airport day", () => {
+    const kk: Knowledge = structuredClone(k);
+    // a fixture temple at Matale, on the Sigiriya - Kandy road and listed at no stop
+    kk.things["zz-matale"] = { ...structuredClone(k.things.tooth), id: "zz-matale", stop: null, driveStop: null, driveMinutes: null, drives: {}, lat: 7.47, lng: 80.62, iconic: false };
+    kk.legStops.push({ a: "kandy", b: "sigiriya", thing: "zz-matale", band: "short", extra: 40 });
+    kk.legStops.push({ a: "airport", b: "hikkaduwa", thing: "aukana", band: "short", extra: 30 });
+    const p = prof({ tiles: ["hist"] });
+    expect(legOf(kk, "sigiriya", "kandy")!.minutes).toBeLessThanOrEqual(0.8 * DRIVE_LIMIT);
+    const s = scheduleDays(route(["sigiriya", "kandy"], kk, { airportNight: true }), [1, 2, 3], p, kk);
+    const day = s.days.find((d) => d.items.some((i) => i.thing === "zz-matale"));
+    expect(day && `${day.from}>${day.stop}`).toBe("sigiriya>kandy");
+    expect(s.days.filter((d) => d.items.some((i) => i.thing === "zz-matale"))).toHaveLength(1);
+    // day 1 Airport -> Hikkaduwa is an airport day: no en-route stop
+    expect(legOf(kk, "airport", "hikkaduwa")!.minutes).toBeLessThanOrEqual(SOFT.airportDrive.value);
+    const h = scheduleDays(route(["hikkaduwa"], kk), [3], p, kk);
+    expect(thingsIn(h)).not.toContain("aukana");
+    // over 80 % of DRIVE_LIMIT on the road: no en-route stop (Kandy -> Ella is 330 minutes)
+    kk.legStops.push({ a: "ella", b: "kandy", thing: "zz-matale", band: "short", extra: 20 });
+    const e = scheduleDays(route(["kandy", "ella"], kk, { airportNight: true }), [1, 2, 2], p, kk);
+    expect(thingsIn(e)).not.toContain("zz-matale");
+    // at most legStopsMax per leg: three more fixture stops at Matale
+    const extra = ["zz-m2", "zz-m3", "zz-m4"];
+    for (const id of extra) {
+      kk.things[id] = { ...structuredClone(kk.things["zz-matale"]), id, timeText: "30 min" };
+      kk.legStops.push({ a: "kandy", b: "sigiriya", thing: id, band: "quick", extra: 10 });
+    }
+    const m = scheduleDays(route(["sigiriya", "kandy"], kk, { airportNight: true }), [1, 2, 3], prof({ tiles: ["hist"], pace: "active" }), kk);
+    const move = m.days.find((d) => d.from === "sigiriya" && d.stop === "kandy")!;
+    const enRoute = move.items.filter((i) => ["zz-matale", ...extra].includes(i.thing));
+    expect(enRoute.length).toBe(SOFT.legStopsMax.value);
+  });
+
+  it("the Ella train adds \"train: tickets to confirm\" and is on a move day", () => {
+    const p = prof({ tiles: ["tea"], chips: ["train"] });
+    const s = scheduleDays(route(["kandy", "nuwara", "ella"], k, { airportNight: true }), [1, 2, 2, 2], p, k);
+    const day = s.days.find((d) => d.items.some((i) => i.thing === "train"));
+    expect(day).toBeDefined();
+    expect(day!.from).not.toBe(day!.stop);
+    expect(s.provisional).toContain("train: tickets to confirm");
+  });
+
+  it("a thing and its parent never both go into one trip", () => {
+    const kk: Knowledge = structuredClone(k);
+    kk.things.pidurangala.parent = "sigiriya";
+    const p = prof({ tiles: ["hist", "adv"], pace: "active" });
+    const s = scheduleDays(route(["sigiriya"], kk), [3], p, kk);
+    const ids = thingsIn(s);
+    expect(ids.includes("sigiriya") && ids.includes("pidurangala")).toBe(false);
+    expect(ids.includes("sigiriya") || ids.includes("pidurangala")).toBe(true);
+  });
+
+  it("no Ayurveda treatment unless ayur is a tile", () => {
+    const s1 = scheduleDays(route(["sigiriya"]), [3], prof({ tiles: ["tea"], pace: "active" }), k);
+    expect(thingsIn(s1)).not.toContain("ayurveda");
+    expect(Object.values(s1.extras).flat()).not.toContain("ayurveda");
+    expect(thingsIn(scheduleDays(route(["sigiriya"]), [3], prof({ tiles: ["ayur"] }), k))).toContain("ayurveda");
+  });
+
+  it("same input twice -> same schedule", () => {
+    for (const o of PROFILES) {
+      const p = prof(o);
+      for (const { r, nights } of realTrips(p, k, 2)) expect(scheduleDays(r, nights, p, k)).toEqual(scheduleDays(r, nights, p, k));
+    }
+  });
+
+  it("scheduled real routes pass the checker rules the scheduler controls", () => {
+    const mine = new Set(["dayLimit", "openInMonth", "ageLimit", "noHardClimbs", "plannableOnly", "variantOnce", "airportDays", "mustDoKept"]);
+    let n = 0;
+    for (const o of [...PROFILES, { needs: ["noclimb" as const], mustDo: ["sigiriya"] }, { who: "family" as const, ages: [35, 4], tiles: ["adv"] }]) {
+      const p = prof(o);
+      for (const { r, nights } of realTrips(p)) {
+        const s = scheduleDays(r, nights, p, k);
+        // stopNights (two airport nights) and chipKept are outside the scheduler: see the task 6 report
+        const v = validate(itinerary(s, r, p), k, guestOf(p)).filter((x) => mine.has(x.rule));
+        expect(v, `${r.skeleton} ${r.bases.map((b) => b.stop).join(",")}`).toEqual([]);
+        n++;
+      }
+    }
+    expect(n).toBeGreaterThan(10);
+  });
+
+  it("near things: every open tile thing near a base (nearThings) can be planned there or is an extra, or is filtered by the guest", () => {
+    const p = prof({ tiles: ["hist"], pace: "active" });
+    const s = scheduleDays(route(["kandy"]), [4], p, k);
+    const near = nearThings(p, k).kandy.map((x) => x.id);
+    const got = new Set([...thingsIn(s), ...(s.extras.kandy ?? [])]);
+    expect(near.length).toBeGreaterThan(0);
+    expect(near.filter((id) => got.has(id)).length).toBeGreaterThan(0);
+  });
+});

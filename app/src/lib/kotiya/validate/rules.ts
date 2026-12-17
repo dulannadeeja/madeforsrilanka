@@ -39,7 +39,7 @@ const nightsAt = (it: Itinerary) => {
 const thingsOf = (it: Itinerary) => it.days.flatMap((d) => d.items.map((i) => ({ id: i.thing, day: d.n, stop: d.stop })));
 
 /** The day's data in the shape the trip page counts with (day-load.ts): legs both ways, the stops' coordinates and the things' map points. */
-function loadData(k: Knowledge): LoadData {
+export function loadData(k: Knowledge): LoadData {
   const legs: Record<string, Leg> = {};
   for (const l of k.legs) { legs[l.a + "|" + l.b] = { km: l.km, minutes: l.minutes }; legs[l.b + "|" + l.a] = { km: l.km, minutes: l.minutes }; }
   const things: LoadData["things"] = {};
