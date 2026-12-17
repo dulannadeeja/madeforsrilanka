@@ -24,9 +24,9 @@
 - **Kotiya 1 does not change:** no edits to `src/lib/match.ts`, `planner.ts`, `trips/*`, `kotiya-rules.ts`, pages or components; `kotiya-freeze.test.ts` and `ready-trips.property.test.ts` pass unchanged. Guest words for reasons go into `messages/en.json` under a new `Kotiya2` key only.
 - Performance (S12-16): one `planTrips` call ≤ 2 s for a standard request and ≤ 5 s for a complex one (must-dos or 21+ nights), measured in the test run.
 
-## Open questions for Dulan
+## Questions for Dulan
 
-Ask one at a time, each with the recommended answer, before Task 2. Until answered, the plan uses the recommended answer, marked "to confirm with Dulan" in `decisions.md`.
+All answered on 2026-12-17 (decisions.md): Q1, Q2, Q4, Q5, Q6 as recommended; Q3 changed (see its row). Also decided then: Kotiya 2.0 replaces Kotiya 1 everywhere; home keeps Kotiya (option A, one Best match card) and asks no nights (Kotiya picks them, Task 9).
 
 | # | Question | Recommended answer | Used in |
 | --- | --- | --- | --- |
@@ -90,8 +90,8 @@ Ask one at a time, each with the recommended answer, before Task 2. Until answer
 **Interfaces:**
 - Consumes: `Who` from `src/lib/planner.ts` (type only); `SOFT`, `Guest`.
 - Produces:
-  - `Answers = { who: Who; ages: number[]; tiles: string[]; nights: number | null; month: number | null; start: string | null; pace?: "relaxed" | "balanced" | "active"; needs?: ("noclimb" | "easy")[]; mustDo?: string[]; include?: string[]; exclude?: string[]; chips?: string[] }`
-  - `Profile = { who: Who; ages: number[]; tiles: string[]; weights: Record<string, number>; nights: number; month: number | null; start: string | null; pace: "relaxed" | "balanced" | "active"; driveCap: number; dayCap: number; needs: ("noclimb" | "easy")[]; mustDo: string[]; include: string[]; exclude: string[]; chips: string[]; surprise: boolean }`
+  - `Answers = { who: Who; ages: number[]; tiles: string[]; nights: number | null; month: number | null; start: string | null; pace?: "relaxed" | "balanced" | "active"; needs?: ("noclimb" | "easy")[]; mustDo?: string[]; include?: string[]; exclude?: string[]; chips?: string[]; been?: boolean }`
+  - `Profile = { who: Who; ages: number[]; tiles: string[]; weights: Record<string, number>; nights: number; month: number | null; start: string | null; pace: "relaxed" | "balanced" | "active"; driveCap: number; dayCap: number; needs: ("noclimb" | "easy")[]; mustDo: string[]; include: string[]; exclude: string[]; chips: string[]; been: boolean; surprise: boolean }`
   - `toProfile(a: Answers): Profile`; `guestOf(p: Profile): Guest`.
 - Rules: tiles are cut to the first 3 known feeling tags, in order (S09-04); `weights` = `tile1/2/3`; no tiles → `surprise: true` and every feeling 0.4 (S09-15, builder); no pace → Relaxed for `slow` and for families with an age under 12 (Q5), else Balanced (S09-08); nights clamped to 3–35 (S01-02), `null` kept (home asks no nights, Dulan 2026-12-17; `Profile.nights` is then set per route in Task 9); `month` from `start` when `start` is given (S06-05); `easy` also implies `noclimb`; a chip `x` means the tag `chip-x` (`been` has no tag and only changes ranking); lists deduplicated and sorted except `tiles`.
 
@@ -178,7 +178,7 @@ Ask one at a time, each with the recommended answer, before Task 2. Until answer
 
 **Interfaces:**
 - Produces: `Score = { total: number; parts: { tiles: number; focus: number; season: number; drive: number; changes: number; backtrack: number; romance: number; been: number } }`; `scoreItinerary(it: Itinerary, r: Route, p: Profile, k: Knowledge): Score`; `Role = "best" | "slower" | "alternative"`; `pickThree(c: { it: Itinerary; route: Route; score: Score }[]): { role: Role; it: Itinerary; score: Score }[]`.
-- Parts (S08-11): `tiles` = Σ over tiles of weight × share of that tile's value reached (carry-over rows 1, 3, 4, 47); `focus` = share of days with a thing for a tile (rows 7, 48); `season` = night-weighted mean month score / 100 (S06-01; 12-month mean when month is null); `drive` = minutes over `driveCap`, summed over days, / 60; `changes` = bases / nights (Relaxed counts it twice, row 18); `backtrack` from the route; `romance` = honeymoon only, up to +`romance` by the share of days with a thing whose `feelings` hold `rom` (row 22, as `match.ts`); `been` = ×`beenBefore` when the chip `been` is set and 3+ of Sigiriya, Kandy, Ella, Galle are bases (Q6). `total` = (`tiles` + `focus` + `seasonWeight` × `season` − `drive` − `changes` − `backtrack`) × (1 + `romance`) × `been`; an out-of-season route × 0.7 (carry-over row 9 meaning, builder).
+- Parts (S08-11): `tiles` = Σ over tiles of weight × share of that tile's value reached (carry-over rows 1, 3, 4, 47); `focus` = share of days with a thing for a tile (rows 7, 48); `season` = night-weighted mean month score / 100 (S06-01; 12-month mean when month is null); `drive` = minutes over `driveCap`, summed over days, / 60; `changes` = bases / nights (Relaxed counts it twice, row 18); `backtrack` from the route; `romance` = honeymoon only, up to +`romance` by the share of days with a thing whose `feelings` hold `rom` (row 22, as `match.ts`); `been` = ×`beenBefore` when `p.been` is set (a Fine-tune tick, Q6) and 3+ of Sigiriya, Kandy, Ella, Galle are bases (Q6). `total` = (`tiles` + `focus` + `seasonWeight` × `season` − `drive` − `changes` − `backtrack`) × (1 + `romance`) × `been`; an out-of-season route × 0.7 (carry-over row 9 meaning, builder).
 - Roles (S01-06, S08-14, S08-15): `best` = highest total. `slower` = the best one with fewer bases than `best` and no more drive minutes. `alternative` = the best one with another skeleton, or at least half of its bases different, and `total` ≥ `otherTrips` × best. A role with no candidate is left out. Ties break by itinerary id.
 
 - [ ] **Step 1: Write failing tests**: a trip with more tile things scores higher; a closed-season month lowers `season`; Relaxed scores a 1-night-stop trip lower than Active does; `pickThree` returns `best` first, `slower` has fewer bases, `alternative` differs in skeleton or half the bases; 1 candidate → only `best`; same input twice → same order.
