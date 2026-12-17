@@ -18,7 +18,8 @@ const nights = (lab: string) => { const m = /Day (\d+)(?:[–-](\d+))?/.exec(lab
 
 describe("researched things as trip add-ons", () => {
   it("near the stop and along the way (Dulan, 2026-12-13): never the landing day or the flight home, never Pinnawala or hidden things, up to 3 a day (2 a night on longer stops, at most 6), each thing once per trip", () => {
-    const hidden = new Set<string>([...ADDED.hidden, "pinnawala"]);
+    // The 3 removed on 2026-12-18 (migration 0063) stay on the days they were on, so a saved plan still shows and prices them; the planner never offers them new (hidden-removed-migration.test.ts).
+    const removed = ["spice-garden-matale", "lotus-tower", "kandy-dance-show"], hidden = new Set<string>([...ADDED.hidden.filter((x: string) => !removed.includes(x)), "pinnawala"]);
     for (const [slug, vs] of Object.entries(A)) for (const [v, ps] of Object.entries(vs)) {
       const days = daysOf(slug, v), seen = new Set<string>(days.flatMap((d) => [...(d[4] as string[]), ...(d[5] as string[])]));
       for (const [p, ids] of Object.entries(ps)) {

@@ -442,6 +442,13 @@
       "when": 1797514516130,
       "tag": "0062_kotiya2_stop_nights",
       "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1797539341562,
+      "tag": "0063_hide_removed_products",
+      "breakpoints": true
     }
   ]
 }

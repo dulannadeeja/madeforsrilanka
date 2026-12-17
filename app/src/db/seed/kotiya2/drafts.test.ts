@@ -308,7 +308,9 @@ describe("tags draft", () => {
     }
   });
   it("only real live things are tagged", () => {
-    for (const id of Object.keys(tg.thingTags)) expect(db[id]?.status, id).toBe("live");
+    // The 3 products Dulan removed (2026-12-18, migration 0063) keep their tags (0061 holds them; old plans name them); the engine never plans a hidden thing.
+    const removed = ["spice-garden-matale", "lotus-tower", "kandy-dance-show"];
+    for (const id of Object.keys(tg.thingTags)) expect(db[id]?.status, id).toBe(removed.includes(id) ? "hidden" : "live");
   });
   it("coastal has at least 5 primary things, all on the coast (south, west or east)", () => {
     const prim = Object.entries(tg.thingTags).filter(([, v]) => v.coastal === "primary").map(([k]) => k).sort();

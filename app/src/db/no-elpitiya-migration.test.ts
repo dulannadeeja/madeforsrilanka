@@ -76,6 +76,6 @@ describe("No Elpitiya (migration 0044)", () => {
     const tables = (await pg.query<{ t: string }>(`SELECT table_name AS t FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE'`)).rows;
     const shown = JSON.stringify(await Promise.all(tables.map(async ({ t }) => (await pg.query(`SELECT * FROM "${t}"`)).rows)));
     expect(shown).not.toMatch(/elpitiya|our village|our home/i);
-    expect((await pg.query(`SELECT id FROM experiences WHERE status = 'hidden' ORDER BY id`)).rows).toEqual(["cook", "elephant-ride", "falls", "homestay", "polhena-snorkel", "tube"].map((id) => ({ id }))); // + the elephant ride, hidden by 0051 (Dulan, 2026-12-13) + the Polhena day trip, hidden by 0061 (2026-12-17)
+    expect((await pg.query(`SELECT id FROM experiences WHERE status = 'hidden' ORDER BY id`)).rows).toEqual(["cook", "elephant-ride", "falls", "homestay", "kandy-dance-show", "lotus-tower", "polhena-snorkel", "spice-garden-matale", "tube"].map((id) => ({ id }))); // + the elephant ride, hidden by 0051 (Dulan, 2026-12-13) + the Polhena day trip, hidden by 0061 (2026-12-17) + the spice garden, Lotus Tower and Kandy dance show, hidden by 0063 (2026-12-18)
   }, 120_000);
 });
