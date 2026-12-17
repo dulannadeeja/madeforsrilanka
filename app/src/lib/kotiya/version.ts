@@ -1,0 +1,33 @@
+import { createHash } from "node:crypto";
+import type { Itinerary } from "./types";
+
+export const ALGO_VERSION = "2.0.0";
+export const RULES_VERSION = "2.0.0";
+
+// JSON with object keys sorted recursively; array order is kept.
+function stableStringify(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
+  if (value !== null && typeof value === "object") {
+    const obj = value as Record<string, unknown>;
+    const parts = Object.keys(obj)
+      .sort()
+      .filter((k) => obj[k] !== undefined)
+      .map((k) => `${JSON.stringify(k)}:${stableStringify(obj[k])}`);
+    return `{${parts.join(",")}}`;
+  }
+  return JSON.stringify(value) ?? "null";
+}
+
+function hash12(value: unknown): string {
+  return createHash("sha256").update(stableStringify(value)).digest("hex").slice(0, 12);
+}
+
+// Version of the knowledge data: first 12 hex chars of SHA-256 of stable JSON.
+export function dataVersion(k: unknown): string {
+  return hash12(k);
+}
+
+// Same trip content gives the same id; names and text do not count.
+export function itineraryId(it: Omit<Itinerary, "id">): string {
+  return hash12({ stays: it.stays, days: it.days, month: it.month, start: it.start });
+}

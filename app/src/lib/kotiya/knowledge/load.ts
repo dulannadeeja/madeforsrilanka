@@ -1,0 +1,77 @@
+import { asc, isNotNull } from "drizzle-orm";
+import * as t from "@/db/schema";
+import { dataVersion } from "../version";
+import type { Knowledge, KLeg, KStop, KThing } from "./types";
+
+// Any Drizzle database (Neon in production, PGlite in tests), as the other data loaders take it.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type Db = any;
+
+const cmp = (x: string, y: string) => (x < y ? -1 : x > y ? 1 : 0);
+
+/**
+ * Read the knowledge from the database into plain data (strings, numbers, booleans, arrays), sorted
+ * the same way every time, so the same data always gives the same version.
+ * Stops: places with a stop_kind (kind and coast as Kotiya 1 reads them, lib/data/stops.ts).
+ */
+export async function loadKnowledge(db: Db): Promise<Knowledge> {
+  const [places, months, legRows, exps] = await Promise.all([
+    db.select().from(t.places).where(isNotNull(t.places.stopKind)).orderBy(asc(t.places.id)),
+    db.select().from(t.locationMonths),
+    db.select().from(t.roadLegs),
+    db.select().from(t.experiences).orderBy(asc(t.experiences.id)),
+  ]);
+
+  const stops: Record<string, KStop> = {};
+  for (const p of places as (typeof t.places.$inferSelect)[]) {
+    stops[p.id] = {
+      id: p.id,
+      region: p.regionId ?? null,
+      cluster: p.clusterId ?? null,
+      roles: [...(p.roles ?? [])].sort(cmp),
+      kind: p.stopKind as KStop["kind"],
+      coast: (p.coast as KStop["coast"]) ?? null,
+      minNights: p.minNights ?? null,
+      idealNights: p.idealNights ?? null,
+      maxNights: p.maxNights ?? null,
+      maxStrict: p.maxStrict,
+      lat: p.lat ?? null,
+      lng: p.lng ?? null,
+      months: {},
+    };
+  }
+  for (const m of months as (typeof t.locationMonths.$inferSelect)[]) {
+    if (stops[m.placeId]) stops[m.placeId].months[m.month] = { score: m.score, closed: m.closed };
+  }
+
+  // A leg without a time cannot be planned with: left out. A missing km counts as 0.
+  const legs: KLeg[] = (legRows as (typeof t.roadLegs.$inferSelect)[])
+    .filter((l) => l.minutes != null)
+    .map((l) => ({ a: l.a, b: l.b, minutes: l.minutes as number, km: l.km ?? 0, allowed: l.allowed }))
+    .sort((x, y) => cmp(x.a, y.a) || cmp(x.b, y.b));
+
+  const things: Record<string, KThing> = {};
+  for (const e of exps as (typeof t.experiences.$inferSelect)[]) {
+    things[e.id] = {
+      id: e.id,
+      live: e.status === "live",
+      stop: e.placeId && stops[e.placeId] ? e.placeId : null,
+      minutes: e.minutes ?? null,
+      timeText: e.timeText ?? null,
+      months: e.months ? [...e.months].sort((x, y) => x - y) : null,
+      effort: e.effort ?? null,
+      minAge: e.minAge ?? null,
+      driveStop: e.driveStop ?? null,
+      driveMinutes: e.driveMinutes ?? null,
+      lat: e.lat ?? null,
+      lng: e.lng ?? null,
+    };
+  }
+
+  return { stops, legs, things, version: dataVersion({ stops, legs, things }) };
+}
+
+/** The leg between two stops, in either order. */
+export function legOf(k: Knowledge, a: string, b: string): KLeg | undefined {
+  return k.legs.find((l) => (l.a === a && l.b === b) || (l.a === b && l.b === a));
+}
