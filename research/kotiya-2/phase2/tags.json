@@ -1,0 +1,601 @@
+{
+ "tags": {
+  "wild": {
+   "kind": "feeling",
+   "name": "Wildlife"
+  },
+  "beach": {
+   "kind": "feeling",
+   "name": "Beaches"
+  },
+  "hist": {
+   "kind": "feeling",
+   "name": "Temples and kings"
+  },
+  "tea": {
+   "kind": "feeling",
+   "name": "Tea hills"
+  },
+  "adv": {
+   "kind": "feeling",
+   "name": "Adventure"
+  },
+  "loc": {
+   "kind": "feeling",
+   "name": "Local life"
+  },
+  "ayur": {
+   "kind": "feeling",
+   "name": "Ayurveda"
+  },
+  "coastal": {
+   "kind": "feeling",
+   "name": "Coastal Living"
+  },
+  "chip-surf": {
+   "kind": "chip",
+   "name": "Surf"
+  },
+  "chip-birds": {
+   "kind": "chip",
+   "name": "Birdwatching"
+  },
+  "chip-train": {
+   "kind": "chip",
+   "name": "Train rides"
+  },
+  "chip-snorkel": {
+   "kind": "chip",
+   "name": "Snorkelling"
+  },
+  "chip-ramayana": {
+   "kind": "chip",
+   "name": "Ramayana sites"
+  },
+  "chip-diving": {
+   "kind": "chip",
+   "name": "Diving"
+  },
+  "chip-north": {
+   "kind": "chip",
+   "name": "The north"
+  },
+  "noclimb": {
+   "kind": "need",
+   "name": "No hard climbs"
+  },
+  "easy": {
+   "kind": "need",
+   "name": "Easy walking"
+  }
+ },
+ "thingTags": {
+  "adams": {
+   "adv": "primary",
+   "tea": "secondary",
+   "easy": "secondary"
+  },
+  "adams-peak": {
+   "adv": "primary",
+   "hist": "secondary"
+  },
+  "anawilundawa-birdwatching": {
+   "wild": "primary",
+   "tea": "secondary",
+   "chip-birds": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "anuradhapura": {
+   "hist": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "arugam-bay-surf": {
+   "adv": "primary",
+   "beach": "secondary",
+   "chip-surf": "secondary"
+  },
+  "aukana": {
+   "hist": "primary",
+   "tea": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "ayurveda": {
+   "tea": "primary",
+   "ayur": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "balloon": {
+   "adv": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "batticaloa-lagoon": {
+   "loc": "primary",
+   "tea": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "bentota-watersports": {
+   "adv": "primary",
+   "beach": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "bundala": {
+   "wild": "primary",
+   "chip-birds": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "coast-train-colombo-galle": {
+   "loc": "primary",
+   "tea": "secondary",
+   "chip-train": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "coconut-tree-hill": {
+   "beach": "secondary",
+   "coastal": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "colombo-cooking-class": {
+   "loc": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "colombo-national-museum": {
+   "hist": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "colombo-street-food-tour": {
+   "loc": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "colombo-tuk-tuk-tour": {
+   "loc": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "cycling-colombo-countryside": {
+   "adv": "primary",
+   "loc": "secondary"
+  },
+  "dambulla": {
+   "hist": "primary",
+   "easy": "secondary"
+  },
+  "delft-nainativu-islands": {
+   "adv": "primary",
+   "hist": "secondary",
+   "loc": "secondary"
+  },
+  "elephant-rock-muhudu": {
+   "hist": "primary",
+   "tea": "secondary",
+   "easy": "secondary"
+  },
+  "elephant-transit-home": {
+   "wild": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "ella-cooking": {
+   "loc": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "ella-jeep": {
+   "adv": "primary"
+  },
+  "ella-rock": {
+   "adv": "primary"
+  },
+  "ella-zipline": {
+   "adv": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "esala-perahera": {
+   "hist": "primary",
+   "loc": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "gal-oya-boat-safari": {
+   "wild": "primary",
+   "adv": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "galle": {
+   "hist": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "gangaramaya-temple": {
+   "hist": "primary",
+   "loc": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "gregory-lake": {
+   "tea": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "hikkaduwa-snorkel": {
+   "beach": "primary",
+   "chip-snorkel": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "hiriketiya": {
+   "beach": "secondary",
+   "coastal": "primary",
+   "chip-surf": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "horton-plains": {
+   "wild": "primary",
+   "tea": "secondary",
+   "adv": "secondary"
+  },
+  "hurulu": {
+   "wild": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "jaffna-city-temples": {
+   "hist": "primary",
+   "loc": "secondary",
+   "chip-north": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "jaffna-food": {
+   "loc": "primary",
+   "chip-north": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "kalpitiya-dolphins": {
+   "wild": "primary",
+   "adv": "secondary"
+  },
+  "kalpitiya-kitesurfing": {
+   "adv": "primary",
+   "beach": "secondary"
+  },
+  "kandy-dance-show": {
+   "loc": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "kanniya-hot-springs": {
+   "loc": "primary",
+   "hist": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "kataragama": {
+   "hist": "primary",
+   "loc": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "kaudulla": {
+   "wild": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "kitulgala-canyoning": {
+   "adv": "primary"
+  },
+  "knuckles-trek": {
+   "adv": "primary",
+   "wild": "secondary"
+  },
+  "koggala-kayak": {
+   "loc": "primary",
+   "tea": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "koneswaram-temple": {
+   "hist": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "kosgoda-turtles": {
+   "wild": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "kumana-safari": {
+   "wild": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "lahugala-elephants": {
+   "wild": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "lipton-seat": {
+   "tea": "primary",
+   "adv": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "lotus-tower": {
+   "loc": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "lunuganga": {
+   "hist": "primary",
+   "tea": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "madu-river": {
+   "wild": "primary",
+   "tea": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "mannar-baobab-adams-bridge": {
+   "hist": "primary",
+   "wild": "secondary",
+   "loc": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "mihintale": {
+   "hist": "primary",
+   "tea": "secondary"
+  },
+  "minneriya": {
+   "wild": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "mulkirigala": {
+   "hist": "primary",
+   "loc": "secondary"
+  },
+  "namal-uyana": {
+   "adv": "primary",
+   "tea": "secondary"
+  },
+  "negombo-lagoon-catamaran": {
+   "loc": "primary",
+   "tea": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "nilaveli-marble-beach": {
+   "beach": "primary",
+   "tea": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "nine-arches": {
+   "tea": "primary",
+   "loc": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "pasikudah-water-sports": {
+   "beach": "primary",
+   "adv": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "peradeniya-gardens": {
+   "tea": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "pidurangala": {
+   "adv": "primary",
+   "hist": "secondary"
+  },
+  "pigeon-island-snorkel": {
+   "beach": "primary",
+   "wild": "secondary",
+   "adv": "secondary",
+   "chip-snorkel": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "pinnawala": {
+   "wild": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "polonnaruwa": {
+   "hist": "primary",
+   "adv": "secondary"
+  },
+  "rafting": {
+   "adv": "primary"
+  },
+  "ratnapura-gem-mining": {
+   "loc": "primary",
+   "adv": "secondary"
+  },
+  "ravana-falls": {
+   "tea": "primary",
+   "chip-ramayana": "secondary",
+   "easy": "secondary"
+  },
+  "rekawa-turtle-watch": {
+   "wild": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "ritigala": {
+   "adv": "primary",
+   "hist": "secondary",
+   "tea": "secondary"
+  },
+  "secret-beach": {
+   "beach": "secondary",
+   "coastal": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "seetha-amman": {
+   "hist": "primary",
+   "loc": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "sigiriya": {
+   "hist": "primary",
+   "adv": "secondary"
+  },
+  "sinharaja": {
+   "wild": "primary",
+   "adv": "secondary",
+   "chip-birds": "secondary"
+  },
+  "snorkel": {
+   "beach": "primary",
+   "chip-snorkel": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "south-diving": {
+   "adv": "primary",
+   "beach": "secondary",
+   "chip-diving": "secondary"
+  },
+  "spice-garden-matale": {
+   "loc": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "stilt-fishermen": {
+   "loc": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "tea": {
+   "tea": "primary",
+   "loc": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "tea-plucking": {
+   "tea": "primary",
+   "loc": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "thalpe-yoga": {
+   "beach": "secondary",
+   "tea": "secondary",
+   "coastal": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "tooth": {
+   "hist": "primary",
+   "loc": "secondary",
+   "easy": "secondary"
+  },
+  "train": {
+   "tea": "primary",
+   "chip-train": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "trinco-whales": {
+   "wild": "primary",
+   "adv": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "udawalawe": {
+   "wild": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "udawattakele": {
+   "wild": "primary",
+   "tea": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "unawatuna-jungle-beach": {
+   "beach": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "unawatuna-nights": {
+   "beach": "secondary",
+   "coastal": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "vankalai-flamingos": {
+   "wild": "primary",
+   "tea": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "vesak-lantern-festival": {
+   "loc": "primary",
+   "hist": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "village": {
+   "loc": "primary",
+   "tea": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "wasgamuwa": {
+   "wild": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "weligama-surf": {
+   "adv": "secondary",
+   "beach": "secondary",
+   "coastal": "primary",
+   "chip-surf": "secondary"
+  },
+  "whales": {
+   "wild": "primary",
+   "beach": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "wilpattu-leopard-safari": {
+   "wild": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  },
+  "yala": {
+   "wild": "primary"
+  },
+  "yoga-class-lanka": {
+   "tea": "primary",
+   "easy": "secondary",
+   "noclimb": "secondary"
+  }
+ }
+}
