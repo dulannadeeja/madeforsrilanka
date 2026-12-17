@@ -1,0 +1,1158 @@
+{
+ "_": "Roads from the 7 new stops (decisions.md 2026-12-17 point 2): OSRM time x hill factor + 15 percent, rounded up to 10 min, never below the researched time. Samples until Task 6 loads them. Wilpattu is routed from the park's main entrance (8.3076, 80.1480), not the park centre. osrm/factor/floor are kept so the numbers can be checked.",
+ "measured": "2026-12-17",
+ "legs": {
+  "ahangama|airport": {
+   "km": 172,
+   "minutes": 190,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 148,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ahangama|anuradhapura": {
+   "km": 314,
+   "minutes": 410,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 323,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ahangama|arugam": {
+   "km": 266,
+   "minutes": 340,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 263,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ahangama|bentota": {
+   "km": 83,
+   "minutes": 100,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 77,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ahangama|ella": {
+   "km": 185,
+   "minutes": 230,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 179,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ahangama|galle": {
+   "km": 19,
+   "minutes": 30,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 21,
+   "factor": 1.1,
+   "floor": 25
+  },
+  "ahangama|haputale": {
+   "km": 202,
+   "minutes": 250,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 192,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ahangama|hikkaduwa": {
+   "km": 38,
+   "minutes": 60,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 44,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ahangama|hiriketiya": {
+   "km": 45,
+   "minutes": 70,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 52,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ahangama|kalpitiya": {
+   "km": 296,
+   "minutes": 370,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 286,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ahangama|kandy": {
+   "km": 234,
+   "minutes": 280,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 221,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ahangama|kitulgala": {
+   "km": 198,
+   "minutes": 250,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 197,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ahangama|mirissa": {
+   "km": 14,
+   "minutes": 30,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 16,
+   "factor": 1.1,
+   "floor": 30
+  },
+  "ahangama|nuwara": {
+   "km": 248,
+   "minutes": 420,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 248,
+   "factor": 1.45,
+   "floor": null
+  },
+  "ahangama|pasikudah": {
+   "km": 338,
+   "minutes": 460,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 356,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ahangama|polonnaruwa": {
+   "km": 336,
+   "minutes": 410,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 318,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ahangama|sigiriya": {
+   "km": 287,
+   "minutes": 350,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 270,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ahangama|sinharaja": {
+   "km": 136,
+   "minutes": 190,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 147,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ahangama|tangalle": {
+   "km": 63,
+   "minutes": 80,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 60,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ahangama|udawalawe": {
+   "km": 125,
+   "minutes": 170,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 128,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ahangama|wilpattu": {
+   "km": 316,
+   "minutes": 390,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 301,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ahangama|yala": {
+   "km": 150,
+   "minutes": 190,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 150,
+   "factor": 1.1,
+   "floor": null
+  },
+  "airport|haputale": {
+   "km": 191,
+   "minutes": 370,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 220,
+   "factor": 1.45,
+   "floor": null
+  },
+  "airport|hiriketiya": {
+   "km": 207,
+   "minutes": 230,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 177,
+   "factor": 1.1,
+   "floor": null
+  },
+  "airport|kalpitiya": {
+   "km": 134,
+   "minutes": 210,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 160,
+   "factor": 1.1,
+   "floor": 180
+  },
+  "airport|kitulgala": {
+   "km": 91,
+   "minutes": 160,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 122,
+   "factor": 1.1,
+   "floor": 150
+  },
+  "airport|pasikudah": {
+   "km": 268,
+   "minutes": 380,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 296,
+   "factor": 1.1,
+   "floor": null
+  },
+  "airport|wilpattu": {
+   "km": 155,
+   "minutes": 230,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 175,
+   "factor": 1.1,
+   "floor": 180
+  },
+  "anuradhapura|haputale": {
+   "km": 252,
+   "minutes": 400,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 309,
+   "factor": 1.1,
+   "floor": null
+  },
+  "anuradhapura|hiriketiya": {
+   "km": 349,
+   "minutes": 450,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 352,
+   "factor": 1.1,
+   "floor": null
+  },
+  "anuradhapura|kalpitiya": {
+   "km": 121,
+   "minutes": 180,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 140,
+   "factor": 1.1,
+   "floor": 180
+  },
+  "anuradhapura|kitulgala": {
+   "km": 197,
+   "minutes": 310,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 244,
+   "factor": 1.1,
+   "floor": null
+  },
+  "anuradhapura|pasikudah": {
+   "km": 171,
+   "minutes": 260,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 201,
+   "factor": 1.1,
+   "floor": null
+  },
+  "anuradhapura|wilpattu": {
+   "km": 39,
+   "minutes": 60,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 45,
+   "factor": 1.1,
+   "floor": 60
+  },
+  "arugam|haputale": {
+   "km": 149,
+   "minutes": 210,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 162,
+   "factor": 1.1,
+   "floor": null
+  },
+  "arugam|hiriketiya": {
+   "km": 230,
+   "minutes": 300,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 234,
+   "factor": 1.1,
+   "floor": null
+  },
+  "arugam|kitulgala": {
+   "km": 248,
+   "minutes": 380,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 295,
+   "factor": 1.1,
+   "floor": null
+  },
+  "arugam|pasikudah": {
+   "km": 146,
+   "minutes": 230,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 174,
+   "factor": 1.1,
+   "floor": null
+  },
+  "bentota|haputale": {
+   "km": 190,
+   "minutes": 260,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 198,
+   "factor": 1.1,
+   "floor": null
+  },
+  "bentota|hiriketiya": {
+   "km": 117,
+   "minutes": 140,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 106,
+   "factor": 1.1,
+   "floor": null
+  },
+  "bentota|kalpitiya": {
+   "km": 239,
+   "minutes": 310,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 243,
+   "factor": 1.1,
+   "floor": null
+  },
+  "bentota|kitulgala": {
+   "km": 140,
+   "minutes": 200,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 152,
+   "factor": 1.1,
+   "floor": null
+  },
+  "bentota|pasikudah": {
+   "km": 347,
+   "minutes": 460,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 356,
+   "factor": 1.1,
+   "floor": null
+  },
+  "bentota|wilpattu": {
+   "km": 259,
+   "minutes": 330,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 258,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ella|haputale": {
+   "km": 24,
+   "minutes": 60,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 30,
+   "factor": 1.7,
+   "floor": 60
+  },
+  "ella|hiriketiya": {
+   "km": 149,
+   "minutes": 190,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 150,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ella|kitulgala": {
+   "km": 128,
+   "minutes": 270,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 156,
+   "factor": 1.45,
+   "floor": null
+  },
+  "ella|pasikudah": {
+   "km": 182,
+   "minutes": 270,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 208,
+   "factor": 1.1,
+   "floor": null
+  },
+  "ella|wilpattu": {
+   "km": 255,
+   "minutes": 410,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 323,
+   "factor": 1.1,
+   "floor": null
+  },
+  "galle|haputale": {
+   "km": 214,
+   "minutes": 250,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 197,
+   "factor": 1.1,
+   "floor": null
+  },
+  "galle|hiriketiya": {
+   "km": 64,
+   "minutes": 80,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 62,
+   "factor": 1.1,
+   "floor": null
+  },
+  "galle|kalpitiya": {
+   "km": 284,
+   "minutes": 350,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 274,
+   "factor": 1.1,
+   "floor": null
+  },
+  "galle|kitulgala": {
+   "km": 185,
+   "minutes": 240,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 183,
+   "factor": 1.1,
+   "floor": null
+  },
+  "galle|wilpattu": {
+   "km": 304,
+   "minutes": 370,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 289,
+   "factor": 1.1,
+   "floor": null
+  },
+  "haputale|hikkaduwa": {
+   "km": 234,
+   "minutes": 280,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 215,
+   "factor": 1.1,
+   "floor": null
+  },
+  "haputale|hiriketiya": {
+   "km": 165,
+   "minutes": 210,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 163,
+   "factor": 1.1,
+   "floor": null
+  },
+  "haputale|kalpitiya": {
+   "km": 281,
+   "minutes": 440,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 347,
+   "factor": 1.1,
+   "floor": null
+  },
+  "haputale|kandy": {
+   "km": 119,
+   "minutes": 290,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 148,
+   "factor": 1.7,
+   "floor": null
+  },
+  "haputale|kitulgala": {
+   "km": 116,
+   "minutes": 240,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 140,
+   "factor": 1.45,
+   "floor": null
+  },
+  "haputale|mirissa": {
+   "km": 193,
+   "minutes": 240,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 185,
+   "factor": 1.1,
+   "floor": null
+  },
+  "haputale|nuwara": {
+   "km": 47,
+   "minutes": 150,
+   "source": "research",
+   "measured": "2026-12-17",
+   "osrm": 59,
+   "factor": 1.7,
+   "floor": 150
+  },
+  "haputale|pasikudah": {
+   "km": 203,
+   "minutes": 300,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 232,
+   "factor": 1.1,
+   "floor": null
+  },
+  "haputale|polonnaruwa": {
+   "km": 186,
+   "minutes": 290,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 226,
+   "factor": 1.1,
+   "floor": null
+  },
+  "haputale|sigiriya": {
+   "km": 207,
+   "minutes": 330,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 254,
+   "factor": 1.1,
+   "floor": null
+  },
+  "haputale|sinharaja": {
+   "km": 123,
+   "minutes": 200,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 155,
+   "factor": 1.1,
+   "floor": null
+  },
+  "haputale|tangalle": {
+   "km": 153,
+   "minutes": 200,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 156,
+   "factor": 1.1,
+   "floor": null
+  },
+  "haputale|trinco": {
+   "km": 291,
+   "minutes": 450,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 348,
+   "factor": 1.1,
+   "floor": null
+  },
+  "haputale|udawalawe": {
+   "km": 105,
+   "minutes": 170,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 131,
+   "factor": 1.1,
+   "floor": null
+  },
+  "haputale|wilpattu": {
+   "km": 268,
+   "minutes": 420,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 331,
+   "factor": 1.1,
+   "floor": null
+  },
+  "haputale|yala": {
+   "km": 124,
+   "minutes": 190,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 147,
+   "factor": 1.1,
+   "floor": null
+  },
+  "hikkaduwa|hiriketiya": {
+   "km": 84,
+   "minutes": 110,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 81,
+   "factor": 1.1,
+   "floor": null
+  },
+  "hikkaduwa|kalpitiya": {
+   "km": 273,
+   "minutes": 350,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 269,
+   "factor": 1.1,
+   "floor": null
+  },
+  "hikkaduwa|kitulgala": {
+   "km": 174,
+   "minutes": 230,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 178,
+   "factor": 1.1,
+   "floor": null
+  },
+  "hikkaduwa|wilpattu": {
+   "km": 293,
+   "minutes": 360,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 284,
+   "factor": 1.1,
+   "floor": null
+  },
+  "hiriketiya|kalpitiya": {
+   "km": 331,
+   "minutes": 400,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 315,
+   "factor": 1.1,
+   "floor": null
+  },
+  "hiriketiya|kandy": {
+   "km": 269,
+   "minutes": 320,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 250,
+   "factor": 1.1,
+   "floor": null
+  },
+  "hiriketiya|kitulgala": {
+   "km": 233,
+   "minutes": 290,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 226,
+   "factor": 1.1,
+   "floor": null
+  },
+  "hiriketiya|mirissa": {
+   "km": 31,
+   "minutes": 50,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 36,
+   "factor": 1.1,
+   "floor": 50
+  },
+  "hiriketiya|nuwara": {
+   "km": 212,
+   "minutes": 370,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 219,
+   "factor": 1.45,
+   "floor": null
+  },
+  "hiriketiya|pasikudah": {
+   "km": 302,
+   "minutes": 420,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 327,
+   "factor": 1.1,
+   "floor": null
+  },
+  "hiriketiya|polonnaruwa": {
+   "km": 313,
+   "minutes": 440,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 342,
+   "factor": 1.1,
+   "floor": null
+  },
+  "hiriketiya|sigiriya": {
+   "km": 322,
+   "minutes": 380,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 299,
+   "factor": 1.1,
+   "floor": null
+  },
+  "hiriketiya|sinharaja": {
+   "km": 138,
+   "minutes": 210,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 166,
+   "factor": 1.1,
+   "floor": null
+  },
+  "hiriketiya|tangalle": {
+   "km": 16,
+   "minutes": 30,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 18,
+   "factor": 1.1,
+   "floor": 30
+  },
+  "hiriketiya|udawalawe": {
+   "km": 89,
+   "minutes": 130,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 99,
+   "factor": 1.1,
+   "floor": null
+  },
+  "hiriketiya|wilpattu": {
+   "km": 351,
+   "minutes": 420,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 330,
+   "factor": 1.1,
+   "floor": null
+  },
+  "hiriketiya|yala": {
+   "km": 113,
+   "minutes": 160,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 121,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kalpitiya|kandy": {
+   "km": 168,
+   "minutes": 270,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 206,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kalpitiya|kitulgala": {
+   "km": 217,
+   "minutes": 340,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 261,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kalpitiya|mirissa": {
+   "km": 307,
+   "minutes": 380,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 295,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kalpitiya|nuwara": {
+   "km": 236,
+   "minutes": 490,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 293,
+   "factor": 1.45,
+   "floor": null
+  },
+  "kalpitiya|pasikudah": {
+   "km": 285,
+   "minutes": 430,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 337,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kalpitiya|polonnaruwa": {
+   "km": 215,
+   "minutes": 330,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 255,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kalpitiya|sigiriya": {
+   "km": 182,
+   "minutes": 290,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 222,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kalpitiya|sinharaja": {
+   "km": 280,
+   "minutes": 390,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 303,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kalpitiya|tangalle": {
+   "km": 343,
+   "minutes": 410,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 319,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kalpitiya|trinco": {
+   "km": 226,
+   "minutes": 330,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 255,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kalpitiya|wilpattu": {
+   "km": 98,
+   "minutes": 150,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 117,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kandy|kitulgala": {
+   "km": 63,
+   "minutes": 180,
+   "source": "research",
+   "measured": "2026-12-17",
+   "osrm": 82,
+   "factor": 1.45,
+   "floor": 180
+  },
+  "kandy|pasikudah": {
+   "km": 189,
+   "minutes": 290,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 227,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kandy|wilpattu": {
+   "km": 155,
+   "minutes": 240,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 189,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kitulgala|mirissa": {
+   "km": 209,
+   "minutes": 260,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 204,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kitulgala|nuwara": {
+   "km": 74,
+   "minutes": 180,
+   "source": "research",
+   "measured": "2026-12-17",
+   "osrm": 89,
+   "factor": 1.45,
+   "floor": 180
+  },
+  "kitulgala|pasikudah": {
+   "km": 252,
+   "minutes": 400,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 309,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kitulgala|polonnaruwa": {
+   "km": 199,
+   "minutes": 300,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 237,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kitulgala|sigiriya": {
+   "km": 151,
+   "minutes": 240,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 188,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kitulgala|sinharaja": {
+   "km": 121,
+   "minutes": 210,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 166,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kitulgala|tangalle": {
+   "km": 204,
+   "minutes": 290,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 225,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kitulgala|trinco": {
+   "km": 239,
+   "minutes": 370,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 286,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kitulgala|udawalawe": {
+   "km": 164,
+   "minutes": 250,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 195,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kitulgala|wilpattu": {
+   "km": 199,
+   "minutes": 320,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 251,
+   "factor": 1.1,
+   "floor": null
+  },
+  "kitulgala|yala": {
+   "km": 240,
+   "minutes": 350,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 273,
+   "factor": 1.1,
+   "floor": null
+  },
+  "mirissa|pasikudah": {
+   "km": 330,
+   "minutes": 450,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 349,
+   "factor": 1.1,
+   "floor": null
+  },
+  "mirissa|wilpattu": {
+   "km": 328,
+   "minutes": 400,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 310,
+   "factor": 1.1,
+   "floor": null
+  },
+  "nuwara|pasikudah": {
+   "km": 198,
+   "minutes": 410,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 240,
+   "factor": 1.45,
+   "floor": null
+  },
+  "nuwara|wilpattu": {
+   "km": 223,
+   "minutes": 470,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 276,
+   "factor": 1.45,
+   "floor": null
+  },
+  "pasikudah|polonnaruwa": {
+   "km": 70,
+   "minutes": 150,
+   "source": "research",
+   "measured": "2026-12-17",
+   "osrm": 83,
+   "factor": 1.1,
+   "floor": 150
+  },
+  "pasikudah|sigiriya": {
+   "km": 124,
+   "minutes": 190,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 145,
+   "factor": 1.1,
+   "floor": null
+  },
+  "pasikudah|tangalle": {
+   "km": 290,
+   "minutes": 410,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 320,
+   "factor": 1.1,
+   "floor": null
+  },
+  "pasikudah|trinco": {
+   "km": 105,
+   "minutes": 210,
+   "source": "research",
+   "measured": "2026-12-17",
+   "osrm": 142,
+   "factor": 1.1,
+   "floor": 210
+  },
+  "pasikudah|udawalawe": {
+   "km": 249,
+   "minutes": 390,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 308,
+   "factor": 1.1,
+   "floor": null
+  },
+  "pasikudah|wilpattu": {
+   "km": 204,
+   "minutes": 310,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 243,
+   "factor": 1.1,
+   "floor": null
+  },
+  "pasikudah|yala": {
+   "km": 245,
+   "minutes": 380,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 294,
+   "factor": 1.1,
+   "floor": null
+  },
+  "polonnaruwa|wilpattu": {
+   "km": 134,
+   "minutes": 210,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 161,
+   "factor": 1.1,
+   "floor": null
+  },
+  "sigiriya|wilpattu": {
+   "km": 101,
+   "minutes": 170,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 128,
+   "factor": 1.1,
+   "floor": null
+  },
+  "sinharaja|wilpattu": {
+   "km": 301,
+   "minutes": 410,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 318,
+   "factor": 1.1,
+   "floor": null
+  },
+  "tangalle|wilpattu": {
+   "km": 363,
+   "minutes": 430,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 334,
+   "factor": 1.1,
+   "floor": null
+  },
+  "trinco|wilpattu": {
+   "km": 144,
+   "minutes": 210,
+   "source": "map",
+   "measured": "2026-12-17",
+   "osrm": 159,
+   "factor": 1.1,
+   "floor": null
+  }
+ }
+}
