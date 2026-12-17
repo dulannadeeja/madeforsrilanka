@@ -31,13 +31,16 @@ const nightsAt = (it: Itinerary) => {
 
 const thingsOf = (it: Itinerary) => it.days.flatMap((d) => d.items.map((i) => ({ id: i.thing, day: d.n, stop: d.stop })));
 
-/** The day's data in the shape the trip page counts with (day-load.ts): legs both ways, no coordinates. */
+/** The day's data in the shape the trip page counts with (day-load.ts): legs both ways, the stops' coordinates and the things' map points. */
 function loadData(k: Knowledge): LoadData {
   const legs: Record<string, Leg> = {};
   for (const l of k.legs) { legs[l.a + "|" + l.b] = { km: l.km, minutes: l.minutes }; legs[l.b + "|" + l.a] = { km: l.km, minutes: l.minutes }; }
   const things: LoadData["things"] = {};
   for (const x of Object.values(k.things)) things[x.id] = { timeText: x.timeText, driveStop: x.driveStop, driveMinutes: x.driveMinutes };
-  return { legs, coords: {}, things };
+  const coords: LoadData["coords"] = {}, points: NonNullable<LoadData["points"]> = {};
+  for (const s of Object.values(k.stops)) coords[s.id] = s.lat != null && s.lng != null ? [s.lat, s.lng] : null;
+  for (const x of Object.values(k.things)) points[x.id] = { lat: x.lat, lng: x.lng };
+  return { legs, coords, things, points };
 }
 
 const moves = (it: Itinerary) => it.days.filter((d) => d.from && d.from !== d.stop);

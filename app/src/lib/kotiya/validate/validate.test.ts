@@ -20,7 +20,7 @@ beforeAll(async () => {
 }, 60_000);
 
 const thing = (id: string, over: Partial<KThing> = {}): KThing => ({
-  id, live: true, stop: null, minutes: null, timeText: "2 h", months: null, effort: "Easy", minAge: null, driveStop: null, driveMinutes: null, ...over,
+  id, live: true, stop: null, minutes: null, timeText: "2 h", months: null, effort: "Easy", minAge: null, driveStop: null, driveMinutes: null, lat: null, lng: null, ...over,
 });
 // seeded knowledge plus a few test things (own ids, so the seed does not matter)
 const know = (): Knowledge => {
@@ -103,6 +103,16 @@ describe("validate", () => {
     expect(rules(trip(), k, guest())).toEqual(["dayLimit"]);
     // airport -> ella is 420 minutes and the trip above has it on day 8: exempt, so it was never a violation
     expect(k.legs.find((x) => (x.a === "airport" && x.b === "ella"))!.minutes).toBeGreaterThan(360);
+  });
+
+  it("dayLimit: a side trip is counted with coordinates like the trip page (Adam's Peak on the Kandy to Ella day is not over)", () => {
+    const k = know(), a = k.things.adams;
+    expect(a).toBeDefined();
+    expect(typeof a.lat).toBe("number"); // the thing's map point
+    expect(typeof k.stops.ella.lat).toBe("number"); // the stop's map point
+    // trip page: dayLoad({ from: kandy, to: ella }, ["adams"]) with coordinates is 456 min with 336 driving: not over
+    const days = trip().days.map((d) => (d.n === 4 ? day(4, "ella", "kandy", ["adams"]) : d));
+    expect(rules(withDays(days), k, guest())).toEqual([]);
   });
 
   it("dayLimit: the Ella train replaces the drive, like the trip page; and the airport exemption is real", () => {

@@ -11,6 +11,9 @@ export type KStop = {
   idealNights: number | null;
   maxNights: number | null;
   maxStrict: boolean;
+  // map point (decimal degrees), as the trip page's coordinates; null = none. The day-load rule needs it for side trips.
+  lat: number | null;
+  lng: number | null;
   // month 0-11 -> suitability 0-100 and whether it is closed; empty until location_months has rows
   months: Record<number, { score: number; closed: boolean }>;
 };
@@ -31,6 +34,9 @@ export type KThing = {
   minAge: number | null;
   driveStop: string | null;
   driveMinutes: number | null;
+  // map point of the thing (decimal degrees); null = none. The day-load rule needs it for side trips.
+  lat: number | null;
+  lng: number | null;
 };
 
 export type Knowledge = {

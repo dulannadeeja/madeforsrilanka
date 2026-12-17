@@ -35,6 +35,8 @@ export async function loadKnowledge(db: Db): Promise<Knowledge> {
       idealNights: p.idealNights ?? null,
       maxNights: p.maxNights ?? null,
       maxStrict: p.maxStrict,
+      lat: p.lat ?? null,
+      lng: p.lng ?? null,
       months: {},
     };
   }
@@ -61,6 +63,8 @@ export async function loadKnowledge(db: Db): Promise<Knowledge> {
       minAge: e.minAge ?? null,
       driveStop: e.driveStop ?? null,
       driveMinutes: e.driveMinutes ?? null,
+      lat: e.lat ?? null,
+      lng: e.lng ?? null,
     };
   }
 
