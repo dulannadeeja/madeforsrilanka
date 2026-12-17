@@ -27,7 +27,7 @@ type Partial = { v: Variant; i: number; bases: Base[]; stageNights: { min: numbe
   /** per stage: the max nights the route would lose without a second base taken only for the nights (Q2), else 0 */
   spare: number[] };
 type Ctx = {
-  p: Profile; nights: number; k: Knowledge; legs: Map<string, KLeg>; near: Record<string, { id: string; value: number }[]>;
+  p: Profile; nights: number; k: Knowledge; legs: Map<string, KLeg>; near: Record<string, Near[]>;
   cand: Record<string, string[]>; reqs: string[][]; shortest: Map<string, number>;
 };
 export type SearchOptions = { beamWidth: number; limit: number };
@@ -60,26 +60,37 @@ export function searchRoutes(p: Profile, k: Knowledge, o: SearchOptions): Route[
     .map(({ r }) => r);
 }
 
-const closedThing = (t: KThing, m: number) => (Object.keys(t.monthScores).length ? !!t.monthScores[m]?.closed : t.months != null && !t.months.includes(m));
+/** One thing near a base: its tile value for the guest and its month score (0-100; 100 when the month is unknown). */
+export type Near = { id: string; value: number; score: number };
 
-function context(p: Profile, nights: number, k: Knowledge): Ctx {
-  const legs = new Map<string, KLeg>();
-  for (const l of k.legs) { legs.set(`${l.a}|${l.b}`, l); legs.set(`${l.b}|${l.a}`, l); }
-  // The open, plannable things at each stop: at it, or a side trip from it (driveStop / drives) of at most sideTripMax (S05-08).
-  // Value of a thing: the tile weights of its tags (primary 1, secondary 0.5). A route counts each thing once.
-  const near: Ctx["near"] = {};
+/**
+ * The open, plannable things at each stop: at it, or a side trip from it (driveStop / drives) of at most sideTripMax (S05-08).
+ * Value of a thing: the tile weights of its tags (primary 1, secondary 0.5). Routing and nights share this meaning of "near".
+ */
+export function nearThings(p: Profile, k: Knowledge): Record<string, Near[]> {
+  const near: Record<string, Near[]> = {};
   for (const id of Object.keys(k.stops)) near[id] = [];
   const max = SOFT.sideTripMax.value;
   for (const t of Object.values(k.things).sort((a, b) => (a.id < b.id ? -1 : 1))) {
     if (!plannable(t) || (p.month != null && closedThing(t, p.month))) continue;
     const value = Object.entries(t.tags).reduce((a, [tag, s]) => a + (p.weights[tag] ?? 0) * (s === "primary" ? 1 : 0.5), 0);
     if (value <= 0) continue;
+    const score = p.month != null ? (t.monthScores[p.month]?.score ?? 100) : 100;
     const at = new Set<string>();
     if (t.stop) at.add(t.stop);
     if (t.driveStop && (t.driveMinutes ?? 0) <= max) at.add(t.driveStop);
     for (const [s, m] of Object.entries(t.drives)) if (m <= max) at.add(s);
-    for (const s of at) near[s]?.push({ id: t.id, value });
+    for (const s of at) near[s]?.push({ id: t.id, value, score });
   }
+  return near;
+}
+
+const closedThing = (t: KThing, m: number) => (Object.keys(t.monthScores).length ? !!t.monthScores[m]?.closed : t.months != null && !t.months.includes(m));
+
+function context(p: Profile, nights: number, k: Knowledge): Ctx {
+  const legs = new Map<string, KLeg>();
+  for (const l of k.legs) { legs.set(`${l.a}|${l.b}`, l); legs.set(`${l.b}|${l.a}`, l); }
+  const near = nearThings(p, k);
   // Base candidates: stay stops of the region, not excluded, not closed in the month.
   const cand: Record<string, string[]> = {};
   for (const s of Object.values(k.stops).sort((a, b) => (a.id < b.id ? -1 : 1))) {
