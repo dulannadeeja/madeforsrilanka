@@ -60,15 +60,21 @@ export async function keysFor(a: Answers) {
 
 describe("today's trips through the new checker", () => {
   it(`no trip Kotiya builds breaks a hard rule (${NUM_RUNS} answer sets, seed ${SEED})`, async () => {
+    const seen = new Set<string>();
     try {
       await fc.assert(fc.asyncProperty(answersArb, async (a) => {
-        const bad = (await keysFor(a)).keys.filter((k) => !(k in KNOWN));
+        const keys = (await keysFor(a)).keys;
+        for (const k of keys) seen.add(k);
+        const bad = keys.filter((k) => !(k in KNOWN));
         if (bad.length) throw new Error(`${bad.join(", ")} for ${JSON.stringify(a)}`);
         return true;
       }), { numRuns: NUM_RUNS, seed: SEED });
     } catch (e) {
       throw new Error(`rules ${RULES_VERSION}, seed ${SEED}\n${(e as Error).message}`);
     }
+    // A known key that this run never saw is stale (or the test checks nothing): fail with its name.
+    const unseen = Object.keys(KNOWN).filter((k) => !seen.has(k));
+    expect(unseen, `known violations never seen in ${NUM_RUNS} answer sets (seed ${SEED})`).toEqual([]);
   }, 600_000);
 
   it("the first plan of each of today's trips has the trip's nights", async () => {
