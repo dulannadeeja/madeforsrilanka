@@ -220,7 +220,7 @@
     "kind": "beach",
     "coast": "south-west",
     "region": "south-coast",
-    "cluster": "south-bays",
+    "cluster": "deep-south-bays",
     "roles": [
       "stay",
       "day-trip-base"
@@ -242,7 +242,7 @@
     "kind": "beach",
     "coast": "south-west",
     "region": "south-coast",
-    "cluster": "galle-bay",
+    "cluster": "galle-coast",
     "roles": [
       "stay"
     ],
@@ -263,7 +263,7 @@
     "kind": "beach",
     "coast": "south-west",
     "region": "south-coast",
-    "cluster": "west-beaches",
+    "cluster": "galle-coast",
     "roles": [
       "stay"
     ],
@@ -284,7 +284,7 @@
     "kind": "beach",
     "coast": "south-west",
     "region": "south-coast",
-    "cluster": "west-beaches",
+    "cluster": null,
     "roles": [
       "stay"
     ],
@@ -305,7 +305,7 @@
     "kind": "beach",
     "coast": "south-west",
     "region": "south-coast",
-    "cluster": "south-bays",
+    "cluster": "deep-south-bays",
     "roles": [
       "stay"
     ],
@@ -368,7 +368,7 @@
     "kind": "beach",
     "coast": "south-west",
     "region": "south-coast",
-    "cluster": "galle-bay",
+    "cluster": "galle-coast",
     "roles": [
       "stay"
     ],
@@ -391,7 +391,7 @@
     "kind": "beach",
     "coast": "south-west",
     "region": "south-coast",
-    "cluster": "south-bays",
+    "cluster": "deep-south-bays",
     "roles": [
       "stay"
     ],

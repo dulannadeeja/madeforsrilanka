@@ -62,15 +62,15 @@
   },
   {
    "month": 10,
-   "score": 62,
+   "score": 50,
    "closed": false,
-   "note": "Weather improves. Season is starting."
+   "note": "Nov is wet: about 300 mm at Galle, sea unsettled"
   },
   {
    "month": 11,
-   "score": 84,
+   "score": 74,
    "closed": false,
-   "note": "Dry season. Whale season starts. Busy."
+   "note": "Dec still has 180 mm at Galle, less dry than Jan-Feb"
   }
  ],
  "galle": [
@@ -136,15 +136,15 @@
   },
   {
    "month": 10,
-   "score": 62,
+   "score": 50,
    "closed": false,
-   "note": "Weather improves. Season is starting."
+   "note": "Nov is wet: about 300 mm at Galle, sea unsettled"
   },
   {
    "month": 11,
-   "score": 82,
+   "score": 72,
    "closed": false,
-   "note": "Dry season. Very busy, book early."
+   "note": "Dec still has 180 mm at Galle, less dry than Jan-Feb"
   }
  ],
  "hikkaduwa": [
@@ -210,15 +210,15 @@
   },
   {
    "month": 10,
-   "score": 64,
+   "score": 50,
    "closed": false,
-   "note": "Weather improves. Season is starting."
+   "note": "Nov is wet: about 300 mm at Galle, sea unsettled"
   },
   {
    "month": 11,
-   "score": 86,
+   "score": 76,
    "closed": false,
-   "note": "Dry season. Very busy, book early."
+   "note": "Dec still has 180 mm at Galle, less dry than Jan-Feb"
   }
  ],
  "bentota": [
@@ -284,15 +284,15 @@
   },
   {
    "month": 10,
-   "score": 62,
+   "score": 50,
    "closed": false,
-   "note": "Weather improves. Season is starting."
+   "note": "Nov is wet: about 300 mm at Galle, sea unsettled"
   },
   {
    "month": 11,
-   "score": 84,
+   "score": 74,
    "closed": false,
-   "note": "Dry season. Very busy, book early."
+   "note": "Dec still has 180 mm at Galle, less dry than Jan-Feb"
   }
  ],
  "tangalle": [
@@ -328,21 +328,21 @@
   },
   {
    "month": 5,
-   "score": 22,
+   "score": 34,
    "closed": false,
-   "note": "Strong swell. Swimming is unsafe."
+   "note": "Drier side of south coast in monsoon, but sea still rough"
   },
   {
    "month": 6,
-   "score": 24,
+   "score": 34,
    "closed": false,
-   "note": "Rain and wind. Rough sea."
+   "note": "Drier side of south coast in monsoon, but sea still rough"
   },
   {
    "month": 7,
-   "score": 28,
+   "score": 34,
    "closed": false,
-   "note": "Rain and wind. Sea still rough."
+   "note": "Drier side of south coast in monsoon, but sea still rough"
   },
   {
    "month": 8,
@@ -358,15 +358,15 @@
   },
   {
    "month": 10,
-   "score": 62,
+   "score": 52,
    "closed": false,
-   "note": "Weather improves. Season is starting."
+   "note": "Nov is wet: about 300 mm at Galle, sea unsettled"
   },
   {
    "month": 11,
-   "score": 84,
+   "score": 74,
    "closed": false,
-   "note": "Dry season. Very busy, book early."
+   "note": "Dec still has 180 mm at Galle, less dry than Jan-Feb"
   }
  ],
  "ahangama": [
@@ -432,15 +432,15 @@
   },
   {
    "month": 10,
-   "score": 70,
+   "score": 56,
    "closed": false,
-   "note": "Weather improves. Season is starting."
+   "note": "Nov is wet: about 300 mm at Galle, sea unsettled"
   },
   {
    "month": 11,
-   "score": 92,
+   "score": 80,
    "closed": false,
-   "note": "Peak surf season. Book early."
+   "note": "Dec still has 180 mm at Galle, less dry than Jan-Feb"
   }
  ],
  "hiriketiya": [
@@ -506,15 +506,15 @@
   },
   {
    "month": 10,
-   "score": 70,
+   "score": 56,
    "closed": false,
-   "note": "Weather improves. Season is starting."
+   "note": "Nov is wet: about 300 mm at Galle, sea unsettled"
   },
   {
    "month": 11,
-   "score": 92,
+   "score": 82,
    "closed": false,
-   "note": "Peak surf season. Small bay is full."
+   "note": "Dec still has 180 mm at Galle, less dry than Jan-Feb"
   }
  ],
  "trinco": [
@@ -532,9 +532,9 @@
   },
   {
    "month": 2,
-   "score": 52,
+   "score": 64,
    "closed": false,
-   "note": "Drier. Sea is calming."
+   "note": "Mar only 56 mm, sea calming; draft too low"
   },
   {
    "month": 3,
@@ -680,9 +680,9 @@
   },
   {
    "month": 2,
-   "score": 52,
+   "score": 62,
    "closed": false,
-   "note": "Drier. Sea is calming."
+   "note": "Mar only about 55 mm, sea calming; draft too low"
   },
   {
    "month": 3,
@@ -808,9 +808,9 @@
   },
   {
    "month": 11,
-   "score": 84,
+   "score": 68,
    "closed": false,
-   "note": "Dry spell starts. Cold nights."
+   "note": "Dec has about 210 mm and 15 rainy days"
   }
  ],
  "ella": [
@@ -854,7 +854,7 @@
    "month": 6,
    "score": 50,
    "closed": false,
-   "note": "Wet and windy. Cool."
+   "note": "Some showers. Cool."
   },
   {
    "month": 7,
@@ -882,9 +882,9 @@
   },
   {
    "month": 11,
-   "score": 80,
+   "score": 68,
    "closed": false,
-   "note": "Dry spell starts. Cold nights."
+   "note": "Dec is wet (north-east monsoon), clear views rare"
   }
  ],
  "haputale": [
@@ -956,9 +956,9 @@
   },
   {
    "month": 11,
-   "score": 84,
+   "score": 70,
    "closed": false,
-   "note": "Dry spell starts. Cold nights."
+   "note": "Dec is wet; views often lost in cloud"
   }
  ],
  "anuradhapura": [
@@ -982,9 +982,9 @@
   },
   {
    "month": 3,
-   "score": 72,
+   "score": 62,
    "closed": false,
-   "note": "Hot. Storms in the evening."
+   "note": "Apr is the second rainy peak, about 170 mm, and hot"
   },
   {
    "month": 4,
@@ -1030,9 +1030,9 @@
   },
   {
    "month": 11,
-   "score": 50,
+   "score": 40,
    "closed": false,
-   "note": "Rain eases. Cooler."
+   "note": "Dec about 224 mm, nearly as wet as Oct-Nov"
   }
  ],
  "polonnaruwa": [
@@ -1056,9 +1056,9 @@
   },
   {
    "month": 3,
-   "score": 70,
+   "score": 60,
    "closed": false,
-   "note": "Hot. Storms in the evening."
+   "note": "Apr is a rainy peak, about 170 mm, and hot"
   },
   {
    "month": 4,
@@ -1104,9 +1104,9 @@
   },
   {
    "month": 11,
-   "score": 48,
+   "score": 36,
    "closed": false,
-   "note": "Rain eases. Cooler."
+   "note": "Dec is the wettest month on the east side of dry zone"
   }
  ],
  "sigiriya": [
@@ -1130,9 +1130,9 @@
   },
   {
    "month": 3,
-   "score": 72,
+   "score": 62,
    "closed": false,
-   "note": "Hot. Storms in the evening."
+   "note": "Apr is a rainy peak, about 170 mm, and hot"
   },
   {
    "month": 4,
@@ -1178,9 +1178,9 @@
   },
   {
    "month": 11,
-   "score": 50,
+   "score": 42,
    "closed": false,
-   "note": "Rain eases. Cooler."
+   "note": "Dec is very wet, about 220 mm"
   }
  ],
  "kandy": [
@@ -1246,15 +1246,15 @@
   },
   {
    "month": 10,
-   "score": 50,
+   "score": 40,
    "closed": false,
-   "note": "Wet. Lake walks are damp."
+   "note": "Nov about 300 mm: wettest month; draft had it above Oct"
   },
   {
    "month": 11,
-   "score": 72,
+   "score": 62,
    "closed": false,
-   "note": "Dry spell starts. Nice evenings."
+   "note": "Dec still wet, about 170-200 mm"
   }
  ],
  "udawalawe": [
@@ -1408,9 +1408,9 @@
  "sinharaja": [
   {
    "month": 0,
-   "score": 78,
+   "score": 66,
    "closed": false,
-   "note": "Drier. Fewer leeches."
+   "note": "Jan still wet; driest months are Feb-Mar"
   },
   {
    "month": 1,
@@ -1474,9 +1474,9 @@
   },
   {
    "month": 11,
-   "score": 60,
+   "score": 46,
    "closed": false,
-   "note": "Mixed. Some dry days."
+   "note": "Dec is among the wettest months, leeches and mud"
   }
  ],
  "kitulgala": [
@@ -1574,9 +1574,9 @@
   },
   {
    "month": 3,
-   "score": 44,
+   "score": 60,
    "closed": false,
-   "note": "Wind changes. Few kite days."
+   "note": "Apr is dry and calm; only the kite wind is weak"
   },
   {
    "month": 4,
@@ -1610,9 +1610,9 @@
   },
   {
    "month": 9,
-   "score": 54,
+   "score": 44,
    "closed": false,
-   "note": "Inter-monsoon. Little wind."
+   "note": "Oct is the wettest month on the west dry zone, 250+ mm"
   },
   {
    "month": 10,
@@ -1684,9 +1684,9 @@
   },
   {
    "month": 9,
-   "score": 60,
+   "score": 44,
    "closed": false,
-   "note": "Rain starts. Tracks get muddy."
+   "note": "Oct is rainy (about 260 mm); tracks wet, animals spread out"
   },
   {
    "month": 10,
@@ -1728,9 +1728,9 @@
   },
   {
    "month": 4,
-   "score": 60,
+   "score": 50,
    "closed": false,
-   "note": "Rain starts on the west coast."
+   "note": "May is the wettest month at Negombo, about 300 mm"
   },
   {
    "month": 5,
@@ -1758,15 +1758,15 @@
   },
   {
    "month": 9,
-   "score": 56,
+   "score": 44,
    "closed": false,
-   "note": "Heavy showers."
+   "note": "Oct is very wet at Negombo, over 300 mm"
   },
   {
    "month": 10,
-   "score": 58,
+   "score": 48,
    "closed": false,
-   "note": "Rain most days."
+   "note": "Nov is very wet at Negombo, about 250 mm"
   },
   {
    "month": 11,

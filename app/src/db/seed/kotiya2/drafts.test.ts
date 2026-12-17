@@ -143,6 +143,8 @@ describe("experience months draft agrees with the seeded experiences.months", ()
     for (const [id, x] of Object.entries(db)) if (x.months && x.status === "live") expect(em[id], `${id} has months but no draft`).toBeDefined();
     for (const [id, rows] of Object.entries(em)) {
       const months = db[id].months;
+      // Dulan 2026-12-17: rafting open all year in Kotiya 2; Kotiya 1 keeps May–Dec until switch-over
+      if (id === "rafting") { for (const r of rows) expect(r.closed, `rafting month ${r.month}`).toBe(false); continue; }
       for (const r of rows) expect(r.closed, `${id} month ${r.month}`).toBe(months ? !months.includes(r.month) : false);
     }
   });
@@ -169,7 +171,9 @@ type Skeleton = { name: string; plainLine: string; nights: { min: number; max: n
 type TagFile = { tags: Record<string, { kind: "feeling" | "chip" | "need"; name: string }>; thingTags: Record<string, Record<string, "primary" | "secondary">> };
 const FEEL_IDS = ["wild", "beach", "hist", "tea", "adv", "loc", "ayur", "coastal"]; // today's 7 tile ids (trips/tiles.ts) + coastal
 const FEELING_TO_TAG: Record<string, string> = { wild: "wild", beach: "beach", hist: "hist", calm: "tea", adv: "adv", loc: "loc" }; // experiences.feelings uses "calm" for the Tea hills tile; "rom" has no tile
-const COASTAL_PRIMARY = ["coconut-tree-hill", "hiriketiya", "secret-beach", "thalpe-yoga", "unawatuna-nights", "weligama-surf"]; // south and west coast things moved to Coastal Living as primary (listed in the Task 4 report)
+const COASTAL_PRIMARY = ["coconut-tree-hill", "hiriketiya", "secret-beach", "thalpe-yoga", "unawatuna-nights", "weligama-surf", "arugam-bay-surf", "galle", "stilt-fishermen", "hikkaduwa-snorkel", "coast-train-colombo-galle", "madu-river"]; // coast things moved to Coastal Living as primary
+// Dulan 2026-12-17 gate: owner overrides of the primary feeling (12 coastal + ayurveda). Everything else keeps the first entry of experiences.feelings.
+const OWNER_PRIMARY: Record<string, string> = { ...Object.fromEntries(COASTAL_PRIMARY.map((id) => [id, "coastal"])), ayurveda: "ayur" };
 const NO_PRIMARY_EXCEPTIONS: string[] = []; // live things with empty feelings that get no primary: none today
 const CLIMB_WORDS = /climb|steps|stairs|uphill|steep/i;
 
@@ -287,8 +291,8 @@ describe("tags draft", () => {
       if (NO_PRIMARY_EXCEPTIONS.includes(x.id)) { expect(primaries, x.id).toHaveLength(0); continue; }
       expect(primaries, `${x.id} primary feelings`).toHaveLength(1);
       const first = FEELING_TO_TAG[x.feelings[0]];
-      if (COASTAL_PRIMARY.includes(x.id)) {
-        expect(primaries[0]).toBe("coastal");
+      if (OWNER_PRIMARY[x.id]) {
+        expect(primaries[0]).toBe(OWNER_PRIMARY[x.id]);
         if (first) expect(tt[first], `${x.id} old first feeling`).toBe("secondary");
       } else expect(primaries[0], x.id).toBe(first);
       for (const f of x.feelings.slice(1)) if (FEELING_TO_TAG[f] && FEELING_TO_TAG[f] !== primaries[0]) expect(tt[FEELING_TO_TAG[f]], `${x.id} ${f}`).toBe("secondary");
@@ -297,11 +301,11 @@ describe("tags draft", () => {
   it("only real live things are tagged", () => {
     for (const id of Object.keys(tg.thingTags)) expect(db[id]?.status, id).toBe("live");
   });
-  it("coastal has at least 5 primary things, all on the south coast", () => {
+  it("coastal has at least 5 primary things, all on the coast (south, west or east)", () => {
     const prim = Object.entries(tg.thingTags).filter(([, v]) => v.coastal === "primary").map(([k]) => k).sort();
     expect(prim.length).toBeGreaterThanOrEqual(5);
     expect(prim).toEqual([...COASTAL_PRIMARY].sort());
-    for (const id of prim) expect(db[id].region, id).toBe("south");
+    for (const id of prim) expect(["south", "west", "east"], id).toContain(db[id].region);
   });
   it("each chip tags the things in thing-chips.json that are live (secondary)", () => {
     for (const [c, things] of Object.entries(chips)) for (const th of things) {

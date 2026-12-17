@@ -722,9 +722,9 @@
   },
   {
    "month": 9,
-   "score": 75,
+   "score": 40,
    "closed": false,
-   "note": "Wind is good for kites."
+   "note": "Wind is getting weak. Some days are good."
   },
   {
    "month": 10,
@@ -1112,75 +1112,75 @@
  "rafting": [
   {
    "month": 0,
-   "score": 0,
-   "closed": true,
-   "note": "River too low in dry months."
+   "score": 80,
+   "closed": false,
+   "note": "Good river level most days."
   },
   {
    "month": 1,
-   "score": 0,
-   "closed": true,
-   "note": "River too low in dry months."
+   "score": 80,
+   "closed": false,
+   "note": "Good river level most days."
   },
   {
    "month": 2,
-   "score": 0,
-   "closed": true,
-   "note": "River too low in dry months."
+   "score": 80,
+   "closed": false,
+   "note": "Good river level most days."
   },
   {
    "month": 3,
-   "score": 0,
-   "closed": true,
-   "note": "River too low in dry months."
+   "score": 80,
+   "closed": false,
+   "note": "Good river level most days."
   },
   {
    "month": 4,
-   "score": 75,
+   "score": 40,
    "closed": false,
-   "note": "River has good water for rafting."
+   "note": "Heavy rain: the river can be too high. The guide checks on the day."
   },
   {
    "month": 5,
-   "score": 75,
+   "score": 40,
    "closed": false,
-   "note": "River has good water for rafting."
+   "note": "Heavy rain: the river can be too high. The guide checks on the day."
   },
   {
    "month": 6,
-   "score": 95,
+   "score": 75,
    "closed": false,
-   "note": "River has good water for rafting."
+   "note": "Good river level most days."
   },
   {
    "month": 7,
-   "score": 95,
+   "score": 75,
    "closed": false,
-   "note": "River has good water for rafting."
+   "note": "Good river level most days."
   },
   {
    "month": 8,
-   "score": 95,
+   "score": 75,
    "closed": false,
-   "note": "River has good water for rafting."
+   "note": "Good river level most days."
   },
   {
    "month": 9,
-   "score": 75,
+   "score": 40,
    "closed": false,
-   "note": "River has good water for rafting."
+   "note": "Heavy rain: the river can be too high. The guide checks on the day."
   },
   {
    "month": 10,
-   "score": 75,
+   "score": 40,
    "closed": false,
-   "note": "River has good water for rafting."
+   "note": "Heavy rain: the river can be too high. The guide checks on the day."
   },
   {
    "month": 11,
-   "score": 75,
+   "score": 70,
    "closed": false,
-   "note": "River has good water for rafting."
+   "note": "Good river level most days."
   }
  ],
  "snorkel": [

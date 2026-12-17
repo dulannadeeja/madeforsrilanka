@@ -92,9 +92,10 @@
    "noclimb": "secondary"
   },
   "arugam-bay-surf": {
-   "adv": "primary",
+   "adv": "secondary",
    "beach": "secondary",
-   "chip-surf": "secondary"
+   "chip-surf": "secondary",
+   "coastal": "primary"
   },
   "aukana": {
    "hist": "primary",
@@ -103,8 +104,8 @@
    "noclimb": "secondary"
   },
   "ayurveda": {
-   "tea": "primary",
-   "ayur": "secondary",
+   "tea": "secondary",
+   "ayur": "primary",
    "easy": "secondary",
    "noclimb": "secondary"
   },
@@ -132,11 +133,12 @@
    "noclimb": "secondary"
   },
   "coast-train-colombo-galle": {
-   "loc": "primary",
+   "loc": "secondary",
    "tea": "secondary",
    "chip-train": "secondary",
    "easy": "secondary",
-   "noclimb": "secondary"
+   "noclimb": "secondary",
+   "coastal": "primary"
   },
   "coconut-tree-hill": {
    "beach": "secondary",
@@ -216,9 +218,10 @@
    "noclimb": "secondary"
   },
   "galle": {
-   "hist": "primary",
+   "hist": "secondary",
    "easy": "secondary",
-   "noclimb": "secondary"
+   "noclimb": "secondary",
+   "coastal": "primary"
   },
   "gangaramaya-temple": {
    "hist": "primary",
@@ -232,10 +235,11 @@
    "noclimb": "secondary"
   },
   "hikkaduwa-snorkel": {
-   "beach": "primary",
+   "beach": "secondary",
    "chip-snorkel": "secondary",
    "easy": "secondary",
-   "noclimb": "secondary"
+   "noclimb": "secondary",
+   "coastal": "primary"
   },
   "hiriketiya": {
    "beach": "secondary",
@@ -348,10 +352,11 @@
    "noclimb": "secondary"
   },
   "madu-river": {
-   "wild": "primary",
+   "wild": "secondary",
    "tea": "secondary",
    "easy": "secondary",
-   "noclimb": "secondary"
+   "noclimb": "secondary",
+   "coastal": "primary"
   },
   "mannar-baobab-adams-bridge": {
    "hist": "primary",
@@ -487,9 +492,10 @@
    "noclimb": "secondary"
   },
   "stilt-fishermen": {
-   "loc": "primary",
+   "loc": "secondary",
    "easy": "secondary",
-   "noclimb": "secondary"
+   "noclimb": "secondary",
+   "coastal": "primary"
   },
   "tea": {
    "tea": "primary",

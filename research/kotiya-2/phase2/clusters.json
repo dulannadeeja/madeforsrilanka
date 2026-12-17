@@ -1,27 +1,20 @@
 {
-  "galle-bay": {
-    "name": "Galle and Ahangama",
+  "galle-coast": {
+    "name": "Galle coast",
     "region": "south-coast",
     "stops": [
+      "hikkaduwa",
       "galle",
       "ahangama"
     ]
   },
-  "south-bays": {
-    "name": "Mirissa, Hiriketiya and Tangalle bays",
+  "deep-south-bays": {
+    "name": "Deep south bays",
     "region": "south-coast",
     "stops": [
       "mirissa",
       "hiriketiya",
       "tangalle"
-    ]
-  },
-  "west-beaches": {
-    "name": "Hikkaduwa and Bentota beaches",
-    "region": "south-coast",
-    "stops": [
-      "hikkaduwa",
-      "bentota"
     ]
   }
 }
