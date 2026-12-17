@@ -41,3 +41,13 @@ it("months come from location_months and change the version", async () => {
   expect(k.stops.ella.months).toEqual({ 3: { score: 80, closed: false } });
   expect(k.version).not.toBe(before.version);
 });
+
+it("marks live things: a hidden thing loads with live=false", async () => {
+  const [first] = await db.select().from(t.experiences).limit(1);
+  const base = { ...first, id: "zz-hidden-test", name: "Hidden test", status: "hidden" };
+  await db.insert(t.experiences).values(base);
+  const k = await loadKnowledge(db);
+  expect(k.things["zz-hidden-test"].live).toBe(false);
+  expect(k.things[first.id].live).toBe(first.status === "live");
+  expect(Object.values(k.things).some((x) => x.live)).toBe(true);
+});

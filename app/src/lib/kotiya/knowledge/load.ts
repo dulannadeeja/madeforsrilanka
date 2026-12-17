@@ -52,6 +52,7 @@ export async function loadKnowledge(db: Db): Promise<Knowledge> {
   for (const e of exps as (typeof t.experiences.$inferSelect)[]) {
     things[e.id] = {
       id: e.id,
+      live: e.status === "live",
       stop: e.placeId && stops[e.placeId] ? e.placeId : null,
       minutes: e.minutes ?? null,
       timeText: e.timeText ?? null,

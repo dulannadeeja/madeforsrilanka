@@ -15,10 +15,13 @@ export type KStop = {
   months: Record<number, { score: number; closed: boolean }>;
 };
 
+// km 0 means the distance was not measured
 export type KLeg = { a: string; b: string; minutes: number; km: number; allowed: boolean };
 
 export type KThing = {
   id: string;
+  // false = hidden: still loaded so old trips are checked and priced; new plans use only live things
+  live: boolean;
   stop: string | null;
   minutes: number | null;
   timeText: string | null;
