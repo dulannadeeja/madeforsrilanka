@@ -40,6 +40,15 @@ export const places = pgTable("places", {
   stopKind: text("stop_kind"),
   coast: text("coast"),
   extraNights: smallint("extra_nights"),
+  // Kotiya 2.0 (plan 2026-12-17, task 2). No foreign keys here, so old migration tests can rebuild places. Nights stay null until Phase 2.
+  regionId: text("region_id"),
+  clusterId: text("cluster_id"),
+  roles: text("roles").array().notNull().default([]), // what the stop is used for: stay, ...
+  minNights: smallint("min_nights"),
+  idealNights: smallint("ideal_nights"),
+  maxNights: smallint("max_nights"),
+  maxStrict: boolean("max_strict").notNull().default(false),
+  status: text("status").notNull().default("live"),
 });
 
 /** Town names in day text → our stop ids; the first match by position wins (Dulan, 2026-12-15; lib/trips/stops.ts). */
@@ -61,6 +70,8 @@ export const roadLegs = pgTable("road_legs", {
   // Where the time came from: "map" (OpenStreetMap time x factor + 15%) or "research" (web sources + 15%, kept when longer); decisions.md 2026-12-06.
   source: text("source"),
   measuredOn: date("measured_on"),
+  allowed: boolean("allowed").notNull().default(true), // Kotiya 2.0: may a route use this leg
+  scenic: boolean("scenic").notNull().default(false),
 }, (t) => [primaryKey({ columns: [t.a, t.b] })]);
 
 /* ---------- Things to do ---------- */
@@ -126,6 +137,12 @@ export const experiences = pgTable("experiences", {
   slotAlt: text("slot_alt"),
   slotFixed: boolean("slot_fixed").notNull().default(false),
   ticketLocked: boolean("ticket_locked").notNull().default(false), // the stop exists only for it (parks, rocks): no Remove button (Dulan, 2026-12-04)
+  // Kotiya 2.0 (plan 2026-12-17, task 2); null until Phase 2 fills them: how long it takes (minutes), youngest age, wet-day and indoor use, a must-see.
+  minutes: smallint("minutes"),
+  minAge: smallint("min_age"),
+  rainOk: boolean("rain_ok"),
+  indoor: boolean("indoor"),
+  iconic: boolean("iconic").notNull().default(false),
   isSample: boolean("is_sample").notNull().default(true),
 }, (t) => [
   check("experiences_status_check", sql`${t.status} in ('live', 'hidden')`),
@@ -436,3 +453,104 @@ export const bookingsRelations = relations(bookings, ({ one, many }) => ({
   payments: many(payments),
   ownHotels: many(bookingOwnHotels),
 }));
+
+/* ---------- Kotiya 2.0 knowledge (plan 2026-12-17, task 2; commercial tables come in Phase 4) ---------- */
+
+/** A region of Sri Lanka that routes are built from (seed/regions.json; builder, to confirm with Dulan). */
+export const regions = pgTable("regions", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  kind: text("kind").notNull(), // gateway, culture, hills, wildlife, rainforest or coast
+});
+
+/** A group of stops inside a region that suit one short stay. Empty until Phase 2. */
+export const clusters = pgTable("clusters", {
+  id: text("id").primaryKey(),
+  regionId: text("region_id").notNull().references(() => regions.id),
+  name: text("name").notNull(),
+});
+
+/** How well a stop suits each month: 0 to 100 (month 0 = January), or closed. Samples until checked. */
+export const locationMonths = pgTable("location_months", {
+  placeId: text("place_id").notNull(),
+  month: smallint("month").notNull(),
+  score: smallint("score").notNull(),
+  closed: boolean("closed").notNull().default(false),
+  note: text("note"),
+  isSample: boolean("is_sample").notNull().default(true),
+}, (t) => [
+  primaryKey({ columns: [t.placeId, t.month] }),
+  check("location_months_score_check", sql`${t.score} between 0 and 100`),
+  check("location_months_month_check", sql`${t.month} between 0 and 11`),
+]);
+
+/** The same for a thing to do. */
+export const experienceMonths = pgTable("experience_months", {
+  experienceId: text("experience_id").notNull(),
+  month: smallint("month").notNull(),
+  score: smallint("score").notNull(),
+  closed: boolean("closed").notNull().default(false),
+  note: text("note"),
+  isSample: boolean("is_sample").notNull().default(true),
+}, (t) => [
+  primaryKey({ columns: [t.experienceId, t.month] }),
+  check("experience_months_score_check", sql`${t.score} between 0 and 100`),
+  check("experience_months_month_check", sql`${t.month} between 0 and 11`),
+]);
+
+/** One stage of a route skeleton: a region, whether it is needed, and its nights. */
+export type SkeletonStage = { region: string; required: boolean; minNights: number; maxNights: number };
+
+/** A route skeleton: the ordered regions of one kind of trip (feeling name; Dulan approves them in Phase 2). */
+export const skeletons = pgTable("skeletons", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  stages: jsonb("stages").$type<SkeletonStage[]>().notNull().default([]),
+  directions: text("directions").array().notNull().default([]),
+  months: smallint("months").array().notNull().default([]),
+  whoFor: text("who_for").array().notNull().default([]),
+  status: text("status").notNull().default("draft"),
+  isSample: boolean("is_sample").notNull().default(true),
+});
+
+export const tags = pgTable("tags", {
+  id: text("id").primaryKey(),
+  kind: text("kind").notNull(),
+  name: text("name").notNull(),
+});
+
+/** How strongly a thing to do fits a tag (shared by the tiles, e.g. Coastal Living). */
+export const thingTags = pgTable("thing_tags", {
+  thingId: text("thing_id").notNull(),
+  tagId: text("tag_id").notNull().references(() => tags.id),
+  strength: smallint("strength").notNull().default(1),
+}, (t) => [primaryKey({ columns: [t.thingId, t.tagId] })]);
+
+/** The drive from a stop to a thing to do (km, minutes, where it came from, when it was checked). */
+export const thingDrives = pgTable("thing_drives", {
+  thingId: text("thing_id").notNull(),
+  stopId: text("stop_id").notNull(),
+  km: integer("km"),
+  minutes: integer("minutes"),
+  source: text("source"),
+  checkedOn: date("checked_on"),
+}, (t) => [primaryKey({ columns: [t.thingId, t.stopId] })]);
+
+/** One Itinerary snapshot (ready trip, built trip, quote or booking) with the versions that made it. */
+export const itineraries = pgTable("itineraries", {
+  id: text("id").primaryKey(),
+  snapshot: jsonb("snapshot").notNull(),
+  rulesVersion: text("rules_version").notNull(),
+  dataVersion: text("data_version").notNull(),
+  algoVersion: text("algo_version").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** The rule registry, versioned with history: who changed it, when and why. */
+export const ruleVersions = pgTable("rule_versions", {
+  version: text("version").primaryKey(),
+  rules: jsonb("rules").notNull(),
+  reason: text("reason").notNull(),
+  by: text("by").notNull(),
+  at: timestamp("at", { withTimezone: true }).notNull().defaultNow(),
+});

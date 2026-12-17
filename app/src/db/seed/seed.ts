@@ -11,6 +11,7 @@ import data from "./mockup-data.json";
 import xll from "./xll.json"; // approximate map pins for things to do (the mockup's XLL), samples
 import xsea from "./xsea.json"; // months each thing runs, and why not (the mockup's XSEA, XWHY)
 import PLAIN from "./plain-names.json"; // plain, search-friendly trip names shown first (Dulan, 2026-12-03)
+import REGIONS from "./regions.json"; // Kotiya 2.0 regions (builder, to confirm with Dulan; decisions.md 2026-12-17)
 import STOPS from "./stops.json"; // stops, day words and day swaps (Dulan, 2026-12-15)
 import { flagsOf, goodForOf, mainFeelOf, openInsteadOf, thingChipOf, tripChipOf } from "./first-tile"; // main feeling, good-for, flags and chips (Dulan, 2026-12-14 and 2026-12-15)
 import NEW from "./things-new.json"; // 84 things to do from research/things-to-do, samples (Dulan, 2026-12-05)
@@ -34,7 +35,7 @@ const MOST_LOVED = ["the-classic", "full-island", "deep-dive", "family-island", 
 export async function seed(db: Db) {
   await db.transaction(async (tx) => {
     // Trip days and places go before things to do: the database stops a thing from being deleted while they use it (migration 0014).
-    for (const table of [t.tripDays, t.tripRoutes, t.tripGroups, t.trips, t.stopWords, t.places, t.experienceOptions, t.experiences, t.hotels,
+    for (const table of [t.tripDays, t.tripRoutes, t.tripGroups, t.trips, t.stopWords, t.places, t.clusters, t.regions, t.experienceOptions, t.experiences, t.hotels,
       t.roadLegs, t.areas, t.seasonTypes, t.monthNotes, t.priceSettings, t.vehicles, t.driverGuides]) {
       await tx.delete(table);
     }
@@ -97,6 +98,14 @@ export async function seed(db: Db) {
       const r = rows.find((x) => x.id === id);
       if (!r) throw new Error(`stops.json: stop ${id} is not a place`);
       Object.assign(r, { stopKind: s.kind, coast: s.coast ?? null, extraNights: s.extraNights ?? null });
+    }
+    // Kotiya 2.0 regions: each stop gets its region and the stay role (regions.json)
+    const regionRows = Object.entries(REGIONS.regions as Record<string, { name: string; kind: string; stops: string[] }>);
+    await tx.insert(t.regions).values(regionRows.map(([id, r]) => ({ id, name: r.name, kind: r.kind })));
+    for (const [id, r] of regionRows) for (const stop of r.stops) {
+      const row = rows.find((x) => x.id === stop);
+      if (!row) throw new Error(`regions.json: stop ${stop} is not a place`);
+      Object.assign(row, { regionId: id, roles: ["stay"] });
     }
     await tx.insert(t.places).values(rows);
     await tx.insert(t.stopWords).values((STOPS.words as [string, string][]).map(([word, placeId], position) => ({ position, word, placeId })));

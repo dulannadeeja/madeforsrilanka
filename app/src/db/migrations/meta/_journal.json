@@ -421,6 +421,13 @@
       "when": 1797353911156,
       "tag": "0059_teen_family_trip",
       "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1797486250564,
+      "tag": "0060_kotiya2_knowledge",
+      "breakpoints": true
     }
   ]
 }
