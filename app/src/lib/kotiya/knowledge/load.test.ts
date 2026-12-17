@@ -36,12 +36,18 @@ it("loads 24 stops with regions, legs in either order, things, and a stable vers
 });
 
 it("months come from location_months and change the version", async () => {
-  await db.delete(t.locationMonths).where(eq(t.locationMonths.placeId, "ella"));
-  const before = await loadKnowledge(db);
-  await db.insert(t.locationMonths).values({ placeId: "ella", month: 3, score: 80, closed: false });
-  const k = await loadKnowledge(db);
-  expect(k.stops.ella.months).toEqual({ 3: { score: 80, closed: false } });
-  expect(k.version).not.toBe(before.version);
+  const saved = await db.select().from(t.locationMonths).where(eq(t.locationMonths.placeId, "ella"));
+  try {
+    await db.delete(t.locationMonths).where(eq(t.locationMonths.placeId, "ella"));
+    const before = await loadKnowledge(db);
+    await db.insert(t.locationMonths).values({ placeId: "ella", month: 3, score: 80, closed: false });
+    const k = await loadKnowledge(db);
+    expect(k.stops.ella.months).toEqual({ 3: { score: 80, closed: false } });
+    expect(k.version).not.toBe(before.version);
+  } finally {
+    await db.delete(t.locationMonths).where(eq(t.locationMonths.placeId, "ella"));
+    if (saved.length) await db.insert(t.locationMonths).values(saved);
+  }
 });
 
 it("marks live things: a hidden thing loads with live=false", async () => {

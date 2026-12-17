@@ -33,12 +33,15 @@ export function checkKnowledge(k: Knowledge): string[] {
 
   const open = (stop: string, m: number) => { const r = k.stops[stop]?.months[m]; return !!r && !r.closed && r.score >= OPEN_SCORE; };
   for (const [id, sk] of Object.entries(k.skeletons)) {
-    // the gateway (the airport) is where the guest lands, not a place to enjoy: its month scores do not count (as in the drafts test)
-    for (const st of sk.stages.filter((g) => g.required && g.region !== "gateway")) {
+    // the gateway (the airport) is where the guest lands, not a place to enjoy: its score does not count (as in the drafts test), but it must not be closed
+    for (const st of sk.stages.filter((g) => g.required)) {
       const here = stops.filter(([, s]) => s.region === st.region).map(([sid]) => sid);
-      const shut = sk.months.filter((m) => !here.some((sid) => open(sid, m)));
+      const ok = (sid: string, m: number) => st.region === "gateway" ? !k.stops[sid]?.months[m]?.closed : open(sid, m);
+      const shut = sk.months.filter((m) => !here.some((sid) => ok(sid, m)));
       if (shut.length) out.push(`skeletonMonthsOpen: ${id} lists months ${shut.join(",")} but no stop in required stage ${st.region} is open then`);
     }
+    if (!sk.plainLine?.trim()) out.push(`skeletonComplete: ${id} has an empty plain line`);
+    if (!(sk.nights.min > 0) || sk.nights.max < sk.nights.min) out.push(`skeletonComplete: ${id} has nights min ${sk.nights.min}, max ${sk.nights.max}`);
     const need = sk.stages.filter((g) => g.required).reduce((n, g) => n + g.minNights, 0);
     if (need > sk.nights.min) out.push(`skeletonNightsFit: ${id} required stages need ${need} nights, more than its minimum ${sk.nights.min}`);
     const room = sk.stages.reduce((n, g) => n + g.maxNights, 0);

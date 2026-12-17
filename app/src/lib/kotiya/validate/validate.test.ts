@@ -145,6 +145,17 @@ describe("validate", () => {
     expect(rules(trip(), k, guest())).toEqual(["openInMonth"]);
   });
 
+  it("openInMonth: a thing with month rows uses them, not Kotiya 1 months (rafting open all year)", () => {
+    const k = know();
+    const open12 = Object.fromEntries(Array.from({ length: 12 }, (_, m) => [m, { score: 70, closed: false }]));
+    k.things["t-summer"].months = [4, 5, 6, 7, 8, 9, 10, 11];
+    k.things["t-summer"].monthScores = open12;
+    const it = withDays(trip().days.map((d) => (d.n === 2 ? day(2, "kandy", null, ["t-summer"]) : d)));
+    expect(rules(it, k, guest())).toEqual([]); // January: months says closed, month rows say open
+    k.things["t-summer"].monthScores = { ...open12, 0: { score: 0, closed: true } };
+    expect(rules(it, k, guest())).toEqual(["openInMonth"]);
+  });
+
   it("ageLimit: a guest younger than a thing's minimum age is a violation", () => {
     const it = withDays(trip().days.map((d) => (d.n === 2 ? day(2, "kandy", null, ["t-kids"]) : d)));
     expect(rules(it, know(), guest({ ages: [35, 7] }))).toEqual(["ageLimit"]);

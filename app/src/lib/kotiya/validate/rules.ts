@@ -99,7 +99,13 @@ export const HARD: HardRule[] = [
     check: (it, k) => {
       const m = it.month;
       if (m == null) return [];
-      const things = thingsOf(it).filter((x) => { const t = k.things[x.id]; return t?.months != null && !t.months.includes(m); }).map((x) => x.id);
+      const things = thingsOf(it).filter((x) => {
+        const t = k.things[x.id];
+        if (!t) return false;
+        // Kotiya 2 month rows win (rafting is open all year, Dulan 2026-12-17); Kotiya 1 months are the fallback
+        if (Object.keys(t.monthScores).length) return !!t.monthScores[m]?.closed;
+        return t.months != null && !t.months.includes(m);
+      }).map((x) => x.id);
       const stops = it.stays.filter((s) => k.stops[s.stop]?.months[m]?.closed).map((s) => s.stop);
       return [...new Set([...things, ...stops])];
     },

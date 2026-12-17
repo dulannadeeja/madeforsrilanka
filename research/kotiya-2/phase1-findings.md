@@ -31,8 +31,8 @@ Words: "min-max" are the stop's nights from the approved data. "Nights seen" are
 Checked first for an adapter bug (wrong night count, a pass-through stop counted as a night, a stay split in two): none. The adapter counts the same days the trip page shows (`derive()`), so the numbers match what a guest sees. No adapter change.
 
 Causes:
-- designed stay over the max: nights seen = nights on the trip page. Dulan confirmed 2026-12-17 that designed stays are kept.
-- designed stay under the min: same.
+- designed stay over the max: nights seen = nights on the trip page. The ready trip designs this stay. To confirm with Dulan (he confirmed 2026-12-17 only the 6-night beach limit).
+- designed stay under the min: same, to confirm with Dulan.
 - Kotiya 1 adds beach nights over the max: Kotiya 1 adds up to 6 nights at one beach (its own cap) when the guest asks for more nights. Kotiya 2.0 max is 5 (Trincomalee 4).
 - Kotiya 1 stretches a stay over the max: Kotiya 1 gives the extra nights to hill, culture and park stops with no limit. Kotiya 2.0 stops at the max.
 - Kotiya 1 shortens a stay under the min: Kotiya 1 cuts nights when the guest asks for fewer nights. Kotiya 2.0 keeps the min.
@@ -73,3 +73,9 @@ Causes:
 Total 120 keys. Kotiya 2.0 must not repeat any of them.
 
 Which rules now check real data (Phase 2 Task 6a): `ageLimit` (min ages are loaded), `stopNights` (nights per stop are loaded) and `openInMonth` for stops (`location_months` has 12 months for each of the 24 stops). `legAllowed` also sees the new roads (128 legs). `mustDoKept` is still not drawn by the test.
+
+## Phase 3 list
+
+- The loader does not read `thing_drives` yet. `KThing.driveMinutes` still comes from `experiences`.
+- Ahangama keeps its old town map point (80.37) in the database. The approved draft says 5.973, 80.364. The two points are about 600 m apart.
+- The 0060 replay test no longer compares region names, because of the rename.

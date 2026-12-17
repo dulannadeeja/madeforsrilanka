@@ -83,6 +83,27 @@ describe("checkKnowledge", () => {
     expect(msgs(k, "skeletonMonthsOpen").some((x) => x.includes(id) && x.includes(req.region))).toBe(true);
   });
 
+  it("skeletonMonthsOpen: a gateway stage skips the score threshold but fails if every gateway stop is closed", () => {
+    const k = copy();
+    const [id, sk] = Object.entries(k.skeletons).find(([, x]) => x.stages.some((s) => s.required && s.region === "gateway"))!;
+    const m = sk.months[0];
+    for (const s of Object.values(k.stops)) if (s.region === "gateway") s.months[m] = { score: 10, closed: false };
+    expect(msgs(k, "skeletonMonthsOpen").some((x) => x.includes(id) && x.includes("gateway"))).toBe(false);
+    for (const s of Object.values(k.stops)) if (s.region === "gateway") s.months[m] = { score: 10, closed: true };
+    expect(msgs(k, "skeletonMonthsOpen").some((x) => x.includes(id) && x.includes("gateway"))).toBe(true);
+  });
+
+  it("skeletonComplete: empty plain line or bad nights fail", () => {
+    const k = copy();
+    const [id, sk] = Object.entries(k.skeletons)[0];
+    sk.plainLine = " ";
+    expect(msgs(k, "skeletonComplete").some((x) => x.includes(id) && x.includes("plain line"))).toBe(true);
+    const k2 = copy(); k2.skeletons[id].nights.min = 0;
+    expect(msgs(k2, "skeletonComplete").some((x) => x.includes(id))).toBe(true);
+    const k3 = copy(); k3.skeletons[id].nights = { min: 9, max: 8 };
+    expect(msgs(k3, "skeletonComplete").some((x) => x.includes(id))).toBe(true);
+  });
+
   it("skeletonNightsFit: required minimum nights above the skeleton's minimum fails", () => {
     const k = copy();
     const [id, sk] = Object.entries(k.skeletons)[0];
