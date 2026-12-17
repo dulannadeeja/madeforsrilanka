@@ -1,6 +1,6 @@
 # Coastal Living: design ideas from Mobbin (2026-12-17)
 
-Research only. Nothing here is decided. Ideas go into `website/DESIGN.md` only after Dulan picks them (Phase 6).
+**Dulan picked ideas 1, 2, 3, 5 and 7 for Phase 6 (2026-12-17, decisions.md).** Ideas 4, 6 and 8 are not planned. Ideas go into `website/DESIGN.md` only after Dulan picks them (Phase 6).
 Background: decisions.md 2026-12-17 point 4 adds a Coastal Living tile (8 tiles). Point 6 allows transfer-only coastal stays.
 
 | # | Idea | Where | Mobbin examples | Data it needs |
