@@ -317,6 +317,27 @@ describe("scheduleDays (Kotiya 2.0 day scheduler, plan 2026-12-17 phase 3 task 6
     expect(s.provisional).toContain("train: tickets to confirm");
   });
 
+  it("Relaxed + Train chip: the ticked train gets a second try within the hard 10 h / 6 h limits, and the must-do stays", () => {
+    const p = prof({ who: "slow", tiles: ["tea"], chips: ["train"], mustDo: ["tooth"] });
+    expect(p.pace).toBe("relaxed");
+    // no airport night: the coast train (near the airport) would answer the chip within the Relaxed day
+    const r = route(["kandy", "nuwara", "ella"], k);
+    const s = scheduleDays(r, [2, 2, 3], p, k);
+    const day = s.days.find((d) => d.items.some((i) => i.thing === "train"));
+    expect(day).toBeDefined();
+    const l = loadOf(day!, k);
+    expect(l.total).toBeGreaterThan(p.dayCap); // the 7 h train does not fit the Relaxed day: it used the second try
+    expect(l.total).toBeLessThanOrEqual(DAY_LIMIT);
+    expect(l.drive).toBeLessThanOrEqual(DRIVE_LIMIT);
+    expect(thingsIn(s)).toContain("tooth");
+    expect(s.provisional).toContain("train: tickets to confirm");
+    // with an airport night the coast train fits the Relaxed day and answers the chip first
+    const a = scheduleDays(route(["kandy", "nuwara", "ella"], k, { airportNight: true }), [1, 2, 2, 2], p, k);
+    expect(thingsIn(a)).toContain("coast-train-colombo-galle");
+    const it = itinerary(s, r, { ...p, nights: 7 });
+    expect(validate(it, k, guestOf({ ...p, nights: 7 })).filter((v) => v.rule === "chipKept" || v.rule === "mustDoKept")).toEqual([]);
+  });
+
   it("a thing and its parent never both go into one trip", () => {
     const kk: Knowledge = structuredClone(k);
     kk.things.pidurangala.parent = "sigiriya";
@@ -342,13 +363,12 @@ describe("scheduleDays (Kotiya 2.0 day scheduler, plan 2026-12-17 phase 3 task 6
   });
 
   it("scheduled real routes pass the checker rules the scheduler controls", () => {
-    const mine = new Set(["dayLimit", "openInMonth", "ageLimit", "noHardClimbs", "plannableOnly", "variantOnce", "airportDays", "mustDoKept"]);
+    const mine = new Set(["dayLimit", "openInMonth", "ageLimit", "noHardClimbs", "plannableOnly", "variantOnce", "airportDays", "mustDoKept", "stopNights", "chipKept"]);
     let n = 0;
     for (const o of [...PROFILES, { needs: ["noclimb" as const], mustDo: ["sigiriya"] }, { who: "family" as const, ages: [35, 4], tiles: ["adv"] }]) {
       const p = prof(o);
       for (const { r, nights } of realTrips(p)) {
         const s = scheduleDays(r, nights, p, k);
-        // stopNights (two airport nights) and chipKept are outside the scheduler: see the task 6 report
         const v = validate(itinerary(s, r, p), k, guestOf(p)).filter((x) => mine.has(x.rule));
         expect(v, `${r.skeleton} ${r.bases.map((b) => b.stop).join(",")}`).toEqual([]);
         n++;

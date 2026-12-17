@@ -10,6 +10,7 @@ import type { Leg } from "@/lib/trips/days";
 
 // ages: empty list = no age check, so planners must always send every guest's age
 // The optional fields are the new answers (needs, stops, first tile, chips, early flight); old callers leave them out and no rule fires.
+// chips: the chip tags as the Profile has them ("chip-surf").
 export type Guest = {
   ages: number[]; month: number | null; nights: number; mustDo: string[];
   needs?: ("noclimb" | "easy")[]; exclude?: string[]; include?: string[]; firstTile?: string | null; chips?: string[]; earlyFlight?: boolean;
@@ -35,6 +36,8 @@ const nightsAt = (it: Itinerary) => {
   for (const s of it.stays) n[s.stop] = (n[s.stop] ?? 0) + s.nights;
   return n;
 };
+
+const AIRPORT = "airport";
 
 const thingsOf = (it: Itinerary) => it.days.flatMap((d) => d.items.map((i) => ({ id: i.thing, day: d.n, stop: d.stop })));
 
@@ -78,14 +81,18 @@ export const HARD: HardRule[] = [
     check: (it, k) => [...new Set([...it.stays.map((s) => s.stop), ...it.days.flatMap((d) => [d.stop, ...(d.from ? [d.from] : [])])])].filter((s) => !k.stops[s]),
   },
   {
-    id: "stopNights", kind: "conditional", ref: "C01, C02", decided: "S02-04, S02-05, S07-02",
-    says: "Nights at a stop stay between its minimum and maximum. Over the maximum only when the maximum is not strict and the stay says why.",
-    check: (it, k) => Object.entries(nightsAt(it)).filter(([id, n]) => {
-      const s = k.stops[id];
-      if (!s) return false;
-      if (s.minNights != null && n < s.minNights) return true;
-      return s.maxNights != null && n > s.maxNights && (s.maxStrict || !whyGiven(it, id));
-    }).map(([id]) => id),
+    id: "stopNights", kind: "conditional", ref: "C01, C02", decided: "S02-04, S02-05, S07-02; airport per stay: controller ruling 2026-12-18, to confirm with Dulan",
+    says: "Nights at a stop stay between its minimum and maximum. Over the maximum only when the maximum is not strict and the stay says why. The airport is a gateway visited at both ends: each airport stay is checked on its own.",
+    check: (it, k) => {
+      // the airport stays one by one (arrival and departure nights are two visits); every other stop by its total nights
+      const counts: [string, number][] = [...Object.entries(nightsAt(it)).filter(([id]) => id !== AIRPORT), ...it.stays.filter((s) => s.stop === AIRPORT).map((s): [string, number] => [s.stop, s.nights])];
+      return [...new Set(counts.filter(([id, n]) => {
+        const s = k.stops[id];
+        if (!s) return false;
+        if (s.minNights != null && n < s.minNights) return true;
+        return s.maxNights != null && n > s.maxNights && (s.maxStrict || !whyGiven(it, id));
+      }).map(([id]) => id))];
+    },
   },
   {
     id: "legAllowed", kind: "hard", ref: "H03", decided: "S05-02",
@@ -183,9 +190,10 @@ export const HARD: HardRule[] = [
   {
     id: "chipKept", kind: "conditional", ref: "H12", decided: "decisions.md 2026-12-17 (Q3)",
     says: "Each chip the guest tapped has its thing in the trip, or the trip says why not.",
+    // g.chips holds the tags as the Profile has them ("chip-surf"); a thing's `chip` is the bare name ("surf") (controller ruling 2026-12-18)
     check: (it, k, g) => {
       const inTrip = new Set(thingsOf(it).map((x) => x.id));
-      return (g.chips ?? []).filter((c) => !Object.values(k.things).some((t) => t.chip === c && inTrip.has(t.id)) && !whyGiven(it, "chip-" + c)).map((c) => "chip-" + c);
+      return (g.chips ?? []).filter((c) => !Object.values(k.things).some((t) => t.chip != null && `chip-${t.chip}` === c && inTrip.has(t.id)) && !whyGiven(it, c));
     },
   },
   {

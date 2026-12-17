@@ -192,6 +192,15 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     }
     provisional.push(`${m}: does not fit in ${total} nights`);
   }
+  // then each ticked chip (Q3): the guest asked for it, so its best thing gets the must-do's second try within the hard limits
+  // when no thing of the chip fits the pace caps; it comes after the must-dos, so it never takes their place (controller ruling 2026-12-18)
+  for (const c of p.chips) {
+    if (used.some((u) => ticked(k.things[u], p) && `chip-${k.things[u].chip}` === c)) continue;
+    const ids = [...pool].filter((id) => `chip-${k.things[id]?.chip}` === c)
+      .sort((a, b) => thingValue(b, p, k, used) - thingValue(a, p, k, used) || cmp(a, b));
+    const got = ids.find((id) => !clash(id) && place(id, false)) ?? ids.find((id) => !clash(id) && place(id, true));
+    if (got) pool.delete(got);
+  }
   // then the best thing by value, highest first (ties by id)
   while (pool.size) {
     let best = "", bv = -Infinity;

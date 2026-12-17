@@ -10,6 +10,7 @@ import type { Knowledge, KThing } from "../knowledge/types";
 import type { Itinerary, ItineraryDay, DayItem } from "../types";
 import { HARD } from "./rules";
 import { validate, type Guest } from "./validate";
+import { guestOf, toProfile } from "../profile/profile";
 
 let seeded: Knowledge;
 beforeAll(async () => {
@@ -83,6 +84,17 @@ describe("validate", () => {
     expect(rules(trip({ provisional: ["ella:"] }), k, guest())).toEqual(["stopNights"]); // empty reason
     k.stops.ella.maxNights = 4; k.stops.ella.minNights = 5;
     expect(rules(trip(), k, guest())).toEqual(["stopNights"]); // under min
+  });
+
+  it("stopNights: the airport is checked per stay (a night at both ends passes; 2 nights in one airport stay fails)", () => {
+    const k = know();
+    k.stops.airport.minNights = 0; k.stops.airport.maxNights = 1; k.stops.airport.maxStrict = true;
+    const stays = (first: number) => [{ stop: "airport", nights: first, transport: "driver" as const, hotel: null }, { stop: "kandy", nights: 3, transport: "driver" as const, hotel: null },
+      { stop: "ella", nights: 2, transport: "driver" as const, hotel: null }, { stop: "airport", nights: 1, transport: "driver" as const, hotel: null }];
+    const both = trip({ totalNights: 7, stays: stays(1) });
+    expect(validate(both, k, guest()).filter((v) => v.rule === "stopNights")).toEqual([]);
+    const two = trip({ totalNights: 8, stays: stays(2) });
+    expect(validate(two, k, guest({ nights: 8 })).filter((v) => v.rule === "stopNights").map((v) => v.at)).toEqual(["airport"]);
   });
 
   it("legAllowed: each move needs an allowed road leg", () => {
@@ -217,15 +229,26 @@ describe("validate", () => {
     expect(rules(noTea, k, guest())).toEqual([]);
   });
 
-  it("chipKept: each chip's thing is in the trip, or provisional says chip-<x>: why", () => {
+  it("chipKept: each chip's thing is in the trip, or provisional says chip-<x>: why (chips are the Profile's chip-x tags)", () => {
     const k = know();
     k.things["t-surf"] = thing("t-surf", { chip: "surf" });
-    expect(rules(trip(), k, guest({ chips: ["surf"] }))).toEqual(["chipKept"]);
+    expect(rules(trip(), k, guest({ chips: ["chip-surf"] }))).toEqual(["chipKept"]);
+    expect(validate(trip(), k, guest({ chips: ["chip-surf"] })).map((v) => v.at)).toEqual(["chip-surf"]);
     const with_ = withDays(trip().days.map((d) => (d.n === 2 ? day(2, "kandy", null, ["t-surf"]) : d)));
-    expect(rules(with_, k, guest({ chips: ["surf"] }))).toEqual([]);
-    expect(rules(trip({ provisional: ["chip-surf: no surf on this route in January"] }), k, guest({ chips: ["surf"] }))).toEqual([]);
-    expect(rules(trip({ provisional: ["chip-surf:"] }), k, guest({ chips: ["surf"] }))).toEqual(["chipKept"]);
+    expect(rules(with_, k, guest({ chips: ["chip-surf"] }))).toEqual([]);
+    expect(rules(trip({ provisional: ["chip-surf: no surf on this route in January"] }), k, guest({ chips: ["chip-surf"] }))).toEqual([]);
+    expect(rules(trip({ provisional: ["chip-surf:"] }), k, guest({ chips: ["chip-surf"] }))).toEqual(["chipKept"]);
     expect(rules(trip(), k, guest({ chips: [] }))).toEqual([]);
+  });
+
+  it("chipKept: guestOf(toProfile(...chips: ['train'])) with the train planned passes", () => {
+    const k = know();
+    k.things.train.chip = "train";
+    const g = guestOf(toProfile({ who: "couple", ages: [35, 33], tiles: ["tea"], nights: 7, month: 0, start: null, chips: ["train"] }));
+    expect(g.chips).toEqual(["chip-train"]);
+    const with_ = withDays(trip().days.map((d) => (d.n === 4 ? day(4, "ella", "kandy", ["train"]) : d)));
+    expect(validate(with_, k, g).filter((v) => v.rule === "chipKept")).toEqual([]);
+    expect(validate(trip(), k, g).filter((v) => v.rule === "chipKept").map((v) => v.at)).toEqual(["chip-train"]);
   });
 
   it("airportDays: the arrival day and the departure day have at most 180 minutes of road; an early flight needs the last night at the airport", () => {
