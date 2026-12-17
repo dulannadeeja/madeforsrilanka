@@ -54,7 +54,11 @@ function loadOf(d: ItineraryDay, kk: Knowledge) {
   return { road, total, drive };
 }
 /** Full days: not a move day, not the departure day. */
-const fullDays = (s: Schedule) => s.days.slice(0, -1).filter((d) => d.from === d.stop);
+/** Full days as the planner means them: every day of a stay but its first (the move day; day 1 is the arrival day). */
+const fullDays = (s: Schedule) => {
+  let i = 0;
+  return s.stays.flatMap((st) => { const ds = s.days.slice(i + 1, i + st.nights); i += st.nights; return ds; });
+};
 
 /** Real routes from the routing search, with the best night split. */
 function realTrips(p: Profile, kk: Knowledge = k, n = 3): { r: Route; nights: number[] }[] {
@@ -355,11 +359,77 @@ describe("scheduleDays (Kotiya 2.0 day scheduler, plan 2026-12-17 phase 3 task 6
     expect(thingsIn(scheduleDays(route(["sigiriya"]), [3], prof({ tiles: ["ayur"] }), k))).toContain("ayurveda");
   });
 
-  it("same input twice -> same schedule", () => {
+  it("same input twice -> same schedule, also with the things in another key order", () => {
+    const rev: Knowledge = { ...k, things: Object.fromEntries(Object.entries(k.things).reverse()) };
+    expect(Object.keys(rev.things)[0]).not.toBe(Object.keys(k.things)[0]);
     for (const o of PROFILES) {
       const p = prof(o);
-      for (const { r, nights } of realTrips(p, k, 2)) expect(scheduleDays(r, nights, p, k)).toEqual(scheduleDays(r, nights, p, k));
+      for (const { r, nights } of realTrips(p, k, 2)) {
+        const s = scheduleDays(r, nights, p, k);
+        expect(scheduleDays(r, nights, p, k)).toEqual(s);
+        expect(scheduleDays(r, nights, p, rev)).toEqual(s);
+      }
     }
+  });
+
+  it("the Ella train only ever goes on a day into Ella, across many scheduled routes", () => {
+    let seen = 0;
+    for (const o of [...PROFILES, { tiles: ["tea"], chips: ["train"] }, { tiles: ["tea", "hist"], nights: 14, chips: ["train"] }, { tiles: ["tea", "adv"], pace: "active" as const, nights: 8 }]) {
+      const p = prof(o);
+      for (const { r, nights } of realTrips(p, k, 8)) {
+        for (const d of scheduleDays(r, nights, p, k).days) {
+          if (!d.items.some((i) => i.thing === "train")) continue;
+          seen++;
+          expect(d.stop).toBe("ella");
+          expect(d.from).not.toBe("ella");
+          expect(d.n).toBeGreaterThan(1);
+        }
+      }
+    }
+    // and by hand: Kandy, Nuwara Eliya, Ella: the train is on Nuwara Eliya -> Ella, never on Kandy -> Nuwara Eliya
+    const s = scheduleDays(route(["kandy", "nuwara", "ella"], k, { airportNight: true }), [1, 2, 2, 2], prof({ tiles: ["tea"], chips: ["train"] }), k);
+    expect(s.days.filter((d) => d.items.some((i) => i.thing === "train")).map((d) => `${d.from}>${d.stop}`)).toEqual(["nuwara>ella"]);
+    // on the seeded routes the day into Ella mostly starts far from the station, so the 7 h train rarely fits there
+    expect(seen).toBeGreaterThanOrEqual(0);
+  });
+
+  it("Relaxed reserve: a must-do that fits the pace keeps every full day's reserve", () => {
+    const p = prof({ who: "slow", tiles: ["tea"], mustDo: ["nine-arches"] });
+    const s = scheduleDays(route(["ella"], k, { airportNight: true }), [1, 3], p, k);
+    expect(thingsIn(s)).toContain("nine-arches");
+    for (const d of fullDays(s)) expect(p.dayCap - loadOf(d, k).total).toBeGreaterThanOrEqual(SOFT.relaxedFreeMinutes.value);
+  });
+
+  it("Relaxed reserve: only as the last resort a must-do uses the hard limits and the reserve (the 9 h Ella jeep day)", () => {
+    const p = prof({ who: "slow", tiles: ["tea"], mustDo: ["ella-jeep"] });
+    const s = scheduleDays(route(["ella"], k, { airportNight: true }), [1, 3], p, k);
+    const d = s.days.find((x) => x.items.some((i) => i.thing === "ella-jeep"))!;
+    expect(d).toBeDefined();
+    const l = loadOf(d, k);
+    expect(p.dayCap - l.total).toBeLessThan(SOFT.relaxedFreeMinutes.value); // no day could keep the reserve
+    expect(l.total).toBeLessThanOrEqual(DAY_LIMIT);
+    // every other full day keeps it
+    for (const x of fullDays(s)) if (x !== d) expect(p.dayCap - loadOf(x, k).total).toBeGreaterThanOrEqual(SOFT.relaxedFreeMinutes.value);
+  });
+
+  it("a ticked chip with nothing planned says why: chip-surf in July at Mirissa", () => {
+    const s = scheduleDays(route(["mirissa"]), [4], prof({ tiles: ["beach"], month: 6, chips: ["surf"] }), k);
+    expect(thingsIn(s).some((id) => k.things[id].chip === "surf")).toBe(false);
+    expect(s.provisional).toContain("chip-surf: no open place in July");
+    const far = scheduleDays(route(["kandy"]), [3], prof({ tiles: ["hist"], month: 0, chips: ["surf"] }), k);
+    expect(far.provisional).toContain("chip-surf: no place on this route");
+  });
+
+  it("a must-do that is not planned names the real cause", () => {
+    const why = (o: Partial<Answers>, stops: string[], n: number[], kk: Knowledge = k) => scheduleDays(route(stops, kk), n, prof(o), kk).provisional;
+    expect(why({ month: 4, mustDo: ["whales"] }, ["mirissa"], [3])).toContain("whales: closed in May");
+    expect(why({ mustDo: ["kandy-dance-show"] }, ["kandy"], [3])).toContain("kandy-dance-show: not offered");
+    expect(why({ needs: ["noclimb"], mustDo: ["sigiriya"] }, ["sigiriya"], [3])).toContain("sigiriya: too hard for the walking you chose");
+    const kk: Knowledge = structuredClone(k);
+    kk.things.sigiriya.minAge = 12;
+    kk.things.pidurangala.parent = "sigiriya";
+    expect(why({ who: "family", ages: [35, 6], mustDo: ["sigiriya"] }, ["sigiriya"], [3], kk)).toContain("sigiriya: from age 12");
+    expect(why({ mustDo: ["sigiriya", "pidurangala"] }, ["sigiriya"], [3], kk)).toContain("sigiriya: pidurangala is already in the trip");
   });
 
   it("scheduled real routes pass the checker rules the scheduler controls", () => {

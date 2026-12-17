@@ -135,18 +135,33 @@ describe("validate", () => {
     expect(rules(withDays(days), k, guest())).toEqual([]);
   });
 
-  it("dayLimit: the Ella train replaces the drive, like the trip page; an airport day is judged like any day", () => {
+  it("dayLimit: on the day into Ella the train replaces the drive after the station near Nuwara Eliya; an airport day is judged like any day", () => {
     const k = know();
     const l = k.legs.find((x) => (x.a === "ella" && x.b === "kandy") || (x.a === "kandy" && x.b === "ella"))!;
     l.minutes = 400;
     expect(rules(trip(), k, guest())).toEqual(["dayLimit"]); // 400 min of road, no train
     const withTrain = trip().days.map((d) => (d.n === 4 ? day(4, "ella", "kandy", ["train"]) : d));
-    expect(rules(withDays(withTrain), k, guest())).toEqual([]); // the train day: no road counted
+    expect(rules(withDays(withTrain), k, guest())).toEqual([]); // the train day: only Kandy -> Nuwara Eliya counted
+    const kn = k.legs.find((x) => (x.a === "kandy" && x.b === "nuwara") || (x.a === "nuwara" && x.b === "kandy"))!;
+    kn.minutes = 400;
+    expect(rules(withDays(withTrain), k, guest())).toEqual(["dayLimit"]); // the drive to the station counts
+    kn.minutes = 190;
     // an airport day counts too: airport -> kandy at 400 minutes fails on day 1
     const al = k.legs.find((x) => x.a === "airport" && x.b === "kandy")!;
     al.minutes = 400;
     const noEllaMove = trip().days.map((d) => (d.n === 4 ? day(4, "ella", "kandy", ["train"]) : d));
     expect(validate(withDays(noEllaMove), k, guest()).some((v) => v.rule === "dayLimit" && v.at === "day 1")).toBe(true);
+  });
+
+  it("dayLimit: a train on a day not into Ella replaces nothing (train on Airport -> Nuwara Eliya)", () => {
+    const k = know();
+    const an = k.legs.find((x) => (x.a === "airport" && x.b === "nuwara") || (x.a === "nuwara" && x.b === "airport"))!;
+    an.minutes = 400;
+    const nu = trip({
+      totalNights: 7, stays: [{ stop: "nuwara", nights: 3, transport: "driver", hotel: null }, { stop: "ella", nights: 4, transport: "driver", hotel: null }],
+      days: [day(1, "nuwara", "airport", ["train"]), day(2, "nuwara", null), day(3, "nuwara", null), day(4, "ella", "nuwara"), day(5, "ella", null), day(6, "ella", null), day(7, "ella", null), day(8, "airport", "ella", [])],
+    });
+    expect(validate(nu, k, guest()).filter((v) => v.rule === "dayLimit").map((v) => v.at)).toEqual(["day 1"]);
   });
 
   it("openInMonth: no thing in a month it is closed; no stop in a month it is closed", () => {

@@ -6,7 +6,7 @@ import { legOf } from "../knowledge/load";
 import { RULES } from "@/lib/kotiya-rules";
 import { SOFT } from "../rules/soft";
 import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, spreadLoad, thingLoad, type LoadData } from "@/lib/trips/day-load";
-import type { Leg } from "@/lib/trips/days";
+import { TRAIN_STATION, type Leg } from "@/lib/trips/days";
 
 // ages: empty list = no age check, so planners must always send every guest's age
 // The optional fields are the new answers (needs, stops, first tile, chips, early flight); old callers leave them out and no rule fires.
@@ -38,6 +38,8 @@ const nightsAt = (it: Itinerary) => {
 };
 
 const AIRPORT = "airport";
+/** The Ella train replaces the road only on the day into Ella. */
+const TRAIN_TO = "ella";
 
 const thingsOf = (it: Itinerary) => it.days.flatMap((d) => d.items.map((i) => ({ id: i.thing, day: d.n, stop: d.stop })));
 
@@ -56,10 +58,13 @@ export function loadData(k: Knowledge): LoadData {
 /** The thing is closed in month m: month rows win; with none, `months` (Kotiya 1) is the fallback. */
 const closedIn = (t: KThing, m: number) => (Object.keys(t.monthScores).length ? !!t.monthScores[m]?.closed : t.months != null && !t.months.includes(m));
 
-/** The minutes of road of a day, counted like dayLimit: no road on the Ella train day. */
+/** The minutes of road of a day, counted like dayLimit. On the day into Ella with the train, the road is only the drive to the
+ * station near Nuwara Eliya (Kotiya 1's dayDrive; controller ruling 2026-12-18); a train on any other day replaces nothing. */
 const roadOf = (d: ItineraryDay, k: Knowledge) => {
-  const train = d.items.some((i) => i.kind !== "free" && REPLACES_DRIVE.has(i.thing));
-  return d.from && d.from !== d.stop && !train ? (legOf(k, d.from, d.stop)?.minutes ?? 0) : 0;
+  if (!d.from || d.from === d.stop) return 0;
+  const train = d.stop === TRAIN_TO && d.items.some((i) => i.kind !== "free" && REPLACES_DRIVE.has(i.thing));
+  if (train) return d.from === TRAIN_STATION ? 0 : (legOf(k, d.from, TRAIN_STATION)?.minutes ?? 0);
+  return legOf(k, d.from, d.stop)?.minutes ?? 0;
 };
 
 const moves = (it: Itinerary) => it.days.filter((d) => d.from && d.from !== d.stop);
@@ -101,13 +106,13 @@ export const HARD: HardRule[] = [
   },
   {
     id: "dayLimit", kind: "hard", ref: "H04, H05", decided: "S05-03, S05-05, decisions.md 2026-12-17 point 5",
-    says: `A day is at most ${DAY_LIMIT / 60} hours and has at most ${DRIVE_LIMIT / 60} hours of driving (an airport day is judged too; airportDays asks less of it).`,
+    says: `A day is at most ${DAY_LIMIT / 60} hours and has at most ${DRIVE_LIMIT / 60} hours of driving (an airport day is judged too; airportDays asks less of it). On the day into Ella with the train, the road is the drive to the station near Nuwara Eliya; a train on any other day replaces no road.`,
     check: (it, k) => {
       const d0 = loadData(k);
       return it.days.filter((d) => {
         // "free" is protected free time, not a thing: the trip page has no such item, so it adds no load and is skipped.
         const used = d.items.filter((i) => i.kind !== "free");
-        // like dayLoad in day-load.ts: a day with the Ella train has no road (the bags go by road, the guest by train)
+        // the day into Ella with the train: only the drive to the station (Kotiya 1's dayDrive); the bags go on by road
         const road = roadOf(d, k);
         const loads = used.map((i) => thingLoad(i.thing, d.stop, d0, d.from ?? undefined));
         return spreadLoad(road, loads, 1).over;

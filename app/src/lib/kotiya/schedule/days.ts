@@ -2,6 +2,7 @@
 // nights -> stays and days with things, extras per base and provisional notes. Pure and deterministic: no clock, no random.
 // Day loads are counted only with thingLoad / spreadLoad (day-load.ts), the way the checker's dayLimit counts them.
 import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, labelMinutes, spreadLoad, thingLoad, type LoadData } from "@/lib/trips/day-load";
+import { TRAIN_STATION } from "@/lib/trips/days";
 import { legOf } from "../knowledge/load";
 import { plannable, type Knowledge, type KThing } from "../knowledge/types";
 import { FEELINGS, type Profile } from "../profile/profile";
@@ -14,9 +15,13 @@ export type Schedule = { stays: ItineraryStay[]; days: ItineraryDay[]; extras: R
 
 type Load = { total: number; drive: number };
 type Placed = { id: string; cost: Load; enRoute: boolean };
-type Day = { n: number; stop: string; from: string; road: number; stay: number; move: boolean; full: boolean; free: boolean; airport: boolean; items: Placed[] };
+type Day = { n: number; stop: string; from: string; road: number; trainRoad: number; stay: number; move: boolean; full: boolean; free: boolean; airport: boolean; items: Placed[] };
 
 const AIRPORT = "airport";
+/** The Ella train goes only on the day into Ella; that day's road is the drive to the station near Nuwara Eliya (Kotiya 1's
+ * dayDrive, Dulan 2026-12-11; controller ruling 2026-12-18). */
+const TRAIN_TO = "ella";
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const FREE: DayItem = { thing: "free", slot: "any", minutes: 0, kind: "free" };
 const SLOTS = ["sunrise", "morning", "midday", "afternoon", "evening"];
 /** A stay of this many nights keeps its last full day free (S03-10); Active keeps none (builder; to confirm with Dulan). */
@@ -101,26 +106,27 @@ function frame(r: Route, nights: number[], p: Profile, k: Knowledge): { stays: I
     const freeDay = n >= FREE_DAY_NIGHTS[p.pace] ? n - 1 : -1;
     for (let j = 0; j < n; j++) {
       const from = j === 0 ? at : b.stop, num = days.length + 1;
-      days.push({ n: num, stop: b.stop, from, road: road(from, b.stop), stay: i, move: from !== b.stop, full: j > 0, free: j === freeDay, airport: num === 1, items: [] });
+      days.push({ n: num, stop: b.stop, from, road: road(from, b.stop), trainRoad: road(from, TRAIN_STATION), stay: i, move: from !== b.stop, full: j > 0, free: j === freeDay, airport: num === 1, items: [] });
     }
     at = b.stop;
   });
-  days.push({ n: days.length + 1, stop: AIRPORT, from: at, road: road(at, AIRPORT), stay: -1, move: at !== AIRPORT, full: false, free: false, airport: true, items: [] });
+  days.push({ n: days.length + 1, stop: AIRPORT, from: at, road: road(at, AIRPORT), trainRoad: 0, stay: -1, move: at !== AIRPORT, full: false, free: false, airport: true, items: [] });
   return { stays, days };
 }
 
-/** The day's load as the checker counts it: road (none with the Ella train) + every thing, one day (spreadLoad over 1 night). */
+/** The day's load as the checker counts it: road (on the day into Ella with the train, only the drive to the station) + every
+ * thing, one day (spreadLoad over 1 night). */
 function dayLoad(d: Day, extra?: Placed) {
   const items = extra ? [...d.items, extra] : d.items;
-  const road = items.some((x) => REPLACES_DRIVE.has(x.id)) ? 0 : d.road;
+  const road = d.stop === TRAIN_TO && d.move && items.some((x) => REPLACES_DRIVE.has(x.id)) ? d.trainRoad : d.road;
   return spreadLoad(road, items.map((x) => x.cost), 1);
 }
 
 /**
  * Stays and days for a route with its nights (one number per base, as splitNights gives them). Must-dos first (S03-05), then the
  * best thing by value; each goes on the first day it fits within the pace caps (p.dayCap, p.driveCap, and relaxedFreeMinutes
- * left on a Relaxed full day), never over DAY_LIMIT / DRIVE_LIMIT. A must-do that does not fit within the pace caps may use the
- * hard limits. On a move day things of the origin count too (S05-07, S07-08), costed as a detour; en-route stops come from
+ * left on a Relaxed full day), never over DAY_LIMIT / DRIVE_LIMIT. Only when no day of the trip (travel days included) keeps
+ * those, a must-do or a ticked chip's thing may use the hard limits and the Relaxed reserve, as the last resort. On a move day things of the origin count too (S05-07, S07-08), costed as a detour; en-route stops come from
  * `legStops`. The arrival day (day 1) and the departure day stay light: no en-route stop, no origin things, nothing on the last.
  */
 export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledge): Schedule {
@@ -143,11 +149,11 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
   /** The ways a thing can go on a day, or null. */
   function slot(d: Day, id: string): Placed | null {
     if (d.stay < 0 || d.free) return null;
-    const train = REPLACES_DRIVE.has(id);
-    if (train && (!d.move || d.airport)) return null; // the Ella train is a way to move, not a day out
+    const cost = thingLoad(id, d.stop, data, d.move ? d.from : undefined);
+    // the Ella train is the way to move into Ella, never a day out and never on an airport day
+    if (REPLACES_DRIVE.has(id)) return d.move && !d.airport && d.stop === TRAIN_TO && trainWanted ? { id, cost, enRoute: false } : null;
     const prev = d.stay > 0 ? r.bases[d.stay - 1].stop : null;
     const here = cand[d.stop].has(id) || (d.move && !d.airport && prev != null && cand[prev].has(id));
-    const cost = thingLoad(id, d.stop, data, d.move ? d.from : undefined);
     if (here) return { id, cost, enRoute: false };
     const ls = d.move && !d.airport ? legStopOf(d, id) : undefined;
     if (!ls || d.road > EN_ROUTE_ROAD * DRIVE_LIMIT || d.items.filter((x) => x.enRoute).length >= SOFT.legStopsMax.value) return null;
@@ -168,15 +174,32 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     return false;
   }
 
+  const wanted = (id: string) => suitable(k.things[id], p) && (tagSum(k.things[id], p) > 0 || ticked(k.things[id], p) || p.mustDo.includes(id));
   // the en-route things of this route's legs that suit the guest and that they would like
   const enRoute = k.legStops
     .filter((x) => days.some((d) => d.move && !d.airport && ((x.a === d.from && x.b === d.stop) || (x.b === d.from && x.a === d.stop))))
     .map((x) => x.thing)
-    .filter((id) => suitable(k.things[id], p) && (tagSum(k.things[id], p) > 0 || ticked(k.things[id], p) || p.mustDo.includes(id)));
-  const pool = new Set<string>([...Object.values(cand).flatMap((s) => [...s]), ...enRoute]);
+    .filter((id) => wanted(id));
+  const trainWanted = [...REPLACES_DRIVE].some((id) => wanted(id)) && days.some((d) => d.move && !d.airport && d.stop === TRAIN_TO);
+  const trains = trainWanted ? [...REPLACES_DRIVE].filter(wanted) : [];
+  const pool = new Set<string>([...Object.values(cand).flatMap((s) => [...s]), ...enRoute, ...trains]);
   const provisional: string[] = [];
   const total = nights.reduce((a, n) => a + n, 0);
 
+  const month = p.month != null ? MONTHS[p.month] : "";
+  /** Why a must-do is not in the trip, in plain words (the real cause first). */
+  const whyNot = (m: string, id: string | undefined): string => {
+    const t = k.things[m];
+    if (!t || !plannable(t)) return "not offered";
+    if (p.month != null && closedIn(t, p.month) && !id) return `closed in ${month}`;
+    const x = k.things[id ?? m];
+    const youngest = p.ages.length ? Math.min(...p.ages) : Infinity;
+    if (x.minAge != null && youngest < x.minAge) return `from age ${x.minAge}`;
+    if ((p.needs.includes("noclimb") && x.effort === "Hard") || (p.needs.includes("easy") && x.effort === "Moderate")) return "too hard for the walking you chose";
+    if (x.tags.ayur === "primary" && !p.tiles.includes("ayur")) return "an Ayurveda treatment, only with the Ayurveda tile";
+    if (clash(x.id)) { const other = used.find((u) => u === x.parent || k.things[u]?.parent === x.id) ?? x.parent; return `${other} is already in the trip`; }
+    return `does not fit in ${total} nights`;
+  };
   // must-dos first (S03-05), as asked or as their open alternative
   for (const m of p.mustDo) {
     const t: KThing | undefined = k.things[m];
@@ -190,7 +213,7 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
       if (id !== m) provisional.push(`${m}: closed in the trip's month, ${id} instead`);
       continue;
     }
-    provisional.push(`${m}: does not fit in ${total} nights`);
+    provisional.push(`${m}: ${whyNot(m, id)}`);
   }
   // then each ticked chip (Q3): the guest asked for it, so its best thing gets the must-do's second try within the hard limits
   // when no thing of the chip fits the pace caps; it comes after the must-dos, so it never takes their place (controller ruling 2026-12-18)
@@ -199,7 +222,13 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     const ids = [...pool].filter((id) => `chip-${k.things[id]?.chip}` === c)
       .sort((a, b) => thingValue(b, p, k, used) - thingValue(a, p, k, used) || cmp(a, b));
     const got = ids.find((id) => !clash(id) && place(id, false)) ?? ids.find((id) => !clash(id) && place(id, true));
-    if (got) pool.delete(got);
+    if (got) { pool.delete(got); continue; }
+    // nothing of the chip in the trip: say why (controller ruling 2026-12-18), as chipKept asks
+    const atRoute = Object.values(k.things).filter((t) => `chip-${t.chip}` === c && plannable(t) && r.bases.some((b) => nearBase(t, b.stop)));
+    const why = ids.length ? `does not fit in ${total} nights`
+      : atRoute.length && p.month != null && atRoute.every((t) => closedIn(t, p.month!)) ? `no open place in ${month}`
+      : atRoute.length ? "not for this group" : "no place on this route";
+    provisional.push(`${c}: ${why}`);
   }
   // then the best thing by value, highest first (ties by id)
   while (pool.size) {
