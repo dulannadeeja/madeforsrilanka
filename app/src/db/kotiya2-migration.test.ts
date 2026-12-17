@@ -33,4 +33,11 @@ it("regions: the seed fills 7 regions, every stop gets a region and the stay rol
   expect(file).toBeTruthy();
   for (const s of readFileSync(`src/db/migrations/${file}`, "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
   expect(await snap()).toBe(before);
+
+  // The live database before 0060's data: tables and columns exist, but no regions and no stop regions or roles.
+  // (clusters and places.region_id have no data or no foreign key yet; clusters are empty, so regions can go.)
+  await pg.exec(`DELETE FROM regions; UPDATE places SET region_id = NULL, roles = '{}'`);
+  expect(await snap()).not.toBe(before);
+  for (let i = 0; i < 2; i++) for (const s of readFileSync(`src/db/migrations/${file}`, "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
+  expect(await snap()).toBe(before);
 }, 60_000);
