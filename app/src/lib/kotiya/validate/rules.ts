@@ -1,14 +1,19 @@
 // The hard rules of the independent checker (plan 2026-12-17, task 4). Each rule reads only the
 // Itinerary, the Knowledge and the Guest: it never calls the engine that built the trip (S10-06).
-import type { Itinerary } from "../types";
-import type { Knowledge } from "../knowledge/types";
+import type { Itinerary, ItineraryDay } from "../types";
+import { plannable, type Knowledge, type KThing } from "../knowledge/types";
 import { legOf } from "../knowledge/load";
 import { RULES } from "@/lib/kotiya-rules";
+import { SOFT } from "../rules/soft";
 import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, spreadLoad, thingLoad, type LoadData } from "@/lib/trips/day-load";
 import type { Leg } from "@/lib/trips/days";
 
 // ages: empty list = no age check, so planners must always send every guest's age
-export type Guest = { ages: number[]; month: number | null; nights: number; mustDo: string[] };
+// The optional fields are the new answers (needs, stops, first tile, chips, early flight); old callers leave them out and no rule fires.
+export type Guest = {
+  ages: number[]; month: number | null; nights: number; mustDo: string[];
+  needs?: ("noclimb" | "easy")[]; exclude?: string[]; include?: string[]; firstTile?: string | null; chips?: string[]; earlyFlight?: boolean;
+};
 
 export type HardRule = {
   id: string;
@@ -16,6 +21,8 @@ export type HardRule = {
   says: string;
   // a requirement id of research/kotiya-2/chatgpt-207-decisions-2026-12-16.md, or a dated decisions.md line
   decided: string;
+  // its id in the research catalogue (H01-H18, C01-C09, S01-S06; master research §17), or "—" when none fits
+  ref: string;
   // where it fails ("" lines are never returned): a stop, a thing or "day N"
   check: (it: Itinerary, k: Knowledge, g: Guest) => string[];
 };
@@ -43,26 +50,37 @@ function loadData(k: Knowledge): LoadData {
   return { legs, coords, things, points };
 }
 
+const isAirportDay = (d: ItineraryDay) => d.stop === "airport" || d.from === "airport";
+
+/** The thing is closed in month m: month rows win; with none, `months` (Kotiya 1) is the fallback. */
+const closedIn = (t: KThing, m: number) => (Object.keys(t.monthScores).length ? !!t.monthScores[m]?.closed : t.months != null && !t.months.includes(m));
+
+/** The minutes of road of a day, counted like dayLimit: no road on the Ella train day. */
+const roadOf = (d: ItineraryDay, k: Knowledge) => {
+  const train = d.items.some((i) => i.kind !== "free" && REPLACES_DRIVE.has(i.thing));
+  return d.from && d.from !== d.stop && !train ? (legOf(k, d.from, d.stop)?.minutes ?? 0) : 0;
+};
+
 const moves = (it: Itinerary) => it.days.filter((d) => d.from && d.from !== d.stop);
 
 export const HARD: HardRule[] = [
   {
-    id: "nightsAddUp", kind: "hard", decided: "S07-15",
+    id: "nightsAddUp", kind: "hard", ref: "H01", decided: "S07-15",
     says: "The nights of all stays add up to the trip's nights.",
     check: (it) => (it.stays.reduce((a, s) => a + s.nights, 0) === it.totalNights ? [] : ["totalNights"]),
   },
   {
-    id: "askedNights", kind: "hard", decided: "S07-15",
+    id: "askedNights", kind: "hard", ref: "H01", decided: "S07-15",
     says: "The trip has the nights the guest asked for.",
     check: (it, _k, g) => (it.totalNights === g.nights ? [] : ["totalNights"]),
   },
   {
-    id: "knownStops", kind: "hard", decided: "S10-10",
+    id: "knownStops", kind: "hard", ref: "H02", decided: "S10-10",
     says: "Every stop in the trip is a stop we know.",
     check: (it, k) => [...new Set([...it.stays.map((s) => s.stop), ...it.days.flatMap((d) => [d.stop, ...(d.from ? [d.from] : [])])])].filter((s) => !k.stops[s]),
   },
   {
-    id: "stopNights", kind: "conditional", decided: "S02-04, S02-05, S07-02",
+    id: "stopNights", kind: "conditional", ref: "C01, C02", decided: "S02-04, S02-05, S07-02",
     says: "Nights at a stop stay between its minimum and maximum. Over the maximum only when the maximum is not strict and the stay says why.",
     check: (it, k) => Object.entries(nightsAt(it)).filter(([id, n]) => {
       const s = k.stops[id];
@@ -72,29 +90,27 @@ export const HARD: HardRule[] = [
     }).map(([id]) => id),
   },
   {
-    id: "legAllowed", kind: "hard", decided: "S05-02",
+    id: "legAllowed", kind: "hard", ref: "H03", decided: "S05-02",
     says: "Every move between stops uses a road leg that is allowed.",
     check: (it, k) => moves(it).filter((d) => !legOf(k, d.from as string, d.stop)?.allowed).map((d) => `day ${d.n}`),
   },
   {
-    id: "dayLimit", kind: "hard", decided: "S05-03, S05-05, decisions.md 2026-12-17 point 5",
-    says: `A day is at most ${DAY_LIMIT / 60} hours and has at most ${DRIVE_LIMIT / 60} hours of driving (a day to or from the airport is exempt).`,
+    id: "dayLimit", kind: "hard", ref: "H04, H05", decided: "S05-03, S05-05, decisions.md 2026-12-17 point 5",
+    says: `A day is at most ${DAY_LIMIT / 60} hours and has at most ${DRIVE_LIMIT / 60} hours of driving (an airport day is judged too; airportDays asks less of it).`,
     check: (it, k) => {
       const d0 = loadData(k);
       return it.days.filter((d) => {
-        if (d.stop === "airport" || d.from === "airport") return false;
         // "free" is protected free time, not a thing: the trip page has no such item, so it adds no load and is skipped.
         const used = d.items.filter((i) => i.kind !== "free");
         // like dayLoad in day-load.ts: a day with the Ella train has no road (the bags go by road, the guest by train)
-        const train = used.some((i) => REPLACES_DRIVE.has(i.thing));
-        const road = d.from && d.from !== d.stop && !train ? (legOf(k, d.from, d.stop)?.minutes ?? 0) : 0;
+        const road = roadOf(d, k);
         const loads = used.map((i) => thingLoad(i.thing, d.stop, d0, d.from ?? undefined));
         return spreadLoad(road, loads, 1).over;
       }).map((d) => `day ${d.n}`);
     },
   },
   {
-    id: "openInMonth", kind: "hard", decided: "S06-07",
+    id: "openInMonth", kind: "hard", ref: "H07", decided: "S06-07",
     says: "No thing is planned in a month it is closed, and no stop in a month it is closed.",
     check: (it, k) => {
       const m = it.month;
@@ -103,15 +119,14 @@ export const HARD: HardRule[] = [
         const t = k.things[x.id];
         if (!t) return false;
         // Kotiya 2 month rows win (rafting is open all year, Dulan 2026-12-17); Kotiya 1 months are the fallback
-        if (Object.keys(t.monthScores).length) return !!t.monthScores[m]?.closed;
-        return t.months != null && !t.months.includes(m);
+        return closedIn(t, m);
       }).map((x) => x.id);
       const stops = it.stays.filter((s) => k.stops[s.stop]?.months[m]?.closed).map((s) => s.stop);
       return [...new Set([...things, ...stops])];
     },
   },
   {
-    id: "ageLimit", kind: "hard", decided: "S09-07",
+    id: "ageLimit", kind: "hard", ref: "H08", decided: "S09-07",
     says: "No guest is younger than the minimum age of a thing in the trip.",
     check: (it, k, g) => {
       const youngest = g.ages.length ? Math.min(...g.ages) : Infinity;
@@ -119,16 +134,82 @@ export const HARD: HardRule[] = [
     },
   },
   {
-    id: "beachStay", kind: "hard", decided: "decisions.md 2026-12-11",
+    id: "beachStay", kind: "hard", ref: "C02", decided: "decisions.md 2026-12-11",
     says: `At most ${RULES.beachStay.value} nights in one beach stop.`,
     check: (it, k) => Object.entries(nightsAt(it)).filter(([id, n]) => k.stops[id]?.kind === "beach" && n > RULES.beachStay.value).map(([id]) => id),
   },
   {
-    id: "mustDoKept", kind: "hard", decided: "S09-12",
+    id: "mustDoKept", kind: "hard", ref: "H12", decided: "S09-12",
     says: "Every must-do is in the trip, or the trip says why it is not.",
     check: (it, _k, g) => {
       const inTrip = new Set([...thingsOf(it).map((x) => x.id), ...it.stays.map((s) => s.stop)]);
       return g.mustDo.filter((id) => !inTrip.has(id) && !whyGiven(it, id));
+    },
+  },
+  {
+    id: "noHardClimbs", kind: "hard", ref: "H10", decided: "S09-16, decisions.md 2026-12-14, decisions.md 2026-12-17",
+    says: "With \"No hard climbs\" no Hard thing is planned; with \"Easy walking\" no Hard and no Moderate thing.",
+    check: (it, k, g) => {
+      const needs = g.needs ?? [];
+      if (!needs.length) return [];
+      const bad = (e: KThing["effort"]) => e === "Hard" || (needs.includes("easy") && e === "Moderate");
+      return [...new Set(thingsOf(it).map((x) => x.id))].filter((id) => k.things[id] && bad(k.things[id].effort));
+    },
+  },
+  {
+    id: "excludedStops", kind: "hard", ref: "H11", decided: "S09-11",
+    says: "A stop the guest excluded is not in the trip.",
+    check: (it, _k, g) => {
+      const ex = new Set(g.exclude ?? []);
+      return [...new Set([...it.stays.map((s) => s.stop), ...it.days.flatMap((d) => [d.stop, ...(d.from ? [d.from] : [])])])].filter((s) => ex.has(s));
+    },
+  },
+  {
+    id: "includedStops", kind: "hard", ref: "H11", decided: "S09-11",
+    says: "Every stop the guest asked for has a night in the trip, or the trip says why not.",
+    check: (it, _k, g) => (g.include ?? []).filter((id) => !nightsAt(it)[id] && !whyGiven(it, id)),
+  },
+  {
+    id: "firstTileStop", kind: "conditional", ref: "S02", decided: "decisions.md 2026-12-17 (carry-over rows 40 and 75)",
+    says: "The first feeling tile has at least one night at a stop with an open thing for it, unless no stop is open for it in the month.",
+    check: (it, k, g) => {
+      const tile = g.firstTile;
+      if (!tile) return [];
+      const m = it.month;
+      const hasOpenPrimary = (stop: string) => !(m != null && k.stops[stop]?.months[m]?.closed)
+        && Object.values(k.things).some((t) => t.stop === stop && plannable(t) && t.tags[tile] === "primary" && !(m != null && closedIn(t, m)));
+      if (!Object.keys(k.stops).some(hasOpenPrimary)) return [];
+      return it.stays.some((s) => s.nights > 0 && hasOpenPrimary(s.stop)) ? [] : [tile];
+    },
+  },
+  {
+    id: "chipKept", kind: "conditional", ref: "H12", decided: "decisions.md 2026-12-17 (Q3)",
+    says: "Each chip the guest tapped has its thing in the trip, or the trip says why not.",
+    check: (it, k, g) => {
+      const inTrip = new Set(thingsOf(it).map((x) => x.id));
+      return (g.chips ?? []).filter((c) => !Object.values(k.things).some((t) => t.chip === c && inTrip.has(t.id)) && !whyGiven(it, "chip-" + c)).map((c) => "chip-" + c);
+    },
+  },
+  {
+    id: "airportDays", kind: "hard", ref: "H14", decided: "decisions.md 2026-12-18",
+    says: `A day that starts or ends at the airport has at most ${SOFT.airportDrive.value} minutes of road. With an early flight the last night is at the airport.`,
+    check: (it, k, g) => {
+      const long = it.days.filter((d) => isAirportDay(d) && roadOf(d, k) > SOFT.airportDrive.value).map((d) => `day ${d.n}`);
+      const last = it.stays[it.stays.length - 1];
+      return g.earlyFlight && last?.stop !== "airport" ? [...long, "last night"] : long;
+    },
+  },
+  {
+    id: "plannableOnly", kind: "hard", ref: "H17", decided: "decisions.md 2026-12-18 (unknown is never free, open or safe; builder, to confirm with Dulan)",
+    says: "Every thing in the trip is live, has checked facts and is offered as paid or discovery.",
+    check: (it, k) => [...new Set(it.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing)))].filter((id) => !k.things[id] || !plannable(k.things[id])),
+  },
+  {
+    id: "variantOnce", kind: "hard", ref: "C08", decided: "decisions.md 2026-12-18 (variants; builder, to confirm with Dulan)",
+    says: "A thing and the main thing it is a variant of are never both in one trip.",
+    check: (it, k) => {
+      const ids = new Set(thingsOf(it).map((x) => x.id));
+      return [...ids].filter((id) => { const p = k.things[id]?.parent; return p != null && ids.has(p); });
     },
   },
 ];

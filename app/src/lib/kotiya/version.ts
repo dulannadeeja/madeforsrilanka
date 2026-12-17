@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import type { Itinerary } from "./types";
 
-export const ALGO_VERSION = "2.0.0";
-export const RULES_VERSION = "2.0.0";
+export const ALGO_VERSION = "2.1.0";
+export const RULES_VERSION = "2.1.0";
 
 // JSON with object keys sorted recursively; array order is kept.
 function stableStringify(value: unknown): string {
