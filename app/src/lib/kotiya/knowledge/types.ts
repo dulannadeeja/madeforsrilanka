@@ -41,7 +41,40 @@ export type KThing = {
   monthScores: Record<number, { score: number; closed: boolean }>;
   // tag id -> how strongly the thing fits it (thing_tags strength 2 = primary, 1 = secondary)
   tags: Record<string, "primary" | "secondary">;
+  // Catalogue layers (migration 0064). offer: what we do with it; facts: whether its facts are approved.
+  offer: "paid" | "discovery" | "specialist" | "editorial" | "withheld";
+  facts: "checked" | "draft" | "withheld";
+  // a variant's main thing; null = none
+  parent: string | null;
+  needsBooking: boolean;
+  // editorial only, never used by the planner
+  pillar: string | null;
+  // stop id -> one-way drive minutes from that stop (thing_drives); {} when none
+  drives: Record<string, number>;
+  // how popular it is, 0-100
+  popularity: number;
+  iconic: boolean;
+  // time slot of a day (sunrise, morning, midday, afternoon, evening); null = none
+  slot: string | null;
+  slotFixed: boolean;
+  // good with kids
+  kids: boolean;
+  // the "Anything special?" chip it answers; null = none
+  chip: string | null;
+  // things to do instead when this one is closed
+  openInstead: string[];
+  dayTrip: boolean;
+  // feeling words (experiences.feelings), for the romantic check
+  feelings: string[];
 };
+
+/** Only these are planned: live, facts checked, and offered as paid or discovery. A missing fact is never a pass. */
+export function plannable(t: KThing): boolean {
+  return t.live && t.facts === "checked" && (t.offer === "paid" || t.offer === "discovery");
+}
+
+// A thing to do on the way between two stops, entered by hand: quick, short or excursion detour
+export type KLegStop = { a: string; b: string; thing: string; band: "quick" | "short" | "excursion"; extra: number };
 
 // A stage of a route skeleton: a region, whether it is needed and its nights
 export type SkeletonStage = { region: string; required: boolean; minNights: number; maxNights: number };
@@ -69,5 +102,6 @@ export type Knowledge = {
   clusters: Record<string, KCluster>;
   skeletons: Record<string, KSkeleton>;
   tags: Record<string, KTag>;
+  legStops: KLegStop[];
   version: string;
 };

@@ -449,6 +449,20 @@
       "when": 1797539341562,
       "tag": "0063_hide_removed_products",
       "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1797540788527,
+      "tag": "0064_kotiya2_catalogue_fields",
+      "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1797540804154,
+      "tag": "0065_kotiya2_ahangama_point",
+      "breakpoints": true
     }
   ]
 }

@@ -78,6 +78,6 @@ Which rules now check real data (Phase 2 Task 6a): `ageLimit` (min ages are load
 
 ## Phase 3 list
 
-- The loader does not read `thing_drives` yet. `KThing.driveMinutes` still comes from `experiences`.
-- Ahangama keeps its old town map point (80.37) in the database. The approved draft says 5.973, 80.364. The two points are about 600 m apart.
-- The 0060 replay test no longer compares region names, because of the rename.
+- ~~The loader does not read `thing_drives` yet.~~ Done in Phase 3 Task 1: `KThing.drives` (stop id to one-way minutes) comes from `thing_drives`. `KThing.driveMinutes` still comes from `experiences`.
+- ~~Ahangama keeps its old town map point (80.37).~~ Done in Phase 3 Task 1: migration 0065 and the seed use the approved draft point (5.973, 80.364).
+- ~~The 0060 replay test no longer compares region names.~~ Done in Phase 3 Task 1: it compares the names to 0060's own SQL.
