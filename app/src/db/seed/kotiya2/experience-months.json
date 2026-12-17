@@ -1,0 +1,2148 @@
+{
+ "adams-peak": [
+  {
+   "month": 0,
+   "score": 95,
+   "closed": false,
+   "note": "Pilgrim season. Clear night climbs."
+  },
+  {
+   "month": 1,
+   "score": 95,
+   "closed": false,
+   "note": "Pilgrim season. Clear night climbs."
+  },
+  {
+   "month": 2,
+   "score": 95,
+   "closed": false,
+   "note": "Pilgrim season. Clear night climbs."
+  },
+  {
+   "month": 3,
+   "score": 75,
+   "closed": false,
+   "note": "Pilgrim season. Clear night climbs."
+  },
+  {
+   "month": 4,
+   "score": 75,
+   "closed": false,
+   "note": "Pilgrim season. Clear night climbs."
+  },
+  {
+   "month": 5,
+   "score": 0,
+   "closed": true,
+   "note": "Pilgrim season is over. Wet and slippery."
+  },
+  {
+   "month": 6,
+   "score": 0,
+   "closed": true,
+   "note": "Pilgrim season is over. Wet and slippery."
+  },
+  {
+   "month": 7,
+   "score": 0,
+   "closed": true,
+   "note": "Pilgrim season is over. Wet and slippery."
+  },
+  {
+   "month": 8,
+   "score": 0,
+   "closed": true,
+   "note": "Pilgrim season is over. Wet and slippery."
+  },
+  {
+   "month": 9,
+   "score": 0,
+   "closed": true,
+   "note": "Pilgrim season is over. Wet and slippery."
+  },
+  {
+   "month": 10,
+   "score": 0,
+   "closed": true,
+   "note": "Pilgrim season is over. Wet and slippery."
+  },
+  {
+   "month": 11,
+   "score": 75,
+   "closed": false,
+   "note": "Pilgrim season. Clear night climbs."
+  }
+ ],
+ "arugam-bay-surf": [
+  {
+   "month": 0,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Little surf, camps quiet."
+  },
+  {
+   "month": 1,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Little surf, camps quiet."
+  },
+  {
+   "month": 2,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Little surf, camps quiet."
+  },
+  {
+   "month": 3,
+   "score": 75,
+   "closed": false,
+   "note": "Surf season. Waves are steady."
+  },
+  {
+   "month": 4,
+   "score": 75,
+   "closed": false,
+   "note": "Surf season. Waves are steady."
+  },
+  {
+   "month": 5,
+   "score": 95,
+   "closed": false,
+   "note": "Surf season. Waves are steady."
+  },
+  {
+   "month": 6,
+   "score": 95,
+   "closed": false,
+   "note": "Surf season. Waves are steady."
+  },
+  {
+   "month": 7,
+   "score": 95,
+   "closed": false,
+   "note": "Surf season. Waves are steady."
+  },
+  {
+   "month": 8,
+   "score": 75,
+   "closed": false,
+   "note": "Surf season. Waves are steady."
+  },
+  {
+   "month": 9,
+   "score": 75,
+   "closed": false,
+   "note": "Surf season. Waves are steady."
+  },
+  {
+   "month": 10,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Little surf, camps quiet."
+  },
+  {
+   "month": 11,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Little surf, camps quiet."
+  }
+ ],
+ "balloon": [
+  {
+   "month": 0,
+   "score": 95,
+   "closed": false,
+   "note": "Calm dry mornings. Good flying."
+  },
+  {
+   "month": 1,
+   "score": 95,
+   "closed": false,
+   "note": "Calm dry mornings. Good flying."
+  },
+  {
+   "month": 2,
+   "score": 95,
+   "closed": false,
+   "note": "Calm dry mornings. Good flying."
+  },
+  {
+   "month": 3,
+   "score": 75,
+   "closed": false,
+   "note": "Calm dry mornings. Good flying."
+  },
+  {
+   "month": 4,
+   "score": 0,
+   "closed": true,
+   "note": "Not flown in this season."
+  },
+  {
+   "month": 5,
+   "score": 0,
+   "closed": true,
+   "note": "Not flown in this season."
+  },
+  {
+   "month": 6,
+   "score": 0,
+   "closed": true,
+   "note": "Not flown in this season."
+  },
+  {
+   "month": 7,
+   "score": 0,
+   "closed": true,
+   "note": "Not flown in this season."
+  },
+  {
+   "month": 8,
+   "score": 0,
+   "closed": true,
+   "note": "Not flown in this season."
+  },
+  {
+   "month": 9,
+   "score": 0,
+   "closed": true,
+   "note": "Not flown in this season."
+  },
+  {
+   "month": 10,
+   "score": 75,
+   "closed": false,
+   "note": "Calm dry mornings. Good flying."
+  },
+  {
+   "month": 11,
+   "score": 75,
+   "closed": false,
+   "note": "Calm dry mornings. Good flying."
+  }
+ ],
+ "batticaloa-lagoon": [
+  {
+   "month": 0,
+   "score": 0,
+   "closed": true,
+   "note": "Off season for the lagoon trips."
+  },
+  {
+   "month": 1,
+   "score": 0,
+   "closed": true,
+   "note": "Off season for the lagoon trips."
+  },
+  {
+   "month": 2,
+   "score": 0,
+   "closed": true,
+   "note": "Off season for the lagoon trips."
+  },
+  {
+   "month": 3,
+   "score": 75,
+   "closed": false,
+   "note": "Calm, dry months for the lagoon."
+  },
+  {
+   "month": 4,
+   "score": 75,
+   "closed": false,
+   "note": "Calm, dry months for the lagoon."
+  },
+  {
+   "month": 5,
+   "score": 95,
+   "closed": false,
+   "note": "Calm, dry months for the lagoon."
+  },
+  {
+   "month": 6,
+   "score": 95,
+   "closed": false,
+   "note": "Calm, dry months for the lagoon."
+  },
+  {
+   "month": 7,
+   "score": 95,
+   "closed": false,
+   "note": "Calm, dry months for the lagoon."
+  },
+  {
+   "month": 8,
+   "score": 75,
+   "closed": false,
+   "note": "Calm, dry months for the lagoon."
+  },
+  {
+   "month": 9,
+   "score": 0,
+   "closed": true,
+   "note": "Off season for the lagoon trips."
+  },
+  {
+   "month": 10,
+   "score": 0,
+   "closed": true,
+   "note": "Off season for the lagoon trips."
+  },
+  {
+   "month": 11,
+   "score": 0,
+   "closed": true,
+   "note": "Off season for the lagoon trips."
+  }
+ ],
+ "delft-nainativu-islands": [
+  {
+   "month": 0,
+   "score": 95,
+   "closed": false,
+   "note": "Calm sea. Ferry runs well."
+  },
+  {
+   "month": 1,
+   "score": 95,
+   "closed": false,
+   "note": "Calm sea. Ferry runs well."
+  },
+  {
+   "month": 2,
+   "score": 95,
+   "closed": false,
+   "note": "Calm sea. Ferry runs well."
+  },
+  {
+   "month": 3,
+   "score": 75,
+   "closed": false,
+   "note": "Calm sea. Ferry runs well."
+  },
+  {
+   "month": 4,
+   "score": 0,
+   "closed": true,
+   "note": "Sea is rough. Ferry may stop."
+  },
+  {
+   "month": 5,
+   "score": 0,
+   "closed": true,
+   "note": "Sea is rough. Ferry may stop."
+  },
+  {
+   "month": 6,
+   "score": 0,
+   "closed": true,
+   "note": "Sea is rough. Ferry may stop."
+  },
+  {
+   "month": 7,
+   "score": 0,
+   "closed": true,
+   "note": "Sea is rough. Ferry may stop."
+  },
+  {
+   "month": 8,
+   "score": 0,
+   "closed": true,
+   "note": "Sea is rough. Ferry may stop."
+  },
+  {
+   "month": 9,
+   "score": 75,
+   "closed": false,
+   "note": "Calm sea. Ferry runs well."
+  },
+  {
+   "month": 10,
+   "score": 75,
+   "closed": false,
+   "note": "Calm sea. Ferry runs well."
+  },
+  {
+   "month": 11,
+   "score": 75,
+   "closed": false,
+   "note": "Calm sea. Ferry runs well."
+  }
+ ],
+ "esala-perahera": [
+  {
+   "month": 0,
+   "score": 0,
+   "closed": true,
+   "note": "Only in July and August."
+  },
+  {
+   "month": 1,
+   "score": 0,
+   "closed": true,
+   "note": "Only in July and August."
+  },
+  {
+   "month": 2,
+   "score": 0,
+   "closed": true,
+   "note": "Only in July and August."
+  },
+  {
+   "month": 3,
+   "score": 0,
+   "closed": true,
+   "note": "Only in July and August."
+  },
+  {
+   "month": 4,
+   "score": 0,
+   "closed": true,
+   "note": "Only in July and August."
+  },
+  {
+   "month": 5,
+   "score": 0,
+   "closed": true,
+   "note": "Only in July and August."
+  },
+  {
+   "month": 6,
+   "score": 95,
+   "closed": false,
+   "note": "Perahera nights. Book early."
+  },
+  {
+   "month": 7,
+   "score": 95,
+   "closed": false,
+   "note": "Perahera nights. Book early."
+  },
+  {
+   "month": 8,
+   "score": 0,
+   "closed": true,
+   "note": "Only in July and August."
+  },
+  {
+   "month": 9,
+   "score": 0,
+   "closed": true,
+   "note": "Only in July and August."
+  },
+  {
+   "month": 10,
+   "score": 0,
+   "closed": true,
+   "note": "Only in July and August."
+  },
+  {
+   "month": 11,
+   "score": 0,
+   "closed": true,
+   "note": "Only in July and August."
+  }
+ ],
+ "hikkaduwa-snorkel": [
+  {
+   "month": 0,
+   "score": 95,
+   "closed": false,
+   "note": "Calm, clear water for snorkelling."
+  },
+  {
+   "month": 1,
+   "score": 95,
+   "closed": false,
+   "note": "Calm, clear water for snorkelling."
+  },
+  {
+   "month": 2,
+   "score": 95,
+   "closed": false,
+   "note": "Calm, clear water for snorkelling."
+  },
+  {
+   "month": 3,
+   "score": 75,
+   "closed": false,
+   "note": "Calm, clear water for snorkelling."
+  },
+  {
+   "month": 4,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. No snorkel trips."
+  },
+  {
+   "month": 5,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. No snorkel trips."
+  },
+  {
+   "month": 6,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. No snorkel trips."
+  },
+  {
+   "month": 7,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. No snorkel trips."
+  },
+  {
+   "month": 8,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. No snorkel trips."
+  },
+  {
+   "month": 9,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. No snorkel trips."
+  },
+  {
+   "month": 10,
+   "score": 75,
+   "closed": false,
+   "note": "Calm, clear water for snorkelling."
+  },
+  {
+   "month": 11,
+   "score": 75,
+   "closed": false,
+   "note": "Calm, clear water for snorkelling."
+  }
+ ],
+ "hiriketiya": [
+  {
+   "month": 0,
+   "score": 95,
+   "closed": false,
+   "note": "Surf season. Small bay is busy."
+  },
+  {
+   "month": 1,
+   "score": 95,
+   "closed": false,
+   "note": "Surf season. Small bay is busy."
+  },
+  {
+   "month": 2,
+   "score": 75,
+   "closed": false,
+   "note": "Surf season. Small bay is busy."
+  },
+  {
+   "month": 3,
+   "score": 75,
+   "closed": false,
+   "note": "Surf season. Small bay is busy."
+  },
+  {
+   "month": 4,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Sea is rough."
+  },
+  {
+   "month": 5,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Sea is rough."
+  },
+  {
+   "month": 6,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Sea is rough."
+  },
+  {
+   "month": 7,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Sea is rough."
+  },
+  {
+   "month": 8,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Sea is rough."
+  },
+  {
+   "month": 9,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Sea is rough."
+  },
+  {
+   "month": 10,
+   "score": 75,
+   "closed": false,
+   "note": "Surf season. Small bay is busy."
+  },
+  {
+   "month": 11,
+   "score": 95,
+   "closed": false,
+   "note": "Surf season. Small bay is busy."
+  }
+ ],
+ "kalpitiya-dolphins": [
+  {
+   "month": 0,
+   "score": 95,
+   "closed": false,
+   "note": "Dolphin season. Calm sea."
+  },
+  {
+   "month": 1,
+   "score": 95,
+   "closed": false,
+   "note": "Dolphin season. Calm sea."
+  },
+  {
+   "month": 2,
+   "score": 75,
+   "closed": false,
+   "note": "Dolphin season. Calm sea."
+  },
+  {
+   "month": 3,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Dolphins are far out."
+  },
+  {
+   "month": 4,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Dolphins are far out."
+  },
+  {
+   "month": 5,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Dolphins are far out."
+  },
+  {
+   "month": 6,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Dolphins are far out."
+  },
+  {
+   "month": 7,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Dolphins are far out."
+  },
+  {
+   "month": 8,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Dolphins are far out."
+  },
+  {
+   "month": 9,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Dolphins are far out."
+  },
+  {
+   "month": 10,
+   "score": 75,
+   "closed": false,
+   "note": "Dolphin season. Calm sea."
+  },
+  {
+   "month": 11,
+   "score": 95,
+   "closed": false,
+   "note": "Dolphin season. Calm sea."
+  }
+ ],
+ "kalpitiya-kitesurfing": [
+  {
+   "month": 0,
+   "score": 95,
+   "closed": false,
+   "note": "Wind is good for kites."
+  },
+  {
+   "month": 1,
+   "score": 95,
+   "closed": false,
+   "note": "Wind is good for kites."
+  },
+  {
+   "month": 2,
+   "score": 75,
+   "closed": false,
+   "note": "Wind is good for kites."
+  },
+  {
+   "month": 3,
+   "score": 0,
+   "closed": true,
+   "note": "Wind is too weak or too wild."
+  },
+  {
+   "month": 4,
+   "score": 75,
+   "closed": false,
+   "note": "Wind is good for kites."
+  },
+  {
+   "month": 5,
+   "score": 95,
+   "closed": false,
+   "note": "Wind is good for kites."
+  },
+  {
+   "month": 6,
+   "score": 95,
+   "closed": false,
+   "note": "Wind is good for kites."
+  },
+  {
+   "month": 7,
+   "score": 95,
+   "closed": false,
+   "note": "Wind is good for kites."
+  },
+  {
+   "month": 8,
+   "score": 95,
+   "closed": false,
+   "note": "Wind is good for kites."
+  },
+  {
+   "month": 9,
+   "score": 40,
+   "closed": false,
+   "note": "Wind is getting weak. Some days are good."
+  },
+  {
+   "month": 10,
+   "score": 0,
+   "closed": true,
+   "note": "Wind is too weak or too wild."
+  },
+  {
+   "month": 11,
+   "score": 75,
+   "closed": false,
+   "note": "Wind is good for kites."
+  }
+ ],
+ "kaudulla": [
+  {
+   "month": 0,
+   "score": 0,
+   "closed": true,
+   "note": "Elephants are elsewhere. Not open."
+  },
+  {
+   "month": 1,
+   "score": 0,
+   "closed": true,
+   "note": "Elephants are elsewhere. Not open."
+  },
+  {
+   "month": 2,
+   "score": 0,
+   "closed": true,
+   "note": "Elephants are elsewhere. Not open."
+  },
+  {
+   "month": 3,
+   "score": 0,
+   "closed": true,
+   "note": "Elephants are elsewhere. Not open."
+  },
+  {
+   "month": 4,
+   "score": 0,
+   "closed": true,
+   "note": "Elephants are elsewhere. Not open."
+  },
+  {
+   "month": 5,
+   "score": 0,
+   "closed": true,
+   "note": "Elephants are elsewhere. Not open."
+  },
+  {
+   "month": 6,
+   "score": 0,
+   "closed": true,
+   "note": "Elephants are elsewhere. Not open."
+  },
+  {
+   "month": 7,
+   "score": 75,
+   "closed": false,
+   "note": "Elephants gather at the lake."
+  },
+  {
+   "month": 8,
+   "score": 95,
+   "closed": false,
+   "note": "Elephants gather at the lake."
+  },
+  {
+   "month": 9,
+   "score": 95,
+   "closed": false,
+   "note": "Elephants gather at the lake."
+  },
+  {
+   "month": 10,
+   "score": 95,
+   "closed": false,
+   "note": "Elephants gather at the lake."
+  },
+  {
+   "month": 11,
+   "score": 75,
+   "closed": false,
+   "note": "Elephants gather at the lake."
+  }
+ ],
+ "minneriya": [
+  {
+   "month": 0,
+   "score": 0,
+   "closed": true,
+   "note": "No gathering this month."
+  },
+  {
+   "month": 1,
+   "score": 0,
+   "closed": true,
+   "note": "No gathering this month."
+  },
+  {
+   "month": 2,
+   "score": 0,
+   "closed": true,
+   "note": "No gathering this month."
+  },
+  {
+   "month": 3,
+   "score": 0,
+   "closed": true,
+   "note": "No gathering this month."
+  },
+  {
+   "month": 4,
+   "score": 0,
+   "closed": true,
+   "note": "No gathering this month."
+  },
+  {
+   "month": 5,
+   "score": 0,
+   "closed": true,
+   "note": "No gathering this month."
+  },
+  {
+   "month": 6,
+   "score": 75,
+   "closed": false,
+   "note": "Gathering time. Elephants at the lake."
+  },
+  {
+   "month": 7,
+   "score": 95,
+   "closed": false,
+   "note": "Gathering time. Elephants at the lake."
+  },
+  {
+   "month": 8,
+   "score": 95,
+   "closed": false,
+   "note": "Gathering time. Elephants at the lake."
+  },
+  {
+   "month": 9,
+   "score": 75,
+   "closed": false,
+   "note": "Gathering time. Elephants at the lake."
+  },
+  {
+   "month": 10,
+   "score": 0,
+   "closed": true,
+   "note": "No gathering this month."
+  },
+  {
+   "month": 11,
+   "score": 0,
+   "closed": true,
+   "note": "No gathering this month."
+  }
+ ],
+ "nilaveli-marble-beach": [
+  {
+   "month": 0,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Rough sea, boats stop."
+  },
+  {
+   "month": 1,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Rough sea, boats stop."
+  },
+  {
+   "month": 2,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Rough sea, boats stop."
+  },
+  {
+   "month": 3,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Rough sea, boats stop."
+  },
+  {
+   "month": 4,
+   "score": 75,
+   "closed": false,
+   "note": "Calm, clear water."
+  },
+  {
+   "month": 5,
+   "score": 95,
+   "closed": false,
+   "note": "Calm, clear water."
+  },
+  {
+   "month": 6,
+   "score": 95,
+   "closed": false,
+   "note": "Calm, clear water."
+  },
+  {
+   "month": 7,
+   "score": 95,
+   "closed": false,
+   "note": "Calm, clear water."
+  },
+  {
+   "month": 8,
+   "score": 75,
+   "closed": false,
+   "note": "Calm, clear water."
+  },
+  {
+   "month": 9,
+   "score": 75,
+   "closed": false,
+   "note": "Calm, clear water."
+  },
+  {
+   "month": 10,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Rough sea, boats stop."
+  },
+  {
+   "month": 11,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Rough sea, boats stop."
+  }
+ ],
+ "pasikudah-water-sports": [
+  {
+   "month": 0,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Water sports stop."
+  },
+  {
+   "month": 1,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Water sports stop."
+  },
+  {
+   "month": 2,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Water sports stop."
+  },
+  {
+   "month": 3,
+   "score": 75,
+   "closed": false,
+   "note": "Shallow bay is calm."
+  },
+  {
+   "month": 4,
+   "score": 75,
+   "closed": false,
+   "note": "Shallow bay is calm."
+  },
+  {
+   "month": 5,
+   "score": 95,
+   "closed": false,
+   "note": "Shallow bay is calm."
+  },
+  {
+   "month": 6,
+   "score": 95,
+   "closed": false,
+   "note": "Shallow bay is calm."
+  },
+  {
+   "month": 7,
+   "score": 95,
+   "closed": false,
+   "note": "Shallow bay is calm."
+  },
+  {
+   "month": 8,
+   "score": 75,
+   "closed": false,
+   "note": "Shallow bay is calm."
+  },
+  {
+   "month": 9,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Water sports stop."
+  },
+  {
+   "month": 10,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Water sports stop."
+  },
+  {
+   "month": 11,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Water sports stop."
+  }
+ ],
+ "pigeon-island-snorkel": [
+  {
+   "month": 0,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Boats do not go."
+  },
+  {
+   "month": 1,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Boats do not go."
+  },
+  {
+   "month": 2,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Boats do not go."
+  },
+  {
+   "month": 3,
+   "score": 75,
+   "closed": false,
+   "note": "Calm sea. Boats run."
+  },
+  {
+   "month": 4,
+   "score": 75,
+   "closed": false,
+   "note": "Calm sea. Boats run."
+  },
+  {
+   "month": 5,
+   "score": 95,
+   "closed": false,
+   "note": "Calm sea. Boats run."
+  },
+  {
+   "month": 6,
+   "score": 95,
+   "closed": false,
+   "note": "Calm sea. Boats run."
+  },
+  {
+   "month": 7,
+   "score": 95,
+   "closed": false,
+   "note": "Calm sea. Boats run."
+  },
+  {
+   "month": 8,
+   "score": 75,
+   "closed": false,
+   "note": "Calm sea. Boats run."
+  },
+  {
+   "month": 9,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Boats do not go."
+  },
+  {
+   "month": 10,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Boats do not go."
+  },
+  {
+   "month": 11,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Boats do not go."
+  }
+ ],
+ "rafting": [
+  {
+   "month": 0,
+   "score": 80,
+   "closed": false,
+   "note": "Good river level most days."
+  },
+  {
+   "month": 1,
+   "score": 80,
+   "closed": false,
+   "note": "Good river level most days."
+  },
+  {
+   "month": 2,
+   "score": 80,
+   "closed": false,
+   "note": "Good river level most days."
+  },
+  {
+   "month": 3,
+   "score": 80,
+   "closed": false,
+   "note": "Good river level most days."
+  },
+  {
+   "month": 4,
+   "score": 40,
+   "closed": false,
+   "note": "Heavy rain: the river can be too high. The guide checks on the day."
+  },
+  {
+   "month": 5,
+   "score": 40,
+   "closed": false,
+   "note": "Heavy rain: the river can be too high. The guide checks on the day."
+  },
+  {
+   "month": 6,
+   "score": 75,
+   "closed": false,
+   "note": "Good river level most days."
+  },
+  {
+   "month": 7,
+   "score": 75,
+   "closed": false,
+   "note": "Good river level most days."
+  },
+  {
+   "month": 8,
+   "score": 75,
+   "closed": false,
+   "note": "Good river level most days."
+  },
+  {
+   "month": 9,
+   "score": 40,
+   "closed": false,
+   "note": "Heavy rain: the river can be too high. The guide checks on the day."
+  },
+  {
+   "month": 10,
+   "score": 40,
+   "closed": false,
+   "note": "Heavy rain: the river can be too high. The guide checks on the day."
+  },
+  {
+   "month": 11,
+   "score": 70,
+   "closed": false,
+   "note": "Good river level most days."
+  }
+ ],
+ "snorkel": [
+  {
+   "month": 0,
+   "score": 95,
+   "closed": false,
+   "note": "Calm sea. Turtles often seen."
+  },
+  {
+   "month": 1,
+   "score": 95,
+   "closed": false,
+   "note": "Calm sea. Turtles often seen."
+  },
+  {
+   "month": 2,
+   "score": 75,
+   "closed": false,
+   "note": "Calm sea. Turtles often seen."
+  },
+  {
+   "month": 3,
+   "score": 75,
+   "closed": false,
+   "note": "Calm sea. Turtles often seen."
+  },
+  {
+   "month": 4,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. Turtles hard to see."
+  },
+  {
+   "month": 5,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. Turtles hard to see."
+  },
+  {
+   "month": 6,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. Turtles hard to see."
+  },
+  {
+   "month": 7,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. Turtles hard to see."
+  },
+  {
+   "month": 8,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. Turtles hard to see."
+  },
+  {
+   "month": 9,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. Turtles hard to see."
+  },
+  {
+   "month": 10,
+   "score": 75,
+   "closed": false,
+   "note": "Calm sea. Turtles often seen."
+  },
+  {
+   "month": 11,
+   "score": 95,
+   "closed": false,
+   "note": "Calm sea. Turtles often seen."
+  }
+ ],
+ "south-diving": [
+  {
+   "month": 0,
+   "score": 95,
+   "closed": false,
+   "note": "Calm sea. Good visibility."
+  },
+  {
+   "month": 1,
+   "score": 95,
+   "closed": false,
+   "note": "Calm sea. Good visibility."
+  },
+  {
+   "month": 2,
+   "score": 75,
+   "closed": false,
+   "note": "Calm sea. Good visibility."
+  },
+  {
+   "month": 3,
+   "score": 75,
+   "closed": false,
+   "note": "Calm sea. Good visibility."
+  },
+  {
+   "month": 4,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. Dive trips stop."
+  },
+  {
+   "month": 5,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. Dive trips stop."
+  },
+  {
+   "month": 6,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. Dive trips stop."
+  },
+  {
+   "month": 7,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. Dive trips stop."
+  },
+  {
+   "month": 8,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. Dive trips stop."
+  },
+  {
+   "month": 9,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. Dive trips stop."
+  },
+  {
+   "month": 10,
+   "score": 75,
+   "closed": false,
+   "note": "Calm sea. Good visibility."
+  },
+  {
+   "month": 11,
+   "score": 95,
+   "closed": false,
+   "note": "Calm sea. Good visibility."
+  }
+ ],
+ "trinco-whales": [
+  {
+   "month": 0,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Whale boats stop."
+  },
+  {
+   "month": 1,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Whale boats stop."
+  },
+  {
+   "month": 2,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Whale boats stop."
+  },
+  {
+   "month": 3,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Whale boats stop."
+  },
+  {
+   "month": 4,
+   "score": 75,
+   "closed": false,
+   "note": "Whale season off the east coast."
+  },
+  {
+   "month": 5,
+   "score": 95,
+   "closed": false,
+   "note": "Whale season off the east coast."
+  },
+  {
+   "month": 6,
+   "score": 95,
+   "closed": false,
+   "note": "Whale season off the east coast."
+  },
+  {
+   "month": 7,
+   "score": 95,
+   "closed": false,
+   "note": "Whale season off the east coast."
+  },
+  {
+   "month": 8,
+   "score": 75,
+   "closed": false,
+   "note": "Whale season off the east coast."
+  },
+  {
+   "month": 9,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Whale boats stop."
+  },
+  {
+   "month": 10,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Whale boats stop."
+  },
+  {
+   "month": 11,
+   "score": 0,
+   "closed": true,
+   "note": "Monsoon. Whale boats stop."
+  }
+ ],
+ "unawatuna-jungle-beach": [
+  {
+   "month": 0,
+   "score": 95,
+   "closed": false,
+   "note": "Calm sea for swimming."
+  },
+  {
+   "month": 1,
+   "score": 95,
+   "closed": false,
+   "note": "Calm sea for swimming."
+  },
+  {
+   "month": 2,
+   "score": 75,
+   "closed": false,
+   "note": "Calm sea for swimming."
+  },
+  {
+   "month": 3,
+   "score": 75,
+   "closed": false,
+   "note": "Calm sea for swimming."
+  },
+  {
+   "month": 4,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. Not safe to swim."
+  },
+  {
+   "month": 5,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. Not safe to swim."
+  },
+  {
+   "month": 6,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. Not safe to swim."
+  },
+  {
+   "month": 7,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. Not safe to swim."
+  },
+  {
+   "month": 8,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. Not safe to swim."
+  },
+  {
+   "month": 9,
+   "score": 0,
+   "closed": true,
+   "note": "Rough sea. Not safe to swim."
+  },
+  {
+   "month": 10,
+   "score": 75,
+   "closed": false,
+   "note": "Calm sea for swimming."
+  },
+  {
+   "month": 11,
+   "score": 95,
+   "closed": false,
+   "note": "Calm sea for swimming."
+  }
+ ],
+ "vankalai-flamingos": [
+  {
+   "month": 0,
+   "score": 95,
+   "closed": false,
+   "note": "Migrant birds are here."
+  },
+  {
+   "month": 1,
+   "score": 95,
+   "closed": false,
+   "note": "Migrant birds are here."
+  },
+  {
+   "month": 2,
+   "score": 95,
+   "closed": false,
+   "note": "Migrant birds are here."
+  },
+  {
+   "month": 3,
+   "score": 75,
+   "closed": false,
+   "note": "Migrant birds are here."
+  },
+  {
+   "month": 4,
+   "score": 0,
+   "closed": true,
+   "note": "Birds have gone north."
+  },
+  {
+   "month": 5,
+   "score": 0,
+   "closed": true,
+   "note": "Birds have gone north."
+  },
+  {
+   "month": 6,
+   "score": 0,
+   "closed": true,
+   "note": "Birds have gone north."
+  },
+  {
+   "month": 7,
+   "score": 0,
+   "closed": true,
+   "note": "Birds have gone north."
+  },
+  {
+   "month": 8,
+   "score": 0,
+   "closed": true,
+   "note": "Birds have gone north."
+  },
+  {
+   "month": 9,
+   "score": 0,
+   "closed": true,
+   "note": "Birds have gone north."
+  },
+  {
+   "month": 10,
+   "score": 0,
+   "closed": true,
+   "note": "Birds have gone north."
+  },
+  {
+   "month": 11,
+   "score": 75,
+   "closed": false,
+   "note": "Migrant birds are here."
+  }
+ ],
+ "vesak-lantern-festival": [
+  {
+   "month": 0,
+   "score": 0,
+   "closed": true,
+   "note": "Only in May."
+  },
+  {
+   "month": 1,
+   "score": 0,
+   "closed": true,
+   "note": "Only in May."
+  },
+  {
+   "month": 2,
+   "score": 0,
+   "closed": true,
+   "note": "Only in May."
+  },
+  {
+   "month": 3,
+   "score": 0,
+   "closed": true,
+   "note": "Only in May."
+  },
+  {
+   "month": 4,
+   "score": 95,
+   "closed": false,
+   "note": "Vesak lanterns. Only in May."
+  },
+  {
+   "month": 5,
+   "score": 0,
+   "closed": true,
+   "note": "Only in May."
+  },
+  {
+   "month": 6,
+   "score": 0,
+   "closed": true,
+   "note": "Only in May."
+  },
+  {
+   "month": 7,
+   "score": 0,
+   "closed": true,
+   "note": "Only in May."
+  },
+  {
+   "month": 8,
+   "score": 0,
+   "closed": true,
+   "note": "Only in May."
+  },
+  {
+   "month": 9,
+   "score": 0,
+   "closed": true,
+   "note": "Only in May."
+  },
+  {
+   "month": 10,
+   "score": 0,
+   "closed": true,
+   "note": "Only in May."
+  },
+  {
+   "month": 11,
+   "score": 0,
+   "closed": true,
+   "note": "Only in May."
+  }
+ ],
+ "weligama-surf": [
+  {
+   "month": 0,
+   "score": 95,
+   "closed": false,
+   "note": "Surf season. Gentle waves."
+  },
+  {
+   "month": 1,
+   "score": 95,
+   "closed": false,
+   "note": "Surf season. Gentle waves."
+  },
+  {
+   "month": 2,
+   "score": 75,
+   "closed": false,
+   "note": "Surf season. Gentle waves."
+  },
+  {
+   "month": 3,
+   "score": 75,
+   "closed": false,
+   "note": "Surf season. Gentle waves."
+  },
+  {
+   "month": 4,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Waves are messy."
+  },
+  {
+   "month": 5,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Waves are messy."
+  },
+  {
+   "month": 6,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Waves are messy."
+  },
+  {
+   "month": 7,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Waves are messy."
+  },
+  {
+   "month": 8,
+   "score": 0,
+   "closed": true,
+   "note": "Off season. Waves are messy."
+  },
+  {
+   "month": 9,
+   "score": 75,
+   "closed": false,
+   "note": "Surf season. Gentle waves."
+  },
+  {
+   "month": 10,
+   "score": 75,
+   "closed": false,
+   "note": "Surf season. Gentle waves."
+  },
+  {
+   "month": 11,
+   "score": 95,
+   "closed": false,
+   "note": "Surf season. Gentle waves."
+  }
+ ],
+ "whales": [
+  {
+   "month": 0,
+   "score": 95,
+   "closed": false,
+   "note": "Whale season in the south."
+  },
+  {
+   "month": 1,
+   "score": 95,
+   "closed": false,
+   "note": "Whale season in the south."
+  },
+  {
+   "month": 2,
+   "score": 75,
+   "closed": false,
+   "note": "Whale season in the south."
+  },
+  {
+   "month": 3,
+   "score": 75,
+   "closed": false,
+   "note": "Whale season in the south."
+  },
+  {
+   "month": 4,
+   "score": 0,
+   "closed": true,
+   "note": "Whales are not seen here now."
+  },
+  {
+   "month": 5,
+   "score": 0,
+   "closed": true,
+   "note": "Whales are not seen here now."
+  },
+  {
+   "month": 6,
+   "score": 0,
+   "closed": true,
+   "note": "Whales are not seen here now."
+  },
+  {
+   "month": 7,
+   "score": 0,
+   "closed": true,
+   "note": "Whales are not seen here now."
+  },
+  {
+   "month": 8,
+   "score": 0,
+   "closed": true,
+   "note": "Whales are not seen here now."
+  },
+  {
+   "month": 9,
+   "score": 0,
+   "closed": true,
+   "note": "Whales are not seen here now."
+  },
+  {
+   "month": 10,
+   "score": 75,
+   "closed": false,
+   "note": "Whale season in the south."
+  },
+  {
+   "month": 11,
+   "score": 95,
+   "closed": false,
+   "note": "Whale season in the south."
+  }
+ ],
+ "yala": [
+  {
+   "month": 0,
+   "score": 75,
+   "closed": false,
+   "note": "Park is open. Dry season sightings."
+  },
+  {
+   "month": 1,
+   "score": 95,
+   "closed": false,
+   "note": "Park is open. Dry season sightings."
+  },
+  {
+   "month": 2,
+   "score": 95,
+   "closed": false,
+   "note": "Park is open. Dry season sightings."
+  },
+  {
+   "month": 3,
+   "score": 75,
+   "closed": false,
+   "note": "Park is open. Dry season sightings."
+  },
+  {
+   "month": 4,
+   "score": 75,
+   "closed": false,
+   "note": "Park is open. Dry season sightings."
+  },
+  {
+   "month": 5,
+   "score": 95,
+   "closed": false,
+   "note": "Park is open. Dry season sightings."
+  },
+  {
+   "month": 6,
+   "score": 95,
+   "closed": false,
+   "note": "Park is open. Dry season sightings."
+  },
+  {
+   "month": 7,
+   "score": 75,
+   "closed": false,
+   "note": "Park is open. Dry season sightings."
+  },
+  {
+   "month": 8,
+   "score": 0,
+   "closed": true,
+   "note": "Park often closes for a break (Sep-Oct)."
+  },
+  {
+   "month": 9,
+   "score": 0,
+   "closed": true,
+   "note": "Park often closes for a break (Sep-Oct)."
+  },
+  {
+   "month": 10,
+   "score": 75,
+   "closed": false,
+   "note": "Park is open. Dry season sightings."
+  },
+  {
+   "month": 11,
+   "score": 75,
+   "closed": false,
+   "note": "Park is open. Dry season sightings."
+  }
+ ],
+ "horton-plains": [
+  {
+   "month": 0,
+   "score": 88,
+   "closed": false,
+   "note": "Clear dawn views. Cold."
+  },
+  {
+   "month": 1,
+   "score": 90,
+   "closed": false,
+   "note": "Clear dawn views. Cold."
+  },
+  {
+   "month": 2,
+   "score": 86,
+   "closed": false,
+   "note": "Mostly clear at dawn."
+  },
+  {
+   "month": 3,
+   "score": 66,
+   "closed": false,
+   "note": "Mist builds by mid-morning."
+  },
+  {
+   "month": 4,
+   "score": 48,
+   "closed": false,
+   "note": "Rain and mist. Views are rare."
+  },
+  {
+   "month": 5,
+   "score": 40,
+   "closed": false,
+   "note": "Wet and misty."
+  },
+  {
+   "month": 6,
+   "score": 42,
+   "closed": false,
+   "note": "Wet and windy. Views are rare."
+  },
+  {
+   "month": 7,
+   "score": 46,
+   "closed": false,
+   "note": "Some clear dawns."
+  },
+  {
+   "month": 8,
+   "score": 52,
+   "closed": false,
+   "note": "Some clear dawns."
+  },
+  {
+   "month": 9,
+   "score": 44,
+   "closed": false,
+   "note": "Afternoon rain. Go early."
+  },
+  {
+   "month": 10,
+   "score": 50,
+   "closed": false,
+   "note": "Wet. Views are rare."
+  },
+  {
+   "month": 11,
+   "score": 80,
+   "closed": false,
+   "note": "Dry spell. Clear dawns."
+  }
+ ],
+ "wilpattu-leopard-safari": [
+  {
+   "month": 0,
+   "score": 40,
+   "closed": false,
+   "note": "Sources differ. Some tracks may flood."
+  },
+  {
+   "month": 1,
+   "score": 60,
+   "closed": false,
+   "note": "Drying. Park is opening up."
+  },
+  {
+   "month": 2,
+   "score": 72,
+   "closed": false,
+   "note": "Dry. Good for leopards."
+  },
+  {
+   "month": 3,
+   "score": 76,
+   "closed": false,
+   "note": "Dry. Good for leopards."
+  },
+  {
+   "month": 4,
+   "score": 84,
+   "closed": false,
+   "note": "Dry. Many sightings at the lakes."
+  },
+  {
+   "month": 5,
+   "score": 90,
+   "closed": false,
+   "note": "Peak dry season. Many sightings."
+  },
+  {
+   "month": 6,
+   "score": 92,
+   "closed": false,
+   "note": "Peak dry season. Many sightings."
+  },
+  {
+   "month": 7,
+   "score": 92,
+   "closed": false,
+   "note": "Peak dry season. Many sightings."
+  },
+  {
+   "month": 8,
+   "score": 86,
+   "closed": false,
+   "note": "Dry. Lakes are low."
+  },
+  {
+   "month": 9,
+   "score": 60,
+   "closed": false,
+   "note": "Rain starts. Tracks get muddy."
+  },
+  {
+   "month": 10,
+   "score": 34,
+   "closed": false,
+   "note": "Sources differ. Flooding is possible."
+  },
+  {
+   "month": 11,
+   "score": 30,
+   "closed": false,
+   "note": "Sources differ. Flooding is possible."
+  }
+ ],
+ "kosgoda-turtles": [
+  {
+   "month": 0,
+   "score": 80,
+   "closed": false,
+   "note": "Hatchery is open all year."
+  },
+  {
+   "month": 1,
+   "score": 82,
+   "closed": false,
+   "note": "Hatchery is open all year."
+  },
+  {
+   "month": 2,
+   "score": 80,
+   "closed": false,
+   "note": "Hatchery is open all year."
+  },
+  {
+   "month": 3,
+   "score": 76,
+   "closed": false,
+   "note": "Hatchery is open all year."
+  },
+  {
+   "month": 4,
+   "score": 70,
+   "closed": false,
+   "note": "Hatchery is open. Rainy season."
+  },
+  {
+   "month": 5,
+   "score": 62,
+   "closed": false,
+   "note": "Hatchery is open. Rainy season."
+  },
+  {
+   "month": 6,
+   "score": 60,
+   "closed": false,
+   "note": "Hatchery is open. Rainy season."
+  },
+  {
+   "month": 7,
+   "score": 62,
+   "closed": false,
+   "note": "Hatchery is open all year."
+  },
+  {
+   "month": 8,
+   "score": 66,
+   "closed": false,
+   "note": "Hatchery is open all year."
+  },
+  {
+   "month": 9,
+   "score": 68,
+   "closed": false,
+   "note": "Hatchery is open all year."
+  },
+  {
+   "month": 10,
+   "score": 72,
+   "closed": false,
+   "note": "Hatchery is open all year."
+  },
+  {
+   "month": 11,
+   "score": 78,
+   "closed": false,
+   "note": "Hatchery is open all year."
+  }
+ ],
+ "rekawa-turtle-watch": [
+  {
+   "month": 0,
+   "score": 78,
+   "closed": false,
+   "note": "Turtles nest all year."
+  },
+  {
+   "month": 1,
+   "score": 80,
+   "closed": false,
+   "note": "Turtles nest all year. Busy."
+  },
+  {
+   "month": 2,
+   "score": 84,
+   "closed": false,
+   "note": "Peak nesting months."
+  },
+  {
+   "month": 3,
+   "score": 86,
+   "closed": false,
+   "note": "Peak nesting months."
+  },
+  {
+   "month": 4,
+   "score": 80,
+   "closed": false,
+   "note": "Peak nesting months."
+  },
+  {
+   "month": 5,
+   "score": 70,
+   "closed": false,
+   "note": "Turtles nest. Fewer than peak."
+  },
+  {
+   "month": 6,
+   "score": 62,
+   "closed": false,
+   "note": "Turtles nest. Fewer than peak."
+  },
+  {
+   "month": 7,
+   "score": 60,
+   "closed": false,
+   "note": "Turtles nest. Fewer than peak."
+  },
+  {
+   "month": 8,
+   "score": 62,
+   "closed": false,
+   "note": "Turtles nest all year."
+  },
+  {
+   "month": 9,
+   "score": 64,
+   "closed": false,
+   "note": "Turtles nest all year."
+  },
+  {
+   "month": 10,
+   "score": 68,
+   "closed": false,
+   "note": "Turtles nest all year."
+  },
+  {
+   "month": 11,
+   "score": 74,
+   "closed": false,
+   "note": "Turtles nest all year."
+  }
+ ]
+}

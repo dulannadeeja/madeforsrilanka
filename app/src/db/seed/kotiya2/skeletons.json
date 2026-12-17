@@ -1,0 +1,556 @@
+{
+  "island-classic": {
+    "name": "The Island Classic",
+    "plainLine": "Old cities, tea hills and the south coast beaches in 10 to 14 nights.",
+    "nights": {
+      "min": 10,
+      "max": 14
+    },
+    "stages": [
+      {
+        "region": "gateway",
+        "required": true,
+        "minNights": 0,
+        "maxNights": 1
+      },
+      {
+        "region": "culture",
+        "required": true,
+        "minNights": 3,
+        "maxNights": 4
+      },
+      {
+        "region": "hills",
+        "required": true,
+        "minNights": 2,
+        "maxNights": 3
+      },
+      {
+        "region": "wildlife",
+        "required": false,
+        "minNights": 1,
+        "maxNights": 2
+      },
+      {
+        "region": "south-coast",
+        "required": true,
+        "minNights": 3,
+        "maxNights": 5
+      }
+    ],
+    "directions": [
+      "clockwise",
+      "anticlockwise"
+    ],
+    "months": [
+      0,
+      1,
+      2,
+      3,
+      11
+    ],
+    "whoFor": [
+      "first-timers",
+      "couples",
+      "families",
+      "friends"
+    ],
+    "isSample": true
+  },
+  "summer-on-the-other-coast": {
+    "name": "Summer on the Other Shore",
+    "plainLine": "Old cities, hills and the east coast beaches, for the months when the south is wet.",
+    "nights": {
+      "min": 10,
+      "max": 14
+    },
+    "stages": [
+      {
+        "region": "gateway",
+        "required": true,
+        "minNights": 0,
+        "maxNights": 1
+      },
+      {
+        "region": "culture",
+        "required": true,
+        "minNights": 3,
+        "maxNights": 4
+      },
+      {
+        "region": "hills",
+        "required": true,
+        "minNights": 2,
+        "maxNights": 3
+      },
+      {
+        "region": "wildlife",
+        "required": false,
+        "minNights": 1,
+        "maxNights": 2
+      },
+      {
+        "region": "east-coast",
+        "required": true,
+        "minNights": 3,
+        "maxNights": 5
+      }
+    ],
+    "directions": [
+      "linear"
+    ],
+    "months": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "whoFor": [
+      "couples",
+      "families",
+      "friends",
+      "first-timers"
+    ],
+    "isSample": true
+  },
+  "coastal-living": {
+    "name": "Salt, Surf and Sunsets",
+    "plainLine": "Beach life on the south coast: cafes, surf and sunsets from one or two bases.",
+    "nights": {
+      "min": 7,
+      "max": 12
+    },
+    "stages": [
+      {
+        "region": "gateway",
+        "required": true,
+        "minNights": 0,
+        "maxNights": 1
+      },
+      {
+        "region": "south-coast",
+        "required": true,
+        "minNights": 3,
+        "maxNights": 6
+      },
+      {
+        "region": "south-coast",
+        "required": false,
+        "minNights": 2,
+        "maxNights": 6
+      }
+    ],
+    "directions": [
+      "linear"
+    ],
+    "months": [
+      0,
+      1,
+      2,
+      3,
+      9,
+      10,
+      11
+    ],
+    "whoFor": [
+      "couples",
+      "friends",
+      "solo"
+    ],
+    "isSample": true
+  },
+  "into-the-wild": {
+    "name": "Into the Wild",
+    "plainLine": "Safaris, elephants and rainforest, with a short rest in the old cities or hills.",
+    "nights": {
+      "min": 8,
+      "max": 12
+    },
+    "stages": [
+      {
+        "region": "gateway",
+        "required": true,
+        "minNights": 0,
+        "maxNights": 1
+      },
+      {
+        "region": "wildlife",
+        "required": true,
+        "minNights": 2,
+        "maxNights": 4
+      },
+      {
+        "region": "rainforest",
+        "required": true,
+        "minNights": 1,
+        "maxNights": 2
+      },
+      {
+        "region": "hills",
+        "required": false,
+        "minNights": 1,
+        "maxNights": 3
+      },
+      {
+        "region": "culture",
+        "required": false,
+        "minNights": 1,
+        "maxNights": 3
+      }
+    ],
+    "directions": [
+      "clockwise",
+      "anticlockwise",
+      "linear"
+    ],
+    "months": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9,
+      11
+    ],
+    "whoFor": [
+      "families",
+      "friends",
+      "solo",
+      "first-timers"
+    ],
+    "isSample": true
+  },
+  "a-little-island-magic": {
+    "name": "A Little Island Magic",
+    "plainLine": "A short trip of 5 to 7 nights: old cities and the tea hills.",
+    "nights": {
+      "min": 5,
+      "max": 7
+    },
+    "stages": [
+      {
+        "region": "gateway",
+        "required": true,
+        "minNights": 0,
+        "maxNights": 1
+      },
+      {
+        "region": "culture",
+        "required": true,
+        "minNights": 2,
+        "maxNights": 3
+      },
+      {
+        "region": "hills",
+        "required": true,
+        "minNights": 2,
+        "maxNights": 3
+      },
+      {
+        "region": "south-coast",
+        "required": false,
+        "minNights": 1,
+        "maxNights": 2
+      }
+    ],
+    "directions": [
+      "linear"
+    ],
+    "months": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11
+    ],
+    "whoFor": [
+      "first-timers",
+      "couples",
+      "solo",
+      "friends"
+    ],
+    "isSample": true
+  },
+  "the-whole-island-slowly": {
+    "name": "The Whole Island, Slowly",
+    "plainLine": "A long trip of 14 to 21 nights: old cities, tea hills, safari and the south coast, no rush.",
+    "nights": {
+      "min": 14,
+      "max": 21
+    },
+    "stages": [
+      {
+        "region": "gateway",
+        "required": true,
+        "minNights": 0,
+        "maxNights": 1
+      },
+      {
+        "region": "culture",
+        "required": true,
+        "minNights": 3,
+        "maxNights": 5
+      },
+      {
+        "region": "hills",
+        "required": true,
+        "minNights": 3,
+        "maxNights": 5
+      },
+      {
+        "region": "wildlife",
+        "required": true,
+        "minNights": 2,
+        "maxNights": 3
+      },
+      {
+        "region": "rainforest",
+        "required": false,
+        "minNights": 1,
+        "maxNights": 2
+      },
+      {
+        "region": "south-coast",
+        "required": true,
+        "minNights": 4,
+        "maxNights": 6
+      }
+    ],
+    "directions": [
+      "clockwise",
+      "anticlockwise"
+    ],
+    "months": [
+      0,
+      1,
+      2,
+      3,
+      11
+    ],
+    "whoFor": [
+      "couples",
+      "families",
+      "friends",
+      "older travellers"
+    ],
+    "isSample": true
+  },
+  "leopards-and-lagoons": {
+    "name": "Leopards and Lagoons",
+    "plainLine": "Wilpattu safari and Kalpitiya lagoon days, with the old cities.",
+    "nights": {
+      "min": 7,
+      "max": 10
+    },
+    "stages": [
+      {
+        "region": "gateway",
+        "required": true,
+        "minNights": 0,
+        "maxNights": 1
+      },
+      {
+        "region": "north-west",
+        "required": true,
+        "minNights": 3,
+        "maxNights": 6
+      },
+      {
+        "region": "culture",
+        "required": true,
+        "minNights": 2,
+        "maxNights": 3
+      }
+    ],
+    "directions": [
+      "linear"
+    ],
+    "months": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11
+    ],
+    "whoFor": [
+      "friends",
+      "couples",
+      "solo"
+    ],
+    "isSample": true
+  },
+  "slow-hearts-warm-sea": {
+    "name": "Slow Hearts, Warm Sea",
+    "plainLine": "Quiet tea hills, then a warm beach for two.",
+    "nights": {
+      "min": 7,
+      "max": 12
+    },
+    "stages": [
+      {
+        "region": "gateway",
+        "required": true,
+        "minNights": 0,
+        "maxNights": 1
+      },
+      {
+        "region": "hills",
+        "required": true,
+        "minNights": 2,
+        "maxNights": 4
+      },
+      {
+        "region": "culture",
+        "required": false,
+        "minNights": 1,
+        "maxNights": 2
+      },
+      {
+        "region": "south-coast",
+        "required": true,
+        "minNights": 4,
+        "maxNights": 6
+      }
+    ],
+    "directions": [
+      "linear"
+    ],
+    "months": [
+      0,
+      1,
+      2,
+      3,
+      11
+    ],
+    "whoFor": [
+      "couples"
+    ],
+    "isSample": true
+  },
+  "trails-and-thrills": {
+    "name": "Trails and Thrills",
+    "plainLine": "Rafting, hikes, surf and jungle days across the hills, rainforest and coast.",
+    "nights": {
+      "min": 7,
+      "max": 12
+    },
+    "stages": [
+      {
+        "region": "gateway",
+        "required": true,
+        "minNights": 0,
+        "maxNights": 1
+      },
+      {
+        "region": "rainforest",
+        "required": true,
+        "minNights": 1,
+        "maxNights": 2
+      },
+      {
+        "region": "hills",
+        "required": true,
+        "minNights": 2,
+        "maxNights": 4
+      },
+      {
+        "region": "wildlife",
+        "required": false,
+        "minNights": 1,
+        "maxNights": 2
+      },
+      {
+        "region": "south-coast",
+        "required": false,
+        "minNights": 2,
+        "maxNights": 4
+      }
+    ],
+    "directions": [
+      "linear"
+    ],
+    "months": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      11
+    ],
+    "whoFor": [
+      "friends",
+      "solo",
+      "couples"
+    ],
+    "isSample": true
+  },
+  "rest-and-renew": {
+    "name": "Rest and Renew",
+    "plainLine": "Calm days with Ayurveda, yoga and the sea, in one or two quiet places.",
+    "nights": {
+      "min": 7,
+      "max": 14
+    },
+    "stages": [
+      {
+        "region": "gateway",
+        "required": true,
+        "minNights": 0,
+        "maxNights": 1
+      },
+      {
+        "region": "south-coast",
+        "required": true,
+        "minNights": 3,
+        "maxNights": 6
+      },
+      {
+        "region": "hills",
+        "required": false,
+        "minNights": 2,
+        "maxNights": 4
+      },
+      {
+        "region": "south-coast",
+        "required": false,
+        "minNights": 2,
+        "maxNights": 6
+      }
+    ],
+    "directions": [
+      "linear"
+    ],
+    "months": [
+      0,
+      1,
+      2,
+      3,
+      9,
+      10,
+      11
+    ],
+    "whoFor": [
+      "couples",
+      "solo",
+      "older travellers"
+    ],
+    "isSample": true
+  }
+}

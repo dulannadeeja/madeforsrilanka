@@ -20,3 +20,56 @@ Rules that check nothing yet, because the data is empty: ageLimit (every min_age
 Counts above: beachStay in all is 1118 violations in 502 sets (rows 2 and 3); in total 676 sets show something.
 
 Checker fix found on the way: the checker first had no map points, so it counted side trips too long (surf-chill day 2 showed as over the limit while the trip page says it is fine). Fixed in commit "fix(kotiya): checker uses coordinates like the trip page".
+
+
+## Phase 2: stopNights on today's trips
+
+Test: the same property test (2000 answer sets, seed 42). With the approved Phase 2 stop nights loaded (decisions.md 2026-12-17), the `stopNights` rule now judges today's trips. It found 120 new keys (`stopNights|<trip>|<stop>`), all in `known-violations.json`. No other rule changed. The stop nights were not changed and the rule was not weakened.
+
+Words: "min-max" are the stop's nights from the approved data. "Nights seen" are the nights at the stop in the trips the test built (all visits added together). "Designed" = the nights on the ready trip's own page.
+
+Checked first for an adapter bug (wrong night count, a pass-through stop counted as a night, a stay split in two): none. The adapter counts the same days the trip page shows (`derive()`), so the numbers match what a guest sees. No adapter change.
+
+Causes:
+- designed stay over the max: nights seen = nights on the trip page. Dulan confirmed 2026-12-17 that designed stays are kept.
+- designed stay under the min: same.
+- Kotiya 1 adds beach nights over the max: Kotiya 1 adds up to 6 nights at one beach (its own cap) when the guest asks for more nights. Kotiya 2.0 max is 5 (Trincomalee 4).
+- Kotiya 1 stretches a stay over the max: Kotiya 1 gives the extra nights to hill, culture and park stops with no limit. Kotiya 2.0 stops at the max.
+- Kotiya 1 shortens a stay under the min: Kotiya 1 cuts nights when the guest asks for fewer nights. Kotiya 2.0 keeps the min.
+
+| Trip(s) | Stop | Nights seen | Min-max | Cause | Keys |
+| --- | --- | --- | --- | --- | --- |
+| ayurveda-retreat | bentota | 11 | 2-5 | designed stay over the max | 1 |
+| winter-sun | galle | 4-7 | 1-3 | designed stay over the max + Kotiya 1 adds beach nights over the max | 1 |
+| winter-sun | kandy | 4-7 | 1-3 | designed stay over the max + Kotiya 1 stretches a stay over the max | 1 |
+| grand-island | mirissa | 1-6 | 2-5 | designed stay over the max + Kotiya 1 shortens a stay under the min | 1 |
+| winter-sun | mirissa | 6-7 | 2-5 | designed stay over the max + Kotiya 1 adds beach nights over the max | 1 |
+| wildlife-birds | sinharaja | 3-5 | 1-2 | designed stay over the max + Kotiya 1 stretches a stay over the max | 1 |
+| winter-sun | tangalle | 6-7 | 2-5 | designed stay over the max + Kotiya 1 adds beach nights over the max | 1 |
+| summer-honeymoon | trinco | 1-6 | 2-4 | designed stay over the max + Kotiya 1 adds beach nights over the max + Kotiya 1 shortens a stay under the min | 1 |
+| summer-family | udawalawe | 2-5 | 1-1 | designed stay over the max + Kotiya 1 stretches a stay over the max | 1 |
+| big-kids-island | udawalawe | 2 | 1-1 | designed stay over the max | 1 |
+| wildlife-birds | yala | 3-6 | 1-2 | designed stay over the max + Kotiya 1 stretches a stay over the max | 1 |
+| ramayana-trail, wildlife-whales | mirissa | 1 | 2-5 | designed stay under the min | 2 |
+| culture-calm, full-island, grand-island, rapids-peaks-mist, slow-gentle, summer-family, summer-island, surf-chill | arugam | 6 | 2-5 | Kotiya 1 adds beach nights over the max | 8 |
+| big-kids-island, winter-sun | arugam | 1-7 | 2-5 | Kotiya 1 adds beach nights over the max + Kotiya 1 shortens a stay under the min | 2 |
+| ayurveda-retreat, beach-romance, full-island, grand-island, little-trackers, slow-gentle, surf-chill, wildlife-birds | galle | 4-6 | 1-3 | Kotiya 1 adds beach nights over the max | 8 |
+| ayurveda-retreat, christmas, full-island, grand-island, surf-chill, winter-sun | hikkaduwa | 4-6 | 1-3 | Kotiya 1 adds beach nights over the max | 6 |
+| ayurveda-retreat, christmas, full-island, rapids-peaks-mist | mirissa | 6 | 2-5 | Kotiya 1 adds beach nights over the max | 4 |
+| slow-gentle, surf-chill, wildlife-birds | mirissa | 1-6 | 2-5 | Kotiya 1 adds beach nights over the max + Kotiya 1 shortens a stay under the min | 3 |
+| big-kids-island, culture-calm, full-island, grand-island, summer-family, surf-chill, winter-sun | trinco | 5-8 | 2-4 | Kotiya 1 adds beach nights over the max | 7 |
+| green-season-east, slow-gentle, summer-island | trinco | 1-6 | 2-4 | Kotiya 1 adds beach nights over the max + Kotiya 1 shortens a stay under the min | 3 |
+| grand-island | anuradhapura | 3-5 | 0-2 | Kotiya 1 stretches a stay over the max | 1 |
+| big-kids-island, full-island, grand-island, hills-sea-breeze, honeymoon, rapids-peaks-mist, slow-gentle, summer-family, summer-island, surf-chill, tea-hills-trains, winter-sun | ella | 4-7 | 1-3 | Kotiya 1 stretches a stay over the max | 12 |
+| big-kids-island, culture-calm, culture-temples, family-island, full-island, giants-at-the-water, grand-island, kandy-perahera, kandy-stopover, kings-temples-tea, little-trackers, ramayana-trail, rapids-peaks-mist, slow-gentle, summer-family, summer-honeymoon, summer-island, tea-hills-trains | kandy | 4-6 | 1-3 | Kotiya 1 stretches a stay over the max | 18 |
+| culture-calm, family-island, full-island, ramayana-trail, rapids-peaks-mist, slow-gentle, summer-island | nuwara | 3-5 | 1-2 | Kotiya 1 stretches a stay over the max | 7 |
+| full-island, winter-sun | polonnaruwa | 3-5 | 0-2 | Kotiya 1 stretches a stay over the max | 2 |
+| deep-dive, family-island, full-island, giants-at-the-water, grand-island, green-season-east, honeymoon, kandy-perahera, kings-temples-tea, little-trackers, summer-family, summer-island, winter-sun | sigiriya | 4-7 | 1-3 | Kotiya 1 stretches a stay over the max | 13 |
+| wildlife-birds, wildlife-whales | udawalawe | 2-3 | 1-1 | Kotiya 1 stretches a stay over the max | 2 |
+| christmas, family-island, full-island, giants-at-the-water, grand-island, surf-chill, wildlife-whales | yala | 3-5 | 1-2 | Kotiya 1 stretches a stay over the max | 7 |
+| beach-romance, culture-calm, honeymoon | mirissa | 1 | 2-5 | Kotiya 1 shortens a stay under the min | 3 |
+| family-island | trinco | 1 | 2-4 | Kotiya 1 shortens a stay under the min | 1 |
+
+Total 120 keys. Kotiya 2.0 must not repeat any of them.
+
+Which rules now check real data (Phase 2 Task 6a): `ageLimit` (min ages are loaded), `stopNights` (nights per stop are loaded) and `openInMonth` for stops (`location_months` has 12 months for each of the 24 stops). `legAllowed` also sees the new roads (128 legs). `mustDoKept` is still not drawn by the test.

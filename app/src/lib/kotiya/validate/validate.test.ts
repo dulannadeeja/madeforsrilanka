@@ -25,6 +25,9 @@ const thing = (id: string, over: Partial<KThing> = {}): KThing => ({
 // seeded knowledge plus a few test things (own ids, so the seed does not matter)
 const know = (): Knowledge => {
   const k = structuredClone(seeded);
+  // These tests set the nights and months they need; the approved Phase 2 data (nights, month scores) is checked by the property test and Task 6b's data check.
+  for (const st of Object.values(k.stops)) { st.minNights = null; st.maxNights = null; st.months = {}; }
+  for (const th of Object.values(k.things)) th.monthScores = {};
   for (const x of [thing("t-short"), thing("t-nine", { timeText: "9 h" }), thing("t-hour", { timeText: "1 h" }), thing("t-70", { timeText: "70 min" }),
     thing("t-summer", { months: [6, 7] }), thing("t-kids", { minAge: 8 }), thing("train", { timeText: "3 h" })]) k.things[x.id] = x;
   return k;

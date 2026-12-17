@@ -1,4 +1,5 @@
 import { it, expect, beforeAll } from "vitest";
+import { eq } from "drizzle-orm";
 import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
@@ -15,13 +16,13 @@ beforeAll(async () => {
 }, 60_000);
 
 // Kotiya 2.0 knowledge loader (plan 2026-12-17, task 3)
-it("loads 17 stops with regions, legs in either order, things, and a stable version", async () => {
+it("loads 24 stops with regions, legs in either order, things, and a stable version", async () => {
   const k = await loadKnowledge(db);
   const stops = Object.values(k.stops);
-  expect(stops).toHaveLength(17);
+  expect(stops).toHaveLength(24);
   for (const s of stops) { expect(s.region).toBeTruthy(); expect(s.roles).toContain("stay"); expect(["beach", "hill", "other"]).toContain(s.kind); }
   expect(k.stops.ella.kind).toBe("hill");
-  expect(k.stops.ella.months).toEqual({}); // location_months is empty until Phase 2
+  expect(Object.keys(k.stops.ella.months)).toHaveLength(12); // location_months: the approved Phase 2 data
 
   const kl = legOf(k, "kandy", "ella");
   expect(kl).toBeDefined();
@@ -35,6 +36,7 @@ it("loads 17 stops with regions, legs in either order, things, and a stable vers
 });
 
 it("months come from location_months and change the version", async () => {
+  await db.delete(t.locationMonths).where(eq(t.locationMonths.placeId, "ella"));
   const before = await loadKnowledge(db);
   await db.insert(t.locationMonths).values({ placeId: "ella", month: 3, score: 80, closed: false });
   const k = await loadKnowledge(db);
@@ -55,9 +57,11 @@ it("marks live things: a hidden thing loads with live=false", async () => {
 it("thing month scores come from experience_months and change the version", async () => {
   const before = await loadKnowledge(db);
   const id = Object.keys(before.things)[0];
-  expect(before.things[id].monthScores).toEqual({});
+  await db.delete(t.experienceMonths).where(eq(t.experienceMonths.experienceId, id));
+  const before2 = await loadKnowledge(db);
+  expect(before2.things[id].monthScores).toEqual({});
   await db.insert(t.experienceMonths).values({ experienceId: id, month: 5, score: 40, closed: true });
   const k = await loadKnowledge(db);
   expect(k.things[id].monthScores).toEqual({ 5: { score: 40, closed: true } });
-  expect(k.version).not.toBe(before.version);
+  expect(k.version).not.toBe(before2.version);
 });

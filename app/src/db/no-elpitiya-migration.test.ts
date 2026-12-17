@@ -68,12 +68,13 @@ describe("No Elpitiya (migration 0044)", () => {
     for (const s of readFileSync("src/db/migrations/0058_new_wildlife_trip.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0058: the summer wildlife trip (Dulan, 2026-12-15)
     for (const s of readFileSync("src/db/migrations/0059_teen_family_trip.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0059: the summer trip for families with teens (Dulan, 2026-12-15)
     for (const s of readFileSync("src/db/migrations/0060_kotiya2_knowledge.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0060: regions and stay roles for the stops this test rebuilt (Kotiya 2.0)
+    for (const s of readFileSync("src/db/migrations/0061_kotiya2_data.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0061: nights, roles and clusters of the stops this test rebuilt (Kotiya 2.0)
     expect(await snap()).toBe(before);
     // Nothing names Elpitiya any more, not even the 4 hidden things (their place is "South coast").
     // Every table, so no text is missed.
     const tables = (await pg.query<{ t: string }>(`SELECT table_name AS t FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE'`)).rows;
     const shown = JSON.stringify(await Promise.all(tables.map(async ({ t }) => (await pg.query(`SELECT * FROM "${t}"`)).rows)));
     expect(shown).not.toMatch(/elpitiya|our village|our home/i);
-    expect((await pg.query(`SELECT id FROM experiences WHERE status = 'hidden' ORDER BY id`)).rows).toEqual(["cook", "elephant-ride", "falls", "homestay", "tube"].map((id) => ({ id }))); // + the elephant ride, hidden by 0051 (Dulan, 2026-12-13)
+    expect((await pg.query(`SELECT id FROM experiences WHERE status = 'hidden' ORDER BY id`)).rows).toEqual(["cook", "elephant-ride", "falls", "homestay", "polhena-snorkel", "tube"].map((id) => ({ id }))); // + the elephant ride, hidden by 0051 (Dulan, 2026-12-13) + the Polhena day trip, hidden by 0061 (2026-12-17)
   }, 120_000);
 });

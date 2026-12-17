@@ -12,11 +12,11 @@ const cmp = (x: string, y: string) => (x < y ? -1 : x > y ? 1 : 0);
 /**
  * Read the knowledge from the database into plain data (strings, numbers, booleans, arrays), sorted
  * the same way every time, so the same data always gives the same version.
- * Stops: places with a stop_kind (kind and coast as Kotiya 1 reads them, lib/data/stops.ts).
+ * Stops: places with a stay_kind (the 24 launch stops; the 17 old ones have stay_kind = stop_kind). Kotiya 1 reads stop_kind (lib/data/stops.ts), which the 7 new stops do not have, so it does not see them.
  */
 export async function loadKnowledge(db: Db): Promise<Knowledge> {
   const [places, months, legRows, exps, expMonths] = await Promise.all([
-    db.select().from(t.places).where(isNotNull(t.places.stopKind)).orderBy(asc(t.places.id)),
+    db.select().from(t.places).where(isNotNull(t.places.stayKind)).orderBy(asc(t.places.id)),
     db.select().from(t.locationMonths),
     db.select().from(t.roadLegs),
     db.select().from(t.experiences).orderBy(asc(t.experiences.id)),
@@ -30,7 +30,7 @@ export async function loadKnowledge(db: Db): Promise<Knowledge> {
       region: p.regionId ?? null,
       cluster: p.clusterId ?? null,
       roles: [...(p.roles ?? [])].sort(cmp),
-      kind: p.stopKind as KStop["kind"],
+      kind: p.stayKind as KStop["kind"],
       coast: (p.coast as KStop["coast"]) ?? null,
       minNights: p.minNights ?? null,
       idealNights: p.idealNights ?? null,

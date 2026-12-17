@@ -8,37 +8,47 @@ import * as t from "./schema";
 import { seed } from "./seed/seed";
 import STOPS from "./seed/stops.json";
 import REGIONS from "./seed/regions.json";
+import K2STOPS from "./seed/kotiya2/stops.json";
+
+const OLD17 = Object.keys(STOPS.stops);
+const NEW7 = ["ahangama", "hiriketiya", "pasikudah", "kalpitiya", "haputale", "kitulgala", "wilpattu"];
+const sqlOf = (name: RegExp) => {
+  const file = readdirSync("src/db/migrations").find((f) => name.test(f));
+  expect(file).toBeTruthy();
+  return readFileSync(`src/db/migrations/${file}`, "utf8").split("--> statement-breakpoint").filter((s) => s.trim());
+};
 
 // Kotiya 2.0 core knowledge tables (plan 2026-12-17, task 2): regions, stop regions and roles from the seed; the migration is safe twice.
-it("regions: the seed fills 7 regions, every stop gets a region and the stay role; the migration runs again unchanged", async () => {
+it("regions: the seed fills 8 regions, every stop gets a region and the stay role; the migration runs again unchanged", async () => {
   const pg = new PGlite(), db = drizzle(pg, { schema: t });
   await migrate(db, { migrationsFolder: "src/db/migrations" });
   await seed(db);
 
-  expect(Number((await pg.query<{ n: string }>(`SELECT count(*) AS n FROM regions`)).rows[0].n)).toBe(7);
+  expect(Number((await pg.query<{ n: string }>(`SELECT count(*) AS n FROM regions`)).rows[0].n)).toBe(8);
   const listed = Object.values(REGIONS.regions).flatMap((r) => r.stops).sort();
-  expect(listed).toEqual(Object.keys(STOPS.stops).sort()); // each stop in exactly one region
+  expect(listed).toEqual(Object.keys(K2STOPS).sort()); // each stop in exactly one region
   const bad = (await pg.query(`SELECT id FROM places WHERE stop_kind IS NOT NULL AND (region_id IS NULL OR NOT ('stay' = ANY(roles)))`)).rows;
   expect(bad).toEqual([]);
-  expect(Number((await pg.query<{ n: string }>(`SELECT count(*) AS n FROM places WHERE stop_kind IS NOT NULL`)).rows[0].n)).toBe(17);
+  expect(Number((await pg.query<{ n: string }>(`SELECT count(*) AS n FROM places WHERE stay_kind IS NOT NULL`)).rows[0].n)).toBe(24);
   await expect(pg.query(`INSERT INTO location_months (place_id, month, score) VALUES ('ella', 0, 101)`)).rejects.toThrow();
   await expect(pg.query(`INSERT INTO location_months (place_id, month, score) VALUES ('ella', 12, 50)`)).rejects.toThrow();
   await expect(pg.query(`INSERT INTO experience_months (experience_id, month, score) VALUES ('x', 0, -1)`)).rejects.toThrow();
 
+  // 0060's own data: the 7 Phase 1 regions and the 17 Phase 1 stops (0061 renames a region, adds the 8th and widens roles).
+  const old = OLD17.map((x) => `'${x}'`).join(",");
   const snap = async () => JSON.stringify([
-    (await pg.query(`SELECT * FROM regions ORDER BY id`)).rows,
-    (await pg.query(`SELECT id, region_id, roles FROM places ORDER BY id`)).rows]);
+    (await pg.query(`SELECT id, kind FROM regions WHERE id <> 'north-west' ORDER BY id`)).rows,
+    (await pg.query(`SELECT id, region_id, 'stay' = ANY(roles) AS stay FROM places WHERE id IN (${old}) ORDER BY id`)).rows]);
   const before = await snap();
-  const file = readdirSync("src/db/migrations").find((f) => /^0060_.*\.sql$/.test(f));
-  expect(file).toBeTruthy();
-  for (const s of readFileSync(`src/db/migrations/${file}`, "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
+  const m60 = sqlOf(/^0060_.*\.sql$/);
+  for (const s of m60) await pg.exec(s);
   expect(await snap()).toBe(before);
 
   // The live database before 0060's data: tables and columns exist, but no regions and no stop regions or roles.
   // (clusters and places.region_id have no data or no foreign key yet; clusters are empty, so regions can go.)
-  await pg.exec(`DELETE FROM regions; UPDATE places SET region_id = NULL, roles = '{}'`);
+  await pg.exec(`DELETE FROM clusters; DELETE FROM regions; UPDATE places SET region_id = NULL, roles = '{}'`);
   expect(await snap()).not.toBe(before);
-  for (let i = 0; i < 2; i++) for (const s of readFileSync(`src/db/migrations/${file}`, "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
+  for (let i = 0; i < 2; i++) for (const s of m60) await pg.exec(s);
   expect(await snap()).toBe(before);
 }, 60_000);
 
@@ -48,12 +58,84 @@ it("seed twice gives the same knowledge rows; every place region exists", async 
   await migrate(db, { migrationsFolder: "src/db/migrations" });
   await seed(db);
   const n = async (tbl: string) => Number((await pg.query<{ n: string }>(`SELECT count(*) AS n FROM ${tbl}`)).rows[0].n);
-  const base = await n("location_months");
-  await pg.exec(`INSERT INTO location_months (place_id, month, score) VALUES ('ella', 0, 50)`);
+  const base = await n("location_months"), baseEx = await n("experience_months");
+  expect(base).toBe(288);
+  await pg.exec(`INSERT INTO location_months (place_id, month, score) VALUES ('x', 0, 50)`);
   await pg.exec(`INSERT INTO experience_months (experience_id, month, score) VALUES ('x', 0, 50)`);
   await seed(db);
   expect(await n("location_months")).toBe(base);
-  expect(await n("experience_months")).toBe(0);
-  expect(await n("regions")).toBe(7);
+  expect(await n("experience_months")).toBe(baseEx);
+  expect(await n("regions")).toBe(8);
   expect(Number((await pg.query<{ n: string }>(`SELECT count(*) AS n FROM places WHERE region_id IS NOT NULL AND region_id NOT IN (SELECT id FROM regions)`)).rows[0].n)).toBe(0);
 }, 60_000);
+
+// Phase 2 task 6a: the approved knowledge is loaded by the seed and by migration 0061; both give the same rows.
+const KNOWLEDGE = [
+  `SELECT id, name, kind FROM regions ORDER BY id`,
+  `SELECT id, region_id, name FROM clusters ORDER BY id`,
+  `SELECT id, name, lat, lng, stop_kind, stay_kind, coast, extra_nights, region_id, cluster_id, roles, min_nights, ideal_nights, max_nights, max_strict, status, is_sample FROM places WHERE stay_kind IS NOT NULL ORDER BY id`,
+  `SELECT * FROM location_months ORDER BY place_id, month`,
+  `SELECT * FROM experience_months ORDER BY experience_id, month`,
+  `SELECT * FROM events ORDER BY id`,
+  `SELECT * FROM tags ORDER BY id`,
+  `SELECT * FROM thing_tags ORDER BY thing_id, tag_id`,
+  `SELECT * FROM skeletons ORDER BY id`,
+  `SELECT * FROM road_legs ORDER BY a, b`,
+  `SELECT * FROM thing_drives ORDER BY thing_id, stop_id`,
+  `SELECT place_id, level, name, is_partner_guesthouse, images, is_sample FROM hotels ORDER BY place_id, level`,
+  `SELECT id, status, name, place_label, place_id, region, lat, lng, is_day_trip, minutes, drive_stop, is_sample FROM experiences WHERE id = 'polhena-snorkel'`,
+];
+
+it("0061 loads the approved knowledge: the seed and the migration give the same rows, and the migration is safe twice and on the live database", async () => {
+  const pg = new PGlite(), db = drizzle(pg, { schema: t });
+  await migrate(db, { migrationsFolder: "src/db/migrations" });
+  await seed(db);
+  const n = async (tbl: string, where = "true") => Number((await pg.query<{ n: string }>(`SELECT count(*) AS n FROM ${tbl} WHERE ${where}`)).rows[0].n);
+
+  expect(await n("places", "stay_kind IS NOT NULL")).toBe(24);
+  expect(await n("places", "stop_kind IS NOT NULL")).toBe(17); // Kotiya 1 still sees only its 17 stops
+  expect(await n("places", `stop_kind IS NOT NULL AND id IN (${NEW7.map((x) => `'${x}'`).join(",")})`)).toBe(0);
+  expect(await n("places", "stay_kind IS NOT NULL AND (region_id IS NULL OR min_nights IS NULL OR ideal_nights IS NULL OR max_nights IS NULL OR cardinality(roles) = 0)")).toBe(0);
+  expect(await n("location_months")).toBe(288);
+  expect(await n("regions")).toBe(8);
+  expect((await pg.query<{ name: string }>(`SELECT name FROM regions WHERE id = 'rainforest'`)).rows[0].name).toBe("Rainforest and rivers");
+  expect(await n("regions", "id = 'north-west'")).toBe(1);
+  expect(await n("skeletons")).toBeGreaterThanOrEqual(8);
+  expect(await n("skeletons")).toBeLessThanOrEqual(12);
+  expect(await n("events")).toBe(4);
+  expect(await n("experience_months")).toBeGreaterThan(300);
+  expect(await n("road_legs", `a IN (${NEW7.map((x) => `'${x}'`).join(",")}) OR b IN (${NEW7.map((x) => `'${x}'`).join(",")})`)).toBe(128);
+  expect(await n("hotels", `place_id IN (${NEW7.map((x) => `'${x}'`).join(",")})`)).toBe(21);
+  expect((await pg.query<{ status: string }>(`SELECT status FROM experiences WHERE id = 'polhena-snorkel'`)).rows[0].status).toBe("hidden");
+  // Every row the AI drafted or estimated is a sample.
+  for (const q of ["location_months", "experience_months", "events", "skeletons"]) expect(await n(q, "NOT is_sample"), q).toBe(0);
+  expect(await n("places", `id IN (${NEW7.map((x) => `'${x}'`).join(",")}) AND NOT is_sample`)).toBe(0);
+  expect(await n("road_legs", `(a IN (${NEW7.map((x) => `'${x}'`).join(",")}) OR b IN (${NEW7.map((x) => `'${x}'`).join(",")})) AND NOT is_sample`)).toBe(0);
+  await expect(pg.query(`INSERT INTO events (id, name, months) VALUES ('x', 'x', ARRAY[12]::smallint[])`)).rejects.toThrow();
+
+  const snap = async () => JSON.stringify(await Promise.all(KNOWLEDGE.map(async (q) => (await pg.query(q)).rows)));
+  const seeded = await snap();
+  const m61 = sqlOf(/^0061_.*\.sql$/);
+  const replay = async () => { for (const s of m61) await pg.exec(s); };
+
+  // Replay on the seeded database: nothing changes, twice.
+  await replay(); expect(await snap()).toBe(seeded);
+  await replay(); expect(await snap()).toBe(seeded);
+
+  // The live database before 0061's data: 0060's tables and data, nothing else. Delete what 0061 inserts, reset what it updates.
+  const NEW = NEW7.map((x) => `'${x}'`).join(","), OLD = OLD17.map((x) => `'${x}'`).join(",");
+  await pg.exec(`
+    DELETE FROM thing_tags; DELETE FROM tags; DELETE FROM thing_drives; DELETE FROM skeletons; DELETE FROM clusters;
+    DELETE FROM location_months; DELETE FROM experience_months; DELETE FROM events;
+    DELETE FROM road_legs WHERE a IN (${NEW}) OR b IN (${NEW});
+    DELETE FROM hotels WHERE place_id IN (${NEW});
+    DELETE FROM experiences WHERE id = 'polhena-snorkel';
+    DELETE FROM places WHERE id IN ('hiriketiya','pasikudah','kalpitiya','wilpattu');
+    UPDATE places SET stay_kind = NULL, coast = NULL, region_id = NULL, cluster_id = NULL, roles = '{}', min_nights = NULL, ideal_nights = NULL, max_nights = NULL, max_strict = false WHERE id IN ('ahangama','haputale','kitulgala'); -- already towns for the own-hotel check
+    DELETE FROM regions WHERE id = 'north-west';
+    UPDATE regions SET name = 'Rainforest' WHERE id = 'rainforest';
+    UPDATE places SET stay_kind = NULL, cluster_id = NULL, roles = ARRAY['stay'], min_nights = NULL, ideal_nights = NULL, max_nights = NULL, max_strict = false WHERE id IN (${OLD});`);
+  expect(await snap()).not.toBe(seeded);
+  await replay(); await replay();
+  expect(await snap()).toBe(seeded);
+}, 120_000);

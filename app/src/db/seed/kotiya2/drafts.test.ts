@@ -1,4 +1,4 @@
-// Shape checks for the Phase 2 drafts (research/kotiya-2/phase2/), until Task 6 copies them next to this file.
+// Shape checks for the approved Phase 2 data in this folder (Task 6 copied it from research/kotiya-2/phase2/, which stays as the approved record).
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -8,11 +8,20 @@ import { migrate } from "drizzle-orm/pglite/migrator";
 import * as t from "../../schema";
 import { seed } from "../seed";
 
-const dir = path.resolve(__dirname, "../../../../../research/kotiya-2/phase2");
+const dir = __dirname;
+const researchDir = path.resolve(__dirname, "../../../../../research/kotiya-2/phase2");
 type Stop = { region: string; minNights: number; idealNights: number; maxNights: number; lat: number; lng: number; kind: string; coast: string | null; roles: string[]; maxStrict: boolean; isSample: boolean; sources: string[]; cluster: string | null };
 type Cluster = { region: string; stops: string[] };
 type Trip = { fromStop: string; lat: number; lng: number; minutes: number; isSample: boolean; sources: string[] };
 const read = (f: string) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+
+describe("seed copies equal the approved research files", () => {
+  for (const f of ["stops", "clusters", "location-months", "experience-months", "events", "skeletons", "tags", "day-trips"]) {
+    it(`${f}.json`, () => {
+      expect(fs.readFileSync(path.join(dir, `${f}.json`), "utf8")).toBe(fs.readFileSync(path.join(researchDir, `${f}.json`), "utf8"));
+    });
+  }
+});
 
 type Seeded = { id: string; months: number[] | null; status: string; feelings: string[]; effort: string | null; details: unknown; region: string };
 let seeded: Promise<Record<string, Seeded>> | null = null;

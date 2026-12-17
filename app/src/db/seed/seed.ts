@@ -12,6 +12,17 @@ import xll from "./xll.json"; // approximate map pins for things to do (the mock
 import xsea from "./xsea.json"; // months each thing runs, and why not (the mockup's XSEA, XWHY)
 import PLAIN from "./plain-names.json"; // plain, search-friendly trip names shown first (Dulan, 2026-12-03)
 import REGIONS from "./regions.json"; // Kotiya 2.0 regions (builder, to confirm with Dulan; decisions.md 2026-12-17)
+import K2STOPS from "./kotiya2/stops.json"; // the 24 launch stops: nights, roles, clusters (Dulan approved 2026-12-17)
+import K2CLUSTERS from "./kotiya2/clusters.json";
+import K2LOCATION_MONTHS from "./kotiya2/location-months.json";
+import K2EXPERIENCE_MONTHS from "./kotiya2/experience-months.json";
+import K2EVENTS from "./kotiya2/events.json";
+import K2SKELETONS from "./kotiya2/skeletons.json";
+import K2TAGS from "./kotiya2/tags.json";
+import K2DAY_TRIPS from "./kotiya2/day-trips.json";
+import K2ROADS from "./kotiya2/roads-new.json"; // roads from the 7 new stops
+import K2DRIVES from "./kotiya2/thing-drives-new.json";
+import K2HOTELS from "./kotiya2/hotels-new.json";
 import STOPS from "./stops.json"; // stops, day words and day swaps (Dulan, 2026-12-15)
 import { flagsOf, goodForOf, mainFeelOf, openInsteadOf, thingChipOf, tripChipOf } from "./first-tile"; // main feeling, good-for, flags and chips (Dulan, 2026-12-14 and 2026-12-15)
 import NEW from "./things-new.json"; // 84 things to do from research/things-to-do, samples (Dulan, 2026-12-05)
@@ -35,7 +46,7 @@ const MOST_LOVED = ["the-classic", "full-island", "deep-dive", "family-island", 
 export async function seed(db: Db) {
   await db.transaction(async (tx) => {
     // Trip days and places go before things to do: the database stops a thing from being deleted while they use it (migration 0014).
-    for (const table of [t.tripDays, t.tripRoutes, t.tripGroups, t.trips, t.stopWords, t.places, t.locationMonths, t.experienceMonths, t.thingTags, t.tags, t.thingDrives, t.skeletons, t.clusters, t.regions, t.experienceOptions, t.experiences, t.hotels,
+    for (const table of [t.tripDays, t.tripRoutes, t.tripGroups, t.trips, t.stopWords, t.places, t.locationMonths, t.experienceMonths, t.events, t.thingTags, t.tags, t.thingDrives, t.skeletons, t.clusters, t.regions, t.experienceOptions, t.experiences, t.hotels,
       t.roadLegs, t.areas, t.seasonTypes, t.monthNotes, t.priceSettings, t.vehicles, t.driverGuides]) {
       await tx.delete(table);
     }
@@ -49,6 +60,9 @@ export async function seed(db: Db) {
     })));
     await tx.insert(t.experiences).values((NEW as any).experiences);
     await tx.insert(t.experiences).values((ADDED as any).experiences); // Seetha Amman Temple (Dulan, 2026-12-12; migration 0037)
+    // Day trips from a stop: hidden things until Dulan adds a photo and a price (decisions.md 2026-12-17; migration 0061). Minutes = how long the day trip takes.
+    await tx.insert(t.experiences).values(K2DAY_TRIPS.map((d) => ({ id: d.id, status: "hidden", name: d.name, placeLabel: "Polhena, near Mirissa", region: "south",
+      lat: d.lat, lng: d.lng, isDayTrip: true, minutes: d.minutes, driveStop: d.fromStop })));
     // No Elpitiya (Dulan, 2026-12-12; migration 0044): its 4 things stay in the database, hidden (old plans and quotes may name them).
     await tx.update(t.experiences).set({ status: "hidden" }).where(inArray(t.experiences.id, (ADDED as any).hidden));
     // Ticket costs of included activities (seed/ticket-prices.json): the first 18, and since 2026-12-12 the thing each trip is named for (migration 0038).
@@ -99,14 +113,24 @@ export async function seed(db: Db) {
       if (!r) throw new Error(`stops.json: stop ${id} is not a place`);
       Object.assign(r, { stopKind: s.kind, coast: s.coast ?? null, extraNights: s.extraNights ?? null });
     }
+    // Kotiya 2.0 launch stops (kotiya2/stops.json): the 7 new ones become places; all 24 get nights, roles, max_strict and cluster. The migration 0061 does the same.
+    for (const [id, s] of Object.entries(K2STOPS)) {
+      const k2 = { stayKind: s.kind, clusterId: s.cluster, roles: s.roles, minNights: s.minNights, idealNights: s.idealNights, maxNights: s.maxNights, maxStrict: s.maxStrict };
+      const r = rows.find((x) => x.id === id);
+      // stop_kind stays empty for the 7 new stops: Kotiya 1 reads stop_kind and must not see them. Ahangama, Haputale and Kitulgala are already towns: keep their name and point.
+      if (r) Object.assign(r, k2, r.stopKind ? { stayKind: r.stopKind } : { coast: s.coast, status: "live" });
+      else rows.push({ id, name: s.name, lat: s.lat, lng: s.lng, coast: s.coast, regionId: s.region, status: "live", ...k2 });
+    }
     // Kotiya 2.0 regions: each stop gets its region and the stay role (regions.json)
     const regionRows = Object.entries(REGIONS.regions as Record<string, { name: string; kind: string; stops: string[] }>);
     await tx.insert(t.regions).values(regionRows.map(([id, r]) => ({ id, name: r.name, kind: r.kind })));
     for (const [id, r] of regionRows) for (const stop of r.stops) {
       const row = rows.find((x) => x.id === stop);
       if (!row) throw new Error(`regions.json: stop ${stop} is not a place`);
-      Object.assign(row, { regionId: id, roles: ["stay"] });
+      if ((K2STOPS as Record<string, { region: string }>)[stop]?.region !== id) throw new Error(`regions.json: ${stop} is not in ${id} in kotiya2/stops.json`);
+      Object.assign(row, { regionId: id });
     }
+    await tx.insert(t.clusters).values(Object.entries(K2CLUSTERS).map(([id, c]) => ({ id, regionId: c.region, name: c.name })));
     await tx.insert(t.places).values(rows);
     await tx.insert(t.stopWords).values((STOPS.words as [string, string][]).map(([word, placeId], position) => ({ position, word, placeId })));
 
@@ -123,6 +147,7 @@ export async function seed(db: Db) {
     for (const [k, v] of Object.entries<string>(D.PASS)) { const [a, b] = k.split("|"); leg(a, b).passBy = v; }
     for (const [a, b, usd] of D.HTOLL as [string, string, number][]) leg(a, b).tollUsd = usd;
     for (const [k, from] of Object.entries(ROADS.legs)) { const [a, b] = k.split("|"); Object.assign(leg(a, b), { source: from, measuredOn: ROADS.measured }); }
+    for (const [k, v] of Object.entries(K2ROADS.legs)) { const [a, b] = k.split("|"); Object.assign(leg(a, b), { km: v.km, minutes: v.minutes, source: v.source, measuredOn: v.measured }); }
     await tx.insert(t.roadLegs).values([...legs.values()]);
 
     await tx.insert(t.areas).values(D.AREAS.map((a: any, i: number) => ({ slug: a.slug, name: a.n, position: i, regions: a.regs, image: a.img, line: a.line, tip: a.tip })));
@@ -186,6 +211,19 @@ export async function seed(db: Db) {
     const levels = ["Simple", "Boutique", "Luxury"] as const;
     await tx.insert(t.hotels).values(Object.entries<string[]>(D.HOT).flatMap(([placeId, names]) =>
       names.map((name, i) => ({ placeId, level: levels[i], name, isPartnerGuesthouse: /partner/i.test(name) }))));
+    await tx.insert(t.hotels).values(Object.entries(K2HOTELS).flatMap(([placeId, list]) => list.map((h) => ({ placeId, level: h.level as (typeof levels)[number], name: h.name, isSample: h.isSample }))));
+
+    // Kotiya 2.0 knowledge (Dulan approved 2026-12-17; every row is a sample). The migration 0061 loads the same rows into the live database.
+    const monthRows = <K extends string>(key: K, all: Record<string, { month: number; score: number; closed: boolean; note: string }[]>) =>
+      Object.entries(all).flatMap(([id, rows]) => rows.map((r) => ({ [key]: id, month: r.month, score: r.score, closed: r.closed, note: r.note }) as Record<K, string> & { month: number; score: number; closed: boolean; note: string }));
+    await tx.insert(t.locationMonths).values(monthRows("placeId", K2LOCATION_MONTHS));
+    await tx.insert(t.experienceMonths).values(monthRows("experienceId", K2EXPERIENCE_MONTHS));
+    await tx.insert(t.events).values(Object.entries(K2EVENTS).map(([id, e]) => ({ id, name: e.name, placeId: e.place, months: e.months, verified: e.verified, source: e.source })));
+    await tx.insert(t.tags).values(Object.entries(K2TAGS.tags).map(([id, g]) => ({ id, kind: g.kind, name: g.name })));
+    // thing_tags.strength: 2 = primary, 1 = secondary
+    await tx.insert(t.thingTags).values(Object.entries(K2TAGS.thingTags).flatMap(([thingId, m]) => Object.entries(m as Record<string, string>).map(([tagId, v]) => ({ thingId, tagId, strength: v === "primary" ? 2 : 1 }))));
+    await tx.insert(t.thingDrives).values(Object.entries(K2DRIVES as Record<string, Record<string, number>>).flatMap(([stopId, m]) => Object.entries(m).map(([thingId, minutes]) => ({ thingId, stopId, minutes, source: "map", checkedOn: K2ROADS.measured }))));
+    await tx.insert(t.skeletons).values(Object.entries(K2SKELETONS).map(([id, k]) => ({ id, name: k.name, plainLine: k.plainLine, nightsMin: k.nights.min, nightsMax: k.nights.max, stages: k.stages, directions: k.directions, months: k.months, whoFor: k.whoFor, status: "live" })));
 
     // Prices, vehicles, driver-guides
     await tx.insert(t.priceSettings).values(PRICE_SETTINGS);
