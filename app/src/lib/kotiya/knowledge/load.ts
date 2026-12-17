@@ -15,11 +15,12 @@ const cmp = (x: string, y: string) => (x < y ? -1 : x > y ? 1 : 0);
  * Stops: places with a stop_kind (kind and coast as Kotiya 1 reads them, lib/data/stops.ts).
  */
 export async function loadKnowledge(db: Db): Promise<Knowledge> {
-  const [places, months, legRows, exps] = await Promise.all([
+  const [places, months, legRows, exps, expMonths] = await Promise.all([
     db.select().from(t.places).where(isNotNull(t.places.stopKind)).orderBy(asc(t.places.id)),
     db.select().from(t.locationMonths),
     db.select().from(t.roadLegs),
     db.select().from(t.experiences).orderBy(asc(t.experiences.id)),
+    db.select().from(t.experienceMonths),
   ]);
 
   const stops: Record<string, KStop> = {};
@@ -65,7 +66,11 @@ export async function loadKnowledge(db: Db): Promise<Knowledge> {
       driveMinutes: e.driveMinutes ?? null,
       lat: e.lat ?? null,
       lng: e.lng ?? null,
+      monthScores: {},
     };
+  }
+  for (const m of expMonths as (typeof t.experienceMonths.$inferSelect)[]) {
+    if (things[m.experienceId]) things[m.experienceId].monthScores[m.month] = { score: m.score, closed: m.closed };
   }
 
   return { stops, legs, things, version: dataVersion({ stops, legs, things }) };

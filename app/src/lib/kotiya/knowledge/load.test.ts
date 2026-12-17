@@ -51,3 +51,13 @@ it("marks live things: a hidden thing loads with live=false", async () => {
   expect(k.things[first.id].live).toBe(first.status === "live");
   expect(Object.values(k.things).some((x) => x.live)).toBe(true);
 });
+
+it("thing month scores come from experience_months and change the version", async () => {
+  const before = await loadKnowledge(db);
+  const id = Object.keys(before.things)[0];
+  expect(before.things[id].monthScores).toEqual({});
+  await db.insert(t.experienceMonths).values({ experienceId: id, month: 5, score: 40, closed: true });
+  const k = await loadKnowledge(db);
+  expect(k.things[id].monthScores).toEqual({ 5: { score: 40, closed: true } });
+  expect(k.version).not.toBe(before.version);
+});

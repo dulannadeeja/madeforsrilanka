@@ -41,3 +41,19 @@ it("regions: the seed fills 7 regions, every stop gets a region and the stay rol
   for (let i = 0; i < 2; i++) for (const s of readFileSync(`src/db/migrations/${file}`, "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
   expect(await snap()).toBe(before);
 }, 60_000);
+
+// Phase 2 task 1: the seed can run again, and every place's region exists.
+it("seed twice gives the same knowledge rows; every place region exists", async () => {
+  const pg = new PGlite(), db = drizzle(pg, { schema: t });
+  await migrate(db, { migrationsFolder: "src/db/migrations" });
+  await seed(db);
+  const n = async (tbl: string) => Number((await pg.query<{ n: string }>(`SELECT count(*) AS n FROM ${tbl}`)).rows[0].n);
+  const base = await n("location_months");
+  await pg.exec(`INSERT INTO location_months (place_id, month, score) VALUES ('ella', 0, 50)`);
+  await pg.exec(`INSERT INTO experience_months (experience_id, month, score) VALUES ('x', 0, 50)`);
+  await seed(db);
+  expect(await n("location_months")).toBe(base);
+  expect(await n("experience_months")).toBe(0);
+  expect(await n("regions")).toBe(7);
+  expect(Number((await pg.query<{ n: string }>(`SELECT count(*) AS n FROM places WHERE region_id IS NOT NULL AND region_id NOT IN (SELECT id FROM regions)`)).rows[0].n)).toBe(0);
+}, 60_000);

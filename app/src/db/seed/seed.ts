@@ -35,7 +35,7 @@ const MOST_LOVED = ["the-classic", "full-island", "deep-dive", "family-island", 
 export async function seed(db: Db) {
   await db.transaction(async (tx) => {
     // Trip days and places go before things to do: the database stops a thing from being deleted while they use it (migration 0014).
-    for (const table of [t.tripDays, t.tripRoutes, t.tripGroups, t.trips, t.stopWords, t.places, t.clusters, t.regions, t.experienceOptions, t.experiences, t.hotels,
+    for (const table of [t.tripDays, t.tripRoutes, t.tripGroups, t.trips, t.stopWords, t.places, t.locationMonths, t.experienceMonths, t.thingTags, t.tags, t.thingDrives, t.skeletons, t.clusters, t.regions, t.experienceOptions, t.experiences, t.hotels,
       t.roadLegs, t.areas, t.seasonTypes, t.monthNotes, t.priceSettings, t.vehicles, t.driverGuides]) {
       await tx.delete(table);
     }

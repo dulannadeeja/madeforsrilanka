@@ -37,6 +37,8 @@ export type KThing = {
   // map point of the thing (decimal degrees); null = none. The day-load rule needs it for side trips.
   lat: number | null;
   lng: number | null;
+  // month 0-11 -> score 0-100 and whether it is closed; empty when experience_months has no rows for the thing
+  monthScores: Record<number, { score: number; closed: boolean }>;
 };
 
 export type Knowledge = {
