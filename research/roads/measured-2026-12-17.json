@@ -956,8 +956,8 @@
     17
    ],
    "wilpattu-leopard-safari": [
-    428.1,
-    492
+    316.4,
+    301
    ],
    "yala": [
     163.1,
@@ -1350,8 +1350,8 @@
     35
    ],
    "wilpattu-leopard-safari": [
-    462.9,
-    521
+    351.2,
+    330
    ],
    "yala": [
     126.9,
@@ -1744,8 +1744,8 @@
     348
    ],
    "wilpattu-leopard-safari": [
-    284.7,
-    394
+    204.1,
+    243
    ],
    "yala": [
     236.0,
@@ -2138,8 +2138,8 @@
     295
    ],
    "wilpattu-leopard-safari": [
-    210.2,
-    307
+    98.5,
+    117
    ],
    "yala": [
     442.6,
@@ -2532,8 +2532,8 @@
     184
    ],
    "wilpattu-leopard-safari": [
-    365.9,
-    502
+    267.5,
+    331
    ],
    "yala": [
     131.5,
@@ -2926,8 +2926,8 @@
     204
    ],
    "wilpattu-leopard-safari": [
-    298.5,
-    428
+    198.9,
+    251
    ],
    "yala": [
     253.5,
@@ -3320,13 +3320,19 @@
     310
    ],
    "wilpattu-leopard-safari": [
-    127.8,
-    211
+    0.0,
+    0
    ],
    "yala": [
     349.4,
     462
    ]
   }
+ },
+ "things_at_gate": {
+  "ids": [
+   "wilpattu-leopard-safari"
+  ],
+  "note": "location replaced by the Wilpattu main entrance for thing drives only (controller ruling, Task 5 check); seed coordinates unchanged"
  }
 }

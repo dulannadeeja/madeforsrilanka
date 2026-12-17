@@ -77,6 +77,11 @@ for x in N["experiences"] + ADDED["experiences"]:
     if x.get("lat") and x["id"] not in hidden: things[x["id"]] = (x["lat"], x["lng"])
 for k, v in XLL.items():
     if isinstance(v, list) and len(v) == 2 and k not in hidden: things.setdefault(k, tuple(v))
+# A safari thing whose point is inside its park starts at the park gate (controller ruling, Task 5 check): use the entrance point.
+# The seed coordinates are not changed.
+AT_GATE = ["wilpattu-leopard-safari"]
+for t in AT_GATE: things[t] = entrance
+out["things_at_gate"] = {"ids": AT_GATE, "note": "location replaced by the Wilpattu main entrance for thing drives only; seed coordinates unchanged"}
 ids = sorted(things)
 for k in range(0, len(ids), 80):
     chunk = ids[k:k + 80]

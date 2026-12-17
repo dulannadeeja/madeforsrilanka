@@ -48,6 +48,9 @@ describe("roads for the 7 new stops", () => {
       for (const [t, min] of Object.entries(m)) { expect(min % 10 === 0 && min >= 0 && min <= 90, s + " " + t).toBe(true); }
     }
   });
+  it("the Wilpattu safari starts at the park gate, so it is a short drive from Wilpattu", () => {
+    expect((DRIVES as Record<string, Record<string, number>>).wilpattu["wilpattu-leopard-safari"]).toBeLessThanOrEqual(30);
+  });
   it("3 sample hotels per new stop: Simple, Boutique, Luxury", () => {
     const h = HOTELS as Record<string, { level: string; name: string; isSample: boolean }[]>;
     expect(Object.keys(h).sort()).toEqual([...NEW].sort());
