@@ -4,9 +4,10 @@ import type { Itinerary } from "../types";
 import type { Knowledge } from "../knowledge/types";
 import { legOf } from "../knowledge/load";
 import { RULES } from "@/lib/kotiya-rules";
-import { DAY_LIMIT, DRIVE_LIMIT, spreadLoad, thingLoad, type LoadData } from "@/lib/trips/day-load";
+import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, spreadLoad, thingLoad, type LoadData } from "@/lib/trips/day-load";
 import type { Leg } from "@/lib/trips/days";
 
+// ages: empty list = no age check, so planners must always send every guest's age
 export type Guest = { ages: number[]; month: number | null; nights: number; mustDo: string[] };
 
 export type HardRule = {
@@ -79,8 +80,12 @@ export const HARD: HardRule[] = [
       const d0 = loadData(k);
       return it.days.filter((d) => {
         if (d.stop === "airport" || d.from === "airport") return false;
-        const road = d.from && d.from !== d.stop ? (legOf(k, d.from, d.stop)?.minutes ?? 0) : 0;
-        const loads = d.items.filter((i) => i.kind !== "free").map((i) => thingLoad(i.thing, d.stop, d0, d.from ?? undefined));
+        // "free" is protected free time, not a thing: the trip page has no such item, so it adds no load and is skipped.
+        const used = d.items.filter((i) => i.kind !== "free");
+        // like dayLoad in day-load.ts: a day with the Ella train has no road (the bags go by road, the guest by train)
+        const train = used.some((i) => REPLACES_DRIVE.has(i.thing));
+        const road = d.from && d.from !== d.stop && !train ? (legOf(k, d.from, d.stop)?.minutes ?? 0) : 0;
+        const loads = used.map((i) => thingLoad(i.thing, d.stop, d0, d.from ?? undefined));
         return spreadLoad(road, loads, 1).over;
       }).map((d) => `day ${d.n}`);
     },

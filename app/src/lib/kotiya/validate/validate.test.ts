@@ -26,7 +26,7 @@ const thing = (id: string, over: Partial<KThing> = {}): KThing => ({
 const know = (): Knowledge => {
   const k = structuredClone(seeded);
   for (const x of [thing("t-short"), thing("t-nine", { timeText: "9 h" }), thing("t-hour", { timeText: "1 h" }), thing("t-70", { timeText: "70 min" }),
-    thing("t-summer", { months: [6, 7] }), thing("t-kids", { minAge: 8 })]) k.things[x.id] = x;
+    thing("t-summer", { months: [6, 7] }), thing("t-kids", { minAge: 8 }), thing("train", { timeText: "3 h" })]) k.things[x.id] = x;
   return k;
 };
 const item = (id: string): DayItem => ({ thing: id, slot: "morning", minutes: 120, kind: "included" });
@@ -103,6 +103,23 @@ describe("validate", () => {
     expect(rules(trip(), k, guest())).toEqual(["dayLimit"]);
     // airport -> ella is 420 minutes and the trip above has it on day 8: exempt, so it was never a violation
     expect(k.legs.find((x) => (x.a === "airport" && x.b === "ella"))!.minutes).toBeGreaterThan(360);
+  });
+
+  it("dayLimit: the Ella train replaces the drive, like the trip page; and the airport exemption is real", () => {
+    const k = know();
+    const l = k.legs.find((x) => (x.a === "ella" && x.b === "kandy") || (x.a === "kandy" && x.b === "ella"))!;
+    l.minutes = 400;
+    expect(rules(trip(), k, guest())).toEqual(["dayLimit"]); // 400 min of road, no train
+    const withTrain = trip().days.map((d) => (d.n === 4 ? day(4, "ella", "kandy", ["train"]) : d));
+    expect(rules(withDays(withTrain), k, guest())).toEqual([]); // the train day: no road counted
+    // airport exemption: the same 400-minute move fails between two stops and passes from the airport
+    const al = k.legs.find((x) => x.a === "airport" && x.b === "kandy")!;
+    al.minutes = 400;
+    expect(rules(trip(), k, guest())).toEqual(["dayLimit"]); // day 4 still 400 (kandy to ella)
+    const noEllaMove = trip().days.map((d) => (d.n === 4 ? day(4, "ella", "kandy", ["train"]) : d));
+    expect(rules(withDays(noEllaMove), k, guest())).toEqual([]); // day 1 airport -> kandy is 400 but exempt
+    const fromKandy = noEllaMove.map((d) => (d.n === 1 ? day(1, "kandy", "ella") : d));
+    expect(validate(withDays(fromKandy), k, guest()).some((v) => v.rule === "dayLimit" && v.at === "day 1")).toBe(true); // same day, not the airport: fails
   });
 
   it("openInMonth: no thing in a month it is closed; no stop in a month it is closed", () => {
