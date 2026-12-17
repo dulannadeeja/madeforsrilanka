@@ -260,7 +260,8 @@ function finish(c: Ctx, q: Partial): Route | null {
   if (!c.reqs.every((ss) => ss.some((s) => stops.includes(s)))) return null;
   // Going back along the road costs `backtrack` per extra hour over the shortest order of the same bases (S05-09; per hour,
   // controller ruling 2026-12-18: per minute, one extra hour cost 18 and outweighed every tile).
-  score -= (SOFT.backtrack.value * (pathMinutes(c, stops) - shortest(c, stops))) / 60;
+  const best = shortest(c, stops);
+  if (Number.isFinite(best)) score -= (SOFT.backtrack.value * (pathMinutes(c, stops) - best)) / 60;
   // Hotels per trip length, soft (Dulan 2026-12-18). Airport nights are not counted: they have their own cost of 1 each above
   // (builder reading, to confirm with Dulan; counted, most 21-night routes would be "8 hotels" only because of two airport nights).
   const pref = BASES_PREFERRED.find((x) => c.nights <= x.maxNights) ?? BASES_PREFERRED[BASES_PREFERRED.length - 1];
@@ -284,7 +285,8 @@ function shortest(c: Ctx, stops: string[]): number {
   const hit = c.shortest.get(key);
   if (hit != null) return hit;
   const n = set.length;
-  const d = (a: string, b: string) => (a === b ? 0 : (c.legs.get(`${a}|${b}`)?.minutes ?? Infinity));
+  // a missing or disallowed leg, or one over DRIVE_LIMIT, is no order at all
+  const d = (a: string, b: string) => drive(c, a, b) ?? Infinity;
   const full = (1 << n) - 1;
   const dp: number[][] = Array.from({ length: 1 << n }, () => new Array<number>(n).fill(Infinity));
   for (let j = 0; j < n; j++) dp[1 << j][j] = d(AIRPORT, set[j]);

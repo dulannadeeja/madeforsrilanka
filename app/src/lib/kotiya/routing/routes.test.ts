@@ -137,11 +137,17 @@ describe("candidateRoutes (Kotiya 2.0 routing, plan 2026-12-17 phase 3 task 4)",
     }
   });
 
-  it("backtrack costs per extra hour: a route in its shortest order pays nothing", () => {
+  it("backtrack costs exactly 0.3 per extra hour: same hotels in another order differ by 0.3 x extra minutes / 60", () => {
     const rs = candidateRoutes(prof(), k);
-    // the top route of a list is never worse than 0.3 a wasted hour against the same route in the best order; preScores stay in tile range
-    expect(rs[0].preScore).toBeGreaterThan(0);
-    expect(Math.min(...rs.map((r) => r.preScore))).toBeGreaterThan(-20);
+    const minutes = (r: Route) => { const s = ["airport", ...stopsOf(r), "airport"]; return s.slice(1).reduce((a, b, i) => a + (s[i] === b ? 0 : legOf(k, s[i], b)!.minutes), 0); };
+    const same = (a: Route, b: Route) => a.skeleton === b.skeleton && a.airportNight === b.airportNight && a.airportLastNight === b.airportLastNight
+      && JSON.stringify(a.stageNights) === JSON.stringify(b.stageNights) && [...stopsOf(a)].sort().join() === [...stopsOf(b)].sort().join() && minutes(a) !== minutes(b);
+    let pairs = 0;
+    for (const a of rs) for (const b of rs) if (a !== b && same(a, b)) {
+      pairs++;
+      expect(a.preScore - b.preScore).toBeCloseTo((SOFT.backtrack.value * (minutes(b) - minutes(a))) / 60, 9);
+    }
+    expect(pairs).toBeGreaterThan(0);
   });
 
   it("same profile twice gives equal lists; never more than candidateLimit", () => {
@@ -168,6 +174,11 @@ describe("candidateRoutes (Kotiya 2.0 routing, plan 2026-12-17 phase 3 task 4)",
       const full = searchRoutes(p, small, { beamWidth: Infinity, limit: Infinity });
       expect(full.length).toBeGreaterThan(0);
       expect(beam[0]).toEqual(full[0]);
+      // a narrow beam prunes for real on the fixture, and still finds a best route (ties: the same score, one of the full search's best)
+      const narrow = searchRoutes(p, small, { beamWidth: 2, limit: SOFT.candidateLimit.value });
+      expect(narrow.length).toBeLessThan(full.length);
+      expect(narrow[0].preScore).toBe(full[0].preScore);
+      expect(full.filter((r) => r.preScore === full[0].preScore)).toContainEqual(narrow[0]);
     }
     // the fixture is small enough that the beam keeps everything; on the seeded knowledge it prunes, and still finds the best
     for (const [tiles, nights] of [[["hist", "beach"], 10], [["wild"], 9], [["tea", "hist"], 12]] as const) {
@@ -182,7 +193,6 @@ describe("candidateRoutes (Kotiya 2.0 routing, plan 2026-12-17 phase 3 task 4)",
   });
 
   it("is fast: slowest call under 2 s", () => {
-    expect(slowest).toBeLessThan(2000);
-    console.log(`routing: slowest candidateRoutes call ${slowest.toFixed(0)} ms`);
+    expect(slowest, `slowest candidateRoutes call ${slowest.toFixed(0)} ms`).toBeLessThan(2000);
   });
 });
