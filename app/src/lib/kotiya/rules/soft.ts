@@ -38,6 +38,8 @@ export const SOFT: Record<string, SoftRule> = Object.fromEntries([
   rule("airportDrive", 180, 60, 360, "Most driving, in minutes, on the arrival day and on the departure day.", "Dulan 2026-12-18", "H14"),
   rule("legStopsMax", 2, 0, 5, "Most en-route stops on one road leg.", "debate 2026-12-18; builder, to confirm with Dulan", "S04"),
   rule("relaxedFreeMinutes", 60, 0, 240, "Free time a day on Relaxed, in minutes.", "debate 2026-12-18; builder, to confirm with Dulan", "S05"),
+  rule("outOfSeason", 0.7, 0, 1, "A route out of season counts this of its score.", "carry-over row 9 meaning; builder, to confirm with Dulan", "S03"),
+  rule("basesOutside", 0.1, 0, 1, "Points off the efficiency of a route whose hotel count is outside the preferred range.", "builder, to confirm with Dulan", "C05"),
   rule("wInterest", 0.35, 0, 1, "Score weight: interest match.", "research §16, experimental; builder, to confirm with Dulan", "S02"),
   rule("wSeason", 0.20, 0, 1, "Score weight: season.", "research §16, experimental; builder, to confirm with Dulan", "S03"),
   rule("wEfficiency", 0.15, 0, 1, "Score weight: efficient geography.", "research §16, experimental; builder, to confirm with Dulan", "S04"),

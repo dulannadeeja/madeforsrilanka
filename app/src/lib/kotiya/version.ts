@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import type { Itinerary } from "./types";
 
 export const ALGO_VERSION = "2.1.0";
-export const RULES_VERSION = "2.4.0"; // 2.2.0: airportDays checks only the arrival and departure days (2026-12-18); 2.3.0: stopNights checks each airport stay on its own, chipKept reads chip-x tags (2026-12-18); 2.4.0: the Ella train replaces the road only on the day into Ella (2026-12-18)
+export const RULES_VERSION = "2.5.0"; // 2.2.0: airportDays checks only the arrival and departure days (2026-12-18); 2.3.0: stopNights checks each airport stay on its own, chipKept reads chip-x tags (2026-12-18); 2.4.0: the Ella train replaces the road only on the day into Ella (2026-12-18); 2.5.0: score numbers outOfSeason and basesOutside join the registry (2026-12-18)
 
 // JSON with object keys sorted recursively; array order is kept.
 function stableStringify(value: unknown): string {

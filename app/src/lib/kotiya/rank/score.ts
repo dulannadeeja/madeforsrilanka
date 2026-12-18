@@ -14,8 +14,6 @@ export type Score = {
 const AIRPORT = "airport";
 /** The most visited stops: a guest who has been here before gets fewer of them (Dulan 2026-12-17 Q6). */
 const MOST_VISITED = ["sigiriya", "kandy", "ella", "galle"];
-/** Out-of-season route: the total counts 0.7 (carry-over row 9 meaning; builder, to confirm with Dulan). */
-const OUT_OF_SEASON = 0.7;
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const mean = (a: number[]) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0);
 const strength = (s: "primary" | "secondary"): number => (s === "primary" ? 1 : 0.5);
@@ -31,7 +29,7 @@ export function scoreItinerary(it: Itinerary, r: Route, p: Profile, k: Knowledge
     SOFT.wCommercial.value * parts.commercial;
   if (p.who === "honeymoon") total *= 1 + SOFT.romance.value * romanceShare(it, k);
   if (p.been && r.bases.filter((b) => MOST_VISITED.includes(b.stop)).length >= 3) total *= SOFT.beenBefore.value;
-  if (!r.inSeason) total *= OUT_OF_SEASON;
+  if (!r.inSeason) total *= SOFT.outOfSeason.value;
   return { total, parts };
 }
 
@@ -42,7 +40,7 @@ function interest(it: Itinerary, r: Route, p: Profile, k: Knowledge): number {
   const tiles = Object.keys(p.weights).filter((t) => p.weights[t] > 0);
   const wSum = tiles.reduce((a, t) => a + p.weights[t], 0);
   if (!tiles.length || wSum <= 0 || !it.days.length) return 0;
-  // Reachable: the plannable, open things near this route's hotels; at most one per day counts (a day holds only so much).
+  // Reachable: the plannable, open things near this route's hotels; the best N count for a tile, N = days of the trip (a day holds only so much).
   const near = nearThings(p, k);
   const reach = new Set(r.bases.flatMap((b) => (near[b.stop] ?? []).map((x) => x.id)));
   const ids = new Set(planned(it));
@@ -61,6 +59,7 @@ function interest(it: Itinerary, r: Route, p: Profile, k: Knowledge): number {
 function season(it: Itinerary, p: Profile, k: Knowledge): number {
   let sum = 0, nights = 0;
   for (const s of it.stays) {
+    if (s.stop === AIRPORT) continue;
     const m = k.stops[s.stop]?.months ?? {};
     const score = p.month != null ? (m[p.month]?.score ?? 100) : Object.keys(m).length ? mean(Object.values(m).map((x) => x.score)) : 100;
     sum += score * s.nights; nights += s.nights;
@@ -68,15 +67,15 @@ function season(it: Itinerary, p: Profile, k: Knowledge): number {
   return nights ? clamp(sum / nights / 100) : 0;
 }
 
-/** 1 − min(1, backtrack × extra route minutes over the shortest order / route minutes), − 0.1 for hotels outside BASES_PREFERRED. */
+/** 1 − min(1, backtrack × extra hours over the shortest order), − basesOutside for hotels outside BASES_PREFERRED (controller ruling 2026-12-18: per hour). */
 function efficiency(it: Itinerary, r: Route, p: Profile, k: Knowledge): number {
   const m = routeMinutes(r, p, k, it.totalNights);
   const extra = Number.isFinite(m.shortest) ? Math.max(0, m.path - m.shortest) : 0;
-  let e = 1 - (m.path > 0 ? Math.min(1, (SOFT.backtrack.value * extra) / m.path) : 0);
+  let e = 1 - Math.min(1, (SOFT.backtrack.value * extra) / 60);
   // Airport nights are not hotels here, as in routing (controller ruling 2026-12-18).
   const hotels = r.bases.filter((b) => b.stop !== AIRPORT).length;
   const pref = BASES_PREFERRED.find((x) => it.totalNights <= x.maxNights) ?? BASES_PREFERRED[BASES_PREFERRED.length - 1];
-  if (hotels < pref.min || hotels > pref.max) e -= 0.1;
+  if (hotels < pref.min || hotels > pref.max) e -= SOFT.basesOutside.value;
   return clamp(e);
 }
 

@@ -7,6 +7,7 @@ import type { Score } from "./score";
 export type Role = "best" | "slower" | "alternative";
 export type Candidate = { it: Itinerary; route: Route; score: Score };
 
+const hotels = (c: Candidate) => c.route.bases.filter((b) => b.stop !== "airport").length;
 const driveMinutes = (it: Itinerary) => it.days.reduce((a, d) => a + d.driveMin, 0);
 
 /** Up to 3 trips, in role order. A role with no candidate is left out. Ties break by itinerary id (S08-12). */
@@ -16,7 +17,7 @@ export function pickThree(c: Candidate[]): { role: Role; it: Itinerary; score: S
   const [best, ...rest] = sorted;
   const out: { role: Role; it: Itinerary; score: Score }[] = [{ role: "best", it: best.it, score: best.score }];
   // Slower pace: the best one with fewer bases than Best match and no more drive minutes.
-  const slower = rest.find((x) => x.route.bases.length < best.route.bases.length && driveMinutes(x.it) <= driveMinutes(best.it));
+  const slower = rest.find((x) => hotels(x) < hotels(best) && driveMinutes(x.it) <= driveMinutes(best.it));
   if (slower) out.push({ role: "slower", it: slower.it, score: slower.score });
   // Alternative: another skeleton, or at least half of its bases different, and at least otherTrips x the best total.
   const bestStops = new Set(best.route.bases.map((b) => b.stop));

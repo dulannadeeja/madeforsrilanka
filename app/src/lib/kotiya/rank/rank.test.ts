@@ -8,7 +8,7 @@ import { loadKnowledge, type Db } from "../knowledge/load";
 import type { Knowledge } from "../knowledge/types";
 import { toProfile, type Answers, type Profile } from "../profile/profile";
 import { buildItinerary } from "../repair/repair";
-import { candidateRoutes, type Route } from "../routing/routes";
+import { candidateRoutes, routeMinutes, type Route } from "../routing/routes";
 import { SOFT } from "../rules/soft";
 import type { Itinerary } from "../types";
 import { pickThree, type Candidate } from "./pick";
@@ -117,6 +117,69 @@ describe("scoreItinerary (plan 2026-12-17 phase 3 task 8)", () => {
     expect(scoreItinerary(c.it, c.route, { ...p, who: "honeymoon" }, rom).total).toBeGreaterThan(base);
   });
 
+  it("efficiency loses backtrack per extra hour for a backtracking order (exact)", () => {
+    const p = prof();
+    const c = built(p, 20).find((x) => x.route.bases.filter((b) => b.stop !== "airport").length >= 4)!;
+    expect(c).toBeTruthy();
+    const hotels = c.route.bases.filter((b) => b.stop !== "airport");
+    const nHotels = hotels.length;
+    expect(nHotels).toBeGreaterThanOrEqual(4); expect(nHotels).toBeLessThanOrEqual(5); // 14 nights prefer 4-5
+    // the route in the order that goes back and forth: first, last, second, second-last...
+    const zig: Route = { ...c.route, bases: [hotels[0], hotels[nHotels - 1], hotels[1], hotels[nHotels - 2], ...hotels.slice(2, nHotels - 2).reverse()].map((b, stage) => ({ ...b, stage })) };
+    const m = routeMinutes(zig, p, k, c.it.totalNights);
+    const extra = m.path - m.shortest;
+    expect(Number.isFinite(m.shortest)).toBe(true);
+    expect(extra).toBeGreaterThan(0);
+    const e = scoreItinerary(c.it, zig, p, k).parts.efficiency;
+    expect(e).toBeCloseTo(Math.max(0, 1 - Math.min(1, (SOFT.backtrack.value * extra) / 60)), 10);
+    const mo = routeMinutes(c.route, p, k, c.it.totalNights);
+    expect(scoreItinerary(c.it, c.route, p, k).parts.efficiency).toBeCloseTo(Math.max(0, 1 - Math.min(1, (SOFT.backtrack.value * (mo.path - mo.shortest)) / 60)), 10);
+  });
+
+  it("efficiency loses basesOutside outside BASES_PREFERRED, and airport nights are not hotels (efficiency and stay)", () => {
+    const p = prof();
+    const c = built(p, 20).find((x) => x.route.bases.filter((b) => b.stop !== "airport").length >= 4)!;
+    const base = scoreItinerary(c.it, c.route, p, k).parts;
+    const hotels = c.route.bases.filter((b) => b.stop !== "airport");
+    const one: Route = { ...c.route, bases: hotels.slice(0, 1) }; // 1 hotel on 14 nights: outside 4-5
+    const m = routeMinutes(one, p, k, c.it.totalNights);
+    const extra = Number.isFinite(m.shortest) ? m.path - m.shortest : 0;
+    expect(scoreItinerary(c.it, one, p, k).parts.efficiency).toBeCloseTo(Math.max(0, 1 - Math.min(1, (SOFT.backtrack.value * extra) / 60) - SOFT.basesOutside.value), 10);
+    // airport bases do not change the hotel count: adding airport nights at both ends keeps the same efficiency
+    const withAir: Route = { ...c.route, bases: [{ stop: "airport", stage: 0, minN: 1, maxN: 1 }, ...hotels, { stop: "airport", stage: 9, minN: 1, maxN: 1 }] };
+    const noAir: Route = { ...c.route, bases: hotels };
+    const a = scoreItinerary(c.it, withAir, p, k).parts.efficiency, b = scoreItinerary(c.it, noAir, p, k).parts.efficiency;
+    expect(a).toBeCloseTo(b, 10);
+    // stay: an airport night of 1 is no one-night hotel, and does not enter the mean
+    const air = { stop: "airport", nights: 1, transport: "driver" as const, hotel: null };
+    const noAirStays = c.it.stays.filter((s) => s.stop !== "airport");
+    const s1 = scoreItinerary({ ...c.it, stays: noAirStays }, c.route, p, k).parts.stay;
+    const s2 = scoreItinerary({ ...c.it, stays: [air, ...noAirStays, air] }, c.route, p, k).parts.stay;
+    expect(s2).toBeCloseTo(s1, 10);
+    expect(base.stay).toBeCloseTo(s1, 10);
+  });
+
+  it("diversity is distinct primary tags / planned things (exact, small case)", () => {
+    const p = prof();
+    const [c] = built(p, 1);
+    const prim = (id: string) => Object.entries(k.things[id].tags).filter(([, v]) => v === "primary").map(([x]) => x);
+    const ids = Object.values(k.things).filter((x) => prim(x.id).length === 1).map((x) => x.id);
+    const a = ids[0], same = ids.find((id) => id !== a && prim(id)[0] === prim(a)[0])!, other = ids.find((id) => prim(id)[0] !== prim(a)[0])!;
+    const day = (items: string[]) => ({ n: 1, stop: "kandy", from: null, driveMin: 0, items: items.map((thing) => ({ thing, slot: "morning", minutes: 60, kind: "included" as const })) });
+    const three: Itinerary = { ...c.it, days: [day([a, same, other])] };
+    expect(scoreItinerary(three, c.route, p, k).parts.diversity).toBeCloseTo(2 / 3, 10);
+    expect(scoreItinerary({ ...c.it, days: [day([a, same])] }, c.route, p, k).parts.diversity).toBeCloseTo(1 / 2, 10);
+    expect(scoreItinerary({ ...c.it, days: [day([])] }, c.route, p, k).parts.diversity).toBe(0);
+  });
+
+  it("season skips airport stays", () => {
+    const p = prof();
+    const [c] = built(p, 1);
+    const air = { stop: "airport", nights: 5, transport: "driver" as const, hotel: null };
+    const a = scoreItinerary(c.it, c.route, p, k).parts.season;
+    expect(scoreItinerary({ ...c.it, stays: [...c.it.stays, air] }, c.route, p, k).parts.season).toBeCloseTo(a, 10);
+  });
+
   it("same input twice gives the same score", () => {
     const [c] = built(prof(), 1);
     expect(scoreItinerary(c.it, c.route, prof(), k)).toEqual(scoreItinerary(c.it, c.route, prof(), k));
@@ -141,6 +204,12 @@ describe("pickThree", () => {
     expect(out.map((o) => o.role)).toEqual(["best", "slower", "alternative"]);
     expect(out.map((o) => o.it.id)).toEqual(["a", "b", "c"]);
     expect(out[1].it.id).toBe("b");
+  });
+  it("slower counts hotels, not airport nights", () => {
+    const b = cand("b", 0.8, "s1", ["airport", "x", "y", "z", "airport"], 200); // 3 hotels vs best 4
+    const eq = cand("c", 0.8, "s1", ["airport", "x", "y", "z", "w"], 200); // 4 hotels: not slower
+    expect(pickThree([A, eq]).map((o) => o.role)).not.toContain("slower");
+    expect(pickThree([A, b]).map((o) => o.role)).toContain("slower");
   });
   it("slower must not drive more than best", () => {
     const farther = cand("b", 0.8, "s1", ["x", "y", "z"], 500);
