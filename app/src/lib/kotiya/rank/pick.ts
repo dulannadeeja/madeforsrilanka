@@ -19,11 +19,13 @@ export function pickThree(c: Candidate[]): { role: Role; it: Itinerary; score: S
   // Slower pace: the best one with fewer bases than Best match and no more drive minutes.
   const slower = rest.find((x) => hotels(x) < hotels(best) && driveMinutes(x.it) <= driveMinutes(best.it));
   if (slower) out.push({ role: "slower", it: slower.it, score: slower.score });
-  // Alternative: another skeleton, or at least half of its bases different, and at least otherTrips x the best total.
+  // Alternative: at least otherTrips x the best total, and another skeleton first (final review I1); only when none scores that
+  // well, a trip of the same skeleton with at least half of its bases different.
   const bestStops = new Set(best.route.bases.map((b) => b.stop));
-  const differs = (x: Candidate) =>
-    x.route.skeleton !== best.route.skeleton || x.route.bases.filter((b) => !bestStops.has(b.stop)).length * 2 >= x.route.bases.length;
-  const alt = rest.find((x) => x !== slower && differs(x) && x.score.total >= SOFT.otherTrips.value * best.score.total);
+  const strong = (x: Candidate) => x !== slower && x.score.total >= SOFT.otherTrips.value * best.score.total;
+  const otherSkeleton = (x: Candidate) => x.route.skeleton !== best.route.skeleton;
+  const halfOther = (x: Candidate) => x.route.bases.filter((b) => !bestStops.has(b.stop)).length * 2 >= x.route.bases.length;
+  const alt = rest.find((x) => strong(x) && otherSkeleton(x)) ?? rest.find((x) => strong(x) && halfOther(x));
   if (alt) out.push({ role: "alternative", it: alt.it, score: alt.score });
   return out;
 }

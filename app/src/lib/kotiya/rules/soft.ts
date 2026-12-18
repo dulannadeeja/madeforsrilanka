@@ -31,6 +31,7 @@ export const SOFT: Record<string, SoftRule> = Object.fromEntries([
   rule("seasonWeight", 1.0, 0, 2, "How much the month's score counts.", "S06-01", "S03"),
   rule("romance", 0.25, 0, 1, "A romantic thing gains this for couples.", "Dulan 2026-12-10", "S02"),
   rule("beenBefore", 0.6, 0, 1, "A route with 3 or more of the most visited stops counts this for guests who have been here before.", "Dulan 2026-12-17 Q6", "S02"),
+  rule("firstTileLead", 0.3, 0, 1, "How much a trip's share of the best reachable things for the first tile scales its score.", "decisions.md 2026-12-18 (first tile leads; builder, to confirm with Dulan)", "S02"),
   rule("otherTrips", 0.5, 0, 1, "Weight of the other trips when Kotiya compares routes.", "Dulan 2026-12-05", "S02"),
   rule("candidateLimit", 300, 10, 2000, "The search keeps this many candidate trips and then stops.", "S08-09", "—"),
   rule("beamWidth", 40, 1, 500, "Partial routes kept per route type at each step of the search.", "research §16; builder, to confirm with Dulan", "—"),

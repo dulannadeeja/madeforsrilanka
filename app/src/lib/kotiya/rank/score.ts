@@ -19,40 +19,78 @@ const mean = (a: number[]) => (a.length ? a.reduce((s, x) => s + x, 0) / a.lengt
 const strength = (s: "primary" | "secondary"): number => (s === "primary" ? 1 : 0.5);
 
 export function scoreItinerary(it: Itinerary, r: Route, p: Profile, k: Knowledge): Score {
+  const tileShare = shares(it, p, k);
   const parts = {
-    interest: interest(it, r, p, k), season: season(it, p, k), efficiency: efficiency(it, r, p, k), stay: stay(it, p, k),
+    interest: interest(it, p, k, tileShare), season: season(it, p, k), efficiency: efficiency(it, r, p, k), stay: stay(it, p, k),
     diversity: diversity(it, k), pace: pace(it, p), commercial: 0, // commercial fit comes with prices, Phase 4
   };
   let total =
     SOFT.wInterest.value * parts.interest + SOFT.wSeason.value * parts.season + SOFT.wEfficiency.value * parts.efficiency +
     SOFT.wStay.value * parts.stay + SOFT.wDiversity.value * parts.diversity + SOFT.wPace.value * parts.pace +
     SOFT.wCommercial.value * parts.commercial;
+  // The first tile leads (final review I1): the total keeps 1 − firstTileLead of itself, plus firstTileLead × the trip's share of
+  // the first tile's best reachable value. With the tile weights alone a beach trip with a few temples on the coast beat the
+  // ancient cities for a guest who chose history first.
+  const first = p.surprise ? undefined : p.tiles[0];
+  if (first && tileShare[first] != null) total *= 1 - SOFT.firstTileLead.value * (1 - tileShare[first]);
   if (p.who === "honeymoon") total *= 1 + SOFT.romance.value * romanceShare(it, k);
   if (p.been && r.bases.filter((b) => MOST_VISITED.includes(b.stop)).length >= 3) total *= SOFT.beenBefore.value;
   if (!r.inSeason) total *= SOFT.outOfSeason.value;
   return { total, parts };
 }
 
+/** The things near any stay stop open in the month and not excluded (cached per profile and knowledge: the same for every route). */
+const reachCache = new WeakMap<Profile, WeakMap<Knowledge, Set<string>>>();
+function reachable(p: Profile, k: Knowledge): Set<string> {
+  let byK = reachCache.get(p);
+  if (!byK) reachCache.set(p, (byK = new WeakMap()));
+  let out = byK.get(k);
+  if (!out) {
+    const near = nearThings(p, k);
+    const open = Object.values(k.stops).filter((s) => s.roles.includes("stay") && !p.exclude.includes(s.id) && !(p.month != null && s.months[p.month]?.closed));
+    byK.set(k, (out = new Set(open.flatMap((s) => (near[s.id] ?? []).map((x) => x.id)))));
+  }
+  return out;
+}
+
 const planned = (it: Itinerary) => it.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing));
 
-/** ½ × weighted share of each tile's best reachable value + ½ × share of days with a thing for a tile (rows 1, 3, 4, 7, 47, 48). */
-function interest(it: Itinerary, r: Route, p: Profile, k: Knowledge): number {
-  const tiles = Object.keys(p.weights).filter((t) => p.weights[t] > 0);
+/**
+ * ½ × weighted share of each tile's best reachable value + ½ × share of days with a thing for a tile (rows 1, 3, 4, 7, 47, 48).
+ * One shared denominator for every route of the run (final review I1): the best things for a tile near any stop the guest could
+ * stay at in the month, not only near this route's hotels. Measured against its own hotels, a beach route lost nothing for
+ * leaving out the first tile (history) and beat the ancient cities.
+ */
+function interest(it: Itinerary, p: Profile, k: Knowledge, share: Record<string, number>): number {
+  const tiles = Object.keys(share);
   const wSum = tiles.reduce((a, t) => a + p.weights[t], 0);
   if (!tiles.length || wSum <= 0 || !it.days.length) return 0;
-  // Reachable: the plannable, open things near this route's hotels; the best N count for a tile, N = days of the trip (a day holds only so much).
-  const near = nearThings(p, k);
-  const reach = new Set(r.bases.flatMap((b) => (near[b.stop] ?? []).map((x) => x.id)));
+  let value = 0, days = 0;
+  for (const t of tiles) {
+    value += p.weights[t] * share[t];
+    // the days with a thing for this tile, weighted like the tile, so the first tile's days count most (final review I1)
+    days += p.weights[t] * (it.days.filter((d) => d.items.some((i) => i.kind !== "free" && k.things[i.thing]?.tags[t])).length / it.days.length);
+  }
+  return clamp(0.5 * (value / wSum) + 0.5 * (days / wSum));
+}
+
+/**
+ * Per tile with weight: the planned things' value for it (primary 1, secondary 0.5) / the best reachable value, 0-1. Reachable:
+ * the plannable, open things near any stay stop that is open in the month and not excluded, the best N (N = days of the trip: a
+ * day holds only so much). A tile with nothing reachable counts 0. One shared denominator for every route (final review I1).
+ */
+function shares(it: Itinerary, p: Profile, k: Knowledge): Record<string, number> {
+  const tiles = Object.keys(p.weights).filter((t) => p.weights[t] > 0);
+  const reach = reachable(p, k);
   const ids = new Set(planned(it));
-  let value = 0;
+  const out: Record<string, number> = {};
   for (const t of tiles) {
     const got = [...ids].reduce((a, id) => a + (k.things[id]?.tags[t] ? strength(k.things[id].tags[t]) : 0), 0);
     const top = [...reach].map((id): number => (k.things[id]?.tags[t] ? strength(k.things[id].tags[t]) : 0)).filter((x) => x > 0)
       .sort((a, b) => b - a).slice(0, it.days.length).reduce((a, x) => a + x, 0);
-    value += p.weights[t] * (top > 0 ? clamp(got / top) : 0);
+    out[t] = top > 0 ? clamp(got / top) : 0;
   }
-  const daysWith = it.days.filter((d) => d.items.some((i) => i.kind !== "free" && tiles.some((t) => k.things[i.thing]?.tags[t]))).length;
-  return clamp(0.5 * (value / wSum) + 0.5 * (daysWith / it.days.length));
+  return out;
 }
 
 /** Night-weighted mean of the stops' month scores / 100 (S06-01); the 12-month mean when the month is unknown. A stop without rows counts 100. */

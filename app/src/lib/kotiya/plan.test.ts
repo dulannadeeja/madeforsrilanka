@@ -68,6 +68,13 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expect(res.trace.ms).toBeLessThan(2000);
   });
 
+  it("firstTileLead: hist then beach, January, 10 nights: Best match stays in the ancient cities or Kandy (final review I1)", () => {
+    const a: Answers = { who: "couple", ages: [35, 33], tiles: ["hist", "beach"], nights: 10, month: 0, start: null };
+    const res = planTrips(a, k);
+    expectChecked(a, res);
+    expect(res.options[0].itinerary.stays.some((s) => k.stops[s.stop]?.region === "culture")).toBe(true);
+  });
+
   it("searchComplete is false when the route search hit candidateLimit, true when it did not", () => {
     expect(planTrips(couple, k).searchComplete).toBe(false); // 14 nights: 300 routes found, the list was cut
     expect(planTrips({ ...couple, nights: 3 }, k).searchComplete).toBe(true);

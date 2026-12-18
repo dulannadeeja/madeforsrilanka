@@ -223,6 +223,14 @@ describe("pickThree", () => {
     const same = cand("d", 0.85, "s1", ["x", "y", "z", "q"], 300);
     expect(pickThree([A, same]).map((o) => o.role)).toEqual(["best"]);
   });
+  it("alternative prefers another skeleton over half-different bases when it scores at least otherTrips x best (final review I1)", () => {
+    const half = cand("b", 0.8, "s1", ["x", "y", "p", "q"], 300);
+    const other = cand("c", SOFT.otherTrips.value * 0.9, "s2", ["x", "y", "z", "w"], 300);
+    expect(pickThree([A, half, other]).map((o) => [o.role, o.it.id])).toEqual([["best", "a"], ["alternative", "c"]]);
+    // no other skeleton strong enough: the half-different one still counts
+    const weak = cand("d", 0.4, "s2", ["x", "y", "z", "w"], 300);
+    expect(pickThree([A, half, weak]).map((o) => [o.role, o.it.id])).toEqual([["best", "a"], ["alternative", "b"]]);
+  });
   it("one candidate gives only best; none gives nothing", () => {
     expect(pickThree([A]).map((o) => o.role)).toEqual(["best"]);
     expect(pickThree([])).toEqual([]);
