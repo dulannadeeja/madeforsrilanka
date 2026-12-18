@@ -209,6 +209,12 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expect(() => planTrips({ ...couple, nights: 2 }, k)).toThrow(RangeError);
     expect(() => planTrips({ ...couple, nights: 36 }, k)).toThrow(RangeError);
   });
+
+  it("an excluded airport is refused, not planned around (every trip starts and ends there; research §21)", () => {
+    expect(() => planTrips({ ...couple, exclude: ["airport"] }, k)).toThrow(RangeError);
+    // another stop may be excluded
+    expect(planTrips({ ...couple, exclude: ["kandy"] }, k).options.length).toBeGreaterThan(0);
+  });
 });
 
 describe("reasons (S10-16)", () => {

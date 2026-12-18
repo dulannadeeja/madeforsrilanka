@@ -92,6 +92,9 @@ function homeNights(p: Profile, k: Knowledge, inSeason: boolean): Map<number, Se
 export function planTrips(a: Answers, k: Knowledge): PlanResult {
   const t0 = performance.now();
   const p = toProfile(a); // bad input is refused, not changed (research §21)
+  // Every trip starts and ends at the airport (the gateway): excluding it is bad input, refused (research §21). Found by the
+  // Task 10 property test: every night count failed, so one call took 55-90 s and gave no trip.
+  for (const s of p.exclude) if (k.stops[s]?.region === "gateway") throw new RangeError(`${s} is where every trip starts and ends; it cannot be excluded`);
   const acc: Acc = { routesTried: 0, built: 0, passed: 0, cut: false, diagnostics: [] };
   let cands: Cand[] = [];
   let closest: Reason | null = null;

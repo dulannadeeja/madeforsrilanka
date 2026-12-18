@@ -17,7 +17,9 @@
     "refresh": "tsx src/db/refresh.ts",
     "vercel-build": "npm run db:setup && next build",
     "postinstall": "node -e \"require('fs').copyFileSync('node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs','public/maplibre-gl-worker.mjs')\"",
-    "sweep": "node scripts/sweep.mjs"
+    "sweep": "node scripts/sweep.mjs",
+    "test:kotiya-property": "KOTIYA_RUNS=2000 vitest run src/lib/kotiya/plan.property.test.ts --silent=false",
+    "traceability": "tsx scripts/traceability.ts"
   },
   "dependencies": {
     "@protomaps/basemaps": "^5.7.2",
