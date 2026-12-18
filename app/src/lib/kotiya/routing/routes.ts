@@ -31,14 +31,19 @@ type Ctx = {
   cand: Record<string, string[]>; reqs: string[][]; shortest: Map<string, number>;
 };
 export type SearchOptions = { beamWidth: number; limit: number };
+/** Filled by the search when given: `found` = distinct routes before the cut to `limit` (found > limit: the list was cut). */
+export type SearchStats = { found: number };
 
-/** Up to `candidateLimit` routes for the profile, best `preScore` first (ties by `skeleton|direction|stops`). */
-export function candidateRoutes(p: Profile, k: Knowledge): Route[] {
-  return searchRoutes(p, k, { beamWidth: SOFT.beamWidth.value, limit: SOFT.candidateLimit.value });
+/**
+ * Up to `candidateLimit` routes for the profile, best `preScore` first (ties by `skeleton|direction|stops`).
+ * `stats` (optional) tells the caller whether the limit cut the list (planTrips' `searchComplete`); the routes do not change.
+ */
+export function candidateRoutes(p: Profile, k: Knowledge, stats?: SearchStats): Route[] {
+  return searchRoutes(p, k, { beamWidth: SOFT.beamWidth.value, limit: SOFT.candidateLimit.value }, stats);
 }
 
 /** The search itself; tests run it with `beamWidth: Infinity` as the full search. */
-export function searchRoutes(p: Profile, k: Knowledge, o: SearchOptions): Route[] {
+export function searchRoutes(p: Profile, k: Knowledge, o: SearchOptions, stats?: SearchStats): Route[] {
   if (p.nights == null) throw new RangeError("candidateRoutes needs the trip's nights; set them first");
   const c = context(p, p.nights, k);
   // Skeletons out of season are used only when no in-season route is found (S06-08). A skeleton is stretched with second
@@ -52,12 +57,12 @@ export function searchRoutes(p: Profile, k: Knowledge, o: SearchOptions): Route[
   }
   const text = (r: Route) => `${r.skeleton}|${r.direction}|${r.bases.map((b) => b.stop).join(",")}`;
   const seen = new Set<string>();
-  return out
+  const all = out
     .map((r) => ({ r, t: text(r) }))
     .sort((a, b) => b.r.preScore - a.r.preScore || (a.t < b.t ? -1 : a.t > b.t ? 1 : 0))
-    .filter(({ t }) => (seen.has(t) ? false : (seen.add(t), true)))
-    .slice(0, o.limit)
-    .map(({ r }) => r);
+    .filter(({ t }) => (seen.has(t) ? false : (seen.add(t), true)));
+  if (stats) stats.found = all.length;
+  return all.slice(0, o.limit).map(({ r }) => r);
 }
 
 /** One thing near a base: its tile value for the guest and its month score (0-100; 100 when the month is unknown). */

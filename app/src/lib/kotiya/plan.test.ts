@@ -1,0 +1,238 @@
+import { describe, it, expect, beforeAll } from "vitest";
+import { PGlite } from "@electric-sql/pglite";
+import { drizzle } from "drizzle-orm/pglite";
+import { migrate } from "drizzle-orm/pglite/migrator";
+import * as t from "@/db/schema";
+import { seed } from "@/db/seed/seed";
+import en from "../../../messages/en.json";
+import { loadKnowledge, type Db } from "./knowledge/load";
+import type { Knowledge } from "./knowledge/types";
+import { guestOf, toProfile, type Answers } from "./profile/profile";
+import { validate } from "./validate/validate";
+import { CHIPS_SHOWN, chipsFor, reasons, type Reason } from "./explain/explain";
+import { planTrips, type PlanResult } from "./plan";
+import { scoreItinerary } from "./rank/score";
+import { candidateRoutes } from "./routing/routes";
+import { buildItinerary } from "./repair/repair";
+
+let k: Knowledge;
+beforeAll(async () => {
+  const d = drizzle(new PGlite(), { schema: t });
+  await migrate(d, { migrationsFolder: "src/db/migrations" });
+  await seed(d);
+  k = await loadKnowledge(d as unknown as Db);
+}, 60_000);
+
+const couple: Answers = { who: "couple", ages: [35, 33], tiles: ["beach", "hist"], nights: 14, month: 1, start: null };
+const ROLES = ["best", "slower", "alternative"];
+const TEXT: Record<string, string> = en.Kotiya2.reason;
+const things = (r: PlanResult["options"][number]) => r.itinerary.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing));
+const noMs = (r: PlanResult) => ({ ...r, trace: { ...r.trace, ms: 0 } });
+
+/** The key is under Kotiya2.reason and every {param} of its text is given. */
+function expectReason(r: Reason) {
+  expect(TEXT[r.key], r.key).toBeTypeOf("string");
+  for (const [, name] of TEXT[r.key].matchAll(/\{(\w+)\}/g)) expect(r.params[name], `${r.key}.${name}`).toBeDefined();
+}
+
+/** Each option passes the checker for the guest at its own nights, and carries 2 reasons. */
+function expectChecked(a: Answers, res: PlanResult) {
+  const seen = res.options.map((o) => o.role);
+  expect(seen).toEqual(ROLES.filter((x) => seen.includes(x as never)));
+  for (const o of res.options) {
+    const g = guestOf({ ...toProfile({ ...a, nights: null }), nights: o.itinerary.totalNights });
+    expect(validate(o.itinerary, k, g)).toEqual([]);
+    expect(o.reasons).toHaveLength(2);
+    o.reasons.forEach(expectReason);
+  }
+  if (res.closest) expectReason(res.closest);
+  res.conflicts.forEach(expectReason);
+}
+
+describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
+  it("14 nights, February, couple, beach + hist: 2 or 3 checked options in role order, status exact", () => {
+    const res = planTrips(couple, k);
+    expect(res.options.length).toBeGreaterThanOrEqual(2);
+    expect(res.options.length).toBeLessThanOrEqual(3);
+    expect(res.options[0].role).toBe("best");
+    expectChecked(couple, res);
+    for (const o of res.options) expect(o.itinerary.totalNights).toBe(14);
+    expect(res.status).toBe("exact");
+    expect(res).toMatchObject({ asked: 14, nights: 14, closest: null, conflicts: [] });
+    expect(res.versions.data).toBe(k.version);
+    expect(res.trace).toMatchObject({ who: "couple", tiles: ["beach", "hist"], month: 1, nights: 14 });
+    expect(res.trace.passed).toBeGreaterThan(0);
+    expect(res.trace.passed).toBeLessThanOrEqual(res.trace.built);
+    expect(res.trace.built).toBeLessThanOrEqual(res.trace.routesTried);
+    // a standard request: at most 2 s (S12-16)
+    expect(res.trace.ms).toBeLessThan(2000);
+  });
+
+  it("searchComplete is false when the route search hit candidateLimit, true when it did not", () => {
+    expect(planTrips(couple, k).searchComplete).toBe(false); // 14 nights: 300 routes found, the list was cut
+    expect(planTrips({ ...couple, nights: 3 }, k).searchComplete).toBe(true);
+  });
+
+  it("edge nights: 3, 4, 22 and 35 nights each give that exact night count or a closest reason", () => {
+    for (const nights of [3, 4, 22, 35]) {
+      const a = { ...couple, nights };
+      const res = planTrips(a, k);
+      expect(res.options.length, `${nights} nights`).toBeGreaterThan(0);
+      expectChecked(a, res);
+      for (const o of res.options) {
+        if (o.itinerary.totalNights !== nights) expect(res.closest).toEqual({ key: "closestNights", params: { asked: nights, nights: o.itinerary.totalNights } });
+        // the nights always add up
+        expect(o.itinerary.stays.reduce((s, x) => s + x.nights, 0)).toBe(o.itinerary.totalNights);
+      }
+      // complex request (21+ nights): at most 5 s
+      expect(res.trace.ms).toBeLessThan(nights >= 21 ? 5000 : 2000);
+    }
+  });
+
+  it("far must-do: 5 nights with Kalpitiya dolphins keeps it or says why (mustDoMissing); left out = alternatives", () => {
+    const a: Answers = { ...couple, nights: 5, month: 0, mustDo: ["kalpitiya-dolphins"] };
+    const res = planTrips(a, k);
+    expect(res.options.length).toBeGreaterThan(0);
+    expectChecked(a, res);
+    const missing = res.conflicts.some((c) => c.key === "mustDoMissing" && c.params.thing === "kalpitiya-dolphins");
+    for (const o of res.options) expect(things(o).includes("kalpitiya-dolphins") || missing).toBe(true);
+    if (missing) expect(res.status).toBe("alternatives");
+    else expect(["exact", "provisional"]).toContain(res.status);
+    expect(res.trace.ms).toBeLessThan(5000);
+  });
+
+  it("a must-do that fits stays in every option and the status is not alternatives", () => {
+    const a: Answers = { ...couple, nights: 10, month: 0, mustDo: ["kalpitiya-dolphins"] };
+    const res = planTrips(a, k);
+    expect(res.options.length).toBeGreaterThan(0);
+    expectChecked(a, res);
+    for (const o of res.options) expect(things(o)).toContain("kalpitiya-dolphins");
+    expect(res.conflicts).toEqual([]);
+    expect(["exact", "provisional"]).toContain(res.status);
+  });
+
+  it("no nights (home), January, beach: each option's nights lie inside its route type's range; same result twice", () => {
+    const a: Answers = { who: "couple", ages: [35, 33], tiles: ["beach"], nights: null, month: 0, start: null };
+    const res = planTrips(a, k);
+    expect(res.options.length).toBeGreaterThan(0);
+    expectChecked(a, res);
+    for (const o of res.options) {
+      const src = o.itinerary.source;
+      expect(src.kind).toBe("built");
+      const sk = src.kind === "built" ? k.skeletons[src.skeleton] : undefined;
+      expect(sk, JSON.stringify(src)).toBeDefined();
+      expect(o.itinerary.totalNights).toBeGreaterThanOrEqual(sk!.nights.min);
+      expect(o.itinerary.totalNights).toBeLessThanOrEqual(sk!.nights.max);
+      expect(sk!.months).toContain(0);
+    }
+    expect(res.asked).toBeNull();
+    expect(res.nights).toBe(res.options[0].itinerary.totalNights);
+    expect(res.closest).toBeNull();
+    expect(["exact", "provisional"]).toContain(res.status);
+    expect(noMs(planTrips(a, k))).toEqual(noMs(res));
+    expect(res.trace.ms).toBeLessThan(5000);
+  });
+
+  it("month null: provisional holds 'month: unknown' and the status is provisional", () => {
+    const a = { ...couple, month: null };
+    const res = planTrips(a, k);
+    expect(res.options.length).toBeGreaterThan(0);
+    expectChecked(a, res);
+    for (const o of res.options) expect(o.itinerary.provisional).toContain("month: unknown");
+    expect(res.status).toBe("provisional");
+    expect(res.conflicts).toContainEqual({ key: "provisionalMonth", params: {} });
+  });
+
+  it("chipsFor: a 10-night January south-coast trip offers surf; diving is never offered", () => {
+    expect(CHIPS_SHOWN).toEqual(["surf", "snorkel", "birds", "train"]);
+    const a: Answers = { who: "couple", ages: [35, 33], tiles: ["hist", "tea"], nights: 10, month: 0, start: null };
+    const res = planTrips(a, k);
+    const p = toProfile(a);
+    const south = res.options.filter((o) => o.itinerary.stays.some((s) => k.stops[s.stop]?.region === "south-coast"));
+    expect(south.length).toBeGreaterThan(0);
+    for (const o of south) expect(chipsFor(o.itinerary, p, k)).toContain("surf");
+    for (const x of [res, planTrips(couple, k), planTrips({ ...couple, month: 6 }, k)]) {
+      for (const o of x.options) {
+        const c = chipsFor(o.itinerary, p, k);
+        expect(c).not.toContain("diving");
+        for (const id of c) expect(CHIPS_SHOWN).toContain(id);
+      }
+    }
+  });
+
+  it("chipsFor leaves out a chip whose thing is already in the trip", () => {
+    const a: Answers = { who: "couple", ages: [35, 33], tiles: ["hist", "tea"], nights: 10, month: 0, start: null, chips: ["surf"] };
+    const res = planTrips(a, k);
+    for (const o of res.options) {
+      const hasSurf = things(o).some((id) => k.things[id]?.chip === "surf");
+      if (hasSurf) expect(chipsFor(o.itinerary, toProfile(a), k)).not.toContain("surf");
+    }
+  });
+
+  it("chips: ['surf'] in July: trips with a surf thing, or a chipMissing reason", () => {
+    const a: Answers = { ...couple, nights: 12, month: 6, chips: ["surf"] };
+    const res = planTrips(a, k);
+    expect(res.options.length).toBeGreaterThan(0);
+    expectChecked(a, res);
+    const missing = res.conflicts.find((c) => c.key === "chipMissing");
+    for (const o of res.options) expect(things(o).some((id) => k.things[id]?.chip === "surf") || !!missing).toBe(true);
+    if (missing) {
+      expect(missing.params).toEqual({ chip: "Surf", month: "July" });
+      expect(res.status).toBe("alternatives");
+    }
+  });
+
+  it("same answers twice: equal PlanResult except trace.ms", () => {
+    const a: Answers = { ...couple, mustDo: ["kalpitiya-dolphins"], nights: 5, month: 0 };
+    expect(noMs(planTrips(couple, k))).toEqual(noMs(planTrips(couple, k)));
+    expect(noMs(planTrips(a, k))).toEqual(noMs(planTrips(a, k)));
+  });
+
+  it("trace: the input hash is stable and changes with the answers; no personal data", () => {
+    const r = planTrips(couple, k);
+    expect(r.trace.inputHash).toMatch(/^[0-9a-f]{12}$/);
+    expect(planTrips({ ...couple }, k).trace.inputHash).toBe(r.trace.inputHash);
+    expect(planTrips({ ...couple, nights: 13 }, k).trace.inputHash).not.toBe(r.trace.inputHash);
+    expect(Object.keys(r.trace).sort()).toEqual(["built", "inputHash", "month", "ms", "nights", "passed", "routesTried", "tiles", "who"]);
+  });
+
+  it("no trip at all: needs-assistance, no options, a diagnostic", () => {
+    const none: Knowledge = { ...k, legs: [] };
+    const res = planTrips(couple, none);
+    expect(res.status).toBe("needs-assistance");
+    expect(res.options).toEqual([]);
+    expect(res.diagnostics.length).toBeGreaterThan(0);
+    expect(res.diagnostics[0].stage).toBe("routing");
+  });
+
+  it("bad nights are refused, not changed", () => {
+    expect(() => planTrips({ ...couple, nights: 2 }, k)).toThrow(RangeError);
+    expect(() => planTrips({ ...couple, nights: 36 }, k)).toThrow(RangeError);
+  });
+});
+
+describe("reasons (S10-16)", () => {
+  it("exactly 2: the strongest tile, then the season (month known) or the pace (month unknown)", () => {
+    for (const [a, second] of [[couple, /^season/], [{ ...couple, month: null }, /^pace$/]] as const) {
+      const p = toProfile(a);
+      const r = candidateRoutes(p, k)[0];
+      const b = buildItinerary(r, p, k)!;
+      const rs = reasons(b.itinerary, scoreItinerary(b.itinerary, r, p, k), p, k);
+      expect(rs).toHaveLength(2);
+      expect(rs[0].key).toBe("tiles");
+      expect(["Beaches", "Temples and kings"]).toContain(rs[0].params.tile);
+      expect(Number(rs[0].params.days)).toBeGreaterThan(0);
+      expect(rs[1].key).toMatch(second);
+      rs.forEach(expectReason);
+    }
+  });
+
+  it("a poor season says so (seasonPoor)", () => {
+    const p = toProfile(couple);
+    const r = candidateRoutes(p, k)[0];
+    const b = buildItinerary(r, p, k)!;
+    const s = scoreItinerary(b.itinerary, r, p, k);
+    const rs = reasons(b.itinerary, { ...s, parts: { ...s.parts, season: 0.3 } }, p, k);
+    expect(rs[1]).toEqual({ key: "seasonPoor", params: { month: "February" } });
+  });
+});

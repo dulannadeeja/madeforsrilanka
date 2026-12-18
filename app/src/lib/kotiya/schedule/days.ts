@@ -76,7 +76,7 @@ export function openAlternative(t: KThing, b: string, p: Profile, k: Knowledge, 
 }
 
 /** At or near a base: the stop itself, or a side trip of at most sideTripMax (routing's nearThings meaning). */
-const nearBase = (t: KThing, s: string) => {
+export const nearBase = (t: KThing, s: string) => {
   const max = SOFT.sideTripMax.value;
   return t.stop === s || (t.driveStop === s && (t.driveMinutes ?? Infinity) <= max) || (t.drives[s] ?? Infinity) <= max;
 };
