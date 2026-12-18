@@ -57,7 +57,7 @@ export function thingValue(id: string, p: Profile, k: Knowledge, used: string[])
 
 /** The guest may do it: plannable, open in the month, every age allowed, not ruled out by the needs (Q4), and no Ayurveda
  * treatment (ayur primary) unless Ayurveda is a tile (carry-over row 37). */
-function suitable(t: KThing | undefined, p: Profile): t is KThing {
+export function suitable(t: KThing | undefined, p: Profile): t is KThing {
   if (!t || !plannable(t)) return false;
   if (p.month != null && closedIn(t, p.month)) return false;
   const youngest = p.ages.length ? Math.min(...p.ages) : Infinity;
@@ -65,6 +65,14 @@ function suitable(t: KThing | undefined, p: Profile): t is KThing {
   if (p.needs.includes("noclimb") && t.effort === "Hard") return false;
   if (p.needs.includes("easy") && t.effort === "Moderate") return false;
   return !(t.tags.ayur === "primary" && !p.tiles.includes("ayur"));
+}
+
+/**
+ * The first `openInstead` of `t` the guest may do and that is a side trip of at most sideTripMax from base `b` (S03-09), and
+ * that `ok` allows. The scheduler and repair both use it, so they pick the same alternative.
+ */
+export function openAlternative(t: KThing, b: string, p: Profile, k: Knowledge, data: LoadData, ok: (id: string) => boolean = () => true): string | undefined {
+  return t.openInstead.find((id) => suitable(k.things[id], p) && thingLoad(id, b, data).drive <= 2 * SOFT.sideTripMax.value && ok(id));
 }
 
 /** At or near a base: the stop itself, or a side trip of at most sideTripMax (routing's nearThings meaning). */
@@ -88,7 +96,7 @@ function candidates(b: string, p: Profile, k: Knowledge, data: LoadData, near: R
     const want = must || (nearBase(t, b) && (tagSum(t, p) > 0 || ticked(t, p)));
     if (!want) continue;
     if (p.month == null || !closedIn(t, p.month)) { out.add(t.id); continue; }
-    const alt = t.openInstead.find((id) => suitable(k.things[id], p) && thingLoad(id, b, data).drive <= 2 * SOFT.sideTripMax.value);
+    const alt = openAlternative(t, b, p, k, data);
     if (alt) out.add(alt);
   }
   return [...out].filter((id) => suitable(k.things[id], p)).sort(cmp);

@@ -1,14 +1,15 @@
 // Build, check and repair (plan 2026-12-17 phase 3, task 7; S10-07…09, S06-06, S10-10): a route -> its night splits -> days
 // -> one checked Itinerary. A trip the checker fails gets at most 5 bounded repair rounds; a trip that still fails, or that
 // would only pass by dropping a must-do, is null and the caller skips the route. Pure and deterministic: no clock, no random.
-import { REPLACES_DRIVE, labelMinutes, spreadLoad, thingLoad } from "@/lib/trips/day-load";
+import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, labelMinutes, spreadLoad, thingLoad } from "@/lib/trips/day-load";
 import regions from "@/db/seed/regions.json";
-import { plannable, type Knowledge, type KThing } from "../knowledge/types";
+import type { Knowledge } from "../knowledge/types";
 import { guestOf, type Profile } from "../profile/profile";
 import type { Route } from "../routing/routes";
 import { splitNights } from "../nights/split";
-import { scheduleDays, thingValue } from "../schedule/days";
-import { loadData } from "../validate/rules";
+import { openAlternative, scheduleDays, thingValue } from "../schedule/days";
+import { SOFT } from "../rules/soft";
+import { loadData, roadOf } from "../validate/rules";
 import { validate, type Violation } from "../validate/validate";
 import type { DayItem, Itinerary, ItineraryDay } from "../types";
 import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
@@ -25,7 +26,6 @@ const REGION_NAMES: Record<string, { name: string }> = regions.regions;
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 const rank = (s: string) => { const i = SLOTS.indexOf(s); return i < 0 ? SLOTS.length : i; };
 const sortItems = (items: DayItem[]) => [...items].sort((a, b) => rank(a.slot) - rank(b.slot) || cmp(a.thing, b.thing));
-const closedIn = (t: KThing, m: number) => (Object.keys(t.monthScores).length ? !!t.monthScores[m]?.closed : t.months != null && !t.months.includes(m));
 
 // The checker's rules each repair step answers (the repair order of the plan).
 const DAY = new Set(["dayLimit"]);
@@ -40,7 +40,7 @@ function naming(r: Route, nights: number, k: Knowledge): { name: string; plainLi
   if (sk) return { name: sk.name, plainLine: sk.plainLine };
   const ids = r.skeleton.startsWith("short:") ? r.skeleton.slice("short:".length).split("+") : [];
   const names = ids.map((id) => REGION_NAMES[id]?.name).filter((x): x is string => !!x).map((x) => `the ${x}`);
-  return { name: SHORT_NAME, plainLine: names.length ? `${nights} nights near the airport: ${names.join(" and ")}.` : `${nights} nights near the airport.` };
+  return { name: SHORT_NAME, plainLine: names.length ? `${nights} nights in ${names.join(" and ")}.` : `${nights} nights.` };
 }
 
 /** The id is counted from the content and the versions are set on every trip that leaves here. */
@@ -130,12 +130,12 @@ function stayOf(it: Itinerary): number[] {
   return it.days.map((_, i) => out[i] ?? -1);
 }
 
-/** Drop the thing from the days and its ticket note from provisional. */
+/** Drop the thing from the day, and every provisional line about it ("<id>: …"). */
 function drop(it: Itinerary, id: string, n: number): Itinerary {
   return {
     ...it,
     days: it.days.map((d) => (d.n === n ? { ...d, items: d.items.filter((i) => i.thing !== id) } : d)),
-    provisional: it.provisional.filter((x) => x !== `${id}: tickets to confirm`),
+    provisional: it.provisional.filter((x) => !x.startsWith(`${id}:`)),
   };
 }
 
@@ -152,16 +152,25 @@ function fixDays(b: Built, at: Violation[], p: Profile, k: Knowledge): { b: Buil
     const used = thingsIn(it);
     const id = things.map((x) => ({ x, v: thingValue(x, p, k, used) })).sort((a, c) => a.v - c.v || cmp(a.x, c.x))[0].x;
     const stays = stayOf(it);
-    const over = (d: ItineraryDay, extra: string) => {
-      const ids = [...d.items.filter((i) => i.kind !== "free").map((i) => i.thing), extra];
-      const road = d.from && d.from !== d.stop ? d.driveMin : 0;
-      return spreadLoad(road, ids.map((x) => thingLoad(x, d.stop, data, d.from ?? undefined)), 1).over;
+    const item = day.items.find((i) => i.thing === id)!;
+    /** The day with the thing added, counted as the checker's dayLimit counts it (roadOf, thingLoad, spreadLoad). */
+    const loadWith = (d: ItineraryDay) => {
+      const items = [...d.items.filter((i) => i.kind !== "free"), item];
+      return spreadLoad(roadOf({ ...d, items }, k), items.map((i) => thingLoad(i.thing, d.stop, data, d.from ?? undefined)), 1);
     };
-    // another day of the same stay, not the arrival or the departure day, not a protected free day; the train never moves
-    const to = REPLACES_DRIVE.has(id) ? undefined : it.days.find((d) => d.n !== n && d.n !== 1 && d.n !== last && stays[d.n - 1] === stays[n - 1]
-      && !d.items.some((i) => i.kind === "free") && !over(d, id));
+    // within the pace caps, and on a Relaxed full day (not a move day) the free reserve (as the scheduler places things)
+    const fitsPace = (d: ItineraryDay) => {
+      const l = loadWith(d);
+      const full = d.from === d.stop;
+      const capT = Math.min(p.dayCap, DAY_LIMIT) - (p.pace === "relaxed" && full ? SOFT.relaxedFreeMinutes.value : 0);
+      return l.minutes <= capT && l.driving <= Math.min(p.driveCap, DRIVE_LIMIT);
+    };
+    // another day of the same stay, not the arrival or the departure day, not a protected free day; the train never moves.
+    // First a day that keeps the pace, then one within the hard 10 h / 6 h limits.
+    const targets = REPLACES_DRIVE.has(id) ? [] : it.days.filter((d) => d.n !== n && d.n !== 1 && d.n !== last && stays[d.n - 1] === stays[n - 1]
+      && !d.items.some((i) => i.kind === "free"));
+    const to = targets.find(fitsPace) ?? targets.find((d) => !loadWith(d).over);
     if (to) {
-      const item = day.items.find((i) => i.thing === id)!;
       it = { ...it, days: it.days.map((d) => (d.n === n ? { ...d, items: d.items.filter((i) => i.thing !== id) } : d.n === to.n ? { ...d, items: sortItems([...d.items, item]) } : d)) };
     } else if (guarded(it, p).has(id)) {
       return null;
@@ -172,20 +181,11 @@ function fixDays(b: Built, at: Violation[], p: Profile, k: Knowledge): { b: Buil
   return { b: { itinerary: it, extras: b.extras }, r: null };
 }
 
-/** The guest may do it in the trip's month (as the scheduler's `suitable`). */
-function suits(t: KThing | undefined, it: Itinerary, p: Profile): t is KThing {
-  if (!t || !plannable(t)) return false;
-  if (it.month != null && closedIn(t, it.month)) return false;
-  const youngest = p.ages.length ? Math.min(...p.ages) : Infinity;
-  if (t.minAge != null && youngest < t.minAge) return false;
-  if (p.needs.includes("noclimb") && t.effort === "Hard") return false;
-  return !(p.needs.includes("easy") && t.effort === "Moderate");
-}
-
 const WHY: Record<string, string> = { openInMonth: "closed in the trip's month", ageLimit: "not for the youngest guest's age", noHardClimbs: "too hard for the walking you chose" };
 
 /** Step (2): swap each failing thing for its first open alternative that suits the guest, else drop it. */
 function fixThings(b: Built, at: Violation[], p: Profile, k: Knowledge): { b: Built; r: null } | null {
+  const data = loadData(k);
   let it = b.itinerary, extras = b.extras;
   for (const { rule, at: id } of at) {
     const t = k.things[id];
@@ -195,7 +195,8 @@ function fixThings(b: Built, at: Violation[], p: Profile, k: Knowledge): { b: Bu
     if (!days.length) continue; // already swapped or dropped this round
     const inTrip = new Set(thingsIn(it));
     const clash = (x: string) => inTrip.has(x) || [...inTrip].some((u) => u !== id && (k.things[u]?.parent === x || k.things[x]?.parent === u));
-    const alt = t.openInstead.find((x) => suits(k.things[x], it, p) && !clash(x));
+    // the scheduler's own test (openAlternative): suits the guest in the trip's month, a side trip of at most sideTripMax
+    const alt = openAlternative(t, days[0].stop, { ...p, month: it.month }, k, data, (x) => !clash(x));
     const guard = guarded(it, p);
     if (!alt) {
       if (guard.has(id)) return null;

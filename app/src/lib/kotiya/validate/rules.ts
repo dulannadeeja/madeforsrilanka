@@ -60,7 +60,7 @@ const closedIn = (t: KThing, m: number) => (Object.keys(t.monthScores).length ? 
 
 /** The minutes of road of a day, counted like dayLimit. On the day into Ella with the train, the road is only the drive to the
  * station near Nuwara Eliya (Kotiya 1's dayDrive; controller ruling 2026-12-18); a train on any other day replaces nothing. */
-const roadOf = (d: ItineraryDay, k: Knowledge) => {
+export const roadOf = (d: ItineraryDay, k: Knowledge) => {
   if (!d.from || d.from === d.stop) return 0;
   const train = d.stop === TRAIN_TO && d.items.some((i) => i.kind !== "free" && REPLACES_DRIVE.has(i.thing));
   if (train) return d.from === TRAIN_STATION ? 0 : (legOf(k, d.from, TRAIN_STATION)?.minutes ?? 0);

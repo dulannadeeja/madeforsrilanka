@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from "vitest";
+import { describe, it, expect, beforeAll, vi } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
@@ -14,6 +14,15 @@ import { validate } from "../validate/validate";
 import type { Itinerary, ItineraryDay } from "../types";
 import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
 import { buildItinerary, repair } from "./repair";
+import { plannable } from "../knowledge/types";
+import { scheduleDays } from "../schedule/days";
+
+// A test can make splitNights return its own splits (the later-split test); otherwise the real one runs.
+const splits = vi.hoisted(() => ({ override: null as number[][] | null }));
+vi.mock("../nights/split", async (orig) => {
+  const real = await orig<typeof import("../nights/split")>();
+  return { ...real, splitNights: (...a: Parameters<typeof real.splitNights>) => splits.override ?? real.splitNights(...a) };
+});
 
 let k: Knowledge;
 beforeAll(async () => {
@@ -45,6 +54,17 @@ function withDays(it: Itinerary, days: ItineraryDay[], o: Partial<Itinerary> = {
   delete rest.id;
   return { id: itineraryId(rest), ...rest };
 }
+/** The route scheduled with these nights, in the Itinerary shape, without any repair. */
+function made(r: Route, nights: number[], p: Profile): Itinerary {
+  const s = scheduleDays(r, nights, p, k);
+  const it: Omit<Itinerary, "id"> = {
+    source: { kind: "built", skeleton: r.skeleton }, name: "x", plainLine: "", start: null, month: p.month,
+    totalNights: nights.reduce((a, n) => a + n, 0), stays: s.stays, days: s.days, provisional: s.provisional,
+    rulesVersion: RULES_VERSION, dataVersion: k.version, algoVersion: ALGO_VERSION,
+  };
+  return { id: itineraryId(it), ...it };
+}
+const nightsOf = (it: Itinerary, stop: string) => it.stays.filter((s) => s.stop === stop).reduce((a, s) => a + s.nights, 0);
 const thingsOf = (it: Itinerary) => it.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing));
 const firstBuilt = (p: Profile) => {
   for (const r of candidateRoutes(p, k)) { const b = buildItinerary(r, p, k); if (b) return { r, ...b }; }
@@ -80,7 +100,8 @@ describe("buildItinerary (plan 2026-12-17 phase 3 task 7)", () => {
     const { r, itinerary: it } = firstBuilt(p);
     expect(r.skeleton.startsWith("short:")).toBe(true);
     expect(it.name).toBe("A Short Escape");
-    expect(it.plainLine).toMatch(/^3 nights near the airport: /);
+    expect(it.plainLine).toMatch(/^3 nights in the [A-Z]/);
+    expect(it.plainLine).not.toContain("airport");
     expect(validate(it, k, guestOf(p))).toEqual([]);
   });
 
@@ -171,6 +192,89 @@ describe("repair (S10-07, S10-08, S10-09)", () => {
     expect(validate(fixed!, k, guestOf(p))).toEqual([]);
     expect(fixed!.days[day.n - 1].items.map((i) => i.thing)).toEqual([alt]);
     expect(thingsOf(fixed!)).not.toContain("minneriya");
+  });
+
+  it("a far alternative (over sideTripMax one way) is never swapped in: the thing is dropped, or null for a must-do", () => {
+    const kk = structuredClone(k);
+    const data = loadData(kk);
+    const far = Object.values(kk.things).sort((a, b) => (a.id < b.id ? -1 : 1))
+      .find((x) => {
+        const l = thingLoad(x.id, "polonnaruwa", data);
+        // far (over 120 minutes one way) but a day that would still pass dayLimit, so only the side-trip test keeps it out
+        return plannable(x) && x.effort !== "Hard" && x.tags.ayur !== "primary" && !x.monthScores[0]?.closed && (x.months == null || x.months.includes(0))
+          && l.drive > 240 && l.drive <= 360 && l.total <= 600;
+      })!;
+    expect(far).toBeDefined();
+    kk.things.minneriya.openInstead = [far.id];
+    const p = prof({ tiles: ["wild", "hist"], nights: 4 });
+    const r = route(["sigiriya", "polonnaruwa"]);
+    const b = buildItinerary(r, p, kk)!;
+    const day = b.itinerary.days.find((d) => d.stop === "polonnaruwa")!;
+    const days = b.itinerary.days.map((d) => (d.n === day.n ? { ...d, items: [{ thing: "minneriya", slot: "afternoon", minutes: 240, kind: "included" as const }] } : d));
+    const bad = withDays(b.itinerary, days);
+    const fixed = repair(bad, r, p, kk);
+    expect(fixed).not.toBeNull();
+    expect(validate(fixed!, kk, guestOf(p))).toEqual([]);
+    expect(thingsOf(fixed!)).not.toContain(far.id);
+    expect(thingsOf(fixed!)).not.toContain("minneriya");
+    const pm = prof({ tiles: ["wild", "hist"], nights: 4, mustDo: ["minneriya"] });
+    expect(repair(withDays(b.itinerary, days, { provisional: b.itinerary.provisional.filter((x) => !x.startsWith("minneriya:")) }), r, pm, kk)).toBeNull();
+  });
+
+  it("dropping a thing removes every provisional line about it", () => {
+    const p = prof({ tiles: ["wild", "hist"], nights: 4 });
+    const r = route(["sigiriya", "polonnaruwa"]);
+    const b = buildItinerary(r, p, k)!;
+    const day = b.itinerary.days.find((d) => d.stop === "polonnaruwa")!;
+    const kk = structuredClone(k);
+    kk.things.minneriya.openInstead = [];
+    const days = b.itinerary.days.map((d) => (d.n === day.n ? { ...d, items: [{ thing: "minneriya", slot: "afternoon", minutes: 240, kind: "included" as const }] } : d));
+    const bad = withDays(b.itinerary, days, { provisional: [...b.itinerary.provisional, "minneriya: tickets to confirm", "minneriya: a note"] });
+    const fixed = repair(bad, r, p, kk)!;
+    expect(fixed.provisional.filter((x) => x.startsWith("minneriya:"))).toEqual([]);
+  });
+
+  it("step 3 stopNights: a stay over its max is split again with that base's max lowered by one", () => {
+    const p = prof({ tiles: ["hist"], nights: 8 });
+    const r0 = route(["airport", "sigiriya", "kandy", "airport"]);
+    // a route that lies about Sigiriya's max (3): 4 nights there fail stopNights (no reason given)
+    const r = { ...r0, bases: r0.bases.map((x) => (x.stop === "sigiriya" ? { ...x, maxN: 4 } : x)), stageNights: r0.bases.map((x) => ({ min: x.minN, max: x.stop === "sigiriya" ? 4 : x.maxN })) };
+    const bad = made(r, [1, 4, 2, 1], p);
+    expect(validate(bad, k, guestOf(p)).map((v) => v.rule)).toContain("stopNights");
+    const fixed = repair(bad, r, p, k);
+    expect(fixed).not.toBeNull();
+    expect(validate(fixed!, k, guestOf(p))).toEqual([]);
+    expect(nightsOf(fixed!, "sigiriya")).toBeLessThanOrEqual(3);
+    expect(fixed!.totalNights).toBe(8);
+  });
+
+  it("step 3 beachStay: 7 nights at Mirissa are split again to at most 6 (then step 4 adds the airport nights)", () => {
+    const p = prof({ tiles: ["beach"], nights: 9 });
+    const r0 = route(["mirissa", "galle"]);
+    const r = { ...r0, bases: r0.bases.map((x) => (x.stop === "mirissa" ? { ...x, maxN: 7 } : x)), stageNights: r0.bases.map((x) => ({ min: x.minN, max: x.stop === "mirissa" ? 7 : x.maxN })) };
+    const bad = made(r, [7, 2], p);
+    expect(validate(bad, k, guestOf(p)).map((v) => v.rule)).toContain("beachStay");
+    const fixed = repair(bad, r, p, k);
+    expect(fixed).not.toBeNull();
+    expect(validate(fixed!, k, guestOf(p))).toEqual([]);
+    expect(nightsOf(fixed!, "mirissa")).toBeLessThanOrEqual(6);
+    expect(fixed!.totalNights).toBe(9);
+  });
+
+  it("a later night split wins when the first fails even after repair", () => {
+    const p = prof({ tiles: ["hist"], nights: 8 });
+    const r0 = route(["airport", "sigiriya", "kandy", "airport"]);
+    const r = { ...r0, bases: r0.bases.map((x) => (x.stop === "sigiriya" ? { ...x, maxN: 4 } : x)) };
+    // the first split always fails stopNights (repair re-splits and gets it again); the second passes
+    splits.override = [[1, 4, 2, 1], [1, 3, 3, 1]];
+    try {
+      const b = buildItinerary(r, p, k);
+      expect(b).not.toBeNull();
+      expect(b!.itinerary.stays.map((s) => s.nights)).toEqual([1, 3, 3, 1]);
+      expect(validate(b!.itinerary, k, guestOf(p))).toEqual([]);
+    } finally {
+      splits.override = null;
+    }
   });
 
   it("a trip that only works by dropping a must-do returns null (S10-09)", () => {
