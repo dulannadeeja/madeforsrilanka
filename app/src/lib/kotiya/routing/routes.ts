@@ -281,6 +281,16 @@ function finish(c: Ctx, q: Partial): Route | null {
   return { skeleton: q.v.skeleton, direction: q.v.direction, airportNight: q.airportNight, airportLastNight, bases, stageNights, preScore: score, inSeason: q.v.inSeason };
 }
 
+/**
+ * Road minutes of a route (airport -> bases in order -> airport) and of the shortest order of the same hotels
+ * (`shortest` is Infinity when no allowed order exists). Rank uses it for efficiency (Task 8); same numbers as the search.
+ */
+export function routeMinutes(r: Route, p: Profile, k: Knowledge, nights: number): { path: number; shortest: number } {
+  const c = context(p, nights, k);
+  const stops = r.bases.map((b) => b.stop);
+  return { path: pathMinutes(c, stops), shortest: shortest(c, stops) };
+}
+
 /** Road minutes airport -> bases -> airport. */
 function pathMinutes(c: Ctx, stops: string[]): number {
   const s = [AIRPORT, ...stops, AIRPORT];

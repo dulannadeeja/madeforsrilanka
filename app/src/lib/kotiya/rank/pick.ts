@@ -1,0 +1,28 @@
+// The 3 roles (plan 2026-12-17 phase 3, task 8; S01-06, S08-14, S08-15): Best match, Slower pace, Alternative.
+import type { Route } from "../routing/routes";
+import { SOFT } from "../rules/soft";
+import type { Itinerary } from "../types";
+import type { Score } from "./score";
+
+export type Role = "best" | "slower" | "alternative";
+export type Candidate = { it: Itinerary; route: Route; score: Score };
+
+const driveMinutes = (it: Itinerary) => it.days.reduce((a, d) => a + d.driveMin, 0);
+
+/** Up to 3 trips, in role order. A role with no candidate is left out. Ties break by itinerary id (S08-12). */
+export function pickThree(c: Candidate[]): { role: Role; it: Itinerary; score: Score }[] {
+  const sorted = [...c].sort((a, b) => b.score.total - a.score.total || (a.it.id < b.it.id ? -1 : a.it.id > b.it.id ? 1 : 0));
+  if (!sorted.length) return [];
+  const [best, ...rest] = sorted;
+  const out: { role: Role; it: Itinerary; score: Score }[] = [{ role: "best", it: best.it, score: best.score }];
+  // Slower pace: the best one with fewer bases than Best match and no more drive minutes.
+  const slower = rest.find((x) => x.route.bases.length < best.route.bases.length && driveMinutes(x.it) <= driveMinutes(best.it));
+  if (slower) out.push({ role: "slower", it: slower.it, score: slower.score });
+  // Alternative: another skeleton, or at least half of its bases different, and at least otherTrips x the best total.
+  const bestStops = new Set(best.route.bases.map((b) => b.stop));
+  const differs = (x: Candidate) =>
+    x.route.skeleton !== best.route.skeleton || x.route.bases.filter((b) => !bestStops.has(b.stop)).length * 2 >= x.route.bases.length;
+  const alt = rest.find((x) => x !== slower && differs(x) && x.score.total >= SOFT.otherTrips.value * best.score.total);
+  if (alt) out.push({ role: "alternative", it: alt.it, score: alt.score });
+  return out;
+}
