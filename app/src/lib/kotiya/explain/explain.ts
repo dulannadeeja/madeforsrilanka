@@ -57,7 +57,9 @@ export function reasons(it: Itinerary, s: Score, p: Profile, k: Knowledge): Reas
     const v = (p.weights[t] ?? 0) * days;
     if (days > 0 && (!tile || v > tile.v)) tile = { t, days, v };
   }
-  const pace: Reason = { key: "pace", params: { hours: Math.round(p.driveCap / 60) } };
+  // the trip's own longest drive, rounded up, so the words are true for every day (final review M4: not the pace cap)
+  const longest = it.days.reduce((a, d) => Math.max(a, d.driveMin), 0);
+  const pace: Reason = { key: "pace", params: { hours: Math.max(1, Math.ceil(longest / 60)) } };
   const month = it.month ?? p.month;
   const season: Reason | null = month == null ? null
     : { key: s.parts.season >= SEASON_GOOD ? "season" : "seasonPoor", params: { month: MONTHS[month] } };

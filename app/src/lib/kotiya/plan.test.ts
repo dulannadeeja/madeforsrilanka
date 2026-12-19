@@ -322,6 +322,21 @@ describe("reasons (S10-16)", () => {
     }
   });
 
+  it("the pace reason says the trip's real longest drive, rounded up to whole hours, not the pace cap (final review M4)", () => {
+    const a = { ...couple, month: null };
+    const p = toProfile(a);
+    const r = candidateRoutes(p, k)[0];
+    const b = buildItinerary(r, p, k)!;
+    const rs = reasons(b.itinerary, scoreItinerary(b.itinerary, r, p, k), p, k);
+    const pace = rs.find((x) => x.key === "pace")!;
+    const longest = Math.max(...b.itinerary.days.map((d) => d.driveMin));
+    expect(pace.params.hours).toBe(Math.max(1, Math.ceil(longest / 60)));
+    expect(TEXT.pace).toContain("on any day");
+    // a trip with short days only says so, whatever the cap
+    const short = { ...b.itinerary, days: b.itinerary.days.map((d) => ({ ...d, driveMin: Math.min(d.driveMin, 50) })) };
+    expect(reasons(short, scoreItinerary(short, r, p, k), { ...p, driveCap: 300 }, k).find((x) => x.key === "pace")!.params.hours).toBe(1);
+  });
+
   it("a poor season says so (seasonPoor)", () => {
     const p = toProfile(couple);
     const r = candidateRoutes(p, k)[0];

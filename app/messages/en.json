@@ -2503,7 +2503,7 @@
       "tiles": "Lots of {tile} on {days} of your days",
       "season": "{month} is a good month for these places",
       "seasonPoor": "{month} is not the best month here; we chose the best open places",
-      "pace": "At most {hours} hours of driving most days",
+      "pace": "At most {hours} hours of driving on any day",
       "closestNights": "We could not plan {asked} nights well, so this trip has {nights} nights",
       "mustDoMissing": "{thing} does not fit this trip; ask our crew",
       "provisionalMonth": "Tell us your month and we check every day again",
