@@ -65,8 +65,8 @@ No human tourism expert or driver-guide reviewed this. That review is still need
 
 | Date | Step | State | Next |
 |---|---|---|---|
-| 2026-12-19 | WP0 reconciliation | done, awaiting Dulan's approval | Owner questions Q2, Q5–Q8 (`05-plan.md` §7) |
-| — | WP1 correctness | not started | starts after approval; first item WP1-01 |
+| 2026-12-19 | WP0 reconciliation | **approved by Dulan** (decisions.md 2026-12-19, WP0 questions 1–5) | — |
+| 2026-12-19 | WP1 correctness | started on `feat/kotiya-2-wp1` (from PR #125 + WP0) | WP1-01 strict input check |
 | — | WP2–WP7 | not started | see `05-plan.md` §3 |
 
 Open state to remember across sessions:

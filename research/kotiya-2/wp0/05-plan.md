@@ -165,7 +165,9 @@ Method [R]:
 
 ## 7. Owner questions (asked one at a time)
 
-Asked now, because WP1 needs them:
+Answered by Dulan on 2026-12-19 (decisions.md): Q2 unknown, to check; Q5 show both as options (Best match keeps the must-do, another option keeps the first choice); Q6 offer a longer option (Best match keeps the nights without the stop, another option adds the nights); Q7 plan it; Q8 approved, WP1 starts.
+
+Asked now, because WP1 needs them (as asked):
 
 | # | Question | Why | Recommended |
 |---|---|---|---|
