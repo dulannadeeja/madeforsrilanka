@@ -214,7 +214,8 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
       expect(validate(o.itinerary, kk, g)).toEqual([]);
       expect(o.itinerary.provisional.some((x) => x.startsWith("stop hikkaduwa: "))).toBe(true);
     }
-    expect(res.conflicts).toContainEqual({ key: "includeMissing", params: { stop: "hikkaduwa" } });
+    // the guest sees the stop's name, not its id (Dulan 2026-12-19, answer 4)
+    expect(res.conflicts).toContainEqual({ key: "includeMissing", params: { stop: "Hikkaduwa" } });
     res.conflicts.forEach(expectReason);
     expect(res.status).toBe("alternatives");
     expect(res.trace.ms).toBeLessThan(5000);
@@ -228,8 +229,22 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     const res = planTrips(a, k);
     expectChecked(a, res);
     for (const o of res.options) expect(o.itinerary.provisional).toContain("kandy-dance-show: no longer offered");
-    expect(res.conflicts).toContainEqual({ key: "mustDoNotOffered", params: { thing: "kandy-dance-show" } });
+    // the guest sees the thing's name, not its id (Dulan 2026-12-19, answer 4)
+    expect(k.things["kandy-dance-show"].name).not.toBe("kandy-dance-show");
+    expect(res.conflicts).toContainEqual({ key: "mustDoNotOffered", params: { thing: k.things["kandy-dance-show"].name } });
     expect(res.conflicts.some((c) => c.key === "mustDoMissing")).toBe(false);
+  });
+
+  it("names, not ids: a must-do that does not fit and one we do not know are named for the guest (Dulan 2026-12-19, answer 4)", () => {
+    const kk: Knowledge = structuredClone(k);
+    kk.things["kalpitiya-dolphins"].monthScores[0] = { score: 0, closed: true };
+    kk.things["kalpitiya-dolphins"].openInstead = [];
+    const a: Answers = { ...couple, nights: 10, month: 0, mustDo: ["kalpitiya-dolphins", "no-such-thing"] };
+    const res = planTrips(a, kk);
+    expect(res.conflicts).toContainEqual({ key: "mustDoMissing", params: { thing: kk.things["kalpitiya-dolphins"].name } });
+    // a must-do we do not know has no name: its id is all we have
+    expect(res.conflicts).toContainEqual({ key: "mustDoNotOffered", params: { thing: "no-such-thing" } });
+    res.conflicts.forEach(expectReason);
   });
 
   it("searchComplete is false when the route search hit candidateLimit, true when it did not", () => {
@@ -258,7 +273,7 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     const res = planTrips(a, k);
     expect(res.options.length).toBeGreaterThan(0);
     expectChecked(a, res);
-    const missing = res.conflicts.some((c) => c.key === "mustDoMissing" && c.params.thing === "kalpitiya-dolphins");
+    const missing = res.conflicts.some((c) => c.key === "mustDoMissing" && c.params.thing === k.things["kalpitiya-dolphins"].name);
     for (const o of res.options) expect(things(o).includes("kalpitiya-dolphins") || missing).toBe(true);
     if (missing) expect(res.status).toBe("alternatives");
     else expect(["exact", "provisional"]).toContain(res.status);

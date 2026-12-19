@@ -33,6 +33,7 @@ export async function loadKnowledge(db: Db): Promise<Knowledge> {
   for (const p of places as (typeof t.places.$inferSelect)[]) {
     stops[p.id] = {
       id: p.id,
+      name: p.name,
       region: p.regionId ?? null,
       cluster: p.clusterId ?? null,
       roles: [...(p.roles ?? [])].sort(cmp),
@@ -61,6 +62,7 @@ export async function loadKnowledge(db: Db): Promise<Knowledge> {
   for (const e of exps as (typeof t.experiences.$inferSelect)[]) {
     things[e.id] = {
       id: e.id,
+      name: e.name,
       live: e.status === "live",
       stop: e.placeId && stops[e.placeId] ? e.placeId : null,
       minutes: e.minutes ?? null,

@@ -173,12 +173,13 @@ export function planTrips(a: Answers, k: Knowledge): PlanResult {
       if (mustKept(best.it, m)) continue;
       // a thing we do not plan is "no longer offered", not "does not fit" (final review M2)
       const offered = !!k.things[m] && plannable(k.things[m]);
-      conflicts.push({ key: offered ? "mustDoMissing" : "mustDoNotOffered", params: { thing: m } });
+      // the guest sees its name; a thing we do not know has only its id (Dulan 2026-12-19, answer 4)
+      conflicts.push({ key: offered ? "mustDoMissing" : "mustDoNotOffered", params: { thing: k.things[m]?.name ?? m } });
     }
     for (const c of p.chips) {
       if (!chipKept(best.it, c, k)) conflicts.push({ key: "chipMissing", params: { chip: chipName(c.slice("chip-".length), k), month: p.month != null ? MONTHS[p.month] : "your month" } });
     }
-    for (const s of dropped) conflicts.push({ key: "includeMissing", params: { stop: s } });
+    for (const s of dropped) conflicts.push({ key: "includeMissing", params: { stop: k.stops[s]?.name ?? s } });
     if (tile && noFirst(best)) conflicts.push({ key: "firstTileMissing", params: { tile: k.tags[tile]?.name ?? tile } });
     if (p.month == null) conflicts.push({ key: "provisionalMonth", params: {} });
   }

@@ -75,9 +75,17 @@ it("thing month scores come from experience_months and change the version", asyn
 
 // Phase 3 task 1: catalogue layers, thing drives and extra thing fields
 const thingOf = (over: Partial<KThing>): KThing => ({
-  id: "x", live: true, stop: null, minutes: null, timeText: null, months: null, effort: null, minAge: null, driveStop: null, driveMinutes: null, lat: null, lng: null,
+  id: "x", name: "X", live: true, stop: null, minutes: null, timeText: null, months: null, effort: null, minAge: null, driveStop: null, driveMinutes: null, lat: null, lng: null,
   monthScores: {}, tags: {}, offer: "paid", facts: "checked", parent: null, needsBooking: false, pillar: null, drives: {}, popularity: 0, iconic: false, slot: null,
   slotFixed: false, kids: false, chip: null, openInstead: [], dayTrip: false, feelings: [], ...over,
+});
+
+it("stops and things carry their display names (Dulan 2026-12-19, answer 4)", async () => {
+  const k = await loadKnowledge(db);
+  expect(k.stops.hikkaduwa.name).toBe("Hikkaduwa");
+  expect(k.stops.airport.name).toBe("Airport (Negombo)");
+  expect(k.things.train.name).toBe("Ride the train through tea hills");
+  for (const x of [...Object.values(k.stops), ...Object.values(k.things)]) expect(x.name.trim(), x.id).not.toBe("");
 });
 
 it("plannable: only live, checked, paid or discovery things", () => {

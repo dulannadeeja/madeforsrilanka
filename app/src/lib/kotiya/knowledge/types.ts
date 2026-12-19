@@ -2,6 +2,8 @@
 
 export type KStop = {
   id: string;
+  // the name guests see ("Hikkaduwa"); guest texts name a stop by it, never by its id (Dulan 2026-12-19, answer 4)
+  name: string;
   region: string | null;
   cluster: string | null;
   roles: string[];
@@ -23,6 +25,8 @@ export type KLeg = { a: string; b: string; minutes: number; km: number; allowed:
 
 export type KThing = {
   id: string;
+  // the name guests see; guest texts name a thing by it, never by its id (Dulan 2026-12-19, answer 4)
+  name: string;
   // false = hidden: still loaded so old trips are checked and priced; new plans use only live things
   live: boolean;
   stop: string | null;

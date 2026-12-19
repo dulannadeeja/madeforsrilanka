@@ -21,7 +21,7 @@ beforeAll(async () => {
 }, 60_000);
 
 const thing = (id: string, over: Partial<KThing> = {}): KThing => ({
-  id, live: true, stop: null, minutes: null, timeText: "2 h", months: null, effort: "Easy", minAge: null, driveStop: null, driveMinutes: null, lat: null, lng: null, monthScores: {}, tags: {},
+  id, name: id, live: true, stop: null, minutes: null, timeText: "2 h", months: null, effort: "Easy", minAge: null, driveStop: null, driveMinutes: null, lat: null, lng: null, monthScores: {}, tags: {},
   offer: "paid", facts: "checked", parent: null, needsBooking: false, pillar: null, drives: {}, popularity: 0, iconic: false, slot: null, slotFixed: false, kids: false, chip: null, openInstead: [], dayTrip: false, feelings: [], ...over,
 });
 // seeded knowledge plus a few test things (own ids, so the seed does not matter)
