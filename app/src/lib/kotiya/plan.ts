@@ -145,6 +145,10 @@ function search(p: Profile, k: Knowledge, acc: Acc): { cands: Cand[]; closest: R
 export function planTrips(a: Answers, k: Knowledge): PlanResult {
   const t0 = performance.now();
   const p = toProfile(a); // bad input is refused, not changed (research §21)
+  // A chip comes from a fixed list on the page, so an unknown chip is bad input, refused (S01-02; WP1-01, audit A06); a chip is known
+  // when some thing carries its chip tag. An unknown must-do or asked stop is NOT refused: an old link may name one we no longer
+  // offer, and the trip says so (Dulan 2026-12-19, answer 4: "no longer offered; ask our crew").
+  for (const c of p.chips) if (!Object.values(k.things).some((t) => t.tags?.[c])) throw new RangeError(`unknown chip ${c.replace(/^chip-/, "")}`);
   // Every trip starts and ends at the airport (the gateway): excluding it is bad input, refused (research §21). Found by the
   // Task 10 property test: every night count failed, so one call took 55-90 s and gave no trip.
   for (const s of p.exclude) if (k.stops[s]?.region === "gateway") throw new RangeError(`${s} is where every trip starts and ends; it cannot be excluded`);

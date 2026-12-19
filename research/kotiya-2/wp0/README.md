@@ -66,7 +66,7 @@ No human tourism expert or driver-guide reviewed this. That review is still need
 | Date | Step | State | Next |
 |---|---|---|---|
 | 2026-12-19 | WP0 reconciliation | **approved by Dulan** (decisions.md 2026-12-19, WP0 questions 1–5) | — |
-| 2026-12-19 | WP1 correctness | started on `feat/kotiya-2-wp1` (from PR #125 + WP0) | WP1-01 strict input check |
+| 2026-12-19 | WP1 correctness | started on `feat/kotiya-2-wp1` (from PR #125 + WP0). **WP1-01 input checks done** (16 of 17 A06 cases refused; the 17th, start date vs month, is by design) | WP1-02 date every day |
 | — | WP2–WP7 | not started | see `05-plan.md` §3 |
 
 Open state to remember across sessions:
