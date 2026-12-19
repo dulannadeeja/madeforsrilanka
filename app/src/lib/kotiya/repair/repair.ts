@@ -22,6 +22,8 @@ const MAX_ROUNDS = 5;
 const SLOTS = ["sunrise", "morning", "midday", "afternoon", "evening"];
 /** A short route (3-4 nights, `short:<region>[+<region>]`) has no skeleton row: it is named here (builder; to confirm with Dulan). */
 const SHORT_NAME = "A Short Escape";
+/** A route stretched outside its route type's nights gets this neutral name (final review I3; builder, to confirm with Dulan). */
+const OTHER_NAME = "Island Days, Your Way";
 const REGION_NAMES: Record<string, { name: string }> = regions.regions;
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 const rank = (s: string) => { const i = SLOTS.indexOf(s); return i < 0 ? SLOTS.length : i; };
@@ -34,13 +36,22 @@ const NIGHTS = new Set(["stopNights", "beachStay"]);
 const ENDS = new Set(["airportDays"]);
 const STEPS = [DAY, THING, NIGHTS, ENDS];
 
-/** Name and plain line: the skeleton's, or for a short route one made from its regions' names. */
+/**
+ * Name and plain line (final review I3: never a false claim). The route type's own name and line when the trip's nights are inside
+ * its range and its hotels fit the line ("one or two bases" means at most 2 hotels). Otherwise the line is made from the regions,
+ * as for short routes ("10 nights in the Cultural Triangle, the Hill Country and the South Coast."); the feeling name stays when
+ * the nights are inside the range, else a neutral one. A short route is "A Short Escape" with that line.
+ */
 function naming(r: Route, nights: number, k: Knowledge): { name: string; plainLine: string } {
   const sk = k.skeletons[r.skeleton];
-  if (sk) return { name: sk.name, plainLine: sk.plainLine };
-  const ids = r.skeleton.startsWith("short:") ? r.skeleton.slice("short:".length).split("+") : [];
+  const hotels = new Set(r.bases.map((b) => b.stop).filter((s) => s !== AIRPORT)).size;
+  const inRange = !!sk && nights >= sk.nights.min && nights <= sk.nights.max;
+  if (sk && inRange && (!/one or two/.test(sk.plainLine) || hotels <= 2)) return { name: sk.name, plainLine: sk.plainLine };
+  const ids = r.skeleton.startsWith("short:") ? r.skeleton.slice("short:".length).split("+")
+    : [...new Set(r.bases.map((b) => k.stops[b.stop]?.region).filter((x): x is string => !!x && x !== "gateway"))];
   const names = ids.map((id) => REGION_NAMES[id]?.name).filter((x): x is string => !!x).map((x) => `the ${x}`);
-  return { name: SHORT_NAME, plainLine: names.length ? `${nights} nights in ${names.join(" and ")}.` : `${nights} nights.` };
+  const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
+  return { name: !sk ? SHORT_NAME : inRange ? sk.name : OTHER_NAME, plainLine: list ? `${nights} nights in ${list}.` : `${nights} nights.` };
 }
 
 /** The id is counted from the content and the versions are set on every trip that leaves here. */

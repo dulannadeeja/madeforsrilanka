@@ -85,6 +85,27 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     for (const o of res.options) for (const id of Object.values(o.extras).flat()) expect(k.things[id].kids === true || (k.things[id].minAge ?? Infinity) <= 2, id).toBe(true);
   });
 
+  it("name and plain line are true: nights inside the route type's range and hotels that fit its text, or a line made from the regions (final review I3)", () => {
+    let generated = 0;
+    for (const month of [0, 6]) for (const nights of [5, 8, 13, 15, 22]) for (const tiles of [["beach"], ["hist", "tea"]]) {
+      const res = planTrips({ who: "couple", ages: [35, 33], tiles, nights, month, start: null }, k);
+      for (const o of res.options) {
+        const it = o.itinerary, src = it.source;
+        const sk = src.kind === "built" ? k.skeletons[src.skeleton] : undefined;
+        const why = `${src.kind === "built" ? src.skeleton : ""} ${it.totalNights} N ${it.stays.map((s) => s.stop).join(",")}: ${it.name} / ${it.plainLine}`;
+        const hotels = new Set(it.stays.map((s) => s.stop).filter((s) => s !== "airport")).size;
+        const inRange = !!sk && it.totalNights >= sk.nights.min && it.totalNights <= sk.nights.max;
+        const fits = !!sk && inRange && (!/one or two/.test(sk.plainLine) || hotels <= 2);
+        if (fits) { expect(it.plainLine, why).toBe(sk!.plainLine); expect(it.name, why).toBe(sk!.name); continue; }
+        generated++;
+        expect(it.plainLine, why).toMatch(new RegExp(`^${it.totalNights} nights in the [A-Z]`));
+        if (sk && !inRange) expect(it.name, why).not.toBe(sk.name);
+        if (sk && inRange) expect(it.name, why).toBe(sk.name);
+      }
+    }
+    expect(generated).toBeGreaterThan(0);
+  }, 120_000);
+
   it("searchComplete is false when the route search hit candidateLimit, true when it did not", () => {
     expect(planTrips(couple, k).searchComplete).toBe(false); // 14 nights: 300 routes found, the list was cut
     expect(planTrips({ ...couple, nights: 3 }, k).searchComplete).toBe(true);
