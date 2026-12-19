@@ -1,7 +1,7 @@
 // The hard rules of the independent checker (plan 2026-12-17, task 4). Each rule reads only the
 // Itinerary, the Knowledge and the Guest: it never calls the engine that built the trip (S10-06).
 import type { Itinerary, ItineraryDay } from "../types";
-import { CHILD_UNDER, kidsOk, plannable, type Knowledge, type KThing } from "../knowledge/types";
+import { CHILD_UNDER, kidsOk, plannable, type Knowledge, type KStop, type KThing } from "../knowledge/types";
 import { legOf } from "../knowledge/load";
 import { RULES } from "@/lib/kotiya-rules";
 import { SOFT } from "../rules/soft";
@@ -31,11 +31,29 @@ export type HardRule = {
 /**
  * The trip "says why" (the Itinerary has no reason field): `provisional` holds "<key>: <reason>". Things and stops may share an id
  * (the thing yala, the stop yala), so the keys differ by kind (final review M1): a thing is "<id>", a stop is "stop <id>", a chip
- * is "chip-<x>". One kind's line never explains another kind's rule.
+ * is "chip-<x>", a first tile is "first <tile>". One kind's line never explains another kind's rule.
  */
 const whyGiven = (it: Itinerary, key: string) => it.provisional.some((p) => p.startsWith(key + ":") && p.slice(key.length + 1).trim() !== "");
 /** The key of a stop's why line. */
 export const stopKey = (id: string) => `stop ${id}`;
+
+/**
+ * The stops that answer a first feeling tile (Dulan 2026-12-19, answer 2: "history first" needs a culture stop). Read from the
+ * stop data, not a hand list: Temples and kings = a stop of region culture (the old cities and Kandy); Wildlife = a stop with the
+ * safari-base role (Yala, Udawalawe, Wilpattu); Tea hills = a stop of region hills; Beach = a beach stop. The other tiles have none
+ * (builder: tea and beach added because they are as natural and cheap; to confirm with Dulan).
+ */
+export const FIRST_TILE_STOPS: Record<string, (s: KStop) => boolean> = {
+  hist: (s) => s.region === "culture",
+  wild: (s) => s.roles.includes("safari-base"),
+  tea: (s) => s.region === "hills",
+  beach: (s) => s.kind === "beach",
+};
+/** The key of the line that says why a trip has no stop for the first tile ("first hist: …"). */
+export const firstTileKey = (tile: string) => `first ${tile}`;
+/** The stays have a night at a stop for the tile (FIRST_TILE_STOPS). */
+export const hasFirstTileStop = (stays: Itinerary["stays"], k: Knowledge, tile: string) =>
+  stays.some((s) => s.nights > 0 && !!k.stops[s.stop] && !!FIRST_TILE_STOPS[tile]?.(k.stops[s.stop]));
 
 const nightsAt = (it: Itinerary) => {
   const n: Record<string, number> = {};
@@ -192,16 +210,12 @@ export const HARD: HardRule[] = [
     check: (it, _k, g) => (g.include ?? []).filter((id) => !nightsAt(it)[id] && !whyGiven(it, stopKey(id))),
   },
   {
-    id: "firstTileStop", kind: "conditional", ref: "S02", decided: "decisions.md 2026-12-17 (carry-over rows 40 and 75)",
-    says: "The first feeling tile has at least one night at a stop with an open thing for it, unless no stop is open for it in the month.",
+    id: "firstTileStop", kind: "conditional", ref: "S02", decided: "decisions.md 2026-12-19 (Dulan, answer 2: the first choice needs a real stop)",
+    says: "When the first feeling tile is Temples and kings, Wildlife, Tea hills or Beaches, the trip has a night in the old cities (region culture), at a safari base, in the hills (region hills) or at a beach stop. Only when no trip with one fits the answers, the trip goes without it and says why (a \"first <tile>: …\" line).",
     check: (it, k, g) => {
       const tile = g.firstTile;
-      if (!tile) return [];
-      const m = it.month;
-      const hasOpenPrimary = (stop: string) => !(m != null && k.stops[stop]?.months[m]?.closed)
-        && Object.values(k.things).some((t) => t.stop === stop && plannable(t) && t.tags[tile] === "primary" && !(m != null && closedIn(t, m)));
-      if (!Object.keys(k.stops).some(hasOpenPrimary)) return [];
-      return it.stays.some((s) => s.nights > 0 && hasOpenPrimary(s.stop)) ? [] : [tile];
+      if (!tile || !FIRST_TILE_STOPS[tile] || hasFirstTileStop(it.stays, k, tile) || whyGiven(it, firstTileKey(tile))) return [];
+      return [tile];
     },
   },
   {

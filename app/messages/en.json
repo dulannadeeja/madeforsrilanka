@@ -2509,7 +2509,8 @@
       "provisionalMonth": "Tell us your month and we check every day again",
       "chipMissing": "{chip} does not fit this trip in {month}",
       "includeMissing": "We could not plan a night in {stop} in this trip; ask our crew",
-      "mustDoNotOffered": "{thing} is no longer offered; ask our crew"
+      "mustDoNotOffered": "{thing} is no longer offered; ask our crew",
+      "firstTileMissing": "{tile} was your first choice, but no trip that stays near it fits your answers; ask our crew"
     }
   }
 }

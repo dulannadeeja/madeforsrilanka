@@ -9,7 +9,7 @@ import type { Route } from "../routing/routes";
 import { splitNights } from "../nights/split";
 import { listedAt, nearBase, openAlternative, scheduleDays, thingValue } from "../schedule/days";
 import { SOFT } from "../rules/soft";
-import { loadData, roadOf } from "../validate/rules";
+import { FIRST_TILE_STOPS, firstTileKey, hasFirstTileStop, loadData, roadOf } from "../validate/rules";
 import { validate, type Violation } from "../validate/validate";
 import type { DayItem, Itinerary, ItineraryDay } from "../types";
 import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
@@ -65,11 +65,16 @@ function seal(it: Omit<Itinerary, "id"> | Itinerary, k: Knowledge): Itinerary {
 function assemble(r: Route, nights: number[], p: Profile, k: Knowledge): Built {
   const s = scheduleDays(r, nights, p, k);
   const total = nights.reduce((a, n) => a + n, 0);
+  // the first tile's stop (Dulan 2026-12-19, answer 2): a trip without one says why; planTrips shows such trips only when no
+  // trip with one comes out, so the line is true when the guest sees it
+  const tile = p.surprise ? null : (p.tiles[0] ?? null);
+  const noFirst = tile && FIRST_TILE_STOPS[tile] && !hasFirstTileStop(s.stays, k, tile)
+    ? [`${firstTileKey(tile)}: no trip with a night at a stop for it fits the answers`] : [];
   const it = seal({
     source: { kind: "built", skeleton: r.skeleton }, ...naming(r, total, k), start: p.start, month: p.month,
     totalNights: total, stays: s.stays, days: s.days,
     // an unknown month makes the trip provisional (S06-06, S10-10)
-    provisional: [...s.provisional, ...(p.month == null ? ["month: unknown"] : [])],
+    provisional: [...s.provisional, ...(p.month == null ? ["month: unknown"] : []), ...noFirst],
     rulesVersion: RULES_VERSION, dataVersion: k.version, algoVersion: ALGO_VERSION,
   }, k);
   return { itinerary: it, extras: s.extras };

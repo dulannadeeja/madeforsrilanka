@@ -75,6 +75,52 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expect(res.options[0].itinerary.stays.some((s) => k.stops[s.stop]?.region === "culture")).toBe(true);
   });
 
+  it("firstTileStop: hist then beach, January, 7 and 10 nights: every option has a night in the old cities (Dulan 2026-12-19, answer 2)", () => {
+    for (const nights of [7, 10]) {
+      const a: Answers = { who: "couple", ages: [35, 33], tiles: ["hist", "beach"], nights, month: 0, start: null };
+      const res = planTrips(a, k);
+      expect(res.options.length, `${nights} N`).toBeGreaterThan(0);
+      expectChecked(a, res);
+      expect(res.status, `${nights} N`).toBe("exact");
+      for (const o of res.options) expect(o.itinerary.stays.some((s) => k.stops[s.stop]?.region === "culture"), `${nights} N ${o.role}`).toBe(true);
+    }
+  });
+
+  it("firstTileStop: wild then beach, January, 7 nights: every option has a night at a safari base (Dulan 2026-12-19, answer 2)", () => {
+    const a: Answers = { who: "couple", ages: [35, 33], tiles: ["wild", "beach"], nights: 7, month: 0, start: null };
+    const res = planTrips(a, k);
+    expect(res.options.length).toBeGreaterThan(0);
+    expectChecked(a, res);
+    for (const o of res.options) expect(o.itinerary.stays.some((s) => k.stops[s.stop]?.roles.includes("safari-base")), o.role).toBe(true);
+  });
+
+  it("firstTileStop: beach then hist, January, 10 nights: Best match is still led by the beach (Dulan 2026-12-19, answer 2)", () => {
+    const a: Answers = { who: "couple", ages: [35, 33], tiles: ["beach", "hist"], nights: 10, month: 0, start: null };
+    const res = planTrips(a, k);
+    expectChecked(a, res);
+    const best = res.options[0].itinerary;
+    const beach = best.stays.filter((s) => k.stops[s.stop]?.kind === "beach").reduce((n, s) => n + s.nights, 0);
+    expect(beach * 2).toBeGreaterThan(best.totalNights);
+  });
+
+  it("firstTileStop: when no trip has a stop for the first tile, the trips say why, the guest is told, status alternatives (Dulan 2026-12-19, answer 2)", () => {
+    const kk: Knowledge = structuredClone(k);
+    for (const s of Object.values(kk.stops)) if (s.region === "culture") s.months[0] = { score: 0, closed: true };
+    const a: Answers = { who: "couple", ages: [35, 33], tiles: ["hist", "beach"], nights: 7, month: 0, start: null };
+    const res = planTrips(a, kk);
+    expect(res.options.length).toBeGreaterThan(0);
+    for (const o of res.options) {
+      const g = guestOf({ ...toProfile({ ...a, nights: null }), nights: o.itinerary.totalNights });
+      expect(validate(o.itinerary, kk, g)).toEqual([]);
+      expect(o.itinerary.provisional.some((x) => x.startsWith("first hist: "))).toBe(true);
+    }
+    expect(res.conflicts).toContainEqual({ key: "firstTileMissing", params: { tile: "Temples and kings" } });
+    res.conflicts.forEach(expectReason);
+    expect(res.status).toBe("alternatives");
+    // with the stop open, no trip carries the line
+    for (const o of planTrips(a, k).options) expect(o.itinerary.provisional.some((x) => x.startsWith("first "))).toBe(false);
+  });
+
   it("kidsOnly: a family with a 2-year-old (adventure + wildlife, February, 10 nights) gets only things good with kids (final review I2)", () => {
     const a: Answers = { who: "family", ages: [38, 36, 2], tiles: ["adv", "wild"], nights: 10, month: 1, start: null };
     const res = planTrips(a, k);

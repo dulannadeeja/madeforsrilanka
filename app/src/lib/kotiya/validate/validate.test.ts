@@ -264,19 +264,32 @@ describe("validate", () => {
     expect(rules(trip({ provisional: ["stop galle:"] }), know(), guest({ include: ["galle"] }))).toEqual(["includedStops"]);
   });
 
-  it("firstTileStop: the first tile has a night at a stop with an open primary thing, unless no such stop is open", () => {
+  it("firstTileStop: hist, wild, tea and beach first need a night at their kind of stop, or the trip says why (Dulan 2026-12-19, answer 2)", () => {
     const k = know();
-    k.things["t-tea"] = thing("t-tea", { stop: "ella", tags: { tea: "primary" } });
-    k.things["t-teaS"] = thing("t-teaS", { stop: "kandy", tags: { tea: "secondary" } });
-    expect(rules(trip(), k, guest({ firstTile: "tea" }))).toEqual([]); // ella has the open primary thing and has nights
-    const noTea = trip({ stays: [{ stop: "kandy", nights: 7, transport: "driver", hotel: null }], days: trip().days.map((d) => ({ ...d, stop: d.stop === "ella" ? "kandy" : d.stop, from: d.from === "ella" ? "kandy" : d.from })) });
-    expect(rules(noTea, k, guest({ firstTile: "tea" }))).toEqual(["firstTileStop"]); // secondary at kandy does not count
-    k.stops.ella.months = { 0: { score: 0, closed: true } }; // no open stop for tea in January
-    expect(rules(noTea, k, guest({ firstTile: "tea" }))).toEqual([]);
-    k.stops.ella.months = {}; k.things["t-tea"].monthScores = { 0: { score: 0, closed: true } }; // thing closed in January
-    expect(rules(noTea, k, guest({ firstTile: "tea" }))).toEqual([]);
-    expect(rules(noTea, k, guest({ firstTile: null }))).toEqual([]);
-    expect(rules(noTea, k, guest())).toEqual([]);
+    // the test trip (kandy 3, ella 4) with kandy in place of ella, or another stop in place of kandy
+    const swap = (from: string, to: string) => trip({ stays: trip().stays.map((x) => ({ ...x, stop: x.stop === from ? to : x.stop })), days: trip().days.map((d) => ({ ...d, stop: d.stop === from ? to : d.stop, from: d.from === from ? to : d.from })) });
+    const at = (stop: string) => (stop === "kandy" ? swap("ella", "kandy") : swap("kandy", stop));
+    // hist: a night in the old cities (region culture); kandy is one
+    expect(rules(trip(), k, guest({ firstTile: "hist" }))).toEqual([]);
+    expect(rules(at("ella"), k, guest({ firstTile: "hist" }))).toEqual(["firstTileStop"]);
+    expect(validate(at("ella"), k, guest({ firstTile: "hist" })).map((v) => v.at)).toEqual(["hist"]);
+    // the trip says why: "first <tile>: …"
+    expect(rules({ ...at("ella"), provisional: ["first hist: no trip with a night here fits the answers"] }, k, guest({ firstTile: "hist" }))).toEqual([]);
+    expect(rules({ ...at("ella"), provisional: ["first hist:"] }, k, guest({ firstTile: "hist" }))).toEqual(["firstTileStop"]);
+    // another kind's line does not count (a thing "hist", a stop line)
+    expect(rules({ ...at("ella"), provisional: ["hist: why", "stop hist: why"] }, k, guest({ firstTile: "hist" }))).toEqual(["firstTileStop"]);
+    // wild: a safari base (yala, udawalawe, wilpattu)
+    expect(rules(trip(), k, guest({ firstTile: "wild" }))).toEqual(["firstTileStop"]);
+    expect(rules(at("yala"), k, guest({ firstTile: "wild" }))).toEqual([]);
+    // tea: the hills (ella is one); beach: a beach stop
+    expect(rules(trip(), k, guest({ firstTile: "tea" }))).toEqual([]);
+    expect(rules(at("kandy"), k, guest({ firstTile: "tea" }))).toEqual(["firstTileStop"]);
+    expect(rules(trip(), k, guest({ firstTile: "beach" }))).toEqual(["firstTileStop"]);
+    expect(rules(at("mirissa"), k, guest({ firstTile: "beach" }))).toEqual([]);
+    // the airport is no stop for any tile; other tiles and no tile ask nothing
+    expect(rules(at("ella"), k, guest({ firstTile: "adv" }))).toEqual([]);
+    expect(rules(at("ella"), k, guest({ firstTile: null }))).toEqual([]);
+    expect(rules(at("ella"), k, guest())).toEqual([]);
   });
 
   it("chipKept: each chip's thing is in the trip, or provisional says chip-<x>: why (chips are the Profile's chip-x tags)", () => {

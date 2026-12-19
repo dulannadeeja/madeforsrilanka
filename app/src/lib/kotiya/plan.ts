@@ -10,7 +10,7 @@ import { buildItinerary } from "./repair/repair";
 import { candidateRoutes, nearThings, type Route, type SearchStats } from "./routing/routes";
 import { SOFT } from "./rules/soft";
 import type { Itinerary } from "./types";
-import { stopKey } from "./validate/rules";
+import { firstTileKey, stopKey } from "./validate/rules";
 import { validate } from "./validate/validate";
 import { ALGO_VERSION, RULES_VERSION, dataVersion } from "./version";
 
@@ -147,6 +147,13 @@ export function planTrips(a: Answers, k: Knowledge): PlanResult {
     cands = cands.map((c) => ({ ...c, it: { ...c.it, provisional: [...c.it.provisional, ...lines] } }));
   }
 
+  // The first tile's stop (Dulan 2026-12-19, answer 2): when some trips have a night at a stop for the first tile, only those.
+  // The others carry "first <tile>: …" (repair's assemble) and are shown only when no trip has one.
+  const tile = p.surprise ? null : (p.tiles[0] ?? null);
+  const noFirst = (c: Cand) => !!tile && c.it.provisional.some((x) => x.startsWith(`${firstTileKey(tile)}:`));
+  if (cands.some((c) => !noFirst(c))) cands = cands.filter((c) => !noFirst(c));
+  else if (cands.length && tile) acc.diagnostics.push({ stage: "routing", at: `first ${tile}`, detail: "no trip with a stop for the first tile; planned without it" });
+
   // one candidate per itinerary id (the first found); when some keep every must-do and chip, only those (research §13)
   const seen = new Set<string>();
   cands = cands.filter((c) => (seen.has(c.it.id) ? false : (seen.add(c.it.id), true)));
@@ -172,11 +179,12 @@ export function planTrips(a: Answers, k: Knowledge): PlanResult {
       if (!chipKept(best.it, c, k)) conflicts.push({ key: "chipMissing", params: { chip: chipName(c.slice("chip-".length), k), month: p.month != null ? MONTHS[p.month] : "your month" } });
     }
     for (const s of dropped) conflicts.push({ key: "includeMissing", params: { stop: s } });
+    if (tile && noFirst(best)) conflicts.push({ key: "firstTileMissing", params: { tile: k.tags[tile]?.name ?? tile } });
     if (p.month == null) conflicts.push({ key: "provisionalMonth", params: {} });
   }
   const whole = options.map((o) => byId.get(o.itinerary.id)!).filter((c) => c.it.totalNights === target && keepsAll(c, k));
   const status: PlanResult["status"] = !options.length ? "needs-assistance"
-    : dropped.length ? "alternatives"
+    : dropped.length || (best != null && noFirst(best)) ? "alternatives"
     : whole.some((c) => !c.it.provisional.length) ? "exact"
     : whole.length ? "provisional"
     : "alternatives";
