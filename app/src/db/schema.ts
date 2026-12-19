@@ -146,9 +146,21 @@ export const experiences = pgTable("experiences", {
   indoor: boolean("indoor"),
   iconic: boolean("iconic").notNull().default(false),
   isSample: boolean("is_sample").notNull().default(true),
+  // Kotiya 2.0 catalogue layers (plan 2026-12-17 phase 3, task 1; debate 2026-12-18, builder, to confirm with Dulan).
+  // offer: paid (we sell it), discovery (shown with no price), specialist, editorial (story only), withheld. Kotiya plans paid and discovery only.
+  offer: text("offer").notNull().default("paid"),
+  // factStatus: checked (facts approved), draft (a research item before its wave), withheld.
+  factStatus: text("fact_status").notNull().default("checked"),
+  lastChecked: date("last_checked"),
+  parentId: text("parent_id"), // a variant's main thing
+  needsBooking: boolean("needs_booking").notNull().default(false),
+  pillar: text("pillar"), // editorial only (scenic, living, forgotten, wild, contemporary); the planner never uses it
 }, (t) => [
   check("experiences_status_check", sql`${t.status} in ('live', 'hidden')`),
   check("experiences_id_check", sql`${t.id} ~ '^[a-z0-9]+(-[a-z0-9]+)*$'`),
+  check("experiences_offer_check", sql`${t.offer} in ('paid', 'discovery', 'specialist', 'editorial', 'withheld')`),
+  check("experiences_fact_status_check", sql`${t.factStatus} in ('checked', 'draft', 'withheld')`),
+  check("experiences_pillar_check", sql`${t.pillar} is null or ${t.pillar} in ('scenic', 'living', 'forgotten', 'wild', 'contemporary')`),
 ]);
 
 /** Areas on the Things to do page (South coast, Cultural triangle…): the experience regions they cover. Shown when they have 4+ things to do. */
@@ -540,6 +552,20 @@ export const thingDrives = pgTable("thing_drives", {
   source: text("source"),
   checkedOn: date("checked_on"),
 }, (t) => [primaryKey({ columns: [t.thingId, t.stopId] })]);
+
+/** A thing to do on the way between two stops, by hand (quick, short or excursion detour). Empty until the crew fills it. */
+export const legStops = pgTable("leg_stops", {
+  a: text("a").notNull(),
+  b: text("b").notNull(),
+  thingId: text("thing_id").notNull(),
+  band: text("band").notNull(),
+  extraMinutes: integer("extra_minutes").notNull(),
+  source: text("source"),
+  checkedOn: date("checked_on"),
+}, (t) => [
+  primaryKey({ columns: [t.a, t.b, t.thingId] }),
+  check("leg_stops_band_check", sql`${t.band} in ('quick', 'short', 'excursion')`),
+]);
 
 /** A festival or event that changes a stop's month (Poson, Vesak...). Unverified drafts until Dulan checks the dates. */
 export const events = pgTable("events", {

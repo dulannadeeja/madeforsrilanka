@@ -78,6 +78,38 @@ Which rules now check real data (Phase 2 Task 6a): `ageLimit` (min ages are load
 
 ## Phase 3 list
 
-- The loader does not read `thing_drives` yet. `KThing.driveMinutes` still comes from `experiences`.
-- Ahangama keeps its old town map point (80.37) in the database. The approved draft says 5.973, 80.364. The two points are about 600 m apart.
-- The 0060 replay test no longer compares region names, because of the rename.
+- ~~The loader does not read `thing_drives` yet.~~ Done in Phase 3 Task 1: `KThing.drives` (stop id to one-way minutes) comes from `thing_drives`. `KThing.driveMinutes` still comes from `experiences`.
+- ~~Ahangama keeps its old town map point (80.37).~~ Done in Phase 3 Task 1: migration 0065 and the seed use the approved draft point (5.973, 80.364).
+- ~~The 0060 replay test no longer compares region names.~~ Done in Phase 3 Task 1: it compares the names to 0060's own SQL.
+
+## Phase 3: built trips
+
+Tests (Phase 3 Task 10, 2026-12-18, rules 2.5.0):
+
+| Test | What it does | Result |
+| --- | --- | --- |
+| Property test (`app/src/lib/kotiya/plan.property.test.ts`) | Random guests: group, ages, 0–3 tiles, month or none, 3–35 nights, pace, needs, 0–1 must-do, 0–1 excluded stop. Every trip Kotiya 2.0 returns must pass the checker. | 100 guests in every `npm run check`: all pass. 2000 guests (`npm run test:kotiya-property`, seed 42): all pass; every guest gets at least one trip (21 minutes). A first full run found one planner fault: a guest who excluded the airport got no trip after 55–90 seconds. Now Kotiya refuses that answer (every trip starts and ends at the airport). |
+| Benchmarks (`app/src/lib/kotiya/benchmarks.test.ts`) | For each of today's 31 ready trips: the guest who would want it (its main feeling, its nights, its first great month). | 31 of 31 get at least one trip (100 %; the goal is 95 %). |
+| Metamorphic tests (same file as the property test) | Close a planned thing in the month: it leaves the trip. Add a draft thing: nothing changes. Change only the pace, or the order of the tiles: every trip still passes. | All pass. |
+| Speed | Time of each `planTrips` call in the property test. Goal: 2 s for a normal request, 5 s for a big one (a must-do, or 21+ nights). | Slowest in the 2000 run: 1.3 s for a normal request (honeymoon, 17 nights, March), 3.3 s for a big one (family, 30 nights, March, a must-do). Both under the goal. |
+
+Words: a "route type" is one of the 10 trip shapes (skeletons) Kotiya builds from, like "Coastal Living" or "Island Classic".
+
+**Data gaps for Dulan.** Kotiya 2.0 never breaks a hard rule, so these show as trips it cannot build or things it never plans. None is fixed here (data or approved shapes; Dulan decides).
+
+| # | What we see | Why | What could fix it (Dulan decides) |
+| --- | --- | --- | --- |
+| 1 | The route type "Summer on the other coast" (`summer-on-the-other-coast`) never builds, in any month, at 10–14 nights. | It ends on the east coast. Every east-coast stop is over 6 hours from the airport (Arugam Bay 470, Pasikudah 380, Trincomalee 420 minutes). An airport night does not help: the drive itself is too long. So "surf in July" gives "not this time", and July trips stay on the rough south coast. | Change its order so it ends in the south (culture → east coast → hills → wildlife), or allow one long airport day for this shape. **Fixed 2026-12-19 (Dulan, answer 6): new order, migration 0067.** |
+| 2 | The Ella train (`train`) is almost never planned. | Its time is 7 hours, from Nanu Oya. A day with a 7-hour train and a drive to the station rarely fits 10 hours, except on Active pace or as a ticked chip or must-do. In a sample of 64 couple trips (every tile, 4 months, 7 and 12 nights) it was planned 0 times. | Check the real time: Nanu Oya to Ella is about 3 hours. **Fixed 2026-12-19 (Dulan, answer 5): 210 minutes for Kotiya 2.0, migration 0066; today's site keeps "7 h".** |
+| 3 | "Leopards and Lagoons" (`leopards-and-lagoons`) builds only at 7–8 nights, never at 9–10, and in December to April only at 7–8. | Its two stages (north-west and culture) cannot hold more nights with each stop's max nights. | Raise the max nights of Kalpitiya or Wilpattu, or cut the shape's range to 7–8 nights. |
+| 4 | "A Little Island Magic" (`a-little-island-magic`) never builds at 5 nights (its range is 5–7). | Culture 2 + hills 2 + light airport days need more nights. | Cut the range to 6–7, or let a 5-night trip skip a stage. |
+| 5 | "Slow Hearts, Warm Sea" (`slow-hearts-warm-sea`) has almost no route at 7 nights (2 routes). | Hills 2 + south coast 4 + airport nights fill 7 nights with no room. | Cut the range to 8–12. |
+| 6 | Polonnaruwa, Minneriya and Kaudulla are never planned from a Sigiriya base. | They are listed only at the Polonnaruwa stop (`thing_drives` has no Sigiriya row), so from Sigiriya they do not count as a day trip, although Polonnaruwa is a short drive from Sigiriya. | Add Sigiriya (and Habarana-side) drive times for them in `thing_drives`. |
+| 7 | Some things have no stop or a very long label, so they are never planned: Yoga class (`yoga-class-lanka`, no stop at all), Ella jeep (`ella-jeep`, label 9 h), Knuckles trek (`knuckles-trek`, 8 h and 130 minutes from Kandy), Adam's Peak (`adams-peak`, 7 h and 190 minutes from Nuwara Eliya), Wasgamuwa (230 minutes from Polonnaruwa). | The 2-hour side-trip limit (`sideTripMax`) and the 10-hour day. | Give each its real stop and time, or keep them as "ask your guide" items. |
+| 8 | The north (Jaffna, Delft, Mannar) and most east-coast things (Trincomalee whales, Pigeon Island, Nilaveli, Kumana, Arugam Bay surf) are never planned. | No route type goes north, and east-coast trips never build (row 1). | A northern route type later, and the row 1 fix (done 2026-12-19: east-coast trips now build in March to September). |
+
+Benchmark readings (builder; to confirm with Dulan): the guest is the trip's first "who for" group (Honeymooners when the trip is picked for them and has no main feeling); the month is the first great month as stored (the start of the season, e.g. December); Kandy Stopover (2 nights) is asked at 3 nights, the shortest Kotiya 2.0 plans.
+
+Planner note (not data): with no tiles, the route search keeps 300 routes and then stops (S08-09). At 10–12 nights "Rest and Renew" fills those 300, so "Coastal Living" routes at 10–12 nights are cut before building, although they exist (the search with no limit finds 600+). The trips are still good; Kotiya just sees fewer shapes. Already listed after Task 9 for the final review.
+
+Traceability: `research/kotiya-2/traceability.md` (made by `npm run traceability` in `app/`) links each research rule (H01–H18, C01–C09, S01–S06) to our rule and its tests.

@@ -1,7 +1,7 @@
 import { asc, eq, isNotNull } from "drizzle-orm";
 import * as t from "@/db/schema";
 import { dataVersion } from "../version";
-import type { Knowledge, KCluster, KLeg, KSkeleton, KStop, KTag, KThing } from "./types";
+import type { Knowledge, KCluster, KLeg, KLegStop, KSkeleton, KStop, KTag, KThing } from "./types";
 
 // Any Drizzle database (Neon in production, PGlite in tests), as the other data loaders take it.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -15,7 +15,7 @@ const cmp = (x: string, y: string) => (x < y ? -1 : x > y ? 1 : 0);
  * Stops: places with a stay_kind (the 24 launch stops; the 17 old ones have stay_kind = stop_kind). Kotiya 1 reads stop_kind (lib/data/stops.ts), which the 7 new stops do not have, so it does not see them.
  */
 export async function loadKnowledge(db: Db): Promise<Knowledge> {
-  const [places, months, legRows, exps, expMonths, clusterRows, skelRows, tagRows, thingTagRows] = await Promise.all([
+  const [places, months, legRows, exps, expMonths, clusterRows, skelRows, tagRows, thingTagRows, driveRows, legStopRows] = await Promise.all([
     db.select().from(t.places).where(isNotNull(t.places.stayKind)).orderBy(asc(t.places.id)),
     db.select().from(t.locationMonths),
     db.select().from(t.roadLegs),
@@ -25,12 +25,15 @@ export async function loadKnowledge(db: Db): Promise<Knowledge> {
     db.select().from(t.skeletons).where(eq(t.skeletons.status, "live")).orderBy(asc(t.skeletons.id)),
     db.select().from(t.tags).orderBy(asc(t.tags.id)),
     db.select().from(t.thingTags),
+    db.select().from(t.thingDrives),
+    db.select().from(t.legStops),
   ]);
 
   const stops: Record<string, KStop> = {};
   for (const p of places as (typeof t.places.$inferSelect)[]) {
     stops[p.id] = {
       id: p.id,
+      name: p.name,
       region: p.regionId ?? null,
       cluster: p.clusterId ?? null,
       roles: [...(p.roles ?? [])].sort(cmp),
@@ -59,6 +62,7 @@ export async function loadKnowledge(db: Db): Promise<Knowledge> {
   for (const e of exps as (typeof t.experiences.$inferSelect)[]) {
     things[e.id] = {
       id: e.id,
+      name: e.name,
       live: e.status === "live",
       stop: e.placeId && stops[e.placeId] ? e.placeId : null,
       minutes: e.minutes ?? null,
@@ -72,11 +76,35 @@ export async function loadKnowledge(db: Db): Promise<Knowledge> {
       lng: e.lng ?? null,
       monthScores: {},
       tags: {},
+      offer: e.offer as KThing["offer"],
+      facts: e.factStatus as KThing["facts"],
+      parent: e.parentId ?? null,
+      needsBooking: e.needsBooking,
+      pillar: e.pillar ?? null,
+      drives: {},
+      popularity: e.popularity,
+      iconic: e.iconic,
+      slot: e.slot ?? null,
+      slotFixed: e.slotFixed,
+      kids: e.goodWithKids,
+      chip: e.chip ?? null,
+      openInstead: [...(e.openInstead ?? [])],
+      dayTrip: e.isDayTrip,
+      feelings: [...(e.feelings ?? [])].sort(cmp),
     };
   }
   for (const m of expMonths as (typeof t.experienceMonths.$inferSelect)[]) {
     if (things[m.experienceId]) things[m.experienceId].monthScores[m.month] = { score: m.score, closed: m.closed };
   }
+
+  // A drive without minutes cannot be planned with: left out.
+  for (const d of driveRows as (typeof t.thingDrives.$inferSelect)[]) {
+    if (d.minutes != null && things[d.thingId]) things[d.thingId].drives[d.stopId] = d.minutes;
+  }
+
+  const legStops: KLegStop[] = (legStopRows as (typeof t.legStops.$inferSelect)[])
+    .map((r) => ({ a: r.a, b: r.b, thing: r.thingId, band: r.band as KLegStop["band"], extra: r.extraMinutes }))
+    .sort((x, y) => cmp(x.a, y.a) || cmp(x.b, y.b) || cmp(x.thing, y.thing));
 
   const tags: Record<string, KTag> = {};
   for (const g of tagRows as (typeof t.tags.$inferSelect)[]) tags[g.id] = { kind: g.kind, name: g.name };
@@ -104,7 +132,7 @@ export async function loadKnowledge(db: Db): Promise<Knowledge> {
     };
   }
 
-  return { stops, legs, things, clusters, skeletons, tags, version: dataVersion({ stops, legs, things, clusters, skeletons, tags }) };
+  return { stops, legs, things, clusters, skeletons, tags, legStops, version: dataVersion({ stops, legs, things, clusters, skeletons, tags, legStops }) };
 }
 
 /** The leg between two stops, in either order. */

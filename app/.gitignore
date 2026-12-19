@@ -41,3 +41,6 @@ yarn-error.log*
 next-env.d.ts
 /public/maplibre-gl-worker.mjs
 sweep-report/
+
+# vite cache made by tests under src
+**/node_modules/

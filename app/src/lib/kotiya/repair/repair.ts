@@ -1,0 +1,329 @@
+// Build, check and repair (plan 2026-12-17 phase 3, task 7; S10-07…09, S06-06, S10-10): a route -> its night splits -> days
+// -> one checked Itinerary. A trip the checker fails gets at most 5 bounded repair rounds; a trip that still fails, or that
+// would only pass by dropping a must-do, is null and the caller skips the route. Pure and deterministic: no clock, no random.
+import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, labelMinutes, spreadLoad, thingLoad } from "@/lib/trips/day-load";
+import type { Knowledge } from "../knowledge/types";
+import { guestOf, type Profile } from "../profile/profile";
+import type { Route } from "../routing/routes";
+import { splitNights } from "../nights/split";
+import { listedAt, nearBase, openAlternative, scheduleDays, thingValue } from "../schedule/days";
+import { SOFT } from "../rules/soft";
+import { FIRST_TILE_STOPS, firstTileKey, hasFirstTileStop, loadData, roadOf } from "../validate/rules";
+import { validate, type Violation } from "../validate/validate";
+import type { DayItem, Itinerary, ItineraryDay } from "../types";
+import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
+
+export type Built = { itinerary: Itinerary; extras: Record<string, string[]> };
+
+const AIRPORT = "airport";
+/** S10-07, S10-08: repair is bounded. */
+const MAX_ROUNDS = 5;
+const SLOTS = ["sunrise", "morning", "midday", "afternoon", "evening"];
+/** A short route (3-4 nights, `short:<region>[+<region>]`) has no skeleton row: it is named here (builder; to confirm with Dulan). */
+const SHORT_NAME = "A Short Escape";
+/** A route stretched outside its route type's nights gets this neutral name (final review I3; builder, to confirm with Dulan). */
+const OTHER_NAME = "Island Days, Your Way";
+const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+const rank = (s: string) => { const i = SLOTS.indexOf(s); return i < 0 ? SLOTS.length : i; };
+const sortItems = (items: DayItem[]) => [...items].sort((a, b) => rank(a.slot) - rank(b.slot) || cmp(a.thing, b.thing));
+
+// The checker's rules each repair step answers (the repair order of the plan).
+const DAY = new Set(["dayLimit"]);
+const THING = new Set(["openInMonth", "ageLimit", "kidsOnly", "noHardClimbs"]);
+const NIGHTS = new Set(["stopNights", "beachStay"]);
+const ENDS = new Set(["airportDays"]);
+const STEPS = [DAY, THING, NIGHTS, ENDS];
+
+/**
+ * The plain words of each region in a line made from the regions (Dulan 2026-12-19, answer 3: "8 nights in the hills and the
+ * south coast."; builder words, to confirm with Dulan).
+ */
+const REGION_WORDS: Record<string, string> = {
+  culture: "the old cities", hills: "the hills", wildlife: "the safari parks", rainforest: "the rainforest",
+  "south-coast": "the south coast", "east-coast": "the east coast", "north-west": "the north-west",
+};
+/**
+ * The words in a route type's plain line that name a region, and the regions that make them true (builder reading of the 10
+ * lines; to confirm with Dulan). A safari is true in the wildlife parks or the north-west (Wilpattu); a plain "coast", "beach",
+ * "surf" or "sea" on either coast.
+ */
+const REGION_CLAIMS: { re: RegExp; regions: string[] }[] = [
+  { re: /\b(old cit(y|ies)|ancient|temples?|kings)\b/gi, regions: ["culture"] },
+  { re: /\b(hills?|tea)\b/gi, regions: ["hills"] },
+  { re: /\b(safaris?|wildlife|leopards?|elephants?)\b/gi, regions: ["wildlife", "north-west"] },
+  { re: /\b(rainforest|jungle)\b/gi, regions: ["rainforest"] },
+  { re: /\bsouth coast\b/gi, regions: ["south-coast"] },
+  { re: /\beast coast\b/gi, regions: ["east-coast"] },
+  { re: /\b((?<!(south|east) )coast|beach(es)?|surf|sunsets?|sea)\b/gi, regions: ["south-coast", "east-coast"] },
+  { re: /\b(wilpattu|kalpitiya|lagoons?)\b/gi, regions: ["north-west"] },
+];
+
+/**
+ * The words of a plain line that name a region the trip has no stay in (answer 3, the reviewer's residual of I3). Two claims
+ * joined by "or" ("a short rest in the old cities or hills") are one claim: a stay in either is enough.
+ */
+export function falseClaims(line: string, stayed: Set<string>): string[] {
+  const hits = REGION_CLAIMS.flatMap(({ re, regions }) => [...line.matchAll(re)].map((m) => ({ word: m[0], at: m.index!, end: m.index! + m[0].length, ok: regions.some((r) => stayed.has(r)) })))
+    .sort((a, b) => a.at - b.at);
+  const or = (a: { end: number }, b: { at: number }) => /^\s+or\s+(the\s+)?$/i.test(line.slice(a.end, b.at));
+  return hits.filter((h, i) => {
+    if (h.ok) return false;
+    const prev = hits[i - 1], next = hits[i + 1];
+    return !((prev && prev.ok && or(prev, h)) || (next && next.ok && or(h, next)));
+  }).map((h) => h.word);
+}
+
+/**
+ * The plain line made from the regions, in route order: "in" for inland regions, "on" for a coast, said again only when it
+ * changes ("14 nights on the south coast and in the hills.", "10 nights in the old cities, the hills and on the south coast.";
+ * review M-1 of Dulan's answer 3).
+ */
+export function regionLine(nights: number, ids: string[]): string {
+  const items = ids.filter((id) => REGION_WORDS[id]).map((id) => ({ on: /coast$/.test(id), words: REGION_WORDS[id] }));
+  if (!items.length) return `${nights} nights.`;
+  const parts = items.map((x, i) => (i === 0 || x.on !== items[i - 1].on ? `${x.on ? "on" : "in"} ${x.words}` : x.words));
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0];
+  return `${nights} nights ${list}.`;
+}
+
+/**
+ * Name and plain line (final review I3: never a false claim). The route type's own name and line when the trip's nights are inside
+ * its range, its hotels fit the line ("one or two bases" means at most 2 hotels) and the line names no region the trip has no stay
+ * in (answer 3: an optional stage left out). Otherwise the line is made from the regions in plain words, as for short routes
+ * ("10 nights in the old cities, the hills and on the south coast."); the feeling name stays when the nights are inside the range,
+ * else a neutral one. A short route is "A Short Escape" with that line.
+ */
+function naming(r: Route, nights: number, k: Knowledge): { name: string; plainLine: string } {
+  const sk = k.skeletons[r.skeleton];
+  const hotels = new Set(r.bases.map((b) => b.stop).filter((s) => s !== AIRPORT)).size;
+  const inRange = !!sk && nights >= sk.nights.min && nights <= sk.nights.max;
+  const stayed = new Set(r.bases.map((b) => k.stops[b.stop]?.region).filter((x): x is string => !!x));
+  if (sk && inRange && (!/one or two/.test(sk.plainLine) || hotels <= 2) && !falseClaims(sk.plainLine, stayed).length) return { name: sk.name, plainLine: sk.plainLine };
+  const ids = r.skeleton.startsWith("short:") ? r.skeleton.slice("short:".length).split("+")
+    : [...new Set(r.bases.map((b) => k.stops[b.stop]?.region).filter((x): x is string => !!x && x !== "gateway"))];
+  return { name: !sk ? SHORT_NAME : inRange ? sk.name : OTHER_NAME, plainLine: regionLine(nights, ids) };
+}
+
+/** The id is counted from the content and the versions are set on every trip that leaves here. */
+function seal(it: Omit<Itinerary, "id"> | Itinerary, k: Knowledge): Itinerary {
+  const rest: Omit<Itinerary, "id"> & { id?: string } = { ...it, rulesVersion: RULES_VERSION, dataVersion: k.version, algoVersion: ALGO_VERSION };
+  delete rest.id;
+  return { id: itineraryId(rest), ...rest };
+}
+
+/** The route with one night split, scheduled and put in the Itinerary shape (as adapters/ready-trip.ts assembles one). */
+function assemble(r: Route, nights: number[], p: Profile, k: Knowledge): Built {
+  const s = scheduleDays(r, nights, p, k);
+  const total = nights.reduce((a, n) => a + n, 0);
+  // the first tile's stop (Dulan 2026-12-19, answer 2): a trip without one says why; planTrips shows such trips only when no
+  // trip with one comes out, so the line is true when the guest sees it
+  const tile = p.surprise ? null : (p.tiles[0] ?? null);
+  const noFirst = tile && FIRST_TILE_STOPS[tile] && !hasFirstTileStop(s.stays, k, tile)
+    ? [`${firstTileKey(tile)}: no trip with a night at a stop for it fits the answers`] : [];
+  const it = seal({
+    source: { kind: "built", skeleton: r.skeleton }, ...naming(r, total, k), start: p.start, month: p.month,
+    totalNights: total, stays: s.stays, days: s.days,
+    // an unknown month makes the trip provisional (S06-06, S10-10)
+    provisional: [...s.provisional, ...(p.month == null ? ["month: unknown"] : []), ...noFirst],
+    rulesVersion: RULES_VERSION, dataVersion: k.version, algoVersion: ALGO_VERSION,
+  }, k);
+  return { itinerary: it, extras: s.extras };
+}
+
+/**
+ * One itinerary for the route: the night splits of Task 5 in order, the first that passes the checker (after repair) wins.
+ * null when none does; the caller skips the route. Needs `p.nights` (guestOf throws without it).
+ */
+export function buildItinerary(r: Route, p: Profile, k: Knowledge): Built | null {
+  guestOf(p);
+  for (const nights of splitNights(r, p, k)) {
+    const b = fix(assemble(r, nights, p, k), r, p, k);
+    if (b) return b;
+  }
+  return null;
+}
+
+/** The repaired itinerary with a new id and the versions set, or null (see `fix`). */
+export function repair(it: Itinerary, r: Route, p: Profile, k: Knowledge): Itinerary | null {
+  return fix({ itinerary: it, extras: {} }, r, p, k)?.itinerary ?? null;
+}
+
+/**
+ * At most 5 rounds (S10-07, S10-08). Each round fixes the first step of the repair order that has a violation:
+ * (1) dayLimit: the day's lowest-value thing moves to another day of the same stay, else it is dropped;
+ * (2) openInMonth, ageLimit, kidsOnly, noHardClimbs: the thing is swapped for an open `openInstead` that suits the guest, else dropped;
+ * (3) stopNights, beachStay: the nights are split again with that base's max lowered by one (or its min raised to the stop's);
+ * (4) airportDays: the route is rebuilt with the airport night the rule asks for;
+ * (5) any other rule, or a step that would drop a must-do (S10-09: never silently), gives null.
+ */
+function fix(b0: Built, r0: Route, p: Profile, k: Knowledge): Built | null {
+  const g = guestOf(p);
+  let b: Built = b0, r = r0;
+  for (let round = 0; round <= MAX_ROUNDS; round++) {
+    const v = validate(b.itinerary, k, g);
+    if (!v.length) return { itinerary: seal(b.itinerary, k), extras: b.extras };
+    if (round === MAX_ROUNDS || v.some((x) => !STEPS.some((s) => s.has(x.rule)))) return null;
+    const step = STEPS.find((s) => v.some((x) => s.has(x.rule)))!;
+    const at = v.filter((x) => step.has(x.rule));
+    let next: { b: Built; r: Route | null } | null;
+    if (step === DAY) next = fixDays(b, at, p, k);
+    else if (step === THING) next = fixThings(b, at, p, k);
+    else if (step === NIGHTS) next = rebuild(lowerNights(r, b.itinerary, at, k), p, k);
+    else next = rebuild(withAirport(r, b.itinerary, at), p, k);
+    if (!next) return null;
+    b = next.b;
+    if (next.r) r = next.r;
+  }
+  return null;
+}
+
+/** A must-do, or the open alternative standing in for one ("<must-do>: closed in the trip's month, <id> instead"). */
+function guarded(it: Itinerary, p: Profile): Set<string> {
+  const out = new Set(p.mustDo);
+  for (const line of it.provisional) {
+    const m = /^(\S+): .*, (\S+) instead$/.exec(line);
+    if (m && p.mustDo.includes(m[1])) out.add(m[2]);
+  }
+  return out;
+}
+
+const thingsIn = (it: Itinerary) => it.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing));
+
+/** Which stay (index) each day of the trip belongs to; the departure day is -1. */
+function stayOf(it: Itinerary): number[] {
+  const out: number[] = [];
+  it.stays.forEach((s, i) => { for (let j = 0; j < s.nights; j++) out.push(i); });
+  return it.days.map((_, i) => out[i] ?? -1);
+}
+
+/** Drop the thing from the day, and every provisional line about it ("<id>: …"). */
+function drop(it: Itinerary, id: string, n: number): Itinerary {
+  return {
+    ...it,
+    days: it.days.map((d) => (d.n === n ? { ...d, items: d.items.filter((i) => i.thing !== id) } : d)),
+    provisional: it.provisional.filter((x) => !x.startsWith(`${id}:`)),
+  };
+}
+
+/** Step (1): for each day over the limit, move or drop its lowest-value thing (one thing per day per round). */
+function fixDays(b: Built, at: Violation[], p: Profile, k: Knowledge): { b: Built; r: null } | null {
+  const data = loadData(k);
+  let it = b.itinerary;
+  const last = it.days.length;
+  for (const n of [...new Set(at.map((x) => Number(x.at.replace("day ", ""))))].sort((a, c) => a - c)) {
+    const day = it.days[n - 1];
+    const things = day.items.filter((i) => i.kind !== "free").map((i) => i.thing);
+    // the road alone is over the limit: no thing to move
+    if (!things.length) return null;
+    const used = thingsIn(it);
+    const id = things.map((x) => ({ x, v: thingValue(x, p, k, used) })).sort((a, c) => a.v - c.v || cmp(a.x, c.x))[0].x;
+    const stays = stayOf(it);
+    const item = day.items.find((i) => i.thing === id)!;
+    /** The day with the thing added, counted as the checker's dayLimit counts it (roadOf, thingLoad, spreadLoad). */
+    const loadWith = (d: ItineraryDay) => {
+      const items = [...d.items.filter((i) => i.kind !== "free"), item];
+      return spreadLoad(roadOf({ ...d, items }, k), items.map((i) => thingLoad(i.thing, d.stop, data, d.from ?? undefined)), 1);
+    };
+    // within the pace caps, and on a Relaxed full day (not a move day) the free reserve (as the scheduler places things)
+    const fitsPace = (d: ItineraryDay) => {
+      const l = loadWith(d);
+      const full = d.from === d.stop;
+      const capT = Math.min(p.dayCap, DAY_LIMIT) - (p.pace === "relaxed" && full ? SOFT.relaxedFreeMinutes.value : 0);
+      return l.minutes <= capT && l.driving <= Math.min(p.driveCap, DRIVE_LIMIT);
+    };
+    // another day of the same stay, not the arrival or the departure day, not a protected free day; the train never moves.
+    // First a day that keeps the pace, then one within the hard 10 h / 6 h limits.
+    // Only a day the scheduler could have put it on (final review M3): near the day's stop (at it, or a side trip of at most
+    // sideTripMax), a must-do listed at it, or on a travel day near the stop the day starts from.
+    const t = k.things[id];
+    const reach = (d: ItineraryDay) => !!t && (nearBase(t, d.stop) || (p.mustDo.includes(id) && listedAt(t, d.stop))
+      || (!!d.from && d.from !== d.stop && nearBase(t, d.from)));
+    const targets = REPLACES_DRIVE.has(id) ? [] : it.days.filter((d) => d.n !== n && d.n !== 1 && d.n !== last && stays[d.n - 1] === stays[n - 1]
+      && !d.items.some((i) => i.kind === "free") && reach(d));
+    const to = targets.find(fitsPace) ?? targets.find((d) => !loadWith(d).over);
+    if (to) {
+      it = { ...it, days: it.days.map((d) => (d.n === n ? { ...d, items: d.items.filter((i) => i.thing !== id) } : d.n === to.n ? { ...d, items: sortItems([...d.items, item]) } : d)) };
+    } else if (guarded(it, p).has(id)) {
+      return null;
+    } else {
+      it = drop(it, id, n);
+    }
+  }
+  return { b: { itinerary: it, extras: b.extras }, r: null };
+}
+
+const WHY: Record<string, string> = { openInMonth: "closed in the trip's month", ageLimit: "not for the youngest guest's age", kidsOnly: "not for young children", noHardClimbs: "too hard for the walking you chose" };
+
+/** Step (2): swap each failing thing for its first open alternative that suits the guest, else drop it. */
+function fixThings(b: Built, at: Violation[], p: Profile, k: Knowledge): { b: Built; r: null } | null {
+  const data = loadData(k);
+  let it = b.itinerary, extras = b.extras;
+  for (const { rule, at: id } of at) {
+    const t = k.things[id];
+    // a closed stop is not a thing: routing never plans one, and repair cannot move a stay
+    if (!t) return null;
+    const days = it.days.filter((d) => d.items.some((i) => i.thing === id));
+    if (!days.length) continue; // already swapped or dropped this round
+    const inTrip = new Set(thingsIn(it));
+    const clash = (x: string) => inTrip.has(x) || [...inTrip].some((u) => u !== id && (k.things[u]?.parent === x || k.things[x]?.parent === u));
+    // the scheduler's own test (openAlternative): suits the guest in the trip's month, a side trip of at most sideTripMax
+    const alt = openAlternative(t, days[0].stop, { ...p, month: it.month }, k, data, (x) => !clash(x));
+    const guard = guarded(it, p);
+    if (!alt) {
+      if (guard.has(id)) return null;
+      for (const d of days) it = drop(it, id, d.n);
+      continue;
+    }
+    const a = k.things[alt];
+    const item = (i: DayItem): DayItem => ({ thing: alt, slot: a.slot ?? "any", minutes: a.minutes ?? labelMinutes(a.timeText), kind: i.kind });
+    let provisional = it.provisional.filter((x) => x !== `${id}: tickets to confirm`).map((x) => (x.endsWith(`, ${id} instead`) ? x.slice(0, -`${id} instead`.length) + `${alt} instead` : x));
+    // the checker's mustDoKept needs the reason when the alternative stands in for a must-do
+    if (p.mustDo.includes(id)) provisional.push(`${id}: ${WHY[rule]}, ${alt} instead`);
+    if (a.needsBooking) provisional.push(`${alt}: tickets to confirm`);
+    provisional = [...new Set(provisional)];
+    it = { ...it, provisional, days: it.days.map((d) => ({ ...d, items: sortItems(d.items.map((i) => (i.thing === id ? item(i) : i))) })) };
+    extras = Object.fromEntries(Object.entries(extras).map(([s, l]) => [s, l.filter((x) => x !== alt)]));
+  }
+  return { b: { itinerary: it, extras }, r: null };
+}
+
+/** Step (3): the route with each failing base's max lowered by one below its nights now (or its min raised to the stop's). */
+function lowerNights(r: Route, it: Itinerary, at: Violation[], k: Knowledge): Route | null {
+  const nightsAt: Record<string, number> = {};
+  for (const s of it.stays) nightsAt[s.stop] = (nightsAt[s.stop] ?? 0) + s.nights;
+  const stops = new Set(at.map((x) => x.at));
+  if (stops.has(AIRPORT)) return null; // airport nights are 1 by construction: nothing to split
+  const bases = r.bases.map((b) => {
+    if (!stops.has(b.stop)) return b;
+    const s = k.stops[b.stop], n = nightsAt[b.stop] ?? 0;
+    return s.minNights != null && n < s.minNights ? { ...b, minN: Math.max(b.minN, s.minNights) } : { ...b, maxN: Math.min(b.maxN, n - 1) };
+  });
+  if (bases.some((b) => b.minN > b.maxN)) return null;
+  return { ...r, bases };
+}
+
+/** Step (4): the route with the airport night the rule asks for: first for the arrival day, last for the departure day or an
+ * early flight. null when the route already has it (then the day is long for another reason, and repair cannot fix it). */
+function withAirport(r: Route, it: Itinerary, at: Violation[]): Route | null {
+  const lastDay = `day ${it.days.length}`;
+  const first = at.some((x) => x.at === "day 1");
+  const last = at.some((x) => x.at === lastDay || x.at === "last night");
+  const hasFirst = r.bases[0]?.stop === AIRPORT, hasLast = r.bases[r.bases.length - 1]?.stop === AIRPORT;
+  if ((first && hasFirst) || (last && hasLast) || (!first && !last)) return null;
+  const shift = first ? 1 : 0;
+  const bases = [
+    ...(first ? [{ stop: AIRPORT, stage: 0, minN: 1, maxN: 1 }] : []),
+    ...r.bases.map((b) => ({ ...b, stage: b.stage + shift })),
+  ];
+  const stageNights = [...(first ? [{ min: 1, max: 1 }] : []), ...r.stageNights];
+  if (last) { bases.push({ stop: AIRPORT, stage: stageNights.length, minN: 1, maxN: 1 }); stageNights.push({ min: 1, max: 1 }); }
+  return { ...r, bases, stageNights, airportNight: r.airportNight || first, airportLastNight: r.airportLastNight || last };
+}
+
+/** Steps (3) and (4) rebuild from the changed route with its best night split; the next round checks the result. */
+function rebuild(r: Route | null, p: Profile, k: Knowledge): { b: Built; r: Route } | null {
+  if (!r) return null;
+  const nights = splitNights(r, p, k)[0];
+  return nights ? { b: assemble(r, nights, p, k), r } : null;
+}
+

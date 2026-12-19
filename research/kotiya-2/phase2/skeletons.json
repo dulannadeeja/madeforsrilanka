@@ -78,6 +78,12 @@
         "maxNights": 4
       },
       {
+        "region": "east-coast",
+        "required": true,
+        "minNights": 3,
+        "maxNights": 5
+      },
+      {
         "region": "hills",
         "required": true,
         "minNights": 2,
@@ -88,12 +94,6 @@
         "required": false,
         "minNights": 1,
         "maxNights": 2
-      },
-      {
-        "region": "east-coast",
-        "required": true,
-        "minNights": 3,
-        "maxNights": 5
       }
     ],
     "directions": [

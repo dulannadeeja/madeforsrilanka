@@ -442,6 +442,41 @@
       "when": 1797514516130,
       "tag": "0062_kotiya2_stop_nights",
       "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1797539341562,
+      "tag": "0063_hide_removed_products",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1797540788527,
+      "tag": "0064_kotiya2_catalogue_fields",
+      "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1797540804154,
+      "tag": "0065_kotiya2_ahangama_point",
+      "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "7",
+      "when": 1797666194070,
+      "tag": "0066_kotiya2_train_time",
+      "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1797666654919,
+      "tag": "0067_kotiya2_other_shore_order",
+      "breakpoints": true
     }
   ]
 }

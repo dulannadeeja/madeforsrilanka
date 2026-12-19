@@ -2,6 +2,8 @@
 
 export type KStop = {
   id: string;
+  // the name guests see ("Hikkaduwa"); guest texts name a stop by it, never by its id (Dulan 2026-12-19, answer 4)
+  name: string;
   region: string | null;
   cluster: string | null;
   roles: string[];
@@ -23,6 +25,8 @@ export type KLeg = { a: string; b: string; minutes: number; km: number; allowed:
 
 export type KThing = {
   id: string;
+  // the name guests see; guest texts name a thing by it, never by its id (Dulan 2026-12-19, answer 4)
+  name: string;
   // false = hidden: still loaded so old trips are checked and priced; new plans use only live things
   live: boolean;
   stop: string | null;
@@ -41,7 +45,52 @@ export type KThing = {
   monthScores: Record<number, { score: number; closed: boolean }>;
   // tag id -> how strongly the thing fits it (thing_tags strength 2 = primary, 1 = secondary)
   tags: Record<string, "primary" | "secondary">;
+  // Catalogue layers (migration 0064). offer: what we do with it; facts: whether its facts are approved.
+  offer: "paid" | "discovery" | "specialist" | "editorial" | "withheld";
+  facts: "checked" | "draft" | "withheld";
+  // a variant's main thing; null = none
+  parent: string | null;
+  needsBooking: boolean;
+  // editorial only, never used by the planner
+  pillar: string | null;
+  // stop id -> one-way drive minutes from that stop (thing_drives); {} when none
+  drives: Record<string, number>;
+  // how popular it is, 0-100
+  popularity: number;
+  iconic: boolean;
+  // time slot of a day (sunrise, morning, midday, afternoon, evening); null = none
+  slot: string | null;
+  slotFixed: boolean;
+  // good with kids
+  kids: boolean;
+  // the "Anything special?" chip it answers; null = none
+  chip: string | null;
+  // things to do instead when this one is closed
+  openInstead: string[];
+  dayTrip: boolean;
+  // feeling words (experiences.feelings), for the romantic check
+  feelings: string[];
 };
+
+/** Only these are planned: live, facts checked, and offered as paid or discovery. A missing fact is never a pass. */
+export function plannable(t: KThing): boolean {
+  return t.live && t.facts === "checked" && (t.offer === "paid" || t.offer === "discovery");
+}
+
+/** A guest under this age is a young child (decisions.md 2026-12-17 Q5: families with a child under 12 start on Relaxed). */
+export const CHILD_UNDER = 12;
+
+/**
+ * With a guest under 12, only things good with kids, or with a set minimum age the youngest meets (Kotiya 1's `(!ch || x.kids)`,
+ * carry-over row 90; final review I2). Unknown is never safe: `kids` not true and no minimum age is not OK.
+ */
+export function kidsOk(t: KThing, ages: number[]): boolean {
+  const youngest = ages.length ? Math.min(...ages) : Infinity;
+  return youngest >= CHILD_UNDER || t.kids === true || (t.minAge != null && t.minAge <= youngest);
+}
+
+// A thing to do on the way between two stops, entered by hand: quick, short or excursion detour
+export type KLegStop = { a: string; b: string; thing: string; band: "quick" | "short" | "excursion"; extra: number };
 
 // A stage of a route skeleton: a region, whether it is needed and its nights
 export type SkeletonStage = { region: string; required: boolean; minNights: number; maxNights: number };
@@ -69,5 +118,6 @@ export type Knowledge = {
   clusters: Record<string, KCluster>;
   skeletons: Record<string, KSkeleton>;
   tags: Record<string, KTag>;
+  legStops: KLegStop[];
   version: string;
 };

@@ -2497,5 +2497,20 @@
     "requestBooking": "Booking {ref}: {title}",
     "requestContacts": "WhatsApp {wa} · email {email}",
     "requestTodo": "Check it, then send a price within 24 hours."
+  },
+  "Kotiya2": {
+    "reason": {
+      "tiles": "Lots of {tile} on {days} of your days",
+      "season": "{month} is a good month for these places",
+      "seasonPoor": "{month} is not the best month here; we chose the best open places",
+      "pace": "At most {hours} hours of driving on any day",
+      "closestNights": "We could not plan {asked} nights well, so this trip has {nights} nights",
+      "mustDoMissing": "{thing} does not fit this trip; ask our crew",
+      "provisionalMonth": "Tell us your month and we check every day again",
+      "chipMissing": "{chip} does not fit this trip in {month}",
+      "includeMissing": "We could not plan a night in {stop} in this trip; ask our crew",
+      "mustDoNotOffered": "{thing} is no longer offered; ask our crew",
+      "firstTileMissing": "{tile} was your first choice, but no trip that stays near it fits your answers; ask our crew"
+    }
   }
 }

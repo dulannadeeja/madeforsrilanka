@@ -4,7 +4,7 @@
  * Safe to run again: it clears the content tables first (never guests, bookings or payments).
  */
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
-import { eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, isNull } from "drizzle-orm";
 import * as t from "../schema";
 import { COST_SETTINGS, PRICE_SETTINGS, VEHICLE_COSTS } from "../price-keys";
 import data from "./mockup-data.json";
@@ -46,7 +46,7 @@ const MOST_LOVED = ["the-classic", "full-island", "deep-dive", "family-island", 
 export async function seed(db: Db) {
   await db.transaction(async (tx) => {
     // Trip days and places go before things to do: the database stops a thing from being deleted while they use it (migration 0014).
-    for (const table of [t.tripDays, t.tripRoutes, t.tripGroups, t.trips, t.stopWords, t.places, t.locationMonths, t.experienceMonths, t.events, t.thingTags, t.tags, t.thingDrives, t.skeletons, t.clusters, t.regions, t.experienceOptions, t.experiences, t.hotels,
+    for (const table of [t.tripDays, t.tripRoutes, t.tripGroups, t.trips, t.stopWords, t.places, t.locationMonths, t.experienceMonths, t.events, t.thingTags, t.tags, t.thingDrives, t.legStops, t.skeletons, t.clusters, t.regions, t.experienceOptions, t.experiences, t.hotels,
       t.roadLegs, t.areas, t.seasonTypes, t.monthNotes, t.priceSettings, t.vehicles, t.driverGuides]) {
       await tx.delete(table);
     }
@@ -65,6 +65,12 @@ export async function seed(db: Db) {
       lat: d.lat, lng: d.lng, isDayTrip: true, minutes: d.minutes, driveStop: d.fromStop })));
     // No Elpitiya (Dulan, 2026-12-12; migration 0044): its 4 things stay in the database, hidden (old plans and quotes may name them).
     await tx.update(t.experiences).set({ status: "hidden" }).where(inArray(t.experiences.id, (ADDED as any).hidden));
+    // Kotiya 2.0 catalogue layers (migration 0064; builder choices, to confirm with Dulan): a live thing with no price is offered as a discovery; the 2 train rides need booking; the 3 removed products are editorial.
+    await tx.update(t.experiences).set({ offer: "discovery" }).where(and(eq(t.experiences.status, "live"), isNull(t.experiences.fromPriceUsd)));
+    await tx.update(t.experiences).set({ needsBooking: true }).where(inArray(t.experiences.id, ["train", "coast-train-colombo-galle"]));
+    // The Ella train, Nanu Oya to Ella, takes about 3.5 hours (Dulan 2026-12-19, answer 5; migration 0066). Kotiya 2.0 reads minutes; today's site keeps its "7 h" label.
+    await tx.update(t.experiences).set({ minutes: 210 }).where(eq(t.experiences.id, "train"));
+    await tx.update(t.experiences).set({ offer: "editorial" }).where(inArray(t.experiences.id, ["spice-garden-matale", "lotus-tower", "kandy-dance-show"]));
     // Ticket costs of included activities (seed/ticket-prices.json): the first 18, and since 2026-12-12 the thing each trip is named for (migration 0038).
     for (const [id, k] of Object.entries(TICKETS)) if (Array.isArray(k) && typeof k[0] === "number")
       await tx.update(t.experiences).set({ ticketAdultUsd: k[0], ticketChildUsd: k[1] as number, ticketGroupUsd: k[2] as number, ticketLocked: TICKETS._locked.includes(id) }).where(eq(t.experiences.id, id));
@@ -118,8 +124,11 @@ export async function seed(db: Db) {
       const k2 = { stayKind: s.kind, clusterId: s.cluster, roles: s.roles, minNights: s.minNights, idealNights: s.idealNights, maxNights: s.maxNights, maxStrict: s.maxStrict };
       const r = rows.find((x) => x.id === id);
       // stop_kind stays empty for the 7 new stops: Kotiya 1 reads stop_kind and must not see them. Ahangama, Haputale and Kitulgala are already towns: keep their name and point.
-      if (r) Object.assign(r, k2, r.stopKind ? { stayKind: r.stopKind } : { coast: s.coast, status: "live" });
-      else rows.push({ id, name: s.name, lat: s.lat, lng: s.lng, coast: s.coast, regionId: s.region, status: "live", ...k2 });
+      if (r) {
+        Object.assign(r, k2, r.stopKind ? { stayKind: r.stopKind } : { coast: s.coast, status: "live" });
+        // Ahangama's old town point (80.37) becomes the approved draft point (5.973, 80.364), as migration 0065.
+        if (id === "ahangama") Object.assign(r, { lat: s.lat, lng: s.lng });
+      } else rows.push({ id, name: s.name, lat: s.lat, lng: s.lng, coast: s.coast, regionId: s.region, status: "live", ...k2 });
     }
     // Kotiya 2.0 regions: each stop gets its region and the stay role (regions.json)
     const regionRows = Object.entries(REGIONS.regions as Record<string, { name: string; kind: string; stops: string[] }>);

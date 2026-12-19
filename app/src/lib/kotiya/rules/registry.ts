@@ -1,0 +1,15 @@
+// One list of every rule, hard and soft, with its version (plan 2026-12-17 phase 3, task 2). The hash changes when any rule's
+// text, kind, source or value changes, so a change without a new RULES_VERSION fails registry.test.ts (S08-20, S10-15).
+import { HARD } from "../validate/rules";
+import { dataVersion } from "../version";
+import { BASES_PREFERRED, SOFT } from "./soft";
+
+export { ALGO_VERSION, RULES_VERSION } from "../version";
+
+export const REGISTRY = {
+  hard: HARD.map(({ id, kind, says, decided, ref }) => ({ id, kind, says, decided, ref })),
+  soft: SOFT,
+  bases: BASES_PREFERRED,
+};
+
+export const registryHash = (): string => dataVersion(REGISTRY);
