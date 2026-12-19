@@ -74,10 +74,23 @@ export function falseClaims(line: string, stayed: Set<string>): string[] {
 }
 
 /**
+ * The plain line made from the regions, in route order: "in" for inland regions, "on" for a coast, said again only when it
+ * changes ("14 nights on the south coast and in the hills.", "10 nights in the old cities, the hills and on the south coast.";
+ * review M-1 of Dulan's answer 3).
+ */
+export function regionLine(nights: number, ids: string[]): string {
+  const items = ids.filter((id) => REGION_WORDS[id]).map((id) => ({ on: /coast$/.test(id), words: REGION_WORDS[id] }));
+  if (!items.length) return `${nights} nights.`;
+  const parts = items.map((x, i) => (i === 0 || x.on !== items[i - 1].on ? `${x.on ? "on" : "in"} ${x.words}` : x.words));
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0];
+  return `${nights} nights ${list}.`;
+}
+
+/**
  * Name and plain line (final review I3: never a false claim). The route type's own name and line when the trip's nights are inside
  * its range, its hotels fit the line ("one or two bases" means at most 2 hotels) and the line names no region the trip has no stay
  * in (answer 3: an optional stage left out). Otherwise the line is made from the regions in plain words, as for short routes
- * ("10 nights in the old cities, the hills and the south coast.", "7 nights on the south coast."); the feeling name stays when the nights are inside the range,
+ * ("10 nights in the old cities, the hills and on the south coast."); the feeling name stays when the nights are inside the range,
  * else a neutral one. A short route is "A Short Escape" with that line.
  */
 function naming(r: Route, nights: number, k: Knowledge): { name: string; plainLine: string } {
@@ -88,11 +101,7 @@ function naming(r: Route, nights: number, k: Knowledge): { name: string; plainLi
   if (sk && inRange && (!/one or two/.test(sk.plainLine) || hotels <= 2) && !falseClaims(sk.plainLine, stayed).length) return { name: sk.name, plainLine: sk.plainLine };
   const ids = r.skeleton.startsWith("short:") ? r.skeleton.slice("short:".length).split("+")
     : [...new Set(r.bases.map((b) => k.stops[b.stop]?.region).filter((x): x is string => !!x && x !== "gateway"))];
-  const names = ids.map((id) => REGION_WORDS[id]).filter((x): x is string => !!x);
-  const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
-  // one coast alone reads "on the south coast"; a list reads "in the hills and the south coast" (Dulan's example)
-  const on = ids.length === 1 && /coast$/.test(ids[0]) ? "on" : "in";
-  return { name: !sk ? SHORT_NAME : inRange ? sk.name : OTHER_NAME, plainLine: list ? `${nights} nights ${on} ${list}.` : `${nights} nights.` };
+  return { name: !sk ? SHORT_NAME : inRange ? sk.name : OTHER_NAME, plainLine: regionLine(nights, ids) };
 }
 
 /** The id is counted from the content and the versions are set on every trip that leaves here. */

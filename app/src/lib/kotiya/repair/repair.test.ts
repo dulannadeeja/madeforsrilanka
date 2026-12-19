@@ -13,7 +13,7 @@ import { loadData } from "../validate/rules";
 import { validate } from "../validate/validate";
 import type { Itinerary, ItineraryDay } from "../types";
 import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
-import { buildItinerary, falseClaims, repair } from "./repair";
+import { buildItinerary, falseClaims, regionLine, repair } from "./repair";
 import { plannable } from "../knowledge/types";
 import { scheduleDays } from "../schedule/days";
 
@@ -107,12 +107,21 @@ describe("buildItinerary (plan 2026-12-17 phase 3 task 7)", () => {
     expect(falseClaims(wild, new Set(["wildlife", "rainforest"]))).toEqual(["old cities", "hills"]);
   });
 
+  it("regionLine: \"in\" for inland regions, \"on\" for a coast, said again only when it changes (review M-1)", () => {
+    expect(regionLine(14, ["south-coast", "hills"])).toBe("14 nights on the south coast and in the hills.");
+    expect(regionLine(10, ["culture", "hills", "south-coast"])).toBe("10 nights in the old cities, the hills and on the south coast.");
+    expect(regionLine(7, ["south-coast"])).toBe("7 nights on the south coast.");
+    expect(regionLine(7, ["rainforest", "hills", "wildlife"])).toBe("7 nights in the rainforest, the hills and the safari parks.");
+    expect(regionLine(12, ["culture", "east-coast", "hills", "wildlife"])).toBe("12 nights in the old cities, on the east coast, in the hills and the safari parks.");
+    expect(regionLine(5, [])).toBe("5 nights.");
+  });
+
   it("a short route (3 nights) is named from its regions", () => {
     const p = prof({ nights: 3 });
     const { r, itinerary: it } = firstBuilt(p);
     expect(r.skeleton.startsWith("short:")).toBe(true);
     expect(it.name).toBe("A Short Escape");
-    expect(it.plainLine).toMatch(/^3 nights (in the (old cities|hills)|on the south coast|in the (old cities|hills|south coast) and the (old cities|hills|south coast))\.$/);
+    expect(it.plainLine).toMatch(/^3 nights (in|on) the (old cities|hills|south coast)( and (in |on )?the (old cities|hills|south coast))?\.$/);
     expect(it.plainLine).not.toContain("airport");
     expect(validate(it, k, guestOf(p))).toEqual([]);
   });
