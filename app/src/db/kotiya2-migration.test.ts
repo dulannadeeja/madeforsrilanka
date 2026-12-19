@@ -129,6 +129,8 @@ it("0061 loads the approved knowledge: the seed and the migration give the same 
   const m62 = sqlOf(/^0062_.*\.sql$/);
   const replay = async () => { for (const s of m61) await pg.exec(s); };
   const replay62 = async () => { for (const s of m62) await pg.exec(s); };
+  const m67 = sqlOf(/^0067_.*\.sql$/);
+  const replay67 = async () => { for (const s of m67) await pg.exec(s); };
 
   // Replay on the seeded database: nothing changes, twice.
   await replay(); expect(await snap()).toBe(seeded);
@@ -161,6 +163,7 @@ it("0061 loads the approved knowledge: the seed and the migration give the same 
   expect(await snap()).not.toBe(seeded);
   await replay(); await replay();
   await replay62(); await replay62(); // 0061 puts back the old limits; 0062 widens them
+  await replay67(); await replay67(); // 0061 puts back the old order of Summer on the Other Shore; 0067 the new one
   expect(await snap()).toBe(seeded);
 }, 120_000);
 
@@ -243,4 +246,30 @@ it("0066 gives the Ella train its Kotiya 2.0 time, 210 minutes; the label of tod
   await pg.exec(`UPDATE experiences SET minutes = 200 WHERE id = 'train'`);
   for (const s of m66) await pg.exec(s);
   expect((await train()).minutes).toBe(200); // guarded: a time set by hand stays
+}, 60_000);
+
+it("0067 puts Summer on the Other Shore in the new order: old cities, east coast, hills, wildlife; the seed agrees; safe twice (Dulan 2026-12-19, answer 6)", async () => {
+  const pg = new PGlite(), db = drizzle(pg, { schema: t });
+  await migrate(db, { migrationsFolder: "src/db/migrations" });
+  const order = async () => (await pg.query<{ stages: { region: string }[] }>(`SELECT stages FROM skeletons WHERE id = 'summer-on-the-other-coast'`)).rows[0]?.stages.map((g) => g.region);
+  const NEW = ["gateway", "culture", "east-coast", "hills", "wildlife"];
+  expect((await order()) ?? NEW).toEqual(NEW); // migrate only (when the migrations hold the skeleton)
+  await seed(db);
+  expect(await order()).toEqual(NEW);
+  const all = async () => JSON.stringify((await pg.query(`SELECT * FROM skeletons ORDER BY id`)).rows);
+  const seeded = await all();
+  const m67 = sqlOf(/^0067_.*\.sql$/);
+  for (let i = 0; i < 2; i++) for (const s of m67) await pg.exec(s);
+  expect(await all()).toBe(seeded);
+  // the live database before 0067: the old order (0061's); the migration changes only it
+  const old = (await pg.query<{ stages: { region: string }[] }>(`SELECT stages FROM skeletons WHERE id = 'summer-on-the-other-coast'`)).rows[0].stages;
+  const byRegion = Object.fromEntries(old.map((g) => [g.region, g]));
+  await pg.query(`UPDATE skeletons SET stages = $1::jsonb WHERE id = 'summer-on-the-other-coast'`, [JSON.stringify(["gateway", "culture", "hills", "wildlife", "east-coast"].map((r) => byRegion[r]))]);
+  expect(await all()).not.toBe(seeded);
+  for (let i = 0; i < 2; i++) for (const s of m67) await pg.exec(s);
+  expect(await all()).toBe(seeded);
+  // guarded: another order set by hand stays
+  await pg.query(`UPDATE skeletons SET stages = $1::jsonb WHERE id = 'summer-on-the-other-coast'`, [JSON.stringify(["gateway", "east-coast", "culture", "hills", "wildlife"].map((r) => byRegion[r]))]);
+  for (const s of m67) await pg.exec(s);
+  expect(await order()).toEqual(["gateway", "east-coast", "culture", "hills", "wildlife"]);
 }, 60_000);

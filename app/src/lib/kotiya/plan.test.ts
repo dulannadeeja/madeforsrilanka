@@ -25,6 +25,7 @@ beforeAll(async () => {
 
 const couple: Answers = { who: "couple", ages: [35, 33], tiles: ["beach", "hist"], nights: 14, month: 1, start: null };
 const ROLES = ["best", "slower", "alternative"];
+const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const TEXT: Record<string, string> = en.Kotiya2.reason;
 const things = (r: PlanResult["options"][number]) => r.itinerary.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing));
 const noMs = (r: PlanResult) => ({ ...r, trace: { ...r.trace, ms: 0 } });
@@ -131,6 +132,28 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expect(day?.from).not.toBe("ella");
     expect(best.provisional).toContain("train: tickets to confirm");
   });
+
+  it("Summer on the Other Shore (new order, Dulan 2026-12-19, answer 6): beach first in June to August, 10 to 14 nights, it builds checked trips with an east coast stay", () => {
+    const EAST = (s: string) => k.stops[s]?.region === "east-coast";
+    expect(k.skeletons["summer-on-the-other-coast"].stages.map((g) => g.region)).toEqual(["gateway", "culture", "east-coast", "hills", "wildlife"]);
+    let shown = 0;
+    for (const month of [5, 6, 7]) for (const nights of [10, 12, 14]) {
+      const a: Answers = { who: "couple", ages: [35, 33], tiles: ["beach"], nights, month, start: null };
+      const p = toProfile(a);
+      // the route type itself builds at least one trip that passes the checker, with a night on the east coast
+      const built = candidateRoutes(p, k).filter((r) => r.skeleton === "summer-on-the-other-coast").map((r) => buildItinerary(r, p, k)).filter((b) => b != null);
+      expect(built.length, `${MONTHS_EN[month]} ${nights} N`).toBeGreaterThan(0);
+      for (const b of built) {
+        expect(validate(b!.itinerary, k, guestOf(p))).toEqual([]);
+        expect(b!.itinerary.stays.some((s) => EAST(s.stop))).toBe(true);
+      }
+      const res = planTrips(a, k);
+      expectChecked(a, res);
+      shown += res.options.filter((o) => o.itinerary.source.kind === "built" && o.itinerary.source.skeleton === "summer-on-the-other-coast").length;
+    }
+    // and guests see it
+    expect(shown).toBeGreaterThan(0);
+  }, 120_000);
 
   it("kidsOnly: a family with a 2-year-old (adventure + wildlife, February, 10 nights) gets only things good with kids (final review I2)", () => {
     const a: Answers = { who: "family", ages: [38, 36, 2], tiles: ["adv", "wild"], nights: 10, month: 1, start: null };

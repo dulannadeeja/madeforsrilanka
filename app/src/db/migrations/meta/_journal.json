@@ -470,6 +470,13 @@
       "when": 1797666194070,
       "tag": "0066_kotiya2_train_time",
       "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1797666654919,
+      "tag": "0067_kotiya2_other_shore_order",
+      "breakpoints": true
     }
   ]
 }
