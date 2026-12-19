@@ -142,15 +142,44 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
         const hotels = new Set(it.stays.map((s) => s.stop).filter((s) => s !== "airport")).size;
         const inRange = !!sk && it.totalNights >= sk.nights.min && it.totalNights <= sk.nights.max;
         const fits = !!sk && inRange && (!/one or two/.test(sk.plainLine) || hotels <= 2);
-        if (fits) { expect(it.plainLine, why).toBe(sk!.plainLine); expect(it.name, why).toBe(sk!.name); continue; }
+        if (fits && it.plainLine === sk!.plainLine) { expect(it.name, why).toBe(sk!.name); continue; }
+        // a line that fits the nights and hotels is left out only when the trip has no stay in one of its optional regions (answer 3)
+        if (fits) expect(sk!.stages.some((g) => !g.required && !it.stays.some((x) => k.stops[x.stop]?.region === g.region)), why).toBe(true);
         generated++;
-        expect(it.plainLine, why).toMatch(new RegExp(`^${it.totalNights} nights in the [A-Z]`));
+        // plain words (Dulan 2026-12-19, answer 3: "8 nights in the hills and the south coast.")
+        expect(it.plainLine, why).toMatch(new RegExp(`^${it.totalNights} nights (in|on) the [a-z]`));
+        expect(it.plainLine, why).not.toMatch(/Wildlife|Rainforest|Triangle|Country|and rivers/);
         if (sk && !inRange) expect(it.name, why).not.toBe(sk.name);
         if (sk && inRange) expect(it.name, why).toBe(sk.name);
       }
     }
     expect(generated).toBeGreaterThan(0);
   }, 120_000);
+
+  it("name and plain line: a route type's line that names a region its trip has no stay in is not used (Dulan 2026-12-19, answer 3)", () => {
+    const a: Answers = { who: "couple", ages: [35, 33], tiles: ["wild"], nights: 7, month: 7, start: null };
+    const res = planTrips(a, k);
+    expect(res.options.length).toBeGreaterThan(0);
+    expectChecked(a, res);
+    for (const o of res.options) {
+      const it = o.itinerary;
+      const coast = it.stays.some((s) => ["south-coast", "east-coast"].includes(k.stops[s.stop]?.region ?? ""));
+      if (!coast) expect(it.plainLine, `${o.role}: ${it.plainLine}`).not.toMatch(/coast|beach|surf|sea\b/i);
+    }
+    // one of them has no coast stay (the case the reviewer found), so the rule is tested
+    expect(res.options.some((o) => !o.itinerary.stays.some((s) => k.stops[s.stop]?.region === "south-coast"))).toBe(true);
+  });
+
+  it("name and plain line: the line made from the regions reads naturally (Dulan 2026-12-19, answer 3)", () => {
+    const a: Answers = { who: "couple", ages: [35, 33], tiles: ["wild"], nights: 5, month: 4, start: null };
+    const lines = planTrips(a, k).options.map((o) => o.itinerary.plainLine);
+    expect(lines.length).toBeGreaterThan(0);
+    for (const l of lines) {
+      expect(l).toMatch(/^5 nights in the [a-z]/);
+      expect(l).not.toMatch(/the Wildlife|and rivers and|Rainforest/);
+    }
+    expect(lines).toContain("5 nights in the rainforest and the safari parks.");
+  });
 
   it("include: a stop both asked for and excluded is refused (final review I4)", () => {
     expect(() => planTrips({ ...couple, include: ["kandy"], exclude: ["kandy"] }, k)).toThrow(RangeError);

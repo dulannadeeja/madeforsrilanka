@@ -2,7 +2,6 @@
 // -> one checked Itinerary. A trip the checker fails gets at most 5 bounded repair rounds; a trip that still fails, or that
 // would only pass by dropping a must-do, is null and the caller skips the route. Pure and deterministic: no clock, no random.
 import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, labelMinutes, spreadLoad, thingLoad } from "@/lib/trips/day-load";
-import regions from "@/db/seed/regions.json";
 import type { Knowledge } from "../knowledge/types";
 import { guestOf, type Profile } from "../profile/profile";
 import type { Route } from "../routing/routes";
@@ -24,7 +23,6 @@ const SLOTS = ["sunrise", "morning", "midday", "afternoon", "evening"];
 const SHORT_NAME = "A Short Escape";
 /** A route stretched outside its route type's nights gets this neutral name (final review I3; builder, to confirm with Dulan). */
 const OTHER_NAME = "Island Days, Your Way";
-const REGION_NAMES: Record<string, { name: string }> = regions.regions;
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 const rank = (s: string) => { const i = SLOTS.indexOf(s); return i < 0 ? SLOTS.length : i; };
 const sortItems = (items: DayItem[]) => [...items].sort((a, b) => rank(a.slot) - rank(b.slot) || cmp(a.thing, b.thing));
@@ -37,21 +35,64 @@ const ENDS = new Set(["airportDays"]);
 const STEPS = [DAY, THING, NIGHTS, ENDS];
 
 /**
+ * The plain words of each region in a line made from the regions (Dulan 2026-12-19, answer 3: "8 nights in the hills and the
+ * south coast."; builder words, to confirm with Dulan).
+ */
+const REGION_WORDS: Record<string, string> = {
+  culture: "the old cities", hills: "the hills", wildlife: "the safari parks", rainforest: "the rainforest",
+  "south-coast": "the south coast", "east-coast": "the east coast", "north-west": "the north-west",
+};
+/**
+ * The words in a route type's plain line that name a region, and the regions that make them true (builder reading of the 10
+ * lines; to confirm with Dulan). A safari is true in the wildlife parks or the north-west (Wilpattu); a plain "coast", "beach",
+ * "surf" or "sea" on either coast.
+ */
+const REGION_CLAIMS: { re: RegExp; regions: string[] }[] = [
+  { re: /\b(old cit(y|ies)|ancient|temples?|kings)\b/gi, regions: ["culture"] },
+  { re: /\b(hills?|tea)\b/gi, regions: ["hills"] },
+  { re: /\b(safaris?|wildlife|leopards?|elephants?)\b/gi, regions: ["wildlife", "north-west"] },
+  { re: /\b(rainforest|jungle)\b/gi, regions: ["rainforest"] },
+  { re: /\bsouth coast\b/gi, regions: ["south-coast"] },
+  { re: /\beast coast\b/gi, regions: ["east-coast"] },
+  { re: /\b((?<!(south|east) )coast|beach(es)?|surf|sunsets?|sea)\b/gi, regions: ["south-coast", "east-coast"] },
+  { re: /\b(wilpattu|kalpitiya|lagoons?)\b/gi, regions: ["north-west"] },
+];
+
+/**
+ * The words of a plain line that name a region the trip has no stay in (answer 3, the reviewer's residual of I3). Two claims
+ * joined by "or" ("a short rest in the old cities or hills") are one claim: a stay in either is enough.
+ */
+export function falseClaims(line: string, stayed: Set<string>): string[] {
+  const hits = REGION_CLAIMS.flatMap(({ re, regions }) => [...line.matchAll(re)].map((m) => ({ word: m[0], at: m.index!, end: m.index! + m[0].length, ok: regions.some((r) => stayed.has(r)) })))
+    .sort((a, b) => a.at - b.at);
+  const or = (a: { end: number }, b: { at: number }) => /^\s+or\s+(the\s+)?$/i.test(line.slice(a.end, b.at));
+  return hits.filter((h, i) => {
+    if (h.ok) return false;
+    const prev = hits[i - 1], next = hits[i + 1];
+    return !((prev && prev.ok && or(prev, h)) || (next && next.ok && or(h, next)));
+  }).map((h) => h.word);
+}
+
+/**
  * Name and plain line (final review I3: never a false claim). The route type's own name and line when the trip's nights are inside
- * its range and its hotels fit the line ("one or two bases" means at most 2 hotels). Otherwise the line is made from the regions,
- * as for short routes ("10 nights in the Cultural Triangle, the Hill Country and the South Coast."); the feeling name stays when
- * the nights are inside the range, else a neutral one. A short route is "A Short Escape" with that line.
+ * its range, its hotels fit the line ("one or two bases" means at most 2 hotels) and the line names no region the trip has no stay
+ * in (answer 3: an optional stage left out). Otherwise the line is made from the regions in plain words, as for short routes
+ * ("10 nights in the old cities, the hills and the south coast.", "7 nights on the south coast."); the feeling name stays when the nights are inside the range,
+ * else a neutral one. A short route is "A Short Escape" with that line.
  */
 function naming(r: Route, nights: number, k: Knowledge): { name: string; plainLine: string } {
   const sk = k.skeletons[r.skeleton];
   const hotels = new Set(r.bases.map((b) => b.stop).filter((s) => s !== AIRPORT)).size;
   const inRange = !!sk && nights >= sk.nights.min && nights <= sk.nights.max;
-  if (sk && inRange && (!/one or two/.test(sk.plainLine) || hotels <= 2)) return { name: sk.name, plainLine: sk.plainLine };
+  const stayed = new Set(r.bases.map((b) => k.stops[b.stop]?.region).filter((x): x is string => !!x));
+  if (sk && inRange && (!/one or two/.test(sk.plainLine) || hotels <= 2) && !falseClaims(sk.plainLine, stayed).length) return { name: sk.name, plainLine: sk.plainLine };
   const ids = r.skeleton.startsWith("short:") ? r.skeleton.slice("short:".length).split("+")
     : [...new Set(r.bases.map((b) => k.stops[b.stop]?.region).filter((x): x is string => !!x && x !== "gateway"))];
-  const names = ids.map((id) => REGION_NAMES[id]?.name).filter((x): x is string => !!x).map((x) => `the ${x}`);
+  const names = ids.map((id) => REGION_WORDS[id]).filter((x): x is string => !!x);
   const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
-  return { name: !sk ? SHORT_NAME : inRange ? sk.name : OTHER_NAME, plainLine: list ? `${nights} nights in ${list}.` : `${nights} nights.` };
+  // one coast alone reads "on the south coast"; a list reads "in the hills and the south coast" (Dulan's example)
+  const on = ids.length === 1 && /coast$/.test(ids[0]) ? "on" : "in";
+  return { name: !sk ? SHORT_NAME : inRange ? sk.name : OTHER_NAME, plainLine: list ? `${nights} nights ${on} ${list}.` : `${nights} nights.` };
 }
 
 /** The id is counted from the content and the versions are set on every trip that leaves here. */

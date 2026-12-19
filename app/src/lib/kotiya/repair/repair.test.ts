@@ -13,7 +13,7 @@ import { loadData } from "../validate/rules";
 import { validate } from "../validate/validate";
 import type { Itinerary, ItineraryDay } from "../types";
 import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
-import { buildItinerary, repair } from "./repair";
+import { buildItinerary, falseClaims, repair } from "./repair";
 import { plannable } from "../knowledge/types";
 import { scheduleDays } from "../schedule/days";
 
@@ -95,12 +95,24 @@ describe("buildItinerary (plan 2026-12-17 phase 3 task 7)", () => {
     expect(validate(it, k, guestOf(p))).toEqual([]);
   });
 
+  it("falseClaims: each route type's own line is true when every stage has a stay; an optional stage left out is found (Dulan 2026-12-19, answer 3)", () => {
+    for (const [id, sk] of Object.entries(k.skeletons)) expect(falseClaims(sk.plainLine, new Set(sk.stages.map((g) => g.region))), id).toEqual([]);
+    const tt = k.skeletons["trails-and-thrills"].plainLine;
+    expect(falseClaims(tt, new Set(["gateway", "rainforest", "hills", "wildlife"]))).toEqual(["surf", "coast"]);
+    expect(falseClaims(tt, new Set(["gateway", "rainforest", "hills", "south-coast"]))).toEqual([]);
+    // "the old cities or hills": a stay in either is enough
+    const wild = k.skeletons["into-the-wild"].plainLine;
+    expect(falseClaims(wild, new Set(["wildlife", "rainforest", "hills"]))).toEqual([]);
+    expect(falseClaims(wild, new Set(["wildlife", "rainforest", "culture"]))).toEqual([]);
+    expect(falseClaims(wild, new Set(["wildlife", "rainforest"]))).toEqual(["old cities", "hills"]);
+  });
+
   it("a short route (3 nights) is named from its regions", () => {
     const p = prof({ nights: 3 });
     const { r, itinerary: it } = firstBuilt(p);
     expect(r.skeleton.startsWith("short:")).toBe(true);
     expect(it.name).toBe("A Short Escape");
-    expect(it.plainLine).toMatch(/^3 nights in the [A-Z]/);
+    expect(it.plainLine).toMatch(/^3 nights (in the (old cities|hills)|on the south coast|in the (old cities|hills|south coast) and the (old cities|hills|south coast))\.$/);
     expect(it.plainLine).not.toContain("airport");
     expect(validate(it, k, guestOf(p))).toEqual([]);
   });
