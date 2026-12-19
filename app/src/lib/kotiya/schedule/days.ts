@@ -83,7 +83,7 @@ export const nearBase = (t: KThing, s: string) => {
   return t.stop === s || (t.driveStop === s && (t.driveMinutes ?? Infinity) <= max) || (t.drives[s] ?? Infinity) <= max;
 };
 /** Every stop the thing is listed at, whatever the distance (a must-do may be planned from any of them; the load decides). */
-const listedAt = (t: KThing, s: string) => t.stop === s || t.driveStop === s || s in t.drives;
+export const listedAt = (t: KThing, s: string) => t.stop === s || t.driveStop === s || s in t.drives;
 
 /**
  * The things the guest could do from base `b`: nearThings (open, plannable, a tile matches), plus a ticked chip's things near it

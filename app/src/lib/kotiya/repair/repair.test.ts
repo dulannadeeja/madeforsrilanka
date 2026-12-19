@@ -221,6 +221,33 @@ describe("repair (S10-07, S10-08, S10-09)", () => {
     expect(repair(withDays(b.itinerary, days, { provisional: b.itinerary.provisional.filter((x) => !x.startsWith("minneriya:")) }), r, pm, kk)).toBeNull();
   });
 
+  it("a day over the limit never moves a thing onto a day it is a far side trip from (over sideTripMax; final review M3)", () => {
+    const kk = structuredClone(k);
+    const sig = kk.stops.sigiriya;
+    // a thing at Sigiriya only (no tag: the lowest value, so it is the one repair moves) and a long thing that makes the day too long
+    kk.things["zz-far"] = { ...structuredClone(kk.things.sigiriya), id: "zz-far", timeText: "1 h", minutes: 60, lat: sig.lat, lng: sig.lng, driveStop: null, driveMinutes: null,
+      drives: {}, stop: "sigiriya", tags: {}, chip: null, parent: null, openInstead: [], needsBooking: false, iconic: false, popularity: 0, kids: true, minAge: null, monthScores: {}, months: null };
+    kk.things["zz-long"] = { ...structuredClone(kk.things["zz-far"]), id: "zz-long", timeText: "9 h", minutes: 540, tags: { hist: "primary" } };
+    const data = loadData(kk);
+    expect(thingLoad("zz-far", "kandy", data).drive, "a far side trip from Kandy").toBeGreaterThan(2 * 120);
+    expect(thingLoad("zz-far", "kandy", data).total, "a day that would still pass the limit").toBeLessThanOrEqual(DAY_LIMIT);
+    const p = prof({ tiles: ["hist"], nights: 7, pace: "active" });
+    // airport nights at both ends, so the light airport days hold and only the long day is wrong
+    const r = route(["airport", "sigiriya", "kandy", "airport"]);
+    const it0 = made(r, [1, 2, 3, 1], p);
+    const move = it0.days.find((d) => d.stop === "kandy" && d.from === "sigiriya")!;
+    const item = (id: string) => ({ thing: id, slot: "morning", minutes: kk.things[id].minutes ?? 0, kind: "included" as const });
+    // the Kandy full days are empty, so the far thing would fit there by the day limit alone
+    const days = it0.days.map((d) => (d.n === move.n ? { ...d, items: [item("zz-far"), item("zz-long")] } : d.stop === "kandy" ? { ...d, items: [] } : d));
+    const bad = withDays(it0, days, { provisional: [] });
+    expect([...new Set(validate(bad, kk, guestOf(p)).map((v) => v.rule))]).toEqual(["dayLimit"]);
+    const fixed = repair(bad, r, p, kk);
+    expect(fixed).not.toBeNull();
+    expect(validate(fixed!, kk, guestOf(p))).toEqual([]);
+    expect(fixed!.stays).toEqual(bad.stays);
+    for (const d of fixed!.days) if (d.stop === "kandy" && d.from === "kandy") expect(d.items.map((i) => i.thing), `day ${d.n}`).not.toContain("zz-far");
+  });
+
   it("dropping a thing removes every provisional line about it", () => {
     const p = prof({ tiles: ["wild", "hist"], nights: 4 });
     const r = route(["sigiriya", "polonnaruwa"]);

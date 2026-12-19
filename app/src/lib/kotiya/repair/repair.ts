@@ -7,7 +7,7 @@ import type { Knowledge } from "../knowledge/types";
 import { guestOf, type Profile } from "../profile/profile";
 import type { Route } from "../routing/routes";
 import { splitNights } from "../nights/split";
-import { openAlternative, scheduleDays, thingValue } from "../schedule/days";
+import { listedAt, nearBase, openAlternative, scheduleDays, thingValue } from "../schedule/days";
 import { SOFT } from "../rules/soft";
 import { loadData, roadOf } from "../validate/rules";
 import { validate, type Violation } from "../validate/validate";
@@ -178,8 +178,13 @@ function fixDays(b: Built, at: Violation[], p: Profile, k: Knowledge): { b: Buil
     };
     // another day of the same stay, not the arrival or the departure day, not a protected free day; the train never moves.
     // First a day that keeps the pace, then one within the hard 10 h / 6 h limits.
+    // Only a day the scheduler could have put it on (final review M3): near the day's stop (at it, or a side trip of at most
+    // sideTripMax), a must-do listed at it, or on a travel day near the stop the day starts from.
+    const t = k.things[id];
+    const reach = (d: ItineraryDay) => !!t && (nearBase(t, d.stop) || (p.mustDo.includes(id) && listedAt(t, d.stop))
+      || (!!d.from && d.from !== d.stop && nearBase(t, d.from)));
     const targets = REPLACES_DRIVE.has(id) ? [] : it.days.filter((d) => d.n !== n && d.n !== 1 && d.n !== last && stays[d.n - 1] === stays[n - 1]
-      && !d.items.some((i) => i.kind === "free"));
+      && !d.items.some((i) => i.kind === "free") && reach(d));
     const to = targets.find(fitsPace) ?? targets.find((d) => !loadWith(d).over);
     if (to) {
       it = { ...it, days: it.days.map((d) => (d.n === n ? { ...d, items: d.items.filter((i) => i.thing !== id) } : d.n === to.n ? { ...d, items: sortItems([...d.items, item]) } : d)) };
