@@ -4,7 +4,8 @@
 import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, labelMinutes, spreadLoad, thingLoad, type LoadData } from "@/lib/trips/day-load";
 import { TRAIN_STATION } from "@/lib/trips/days";
 import { legOf } from "../knowledge/load";
-import { kidsOk, plannable, type Knowledge, type KThing } from "../knowledge/types";
+import { closedIn, kidsOk, plannable, type Knowledge, type KThing } from "../knowledge/types";
+import { monthOfDay } from "../dates";
 import { FEELINGS, type Profile } from "../profile/profile";
 import { nearThings, type Route } from "../routing/routes";
 import { SOFT } from "../rules/soft";
@@ -30,8 +31,6 @@ const FREE_DAY_NIGHTS: Record<Profile["pace"], number> = { relaxed: 3, balanced:
 const EN_ROUTE_ROAD = 0.8;
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
-/** Closed in month m: month rows win; with none, `months` (as openInMonth in validate/rules.ts). */
-const closedIn = (t: KThing, m: number) => (Object.keys(t.monthScores).length ? !!t.monthScores[m]?.closed : t.months != null && !t.months.includes(m));
 const tagSum = (t: KThing, p: Profile) => Object.entries(t.tags).reduce((a, [g, s]) => a + (p.weights[g] ?? 0) * (s === "primary" ? 1 : 0.5), 0);
 const ticked = (t: KThing, p: Profile) => !!t.chip && p.chips.includes(`chip-${t.chip}`);
 
@@ -159,6 +158,10 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
   /** The ways a thing can go on a day, or null. */
   function slot(d: Day, id: string): Placed | null {
     if (d.stay < 0 || d.free) return null;
+    // WP1-02 (A01): a trip over a month end judges each day by its own date, not only the arrival month
+    const dm = monthOfDay(p.start, p.month, d.n);
+    const th = k.things[id];
+    if (dm != null && th && closedIn(th, dm)) return null;
     const cost = thingLoad(id, d.stop, data, d.move ? d.from : undefined);
     // the Ella train is the way to move into Ella, never a day out and never on an airport day
     if (REPLACES_DRIVE.has(id)) return d.move && !d.airport && d.stop === TRAIN_TO && trainWanted ? { id, cost, enRoute: false } : null;

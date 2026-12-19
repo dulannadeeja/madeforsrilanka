@@ -1,5 +1,6 @@
 // Score of one built trip (plan 2026-12-17 phase 3, task 8; S08-11, research §16). Seven parts, each 0-1, a weighted total and
 // three multipliers. Pure and deterministic: no clock, no random. The weights and penalties are in rules/soft.ts.
+import { monthOfDay } from "../dates";
 import type { Knowledge } from "../knowledge/types";
 import type { Profile } from "../profile/profile";
 import { nearThings, routeMinutes, type Route } from "../routing/routes";
@@ -93,14 +94,22 @@ function shares(it: Itinerary, p: Profile, k: Knowledge): Record<string, number>
   return out;
 }
 
-/** Night-weighted mean of the stops' month scores / 100 (S06-01); the 12-month mean when the month is unknown. A stop without rows counts 100. */
+/**
+ * Night-weighted mean of the stops' month scores / 100 (S06-01); the 12-month mean when the month is unknown. A stop without rows counts 100.
+ * WP1-02 (A01): each night is scored in its own month (night j is slept on trip day j; the stays follow one another from day 1).
+ */
 function season(it: Itinerary, p: Profile, k: Knowledge): number {
-  let sum = 0, nights = 0;
+  let sum = 0, nights = 0, night = 0;
   for (const s of it.stays) {
+    const first = night;
+    night += s.nights;
     if (s.stop === AIRPORT) continue;
     const m = k.stops[s.stop]?.months ?? {};
-    const score = p.month != null ? (m[p.month]?.score ?? 100) : Object.keys(m).length ? mean(Object.values(m).map((x) => x.score)) : 100;
-    sum += score * s.nights; nights += s.nights;
+    for (let j = first + 1; j <= first + s.nights; j++) {
+      const mo = monthOfDay(it.start ?? p.start, it.month ?? p.month, j);
+      sum += mo != null ? (m[mo]?.score ?? 100) : Object.keys(m).length ? mean(Object.values(m).map((x) => x.score)) : 100;
+      nights++;
+    }
   }
   return nights ? clamp(sum / nights / 100) : 0;
 }

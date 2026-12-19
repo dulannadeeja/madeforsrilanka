@@ -1,8 +1,9 @@
 // The hard rules of the independent checker (plan 2026-12-17, task 4). Each rule reads only the
 // Itinerary, the Knowledge and the Guest: it never calls the engine that built the trip (S10-06).
 import type { Itinerary, ItineraryDay } from "../types";
-import { CHILD_UNDER, kidsOk, plannable, type Knowledge, type KStop, type KThing } from "../knowledge/types";
+import { CHILD_UNDER, closedIn, kidsOk, plannable, type Knowledge, type KStop, type KThing } from "../knowledge/types";
 import { legOf } from "../knowledge/load";
+import { monthOfDay } from "../dates";
 import { RULES } from "@/lib/kotiya-rules";
 import { SOFT } from "../rules/soft";
 import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, spreadLoad, thingLoad, type LoadData } from "@/lib/trips/day-load";
@@ -82,9 +83,6 @@ export function loadData(k: Knowledge): LoadData {
   return { legs, coords, things, points };
 }
 
-/** The thing is closed in month m: month rows win; with none, `months` (Kotiya 1) is the fallback. */
-const closedIn = (t: KThing, m: number) => (Object.keys(t.monthScores).length ? !!t.monthScores[m]?.closed : t.months != null && !t.months.includes(m));
-
 /** The minutes of road of a day, counted like dayLimit. On the day into Ella with the train, the road is only the drive to the
  * station near Nuwara Eliya (Kotiya 1's dayDrive; controller ruling 2026-12-18); a train on any other day replaces nothing. */
 export const roadOf = (d: ItineraryDay, k: Knowledge) => {
@@ -150,16 +148,22 @@ export const HARD: HardRule[] = [
     id: "openInMonth", kind: "hard", ref: "H07", decided: "S06-07",
     says: "No thing is planned in a month it is closed, and no stop in a month it is closed.",
     check: (it, k) => {
-      const m = it.month;
-      if (m == null) return [];
-      const things = thingsOf(it).filter((x) => {
-        const t = k.things[x.id];
-        if (!t) return false;
-        // Kotiya 2 month rows win (rafting is open all year, Dulan 2026-12-17); Kotiya 1 months are the fallback
-        return closedIn(t, m);
-      }).map((x) => x.id);
-      const stops = it.stays.filter((s) => k.stops[s.stop]?.months[m]?.closed).map((s) => s.stop);
-      return [...new Set([...things, ...stops])];
+      // WP1-02 (A01): each day is judged by its own month (from the start date); with no start date every day is it.month
+      const bad = new Set<string>();
+      for (const d of it.days) {
+        const m = monthOfDay(it.start, it.month, d.n);
+        if (m == null) continue;
+        for (const x of d.items) {
+          const t = k.things[x.thing];
+          // Kotiya 2 month rows win (rafting is open all year, Dulan 2026-12-17); Kotiya 1 months are the fallback
+          if (t && closedIn(t, m)) bad.add(x.thing);
+        }
+        if (k.stops[d.stop]?.months[m]?.closed) bad.add(d.stop);
+      }
+      // a stay with no day rows (only hand-made data) is still checked by the trip's month
+      const m0 = it.month;
+      if (m0 != null) for (const s of it.stays) if (!it.days.some((d) => d.stop === s.stop) && k.stops[s.stop]?.months[m0]?.closed) bad.add(s.stop);
+      return [...bad];
     },
   },
   {

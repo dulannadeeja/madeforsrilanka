@@ -1,7 +1,7 @@
 // Explain (plan 2026-12-17 phase 3, task 9; S10-16, Q3): the 2 "why this trip" reasons of a built trip, the chips the guest
 // may still add to it, and the result types of planTrips. Guest words live in messages/en.json under Kotiya2.reason; this file
 // only gives the key and its params. Pure and deterministic: no clock, no random.
-import { plannable, type Knowledge, type KThing } from "../knowledge/types";
+import { closedIn, plannable, type Knowledge } from "../knowledge/types";
 import { FEELINGS, type Profile } from "../profile/profile";
 import type { Role } from "../rank/pick";
 import type { Score } from "../rank/score";
@@ -66,8 +66,6 @@ export function reasons(it: Itinerary, s: Score, p: Profile, k: Knowledge): Reas
   if (tile) return [{ key: "tiles", params: { tile: k.tags[tile.t]?.name ?? tile.t, days: tile.days } }, season ?? pace];
   return [pace, season ?? { key: "provisionalMonth", params: {} }];
 }
-
-const closedIn = (t: KThing, m: number) => (Object.keys(t.monthScores).length ? !!t.monthScores[m]?.closed : t.months != null && !t.months.includes(m));
 
 /**
  * The shown chips (Q3) not yet in the trip that have a thing at or near one of its bases (the stop, or a side trip of at most
