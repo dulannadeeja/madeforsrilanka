@@ -1,5 +1,6 @@
 // Routing for the Kotiya 2.0 planner (plan 2026-12-17 phase 3, task 4; S08-02…09): route skeletons -> ordered bases (hotels),
 // found by a bounded beam search (research §16). Pure and deterministic: no clock, no random, no time budget.
+import { RULES } from "@/lib/kotiya-rules";
 import { DRIVE_LIMIT } from "@/lib/trips/day-load";
 import { plannable, type KLeg, type KThing, type Knowledge } from "../knowledge/types";
 import type { Profile } from "../profile/profile";
@@ -18,7 +19,6 @@ export type Route = {
 const AIRPORT = "airport";
 /** Short trips (3-4 nights) stay in one or two of these regions near the airport (Dulan 2026-12-17 Q2, S08-08). */
 const SHORT_REGIONS = ["culture", "south-coast", "hills"];
-const BEACH_MAX = 6; // RULES.beachStay: at most 6 nights at one beach (decisions.md 2026-12-17)
 
 // two: the stage may take a second base; cluster: for the region's two clusters (else only when the nights need it)
 type Stage = { region: string; min: number; max: number; two: boolean; cluster: boolean };
@@ -115,7 +115,8 @@ function context(p: Profile, nights: number, k: Knowledge): Ctx {
 const minN = (c: Ctx, s: string) => Math.max(1, c.k.stops[s].minNights ?? 1);
 const maxN = (c: Ctx, s: string) => {
   const st = c.k.stops[s];
-  return Math.min(st.maxNights ?? minN(c, s), st.kind === "beach" ? BEACH_MAX : Infinity);
+  // at most RULES.beachStay nights at one beach, the checker's own number (decisions.md 2026-12-11; final review M5)
+  return Math.min(st.maxNights ?? minN(c, s), st.kind === "beach" ? RULES.beachStay.value : Infinity);
 };
 /** A move between bases (or to and from the airport) needs an allowed leg of at most DRIVE_LIMIT (S05-03, S05-14). */
 const drive = (c: Ctx, a: string, b: string): number | null => {

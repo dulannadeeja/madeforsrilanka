@@ -8,6 +8,7 @@ import { DRIVE_LIMIT } from "@/lib/trips/day-load";
 import { loadKnowledge, legOf, type Db } from "../knowledge/load";
 import type { Knowledge } from "../knowledge/types";
 import { toProfile, type Answers } from "../profile/profile";
+import { RULES } from "@/lib/kotiya-rules";
 import { SOFT } from "../rules/soft";
 import { candidateRoutes, searchRoutes, type Route } from "./routes";
 
@@ -194,5 +195,26 @@ describe("candidateRoutes (Kotiya 2.0 routing, plan 2026-12-17 phase 3 task 4)",
 
   it("is fast: slowest call under 2 s", () => {
     expect(slowest, `slowest candidateRoutes call ${slowest.toFixed(0)} ms`).toBeLessThan(2000);
+  });
+});
+
+describe("beach nights (final review M5)", () => {
+  it("a beach base's max nights follow RULES.beachStay (the checker's number), not a copy", () => {
+    const was = RULES.beachStay.value;
+    const kk: Knowledge = structuredClone(k);
+    for (const s of Object.values(kk.stops)) if (s.kind === "beach") s.maxNights = 10;
+    try {
+      for (const v of [was, 4]) {
+        (RULES.beachStay as { value: number }).value = v;
+        const routes = candidateRoutes(prof({ tiles: ["beach"], nights: 12 }), kk);
+        expect(routes.length).toBeGreaterThan(0);
+        const beach = routes.flatMap((r) => r.bases).filter((b) => kk.stops[b.stop].kind === "beach");
+        expect(beach.length).toBeGreaterThan(0);
+        for (const b of beach) expect(b.maxN, `${b.stop} at beachStay ${v}`).toBeLessThanOrEqual(v);
+        expect(Math.max(...beach.map((b) => b.maxN))).toBe(v);
+      }
+    } finally {
+      (RULES.beachStay as { value: number }).value = was;
+    }
   });
 });
