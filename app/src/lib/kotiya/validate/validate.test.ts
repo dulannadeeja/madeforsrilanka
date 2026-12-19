@@ -78,10 +78,10 @@ describe("validate", () => {
     k.stops.ella.maxNights = 3;
     expect(rules(trip(), k, guest())).toEqual(["stopNights"]); // 4 > 3, no reason
     k.stops.ella.maxStrict = true;
-    expect(rules(trip({ provisional: ["ella: guest asked to stay longer"] }), k, guest())).toEqual(["stopNights"]); // strict: a reason does not help
+    expect(rules(trip({ provisional: ["stop ella: guest asked to stay longer"] }), k, guest())).toEqual(["stopNights"]); // strict: a reason does not help
     k.stops.ella.maxStrict = false;
-    expect(rules(trip({ provisional: ["ella: guest asked to stay longer"] }), k, guest())).toEqual([]); // not strict + reason
-    expect(rules(trip({ provisional: ["ella:"] }), k, guest())).toEqual(["stopNights"]); // empty reason
+    expect(rules(trip({ provisional: ["stop ella: guest asked to stay longer"] }), k, guest())).toEqual([]); // not strict + reason
+    expect(rules(trip({ provisional: ["stop ella:"] }), k, guest())).toEqual(["stopNights"]); // empty reason
     k.stops.ella.maxNights = 4; k.stops.ella.minNights = 5;
     expect(rules(trip(), k, guest())).toEqual(["stopNights"]); // under min
   });
@@ -210,6 +210,22 @@ describe("validate", () => {
     expect(rules(on2("t-kids"), k, guest({ ages: [38, 7] }))).toEqual(["ageLimit", "kidsOnly"]);
   });
 
+  it("mustDoKept and includedStops: a thing and a stop with the same id (yala) never stand in for each other (final review M1)", () => {
+    const k = know();
+    k.things["yala"] ??= thing("yala", { kids: true });
+    // stays at the stop yala, the thing yala is not planned
+    const atYala = trip({ stays: [{ stop: "yala", nights: 3, transport: "driver", hotel: null }, { stop: "ella", nights: 4, transport: "driver", hotel: null }],
+      days: trip().days.map((d) => (d.stop === "kandy" ? { ...d, stop: "yala" } : d.from === "kandy" ? { ...d, from: "yala" } : d)) });
+    const has = (it: Itinerary, g: Guest, r: string) => rules(it, k, g).includes(r);
+    expect(has(atYala, guest({ mustDo: ["yala"] }), "mustDoKept")).toBe(true);
+    expect(has(atYala, guest({ include: ["yala"] }), "includedStops")).toBe(false);
+    // a stop's why line does not explain a must-do thing, and a thing's why line does not explain an asked stop
+    expect(has(trip({ provisional: ["stop yala: too far"] }), guest({ mustDo: ["yala"] }), "mustDoKept")).toBe(true);
+    expect(has(trip({ provisional: ["yala: closed in January"] }), guest({ mustDo: ["yala"] }), "mustDoKept")).toBe(false);
+    expect(has(trip({ provisional: ["yala: closed in January"] }), guest({ include: ["yala"] }), "includedStops")).toBe(true);
+    expect(has(trip({ provisional: ["stop yala: too far"] }), guest({ include: ["yala"] }), "includedStops")).toBe(false);
+  });
+
   it("beachStay: at most 6 nights in one beach stop: 6 passes, 7 fails", () => {
     const beach = (n: number) => trip({ totalNights: n, stays: [{ stop: "mirissa", nights: n, transport: "driver", hotel: null }],
       days: [day(1, "mirissa", "airport", []), ...Array.from({ length: n - 1 }, (_, i) => day(i + 2, "mirissa", null, [])), day(n + 1, "airport", "mirissa", [])] });
@@ -244,8 +260,8 @@ describe("validate", () => {
   it("includedStops: each included stop has a night, or provisional says why", () => {
     expect(rules(trip(), know(), guest({ include: ["ella", "kandy"] }))).toEqual([]);
     expect(rules(trip(), know(), guest({ include: ["galle"] }))).toEqual(["includedStops"]);
-    expect(rules(trip({ provisional: ["galle: too far for 7 nights"] }), know(), guest({ include: ["galle"] }))).toEqual([]);
-    expect(rules(trip({ provisional: ["galle:"] }), know(), guest({ include: ["galle"] }))).toEqual(["includedStops"]);
+    expect(rules(trip({ provisional: ["stop galle: too far for 7 nights"] }), know(), guest({ include: ["galle"] }))).toEqual([]);
+    expect(rules(trip({ provisional: ["stop galle:"] }), know(), guest({ include: ["galle"] }))).toEqual(["includedStops"]);
   });
 
   it("firstTileStop: the first tile has a night at a stop with an open primary thing, unless no such stop is open", () => {

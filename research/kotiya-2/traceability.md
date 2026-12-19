@@ -1,6 +1,6 @@
 # Kotiya 2.0 traceability: research rules → our rules → tests
 
-Made by `app/scripts/traceability.ts` (`npm run traceability` in `app/`); do not edit by hand. Rules version 2.5.2.
+Made by `app/scripts/traceability.ts` (`npm run traceability` in `app/`); do not edit by hand. Rules version 2.5.3.
 Research ids: `research/kotiya-2/master-discussion-2026-12-18.md` §17. Our rules: `app/src/lib/kotiya/rules/registry.ts`.
 Tests: Kotiya 2.0 test titles that start with the rule id (file under `app/src/lib/kotiya/`).
 
@@ -17,7 +17,7 @@ Tests: Kotiya 2.0 test titles that start with the rule id (file under `app/src/l
 | H09 | Rooms, seats and luggage fit the group | — | — | Phase 4/5 (rooms and seats) |
 | H10 | Accessibility needs met | `noHardClimbs` (hard) | validate/validate.test.ts: noHardClimbs: noclimb allows Easy and Moderate, easy allows only Easy; Hard fails both |  |
 | H11 | Excluded places absent; asked places present | `excludedStops` (hard)<br>`includedStops` (hard) | validate/validate.test.ts: excludedStops: a stop the guest excluded is not in the trip<br>validate/validate.test.ts: includedStops: each included stop has a night, or provisional says why |  |
-| H12 | Must-dos included | `mustDoKept` (hard)<br>`chipKept` (conditional) | validate/validate.test.ts: mustDoKept: each must-do appears, or the itinerary says why it does not<br>validate/validate.test.ts: chipKept: each chip's thing is in the trip, or provisional says chip-<x>: why (chips are the Profile's chip-x tags)<br>validate/validate.test.ts: chipKept: guestOf(toProfile(...chips: ['train'])) with the train planned passes |  |
+| H12 | Must-dos included | `mustDoKept` (hard)<br>`chipKept` (conditional) | validate/validate.test.ts: mustDoKept and includedStops: a thing and a stop with the same id (yala) never stand in for each other (final review M1)<br>validate/validate.test.ts: mustDoKept: each must-do appears, or the itinerary says why it does not<br>validate/validate.test.ts: chipKept: each chip's thing is in the trip, or provisional says chip-<x>: why (chips are the Profile's chip-x tags)<br>validate/validate.test.ts: chipKept: guestOf(toProfile(...chips: ['train'])) with the train planned passes |  |
 | H13 | Strict budget kept | — | — | Phase 4/5 (budget) |
 | H14 | Flight times and airport days fit | `airportDays` (hard)<br>`airportDrive` (soft) | validate/validate.test.ts: airportDays: the arrival day and the departure day have at most 180 minutes of road; an early flight needs the last night at the airport | Phase 4/5 (flight times); light airport days now |
 | H15 | Time slots and opening hours fit | — | — | no registry rule; the scheduler uses each thing's time slot; opening hours are not in the data yet |

@@ -28,8 +28,14 @@ export type HardRule = {
   check: (it: Itinerary, k: Knowledge, g: Guest) => string[];
 };
 
-/** The stay "says why" (the Itinerary has no reason field): `provisional` holds "<stop>: <reason>". */
-const whyGiven = (it: Itinerary, id: string) => it.provisional.some((p) => p.startsWith(id + ":") && p.slice(id.length + 1).trim() !== "");
+/**
+ * The trip "says why" (the Itinerary has no reason field): `provisional` holds "<key>: <reason>". Things and stops may share an id
+ * (the thing yala, the stop yala), so the keys differ by kind (final review M1): a thing is "<id>", a stop is "stop <id>", a chip
+ * is "chip-<x>". One kind's line never explains another kind's rule.
+ */
+const whyGiven = (it: Itinerary, key: string) => it.provisional.some((p) => p.startsWith(key + ":") && p.slice(key.length + 1).trim() !== "");
+/** The key of a stop's why line. */
+export const stopKey = (id: string) => `stop ${id}`;
 
 const nightsAt = (it: Itinerary) => {
   const n: Record<string, number> = {};
@@ -95,7 +101,7 @@ export const HARD: HardRule[] = [
         const s = k.stops[id];
         if (!s) return false;
         if (s.minNights != null && n < s.minNights) return true;
-        return s.maxNights != null && n > s.maxNights && (s.maxStrict || !whyGiven(it, id));
+        return s.maxNights != null && n > s.maxNights && (s.maxStrict || !whyGiven(it, stopKey(id)));
       }).map(([id]) => id))];
     },
   },
@@ -155,9 +161,10 @@ export const HARD: HardRule[] = [
   },
   {
     id: "mustDoKept", kind: "hard", ref: "H12", decided: "S09-12",
-    says: "Every must-do is in the trip, or the trip says why it is not.",
+    says: "Every must-do thing is planned in the days, or the trip says why it is not (a stay at a stop of the same id does not count).",
     check: (it, _k, g) => {
-      const inTrip = new Set([...thingsOf(it).map((x) => x.id), ...it.stays.map((s) => s.stop)]);
+      // a must-do is a thing: planned in the days, never "kept" by a stay at a stop of the same id (final review M1)
+      const inTrip = new Set(thingsOf(it).filter((x) => x.id !== "free").map((x) => x.id));
       return g.mustDo.filter((id) => !inTrip.has(id) && !whyGiven(it, id));
     },
   },
@@ -181,8 +188,8 @@ export const HARD: HardRule[] = [
   },
   {
     id: "includedStops", kind: "hard", ref: "H11", decided: "S09-11",
-    says: "Every stop the guest asked for has a night in the trip, or the trip says why not.",
-    check: (it, _k, g) => (g.include ?? []).filter((id) => !nightsAt(it)[id] && !whyGiven(it, id)),
+    says: "Every stop the guest asked for has a night in the trip, or the trip says why not (a \"stop <id>: …\" line).",
+    check: (it, _k, g) => (g.include ?? []).filter((id) => !nightsAt(it)[id] && !whyGiven(it, stopKey(id))),
   },
   {
     id: "firstTileStop", kind: "conditional", ref: "S02", decided: "decisions.md 2026-12-17 (carry-over rows 40 and 75)",
