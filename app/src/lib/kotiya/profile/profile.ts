@@ -1,5 +1,6 @@
 // The guest's answers as the planner reads them (plan 2026-12-17 phase 3, task 3). Pure: no clock, no random.
 import type { Who } from "@/lib/planner";
+import { CHILD_UNDER } from "../knowledge/types";
 import { SOFT } from "../rules/soft";
 import type { Guest } from "../validate/rules";
 
@@ -39,7 +40,7 @@ export function toProfile(a: Answers): Profile {
   const m = a.start ? /^\d{4}-(\d{2})-\d{2}/.exec(a.start) : null;
   const month = m ? Number(m[1]) - 1 : a.month;
   // Relaxed for slow travellers and families with a child under 12 (Q5, as groupCalm in Kotiya 1).
-  const pace: Pace = a.pace ?? (a.who === "slow" || (a.who === "family" && a.ages.some((x) => x < 12)) ? "relaxed" : "balanced");
+  const pace: Pace = a.pace ?? (a.who === "slow" || (a.who === "family" && a.ages.some((x) => x < CHILD_UNDER)) ? "relaxed" : "balanced");
   const cap = (kind: "Drive" | "Day") => SOFT[`pace${kind}${pace === "relaxed" ? "Relaxed" : pace === "active" ? "Active" : "Balanced"}`].value;
   const needs = uniq((a.needs ?? []).flatMap((n) => (n === "easy" ? ["easy", "noclimb"] : [n]))) as Need[];
   return {

@@ -75,6 +75,16 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expect(res.options[0].itinerary.stays.some((s) => k.stops[s.stop]?.region === "culture")).toBe(true);
   });
 
+  it("kidsOnly: a family with a 2-year-old (adventure + wildlife, February, 10 nights) gets only things good with kids (final review I2)", () => {
+    const a: Answers = { who: "family", ages: [38, 36, 2], tiles: ["adv", "wild"], nights: 10, month: 1, start: null };
+    const res = planTrips(a, k);
+    expect(res.options.length).toBeGreaterThan(0);
+    expectChecked(a, res);
+    for (const o of res.options) for (const id of things(o)) expect(k.things[id].kids === true || (k.things[id].minAge ?? Infinity) <= 2, id).toBe(true);
+    // the extras offered are good with kids too
+    for (const o of res.options) for (const id of Object.values(o.extras).flat()) expect(k.things[id].kids === true || (k.things[id].minAge ?? Infinity) <= 2, id).toBe(true);
+  });
+
   it("searchComplete is false when the route search hit candidateLimit, true when it did not", () => {
     expect(planTrips(couple, k).searchComplete).toBe(false); // 14 nights: 300 routes found, the list was cut
     expect(planTrips({ ...couple, nights: 3 }, k).searchComplete).toBe(true);

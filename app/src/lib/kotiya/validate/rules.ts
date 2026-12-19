@@ -1,7 +1,7 @@
 // The hard rules of the independent checker (plan 2026-12-17, task 4). Each rule reads only the
 // Itinerary, the Knowledge and the Guest: it never calls the engine that built the trip (S10-06).
 import type { Itinerary, ItineraryDay } from "../types";
-import { plannable, type Knowledge, type KThing } from "../knowledge/types";
+import { CHILD_UNDER, kidsOk, plannable, type Knowledge, type KThing } from "../knowledge/types";
 import { legOf } from "../knowledge/load";
 import { RULES } from "@/lib/kotiya-rules";
 import { SOFT } from "../rules/soft";
@@ -142,6 +142,11 @@ export const HARD: HardRule[] = [
       const youngest = g.ages.length ? Math.min(...g.ages) : Infinity;
       return [...new Set(thingsOf(it).map((x) => x.id))].filter((id) => { const a = k.things[id]?.minAge; return a != null && youngest < a; });
     },
+  },
+  {
+    id: "kidsOnly", kind: "hard", ref: "H08", decided: "S09-07; carry-over row 90 (Kotiya 1 planner addOk); decisions.md 2026-12-18 (final review I2; builder, to confirm with Dulan)",
+    says: `With a guest under ${CHILD_UNDER}, every thing in the trip is good with kids, or has a minimum age the youngest guest meets. Unknown is not safe.`,
+    check: (it, k, g) => [...new Set(thingsOf(it).filter((x) => x.id !== "free").map((x) => x.id))].filter((id) => k.things[id] && !kidsOk(k.things[id], g.ages)),
   },
   {
     id: "beachStay", kind: "hard", ref: "C02", decided: "decisions.md 2026-12-11",

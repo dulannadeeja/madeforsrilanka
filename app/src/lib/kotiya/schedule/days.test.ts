@@ -6,7 +6,7 @@ import * as t from "@/db/schema";
 import { seed } from "@/db/seed/seed";
 import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, thingLoad } from "@/lib/trips/day-load";
 import { legOf, loadKnowledge, type Db } from "../knowledge/load";
-import { plannable, type Knowledge, type KThing } from "../knowledge/types";
+import { kidsOk, plannable, type Knowledge, type KThing } from "../knowledge/types";
 import { guestOf, toProfile, type Answers, type Profile } from "../profile/profile";
 import { SOFT } from "../rules/soft";
 import { candidateRoutes, nearThings, type Route } from "../routing/routes";
@@ -154,7 +154,7 @@ describe("scheduleDays (Kotiya 2.0 day scheduler, plan 2026-12-17 phase 3 task 6
     }
   });
 
-  it("young child: ages [35, 4] with adv: no thing with minAge over 4, and every stay of 2+ nights has a thing", () => {
+  it("young child: ages [35, 4] with adv: no thing with minAge over 4, only things good with kids (final review I2), and the trip has things", () => {
     // the seed has no minimum ages yet, so give some adventure things one
     const kk: Knowledge = structuredClone(k);
     for (const id of ["sigiriya", "pidurangala", "ella-zipline", "ella-rock", "rafting", "balloon"]) kk.things[id].minAge = 12;
@@ -165,12 +165,9 @@ describe("scheduleDays (Kotiya 2.0 day scheduler, plan 2026-12-17 phase 3 task 6
       for (const { r, nights } of trips) {
         const s = scheduleDays(r, nights, p, kn);
         for (const id of thingsIn(s)) expect(kn.things[id].minAge ?? 0).toBeLessThanOrEqual(4);
-        s.stays.forEach((st, i) => {
-          if (st.nights < 2) return;
-          const start = s.stays.slice(0, i).reduce((a, x) => a + x.nights, 0);
-          const items = s.days.slice(start, start + st.nights).flatMap((d) => d.items.filter((x) => x.kind === "included"));
-          expect(items.length, `${st.stop} ${r.skeleton}`).toBeGreaterThan(0);
-        });
+        for (const id of thingsIn(s)) expect(kidsOk(kn.things[id], p.ages), id).toBe(true);
+        // a stay may be empty now: near a beach the adventure things are often not for a 4-year-old (kidsOnly)
+        expect(thingsIn(s).length, r.skeleton).toBeGreaterThan(0);
       }
     }
   });

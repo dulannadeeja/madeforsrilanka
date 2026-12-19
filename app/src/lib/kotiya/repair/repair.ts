@@ -29,7 +29,7 @@ const sortItems = (items: DayItem[]) => [...items].sort((a, b) => rank(a.slot) -
 
 // The checker's rules each repair step answers (the repair order of the plan).
 const DAY = new Set(["dayLimit"]);
-const THING = new Set(["openInMonth", "ageLimit", "noHardClimbs"]);
+const THING = new Set(["openInMonth", "ageLimit", "kidsOnly", "noHardClimbs"]);
 const NIGHTS = new Set(["stopNights", "beachStay"]);
 const ENDS = new Set(["airportDays"]);
 const STEPS = [DAY, THING, NIGHTS, ENDS];
@@ -85,7 +85,7 @@ export function repair(it: Itinerary, r: Route, p: Profile, k: Knowledge): Itine
 /**
  * At most 5 rounds (S10-07, S10-08). Each round fixes the first step of the repair order that has a violation:
  * (1) dayLimit: the day's lowest-value thing moves to another day of the same stay, else it is dropped;
- * (2) openInMonth, ageLimit, noHardClimbs: the thing is swapped for an open `openInstead` that suits the guest, else dropped;
+ * (2) openInMonth, ageLimit, kidsOnly, noHardClimbs: the thing is swapped for an open `openInstead` that suits the guest, else dropped;
  * (3) stopNights, beachStay: the nights are split again with that base's max lowered by one (or its min raised to the stop's);
  * (4) airportDays: the route is rebuilt with the airport night the rule asks for;
  * (5) any other rule, or a step that would drop a must-do (S10-09: never silently), gives null.
@@ -181,7 +181,7 @@ function fixDays(b: Built, at: Violation[], p: Profile, k: Knowledge): { b: Buil
   return { b: { itinerary: it, extras: b.extras }, r: null };
 }
 
-const WHY: Record<string, string> = { openInMonth: "closed in the trip's month", ageLimit: "not for the youngest guest's age", noHardClimbs: "too hard for the walking you chose" };
+const WHY: Record<string, string> = { openInMonth: "closed in the trip's month", ageLimit: "not for the youngest guest's age", kidsOnly: "not for young children", noHardClimbs: "too hard for the walking you chose" };
 
 /** Step (2): swap each failing thing for its first open alternative that suits the guest, else drop it. */
 function fixThings(b: Built, at: Violation[], p: Profile, k: Knowledge): { b: Built; r: null } | null {

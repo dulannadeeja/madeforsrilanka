@@ -4,7 +4,7 @@
 import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, labelMinutes, spreadLoad, thingLoad, type LoadData } from "@/lib/trips/day-load";
 import { TRAIN_STATION } from "@/lib/trips/days";
 import { legOf } from "../knowledge/load";
-import { plannable, type Knowledge, type KThing } from "../knowledge/types";
+import { kidsOk, plannable, type Knowledge, type KThing } from "../knowledge/types";
 import { FEELINGS, type Profile } from "../profile/profile";
 import { nearThings, type Route } from "../routing/routes";
 import { SOFT } from "../rules/soft";
@@ -55,13 +55,15 @@ export function thingValue(id: string, p: Profile, k: Knowledge, used: string[])
   return v;
 }
 
-/** The guest may do it: plannable, open in the month, every age allowed, not ruled out by the needs (Q4), and no Ayurveda
+/** The guest may do it: plannable, open in the month, every age allowed, good with kids when a guest is under 12, not ruled out by the needs (Q4), and no Ayurveda
  * treatment (ayur primary) unless Ayurveda is a tile (carry-over row 37). */
 export function suitable(t: KThing | undefined, p: Profile): t is KThing {
   if (!t || !plannable(t)) return false;
   if (p.month != null && closedIn(t, p.month)) return false;
   const youngest = p.ages.length ? Math.min(...p.ages) : Infinity;
   if (t.minAge != null && youngest < t.minAge) return false;
+  // a guest under 12: only things good with kids, or with a minimum age the youngest meets (checker kidsOnly; final review I2)
+  if (!kidsOk(t, p.ages)) return false;
   if (p.needs.includes("noclimb") && t.effort === "Hard") return false;
   if (p.needs.includes("easy") && t.effort === "Moderate") return false;
   return !(t.tags.ayur === "primary" && !p.tiles.includes("ayur"));
@@ -203,6 +205,7 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     const x = k.things[id ?? m];
     const youngest = p.ages.length ? Math.min(...p.ages) : Infinity;
     if (x.minAge != null && youngest < x.minAge) return `from age ${x.minAge}`;
+    if (!kidsOk(x, p.ages)) return "not for young children";
     if ((p.needs.includes("noclimb") && x.effort === "Hard") || (p.needs.includes("easy") && x.effort === "Moderate")) return "too hard for the walking you chose";
     if (x.tags.ayur === "primary" && !p.tiles.includes("ayur")) return "an Ayurveda treatment, only with the Ayurveda tile";
     if (clash(x.id)) { const other = used.find((u) => u === x.parent || k.things[u]?.parent === x.id) ?? x.parent; return `${other} is already in the trip`; }

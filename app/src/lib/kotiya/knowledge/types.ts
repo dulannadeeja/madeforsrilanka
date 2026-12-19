@@ -73,6 +73,18 @@ export function plannable(t: KThing): boolean {
   return t.live && t.facts === "checked" && (t.offer === "paid" || t.offer === "discovery");
 }
 
+/** A guest under this age is a young child (decisions.md 2026-12-17 Q5: families with a child under 12 start on Relaxed). */
+export const CHILD_UNDER = 12;
+
+/**
+ * With a guest under 12, only things good with kids, or with a set minimum age the youngest meets (Kotiya 1's `(!ch || x.kids)`,
+ * carry-over row 90; final review I2). Unknown is never safe: `kids` not true and no minimum age is not OK.
+ */
+export function kidsOk(t: KThing, ages: number[]): boolean {
+  const youngest = ages.length ? Math.min(...ages) : Infinity;
+  return youngest >= CHILD_UNDER || t.kids === true || (t.minAge != null && t.minAge <= youngest);
+}
+
 // A thing to do on the way between two stops, entered by hand: quick, short or excursion detour
 export type KLegStop = { a: string; b: string; thing: string; band: "quick" | "short" | "excursion"; extra: number };
 

@@ -1,6 +1,6 @@
 # Kotiya 2.0 traceability: research rules → our rules → tests
 
-Made by `app/scripts/traceability.ts` (`npm run traceability` in `app/`); do not edit by hand. Rules version 2.5.1.
+Made by `app/scripts/traceability.ts` (`npm run traceability` in `app/`); do not edit by hand. Rules version 2.5.2.
 Research ids: `research/kotiya-2/master-discussion-2026-12-18.md` §17. Our rules: `app/src/lib/kotiya/rules/registry.ts`.
 Tests: Kotiya 2.0 test titles that start with the rule id (file under `app/src/lib/kotiya/`).
 
@@ -13,7 +13,7 @@ Tests: Kotiya 2.0 test titles that start with the rule id (file under `app/src/l
 | H05 | At most 600 minutes a day | `dayLimit` (hard) | validate/validate.test.ts: dayLimit: a side trip is counted with coordinates like the trip page (Adam's Peak on the Kandy to Ella day is not over)<br>validate/validate.test.ts: dayLimit: a train on a day not into Ella replaces nothing (train on Airport -> Nuwara Eliya)<br>validate/validate.test.ts: dayLimit: at most 360 minutes of driving: 360 passes, 370 fails; a day from or to the airport is exempt<br>validate/validate.test.ts: dayLimit: at most 600 minutes a day: 600 passes, 610 fails<br>validate/validate.test.ts: dayLimit: on the day into Ella the train replaces the drive after the station near Nuwara Eliya; an airport day is judged like any day |  |
 | H06 | Events do not overlap | — | — | no registry rule; the scheduler gives each thing its own slot and the day limit counts them one after another |
 | H07 | Closed or unsafe things left out | `openInMonth` (hard) | validate/validate.test.ts: openInMonth: a thing with month rows uses them, not Kotiya 1 months (rafting open all year)<br>validate/validate.test.ts: openInMonth: no thing in a month it is closed; no stop in a month it is closed |  |
-| H08 | Age and ability limits met | `ageLimit` (hard) | validate/validate.test.ts: ageLimit: a guest younger than a thing's minimum age is a violation |  |
+| H08 | Age and ability limits met | `ageLimit` (hard)<br>`kidsOnly` (hard) | validate/validate.test.ts: ageLimit: a guest younger than a thing's minimum age is a violation<br>plan.test.ts: kidsOnly: a family with a 2-year-old (adventure + wildlife, February, 10 nights) gets only things good with kids (final review I2)<br>validate/validate.test.ts: kidsOnly: with a guest under 12 only things good with kids, or with a minimum age the youngest meets (final review I2) |  |
 | H09 | Rooms, seats and luggage fit the group | — | — | Phase 4/5 (rooms and seats) |
 | H10 | Accessibility needs met | `noHardClimbs` (hard) | validate/validate.test.ts: noHardClimbs: noclimb allows Easy and Moderate, easy allows only Easy; Hard fails both |  |
 | H11 | Excluded places absent; asked places present | `excludedStops` (hard)<br>`includedStops` (hard) | validate/validate.test.ts: excludedStops: a stop the guest excluded is not in the trip<br>validate/validate.test.ts: includedStops: each included stop has a night, or provisional says why |  |

@@ -32,7 +32,7 @@ const know = (): Knowledge => {
   for (const th of Object.values(k.things)) th.monthScores = {};
   // Airport days are judged too (Dulan 2026-12-18): the test trip's airport roads are short unless a test sets them
   for (const l of k.legs) if (l.a === "airport" || l.b === "airport") l.minutes = 150;
-  for (const x of [thing("t-short"), thing("t-nine", { timeText: "9 h" }), thing("t-hour", { timeText: "1 h" }), thing("t-70", { timeText: "70 min" }),
+  for (const x of [thing("t-short", { kids: true }), thing("t-nine", { timeText: "9 h" }), thing("t-hour", { timeText: "1 h" }), thing("t-70", { timeText: "70 min" }),
     thing("t-summer", { months: [6, 7] }), thing("t-kids", { minAge: 8 }), thing("train", { timeText: "3 h" })]) k.things[x.id] = x;
   return k;
 };
@@ -187,8 +187,27 @@ describe("validate", () => {
 
   it("ageLimit: a guest younger than a thing's minimum age is a violation", () => {
     const it = withDays(trip().days.map((d) => (d.n === 2 ? day(2, "kandy", null, ["t-kids"]) : d)));
-    expect(rules(it, know(), guest({ ages: [35, 7] }))).toEqual(["ageLimit"]);
+    // t-kids is not marked good with kids: under its minimum age kidsOnly fails too (final review I2)
+    expect(rules(it, know(), guest({ ages: [35, 7] }))).toEqual(["ageLimit", "kidsOnly"]);
     expect(rules(it, know(), guest({ ages: [35, 8] }))).toEqual([]);
+  });
+
+  it("kidsOnly: with a guest under 12 only things good with kids, or with a minimum age the youngest meets (final review I2)", () => {
+    const k = know();
+    k.things["t-adult"] = thing("t-adult", { kids: false });
+    k.things["t-unknown"] = { ...thing("t-unknown"), kids: null as unknown as boolean };
+    const on2 = (id: string) => withDays(trip().days.map((d) => (d.n === 2 ? day(2, "kandy", null, [id]) : d)));
+    expect(rules(on2("t-adult"), k, guest({ ages: [38, 36, 2] }))).toEqual(["kidsOnly"]);
+    expect(validate(on2("t-adult"), k, guest({ ages: [38, 36, 11] }))).toEqual([{ rule: "kidsOnly", at: "t-adult" }]);
+    // 12 and over: no check; no ages: no check
+    expect(rules(on2("t-adult"), k, guest({ ages: [38, 36, 12] }))).toEqual([]);
+    expect(rules(on2("t-adult"), k, guest({ ages: [] }))).toEqual([]);
+    // good with kids passes; unknown is never safe
+    expect(rules(on2("t-short"), k, guest({ ages: [38, 2] }))).toEqual([]);
+    expect(rules(on2("t-unknown"), k, guest({ ages: [38, 2] }))).toEqual(["kidsOnly"]);
+    // a set minimum age the youngest meets passes (t-kids: from 8)
+    expect(rules(on2("t-kids"), k, guest({ ages: [38, 9] }))).toEqual([]);
+    expect(rules(on2("t-kids"), k, guest({ ages: [38, 7] }))).toEqual(["ageLimit", "kidsOnly"]);
   });
 
   it("beachStay: at most 6 nights in one beach stop: 6 passes, 7 fails", () => {
@@ -317,7 +336,7 @@ describe("validate", () => {
   it("registry: every HARD id has a test here, named at the start of its title; kinds are hard or conditional", () => {
     const named = new Set([...readFileSync(new URL(import.meta.url).pathname, "utf8").matchAll(/^\s*it\("([^"]+?):\s/gm)].flatMap((m) => m[1].split(/,\s*/)));
     expect(HARD.map((r) => r.id).filter((id) => !named.has(id))).toEqual([]);
-    expect(HARD.map((r) => r.id).sort()).toEqual(["ageLimit", "airportDays", "askedNights", "beachStay", "chipKept", "dayLimit", "excludedStops", "firstTileStop", "includedStops", "knownStops", "legAllowed", "mustDoKept", "nightsAddUp", "noHardClimbs", "openInMonth", "plannableOnly", "stopNights", "variantOnce"]);
+    expect(HARD.map((r) => r.id).sort()).toEqual(["ageLimit", "airportDays", "askedNights", "beachStay", "chipKept", "dayLimit", "excludedStops", "firstTileStop", "includedStops", "kidsOnly", "knownStops", "legAllowed", "mustDoKept", "nightsAddUp", "noHardClimbs", "openInMonth", "plannableOnly", "stopNights", "variantOnce"]);
     expect(HARD.find((r) => r.id === "stopNights")!.kind).toBe("conditional");
     expect(HARD.filter((r) => r.kind === "conditional").map((r) => r.id).sort()).toEqual(["chipKept", "firstTileStop", "stopNights"]);
     for (const r of HARD) expect(r.decided).toMatch(/^(S\d\d-\d\d|decisions\.md 20\d\d-\d\d-\d\d)/);

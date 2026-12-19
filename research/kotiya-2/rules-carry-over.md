@@ -97,14 +97,15 @@ A date after "Dulan" is a line in `decisions.md`; "builder" means the builder ch
 | 87 | `PACE.fewer` | "Fewer hotel changes" tick. | Dulan, 2026-12-06 | replaced | `profile/`: part of Relaxed pace | S09-08 | change: Dulan, 2026-12-17 (point 5) made it part of Relaxed. |
 | 88 | `PACE.noclimb` | "No hard climbs" tick: a trip with a Hard day loses; Hard things come off. | Dulan, 2026-12-06 | hard | see row 19 | S09-16 | keep: Dulan, 2026-12-17 (point 5) kept this tick. |
 | 89 | `PACE.easy` | "Easy walking only" tick: counts like "no hard climbs" in `groupCalm`. | Dulan, 2026-12-06 | hard | see row 19 | S09-16 | keep the tick (Dulan, 2026-12-17, point 5). Ask Dulan what "easy walking" adds beyond "no hard climbs": Kotiya 1 treats them the same. |
+| 90 | `FUNCTION.addOk` (children) | With a child in the group, Kotiya adds only things marked good with kids (`planner.ts` addOk: `!ch \|\| x.kids`). | Kotiya 1 code; carried over 2026-12-18 (final review I2) | hard | `validate/` `kidsOnly`; `schedule/` and `explain/` (`kidsOk`) | S09-07 | change: in 2.0 it counts when a guest is under 12 (the Q5 age); a thing with a minimum age the youngest guest meets is also allowed; unknown is never safe. Builder; to confirm with Dulan. |
 
 ## Summary
 
-89 rows.
+90 rows.
 
 | 2.0 type | Rows |
 | --- | --- |
-| hard | 7 |
+| hard | 8 |
 | conditional | 5 |
 | soft | 26 |
 | replaced | 47 |
@@ -113,7 +114,7 @@ A date after "Dulan" is a line in `decisions.md`; "builder" means the builder ch
 | Builder advice | Rows |
 | --- | --- |
 | keep | 17 |
-| change | 68 |
+| change | 69 |
 | drop | 4 |
 
 Open points for Dulan (from the advice column):
