@@ -10,7 +10,7 @@ import { buildItinerary } from "./repair/repair";
 import { candidateRoutes, nearThings, type Route, type SearchStats } from "./routing/routes";
 import { SOFT } from "./rules/soft";
 import type { Itinerary } from "./types";
-import { firstTileKey, stopKey } from "./validate/rules";
+import { FIRST_TILE_STOPS, firstTileKey, hasFirstTileStop, stopKey } from "./validate/rules";
 import { validate } from "./validate/validate";
 import { ALGO_VERSION, RULES_VERSION, dataVersion } from "./version";
 
@@ -40,11 +40,25 @@ const keepsAll = (c: Cand, k: Knowledge) => c.p.mustDo.every((m) => mustKept(c.i
 function attempt(p0: Profile, n: number, k: Knowledge, acc: Acc, only?: Set<string>): Cand[] {
   const p: Profile = { ...p0, nights: n };
   const g = guestOf(p);
+  // the stay stops that answer the first tile (Dulan 2026-12-19, answer 2)
+  const tile = p.surprise ? null : (p.tiles[0] ?? null);
+  const firstStops = tile && FIRST_TILE_STOPS[tile] ? Object.values(k.stops).filter((s) => s.roles.includes("stay") && FIRST_TILE_STOPS[tile](s)).map((s) => s.id).sort() : [];
   const run = (routeP: Profile, label: string): Cand[] => {
     const stats: SearchStats = { found: 0 };
-    const routes = candidateRoutes(routeP, k, stats).filter((r) => !only || only.has(r.skeleton));
+    const out = build(candidateRoutes(routeP, k, stats), label);
     // the search found more routes than candidateLimit and cut the list (S08-09)
-    if (stats.found > SOFT.candidateLimit.value) acc.cut = true;
+    const cut = stats.found > SOFT.candidateLimit.value;
+    if (cut) acc.cut = true;
+    // The cut ranks by preScore, which gives the first tile's stops no priority, so it can drop every route with one (review I-1):
+    // then search again with one of those stops needed as a base, before any trip says "no trip that stays near it fits".
+    if (cut && firstStops.length && !out.some((c) => hasFirstTileStop(c.it.stays, k, tile!))) {
+      acc.diagnostics.push({ stage: "routing", at: `nights ${n}`, detail: `cut list has no first-tile stop; searched again with one needed${label}` });
+      out.push(...build(candidateRoutes(routeP, k, undefined, firstStops), `${label}, first-tile stop needed`));
+    }
+    return out;
+  };
+  const build = (all: Route[], label: string): Cand[] => {
+    const routes = all.filter((r) => !only || only.has(r.skeleton));
     if (!routes.length) { acc.diagnostics.push({ stage: "routing", at: `nights ${n}`, detail: `no route${label}` }); return []; }
     const out: Cand[] = [];
     for (const route of routes) {

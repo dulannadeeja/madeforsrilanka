@@ -37,15 +37,18 @@ export type SearchStats = { found: number };
 /**
  * Up to `candidateLimit` routes for the profile, best `preScore` first (ties by `skeleton|direction|stops`).
  * `stats` (optional) tells the caller whether the limit cut the list (planTrips' `searchComplete`); the routes do not change.
+ * `need` (optional): one of these stops must be a base, as an asked stop must (planTrips' search for a first-tile stop after a cut
+ * list; review I-1 of Dulan's answer 2).
  */
-export function candidateRoutes(p: Profile, k: Knowledge, stats?: SearchStats): Route[] {
-  return searchRoutes(p, k, { beamWidth: SOFT.beamWidth.value, limit: SOFT.candidateLimit.value }, stats);
+export function candidateRoutes(p: Profile, k: Knowledge, stats?: SearchStats, need?: string[]): Route[] {
+  return searchRoutes(p, k, { beamWidth: SOFT.beamWidth.value, limit: SOFT.candidateLimit.value }, stats, need);
 }
 
 /** The search itself; tests run it with `beamWidth: Infinity` as the full search. */
-export function searchRoutes(p: Profile, k: Knowledge, o: SearchOptions, stats?: SearchStats): Route[] {
+export function searchRoutes(p: Profile, k: Knowledge, o: SearchOptions, stats?: SearchStats, need?: string[]): Route[] {
   if (p.nights == null) throw new RangeError("candidateRoutes needs the trip's nights; set them first");
   const c = context(p, p.nights, k);
+  if (need) c.reqs.push(need);
   // Skeletons out of season are used only when no in-season route is found (S06-08). A skeleton is stretched with second
   // bases (Q2) only when no route fits the nights without it: trips no route type covers, or a needed stop only a shorter
   // route type has (controller ruling 2026-12-18).

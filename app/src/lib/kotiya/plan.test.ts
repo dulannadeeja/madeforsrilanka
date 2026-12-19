@@ -104,6 +104,21 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expect(beach * 2).toBeGreaterThan(best.totalNights);
   });
 
+  it("firstTileStop: a route list cut at candidateLimit is searched again with a first-tile stop needed (hist + beach, January, 7 nights, a whale or surf must-do; review I-1)", () => {
+    for (const m of ["whales", "weligama-surf"]) {
+      const a: Answers = { who: "couple", ages: [35, 33], tiles: ["hist", "beach"], nights: 7, month: 0, start: null, mustDo: [m] };
+      const res = planTrips(a, k);
+      expectChecked(a, res);
+      expect(res.conflicts.map((c) => c.key), m).not.toContain("firstTileMissing");
+      expect(res.status, m).toBe("exact");
+      for (const o of res.options) {
+        expect(o.itinerary.stays.some((s) => k.stops[s.stop]?.region === "culture"), `${m} ${o.role}`).toBe(true);
+        expect(things(o), `${m} ${o.role}`).toContain(m);
+      }
+      expect(res.trace.ms).toBeLessThan(5000); // a must-do: complex request
+    }
+  });
+
   it("firstTileStop: when no trip has a stop for the first tile, the trips say why, the guest is told, status alternatives (Dulan 2026-12-19, answer 2)", () => {
     const kk: Knowledge = structuredClone(k);
     for (const s of Object.values(kk.stops)) if (s.region === "culture") s.months[0] = { score: 0, closed: true };
