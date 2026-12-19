@@ -49,10 +49,12 @@ function attempt(p0: Profile, n: number, k: Knowledge, acc: Acc, only?: Set<stri
     // the search found more routes than candidateLimit and cut the list (S08-09)
     const cut = stats.found > SOFT.candidateLimit.value;
     if (cut) acc.cut = true;
-    // The cut ranks by preScore, which gives the first tile's stops no priority, so it can drop every route with one (review I-1):
-    // then search again with one of those stops needed as a base, before any trip says "no trip that stays near it fits".
-    if (cut && firstStops.length && !out.some((c) => hasFirstTileStop(c.it.stays, k, tile!))) {
-      acc.diagnostics.push({ stage: "routing", at: `nights ${n}`, detail: `cut list has no first-tile stop; searched again with one needed${label}` });
+    // No built trip has a stop for the first choice: search again with one of those stops needed as a base, before any trip says
+    // "no trip that stays near it fits". The cut ranks by preScore, which gives those stops no priority (review I-1); and the
+    // first choice wins over the season (Dulan 2026-12-19, N-1): this search may use route types out of season or stretched, as a
+    // needed stop allows, and the trip's season reason says honestly when the month is not the best.
+    if (firstStops.length && !out.some((c) => hasFirstTileStop(c.it.stays, k, tile!))) {
+      acc.diagnostics.push({ stage: "routing", at: `nights ${n}`, detail: `no trip with a first-tile stop; searched again with one needed${label}` });
       out.push(...build(candidateRoutes(routeP, k, undefined, firstStops), `${label}, first-tile stop needed`));
     }
     return out;

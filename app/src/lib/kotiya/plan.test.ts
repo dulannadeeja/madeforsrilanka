@@ -119,6 +119,33 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     }
   });
 
+  it("firstTileStop: the first choice wins over the season: wildlife first in June gets a safari stop and an honest season reason (Dulan 2026-12-19, N-1)", () => {
+    const cases: Answers[] = [];
+    for (const tiles of [["wild"], ["wild", "beach"]]) {
+      cases.push({ who: "couple", ages: [35, 33], tiles, nights: 7, month: 5, start: null });
+      cases.push({ who: "family", ages: [40, 38, 10, 7], tiles, nights: 7, month: 5, start: null });
+    }
+    for (const a of cases) {
+      const why = JSON.stringify(a);
+      const res = planTrips(a, k);
+      expectChecked(a, res);
+      expect(res.conflicts.map((c) => c.key), why).not.toContain("firstTileMissing");
+      const best = res.options[0];
+      expect(best.itinerary.stays.some((s) => k.stops[s.stop]?.roles.includes("safari-base")), why).toBe(true);
+      expect(best.reasons.some((r) => r.key === "season" || r.key === "seasonPoor"), why).toBe(true);
+      expect(res.trace.ms, why).toBeLessThan(2000);
+    }
+  });
+
+  it("firstTileStop: tea then beach, October, 5 nights: Best match has a night in the hills (Dulan 2026-12-19, N-1)", () => {
+    const a: Answers = { who: "couple", ages: [35, 33], tiles: ["tea", "beach"], nights: 5, month: 9, start: null };
+    const res = planTrips(a, k);
+    expectChecked(a, res);
+    expect(res.conflicts.map((c) => c.key)).not.toContain("firstTileMissing");
+    expect(res.options[0].itinerary.stays.some((s) => k.stops[s.stop]?.region === "hills")).toBe(true);
+    expect(res.trace.ms).toBeLessThan(2000);
+  });
+
   it("firstTileStop: when no trip has a stop for the first tile, the trips say why, the guest is told, status alternatives (Dulan 2026-12-19, answer 2)", () => {
     const kk: Knowledge = structuredClone(k);
     for (const s of Object.values(kk.stops)) if (s.region === "culture") s.months[0] = { score: 0, closed: true };
