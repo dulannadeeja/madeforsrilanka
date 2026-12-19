@@ -1,0 +1,75 @@
+# Kotiya 2.0 — WP0: repository reconciliation (2026-12-19)
+
+WP0 of the Kotiya 2.0 intelligence work. Research and plan only: **no production code was changed**.
+Input pack (not copied, not changed): branch `docs/kotiya-2-intelligence-handover`, folder `research/kotiya-2/intelligence-handover/` (master spec of 207 requirements, Stage 01–04 decisions (39), Stage 05–17 decisions (130), the historical audit, the experience register, the handover README).
+
+## Files
+
+| # | File | Deliverable (WP0 brief §15) |
+|---|---|---|
+| — | `README.md` (this) | 1 Executive assessment; progress register |
+| 02 | `02-architecture.md` | 2 Architecture map; 5 target architecture; 6 retain/extend/refactor/replace; 7 data and contract evolution; 11 performance (measured) |
+| 03 | `03-trace-207.csv`, `03-trace-207-summary.md` | 3 Traceability: the 207 original requirements |
+| 04 | `04-trace-169.csv`, `04-trace-169-summary.md` | 3 Traceability: the 169 enhancement decisions; conflicts; owner-approval items |
+| 05 | `05-plan.md` | 8 Testing strategy; 9 backlog; 10 dependencies; 11 performance method; 12 migration and rollback; 13 risks; 14 owner questions; 15 definition of done |
+| 06 | `06-tourism-panel.md`, `06-panel-outputs.md` | Tourism, driver-guide, hotel and guest review of 24 real planner outputs (**AI reviewers, not human experts**) |
+| 07 | `07-defects.md`, `evidence/` | 4 Confirmed defect and gap register, with the reproduction tests |
+
+## Who did what (and what it is worth)
+
+| Work | Doer | Evidence level |
+|---|---|---|
+| Baseline tests, checks of every agent claim used here | supervisor (top model) | ran the code |
+| Architecture review, timings | top-model agent | read the code, ran timing tests |
+| Audit reproduction A01–A16 + new defects | top-model agent | failing tests in `evidence/` |
+| Trace of the 207 and the 169 | two Sonnet agents | read code and tests; their own judgement for duplicates, WP and dependencies |
+| Tourism panel | Sonnet agent playing 4 specialists | **AI opinion**, not verified human expert review; facts it was unsure of are marked "unverified" |
+
+No human tourism expert or driver-guide reviewed this. That review is still needed (decisions.md 2026-12-17 point 10: real people score samples after launch).
+
+## 1. Executive assessment
+
+**Where the code is.**
+- The newest Kotiya 2.0 engine is **PR #125** ("Phase 3: the new trip planner", head `71255d1`, 47 commits, open, not merged). `development` has Phases 1–2 (contracts, knowledge tables, 24 stops, seasons, skeletons, the first checker).
+- **No guest page uses Kotiya 2.0.** The live site still runs Kotiya 1 in the browser.
+- Kotiya was **unfrozen** for this rebuild on 2026-12-16. Dulan's later decisions (2026-12-16 to 12-19) stay in force over both specification packs.
+
+**Baseline [V].** On `71255d1`: lint ✓, types ✓, **102 test files, 1,409 tests passed**, 4 min 17 s (4 vCPU container). Note: a stale local `node_modules` first hid `fast-check`; the repo declares it correctly.
+
+**What is good.**
+- A clean module layout already exists: profile → routing (beam search) → nights → day scheduler → validator → repair → rank → explain, with a rule registry and research ids.
+- Region-level season fit is sound; honest "no fit" messages exist for some conflicts.
+- Speed today meets the 2 s standard target on the 31 benchmarks (p95 766 ms).
+- Migrations are additive; held quotes and bookings are protected by design.
+
+**What is not good enough yet.**
+- **Correctness.** Several historical audit faults are still present (exact list and counts in `07-defects.md`): one month for the whole trip; unknown season scores as perfect (`rank/score.ts:102`); free-text swaps accepted as kept must-dos; no global time budget; dawn items placed after long drives; a start date like `2027-13-15` accepted as month 12.
+- **Independence.** The validator uses the same day-counting helpers as the builder, so a shared bug passes both.
+- **Tourism quality (AI panel).** A beach-only couple in June gets no beach; an Ayurveda guest gets 1 treatment in 14 nights; a second tile can vanish while the status says "exact"; the 3 options are often the same trip.
+- **Not built yet.** Hotels and rooms (stage 09), commercial and pricing (stage 10, the score's commercial part is always 0), resilience (14), learning (15); snapshots and replay (tables exist, nothing writes them).
+
+**Traceability in numbers.**
+
+| Register | Verified | Built, no test | Partial | Missing | Wrong | Conflict |
+|---|---|---|---|---|---|---|
+| 207 original | 60 | 5 | 70 | 63 | 1 | 8 |
+| 169 enhancement | 0* | 0 | 113 | 41 | 5 | 10 |
+
+\* The 169 agent ran no tests, so it marked nothing Verified. The baseline run passed every named test; rows will be upgraded when WP1 re-checks them. 150 of the 169 restate one of the 207, so they are built once.
+
+**Defects [V].** Re-tested on `71255d1` with failing tests (`07-defects.md`, tests in `evidence/`): of the 16 historical findings, **12 confirmed**, 1 partial (A05), 2 not reproduced (A09, A15), 1 by design (A03, Dulan 2026-12-19). Extra targets: 6 confirmed, 2 need an owner ruling, 3 not reproduced. New: **5 confirmed** (e.g. N1 "history first" 5 nights gets a beach trip; N2 an asked stop turns 3 nights into 16; N3 a 540-minute Delft trip planned as one day), 1 needs data. No Critical; 8 High. Determinism and 3/35-night and year-end trips passed. The supervisor re-ran A01, A02 and A04: all 6 tests fail as reported.
+
+**Recommendation.** Do not rewrite. Finish PR #125 as the base, then run WP1 (correctness, 16 items in `05-plan.md` §4) before any new intelligence. Ask Dulan 5 questions first (`05-plan.md` §7); 3 more wait for WP3, WP5 and WP7.
+
+## Progress register
+
+| Date | Step | State | Next |
+|---|---|---|---|
+| 2026-12-19 | WP0 reconciliation | done, awaiting Dulan's approval | Owner questions Q2, Q5–Q8 (`05-plan.md` §7) |
+| — | WP1 correctness | not started | starts after approval; first item WP1-01 |
+| — | WP2–WP7 | not started | see `05-plan.md` §3 |
+
+Open state to remember across sessions:
+- PR #125 is open; WP1 work should branch from its head (or from `development` after Dulan merges it).
+- Scratch reproduction tests live in `evidence/`; they move into `app/src/lib/kotiya/regression/` as the first step of each WP1 fix.
+- `app/AGENTS.md` still calls Kotiya "FROZEN"; decisions.md line of 2026-12-16 unfroze it. Fix that line in the first WP1 pull request.
