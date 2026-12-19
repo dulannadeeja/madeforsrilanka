@@ -420,7 +420,7 @@ describe("scheduleDays (Kotiya 2.0 day scheduler, plan 2026-12-17 phase 3 task 6
   it("a must-do that is not planned names the real cause", () => {
     const why = (o: Partial<Answers>, stops: string[], n: number[], kk: Knowledge = k) => scheduleDays(route(stops, kk), n, prof(o), kk).provisional;
     expect(why({ month: 4, mustDo: ["whales"] }, ["mirissa"], [3])).toContain("whales: closed in May");
-    expect(why({ mustDo: ["kandy-dance-show"] }, ["kandy"], [3])).toContain("kandy-dance-show: not offered");
+    expect(why({ mustDo: ["kandy-dance-show"] }, ["kandy"], [3])).toContain("kandy-dance-show: no longer offered");
     expect(why({ needs: ["noclimb"], mustDo: ["sigiriya"] }, ["sigiriya"], [3])).toContain("sigiriya: too hard for the walking you chose");
     const kk: Knowledge = structuredClone(k);
     kk.things.sigiriya.minAge = 12;

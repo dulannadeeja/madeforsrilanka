@@ -106,7 +106,8 @@ function context(p: Profile, nights: number, k: Knowledge): Ctx {
   // Every included stop, and a stop of every must-do (its stop, driveStop or a drives stop), must be a base.
   const reqs = [
     ...p.include.map((s) => [s]),
-    ...p.mustDo.map((id) => { const t = k.things[id]; return t ? [...new Set([t.stop, t.driveStop, ...Object.keys(t.drives)].filter((s): s is string => !!s))] : []; }),
+    // a must-do we do not plan (unknown, hidden, unchecked) needs no stop: the scheduler says "no longer offered" (final review M2)
+    ...p.mustDo.filter((id) => k.things[id] && plannable(k.things[id])).map((id) => { const t = k.things[id]; return [...new Set([t.stop, t.driveStop, ...Object.keys(t.drives)].filter((s): s is string => !!s))]; }),
   ];
   return { p, nights, k, legs, near, cand, reqs, shortest: new Map() };
 }

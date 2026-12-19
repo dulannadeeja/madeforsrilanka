@@ -145,6 +145,18 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expect(res.trace.ms).toBeLessThan(5000);
   }, 120_000);
 
+  it("a must-do we no longer offer: no route needs its stop, the trip says so, the guest is told it is not offered (final review M2)", () => {
+    const a: Answers = { ...couple, nights: 10, month: 0, mustDo: ["kandy-dance-show"] };
+    expect(k.things["kandy-dance-show"].live).toBe(false);
+    // the route search is the same as without it
+    expect(candidateRoutes(toProfile({ ...a, nights: 10 }), k)).toEqual(candidateRoutes(toProfile({ ...couple, nights: 10, month: 0 }), k));
+    const res = planTrips(a, k);
+    expectChecked(a, res);
+    for (const o of res.options) expect(o.itinerary.provisional).toContain("kandy-dance-show: no longer offered");
+    expect(res.conflicts).toContainEqual({ key: "mustDoNotOffered", params: { thing: "kandy-dance-show" } });
+    expect(res.conflicts.some((c) => c.key === "mustDoMissing")).toBe(false);
+  });
+
   it("searchComplete is false when the route search hit candidateLimit, true when it did not", () => {
     expect(planTrips(couple, k).searchComplete).toBe(false); // 14 nights: 300 routes found, the list was cut
     expect(planTrips({ ...couple, nights: 3 }, k).searchComplete).toBe(true);

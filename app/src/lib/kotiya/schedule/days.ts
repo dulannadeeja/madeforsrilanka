@@ -200,7 +200,7 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
   /** Why a must-do is not in the trip, in plain words (the real cause first). */
   const whyNot = (m: string, id: string | undefined): string => {
     const t = k.things[m];
-    if (!t || !plannable(t)) return "not offered";
+    if (!t || !plannable(t)) return "no longer offered";
     if (p.month != null && closedIn(t, p.month) && !id) return `closed in ${month}`;
     const x = k.things[id ?? m];
     const youngest = p.ages.length ? Math.min(...p.ages) : Infinity;

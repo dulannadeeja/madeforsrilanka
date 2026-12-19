@@ -1,7 +1,7 @@
 // planTrips: the Kotiya 2.0 planner (plan 2026-12-17 phase 3, task 9; research §13 result shape; S01-06/07, S03-05, S07-15,
 // S08-19, S10-16, S10-21). answers -> profile -> routes -> built, checked and repaired trips -> score -> 3 roles -> reasons.
 // Pure and deterministic: no random, no time budget. `trace.ms` is the only clock value and never changes a decision.
-import type { Knowledge } from "./knowledge/types";
+import { plannable, type Knowledge } from "./knowledge/types";
 import { MONTHS, chipName, reasons, type Diagnostic, type PlanOption, type PlanResult, type Reason } from "./explain/explain";
 import { guestOf, toProfile, type Answers, type Profile } from "./profile/profile";
 import { pickThree } from "./rank/pick";
@@ -162,7 +162,12 @@ export function planTrips(a: Answers, k: Knowledge): PlanResult {
   const target = p.nights ?? best?.it.totalNights ?? null;
   const conflicts: Reason[] = [];
   if (best) {
-    for (const m of p.mustDo) if (!mustKept(best.it, m)) conflicts.push({ key: "mustDoMissing", params: { thing: m } });
+    for (const m of p.mustDo) {
+      if (mustKept(best.it, m)) continue;
+      // a thing we do not plan is "no longer offered", not "does not fit" (final review M2)
+      const offered = !!k.things[m] && plannable(k.things[m]);
+      conflicts.push({ key: offered ? "mustDoMissing" : "mustDoNotOffered", params: { thing: m } });
+    }
     for (const c of p.chips) {
       if (!chipKept(best.it, c, k)) conflicts.push({ key: "chipMissing", params: { chip: chipName(c.slice("chip-".length), k), month: p.month != null ? MONTHS[p.month] : "your month" } });
     }
