@@ -2507,7 +2507,8 @@
       "closestNights": "We could not plan {asked} nights well, so this trip has {nights} nights",
       "mustDoMissing": "{thing} does not fit this trip; ask our crew",
       "provisionalMonth": "Tell us your month and we check every day again",
-      "chipMissing": "{chip} does not fit this trip in {month}"
+      "chipMissing": "{chip} does not fit this trip in {month}",
+      "includeMissing": "We could not plan a night in {stop} in this trip; ask our crew"
     }
   }
 }

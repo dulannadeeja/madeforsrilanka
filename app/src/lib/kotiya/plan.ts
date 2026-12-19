@@ -10,6 +10,7 @@ import { buildItinerary } from "./repair/repair";
 import { candidateRoutes, nearThings, type Route, type SearchStats } from "./routing/routes";
 import { SOFT } from "./rules/soft";
 import type { Itinerary } from "./types";
+import { stopKey } from "./validate/rules";
 import { validate } from "./validate/validate";
 import { ALGO_VERSION, RULES_VERSION, dataVersion } from "./version";
 
@@ -89,35 +90,61 @@ function homeNights(p: Profile, k: Knowledge, inSeason: boolean): Map<number, Se
   return out;
 }
 
+/**
+ * The candidates for the profile: fixed nights (the asked nights, else the closest that work: -1, +1, -2, +2 … within 3-35;
+ * S07-15), or home (no nights): the in-season route types at their own nights, then out of season, then the nights near those
+ * (the same closest search; final review I4).
+ */
+function search(p: Profile, k: Knowledge, acc: Acc): { cands: Cand[]; closest: Reason | null } {
+  const near = (from: number[], label: string, asked: number | null): { cands: Cand[]; closest: Reason | null } => {
+    for (let d = 1; d <= MAX_NIGHTS - MIN_NIGHTS; d++) {
+      for (const base of from) {
+        for (const n of [base - d, base + d]) {
+          if (n < MIN_NIGHTS || n > MAX_NIGHTS) continue;
+          const cands = attempt(p, n, k, acc);
+          if (!cands.length) continue;
+          acc.diagnostics.push({ stage: "nights", at: label, detail: `no trip; closest ${n}` });
+          return { cands, closest: asked != null ? { key: "closestNights", params: { asked, nights: n } } : null };
+        }
+      }
+    }
+    return { cands: [], closest: null };
+  };
+  if (p.nights != null) {
+    const cands = attempt(p, p.nights, k, acc);
+    return cands.length ? { cands, closest: null } : near([p.nights], `nights ${p.nights}`, p.nights);
+  }
+  const cands: Cand[] = [];
+  const tried = new Set<number>();
+  // in-season skeletons first; out of season only when none gives a trip (S06-08)
+  for (const inSeason of [true, false]) {
+    if (cands.length) break;
+    for (const [n, only] of [...homeNights(p, k, inSeason)].sort((x, y) => x[0] - y[0])) { tried.add(n); cands.push(...attempt(p, n, k, acc, only)); }
+  }
+  if (cands.length || !tried.size) return { cands, closest: null };
+  // home: the computed nights gave nothing (an asked stop, for example): the nights near them, every route type (final review I4)
+  return near([...tried].sort((x, y) => x - y), "home nights", null);
+}
+
 export function planTrips(a: Answers, k: Knowledge): PlanResult {
   const t0 = performance.now();
   const p = toProfile(a); // bad input is refused, not changed (research §21)
   // Every trip starts and ends at the airport (the gateway): excluding it is bad input, refused (research §21). Found by the
   // Task 10 property test: every night count failed, so one call took 55-90 s and gave no trip.
   for (const s of p.exclude) if (k.stops[s]?.region === "gateway") throw new RangeError(`${s} is where every trip starts and ends; it cannot be excluded`);
+  // a stop both asked for and excluded is bad input, refused (final review I4)
+  for (const s of p.include) if (p.exclude.includes(s)) throw new RangeError(`${s} is both asked for and excluded`);
   const acc: Acc = { routesTried: 0, built: 0, passed: 0, cut: false, diagnostics: [] };
-  let cands: Cand[] = [];
-  let closest: Reason | null = null;
-  if (p.nights != null) {
-    const asked = p.nights;
-    cands = attempt(p, asked, k, acc);
-    // the closest nights that work: -1, +1, -2, +2 … within 3-35 (S07-15)
-    for (let d = 1; !cands.length && d <= MAX_NIGHTS - MIN_NIGHTS; d++) {
-      for (const n of [asked - d, asked + d]) {
-        if (cands.length || n < MIN_NIGHTS || n > MAX_NIGHTS) continue;
-        cands = attempt(p, n, k, acc);
-        if (cands.length) {
-          closest = { key: "closestNights", params: { asked, nights: n } };
-          acc.diagnostics.push({ stage: "nights", at: `nights ${asked}`, detail: `no trip; closest ${n}` });
-        }
-      }
-    }
-  } else {
-    // in-season skeletons first; out of season only when none gives a trip (S06-08)
-    for (const inSeason of [true, false]) {
-      if (cands.length) break;
-      for (const [n, only] of [...homeNights(p, k, inSeason)].sort((x, y) => x[0] - y[0])) cands.push(...attempt(p, n, k, acc, only));
-    }
+  let { cands, closest } = search(p, k, acc);
+  // Nothing builds with the asked stops: plan without them and say why in each trip ("stop <id>: …", as includedStops reads it;
+  // final review I4). The conflicts tell the guest; the status is alternatives.
+  let dropped: string[] = [];
+  if (!cands.length && p.include.length) {
+    acc.diagnostics.push({ stage: "routing", at: `include ${p.include.join(",")}`, detail: "no trip with the asked stops; planned without them" });
+    ({ cands, closest } = search({ ...p, include: [] }, k, acc));
+    dropped = p.include;
+    const lines = dropped.map((s) => `${stopKey(s)}: no trip with a night here fits your answers`);
+    cands = cands.map((c) => ({ ...c, it: { ...c.it, provisional: [...c.it.provisional, ...lines] } }));
   }
 
   // one candidate per itinerary id (the first found); when some keep every must-do and chip, only those (research §13)
@@ -139,10 +166,12 @@ export function planTrips(a: Answers, k: Knowledge): PlanResult {
     for (const c of p.chips) {
       if (!chipKept(best.it, c, k)) conflicts.push({ key: "chipMissing", params: { chip: chipName(c.slice("chip-".length), k), month: p.month != null ? MONTHS[p.month] : "your month" } });
     }
+    for (const s of dropped) conflicts.push({ key: "includeMissing", params: { stop: s } });
     if (p.month == null) conflicts.push({ key: "provisionalMonth", params: {} });
   }
   const whole = options.map((o) => byId.get(o.itinerary.id)!).filter((c) => c.it.totalNights === target && keepsAll(c, k));
   const status: PlanResult["status"] = !options.length ? "needs-assistance"
+    : dropped.length ? "alternatives"
     : whole.some((c) => !c.it.provisional.length) ? "exact"
     : whole.length ? "provisional"
     : "alternatives";

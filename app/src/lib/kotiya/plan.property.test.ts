@@ -51,15 +51,24 @@ const answersArb = () => fc.constantFrom(...WHOS).chain((who) => fc.record({
   who: fc.constant(who), ages: agesFor(who),
   tiles: fc.uniqueArray(fc.constantFrom(...FEELINGS), { minLength: 0, maxLength: 3 }),
   month: fc.option(fc.integer({ min: 0, max: 11 }), { nil: null }),
-  nights: fc.integer({ min: 3, max: 35 }),
+  // null = home (no nights asked; final review I4)
+  nights: fc.option(fc.integer({ min: 3, max: 35 }), { nil: null, freq: 5 }),
+  // an arrival date sets the month (profile reads it from the text)
+  start: fc.option(fc.integer({ min: 1, max: 12 }).map((m) => `2027-${String(m).padStart(2, "0")}-15`), { nil: null, freq: 4 }),
   pace: fc.option(fc.constantFrom("relaxed" as const, "balanced" as const, "active" as const), { nil: undefined }),
   needs: fc.subarray(["noclimb" as const, "easy" as const]),
   mustDo: fc.array(fc.constantFrom(...liveThings), { minLength: 0, maxLength: 1 }),
   exclude: fc.array(fc.constantFrom(...stayStops), { minLength: 0, maxLength: 1 }),
-})).map((r): Answers => ({ ...r, tiles: [...r.tiles], start: null }));
+  include: fc.array(fc.constantFrom(...stayStops), { minLength: 0, maxLength: 1 }),
+  chips: fc.subarray(["surf", "snorkel", "birds", "train"], { maxLength: 1 }),
+  earlyFlight: fc.boolean(),
+  been: fc.boolean(),
+  // a stop both asked for and excluded is refused (RangeError): never drawn together
+})).map((r): Answers => ({ ...r, tiles: [...r.tiles], include: r.include.filter((s) => !r.exclude.includes(s)) }));
 
-/** Complex request (S12-16): a must-do, or 21 nights or more. */
-const complex = (a: Answers) => (a.mustDo?.length ?? 0) > 0 || (a.nights ?? 0) >= 21;
+/** Complex request (S12-16): a must-do, or 21 nights or more; here also an asked stop or home (no nights), which may search
+ * other nights (builder reading, final review I4). */
+const complex = (a: Answers) => (a.mustDo?.length ?? 0) > 0 || (a.nights ?? 0) >= 21 || (a.include?.length ?? 0) > 0 || a.nights == null;
 
 /** Every rule the brief asks of one answer set; throws with the answers on the first break. */
 function check(a: Answers, res: PlanResult, kk: Knowledge = k) {

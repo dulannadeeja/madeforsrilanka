@@ -106,6 +106,45 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expect(generated).toBeGreaterThan(0);
   }, 120_000);
 
+  it("include: a stop both asked for and excluded is refused (final review I4)", () => {
+    expect(() => planTrips({ ...couple, include: ["kandy"], exclude: ["kandy"] }, k)).toThrow(RangeError);
+  });
+
+  it("include: home in May with wildlife and Hikkaduwa, home in May with Haputale, 10 nights in January with Wilpattu all give trips (final review I4)", () => {
+    const cases: Answers[] = [
+      { who: "couple", ages: [35, 33], tiles: ["wild"], nights: null, month: 4, start: null, include: ["hikkaduwa"] },
+      { who: "couple", ages: [35, 33], tiles: ["beach"], nights: null, month: 4, start: null, include: ["haputale"] },
+      { ...couple, nights: 10, month: 0, include: ["wilpattu"] },
+    ];
+    for (const a of cases) {
+      const res = planTrips(a, k);
+      expect(res.status, JSON.stringify(a)).not.toBe("needs-assistance");
+      expectChecked(a, res);
+      const stop = a.include![0];
+      for (const o of res.options) {
+        const kept = o.itinerary.stays.some((s) => s.stop === stop);
+        expect(kept || o.itinerary.provisional.some((x) => x.startsWith(`stop ${stop}: `)), `${stop} ${JSON.stringify(a)}`).toBe(true);
+      }
+    }
+  }, 120_000);
+
+  it("include: a stop no trip can stay at is left out with a why line, a conflict and status alternatives (final review I4)", () => {
+    const kk: Knowledge = structuredClone(k);
+    kk.stops.hikkaduwa.months[0] = { score: 0, closed: true };
+    const a: Answers = { ...couple, nights: 10, month: 0, include: ["hikkaduwa"] };
+    const res = planTrips(a, kk);
+    expect(res.options.length).toBeGreaterThan(0);
+    for (const o of res.options) {
+      const g = guestOf({ ...toProfile({ ...a, nights: null }), nights: o.itinerary.totalNights });
+      expect(validate(o.itinerary, kk, g)).toEqual([]);
+      expect(o.itinerary.provisional.some((x) => x.startsWith("stop hikkaduwa: "))).toBe(true);
+    }
+    expect(res.conflicts).toContainEqual({ key: "includeMissing", params: { stop: "hikkaduwa" } });
+    res.conflicts.forEach(expectReason);
+    expect(res.status).toBe("alternatives");
+    expect(res.trace.ms).toBeLessThan(5000);
+  }, 120_000);
+
   it("searchComplete is false when the route search hit candidateLimit, true when it did not", () => {
     expect(planTrips(couple, k).searchComplete).toBe(false); // 14 nights: 300 routes found, the list was cut
     expect(planTrips({ ...couple, nights: 3 }, k).searchComplete).toBe(true);
