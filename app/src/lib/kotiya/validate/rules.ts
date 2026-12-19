@@ -67,12 +67,15 @@ const TRAIN_TO = "ella";
 
 const thingsOf = (it: Itinerary) => it.days.flatMap((d) => d.items.map((i) => ({ id: i.thing, day: d.n, stop: d.stop })));
 
-/** The day's data in the shape the trip page counts with (day-load.ts): legs both ways, the stops' coordinates and the things' map points. */
+/** The day's data in the shape the trip page counts with (day-load.ts): legs both ways, the stops' coordinates, the things' own
+ * time and map points. */
 export function loadData(k: Knowledge): LoadData {
   const legs: Record<string, Leg> = {};
   for (const l of k.legs) { legs[l.a + "|" + l.b] = { km: l.km, minutes: l.minutes }; legs[l.b + "|" + l.a] = { km: l.km, minutes: l.minutes }; }
   const things: LoadData["things"] = {};
-  for (const x of Object.values(k.things)) things[x.id] = { timeText: x.timeText, driveStop: x.driveStop, driveMinutes: x.driveMinutes };
+  // a thing's own minutes (Kotiya 2.0 data) win over its label: the Ella train is 210 minutes, its "7 h" label stays for
+  // today's site (Dulan 2026-12-19, answer 5); the day-load rule reads "<n> min" as n minutes
+  for (const x of Object.values(k.things)) things[x.id] = { timeText: x.minutes != null ? `${x.minutes} min` : x.timeText, driveStop: x.driveStop, driveMinutes: x.driveMinutes };
   const coords: LoadData["coords"] = {}, points: NonNullable<LoadData["points"]> = {};
   for (const s of Object.values(k.stops)) coords[s.id] = s.lat != null && s.lng != null ? [s.lat, s.lng] : null;
   for (const x of Object.values(k.things)) points[x.id] = { lat: x.lat, lng: x.lng };

@@ -1,6 +1,6 @@
 # Kotiya 2.0 traceability: research rules → our rules → tests
 
-Made by `app/scripts/traceability.ts` (`npm run traceability` in `app/`); do not edit by hand. Rules version 2.6.0.
+Made by `app/scripts/traceability.ts` (`npm run traceability` in `app/`); do not edit by hand. Rules version 2.6.1.
 Research ids: `research/kotiya-2/master-discussion-2026-12-18.md` §17. Our rules: `app/src/lib/kotiya/rules/registry.ts`.
 Tests: Kotiya 2.0 test titles that start with the rule id (file under `app/src/lib/kotiya/`).
 

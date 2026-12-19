@@ -121,6 +121,17 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     for (const o of planTrips(a, k).options) expect(o.itinerary.provisional.some((x) => x.startsWith("first "))).toBe(false);
   });
 
+  it("the Ella train (3.5 h, Dulan 2026-12-19, answer 5): tea then history, February, 7 nights: Best match goes into Ella by the train", () => {
+    const a: Answers = { who: "couple", ages: [35, 33], tiles: ["tea", "hist"], nights: 7, month: 1, start: null };
+    const res = planTrips(a, k);
+    expectChecked(a, res);
+    const best = res.options[0].itinerary;
+    const day = best.days.find((d) => d.items.some((i) => i.thing === "train"));
+    expect(day?.stop).toBe("ella");
+    expect(day?.from).not.toBe("ella");
+    expect(best.provisional).toContain("train: tickets to confirm");
+  });
+
   it("kidsOnly: a family with a 2-year-old (adventure + wildlife, February, 10 nights) gets only things good with kids (final review I2)", () => {
     const a: Answers = { who: "family", ages: [38, 36, 2], tiles: ["adv", "wild"], nights: 10, month: 1, start: null };
     const res = planTrips(a, k);

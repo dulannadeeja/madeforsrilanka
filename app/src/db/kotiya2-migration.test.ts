@@ -225,3 +225,22 @@ it("0065 moves Ahangama to the draft point; the seed agrees; safe twice", async 
   for (const s of m65) await pg.exec(s);
   expect(await point()).toEqual({ lat: 1, lng: 2 }); // guarded: only the old point changes
 }, 60_000);
+
+it("0066 gives the Ella train its Kotiya 2.0 time, 210 minutes; the label of today's site stays; the seed agrees; safe twice (Dulan 2026-12-19, answer 5)", async () => {
+  const pg = new PGlite(), db = drizzle(pg, { schema: t });
+  await migrate(db, { migrationsFolder: "src/db/migrations" });
+  const train = async () => (await pg.query<{ minutes: number | null; time_text: string | null }>(`SELECT minutes, time_text FROM experiences WHERE id = 'train'`)).rows[0];
+  expect((await train())?.minutes ?? 210).toBe(210); // migrate only (when the migrations hold the thing)
+  await seed(db);
+  expect(await train()).toEqual({ minutes: 210, time_text: "7 h" }); // migrate + seed; Kotiya 1's label is not changed
+  const others = async () => JSON.stringify((await pg.query(`SELECT id, minutes, time_text FROM experiences WHERE id <> 'train' ORDER BY id`)).rows);
+  const o = await others();
+  const m66 = sqlOf(/^0066_.*\.sql$/);
+  await pg.exec(`UPDATE experiences SET minutes = NULL WHERE id = 'train'`); // the live database before 0066
+  for (let i = 0; i < 2; i++) for (const s of m66) await pg.exec(s);
+  expect(await train()).toEqual({ minutes: 210, time_text: "7 h" });
+  expect(await others()).toBe(o);
+  await pg.exec(`UPDATE experiences SET minutes = 200 WHERE id = 'train'`);
+  for (const s of m66) await pg.exec(s);
+  expect((await train()).minutes).toBe(200); // guarded: a time set by hand stays
+}, 60_000);

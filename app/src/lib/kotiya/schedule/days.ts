@@ -167,7 +167,7 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     if (here) return { id, cost, enRoute: false };
     const ls = d.move && !d.airport ? legStopOf(d, id) : undefined;
     if (!ls || d.road > EN_ROUTE_ROAD * DRIVE_LIMIT || d.items.filter((x) => x.enRoute).length >= SOFT.legStopsMax.value) return null;
-    const own = labelMinutes(k.things[id]?.timeText);
+    const own = k.things[id]?.minutes ?? labelMinutes(k.things[id]?.timeText);
     // its hand-entered detour, and never less than the checker counts for it
     return { id, cost: { total: Math.max(own + ls.extra, cost.total), drive: Math.max(ls.extra, cost.drive) }, enRoute: true };
   }

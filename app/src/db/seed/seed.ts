@@ -68,6 +68,8 @@ export async function seed(db: Db) {
     // Kotiya 2.0 catalogue layers (migration 0064; builder choices, to confirm with Dulan): a live thing with no price is offered as a discovery; the 2 train rides need booking; the 3 removed products are editorial.
     await tx.update(t.experiences).set({ offer: "discovery" }).where(and(eq(t.experiences.status, "live"), isNull(t.experiences.fromPriceUsd)));
     await tx.update(t.experiences).set({ needsBooking: true }).where(inArray(t.experiences.id, ["train", "coast-train-colombo-galle"]));
+    // The Ella train, Nanu Oya to Ella, takes about 3.5 hours (Dulan 2026-12-19, answer 5; migration 0066). Kotiya 2.0 reads minutes; today's site keeps its "7 h" label.
+    await tx.update(t.experiences).set({ minutes: 210 }).where(eq(t.experiences.id, "train"));
     await tx.update(t.experiences).set({ offer: "editorial" }).where(inArray(t.experiences.id, ["spice-garden-matale", "lotus-tower", "kandy-dance-show"]));
     // Ticket costs of included activities (seed/ticket-prices.json): the first 18, and since 2026-12-12 the thing each trip is named for (migration 0038).
     for (const [id, k] of Object.entries(TICKETS)) if (Array.isArray(k) && typeof k[0] === "number")

@@ -11,7 +11,7 @@ import { guestOf, toProfile, type Answers, type Profile } from "../profile/profi
 import { SOFT } from "../rules/soft";
 import { candidateRoutes, nearThings, type Route } from "../routing/routes";
 import { splitNights } from "../nights/split";
-import { loadData } from "../validate/rules";
+import { loadData, roadOf as checkerRoad } from "../validate/rules";
 import { validate } from "../validate/validate";
 import type { Itinerary, ItineraryDay } from "../types";
 import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
@@ -322,21 +322,38 @@ describe("scheduleDays (Kotiya 2.0 day scheduler, plan 2026-12-17 phase 3 task 6
     const p = prof({ who: "slow", tiles: ["tea"], chips: ["train"], mustDo: ["tooth"] });
     expect(p.pace).toBe("relaxed");
     // no airport night: the coast train (near the airport) would answer the chip within the Relaxed day
-    const r = route(["kandy", "nuwara", "ella"], k);
-    const s = scheduleDays(r, [2, 2, 3], p, k);
+    // Kandy -> Ella: the drive to the station (190) and the 3.5 h train (210) are over the Relaxed day (360)
+    const r = route(["kandy", "ella"], k);
+    const s = scheduleDays(r, [3, 4], p, k);
     const day = s.days.find((d) => d.items.some((i) => i.thing === "train"));
     expect(day).toBeDefined();
     const l = loadOf(day!, k);
-    expect(l.total).toBeGreaterThan(p.dayCap); // the 7 h train does not fit the Relaxed day: it used the second try
+    // the checker's road of the day: the drive to the station near Nuwara Eliya (Kandy -> Nuwara Eliya)
+    expect(checkerRoad(day!, k) + l.total).toBeGreaterThan(p.dayCap); // over the Relaxed day: it used the second try
     expect(l.total).toBeLessThanOrEqual(DAY_LIMIT);
     expect(l.drive).toBeLessThanOrEqual(DRIVE_LIMIT);
     expect(thingsIn(s)).toContain("tooth");
     expect(s.provisional).toContain("train: tickets to confirm");
     // with an airport night the coast train fits the Relaxed day and answers the chip first
-    const a = scheduleDays(route(["kandy", "nuwara", "ella"], k, { airportNight: true }), [1, 2, 2, 2], p, k);
+    const a = scheduleDays(route(["kandy", "ella"], k, { airportNight: true }), [1, 3, 3], p, k);
     expect(thingsIn(a)).toContain("coast-train-colombo-galle");
     const it = itinerary(s, r, { ...p, nights: 7 });
     expect(validate(it, k, guestOf({ ...p, nights: 7 })).filter((v) => v.rule === "chipKept" || v.rule === "mustDoKept")).toEqual([]);
+  });
+
+  it("the Ella train takes 3.5 hours (Dulan 2026-12-19, answer 5): a Relaxed tea guest going Nuwara Eliya -> Ella takes it, no chip needed", () => {
+    expect(k.things.train.minutes).toBe(210);
+    expect(k.things.train.timeText).toBe("7 h"); // today's site keeps its label (Kotiya 1 is frozen)
+    expect(thingLoad("train", "ella", loadData(k), "nuwara")).toEqual({ total: 210, drive: 0 });
+    const p = prof({ who: "slow", tiles: ["tea"], month: 1 });
+    expect(p.pace).toBe("relaxed");
+    const r = route(["nuwara", "ella", "udawalawe"], k, { airportNight: true, airportLastNight: true });
+    const s = scheduleDays(r, [1, 2, 2, 1, 1], p, k);
+    const day = s.days.find((d) => d.items.some((i) => i.thing === "train"));
+    expect(day && `${day.from}>${day.stop}`).toBe("nuwara>ella");
+    expect(loadOf(day!, k).total).toBeLessThanOrEqual(p.dayCap); // within the Relaxed day, the first try
+    const it = itinerary(s, r, { ...p, nights: 7 });
+    expect(validate(it, k, guestOf({ ...p, nights: 7 }))).toEqual([]);
   });
 
   it("a thing and its parent never both go into one trip", () => {
@@ -386,8 +403,8 @@ describe("scheduleDays (Kotiya 2.0 day scheduler, plan 2026-12-17 phase 3 task 6
     // and by hand: Kandy, Nuwara Eliya, Ella: the train is on Nuwara Eliya -> Ella, never on Kandy -> Nuwara Eliya
     const s = scheduleDays(route(["kandy", "nuwara", "ella"], k, { airportNight: true }), [1, 2, 2, 2], prof({ tiles: ["tea"], chips: ["train"] }), k);
     expect(s.days.filter((d) => d.items.some((i) => i.thing === "train")).map((d) => `${d.from}>${d.stop}`)).toEqual(["nuwara>ella"]);
-    // on the seeded routes the day into Ella mostly starts far from the station, so the 7 h train rarely fits there
-    expect(seen).toBeGreaterThanOrEqual(0);
+    // with the 3.5 h train (Dulan 2026-12-19, answer 5) the seeded routes plan it too
+    expect(seen).toBeGreaterThan(0);
   });
 
   it("Relaxed reserve: a must-do that fits the pace keeps every full day's reserve", () => {
