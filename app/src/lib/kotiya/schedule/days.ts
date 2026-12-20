@@ -12,9 +12,9 @@ import { FEELINGS, type Profile } from "../profile/profile";
 import { nearThings, type Route } from "../routing/routes";
 import { SOFT } from "../rules/soft";
 import { loadData } from "../validate/rules";
-import type { DayItem, ItineraryDay, ItineraryStay } from "../types";
+import type { DayItem, ItineraryDay, ItineraryStay, Substitution, Unresolved } from "../types";
 
-export type Schedule = { stays: ItineraryStay[]; days: ItineraryDay[]; extras: Record<string, string[]>; provisional: string[] };
+export type Schedule = { stays: ItineraryStay[]; days: ItineraryDay[]; extras: Record<string, string[]>; provisional: string[]; substitutions: Substitution[]; unresolved: Unresolved[] };
 
 type Load = { total: number; drive: number };
 /** dest: done at the night's stop (after arriving, on a moving day); else on the road (the start stop, en route, the train). */
@@ -218,22 +218,28 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
   const trains = trainWanted ? [...REPLACES_DRIVE].filter(wanted) : [];
   const pool = new Set<string>([...Object.values(cand).flatMap((s) => [...s]), ...enRoute, ...trains]);
   const provisional: string[] = [];
+  const substitutions: Substitution[] = [];
+  const unresolved: Unresolved[] = [];
   const total = nights.reduce((a, n) => a + n, 0);
 
   const month = p.month != null ? MONTHS[p.month] : "";
-  /** Why a must-do is not in the trip, in plain words (the real cause first). */
-  const whyNot = (m: string, id: string | undefined): string => {
+  /** Why a must-do is not in the trip: the typed reason the checker tests (WP1-05) and its plain words (the real cause first). */
+  const whyNot = (m: string, id: string | undefined): { u: Unresolved; text: string } => {
+    const u = (reason: Unresolved["reason"], text: string, more: Partial<Unresolved> = {}) => ({ u: { kind: "mustDo" as const, ref: m, reason, ...(id && id !== m ? { via: id } : {}), ...more }, text });
     const t = k.things[m];
-    if (!t || !plannable(t)) return "no longer offered";
-    if (p.month != null && closedIn(t, p.month) && !id) return `closed in ${month}`;
+    if (!t || !plannable(t)) return u("notOffered", "no longer offered");
+    if (p.month != null && closedIn(t, p.month) && !id) return u("closed", `closed in ${month}`);
     const x = k.things[id ?? m];
     const youngest = p.ages.length ? Math.min(...p.ages) : Infinity;
-    if (x.minAge != null && youngest < x.minAge) return `from age ${x.minAge}`;
-    if (!kidsOk(x, p.ages)) return "not for young children";
-    if ((p.needs.includes("noclimb") && x.effort === "Hard") || (p.needs.includes("easy") && x.effort === "Moderate")) return "too hard for the walking you chose";
-    if (x.tags.ayur === "primary" && !p.tiles.includes("ayur")) return "an Ayurveda treatment, only with the Ayurveda tile";
-    if (clash(x.id)) { const other = used.find((u) => u === x.parent || k.things[u]?.parent === x.id) ?? x.parent; return `${other} is already in the trip`; }
-    return `does not fit in ${total} nights`;
+    if (x.minAge != null && youngest < x.minAge) return u("age", `from age ${x.minAge}`);
+    if (!kidsOk(x, p.ages)) return u("kids", "not for young children");
+    if ((p.needs.includes("noclimb") && x.effort === "Hard") || (p.needs.includes("easy") && x.effort === "Moderate")) return u("tooHard", "too hard for the walking you chose");
+    if (x.tags.ayur === "primary" && !p.tiles.includes("ayur")) return u("ayurTileOnly", "an Ayurveda treatment, only with the Ayurveda tile");
+    if (clash(x.id)) {
+      const other = used.find((u) => u === x.parent || k.things[u]?.parent === x.id) ?? x.parent;
+      return u("alreadyIn", `${other} is already in the trip`, other ? { other } : {});
+    }
+    return u("noFit", `does not fit in ${total} nights`);
   };
   // must-dos first (S03-05), as asked or as their open alternative
   for (const m of p.mustDo) {
@@ -244,11 +250,16 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     pool.delete(m);
     if (id) pool.delete(id);
     if (id && (used.includes(id) || (!clash(id) && (place(id, false) || place(id, true))))) {
-      // the checker's mustDoKept needs the reason when the alternative stands in for it
-      if (id !== m) provisional.push(`${m}: closed in the trip's month, ${id} instead`);
+      // the checker's mustDoKept reads the typed record (WP1-05); the line is for people
+      if (id !== m) {
+        substitutions.push({ kind: "mustDo", ref: m, replacedBy: id, reason: "closed", authority: "rule" });
+        provisional.push(`${m}: closed in the trip's month, ${id} instead`);
+      }
       continue;
     }
-    provisional.push(`${m}: ${whyNot(m, id)}`);
+    const w = whyNot(m, id);
+    unresolved.push(w.u);
+    provisional.push(`${m}: ${w.text}`);
   }
   // then each ticked chip (Q3): the guest asked for it, so its best thing gets the must-do's second try within the hard limits
   // when no thing of the chip fits the pace caps; it comes after the must-dos, so it never takes their place (controller ruling 2026-12-18)
@@ -260,9 +271,10 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     if (got) { pool.delete(got); continue; }
     // nothing of the chip in the trip: say why (controller ruling 2026-12-18), as chipKept asks
     const atRoute = Object.values(k.things).filter((t) => `chip-${t.chip}` === c && plannable(t) && r.bases.some((b) => nearBase(t, b.stop)));
-    const why = ids.length ? `does not fit in ${total} nights`
-      : atRoute.length && p.month != null && atRoute.every((t) => closedIn(t, p.month!)) ? `no open place in ${month}`
-      : atRoute.length ? "not for this group" : "no place on this route";
+    const [reason, why]: [Unresolved["reason"], string] = ids.length ? ["noFit", `does not fit in ${total} nights`]
+      : atRoute.length && p.month != null && atRoute.every((t) => closedIn(t, p.month!)) ? ["noOpenPlace", `no open place in ${month}`]
+      : atRoute.length ? ["notForGroup", "not for this group"] : ["noPlaceOnRoute", "no place on this route"];
+    unresolved.push({ kind: "chip", ref: c, reason });
     provisional.push(`${c}: ${why}`);
   }
   // then the best thing by value, highest first (ties by id)
@@ -288,13 +300,22 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
   });
   for (const d of out) for (const i of d.items) if (k.things[i.thing]?.needsBooking) provisional.push(`${i.thing}: tickets to confirm`);
 
-  // extras: per base, the next 2 suitable things by value that are not in the days (S03-04)
+  // extras: per base, the next 2 suitable things by value that are not in the days (S03-04), and only those that one day of the
+  // stay can take within the hard limits and the time line (WP1-05, audit A13: 38% fitted no day). Not the free day (it stays
+  // free) and not the flight home.
+  const fits = (b: string, id: string) => days.some((d) => {
+    if (d.stop !== b) return false;
+    const x = slot(d, id); // null on the free day and the flight home
+    if (!x) return false;
+    const l = dayLoad(d, x);
+    return l.minutes <= DAY_LIMIT && l.driving <= DRIVE_LIMIT;
+  });
   const extras: Record<string, string[]> = {};
   for (const b of Object.keys(cand)) {
-    extras[b] = [...cand[b]].filter((id) => !clash(id))
+    extras[b] = [...cand[b]].filter((id) => !clash(id) && fits(b, id))
       .map((id) => ({ id, v: thingValue(id, p, k, used) }))
       .sort((a, c) => c.v - a.v || cmp(a.id, c.id))
       .slice(0, 2).map((x) => x.id);
   }
-  return { stays, days: out, extras, provisional: [...new Set(provisional)] };
+  return { stays, days: out, extras, provisional: [...new Set(provisional)], substitutions, unresolved };
 }

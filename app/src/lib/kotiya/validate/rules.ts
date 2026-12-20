@@ -1,6 +1,6 @@
 // The hard rules of the independent checker (plan 2026-12-17, task 4). Each rule reads only the
 // Itinerary, the Knowledge and the Guest: it never calls the engine that built the trip (S10-06).
-import type { Itinerary, ItineraryDay } from "../types";
+import type { CommitKind, Itinerary, ItineraryDay, MissReason, Substitution, Unresolved } from "../types";
 import { CHILD_UNDER, closedIn, kidsOk, plannable, type Knowledge, type KStop, type KThing } from "../knowledge/types";
 import { legOf } from "../knowledge/load";
 import { monthOfDay } from "../dates";
@@ -30,11 +30,71 @@ export type HardRule = {
 };
 
 /**
- * The trip "says why" (the Itinerary has no reason field): `provisional` holds "<key>: <reason>". Things and stops may share an id
- * (the thing yala, the stop yala), so the keys differ by kind (final review M1): a thing is "<id>", a stop is "stop <id>", a chip
- * is "chip-<x>", a first tile is "first <tile>". One kind's line never explains another kind's rule.
+ * The trip says why it does not keep a commitment only with a typed record (WP1-05; R10.05, Q12.5, audit A04): free text in
+ * `provisional` never counts. Each kind takes only its own reason keys; a reason the checker can test from the Knowledge and the
+ * Guest is tested (a thing called closed must be closed, one "already in the trip" must clash with a planned thing). "noFit"
+ * (does not fit in the nights) and the route-level reasons are taken as given: proving them needs the search.
  */
-const whyGiven = (it: Itinerary, key: string) => it.provisional.some((p) => p.startsWith(key + ":") && p.slice(key.length + 1).trim() !== "");
+const MISS: Record<CommitKind, readonly MissReason[]> = {
+  mustDo: ["notOffered", "closed", "age", "kids", "tooHard", "ayurTileOnly", "alreadyIn", "noFit"],
+  chip: ["noFit", "noOpenPlace", "notForGroup", "noPlaceOnRoute"],
+  include: ["noTripFits"],
+  firstTile: ["noTripFits"],
+  stopNights: ["longStay"], // no engine writes it yet: a stay over a not-strict maximum still fails (as before WP1-05)
+};
+const plannedIds = (it: Itinerary) => new Set(it.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing)));
+/** Closed in the trip's month or on any of its days (WP1-02: a trip over a month end). */
+const closedOnTrip = (t: KThing, it: Itinerary, g: Guest) =>
+  (g.month != null && closedIn(t, g.month)) || it.days.some((d) => { const m = monthOfDay(it.start, it.month, d.n); return m != null && closedIn(t, m); });
+const youngestOf = (g: Guest) => (g.ages.length ? Math.min(...g.ages) : Infinity);
+const tooHardFor = (t: KThing, g: Guest) => { const n = g.needs ?? []; return (n.includes("noclimb") && t.effort === "Hard") || (n.includes("easy") && t.effort === "Moderate"); };
+/** A reason about the guest or the month, true for this thing. */
+function reasonTrue(r: MissReason | Substitution["reason"], t: KThing, it: Itinerary, g: Guest): boolean {
+  if (r === "closed") return closedOnTrip(t, it, g);
+  if (r === "age") return t.minAge != null && youngestOf(g) < t.minAge;
+  if (r === "kids") return !kidsOk(t, g.ages);
+  if (r === "tooHard") return tooHardFor(t, g);
+  return false;
+}
+/** The things reachable from `id` through openInstead (a stand-in of a stand-in, at most 3 steps). */
+function standIns(id: string, k: Knowledge): Set<string> {
+  const out = new Set<string>();
+  let edge = [id];
+  for (let i = 0; i < 3 && edge.length; i++) {
+    edge = edge.flatMap((x) => k.things[x]?.openInstead ?? []).filter((x) => !out.has(x) && x !== id);
+    edge.forEach((x) => out.add(x));
+  }
+  return out;
+}
+/** A must-do is done as another thing: the stand-in is planned, is one of its open alternatives, and the reason is true. */
+export function swapKept(it: Itinerary, k: Knowledge, g: Guest, m: string): boolean {
+  const t = k.things[m];
+  if (!t) return false;
+  const inTrip = plannedIds(it);
+  return (it.substitutions ?? []).some((s) => s.ref === m && s.kind === "mustDo" && inTrip.has(s.replacedBy) && standIns(m, k).has(s.replacedBy) && reasonTrue(s.reason, t, it, g));
+}
+/** The trip says, with a reason key of the right kind that holds, why it does not keep this commitment. */
+export function missSaid(it: Itinerary, k: Knowledge, g: Guest, kind: CommitKind, ref: string): boolean {
+  return (it.unresolved ?? []).some((u) => u.kind === kind && u.ref === ref && MISS[kind].includes(u.reason) && missTrue(u, it, k, g));
+}
+function missTrue(u: Unresolved, it: Itinerary, k: Knowledge, g: Guest): boolean {
+  if (u.kind !== "mustDo") return true;
+  const t = k.things[u.ref];
+  if (u.reason === "notOffered") return !t || !plannable(t);
+  if (!t || !plannable(t)) return false;
+  if (u.reason === "closed") return closedOnTrip(t, it, g);
+  if (u.reason === "noFit") return true;
+  // the other reasons are about the thing that was tried: the must-do, or its open alternative (`via`) when it is closed
+  if (u.via != null && !(standIns(u.ref, k).has(u.via) && closedOnTrip(t, it, g))) return false;
+  const x = k.things[u.via ?? u.ref];
+  if (!x) return false;
+  if (u.reason === "ayurTileOnly") return x.tags.ayur === "primary";
+  if (u.reason === "alreadyIn") {
+    const o = u.other;
+    return o != null && plannedIds(it).has(o) && (o === x.parent || k.things[o]?.parent === x.id);
+  }
+  return reasonTrue(u.reason, x, it, g);
+}
 /** The key of a stop's why line. */
 export const stopKey = (id: string) => `stop ${id}`;
 
@@ -116,15 +176,15 @@ export const HARD: HardRule[] = [
   },
   {
     id: "stopNights", kind: "conditional", ref: "C01, C02", decided: "S02-04, S02-05, S07-02; airport per stay: controller ruling 2026-12-18, to confirm with Dulan",
-    says: "Nights at a stop stay between its minimum and maximum. Over the maximum only when the maximum is not strict and the stay says why. The airport is a gateway visited at both ends: each airport stay is checked on its own.",
-    check: (it, k) => {
+    says: "Nights at a stop stay between its minimum and maximum. Over the maximum only when the maximum is not strict and the trip gives the typed reason (longStay). The airport is a gateway visited at both ends: each airport stay is checked on its own.",
+    check: (it, k, g) => {
       // the airport stays one by one (arrival and departure nights are two visits); every other stop by its total nights
       const counts: [string, number][] = [...Object.entries(nightsAt(it)).filter(([id]) => id !== AIRPORT), ...it.stays.filter((s) => s.stop === AIRPORT).map((s): [string, number] => [s.stop, s.nights])];
       return [...new Set(counts.filter(([id, n]) => {
         const s = k.stops[id];
         if (!s) return false;
         if (s.minNights != null && n < s.minNights) return true;
-        return s.maxNights != null && n > s.maxNights && (s.maxStrict || !whyGiven(it, stopKey(id)));
+        return s.maxNights != null && n > s.maxNights && (s.maxStrict || !missSaid(it, k, g, "stopNights", id));
       }).map(([id]) => id))];
     },
   },
@@ -240,11 +300,12 @@ export const HARD: HardRule[] = [
   },
   {
     id: "mustDoKept", kind: "hard", ref: "H12", decided: "S09-12",
-    says: "Every must-do thing is planned in the days, or the trip says why it is not (a stay at a stop of the same id does not count).",
-    check: (it, _k, g) => {
-      // a must-do is a thing: planned in the days, never "kept" by a stay at a stop of the same id (final review M1)
-      const inTrip = new Set(thingsOf(it).filter((x) => x.id !== "free").map((x) => x.id));
-      return g.mustDo.filter((id) => !inTrip.has(id) && !whyGiven(it, id));
+    says: "Every must-do thing is planned in the days, or done as one of its open alternatives (a typed substitution, its stand-in planned, its reason true), or the trip gives a typed reason that holds (a stay at a stop of the same id does not count; free text never counts).",
+    check: (it, k, g) => {
+      // a must-do is a thing: planned in the days, never "kept" by a stay at a stop of the same id (final review M1); else a typed
+      // substitution whose stand-in is planned, or a typed reason that holds (WP1-05, audit A04)
+      const inTrip = plannedIds(it);
+      return g.mustDo.filter((id) => !inTrip.has(id) && !swapKept(it, k, g, id) && !missSaid(it, k, g, "mustDo", id));
     },
   },
   {
@@ -267,25 +328,25 @@ export const HARD: HardRule[] = [
   },
   {
     id: "includedStops", kind: "hard", ref: "H11", decided: "S09-11",
-    says: "Every stop the guest asked for has a night in the trip, or the trip says why not (a \"stop <id>: …\" line).",
-    check: (it, _k, g) => (g.include ?? []).filter((id) => !nightsAt(it)[id] && !whyGiven(it, stopKey(id))),
+    says: "Every stop the guest asked for has a night in the trip, or the trip gives the typed reason (noTripFits).",
+    check: (it, k, g) => (g.include ?? []).filter((id) => !nightsAt(it)[id] && !missSaid(it, k, g, "include", id)),
   },
   {
     id: "firstTileStop", kind: "conditional", ref: "S02", decided: "decisions.md 2026-12-19 (Dulan, answer 2: the first choice needs a real stop)",
-    says: "When the first feeling tile is Temples and kings, Wildlife, Tea hills or Beaches, the trip has a night in the old cities (region culture), at a safari base, in the hills (region hills) or at a beach stop. Only when no trip with one fits the answers, the trip goes without it and says why (a \"first <tile>: …\" line).",
+    says: "When the first feeling tile is Temples and kings, Wildlife, Tea hills or Beaches, the trip has a night in the old cities (region culture), at a safari base, in the hills (region hills) or at a beach stop. Only when no trip with one fits the answers, the trip goes without it and gives the typed reason (noTripFits).",
     check: (it, k, g) => {
       const tile = g.firstTile;
-      if (!tile || !FIRST_TILE_STOPS[tile] || hasFirstTileStop(it.stays, k, tile) || whyGiven(it, firstTileKey(tile))) return [];
+      if (!tile || !FIRST_TILE_STOPS[tile] || hasFirstTileStop(it.stays, k, tile) || missSaid(it, k, g, "firstTile", tile)) return [];
       return [tile];
     },
   },
   {
     id: "chipKept", kind: "conditional", ref: "H12", decided: "decisions.md 2026-12-17 (Q3)",
-    says: "Each chip the guest tapped has its thing in the trip, or the trip says why not.",
+    says: "Each chip the guest tapped has its thing in the trip, or the trip gives a typed reason of a chip.",
     // g.chips holds the tags as the Profile has them ("chip-surf"); a thing's `chip` is the bare name ("surf") (controller ruling 2026-12-18)
     check: (it, k, g) => {
       const inTrip = new Set(thingsOf(it).map((x) => x.id));
-      return (g.chips ?? []).filter((c) => !Object.values(k.things).some((t) => t.chip != null && `chip-${t.chip}` === c && inTrip.has(t.id)) && !whyGiven(it, c));
+      return (g.chips ?? []).filter((c) => !Object.values(k.things).some((t) => t.chip != null && `chip-${t.chip}` === c && inTrip.has(t.id)) && !missSaid(it, k, g, "chip", c));
     },
   },
   {

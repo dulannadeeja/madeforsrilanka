@@ -82,7 +82,7 @@ const PROFILES: Partial<Answers>[] = [
 function itinerary(s: Schedule, r: Route, p: Profile): Itinerary {
   const it: Omit<Itinerary, "id"> = {
     source: { kind: "built", skeleton: r.skeleton }, name: "test", plainLine: "", start: null, month: p.month,
-    totalNights: s.stays.reduce((a, x) => a + x.nights, 0), stays: s.stays, days: s.days, provisional: s.provisional,
+    totalNights: s.stays.reduce((a, x) => a + x.nights, 0), stays: s.stays, days: s.days, provisional: s.provisional, substitutions: s.substitutions, unresolved: s.unresolved,
     rulesVersion: RULES_VERSION, dataVersion: k.version, algoVersion: ALGO_VERSION,
   };
   return { id: itineraryId(it), ...it };
@@ -205,6 +205,9 @@ describe("scheduleDays (Kotiya 2.0 day scheduler, plan 2026-12-17 phase 3 task 6
     const m = scheduleDays(route(["polonnaruwa"]), [2], prof({ tiles: ["wild"], month: 0, mustDo: ["minneriya"] }), k);
     expect(thingsIn(m)).toContain("hurulu");
     expect(m.provisional).toContain("minneriya: closed in the trip's month, hurulu instead");
+    // the typed record the checker reads (WP1-05)
+    expect(m.substitutions).toEqual([{ kind: "mustDo", ref: "minneriya", replacedBy: "hurulu", reason: "closed", authority: "rule" }]);
+    expect(m.unresolved.filter((u) => u.ref === "minneriya")).toEqual([]);
   });
 
   it("free time: Relaxed and Balanced 4-night stays end with a free full day, Active does not; Balanced 3 nights does not", () => {

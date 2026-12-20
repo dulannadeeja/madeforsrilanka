@@ -84,7 +84,7 @@ export function fromReadyTrip(t: TripDetail, p: Plan, month: number | null, k: K
   const it: Omit<Itinerary, "id"> = {
     source: { kind: "ready", trip: t.slug, variant: p.variant },
     name: t.name, plainLine: t.plainLine ?? "", start: null, month,
-    totalNights: d.nights, stays, days, provisional: [],
+    totalNights: d.nights, stays, days, provisional: [], substitutions: [], unresolved: [],
     rulesVersion: RULES_VERSION, dataVersion: k.version, algoVersion: ALGO_VERSION,
   };
   return { id: itineraryId(it), ...it };

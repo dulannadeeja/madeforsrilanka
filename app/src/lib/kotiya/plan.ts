@@ -9,8 +9,8 @@ import { scoreItinerary, type Score } from "./rank/score";
 import { buildItinerary } from "./repair/repair";
 import { candidateRoutes, nearThings, type Route, type SearchStats } from "./routing/routes";
 import { SOFT } from "./rules/soft";
-import type { Itinerary } from "./types";
-import { FIRST_TILE_STOPS, firstTileKey, hasFirstTileStop, stopKey } from "./validate/rules";
+import type { Itinerary, Unresolved } from "./types";
+import { FIRST_TILE_STOPS, hasFirstTileStop, stopKey } from "./validate/rules";
 import { validate } from "./validate/validate";
 import { ALGO_VERSION, RULES_VERSION, dataVersion } from "./version";
 
@@ -24,9 +24,12 @@ type Acc = { routesTried: number; built: number; passed: number; cut: boolean; d
 const planned = (it: Itinerary) => it.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing));
 const routeText = (r: Route) => `${r.skeleton}|${r.direction}|${r.bases.map((b) => b.stop).join(",")}`;
 
-/** A must-do is kept when it is in the days, or its open alternative stands in for it ("<m>: closed …, <id> instead"). */
-const mustKept = (it: Itinerary, m: string) =>
-  planned(it).includes(m) || it.provisional.some((x) => x.startsWith(`${m}: `) && x.endsWith(" instead"));
+/** A must-do is kept only by a real planned occurrence: itself, or its typed stand-in that is in the days (WP1-05, audit A04).
+ * Every candidate here passed the checker, which tests the substitution's reason and alternative. */
+const mustKept = (it: Itinerary, m: string) => {
+  const ids = planned(it);
+  return ids.includes(m) || it.substitutions.some((s) => s.ref === m && ids.includes(s.replacedBy));
+};
 /** A ticked chip ("chip-surf") is kept when one of its things is in the days. */
 const chipKept = (it: Itinerary, c: string, k: Knowledge) => planned(it).some((id) => `chip-${k.things[id]?.chip}` === c);
 /** Every mandatory thing the guest asked for (must-dos, ticked chips) is in the trip. */
@@ -164,13 +167,14 @@ export function planTrips(a: Answers, k: Knowledge): PlanResult {
     ({ cands, closest } = search({ ...p, include: [] }, k, acc));
     dropped = p.include;
     const lines = dropped.map((s) => `${stopKey(s)}: no trip with a night here fits your answers`);
-    cands = cands.map((c) => ({ ...c, it: { ...c.it, provisional: [...c.it.provisional, ...lines] } }));
+    const miss = dropped.map((s): Unresolved => ({ kind: "include", ref: s, reason: "noTripFits" }));
+    cands = cands.map((c) => ({ ...c, it: { ...c.it, provisional: [...c.it.provisional, ...lines], unresolved: [...c.it.unresolved, ...miss] } }));
   }
 
   // The first tile's stop (Dulan 2026-12-19, answer 2): when some trips have a night at a stop for the first tile, only those.
   // The others carry "first <tile>: …" (repair's assemble) and are shown only when no trip has one.
   const tile = p.surprise ? null : (p.tiles[0] ?? null);
-  const noFirst = (c: Cand) => !!tile && c.it.provisional.some((x) => x.startsWith(`${firstTileKey(tile)}:`));
+  const noFirst = (c: Cand) => !!tile && c.it.unresolved.some((u) => u.kind === "firstTile" && u.ref === tile);
   if (cands.some((c) => !noFirst(c))) cands = cands.filter((c) => !noFirst(c));
   else if (cands.length && tile) acc.diagnostics.push({ stage: "routing", at: `first ${tile}`, detail: "no trip with a stop for the first tile; planned without it" });
 
