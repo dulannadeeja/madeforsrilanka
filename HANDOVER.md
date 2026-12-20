@@ -1,4 +1,4 @@
-# Handover: MadeForSriLanka (2026-12-15)
+# Handover: MadeForSriLanka (2026-12-20)
 
 For the next Claude session (or person). Read this first, then `AGENTS.md`, then `app/AGENTS.md`.
 
@@ -29,46 +29,61 @@ Change order: `decisions.md` → `website/DESIGN.md` → `app/`.
 
 | Item | State |
 | --- | --- |
-| Branch | `refactor/kotiya-rules` (worktree `/home/user/mfsl-build`), pushed |
-| Pull requests | #121 was merged into `development` on 2026-12-15, and the live site is updated. No pull request is open. Branch `docs/no-ai-kotiya` (the no-AI decision, the test plan and this note) is pushed, with no pull request yet |
-| Preview | Vercel preview of the branch builds (READY) and shows the trips |
-| Database | Dulan added a **new Neon database** through the Vercel integration on 2026-12-15 (the old free one hit its quota). `vercel-build` runs `db:setup`, so a build migrates it and fills an empty database. Rows saved only in the old database (call-back requests, sent plans, test quotes) are not in the new one |
-| Tests | `npm run check`: 1,011 tests pass (with the freeze test); `npm run build` passes |
-| Booking | Closed on the live site until `BOOKING_OPEN=1` (see `app/AGENTS.md`). PayHere is in test mode |
-| Trips | 31 live trips. Hotels, prices, tickets and treatments are **samples** until the owner gives real ones |
+| Current work | **Kotiya 2.0, WP1 (correctness)**, on branch `feat/kotiya-2-wp1`, pushed. Worktree used: `/home/user/mfsl-p3` |
+| Branch vs `development` | 9 commits ahead: the WP0 report (`research/kotiya-2/wp0/`), Dulan's WP0 answers, WP1-01 to WP1-05. **No pull request yet.** Open one only when Dulan says yes (target `development`; Dulan merges) |
+| Merged earlier | PRs #121–#125: Kotiya 1 clean-up and freeze, Kotiya 2.0 phases 1–3 (the new engine in `app/src/lib/kotiya/`) |
+| Live site | Still runs **Kotiya 1**. No guest page uses Kotiya 2.0 yet |
+| Database | Neon. It was **over its quota** on 2026-12-19: the live `/plan` gave an error 500. Fixing it is Dulan's action (plan or quota), not ours. The live database is never re-seeded |
+| Tests | `npm run check`: 106 files, 1,453 tests pass; `npm run build` passes (at commit `29edfe0`) |
+| Speed | Kotiya 2.0 benchmarks: about 425–470 ms per plan (half of them faster), slowest about 1.2 s; target under 2 s |
+| Booking | Closed on the live site until `BOOKING_OPEN=1`. PayHere in test mode |
+| Trips | 31+ live trips. Hotels, prices, tickets, treatments are **samples** |
 
-## 5. Kotiya (the trip matcher) is FROZEN
+## 5. Kotiya 2.0 (the work in progress)
 
-Dulan froze it on 2026-12-15 after clearing every doubt (see `decisions.md`, the last lines of 2026-12-15).
+Kotiya 1 (`app/src/lib/match.ts`, `planner.ts`, `kotiya-rules.ts`) is **live and frozen**; its guard is `app/src/lib/kotiya-freeze.test.ts`. Do not change it.
+Kotiya was **unfrozen on 2026-12-16** only for the Kotiya 2.0 rebuild in `app/src/lib/kotiya/`. **No AI in Kotiya** (Dulan 2026-12-15).
 
-- **Rules are frozen**: `BANS`, `SCORE`, `pickTrip` (`app/src/lib/match.ts`), `RULES` (`app/src/lib/kotiya-rules.ts`), `NIGHT_STEPS` (`app/src/lib/trips/liking.ts`) and the planner's choice of trip and nights (`app/src/lib/planner.ts`). Change them only when Dulan says "unfreeze", with a dated line in `decisions.md`.
-- **Data may change**: trips, months, hotels, prices, things to do, add-ons.
-- **The guard**: `app/src/lib/kotiya-freeze.test.ts` keeps all 9,099 home answers in `kotiya-freeze.test-data.txt.gz`. If a change moves any answer, the test fails.
-  - On purpose (a data change), run this in `app/`, then list the moved answers for Dulan and commit the file with the change:
-    `UPDATE_FREEZE=1 npx vitest run src/lib/kotiya-freeze.test.ts`
-  - Not on purpose: find the cause, don't update the file.
-- **The planner** is checked with the sample compare (`app/AGENTS.md`, about 80–150 s). The last saved sample is not in the repository. Make a fresh one before a change, then compare after it.
-- **Reports** from the home review: `research/kotiya-testing/home-2026-12-15/` (findings, 3 expert reviews, answers before and after the fixes). Sweep script: `app/src/sweep/home.sweep.ts`.
+**The engine:** answers → `profile/` → `routing/` → `nights/` → `schedule/days.ts` (+ `timeline.ts`, `slot-day.ts`) → `validate/rules.ts` (the independent checker, hard rules) → `repair/repair.ts` → `rank/` → `explain/`. Entry: `planTrips(answers, k)` in `plan.ts`; knowledge: `loadKnowledge(await getDb())`. Versions in `version.ts` (rules 2.8.0, algorithm 2.3.0); the rule registry hash is pinned in `rules/registry.test.ts` (update both when a rule changes).
 
-## 5b. Next task: the full Kotiya test (planned, not run)
+**The plan:** `research/kotiya-2/wp0/` (README = progress table; `05-plan.md` §4 = the WP1–WP7 backlog; `07-defects.md` = the audit faults A01–A16, N1–N3, T1, T7; `evidence/` = tests that reproduce them).
 
-Dulan asked for it on 2026-12-15 and answered the 5 "how" questions. It is not started yet: run it in a new session.
-- Plan and answers: `research/kotiya-testing/full-test-plan-2026-12-15.md`
-- Scope: home and the planner, with every kind of group (23 group types × every tile and pair × every month × 3–35 nights; pairwise for the other answers; every thing to do ticked once; 80 real-life groups). Experts: all 4. Side effects: list every one, Dulan decides. New trips: an idea list only. Suggestions: one at a time, every proven fault, with full reports (see the plan's "Reports" section).
-- Rule for the test: group size and hotel level never change the trip, only the price.
-- Kotiya stays frozen while testing. Every fix is measured on a scratch branch before it is proposed.
-- No AI in Kotiya (Dulan, 2026-12-15: "No need ai").
+**WP1 progress:**
 
-## 6. Open items (none blocks the freeze)
-
-| Item | Who | Note |
+| Item | State | What |
 | --- | --- | --- |
-| Merge branch `docs/no-ai-kotiya` (docs only) | Dulan | Needs a pull request first |
-| Operator data checklist | Operator, then a data change | Yala's September closure dates; Minneriya or Kaudulla by month; Arugam Bay surf safety and coaches; teen age limits for surf and the Ella zipline; Ella rain in summer; Negombo hotels for Soft Landing |
-| Real hotels, prices, tickets, treatments | Owner | Replace the samples. Each is a data change (migration that fills existing rows; the live database is never re-seeded) |
-| May and October are weak months | Dulan | Few trips are great then. A new trip is a data change, but ask Dulan first |
-| Cost model (`pricing.cost_model` = 0) | Owner's real costs | Off until real numbers come |
-| German pages | Later | `messages/de.json` |
+| WP1-01 | Done | Bad guest answers are refused (A06) |
+| WP1-02 | Done | Each day is judged by its own date (A01) |
+| WP1-03 | Done by decision | No season data = always open, full score (Dulan 2026-12-19). Research draft for 68 things in `research/kotiya-2/season-68/` (not in the database; Dulan must approve) |
+| WP1-04 | Done | Every day keeps a time line: real slots, fixed times kept, nothing at the stop before arriving; checker rule `timeline` (A02). 37 Kotiya 1 travel-day clashes are listed in `validate/known-violations.json` |
+| WP1-05 | Done | Must-do swaps and unkept asks are typed records (`substitutions`, `unresolved` in `types.ts`); free text never satisfies the checker; extras only where a day can take them (A04, A13) |
+| **WP1-06** | **Next** | Global work budget across all searches; honest `searchComplete` with reasons (A05, A07) |
+| WP1-07 … 16 | To do | Independent validator, train day, route fallback, corruption suite, beach-limit determinism, tourism correctness, N1, N2, N3, T1/T7. See `05-plan.md` §4 and the owner answers below |
+
+**Owner answers that WP1 must follow** (decisions.md 2026-12-19): Q5 must-do vs first choice → show both (Best match keeps the must-do, another option keeps the first choice; WP1-16). Q6 asked stop does not fit → Best match keeps the nights without the stop, another option adds the nights (WP1-14). Q7 an Ayurveda treatment named as a must-do is planned even without the Ayurveda tile (WP1-16).
+
+**How each WP1 item was done (keep the same way):**
+1. Read the item in `05-plan.md` and its fault in `07-defects.md` + `evidence/`.
+2. Fix in the engine; add a regression test in `app/src/lib/kotiya/regression/` that fails without the fix (check this by switching the fix off once).
+3. If a rule changes: bump `version.ts`, update the pinned hash, write a dated line in `decisions.md` (a builder choice says "**to confirm with Dulan**").
+4. `npm run check`, `npm run build`, benchmarks (`npx vitest run src/lib/kotiya/benchmarks.test.ts --silent=false`), then a fresh **code-reviewer** agent (Sonnet). Say in the report that it is an AI review, not a human one.
+5. Update the progress line in `research/kotiya-2/wp0/README.md`; one commit `fix(kotiya): … (WP1-nn)`; push to `feat/kotiya-2-wp1`.
+6. Report to Dulan in simple English (table), then ask whether to start the next item.
+
+Note: `npm run check` can show one timing failure ("14 nights … < 2000 ms") when the machine is busy. Run `plan.test.ts` alone; it passes.
+
+## 6. Open items for Dulan
+
+| Item | Note |
+| --- | --- |
+| Builder lines to confirm | decisions.md 2026-12-19 (WP1-01 input checks) and 2026-12-20 (WP1-04 time line; WP1-05: "does not fit" taken as given, the free day keeps no extra). Also: stops with no season data = always open (same rule as things) |
+| Season draft for 68 things | `research/kotiya-2/season-68/`: approve before it goes into the database; a possible Wasgamuwa closure 1 Sep–15 Oct is to check |
+| Pull request for `feat/kotiya-2-wp1` | Only when Dulan says yes |
+| Neon quota | The live `/plan` page fails until the database is back |
+| Later owner questions | Q1 rollout (before WP7), Q3 season source (WP3), Q4 meaning of "Slower pace" (WP5); `05-plan.md` §14 has the recommended answers |
+| Operator data | Yala's September closure dates; Minneriya or Kaudulla by month; Arugam Bay surf safety; teen age limits for surf and the Ella zipline; Negombo hotels for Soft Landing |
+| Real hotels, prices, tickets, treatments, costs | Owner. Each is a data change (a migration that also fills existing rows) |
+| German pages | Later (`messages/de.json`) |
 
 ## 7. Checks before every commit (in `app/`)
 
@@ -91,3 +106,5 @@ Then look at changed pages at 320, 390 and 1280 px: no sideways scroll, no page 
 - Stop only the processes you started. To stop the local server, kill `next-server` by its process id after checking that its folder is `app/`.
 - Scratch tests go in `app/src/zz-scratch/` and are deleted, never committed.
 - Commit format: `type(scope): summary`, with "Decided by Dulan, <date> (decisions.md)" in the body.
+- To update `development` locally: `git fetch origin +refs/heads/development:refs/remotes/origin/development`.
+- Kotiya 2.0 scratch tests (e.g. checking all ready trips) go in `app/src/zz-scratch/` and are moved out before a commit.
