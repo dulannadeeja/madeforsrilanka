@@ -1,7 +1,7 @@
 // Explain (plan 2026-12-17 phase 3, task 9; S10-16, Q3): the 2 "why this trip" reasons of a built trip, the chips the guest
 // may still add to it, and the result types of planTrips. Guest words live in messages/en.json under Kotiya2.reason; this file
 // only gives the key and its params. Pure and deterministic: no clock, no random.
-import { plannable, type Knowledge, type KThing } from "../knowledge/types";
+import { closedIn, plannable, type Knowledge } from "../knowledge/types";
 import { FEELINGS, type Profile } from "../profile/profile";
 import type { Role } from "../rank/pick";
 import type { Score } from "../rank/score";
@@ -17,7 +17,14 @@ export type PlanOption = { role: Role; itinerary: Itinerary; score: number; reas
 export type PlanTrace = {
   inputHash: string; who: string; tiles: string[]; month: number | null; nights: number | null;
   routesTried: number; built: number; passed: number; ms: number;
+  // route searches run and the work units spent (searches + routes tried), against SOFT.workBudget
+  searches: number; work: number;
 };
+/**
+ * Why the search may have missed a trip (WP1-06; R08.19, R12.17, audits A05, A07): the found routes were cut to candidateLimit, the
+ * beam dropped partial routes, the work budget ran out, or the caller's time limit passed. Empty = the search was complete.
+ */
+export type Truncation = "candidateLimit" | "beam" | "workBudget" | "timeout";
 /** Research §13 result shape. */
 export type PlanResult = {
   status: "exact" | "provisional" | "alternatives" | "needs-assistance";
@@ -26,7 +33,9 @@ export type PlanResult = {
   nights: number;
   closest: Reason | null;
   conflicts: Reason[];
+  // true only when `truncation` is empty
   searchComplete: boolean;
+  truncation: Truncation[];
   versions: { algo: string; rules: string; data: string };
   trace: PlanTrace;
   diagnostics: Diagnostic[];
@@ -66,8 +75,6 @@ export function reasons(it: Itinerary, s: Score, p: Profile, k: Knowledge): Reas
   if (tile) return [{ key: "tiles", params: { tile: k.tags[tile.t]?.name ?? tile.t, days: tile.days } }, season ?? pace];
   return [pace, season ?? { key: "provisionalMonth", params: {} }];
 }
-
-const closedIn = (t: KThing, m: number) => (Object.keys(t.monthScores).length ? !!t.monthScores[m]?.closed : t.months != null && !t.months.includes(m));
 
 /**
  * The shown chips (Q3) not yet in the trip that have a thing at or near one of its bases (the stop, or a side trip of at most

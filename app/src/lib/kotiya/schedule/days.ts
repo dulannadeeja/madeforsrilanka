@@ -4,17 +4,21 @@
 import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, labelMinutes, spreadLoad, thingLoad, type LoadData } from "@/lib/trips/day-load";
 import { TRAIN_STATION } from "@/lib/trips/days";
 import { legOf } from "../knowledge/load";
-import { kidsOk, plannable, type Knowledge, type KThing } from "../knowledge/types";
+import { closedIn, kidsOk, plannable, type Knowledge, type KThing } from "../knowledge/types";
+import { monthOfDay } from "../dates";
+import { arrivalHour, assignSlots, SLOTS, type TimeItem } from "./timeline";
+import { listedNear } from "./slot-day";
 import { FEELINGS, type Profile } from "../profile/profile";
 import { nearThings, type Route } from "../routing/routes";
 import { SOFT } from "../rules/soft";
 import { loadData } from "../validate/rules";
-import type { DayItem, ItineraryDay, ItineraryStay } from "../types";
+import type { DayItem, ItineraryDay, ItineraryStay, Substitution, Unresolved } from "../types";
 
-export type Schedule = { stays: ItineraryStay[]; days: ItineraryDay[]; extras: Record<string, string[]>; provisional: string[] };
+export type Schedule = { stays: ItineraryStay[]; days: ItineraryDay[]; extras: Record<string, string[]>; provisional: string[]; substitutions: Substitution[]; unresolved: Unresolved[] };
 
 type Load = { total: number; drive: number };
-type Placed = { id: string; cost: Load; enRoute: boolean };
+/** dest: done at the night's stop (after arriving, on a moving day); else on the road (the start stop, en route, the train). */
+type Placed = { id: string; cost: Load; enRoute: boolean; dest: boolean };
 type Day = { n: number; stop: string; from: string; road: number; trainRoad: number; stay: number; move: boolean; full: boolean; free: boolean; airport: boolean; items: Placed[] };
 
 const AIRPORT = "airport";
@@ -23,15 +27,12 @@ const AIRPORT = "airport";
 const TRAIN_TO = "ella";
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const FREE: DayItem = { thing: "free", slot: "any", minutes: 0, kind: "free" };
-const SLOTS = ["sunrise", "morning", "midday", "afternoon", "evening"];
 /** A stay of this many nights keeps its last full day free (S03-10); Active keeps none (builder; to confirm with Dulan). */
 const FREE_DAY_NIGHTS: Record<Profile["pace"], number> = { relaxed: 3, balanced: 4, active: Infinity };
 /** No en-route stop when the day's road is already over this share of DRIVE_LIMIT (debate 2026-12-18). */
 const EN_ROUTE_ROAD = 0.8;
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
-/** Closed in month m: month rows win; with none, `months` (as openInMonth in validate/rules.ts). */
-const closedIn = (t: KThing, m: number) => (Object.keys(t.monthScores).length ? !!t.monthScores[m]?.closed : t.months != null && !t.months.includes(m));
 const tagSum = (t: KThing, p: Profile) => Object.entries(t.tags).reduce((a, [g, s]) => a + (p.weights[g] ?? 0) * (s === "primary" ? 1 : 0.5), 0);
 const ticked = (t: KThing, p: Profile) => !!t.chip && p.chips.includes(`chip-${t.chip}`);
 
@@ -132,6 +133,18 @@ function dayLoad(d: Day, extra?: Placed) {
   return spreadLoad(road, items.map((x) => x.cost), 1);
 }
 
+/** The day's things as the time line sees them, and the hour the guest is free at the night's stop (WP1-04). */
+function timeOf(d: Day, k: Knowledge, extra?: Placed): { items: TimeItem[]; arrive: number } {
+  const items = extra ? [...d.items, extra] : d.items;
+  const road = d.stop === TRAIN_TO && d.move && items.some((x) => REPLACES_DRIVE.has(x.id)) ? d.trainRoad : d.road;
+  const onRoad = items.filter((x) => !x.dest).reduce((a, x) => a + x.cost.total, 0);
+  return {
+    items: items.map((x) => ({ id: x.id, minutes: x.cost.total, slot: k.things[x.id]?.slot ?? null, alt: k.things[x.id]?.slotAlt ?? null, fixed: !!k.things[x.id]?.slotFixed, dest: x.dest })),
+    arrive: arrivalHour(d.move, road, onRoad),
+  };
+}
+const slotsOf = (d: Day, k: Knowledge, extra?: Placed) => { const t = timeOf(d, k, extra); return assignSlots(t.items, t.arrive); };
+
 /**
  * Stays and days for a route with its nights (one number per base, as splitNights gives them). Must-dos first (S03-05), then the
  * best thing by value; each goes on the first day it fits within the pace caps (p.dayCap, p.driveCap, and relaxedFreeMinutes
@@ -159,17 +172,28 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
   /** The ways a thing can go on a day, or null. */
   function slot(d: Day, id: string): Placed | null {
     if (d.stay < 0 || d.free) return null;
+    // WP1-02 (A01): a trip over a month end judges each day by its own date, not only the arrival month
+    const dm = monthOfDay(p.start, p.month, d.n);
+    const th = k.things[id];
+    if (dm != null && th && closedIn(th, dm)) return null;
     const cost = thingLoad(id, d.stop, data, d.move ? d.from : undefined);
     // the Ella train is the way to move into Ella, never a day out and never on an airport day
-    if (REPLACES_DRIVE.has(id)) return d.move && !d.airport && d.stop === TRAIN_TO && trainWanted ? { id, cost, enRoute: false } : null;
+    if (REPLACES_DRIVE.has(id)) return d.move && !d.airport && d.stop === TRAIN_TO && trainWanted ? timed(d, { id, cost, enRoute: false, dest: false }) : null;
     const prev = d.stay > 0 ? r.bases[d.stay - 1].stop : null;
-    const here = cand[d.stop].has(id) || (d.move && !d.airport && prev != null && cand[prev].has(id));
-    if (here) return { id, cost, enRoute: false };
+    const atStop = cand[d.stop].has(id);
+    const here = atStop || (d.move && !d.airport && prev != null && cand[prev].has(id));
+    // at the night's stop when the scheduler took it from there, or when it is listed there anyway (as the checker reads it)
+    if (here) return timed(d, { id, cost, enRoute: false, dest: !d.move || atStop || listedNear(k.things[id], d.stop) });
     const ls = d.move && !d.airport ? legStopOf(d, id) : undefined;
     if (!ls || d.road > EN_ROUTE_ROAD * DRIVE_LIMIT || d.items.filter((x) => x.enRoute).length >= SOFT.legStopsMax.value) return null;
     const own = k.things[id]?.minutes ?? labelMinutes(k.things[id]?.timeText);
     // its hand-entered detour, and never less than the checker counts for it
-    return { id, cost: { total: Math.max(own + ls.extra, cost.total), drive: Math.max(ls.extra, cost.drive) }, enRoute: true };
+    return timed(d, { id, cost: { total: Math.max(own + ls.extra, cost.total), drive: Math.max(ls.extra, cost.drive) }, enRoute: true, dest: false });
+  }
+
+  /** The placement, when the day's time line still works with it (WP1-04: no clash, nothing at the stop before arriving). */
+  function timed(d: Day, x: Placed): Placed | null {
+    return slotsOf(d, k, x) ? x : null;
   }
 
   function place(id: string, hard: boolean): boolean {
@@ -194,22 +218,28 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
   const trains = trainWanted ? [...REPLACES_DRIVE].filter(wanted) : [];
   const pool = new Set<string>([...Object.values(cand).flatMap((s) => [...s]), ...enRoute, ...trains]);
   const provisional: string[] = [];
+  const substitutions: Substitution[] = [];
+  const unresolved: Unresolved[] = [];
   const total = nights.reduce((a, n) => a + n, 0);
 
   const month = p.month != null ? MONTHS[p.month] : "";
-  /** Why a must-do is not in the trip, in plain words (the real cause first). */
-  const whyNot = (m: string, id: string | undefined): string => {
+  /** Why a must-do is not in the trip: the typed reason the checker tests (WP1-05) and its plain words (the real cause first). */
+  const whyNot = (m: string, id: string | undefined): { u: Unresolved; text: string } => {
+    const u = (reason: Unresolved["reason"], text: string, more: Partial<Unresolved> = {}) => ({ u: { kind: "mustDo" as const, ref: m, reason, ...(id && id !== m ? { via: id } : {}), ...more }, text });
     const t = k.things[m];
-    if (!t || !plannable(t)) return "no longer offered";
-    if (p.month != null && closedIn(t, p.month) && !id) return `closed in ${month}`;
+    if (!t || !plannable(t)) return u("notOffered", "no longer offered");
+    if (p.month != null && closedIn(t, p.month) && !id) return u("closed", `closed in ${month}`);
     const x = k.things[id ?? m];
     const youngest = p.ages.length ? Math.min(...p.ages) : Infinity;
-    if (x.minAge != null && youngest < x.minAge) return `from age ${x.minAge}`;
-    if (!kidsOk(x, p.ages)) return "not for young children";
-    if ((p.needs.includes("noclimb") && x.effort === "Hard") || (p.needs.includes("easy") && x.effort === "Moderate")) return "too hard for the walking you chose";
-    if (x.tags.ayur === "primary" && !p.tiles.includes("ayur")) return "an Ayurveda treatment, only with the Ayurveda tile";
-    if (clash(x.id)) { const other = used.find((u) => u === x.parent || k.things[u]?.parent === x.id) ?? x.parent; return `${other} is already in the trip`; }
-    return `does not fit in ${total} nights`;
+    if (x.minAge != null && youngest < x.minAge) return u("age", `from age ${x.minAge}`);
+    if (!kidsOk(x, p.ages)) return u("kids", "not for young children");
+    if ((p.needs.includes("noclimb") && x.effort === "Hard") || (p.needs.includes("easy") && x.effort === "Moderate")) return u("tooHard", "too hard for the walking you chose");
+    if (x.tags.ayur === "primary" && !p.tiles.includes("ayur")) return u("ayurTileOnly", "an Ayurveda treatment, only with the Ayurveda tile");
+    if (clash(x.id)) {
+      const other = used.find((u) => u === x.parent || k.things[u]?.parent === x.id) ?? x.parent;
+      return u("alreadyIn", `${other} is already in the trip`, other ? { other } : {});
+    }
+    return u("noFit", `does not fit in ${total} nights`);
   };
   // must-dos first (S03-05), as asked or as their open alternative
   for (const m of p.mustDo) {
@@ -220,11 +250,16 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     pool.delete(m);
     if (id) pool.delete(id);
     if (id && (used.includes(id) || (!clash(id) && (place(id, false) || place(id, true))))) {
-      // the checker's mustDoKept needs the reason when the alternative stands in for it
-      if (id !== m) provisional.push(`${m}: closed in the trip's month, ${id} instead`);
+      // the checker's mustDoKept reads the typed record (WP1-05); the line is for people
+      if (id !== m) {
+        substitutions.push({ kind: "mustDo", ref: m, replacedBy: id, reason: "closed", authority: "rule" });
+        provisional.push(`${m}: closed in the trip's month, ${id} instead`);
+      }
       continue;
     }
-    provisional.push(`${m}: ${whyNot(m, id)}`);
+    const w = whyNot(m, id);
+    unresolved.push(w.u);
+    provisional.push(`${m}: ${w.text}`);
   }
   // then each ticked chip (Q3): the guest asked for it, so its best thing gets the must-do's second try within the hard limits
   // when no thing of the chip fits the pace caps; it comes after the must-dos, so it never takes their place (controller ruling 2026-12-18)
@@ -236,9 +271,10 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     if (got) { pool.delete(got); continue; }
     // nothing of the chip in the trip: say why (controller ruling 2026-12-18), as chipKept asks
     const atRoute = Object.values(k.things).filter((t) => `chip-${t.chip}` === c && plannable(t) && r.bases.some((b) => nearBase(t, b.stop)));
-    const why = ids.length ? `does not fit in ${total} nights`
-      : atRoute.length && p.month != null && atRoute.every((t) => closedIn(t, p.month!)) ? `no open place in ${month}`
-      : atRoute.length ? "not for this group" : "no place on this route";
+    const [reason, why]: [Unresolved["reason"], string] = ids.length ? ["noFit", `does not fit in ${total} nights`]
+      : atRoute.length && p.month != null && atRoute.every((t) => closedIn(t, p.month!)) ? ["noOpenPlace", `no open place in ${month}`]
+      : atRoute.length ? ["notForGroup", "not for this group"] : ["noPlaceOnRoute", "no place on this route"];
+    unresolved.push({ kind: "chip", ref: c, reason });
     provisional.push(`${c}: ${why}`);
   }
   // then the best thing by value, highest first (ties by id)
@@ -249,24 +285,37 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     if (!clash(best)) place(best, false);
   }
 
-  const item = (id: string): DayItem => {
+  const item = (id: string, at: Record<string, string> | null): DayItem => {
     const t = k.things[id];
-    return { thing: id, slot: t?.slot ?? "any", minutes: t?.minutes ?? labelMinutes(t?.timeText), kind: "included" };
+    // the slot of the day's time line (WP1-04); every placement was checked with it, so it is never missing
+    return { thing: id, slot: at?.[id] ?? t?.slot ?? "any", minutes: t?.minutes ?? labelMinutes(t?.timeText), kind: "included" };
   };
-  const rank = (s: string) => { const i = SLOTS.indexOf(s); return i < 0 ? SLOTS.length : i; };
-  const out: ItineraryDay[] = days.map((d) => ({
-    n: d.n, stop: d.stop, from: d.from, driveMin: d.road,
-    items: d.free ? [FREE] : d.items.map((x) => item(x.id)).sort((a, b) => rank(a.slot) - rank(b.slot) || cmp(a.thing, b.thing)),
-  }));
+  const rank = (s: string) => { const i = (SLOTS as readonly string[]).indexOf(s); return i < 0 ? SLOTS.length : i; };
+  const out: ItineraryDay[] = days.map((d) => {
+    const at = slotsOf(d, k);
+    return {
+      n: d.n, stop: d.stop, from: d.from, driveMin: d.road,
+      items: d.free ? [FREE] : d.items.map((x) => item(x.id, at)).sort((a, b) => rank(a.slot) - rank(b.slot) || cmp(a.thing, b.thing)),
+    };
+  });
   for (const d of out) for (const i of d.items) if (k.things[i.thing]?.needsBooking) provisional.push(`${i.thing}: tickets to confirm`);
 
-  // extras: per base, the next 2 suitable things by value that are not in the days (S03-04)
+  // extras: per base, the next 2 suitable things by value that are not in the days (S03-04), and only those that one day of the
+  // stay can take within the hard limits and the time line (WP1-05, audit A13: 38% fitted no day). Not the free day (it stays
+  // free) and not the flight home.
+  const fits = (b: string, id: string) => days.some((d) => {
+    if (d.stop !== b) return false;
+    const x = slot(d, id); // null on the free day and the flight home
+    if (!x) return false;
+    const l = dayLoad(d, x);
+    return l.minutes <= DAY_LIMIT && l.driving <= DRIVE_LIMIT;
+  });
   const extras: Record<string, string[]> = {};
   for (const b of Object.keys(cand)) {
-    extras[b] = [...cand[b]].filter((id) => !clash(id))
+    extras[b] = [...cand[b]].filter((id) => !clash(id) && fits(b, id))
       .map((id) => ({ id, v: thingValue(id, p, k, used) }))
       .sort((a, c) => c.v - a.v || cmp(a.id, c.id))
       .slice(0, 2).map((x) => x.id);
   }
-  return { stays, days: out, extras, provisional: [...new Set(provisional)] };
+  return { stays, days: out, extras, provisional: [...new Set(provisional)], substitutions, unresolved };
 }

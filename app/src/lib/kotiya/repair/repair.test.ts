@@ -59,7 +59,7 @@ function made(r: Route, nights: number[], p: Profile): Itinerary {
   const s = scheduleDays(r, nights, p, k);
   const it: Omit<Itinerary, "id"> = {
     source: { kind: "built", skeleton: r.skeleton }, name: "x", plainLine: "", start: null, month: p.month,
-    totalNights: nights.reduce((a, n) => a + n, 0), stays: s.stays, days: s.days, provisional: s.provisional,
+    totalNights: nights.reduce((a, n) => a + n, 0), stays: s.stays, days: s.days, provisional: s.provisional, substitutions: s.substitutions, unresolved: s.unresolved,
     rulesVersion: RULES_VERSION, dataVersion: k.version, algoVersion: ALGO_VERSION,
   };
   return { id: itineraryId(it), ...it };
@@ -177,7 +177,9 @@ describe("repair (S10-07, S10-08, S10-09)", () => {
     // move every thing of the trip that is near the day's stop onto one full day, then add more until it is over 10 hours
     const data = loadData(k);
     const day = it0.days.find((d) => d.from === d.stop && d.stop === "kandy")!;
-    const extra = [...thingsOf(it0).filter((id) => it0.days.some((d) => d.stop === "kandy" && d.n !== day.n && d.items.some((i) => i.thing === id))), ...b!.extras.kandy];
+    // (the scheduler now keeps each day's time line, so it places fewer things: the plannable things of Kandy fill the day)
+    const kandy = Object.values(k.things).filter((x) => plannable(x) && (x.stop === "kandy" || x.driveStop === "kandy" || (x.drives.kandy ?? Infinity) <= 120) && !x.slotFixed && x.effort !== "Hard").map((x) => x.id).sort();
+    const extra = [...new Set([...thingsOf(it0).filter((id) => it0.days.some((d) => d.stop === "kandy" && d.n !== day.n && d.items.some((i) => i.thing === id))), ...b!.extras.kandy, ...kandy])];
     const items = [...day.items.filter((i) => i.kind !== "free")];
     for (const id of extra) if (!items.some((i) => i.thing === id)) items.push({ thing: id, slot: k.things[id].slot ?? "any", minutes: k.things[id].minutes ?? 0, kind: "included" });
     const load = spreadLoad(0, items.map((i) => thingLoad(i.thing, "kandy", data)), 1);
@@ -215,6 +217,22 @@ describe("repair (S10-07, S10-08, S10-09)", () => {
     expect(thingsOf(fixed!)).not.toContain("minneriya");
   });
 
+  it("step 2 for a must-do: the swap is a typed substitution the checker tests (WP1-05, audit A04)", () => {
+    const pm = prof({ tiles: ["wild", "hist"], nights: 4, mustDo: ["minneriya"] });
+    const r = route(["sigiriya", "polonnaruwa"]);
+    const it0 = buildItinerary(r, pm, k)!.itinerary;
+    const day = it0.days.find((d) => d.stop === "polonnaruwa")!;
+    const days = it0.days.map((d) => ({ ...d, items: d.items.filter((i) => i.thing !== "hurulu") }));
+    days[day.n - 1] = { ...days[day.n - 1], items: [{ thing: "minneriya", slot: "afternoon", minutes: 240, kind: "included" }] };
+    const bad = withDays(it0, days, { substitutions: [], provisional: [] });
+    expect(validate(bad, k, guestOf(pm)).map((v) => v.rule)).toContain("openInMonth");
+    const fixed = repair(bad, r, pm, k)!;
+    expect(fixed.substitutions).toEqual([{ kind: "mustDo", ref: "minneriya", replacedBy: "hurulu", reason: "closed", authority: "rule" }]);
+    expect(validate(fixed, k, guestOf(pm))).toEqual([]);
+    // without the record the same days fail: the line alone does not keep the must-do
+    expect(validate({ ...fixed, substitutions: [] }, k, guestOf(pm)).map((v) => v.rule)).toEqual(["mustDoKept"]);
+  });
+
   it("a far alternative (over sideTripMax one way) is never swapped in: the thing is dropped, or null for a must-do", () => {
     const kk = structuredClone(k);
     const data = loadData(kk);
@@ -239,7 +257,7 @@ describe("repair (S10-07, S10-08, S10-09)", () => {
     expect(thingsOf(fixed!)).not.toContain(far.id);
     expect(thingsOf(fixed!)).not.toContain("minneriya");
     const pm = prof({ tiles: ["wild", "hist"], nights: 4, mustDo: ["minneriya"] });
-    expect(repair(withDays(b.itinerary, days, { provisional: b.itinerary.provisional.filter((x) => !x.startsWith("minneriya:")) }), r, pm, kk)).toBeNull();
+    expect(repair(withDays(b.itinerary, days, { provisional: b.itinerary.provisional.filter((x) => !x.startsWith("minneriya:")), unresolved: b.itinerary.unresolved.filter((u) => u.ref !== "minneriya") }), r, pm, kk)).toBeNull();
   });
 
   it("a day over the limit never moves a thing onto a day it is a far side trip from (over sideTripMax; final review M3)", () => {
@@ -332,10 +350,11 @@ describe("repair (S10-07, S10-08, S10-09)", () => {
     expect(b).not.toBeNull();
     // Sigiriya is Hard and has no open alternative: the scheduler leaves it out and says why; put it back without the reason
     expect(b!.itinerary.provisional.some((x) => x.startsWith("sigiriya:"))).toBe(true);
+    expect(b!.itinerary.unresolved.some((u) => u.kind === "mustDo" && u.ref === "sigiriya" && u.reason === "tooHard")).toBe(true);
     const it0 = b!.itinerary;
     const day = it0.days.find((d) => d.stop === "sigiriya" && d.from === "sigiriya") ?? it0.days[1];
     const days = it0.days.map((d) => (d.n === day.n ? { ...d, items: [{ thing: "sigiriya", slot: "morning", minutes: 180, kind: "included" as const }] } : d));
-    const bad = withDays(it0, days, { provisional: it0.provisional.filter((x) => !x.startsWith("sigiriya:")) });
+    const bad = withDays(it0, days, { provisional: it0.provisional.filter((x) => !x.startsWith("sigiriya:")), unresolved: it0.unresolved.filter((u) => u.ref !== "sigiriya") });
     expect(validate(bad, k, guestOf(p)).map((v) => v.rule)).toContain("noHardClimbs");
     expect(repair(bad, r, p, k)).toBeNull();
   });
@@ -357,7 +376,7 @@ describe("repair (S10-07, S10-08, S10-09)", () => {
       stays: [{ stop: "mirissa", nights: 6, transport: "driver", hotel: null }],
       days: [...Array.from({ length: 6 }, (_, i) => ({ n: i + 1, stop: "mirissa", from: i ? "mirissa" : "airport", driveMin: 0, items: [] })),
         { n: 7, stop: "airport", from: "mirissa", driveMin: 0, items: [] }],
-      provisional: [], rulesVersion: RULES_VERSION, dataVersion: k.version, algoVersion: ALGO_VERSION,
+      provisional: [], substitutions: [], unresolved: [], rulesVersion: RULES_VERSION, dataVersion: k.version, algoVersion: ALGO_VERSION,
     };
     const bad = { id: itineraryId(it0), ...it0 };
     expect(validate(bad, k, guestOf(p)).map((v) => v.rule)).toContain("airportDays");

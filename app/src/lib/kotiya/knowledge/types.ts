@@ -61,6 +61,8 @@ export type KThing = {
   // time slot of a day (sunrise, morning, midday, afternoon, evening); null = none
   slot: string | null;
   slotFixed: boolean;
+  // another slot that works (experiences.slot_alt, seed/slots.json; e.g. a safari's afternoon drive); a fixed time may be either
+  slotAlt: string | null;
   // good with kids
   kids: boolean;
   // the "Anything special?" chip it answers; null = none
@@ -71,6 +73,9 @@ export type KThing = {
   // feeling words (experiences.feelings), for the romantic check
   feelings: string[];
 };
+
+/** True when the thing does not run in month m (0–11). Kotiya 2 month rows win (rafting is open all year, Dulan 2026-12-17); Kotiya 1 months are the fallback. */
+export const closedIn = (t: KThing, m: number): boolean => (Object.keys(t.monthScores).length ? !!t.monthScores[m]?.closed : t.months != null && !t.months.includes(m));
 
 /** Only these are planned: live, facts checked, and offered as paid or discovery. A missing fact is never a pass. */
 export function plannable(t: KThing): boolean {

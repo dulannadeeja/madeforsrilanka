@@ -1,8 +1,9 @@
 // The hard rules of the independent checker (plan 2026-12-17, task 4). Each rule reads only the
 // Itinerary, the Knowledge and the Guest: it never calls the engine that built the trip (S10-06).
-import type { Itinerary, ItineraryDay } from "../types";
-import { CHILD_UNDER, kidsOk, plannable, type Knowledge, type KStop, type KThing } from "../knowledge/types";
+import type { CommitKind, Itinerary, ItineraryDay, MissReason, Substitution, Unresolved } from "../types";
+import { CHILD_UNDER, closedIn, kidsOk, plannable, type Knowledge, type KStop, type KThing } from "../knowledge/types";
 import { legOf } from "../knowledge/load";
+import { monthOfDay } from "../dates";
 import { RULES } from "@/lib/kotiya-rules";
 import { SOFT } from "../rules/soft";
 import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, spreadLoad, thingLoad, type LoadData } from "@/lib/trips/day-load";
@@ -29,11 +30,71 @@ export type HardRule = {
 };
 
 /**
- * The trip "says why" (the Itinerary has no reason field): `provisional` holds "<key>: <reason>". Things and stops may share an id
- * (the thing yala, the stop yala), so the keys differ by kind (final review M1): a thing is "<id>", a stop is "stop <id>", a chip
- * is "chip-<x>", a first tile is "first <tile>". One kind's line never explains another kind's rule.
+ * The trip says why it does not keep a commitment only with a typed record (WP1-05; R10.05, Q12.5, audit A04): free text in
+ * `provisional` never counts. Each kind takes only its own reason keys; a reason the checker can test from the Knowledge and the
+ * Guest is tested (a thing called closed must be closed, one "already in the trip" must clash with a planned thing). "noFit"
+ * (does not fit in the nights) and the route-level reasons are taken as given: proving them needs the search.
  */
-const whyGiven = (it: Itinerary, key: string) => it.provisional.some((p) => p.startsWith(key + ":") && p.slice(key.length + 1).trim() !== "");
+const MISS: Record<CommitKind, readonly MissReason[]> = {
+  mustDo: ["notOffered", "closed", "age", "kids", "tooHard", "ayurTileOnly", "alreadyIn", "noFit"],
+  chip: ["noFit", "noOpenPlace", "notForGroup", "noPlaceOnRoute"],
+  include: ["noTripFits"],
+  firstTile: ["noTripFits"],
+  stopNights: ["longStay"], // no engine writes it yet: a stay over a not-strict maximum still fails (as before WP1-05)
+};
+const plannedIds = (it: Itinerary) => new Set(it.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing)));
+/** Closed in the trip's month or on any of its days (WP1-02: a trip over a month end). */
+const closedOnTrip = (t: KThing, it: Itinerary, g: Guest) =>
+  (g.month != null && closedIn(t, g.month)) || it.days.some((d) => { const m = monthOfDay(it.start, it.month, d.n); return m != null && closedIn(t, m); });
+const youngestOf = (g: Guest) => (g.ages.length ? Math.min(...g.ages) : Infinity);
+const tooHardFor = (t: KThing, g: Guest) => { const n = g.needs ?? []; return (n.includes("noclimb") && t.effort === "Hard") || (n.includes("easy") && t.effort === "Moderate"); };
+/** A reason about the guest or the month, true for this thing. */
+function reasonTrue(r: MissReason | Substitution["reason"], t: KThing, it: Itinerary, g: Guest): boolean {
+  if (r === "closed") return closedOnTrip(t, it, g);
+  if (r === "age") return t.minAge != null && youngestOf(g) < t.minAge;
+  if (r === "kids") return !kidsOk(t, g.ages);
+  if (r === "tooHard") return tooHardFor(t, g);
+  return false;
+}
+/** The things reachable from `id` through openInstead (a stand-in of a stand-in, at most 3 steps). */
+function standIns(id: string, k: Knowledge): Set<string> {
+  const out = new Set<string>();
+  let edge = [id];
+  for (let i = 0; i < 3 && edge.length; i++) {
+    edge = edge.flatMap((x) => k.things[x]?.openInstead ?? []).filter((x) => !out.has(x) && x !== id);
+    edge.forEach((x) => out.add(x));
+  }
+  return out;
+}
+/** A must-do is done as another thing: the stand-in is planned, is one of its open alternatives, and the reason is true. */
+export function swapKept(it: Itinerary, k: Knowledge, g: Guest, m: string): boolean {
+  const t = k.things[m];
+  if (!t) return false;
+  const inTrip = plannedIds(it);
+  return (it.substitutions ?? []).some((s) => s.ref === m && s.kind === "mustDo" && inTrip.has(s.replacedBy) && standIns(m, k).has(s.replacedBy) && reasonTrue(s.reason, t, it, g));
+}
+/** The trip says, with a reason key of the right kind that holds, why it does not keep this commitment. */
+export function missSaid(it: Itinerary, k: Knowledge, g: Guest, kind: CommitKind, ref: string): boolean {
+  return (it.unresolved ?? []).some((u) => u.kind === kind && u.ref === ref && MISS[kind].includes(u.reason) && missTrue(u, it, k, g));
+}
+function missTrue(u: Unresolved, it: Itinerary, k: Knowledge, g: Guest): boolean {
+  if (u.kind !== "mustDo") return true;
+  const t = k.things[u.ref];
+  if (u.reason === "notOffered") return !t || !plannable(t);
+  if (!t || !plannable(t)) return false;
+  if (u.reason === "closed") return closedOnTrip(t, it, g);
+  if (u.reason === "noFit") return true;
+  // the other reasons are about the thing that was tried: the must-do, or its open alternative (`via`) when it is closed
+  if (u.via != null && !(standIns(u.ref, k).has(u.via) && closedOnTrip(t, it, g))) return false;
+  const x = k.things[u.via ?? u.ref];
+  if (!x) return false;
+  if (u.reason === "ayurTileOnly") return x.tags.ayur === "primary";
+  if (u.reason === "alreadyIn") {
+    const o = u.other;
+    return o != null && plannedIds(it).has(o) && (o === x.parent || k.things[o]?.parent === x.id);
+  }
+  return reasonTrue(u.reason, x, it, g);
+}
 /** The key of a stop's why line. */
 export const stopKey = (id: string) => `stop ${id}`;
 
@@ -65,6 +126,10 @@ const AIRPORT = "airport";
 /** The Ella train replaces the road only on the day into Ella. */
 const TRAIN_TO = "ella";
 
+/** The day's time line (decisions.md 2026-12-06, as day-order.ts): slots from 6, 9, 12, 15 and 18 o'clock; 180 minutes each, the
+ * evening 240 (one outing up to 300); the drive leaves at 8 am. The checker's own copy of these facts (WP1-04). */
+const T_SLOTS = ["sunrise", "morning", "midday", "afternoon", "evening"], T_START = [6, 9, 12, 15, 18], T_MINUTES = [180, 180, 180, 180, 240], T_LEAVE = 8;
+
 const thingsOf = (it: Itinerary) => it.days.flatMap((d) => d.items.map((i) => ({ id: i.thing, day: d.n, stop: d.stop })));
 
 /** The day's data in the shape the trip page counts with (day-load.ts): legs both ways, the stops' coordinates, the things' own
@@ -81,9 +146,6 @@ export function loadData(k: Knowledge): LoadData {
   for (const x of Object.values(k.things)) points[x.id] = { lat: x.lat, lng: x.lng };
   return { legs, coords, things, points };
 }
-
-/** The thing is closed in month m: month rows win; with none, `months` (Kotiya 1) is the fallback. */
-const closedIn = (t: KThing, m: number) => (Object.keys(t.monthScores).length ? !!t.monthScores[m]?.closed : t.months != null && !t.months.includes(m));
 
 /** The minutes of road of a day, counted like dayLimit. On the day into Ella with the train, the road is only the drive to the
  * station near Nuwara Eliya (Kotiya 1's dayDrive; controller ruling 2026-12-18); a train on any other day replaces nothing. */
@@ -114,15 +176,15 @@ export const HARD: HardRule[] = [
   },
   {
     id: "stopNights", kind: "conditional", ref: "C01, C02", decided: "S02-04, S02-05, S07-02; airport per stay: controller ruling 2026-12-18, to confirm with Dulan",
-    says: "Nights at a stop stay between its minimum and maximum. Over the maximum only when the maximum is not strict and the stay says why. The airport is a gateway visited at both ends: each airport stay is checked on its own.",
-    check: (it, k) => {
+    says: "Nights at a stop stay between its minimum and maximum. Over the maximum only when the maximum is not strict and the trip gives the typed reason (longStay). The airport is a gateway visited at both ends: each airport stay is checked on its own.",
+    check: (it, k, g) => {
       // the airport stays one by one (arrival and departure nights are two visits); every other stop by its total nights
       const counts: [string, number][] = [...Object.entries(nightsAt(it)).filter(([id]) => id !== AIRPORT), ...it.stays.filter((s) => s.stop === AIRPORT).map((s): [string, number] => [s.stop, s.nights])];
       return [...new Set(counts.filter(([id, n]) => {
         const s = k.stops[id];
         if (!s) return false;
         if (s.minNights != null && n < s.minNights) return true;
-        return s.maxNights != null && n > s.maxNights && (s.maxStrict || !whyGiven(it, stopKey(id)));
+        return s.maxNights != null && n > s.maxNights && (s.maxStrict || !missSaid(it, k, g, "stopNights", id));
       }).map(([id]) => id))];
     },
   },
@@ -147,19 +209,75 @@ export const HARD: HardRule[] = [
     },
   },
   {
+    id: "timeline", kind: "hard", ref: "H04", decided: "decisions.md 2026-12-19 (WP0 approved; WP1-04, audit A02, R03.06, Q08.2); slots and the 8 am start: decisions.md 2026-12-06 (day-order.ts)",
+    says: "Each day's things fit its time line: a fixed time is kept (its slot or its other slot) and has that slot alone, a slot never holds more than its minutes, nothing at the night's stop starts before the guest arrives (8 am + the road), a fixed-time thing on the road starts before then, and no thing is planned twice on one day.",
+    check: (it, k) => {
+      // The checker's own reading of the written slots (it does not reuse the scheduler's slot choice).
+      const data = loadData(k);
+      const side = SOFT.sideTripMax.value;
+      const bad: string[] = [];
+      for (const d of it.days) {
+        const items = d.items.filter((i) => i.kind !== "free");
+        if (!items.length) continue;
+        const move = !!d.from && d.from !== d.stop;
+        const near = (t: KThing) => t.stop === d.stop || (t.driveStop === d.stop && (t.driveMinutes ?? Infinity) <= side) || (t.drives[d.stop] ?? Infinity) <= side;
+        const dest = (id: string) => { const t = k.things[id]; return !move || (!!t && !REPLACES_DRIVE.has(id) && near(t)); };
+        const load = (id: string) => thingLoad(id, d.stop, data, move ? d.from! : undefined).total;
+        const onRoad = items.filter((i) => !dest(i.thing)).reduce((a, i) => a + load(i.thing), 0);
+        const arrive = move ? T_LEAVE + (roadOf(d, k) + onRoad) / 60 : 0;
+        const used = T_MINUTES.map(() => 0), alone = T_MINUTES.map(() => 0), count = T_MINUTES.map(() => 0);
+        let ok = new Set(items.map((i) => i.thing)).size === items.length;
+        for (const i of items) {
+          const t = k.things[i.thing];
+          const s = T_SLOTS.indexOf(i.slot);
+          if (!t || s < 0) { ok = false; continue; }
+          const own = T_SLOTS.indexOf(t.slot ?? "morning");
+          const first = own < 0 ? 1 : own;
+          const alt = t.slotAlt != null ? T_SLOTS.indexOf(t.slotAlt) : -1;
+          // its slot or its other slot (a fixed time is one of the two); without a fixed time, later in the day from a morning,
+          // midday or afternoon wish
+          if (!(s === first || s === alt || (!t.slotFixed && first >= 1 && first <= 3 && s > first && s <= 3))) ok = false;
+          // on the road a fixed time must start before the guest arrives; at the stop nothing starts before
+          if (!dest(i.thing)) { if (t.slotFixed && T_START[s] >= arrive) ok = false; continue; }
+          if (T_START[s] < arrive) ok = false;
+          const m = load(i.thing);
+          const span = s === 4 && m <= 300 ? 1 : m <= T_MINUTES[s] ? 1 : Math.ceil(m / 180);
+          if (s + span > T_SLOTS.length) { ok = false; continue; }
+          for (let j = s; j < s + span; j++) {
+            used[j] += span === 1 ? m : T_MINUTES[j];
+            count[j]++;
+            if (t.slotFixed) alone[j]++;
+          }
+        }
+        for (let j = 0; j < T_SLOTS.length; j++) {
+          if (alone[j] && count[j] > 1) ok = false;
+          if (used[j] > T_MINUTES[j] && !(j === 4 && count[j] === 1 && used[j] <= 300)) ok = false;
+        }
+        if (!ok) bad.push(`day ${d.n}`);
+      }
+      return bad;
+    },
+  },
+  {
     id: "openInMonth", kind: "hard", ref: "H07", decided: "S06-07",
     says: "No thing is planned in a month it is closed, and no stop in a month it is closed.",
     check: (it, k) => {
-      const m = it.month;
-      if (m == null) return [];
-      const things = thingsOf(it).filter((x) => {
-        const t = k.things[x.id];
-        if (!t) return false;
-        // Kotiya 2 month rows win (rafting is open all year, Dulan 2026-12-17); Kotiya 1 months are the fallback
-        return closedIn(t, m);
-      }).map((x) => x.id);
-      const stops = it.stays.filter((s) => k.stops[s.stop]?.months[m]?.closed).map((s) => s.stop);
-      return [...new Set([...things, ...stops])];
+      // WP1-02 (A01): each day is judged by its own month (from the start date); with no start date every day is it.month
+      const bad = new Set<string>();
+      for (const d of it.days) {
+        const m = monthOfDay(it.start, it.month, d.n);
+        if (m == null) continue;
+        for (const x of d.items) {
+          const t = k.things[x.thing];
+          // Kotiya 2 month rows win (rafting is open all year, Dulan 2026-12-17); Kotiya 1 months are the fallback
+          if (t && closedIn(t, m)) bad.add(x.thing);
+        }
+        if (k.stops[d.stop]?.months[m]?.closed) bad.add(d.stop);
+      }
+      // a stay with no day rows (only hand-made data) is still checked by the trip's month
+      const m0 = it.month;
+      if (m0 != null) for (const s of it.stays) if (!it.days.some((d) => d.stop === s.stop) && k.stops[s.stop]?.months[m0]?.closed) bad.add(s.stop);
+      return [...bad];
     },
   },
   {
@@ -182,11 +300,12 @@ export const HARD: HardRule[] = [
   },
   {
     id: "mustDoKept", kind: "hard", ref: "H12", decided: "S09-12",
-    says: "Every must-do thing is planned in the days, or the trip says why it is not (a stay at a stop of the same id does not count).",
-    check: (it, _k, g) => {
-      // a must-do is a thing: planned in the days, never "kept" by a stay at a stop of the same id (final review M1)
-      const inTrip = new Set(thingsOf(it).filter((x) => x.id !== "free").map((x) => x.id));
-      return g.mustDo.filter((id) => !inTrip.has(id) && !whyGiven(it, id));
+    says: "Every must-do thing is planned in the days, or done as one of its open alternatives (a typed substitution, its stand-in planned, its reason true), or the trip gives a typed reason that holds (a stay at a stop of the same id does not count; free text never counts).",
+    check: (it, k, g) => {
+      // a must-do is a thing: planned in the days, never "kept" by a stay at a stop of the same id (final review M1); else a typed
+      // substitution whose stand-in is planned, or a typed reason that holds (WP1-05, audit A04)
+      const inTrip = plannedIds(it);
+      return g.mustDo.filter((id) => !inTrip.has(id) && !swapKept(it, k, g, id) && !missSaid(it, k, g, "mustDo", id));
     },
   },
   {
@@ -209,25 +328,25 @@ export const HARD: HardRule[] = [
   },
   {
     id: "includedStops", kind: "hard", ref: "H11", decided: "S09-11",
-    says: "Every stop the guest asked for has a night in the trip, or the trip says why not (a \"stop <id>: …\" line).",
-    check: (it, _k, g) => (g.include ?? []).filter((id) => !nightsAt(it)[id] && !whyGiven(it, stopKey(id))),
+    says: "Every stop the guest asked for has a night in the trip, or the trip gives the typed reason (noTripFits).",
+    check: (it, k, g) => (g.include ?? []).filter((id) => !nightsAt(it)[id] && !missSaid(it, k, g, "include", id)),
   },
   {
     id: "firstTileStop", kind: "conditional", ref: "S02", decided: "decisions.md 2026-12-19 (Dulan, answer 2: the first choice needs a real stop)",
-    says: "When the first feeling tile is Temples and kings, Wildlife, Tea hills or Beaches, the trip has a night in the old cities (region culture), at a safari base, in the hills (region hills) or at a beach stop. Only when no trip with one fits the answers, the trip goes without it and says why (a \"first <tile>: …\" line).",
+    says: "When the first feeling tile is Temples and kings, Wildlife, Tea hills or Beaches, the trip has a night in the old cities (region culture), at a safari base, in the hills (region hills) or at a beach stop. Only when no trip with one fits the answers, the trip goes without it and gives the typed reason (noTripFits).",
     check: (it, k, g) => {
       const tile = g.firstTile;
-      if (!tile || !FIRST_TILE_STOPS[tile] || hasFirstTileStop(it.stays, k, tile) || whyGiven(it, firstTileKey(tile))) return [];
+      if (!tile || !FIRST_TILE_STOPS[tile] || hasFirstTileStop(it.stays, k, tile) || missSaid(it, k, g, "firstTile", tile)) return [];
       return [tile];
     },
   },
   {
     id: "chipKept", kind: "conditional", ref: "H12", decided: "decisions.md 2026-12-17 (Q3)",
-    says: "Each chip the guest tapped has its thing in the trip, or the trip says why not.",
+    says: "Each chip the guest tapped has its thing in the trip, or the trip gives a typed reason of a chip.",
     // g.chips holds the tags as the Profile has them ("chip-surf"); a thing's `chip` is the bare name ("surf") (controller ruling 2026-12-18)
     check: (it, k, g) => {
       const inTrip = new Set(thingsOf(it).map((x) => x.id));
-      return (g.chips ?? []).filter((c) => !Object.values(k.things).some((t) => t.chip != null && `chip-${t.chip}` === c && inTrip.has(t.id)) && !whyGiven(it, c));
+      return (g.chips ?? []).filter((c) => !Object.values(k.things).some((t) => t.chip != null && `chip-${t.chip}` === c && inTrip.has(t.id)) && !missSaid(it, k, g, "chip", c));
     },
   },
   {

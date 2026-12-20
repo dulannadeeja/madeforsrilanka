@@ -254,7 +254,8 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
       expect(l).toMatch(/^5 nights in the [a-z]/);
       expect(l).not.toMatch(/the Wildlife|and rivers and|Rainforest/);
     }
-    expect(lines).toContain("5 nights in the rainforest and the safari parks.");
+    // the regions in trip order (WP1-04 lets Udawalawe's afternoon safari come on the day of arrival, so the parks may come first)
+    expect(lines.some((l) => /^5 nights in the (rainforest and the safari parks|safari parks and the rainforest)\.$/.test(l)), lines.join(" | ")).toBe(true);
   });
 
   it("include: a stop both asked for and excluded is refused (final review I4)", () => {
@@ -323,9 +324,13 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     res.conflicts.forEach(expectReason);
   });
 
-  it("searchComplete is false when the route search hit candidateLimit, true when it did not", () => {
-    expect(planTrips(couple, k).searchComplete).toBe(false); // 14 nights: 300 routes found, the list was cut
-    expect(planTrips({ ...couple, nights: 3 }, k).searchComplete).toBe(true);
+  it("searchComplete is false when the route search hit candidateLimit, and the truncation says why (WP1-06)", () => {
+    const cut = planTrips(couple, k); // 14 nights: 300 routes found, the list was cut
+    expect(cut.searchComplete).toBe(false);
+    expect(cut.truncation).toContain("candidateLimit");
+    const small = planTrips({ ...couple, nights: 3 }, k);
+    expect(small.truncation).not.toContain("candidateLimit");
+    expect(small.searchComplete).toBe(small.truncation.length === 0);
   });
 
   it("edge nights: 3, 4, 22 and 35 nights each give that exact night count or a closest reason", () => {
@@ -448,7 +453,7 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expect(r.trace.inputHash).toMatch(/^[0-9a-f]{12}$/);
     expect(planTrips({ ...couple }, k).trace.inputHash).toBe(r.trace.inputHash);
     expect(planTrips({ ...couple, nights: 13 }, k).trace.inputHash).not.toBe(r.trace.inputHash);
-    expect(Object.keys(r.trace).sort()).toEqual(["built", "inputHash", "month", "ms", "nights", "passed", "routesTried", "tiles", "who"]);
+    expect(Object.keys(r.trace).sort()).toEqual(["built", "inputHash", "month", "ms", "nights", "passed", "routesTried", "searches", "tiles", "who", "work"]);
   });
 
   it("no trip at all: needs-assistance, no options, a diagnostic", () => {

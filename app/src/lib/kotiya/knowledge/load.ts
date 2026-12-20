@@ -86,6 +86,7 @@ export async function loadKnowledge(db: Db): Promise<Knowledge> {
       iconic: e.iconic,
       slot: e.slot ?? null,
       slotFixed: e.slotFixed,
+      slotAlt: e.slotAlt ?? null,
       kids: e.goodWithKids,
       chip: e.chip ?? null,
       openInstead: [...(e.openInstead ?? [])],

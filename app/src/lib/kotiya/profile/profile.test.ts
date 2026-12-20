@@ -10,9 +10,11 @@ describe("toProfile", () => {
     expect(r.weights).toEqual({ tea: 1.0, wild: 0.6, beach: 0.4 });
     expect(r.surprise).toBe(false);
   });
-  it("drops a 4th tile and ignores unknown tiles", () => {
-    expect(p({ tiles: ["wild", "beach", "hist", "tea"] }).tiles).toEqual(["wild", "beach", "hist"]);
-    expect(p({ tiles: ["nonsense", "wild", "beach", "hist", "tea"] }).tiles).toEqual(["wild", "beach", "hist"]);
+  // Changed on purpose in WP1-01 (S01-02, audit A06): a 4th tile or an unknown tile used to be dropped quietly; bad input is now refused.
+  it("S01-02 a 4th tile, an unknown tile and a repeated tile are refused", () => {
+    expect(() => p({ tiles: ["wild", "beach", "hist", "tea"] })).toThrow(RangeError);
+    expect(() => p({ tiles: ["nonsense", "wild"] })).toThrow(RangeError);
+    expect(() => p({ tiles: ["wild", "wild"] })).toThrow(RangeError);
   });
   it("no tiles is a surprise: 8 feelings at 0.4", () => {
     const r = p({ tiles: [] });
@@ -67,5 +69,37 @@ describe("guestOf", () => {
   });
   it("refuses a profile with no nights yet", () => {
     expect(() => guestOf(p({ nights: null }))).toThrow(RangeError);
+  });
+});
+
+// WP1-01 (S01-02 "bad input is refused, not changed", research §21; Q12.1; audit A06). Each case used to plan a trip.
+describe("S01-02 bad input is refused", () => {
+  const bad: [string, Partial<Answers>][] = [
+    ["start month 13", { start: "2026-13-01" }],
+    ["start 30 February", { start: "2026-02-30" }],
+    ["start 29 February in a common year", { start: "2027-02-29" }],
+    ["start not a date", { start: "next week" }],
+    ["start with extra text", { start: "2027-02-10T25:99" }],
+    ["month 12", { month: 12 }],
+    ["month -1", { month: -1 }],
+    ["month 2.5", { month: 2.5 }],
+    ["negative age", { ages: [35, -4] }],
+    ["NaN age", { ages: [35, Number.NaN] }],
+    ["age 2.5", { ages: [35, 2.5] }],
+    ["age 121", { ages: [35, 121] }],
+    ["no ages", { ages: [] }],
+    ["unknown group", { who: "alien" as never }],
+    ["unknown pace", { pace: "turbo" as never }],
+    ["unknown need", { needs: ["wheels" as never] }],
+    ["empty must-do id", { mustDo: [""] }],
+    ["empty chip id", { chips: [""] }],
+    ["empty start date", { start: "" }],
+    ["tiles missing", { tiles: undefined as never }],
+  ];
+  for (const [name, o] of bad) it(`S01-02 refuses ${name}`, () => expect(() => p(o)).toThrow(RangeError));
+  it("S01-02 accepts a real date, leap day, ages 0 and 120, and keeps the start date over the month", () => {
+    expect(p({ start: "2028-02-29" }).month).toBe(1);
+    expect(p({ ages: [0, 120] }).ages).toEqual([0, 120]);
+    expect(p({ start: "2027-12-31", month: 4 }).month).toBe(11);
   });
 });
