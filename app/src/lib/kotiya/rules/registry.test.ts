@@ -3,7 +3,7 @@ import { ALGO_VERSION, REGISTRY, RULES_VERSION, registryHash } from "./registry"
 import { BASES_PREFERRED, SOFT } from "./soft";
 
 // Pin: change a rule (text, source, kind or value) and this fails until RULES_VERSION and the pin change together (S08-20, S10-15).
-const PINNED = { version: "2.8.0", hash: "6491e8fc2956" };
+const PINNED = { version: "2.9.0", hash: "2c0509b540fa" };
 const REF = /^(—|[HCS]\d\d(, [HCS]\d\d)*)$/;
 
 describe("registry", () => {
@@ -16,11 +16,12 @@ describe("registry", () => {
     }
   });
   it("the soft ids and values of the plan", () => {
-    expect(Object.keys(SOFT)).toHaveLength(41);
+    expect(Object.keys(SOFT)).toHaveLength(42);
     expect([SOFT.tile1.value, SOFT.tile2.value, SOFT.tile3.value]).toEqual([1, 0.6, 0.4]);
     expect([SOFT.paceDriveRelaxed.value, SOFT.paceDriveBalanced.value, SOFT.paceDriveActive.value]).toEqual([180, 240, 300]);
     expect(SOFT.airportDrive.value).toBe(180);
     expect(SOFT.candidateLimit.value).toBe(300);
+    expect(SOFT.workBudget.value).toBe(2000);
     expect(SOFT.wInterest.value + SOFT.wSeason.value + SOFT.wEfficiency.value + SOFT.wStay.value + SOFT.wDiversity.value + SOFT.wPace.value + SOFT.wCommercial.value).toBeCloseTo(1, 10);
   });
   it("preferred hotels per trip length (Dulan 2026-12-18)", () => {
@@ -29,9 +30,9 @@ describe("registry", () => {
       { maxNights: 21, min: 5, max: 7 }, { maxNights: 28, min: 6, max: 8 }, { maxNights: 35, min: 7, max: 10 },
     ]);
   });
-  it("rules version 2.8.0, algorithm 2.3.0, and the registry hash is pinned next to them", () => {
+  it("rules version 2.9.0, algorithm 2.4.0, and the registry hash is pinned next to them", () => {
     expect(RULES_VERSION).toBe(PINNED.version);
-    expect(ALGO_VERSION).toBe("2.3.0");
+    expect(ALGO_VERSION).toBe("2.4.0");
     expect(registryHash()).toMatch(/^[0-9a-f]{12}$/);
     expect(registryHash()).toBe(PINNED.hash);
   });

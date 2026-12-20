@@ -2,7 +2,7 @@
 // S08-19, S10-16, S10-21). answers -> profile -> routes -> built, checked and repaired trips -> score -> 3 roles -> reasons.
 // Pure and deterministic: no random, no time budget. `trace.ms` is the only clock value and never changes a decision.
 import { plannable, type Knowledge } from "./knowledge/types";
-import { MONTHS, chipName, reasons, type Diagnostic, type PlanOption, type PlanResult, type Reason } from "./explain/explain";
+import { MONTHS, chipName, reasons, type Diagnostic, type PlanOption, type PlanResult, type Reason, type Truncation } from "./explain/explain";
 import { guestOf, toProfile, type Answers, type Profile } from "./profile/profile";
 import { pickThree } from "./rank/pick";
 import { scoreItinerary, type Score } from "./rank/score";
@@ -15,11 +15,50 @@ import { validate } from "./validate/validate";
 import { ALGO_VERSION, RULES_VERSION, dataVersion } from "./version";
 
 export { CHIPS_SHOWN, chipsFor, reasons } from "./explain/explain";
-export type { Diagnostic, PlanOption, PlanResult, PlanTrace, Reason } from "./explain/explain";
+export type { Diagnostic, PlanOption, PlanResult, PlanTrace, Reason, Truncation } from "./explain/explain";
 
 const MIN_NIGHTS = 3, MAX_NIGHTS = 35;
 type Cand = { it: Itinerary; route: Route; score: Score; extras: Record<string, string[]>; p: Profile };
-type Acc = { routesTried: number; built: number; passed: number; cut: boolean; diagnostics: Diagnostic[] };
+type Acc = {
+  routesTried: number; built: number; passed: number; searches: number; diagnostics: Diagnostic[];
+  truncation: Set<Truncation>;
+  // performance.now() after which the search stops (planTrips' optional timeoutMs); Infinity = no time limit
+  deadline: number;
+};
+/** Planner options. `timeoutMs`: a wall-clock limit, separate from the deterministic work budget (R12.17); off by default, so the
+ * same answers always give the same result. */
+export type PlanOptions = { timeoutMs?: number };
+
+/**
+ * The work spent so far: each route search and each route built counts 1 (WP1-06, audit A05). Over SOFT.workBudget, or past the
+ * deadline, the search stops; the truncation says why, once.
+ */
+/** The budget or the time is used up (a pure check: records nothing). */
+const over = (acc: Acc) => acc.searches + acc.routesTried >= SOFT.workBudget.value || performance.now() > acc.deadline;
+/** Called only where work would be skipped: records why the search stops. */
+function spent(acc: Acc): boolean {
+  if (acc.searches + acc.routesTried >= SOFT.workBudget.value) {
+    if (!acc.truncation.has("workBudget")) acc.diagnostics.push({ stage: "routing", at: "work budget", detail: `stopped after ${acc.searches} searches and ${acc.routesTried} routes (workBudget ${SOFT.workBudget.value})` });
+    acc.truncation.add("workBudget");
+    return true;
+  }
+  if (performance.now() > acc.deadline) {
+    if (!acc.truncation.has("timeout")) acc.diagnostics.push({ stage: "routing", at: "time limit", detail: `stopped after ${acc.searches} searches and ${acc.routesTried} routes` });
+    acc.truncation.add("timeout");
+    return true;
+  }
+  return false;
+}
+/** One route search, counted, with its cuts recorded (the found list cut to candidateLimit; partial routes dropped by the beam). */
+function search1(p: Profile, k: Knowledge, acc: Acc, need?: string[]): Route[] {
+  if (spent(acc)) return [];
+  acc.searches++;
+  const stats: SearchStats = { found: 0, beamPruned: 0 };
+  const out = candidateRoutes(p, k, stats, need);
+  if (stats.found > SOFT.candidateLimit.value) acc.truncation.add("candidateLimit");
+  if ((stats.beamPruned ?? 0) > 0) acc.truncation.add("beam");
+  return out;
+}
 
 const planned = (it: Itinerary) => it.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing));
 const routeText = (r: Route) => `${r.skeleton}|${r.direction}|${r.bases.map((b) => b.stop).join(",")}`;
@@ -47,26 +86,24 @@ function attempt(p0: Profile, n: number, k: Knowledge, acc: Acc, only?: Set<stri
   const tile = p.surprise ? null : (p.tiles[0] ?? null);
   const firstStops = tile && FIRST_TILE_STOPS[tile] ? Object.values(k.stops).filter((s) => s.roles.includes("stay") && FIRST_TILE_STOPS[tile](s)).map((s) => s.id).sort() : [];
   const run = (routeP: Profile, label: string): Cand[] => {
-    const stats: SearchStats = { found: 0 };
-    const out = build(candidateRoutes(routeP, k, stats), label);
-    // the search found more routes than candidateLimit and cut the list (S08-09)
-    const cut = stats.found > SOFT.candidateLimit.value;
-    if (cut) acc.cut = true;
+    const out = build(search1(routeP, k, acc), label);
     // No built trip has a stop for the first choice: search again with one of those stops needed as a base, before any trip says
     // "no trip that stays near it fits". The cut ranks by preScore, which gives those stops no priority (review I-1); and the
     // first choice wins over the season (Dulan 2026-12-19, N-1): this search may use route types out of season or stretched, as a
     // needed stop allows, and the trip's season reason says honestly when the month is not the best.
     if (firstStops.length && !out.some((c) => hasFirstTileStop(c.it.stays, k, tile!))) {
       acc.diagnostics.push({ stage: "routing", at: `nights ${n}`, detail: `no trip with a first-tile stop; searched again with one needed${label}` });
-      out.push(...build(candidateRoutes(routeP, k, undefined, firstStops), `${label}, first-tile stop needed`));
+      // counted and its cuts recorded like any search (WP1-06, audit A07: this search passed no stats)
+      out.push(...build(search1(routeP, k, acc, firstStops), `${label}, first-tile stop needed`));
     }
     return out;
   };
   const build = (all: Route[], label: string): Cand[] => {
     const routes = all.filter((r) => !only || only.has(r.skeleton));
-    if (!routes.length) { acc.diagnostics.push({ stage: "routing", at: `nights ${n}`, detail: `no route${label}` }); return []; }
+    if (!routes.length) { if (!over(acc)) acc.diagnostics.push({ stage: "routing", at: `nights ${n}`, detail: `no route${label}` }); return []; }
     const out: Cand[] = [];
     for (const route of routes) {
+      if (spent(acc)) break;
       acc.routesTried++;
       const b = buildItinerary(route, p, k);
       if (!b) { acc.diagnostics.push({ stage: "repair", at: routeText(route), detail: `no night split passes the checker after repair (${n} nights${label})` }); continue; }
@@ -120,6 +157,7 @@ function search(p: Profile, k: Knowledge, acc: Acc): { cands: Cand[]; closest: R
       for (const base of from) {
         for (const n of [base - d, base + d]) {
           if (n < MIN_NIGHTS || n > MAX_NIGHTS) continue;
+          if (spent(acc)) return { cands: [], closest: null };
           const cands = attempt(p, n, k, acc);
           if (!cands.length) continue;
           acc.diagnostics.push({ stage: "nights", at: label, detail: `no trip; closest ${n}` });
@@ -145,7 +183,7 @@ function search(p: Profile, k: Knowledge, acc: Acc): { cands: Cand[]; closest: R
   return near([...tried].sort((x, y) => x - y), "home nights", null);
 }
 
-export function planTrips(a: Answers, k: Knowledge): PlanResult {
+export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): PlanResult {
   const t0 = performance.now();
   const p = toProfile(a); // bad input is refused, not changed (research §21)
   // A chip comes from a fixed list on the page, so an unknown chip is bad input, refused (S01-02; WP1-01, audit A06); a chip is known
@@ -157,12 +195,13 @@ export function planTrips(a: Answers, k: Knowledge): PlanResult {
   for (const s of p.exclude) if (k.stops[s]?.region === "gateway") throw new RangeError(`${s} is where every trip starts and ends; it cannot be excluded`);
   // a stop both asked for and excluded is bad input, refused (final review I4)
   for (const s of p.include) if (p.exclude.includes(s)) throw new RangeError(`${s} is both asked for and excluded`);
-  const acc: Acc = { routesTried: 0, built: 0, passed: 0, cut: false, diagnostics: [] };
+  const acc: Acc = { routesTried: 0, built: 0, passed: 0, searches: 0, diagnostics: [], truncation: new Set(), deadline: opts.timeoutMs != null ? t0 + opts.timeoutMs : Infinity };
   let { cands, closest } = search(p, k, acc);
   // Nothing builds with the asked stops: plan without them and say why in each trip ("stop <id>: …", as includedStops reads it;
   // final review I4). The conflicts tell the guest; the status is alternatives.
   let dropped: string[] = [];
-  if (!cands.length && p.include.length) {
+  // not when the budget or the time stopped the search: nothing was planned, so "planned without them" would not be true (AI review)
+  if (!cands.length && p.include.length && !over(acc)) {
     acc.diagnostics.push({ stage: "routing", at: `include ${p.include.join(",")}`, detail: "no trip with the asked stops; planned without them" });
     ({ cands, closest } = search({ ...p, include: [] }, k, acc));
     dropped = p.include;
@@ -216,11 +255,13 @@ export function planTrips(a: Answers, k: Knowledge): PlanResult {
 
   return {
     status, options, asked: a.nights, nights: best?.it.totalNights ?? a.nights ?? 0, closest, conflicts,
-    searchComplete: !acc.cut,
+    searchComplete: acc.truncation.size === 0,
+    truncation: [...acc.truncation].sort(),
     versions: { algo: ALGO_VERSION, rules: RULES_VERSION, data: k.version },
     trace: {
       inputHash: dataVersion(a), who: p.who, tiles: p.tiles, month: p.month, nights: a.nights,
       routesTried: acc.routesTried, built: acc.built, passed: acc.passed, ms: performance.now() - t0,
+      searches: acc.searches, work: acc.searches + acc.routesTried,
     },
     diagnostics: acc.diagnostics,
   };

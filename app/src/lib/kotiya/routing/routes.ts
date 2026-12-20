@@ -31,8 +31,11 @@ type Ctx = {
   cand: Record<string, string[]>; reqs: string[][]; shortest: Map<string, number>;
 };
 export type SearchOptions = { beamWidth: number; limit: number };
-/** Filled by the search when given: `found` = distinct routes before the cut to `limit` (found > limit: the list was cut). */
-export type SearchStats = { found: number };
+/**
+ * Filled by the search when given: `found` = distinct routes before the cut to `limit` (found > limit: the list was cut);
+ * `beamPruned` = partial routes the beam dropped (> 0: a route the full search finds may be missing; WP1-06, audit A07).
+ */
+export type SearchStats = { found: number; beamPruned?: number };
 
 /**
  * Up to `candidateLimit` routes for the profile, best `preScore` first (ties by `skeleton|direction|stops`).
@@ -55,7 +58,7 @@ export function searchRoutes(p: Profile, k: Knowledge, o: SearchOptions, stats?:
   let out: Route[] = [];
   for (const season of [true, false]) {
     for (const stretch of [false, true]) {
-      if (!out.length) out = beam(c, variants(c, stretch).filter((v) => v.inSeason === season), o);
+      if (!out.length) out = beam(c, variants(c, stretch).filter((v) => v.inSeason === season), o, stats);
     }
   }
   const text = (r: Route) => `${r.skeleton}|${r.direction}|${r.bases.map((b) => b.stop).join(",")}`;
@@ -163,7 +166,7 @@ function variants(c: Ctx, stretch: boolean): Variant[] {
   return out;
 }
 
-function beam(c: Ctx, vs: Variant[], o: SearchOptions): Route[] {
+function beam(c: Ctx, vs: Variant[], o: SearchOptions, stats?: SearchStats): Route[] {
   const done: Route[] = [];
   let open: Partial[] = vs.map((v) => ({ v, i: 0, bases: [], stageNights: [], score: 0, airportNight: false, seen: new Set<string>(), spare: [] }));
   while (open.length) {
@@ -175,6 +178,9 @@ function beam(c: Ctx, vs: Variant[], o: SearchOptions): Route[] {
       }
     }
     open = select(next, o.beamWidth);
+    // summed over every season and stretch pass, also those that gave no route (a dropped partial there might have): it may
+    // over-report, never under-report
+    if (stats) stats.beamPruned = (stats.beamPruned ?? 0) + next.length - open.length;
   }
   return done;
 }

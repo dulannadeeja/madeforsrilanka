@@ -17,7 +17,14 @@ export type PlanOption = { role: Role; itinerary: Itinerary; score: number; reas
 export type PlanTrace = {
   inputHash: string; who: string; tiles: string[]; month: number | null; nights: number | null;
   routesTried: number; built: number; passed: number; ms: number;
+  // route searches run and the work units spent (searches + routes tried), against SOFT.workBudget
+  searches: number; work: number;
 };
+/**
+ * Why the search may have missed a trip (WP1-06; R08.19, R12.17, audits A05, A07): the found routes were cut to candidateLimit, the
+ * beam dropped partial routes, the work budget ran out, or the caller's time limit passed. Empty = the search was complete.
+ */
+export type Truncation = "candidateLimit" | "beam" | "workBudget" | "timeout";
 /** Research §13 result shape. */
 export type PlanResult = {
   status: "exact" | "provisional" | "alternatives" | "needs-assistance";
@@ -26,7 +33,9 @@ export type PlanResult = {
   nights: number;
   closest: Reason | null;
   conflicts: Reason[];
+  // true only when `truncation` is empty
   searchComplete: boolean;
+  truncation: Truncation[];
   versions: { algo: string; rules: string; data: string };
   trace: PlanTrace;
   diagnostics: Diagnostic[];

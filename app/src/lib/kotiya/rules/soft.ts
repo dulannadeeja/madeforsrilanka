@@ -35,6 +35,7 @@ export const SOFT: Record<string, SoftRule> = Object.fromEntries([
   rule("otherTrips", 0.5, 0, 1, "Weight of the other trips when Kotiya compares routes.", "Dulan 2026-12-05", "S02"),
   rule("candidateLimit", 300, 10, 2000, "The search keeps this many candidate trips and then stops.", "S08-09", "—"),
   rule("beamWidth", 40, 1, 500, "Partial routes kept per route type at each step of the search.", "research §16; builder, to confirm with Dulan", "—"),
+  rule("workBudget", 2000, 50, 10000, "Most work units in one plan (each route search and each trip built counts 1); then Kotiya returns the best checked trips found and says the search was cut.", "WP1-06 (R08.19, R12.17, Q11.8, audit A05); 2000 = over twice the most measured (875, 2026-12-20); builder, to confirm with Dulan", "—"),
   rule("nightSplits", 3, 1, 10, "Best night splits kept for each route.", "research §16; builder, to confirm with Dulan", "—"),
   rule("airportDrive", 180, 60, 360, "Most driving, in minutes, on the arrival day and on the departure day.", "Dulan 2026-12-18", "H14"),
   rule("legStopsMax", 2, 0, 5, "Most en-route stops on one road leg.", "debate 2026-12-18; builder, to confirm with Dulan", "S04"),

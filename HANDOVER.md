@@ -44,7 +44,7 @@ Change order: `decisions.md` → `website/DESIGN.md` → `app/`.
 Kotiya 1 (`app/src/lib/match.ts`, `planner.ts`, `kotiya-rules.ts`) is **live and frozen**; its guard is `app/src/lib/kotiya-freeze.test.ts`. Do not change it.
 Kotiya was **unfrozen on 2026-12-16** only for the Kotiya 2.0 rebuild in `app/src/lib/kotiya/`. **No AI in Kotiya** (Dulan 2026-12-15).
 
-**The engine:** answers → `profile/` → `routing/` → `nights/` → `schedule/days.ts` (+ `timeline.ts`, `slot-day.ts`) → `validate/rules.ts` (the independent checker, hard rules) → `repair/repair.ts` → `rank/` → `explain/`. Entry: `planTrips(answers, k)` in `plan.ts`; knowledge: `loadKnowledge(await getDb())`. Versions in `version.ts` (rules 2.8.0, algorithm 2.3.0); the rule registry hash is pinned in `rules/registry.test.ts` (update both when a rule changes).
+**The engine:** answers → `profile/` → `routing/` → `nights/` → `schedule/days.ts` (+ `timeline.ts`, `slot-day.ts`) → `validate/rules.ts` (the independent checker, hard rules) → `repair/repair.ts` → `rank/` → `explain/`. Entry: `planTrips(answers, k)` in `plan.ts`; knowledge: `loadKnowledge(await getDb())`. Versions in `version.ts` (rules 2.9.0, algorithm 2.4.0); the rule registry hash is pinned in `rules/registry.test.ts` (update both when a rule changes).
 
 **The plan:** `research/kotiya-2/wp0/` (README = progress table; `05-plan.md` §4 = the WP1–WP7 backlog; `07-defects.md` = the audit faults A01–A16, N1–N3, T1, T7; `evidence/` = tests that reproduce them).
 
@@ -57,8 +57,9 @@ Kotiya was **unfrozen on 2026-12-16** only for the Kotiya 2.0 rebuild in `app/sr
 | WP1-03 | Done by decision | No season data = always open, full score (Dulan 2026-12-19). Research draft for 68 things in `research/kotiya-2/season-68/` (not in the database; Dulan must approve) |
 | WP1-04 | Done | Every day keeps a time line: real slots, fixed times kept, nothing at the stop before arriving; checker rule `timeline` (A02). 37 Kotiya 1 travel-day clashes are listed in `validate/known-violations.json` |
 | WP1-05 | Done | Must-do swaps and unkept asks are typed records (`substitutions`, `unresolved` in `types.ts`); free text never satisfies the checker; extras only where a day can take them (A04, A13) |
-| **WP1-06** | **Next** | Global work budget across all searches; honest `searchComplete` with reasons (A05, A07) |
-| WP1-07 … 16 | To do | Independent validator, train day, route fallback, corruption suite, beach-limit determinism, tourism correctness, N1, N2, N3, T1/T7. See `05-plan.md` §4 and the owner answers below |
+| WP1-06 | Done | One work budget (`SOFT.workBudget` 2,000) across all searches, an optional time limit, `searchComplete` with `truncation` reasons (A05, A07) |
+| **WP1-07** | **Next** | Independent validator: own day counting, missing road = violation, N+1 days, exact nights, continuity (A10) |
+| WP1-08 … 16 | To do | train day, route fallback, corruption suite, beach-limit determinism, tourism correctness, N1, N2, N3, T1/T7. See `05-plan.md` §4 and the owner answers below |
 
 **Owner answers that WP1 must follow** (decisions.md 2026-12-19): Q5 must-do vs first choice → show both (Best match keeps the must-do, another option keeps the first choice; WP1-16). Q6 asked stop does not fit → Best match keeps the nights without the stop, another option adds the nights (WP1-14). Q7 an Ayurveda treatment named as a must-do is planned even without the Ayurveda tile (WP1-16).
 
