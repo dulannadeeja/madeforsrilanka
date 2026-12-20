@@ -96,7 +96,7 @@ Each item: requirement ids → failing test first → smallest fix. Ids: R = 207
 |---|---|---|---|
 | WP1-01 | Strict input check at the boundary: real dates (`2027-13-15` refused), ages, counts, enums, nights | R01.02, Q12.1, A06 | S |
 | WP1-02 | Date every day of the trip; season, closures and events by each day's date, across month and year ends | R06.05, Q06.2, A01 | M |
-| WP1-03 | Unknown season is unknown, not 100: lower confidence + flag, never a favourable score (needs Q2 answer) | R10.11, Q06.9, A11 | S |
+| WP1-03 | ~~Unknown season is unknown, not 100~~ **Settled by Dulan 2026-12-19: no season data = always open, full score**; tests pin the rule (no engine change) | R10.11, Q06.9, A11 | S |
 | WP1-04 | Timeline per day: fixed slots and sunrise items cannot sit after a long drive; overlaps rejected | R03.06, Q08.2, A02 | M |
 | WP1-05 | Commitments as structured ids: a must-do is kept only by a real planned occurrence; a swap is a typed record (from, to, reason, authority), never free text | R10.05, Q12.5, A04, A13 | M |
 | WP1-06 | Global work budget (operations + time) across all searches; honest `searchComplete` with truncation reasons | R08.19, R12.17, Q01.6, A05, A07 | M |
@@ -171,7 +171,7 @@ Asked now, because WP1 needs them (as asked):
 
 | # | Question | Why | Recommended |
 |---|---|---|---|
-| Q2 | A stop or thing with no season data for the month: count as perfect (100, builder line of 2026-12-18) or as unknown (low score + "to check")? | A11, Q06.9 | Unknown |
+| Q2 | A stop or thing with no season data for the month: count as perfect (100, builder line of 2026-12-18) or as unknown (low score + "to check")? | A11, Q06.9 | **Answered 2026-12-19: always open, full score** (replaces the first answer "Unknown, to check") |
 | Q5 | A guest's must-do and their first tile need different stops and both cannot fit: which wins? | T1 | The must-do |
 | Q6 | An asked stop does not fit the asked nights: drop the stop (and say so) before moving the nights by more than 2? | N2 | Yes |
 | Q7 | A guest names an Ayurveda treatment as a must-do without the Ayurveda tile: plan it? | T7 | Yes |

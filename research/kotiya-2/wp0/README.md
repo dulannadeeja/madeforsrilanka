@@ -66,7 +66,7 @@ No human tourism expert or driver-guide reviewed this. That review is still need
 | Date | Step | State | Next |
 |---|---|---|---|
 | 2026-12-19 | WP0 reconciliation | **approved by Dulan** (decisions.md 2026-12-19, WP0 questions 1–5) | — |
-| 2026-12-19 | WP1 correctness | started on `feat/kotiya-2-wp1` (from PR #125 + WP0). **WP1-01 input checks done** (16 of 17 A06 cases refused; the 17th, start date vs month, is by design). **WP1-02 date every day done** (A01: day builder, checker and season score use each day's own month; known limit: the candidate list and the "closed in …" wording still use the arrival month, so a thing closed on arrival but open later is not offered; follow-up) | WP1-03 unknown season = low + "to check" |
+| 2026-12-19 | WP1 correctness | started on `feat/kotiya-2-wp1` (from PR #125 + WP0). **WP1-01 input checks done** (16 of 17 A06 cases refused; the 17th, start date vs month, is by design). **WP1-02 date every day done** (A01: day builder, checker and season score use each day's own month; known limit: the candidate list and the "closed in …" wording still use the arrival month, so a thing closed on arrival but open later is not offered; follow-up) | WP1-03 done by decision (no season data = always open, full score; Dulan 2026-12-19); season-month research for 68 things running |
 | — | WP2–WP7 | not started | see `05-plan.md` §3 |
 
 Open state to remember across sessions:
