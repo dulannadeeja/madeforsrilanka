@@ -177,7 +177,9 @@ describe("repair (S10-07, S10-08, S10-09)", () => {
     // move every thing of the trip that is near the day's stop onto one full day, then add more until it is over 10 hours
     const data = loadData(k);
     const day = it0.days.find((d) => d.from === d.stop && d.stop === "kandy")!;
-    const extra = [...thingsOf(it0).filter((id) => it0.days.some((d) => d.stop === "kandy" && d.n !== day.n && d.items.some((i) => i.thing === id))), ...b!.extras.kandy];
+    // (the scheduler now keeps each day's time line, so it places fewer things: the plannable things of Kandy fill the day)
+    const kandy = Object.values(k.things).filter((x) => plannable(x) && (x.stop === "kandy" || x.driveStop === "kandy" || (x.drives.kandy ?? Infinity) <= 120) && !x.slotFixed && x.effort !== "Hard").map((x) => x.id).sort();
+    const extra = [...new Set([...thingsOf(it0).filter((id) => it0.days.some((d) => d.stop === "kandy" && d.n !== day.n && d.items.some((i) => i.thing === id))), ...b!.extras.kandy, ...kandy])];
     const items = [...day.items.filter((i) => i.kind !== "free")];
     for (const id of extra) if (!items.some((i) => i.thing === id)) items.push({ thing: id, slot: k.things[id].slot ?? "any", minutes: k.things[id].minutes ?? 0, kind: "included" });
     const load = spreadLoad(0, items.map((i) => thingLoad(i.thing, "kandy", data)), 1);

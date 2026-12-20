@@ -6,6 +6,8 @@ import { TRAIN_STATION } from "@/lib/trips/days";
 import { legOf } from "../knowledge/load";
 import { closedIn, kidsOk, plannable, type Knowledge, type KThing } from "../knowledge/types";
 import { monthOfDay } from "../dates";
+import { arrivalHour, assignSlots, SLOTS, type TimeItem } from "./timeline";
+import { listedNear } from "./slot-day";
 import { FEELINGS, type Profile } from "../profile/profile";
 import { nearThings, type Route } from "../routing/routes";
 import { SOFT } from "../rules/soft";
@@ -15,7 +17,8 @@ import type { DayItem, ItineraryDay, ItineraryStay } from "../types";
 export type Schedule = { stays: ItineraryStay[]; days: ItineraryDay[]; extras: Record<string, string[]>; provisional: string[] };
 
 type Load = { total: number; drive: number };
-type Placed = { id: string; cost: Load; enRoute: boolean };
+/** dest: done at the night's stop (after arriving, on a moving day); else on the road (the start stop, en route, the train). */
+type Placed = { id: string; cost: Load; enRoute: boolean; dest: boolean };
 type Day = { n: number; stop: string; from: string; road: number; trainRoad: number; stay: number; move: boolean; full: boolean; free: boolean; airport: boolean; items: Placed[] };
 
 const AIRPORT = "airport";
@@ -24,7 +27,6 @@ const AIRPORT = "airport";
 const TRAIN_TO = "ella";
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const FREE: DayItem = { thing: "free", slot: "any", minutes: 0, kind: "free" };
-const SLOTS = ["sunrise", "morning", "midday", "afternoon", "evening"];
 /** A stay of this many nights keeps its last full day free (S03-10); Active keeps none (builder; to confirm with Dulan). */
 const FREE_DAY_NIGHTS: Record<Profile["pace"], number> = { relaxed: 3, balanced: 4, active: Infinity };
 /** No en-route stop when the day's road is already over this share of DRIVE_LIMIT (debate 2026-12-18). */
@@ -131,6 +133,18 @@ function dayLoad(d: Day, extra?: Placed) {
   return spreadLoad(road, items.map((x) => x.cost), 1);
 }
 
+/** The day's things as the time line sees them, and the hour the guest is free at the night's stop (WP1-04). */
+function timeOf(d: Day, k: Knowledge, extra?: Placed): { items: TimeItem[]; arrive: number } {
+  const items = extra ? [...d.items, extra] : d.items;
+  const road = d.stop === TRAIN_TO && d.move && items.some((x) => REPLACES_DRIVE.has(x.id)) ? d.trainRoad : d.road;
+  const onRoad = items.filter((x) => !x.dest).reduce((a, x) => a + x.cost.total, 0);
+  return {
+    items: items.map((x) => ({ id: x.id, minutes: x.cost.total, slot: k.things[x.id]?.slot ?? null, alt: k.things[x.id]?.slotAlt ?? null, fixed: !!k.things[x.id]?.slotFixed, dest: x.dest })),
+    arrive: arrivalHour(d.move, road, onRoad),
+  };
+}
+const slotsOf = (d: Day, k: Knowledge, extra?: Placed) => { const t = timeOf(d, k, extra); return assignSlots(t.items, t.arrive); };
+
 /**
  * Stays and days for a route with its nights (one number per base, as splitNights gives them). Must-dos first (S03-05), then the
  * best thing by value; each goes on the first day it fits within the pace caps (p.dayCap, p.driveCap, and relaxedFreeMinutes
@@ -164,15 +178,22 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     if (dm != null && th && closedIn(th, dm)) return null;
     const cost = thingLoad(id, d.stop, data, d.move ? d.from : undefined);
     // the Ella train is the way to move into Ella, never a day out and never on an airport day
-    if (REPLACES_DRIVE.has(id)) return d.move && !d.airport && d.stop === TRAIN_TO && trainWanted ? { id, cost, enRoute: false } : null;
+    if (REPLACES_DRIVE.has(id)) return d.move && !d.airport && d.stop === TRAIN_TO && trainWanted ? timed(d, { id, cost, enRoute: false, dest: false }) : null;
     const prev = d.stay > 0 ? r.bases[d.stay - 1].stop : null;
-    const here = cand[d.stop].has(id) || (d.move && !d.airport && prev != null && cand[prev].has(id));
-    if (here) return { id, cost, enRoute: false };
+    const atStop = cand[d.stop].has(id);
+    const here = atStop || (d.move && !d.airport && prev != null && cand[prev].has(id));
+    // at the night's stop when the scheduler took it from there, or when it is listed there anyway (as the checker reads it)
+    if (here) return timed(d, { id, cost, enRoute: false, dest: !d.move || atStop || listedNear(k.things[id], d.stop) });
     const ls = d.move && !d.airport ? legStopOf(d, id) : undefined;
     if (!ls || d.road > EN_ROUTE_ROAD * DRIVE_LIMIT || d.items.filter((x) => x.enRoute).length >= SOFT.legStopsMax.value) return null;
     const own = k.things[id]?.minutes ?? labelMinutes(k.things[id]?.timeText);
     // its hand-entered detour, and never less than the checker counts for it
-    return { id, cost: { total: Math.max(own + ls.extra, cost.total), drive: Math.max(ls.extra, cost.drive) }, enRoute: true };
+    return timed(d, { id, cost: { total: Math.max(own + ls.extra, cost.total), drive: Math.max(ls.extra, cost.drive) }, enRoute: true, dest: false });
+  }
+
+  /** The placement, when the day's time line still works with it (WP1-04: no clash, nothing at the stop before arriving). */
+  function timed(d: Day, x: Placed): Placed | null {
+    return slotsOf(d, k, x) ? x : null;
   }
 
   function place(id: string, hard: boolean): boolean {
@@ -252,15 +273,19 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     if (!clash(best)) place(best, false);
   }
 
-  const item = (id: string): DayItem => {
+  const item = (id: string, at: Record<string, string> | null): DayItem => {
     const t = k.things[id];
-    return { thing: id, slot: t?.slot ?? "any", minutes: t?.minutes ?? labelMinutes(t?.timeText), kind: "included" };
+    // the slot of the day's time line (WP1-04); every placement was checked with it, so it is never missing
+    return { thing: id, slot: at?.[id] ?? t?.slot ?? "any", minutes: t?.minutes ?? labelMinutes(t?.timeText), kind: "included" };
   };
-  const rank = (s: string) => { const i = SLOTS.indexOf(s); return i < 0 ? SLOTS.length : i; };
-  const out: ItineraryDay[] = days.map((d) => ({
-    n: d.n, stop: d.stop, from: d.from, driveMin: d.road,
-    items: d.free ? [FREE] : d.items.map((x) => item(x.id)).sort((a, b) => rank(a.slot) - rank(b.slot) || cmp(a.thing, b.thing)),
-  }));
+  const rank = (s: string) => { const i = (SLOTS as readonly string[]).indexOf(s); return i < 0 ? SLOTS.length : i; };
+  const out: ItineraryDay[] = days.map((d) => {
+    const at = slotsOf(d, k);
+    return {
+      n: d.n, stop: d.stop, from: d.from, driveMin: d.road,
+      items: d.free ? [FREE] : d.items.map((x) => item(x.id, at)).sort((a, b) => rank(a.slot) - rank(b.slot) || cmp(a.thing, b.thing)),
+    };
+  });
   for (const d of out) for (const i of d.items) if (k.things[i.thing]?.needsBooking) provisional.push(`${i.thing}: tickets to confirm`);
 
   // extras: per base, the next 2 suitable things by value that are not in the days (S03-04)

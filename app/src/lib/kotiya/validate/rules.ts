@@ -66,6 +66,10 @@ const AIRPORT = "airport";
 /** The Ella train replaces the road only on the day into Ella. */
 const TRAIN_TO = "ella";
 
+/** The day's time line (decisions.md 2026-12-06, as day-order.ts): slots from 6, 9, 12, 15 and 18 o'clock; 180 minutes each, the
+ * evening 240 (one outing up to 300); the drive leaves at 8 am. The checker's own copy of these facts (WP1-04). */
+const T_SLOTS = ["sunrise", "morning", "midday", "afternoon", "evening"], T_START = [6, 9, 12, 15, 18], T_MINUTES = [180, 180, 180, 180, 240], T_LEAVE = 8;
+
 const thingsOf = (it: Itinerary) => it.days.flatMap((d) => d.items.map((i) => ({ id: i.thing, day: d.n, stop: d.stop })));
 
 /** The day's data in the shape the trip page counts with (day-load.ts): legs both ways, the stops' coordinates, the things' own
@@ -142,6 +146,56 @@ export const HARD: HardRule[] = [
         const loads = used.map((i) => thingLoad(i.thing, d.stop, d0, d.from ?? undefined));
         return spreadLoad(road, loads, 1).over;
       }).map((d) => `day ${d.n}`);
+    },
+  },
+  {
+    id: "timeline", kind: "hard", ref: "H04", decided: "decisions.md 2026-12-19 (WP0 approved; WP1-04, audit A02, R03.06, Q08.2); slots and the 8 am start: decisions.md 2026-12-06 (day-order.ts)",
+    says: "Each day's things fit its time line: a fixed time is kept (its slot or its other slot) and has that slot alone, a slot never holds more than its minutes, nothing at the night's stop starts before the guest arrives (8 am + the road), a fixed-time thing on the road starts before then, and no thing is planned twice on one day.",
+    check: (it, k) => {
+      // The checker's own reading of the written slots (it does not reuse the scheduler's slot choice).
+      const data = loadData(k);
+      const side = SOFT.sideTripMax.value;
+      const bad: string[] = [];
+      for (const d of it.days) {
+        const items = d.items.filter((i) => i.kind !== "free");
+        if (!items.length) continue;
+        const move = !!d.from && d.from !== d.stop;
+        const near = (t: KThing) => t.stop === d.stop || (t.driveStop === d.stop && (t.driveMinutes ?? Infinity) <= side) || (t.drives[d.stop] ?? Infinity) <= side;
+        const dest = (id: string) => { const t = k.things[id]; return !move || (!!t && !REPLACES_DRIVE.has(id) && near(t)); };
+        const load = (id: string) => thingLoad(id, d.stop, data, move ? d.from! : undefined).total;
+        const onRoad = items.filter((i) => !dest(i.thing)).reduce((a, i) => a + load(i.thing), 0);
+        const arrive = move ? T_LEAVE + (roadOf(d, k) + onRoad) / 60 : 0;
+        const used = T_MINUTES.map(() => 0), alone = T_MINUTES.map(() => 0), count = T_MINUTES.map(() => 0);
+        let ok = new Set(items.map((i) => i.thing)).size === items.length;
+        for (const i of items) {
+          const t = k.things[i.thing];
+          const s = T_SLOTS.indexOf(i.slot);
+          if (!t || s < 0) { ok = false; continue; }
+          const own = T_SLOTS.indexOf(t.slot ?? "morning");
+          const first = own < 0 ? 1 : own;
+          const alt = t.slotAlt != null ? T_SLOTS.indexOf(t.slotAlt) : -1;
+          // its slot or its other slot (a fixed time is one of the two); without a fixed time, later in the day from a morning,
+          // midday or afternoon wish
+          if (!(s === first || s === alt || (!t.slotFixed && first >= 1 && first <= 3 && s > first && s <= 3))) ok = false;
+          // on the road a fixed time must start before the guest arrives; at the stop nothing starts before
+          if (!dest(i.thing)) { if (t.slotFixed && T_START[s] >= arrive) ok = false; continue; }
+          if (T_START[s] < arrive) ok = false;
+          const m = load(i.thing);
+          const span = s === 4 && m <= 300 ? 1 : m <= T_MINUTES[s] ? 1 : Math.ceil(m / 180);
+          if (s + span > T_SLOTS.length) { ok = false; continue; }
+          for (let j = s; j < s + span; j++) {
+            used[j] += span === 1 ? m : T_MINUTES[j];
+            count[j]++;
+            if (t.slotFixed) alone[j]++;
+          }
+        }
+        for (let j = 0; j < T_SLOTS.length; j++) {
+          if (alone[j] && count[j] > 1) ok = false;
+          if (used[j] > T_MINUTES[j] && !(j === 4 && count[j] === 1 && used[j] <= 300)) ok = false;
+        }
+        if (!ok) bad.push(`day ${d.n}`);
+      }
+      return bad;
     },
   },
   {

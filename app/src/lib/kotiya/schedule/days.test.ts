@@ -280,7 +280,7 @@ describe("scheduleDays (Kotiya 2.0 day scheduler, plan 2026-12-17 phase 3 task 6
   it("a fixture legStops row appears on its move day, and never on an airport day", () => {
     const kk: Knowledge = structuredClone(k);
     // a fixture temple at Matale, on the Sigiriya - Kandy road and listed at no stop
-    kk.things["zz-matale"] = { ...structuredClone(k.things.tooth), id: "zz-matale", stop: null, driveStop: null, driveMinutes: null, drives: {}, lat: 7.47, lng: 80.62, iconic: false };
+    kk.things["zz-matale"] = { ...structuredClone(k.things.tooth), id: "zz-matale", stop: null, driveStop: null, driveMinutes: null, drives: {}, lat: 7.47, lng: 80.62, iconic: false, slot: "morning", slotFixed: false, slotAlt: null }; // a roadside visit: no fixed time (the Tooth ritual's evening is fixed)
     kk.legStops.push({ a: "kandy", b: "sigiriya", thing: "zz-matale", band: "short", extra: 40 });
     kk.legStops.push({ a: "airport", b: "hikkaduwa", thing: "aukana", band: "short", extra: 30 });
     const p = prof({ tiles: ["hist"] });

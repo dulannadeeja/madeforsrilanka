@@ -22,7 +22,7 @@ beforeAll(async () => {
 
 const thing = (id: string, over: Partial<KThing> = {}): KThing => ({
   id, name: id, live: true, stop: null, minutes: null, timeText: "2 h", months: null, effort: "Easy", minAge: null, driveStop: null, driveMinutes: null, lat: null, lng: null, monthScores: {}, tags: {},
-  offer: "paid", facts: "checked", parent: null, needsBooking: false, pillar: null, drives: {}, popularity: 0, iconic: false, slot: null, slotFixed: false, kids: false, chip: null, openInstead: [], dayTrip: false, feelings: [], ...over,
+  offer: "paid", facts: "checked", parent: null, needsBooking: false, pillar: null, drives: {}, popularity: 0, iconic: false, slot: null, slotFixed: false, slotAlt: null, kids: false, chip: null, openInstead: [], dayTrip: false, feelings: [], ...over,
 });
 // seeded knowledge plus a few test things (own ids, so the seed does not matter)
 const know = (): Knowledge => {
@@ -32,11 +32,12 @@ const know = (): Knowledge => {
   for (const th of Object.values(k.things)) th.monthScores = {};
   // Airport days are judged too (Dulan 2026-12-18): the test trip's airport roads are short unless a test sets them
   for (const l of k.legs) if (l.a === "airport" || l.b === "airport") l.minutes = 150;
-  for (const x of [thing("t-short", { kids: true }), thing("t-nine", { timeText: "9 h" }), thing("t-hour", { timeText: "1 h" }), thing("t-70", { timeText: "70 min" }),
+  for (const x of [thing("t-short", { kids: true }), thing("t-nine", { timeText: "9 h" }), thing("t-hour", { timeText: "1 h", slot: "evening" }), thing("t-70", { timeText: "70 min", slot: "evening" }),
     thing("t-summer", { months: [6, 7] }), thing("t-kids", { minAge: 8 }), thing("train", { timeText: "3 h" })]) k.things[x.id] = x;
   return k;
 };
-const item = (id: string): DayItem => ({ thing: id, slot: "morning", minutes: 120, kind: "included" });
+const EVENING = new Set(["t-hour", "t-70"]);
+const item = (id: string): DayItem => ({ thing: id, slot: EVENING.has(id) ? "evening" : "morning", minutes: 120, kind: "included" });
 const day = (n: number, stop: string, from: string | null, items: string[] = ["t-short"]): ItineraryDay => ({ n, stop, from, driveMin: 0, items: items.map(item) });
 
 // airport -> kandy (3 nights) -> ella (4 nights) -> airport: 7 nights, 8 days
@@ -132,7 +133,8 @@ describe("validate", () => {
     expect(typeof k.stops.ella.lat).toBe("number"); // the stop's map point
     // trip page: dayLoad({ from: kandy, to: ella }, ["adams"]) with coordinates is 456 min with 336 driving: not over
     const days = trip().days.map((d) => (d.n === 4 ? day(4, "ella", "kandy", ["adams"]) : d));
-    expect(rules(withDays(days), k, guest())).toEqual([]);
+    // not over the day's limits; only the time line fails (Adam's Peak is a sunrise walk, and on this day the guest arrives late)
+    expect(rules(withDays(days), k, guest())).toEqual(["timeline"]);
   });
 
   it("dayLimit: on the day into Ella the train replaces the drive after the station near Nuwara Eliya; an airport day is judged like any day", () => {
@@ -362,10 +364,51 @@ describe("validate", () => {
     expect(rules(only, k, guest())).toEqual([]); // the parent is not in the trip
   });
 
+  it("timeline: two fixed-time evening things on one day, or a fixed evening thing written at sunrise, fail; one fixed thing passes", () => {
+    const k = know();
+    k.things["t-eve"] = thing("t-eve", { timeText: "2 h", slot: "evening", slotFixed: true });
+    k.things["t-eve2"] = thing("t-eve2", { timeText: "2 h", slot: "evening", slotFixed: true });
+    const on = (items: DayItem[]) => withDays(trip().days.map((d) => (d.n === 2 ? { ...day(2, "kandy", null, []), items } : d)));
+    const it = (id: string, slot: string): DayItem => ({ thing: id, slot, minutes: 120, kind: "included" });
+    expect(rules(on([it("t-eve", "evening")]), k, guest())).toEqual([]);
+    expect(validate(on([it("t-eve", "evening"), it("t-eve2", "evening")]), k, guest()).filter((v) => v.rule === "timeline").map((v) => v.at)).toEqual(["day 2"]);
+    expect(rules(on([it("t-eve", "sunrise")]), k, guest())).toEqual(["timeline"]);
+    // a fixed thing with another slot (slot_alt, a safari's afternoon drive) may be written in either
+    k.things["t-eve"].slotAlt = "afternoon";
+    expect(rules(on([it("t-eve", "afternoon")]), k, guest())).toEqual([]);
+  });
+
+  it("timeline: a thing planned twice on one day, or a slot holding more than its minutes, fails; a morning wish may move later", () => {
+    const k = know();
+    k.things["t-2h"] = thing("t-2h", { timeText: "2 h", slot: "morning" });
+    k.things["t-2h-b"] = thing("t-2h-b", { timeText: "2 h", slot: "morning" });
+    const on = (items: DayItem[]) => withDays(trip().days.map((d) => (d.n === 2 ? { ...day(2, "kandy", null, []), items } : d)));
+    const it = (id: string, slot: string): DayItem => ({ thing: id, slot, minutes: 120, kind: "included" });
+    expect(rules(on([it("t-2h", "morning"), it("t-2h", "afternoon")]), k, guest())).toEqual(["timeline"]);
+    expect(rules(on([it("t-2h", "morning"), it("t-2h-b", "morning")]), k, guest())).toEqual(["timeline"]); // 240 > 180 minutes
+    expect(rules(on([it("t-2h", "morning"), it("t-2h-b", "afternoon")]), k, guest())).toEqual([]);
+    expect(rules(on([it("t-2h", "sunrise")]), k, guest())).toEqual(["timeline"]); // never earlier than its slot
+  });
+
+  it("timeline: a thing at the night's stop does not start before the guest arrives (8 am + the road); things on the road are not judged so", () => {
+    const k = know();
+    const l = k.legs.find((x) => (x.a === "ella" && x.b === "kandy") || (x.a === "kandy" && x.b === "ella"))!;
+    l.minutes = 240; // arrive in Ella at 12
+    k.things["t-ella-dawn"] = thing("t-ella-dawn", { timeText: "1 h", slot: "sunrise", stop: "ella" });
+    k.things["t-ella-pm"] = thing("t-ella-pm", { timeText: "1 h", slot: "morning", stop: "ella" });
+    k.things["t-road"] = thing("t-road", { timeText: "1 h", slot: "sunrise" });
+    const on = (items: DayItem[]) => withDays(trip().days.map((d) => (d.n === 4 ? { ...day(4, "ella", "kandy", []), items } : d)));
+    const it = (id: string, slot: string): DayItem => ({ thing: id, slot, minutes: 60, kind: "included" });
+    expect(rules(on([it("t-ella-dawn", "sunrise")]), k, guest())).toEqual(["timeline"]);
+    expect(rules(on([it("t-ella-pm", "morning")]), k, guest())).toEqual(["timeline"]); // 9 am, but the guest is free at 12
+    expect(rules(on([it("t-ella-pm", "midday")]), k, guest())).toEqual([]);
+    expect(rules(on([it("t-road", "sunrise")]), k, guest())).toEqual([]); // not at Ella: done on the way, part of the drive
+  });
+
   it("registry: every HARD id has a test here, named at the start of its title; kinds are hard or conditional", () => {
     const named = new Set([...readFileSync(new URL(import.meta.url).pathname, "utf8").matchAll(/^\s*it\("([^"]+?):\s/gm)].flatMap((m) => m[1].split(/,\s*/)));
     expect(HARD.map((r) => r.id).filter((id) => !named.has(id))).toEqual([]);
-    expect(HARD.map((r) => r.id).sort()).toEqual(["ageLimit", "airportDays", "askedNights", "beachStay", "chipKept", "dayLimit", "excludedStops", "firstTileStop", "includedStops", "kidsOnly", "knownStops", "legAllowed", "mustDoKept", "nightsAddUp", "noHardClimbs", "openInMonth", "plannableOnly", "stopNights", "variantOnce"]);
+    expect(HARD.map((r) => r.id).sort()).toEqual(["ageLimit", "airportDays", "askedNights", "beachStay", "chipKept", "dayLimit", "excludedStops", "firstTileStop", "includedStops", "kidsOnly", "knownStops", "legAllowed", "mustDoKept", "nightsAddUp", "noHardClimbs", "openInMonth", "plannableOnly", "stopNights", "timeline", "variantOnce"]);
     expect(HARD.find((r) => r.id === "stopNights")!.kind).toBe("conditional");
     expect(HARD.filter((r) => r.kind === "conditional").map((r) => r.id).sort()).toEqual(["chipKept", "firstTileStop", "stopNights"]);
     for (const r of HARD) expect(r.decided).toMatch(/^(S\d\d-\d\d|decisions\.md 20\d\d-\d\d-\d\d)/);

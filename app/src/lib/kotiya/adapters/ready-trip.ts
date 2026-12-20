@@ -9,6 +9,8 @@ import type { Itinerary, ItineraryDay, ItineraryStay, DayItem } from "../types";
 import type { Knowledge } from "../knowledge/types";
 import { legOf } from "../knowledge/load";
 import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
+import { slotDay } from "../schedule/slot-day";
+import { loadData } from "../validate/rules";
 
 /** Which night of a stay each thing is on, as the trip page spreads them (spreadLoad in day-load.ts): the road is on night 1,
  * the biggest thing first, each to the first night with room, else the least loaded. */
@@ -46,6 +48,7 @@ export function fromReadyTrip(t: TripDetail, p: Plan, month: number | null, k: K
   };
   const drive = (from: string | null, stop: string) => (from && from !== stop ? (legOf(k, from, stop)?.minutes ?? 0) : 0);
   const info = (id: string) => t.experiences[id];
+  const kd = loadData(k);
   const item = (id: string, kind: DayItem["kind"]): DayItem => ({ thing: id, slot: info(id)?.slot ?? "any", minutes: k.things[id]?.minutes ?? 0, kind });
 
   for (const r of d.rows) {
@@ -60,7 +63,7 @@ export function fromReadyTrip(t: TripDetail, p: Plan, month: number | null, k: K
     for (let j = 0; j < len; j++) {
       n++;
       const from = j === 0 ? r.from : r.to;
-      days.push({ n, stop: r.to, from, driveMin: drive(from, r.to), items: all.filter((_, i) => on[i] === j) });
+      days.push(slotDay({ n, stop: r.to, from, driveMin: drive(from, r.to), items: all.filter((_, i) => on[i] === j) }, k, kd));
     }
     stay(r.to, dayLength(r.dayLabel));
     at = r.to;

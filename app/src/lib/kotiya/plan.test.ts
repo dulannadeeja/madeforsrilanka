@@ -254,7 +254,8 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
       expect(l).toMatch(/^5 nights in the [a-z]/);
       expect(l).not.toMatch(/the Wildlife|and rivers and|Rainforest/);
     }
-    expect(lines).toContain("5 nights in the rainforest and the safari parks.");
+    // the regions in trip order (WP1-04 lets Udawalawe's afternoon safari come on the day of arrival, so the parks may come first)
+    expect(lines.some((l) => /^5 nights in the (rainforest and the safari parks|safari parks and the rainforest)\.$/.test(l)), lines.join(" | ")).toBe(true);
   });
 
   it("include: a stop both asked for and excluded is refused (final review I4)", () => {

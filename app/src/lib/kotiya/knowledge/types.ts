@@ -61,6 +61,8 @@ export type KThing = {
   // time slot of a day (sunrise, morning, midday, afternoon, evening); null = none
   slot: string | null;
   slotFixed: boolean;
+  // another slot that works (experiences.slot_alt, seed/slots.json; e.g. a safari's afternoon drive); a fixed time may be either
+  slotAlt: string | null;
   // good with kids
   kids: boolean;
   // the "Anything special?" chip it answers; null = none
