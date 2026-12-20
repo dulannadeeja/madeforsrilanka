@@ -1,4 +1,4 @@
-# Handover: MadeForSriLanka (2026-12-15)
+# Handover: MadeForSriLanka (2026-12-20)
 
 For the next Claude session (or person). Read this first, then `AGENTS.md`, then `app/AGENTS.md`.
 
@@ -29,45 +29,53 @@ Change order: `decisions.md` → `website/DESIGN.md` → `app/`.
 
 | Item | State |
 | --- | --- |
-| Branch | `refactor/kotiya-rules` (worktree `/home/user/mfsl-build`), pushed |
-| Pull requests | #121 was merged into `development` on 2026-12-15, and the live site is updated. No pull request is open. Branch `docs/no-ai-kotiya` (the no-AI decision, the test plan and this note) is pushed, with no pull request yet |
-| Preview | Vercel preview of the branch builds (READY) and shows the trips |
-| Database | Dulan added a **new Neon database** through the Vercel integration on 2026-12-15 (the old free one hit its quota). `vercel-build` runs `db:setup`, so a build migrates it and fills an empty database. Rows saved only in the old database (call-back requests, sent plans, test quotes) are not in the new one |
-| Tests | `npm run check`: 1,011 tests pass (with the freeze test); `npm run build` passes |
+| Branch | `development` has everything. PR #125 (Kotiya 2.0 Phase 3 + Dulan's 6 answers) was merged on 2026-12-19. No pull request is open |
+| **Live site: BLOCKED** | The production build after the merge **failed**: the Neon database says "Your account or project has exceeded the quota" (`vercel-build` stops at `db:setup`). So Phase 3 is **not live**: the 3 hidden products and migrations 0063–0067 are not applied. The live site may also fail where it reads the database. Quota resets 2027-01-01. **Dulan must upgrade or raise the Neon limit (Vercel → Storage → Neon), then redeploy.** Check the deploy after that |
+| Tests | `npm run check`: 1,407 tests pass; `npm run build` passes locally |
 | Booking | Closed on the live site until `BOOKING_OPEN=1` (see `app/AGENTS.md`). PayHere is in test mode |
-| Trips | 31 live trips. Hotels, prices, tickets and treatments are **samples** until the owner gives real ones |
+| Trips | 31 live trips from Kotiya 1. Hotels, prices, tickets and treatments are **samples** until the owner gives real ones |
 
-## 5. Kotiya (the trip matcher) is FROZEN
+## 5. Two engines
 
-Dulan froze it on 2026-12-15 after clearing every doubt (see `decisions.md`, the last lines of 2026-12-15).
+### Kotiya 1 (live, FROZEN)
+- Rules frozen since 2026-12-15: `BANS`, `SCORE`, `pickTrip` (`app/src/lib/match.ts`), `RULES` (`app/src/lib/kotiya-rules.ts`), `NIGHT_STEPS` (`app/src/lib/trips/liking.ts`), the planner's choice of trip and nights (`app/src/lib/planner.ts`). Change only when Dulan says "unfreeze".
+- Guard: `app/src/lib/kotiya-freeze.test.ts` (9,099 home answers). On a data change on purpose: `UPDATE_FREEZE=1 npx vitest run src/lib/kotiya-freeze.test.ts`, list moved answers for Dulan. Not on purpose: find the cause.
+- `ready-trips.property.test.ts` runs the Kotiya 2.0 checker over the 31 ready trips; known faults are in `known-violations.json` (the test fails on a key it no longer sees, so remove keys that disappear).
+- Kotiya 1 is removed in Phase 7.
 
-- **Rules are frozen**: `BANS`, `SCORE`, `pickTrip` (`app/src/lib/match.ts`), `RULES` (`app/src/lib/kotiya-rules.ts`), `NIGHT_STEPS` (`app/src/lib/trips/liking.ts`) and the planner's choice of trip and nights (`app/src/lib/planner.ts`). Change them only when Dulan says "unfreeze", with a dated line in `decisions.md`.
-- **Data may change**: trips, months, hotels, prices, things to do, add-ons.
-- **The guard**: `app/src/lib/kotiya-freeze.test.ts` keeps all 9,099 home answers in `kotiya-freeze.test-data.txt.gz`. If a change moves any answer, the test fails.
-  - On purpose (a data change), run this in `app/`, then list the moved answers for Dulan and commit the file with the change:
-    `UPDATE_FREEZE=1 npx vitest run src/lib/kotiya-freeze.test.ts`
-  - Not on purpose: find the cause, don't update the file.
-- **The planner** is checked with the sample compare (`app/AGENTS.md`, about 80–150 s). The last saved sample is not in the repository. Make a fresh one before a change, then compare after it.
-- **Reports** from the home review: `research/kotiya-testing/home-2026-12-15/` (findings, 3 expert reviews, answers before and after the fixes). Sweep script: `app/src/sweep/home.sweep.ts`.
+### Kotiya 2.0 (built, not on any page)
+- Plan: `docs/superpowers/plans/2026-12-16-kotiya-2.md` (phases table). Phase 3 plan: `docs/superpowers/plans/2026-12-17-kotiya-2-phase-3.md`.
+- Code: `app/src/lib/kotiya/`: `knowledge/` (loader, `plannable`, `kidsOk`), `validate/` (hard rules, the independent checker), `rules/` (`soft.ts` numbers, `registry.ts`), `profile/`, `routing/` (beam search), `nights/` (split), `schedule/` (days), `repair/` (build, names, plain lines), `rank/` (7 parts, 3 roles), `explain/`, `plan.ts` (`planTrips` → `PlanResult`).
+- Versions: `version.ts` (RULES 2.6.1, ALGO 2.1.5). Bump on any rule or algorithm change; the registry hash is pinned in a test.
+- Guarantees, all tested: a returned trip always passes `validate()`; same answers give the same trips; no AI; only plannable things (live, checked, paid or discovery).
+- Tests: `plan.property.test.ts` (100 random guests in every check; 2,000 with `npm run test:kotiya-property`, about 25 min, ask Dulan before running), `benchmarks.test.ts` (31 cases). Speed: about 1 s standard, under 3.5 s complex (limit 5 s).
+- Traceability: `research/kotiya-2/traceability.md` (generated by `app/scripts/traceability.ts`).
+- Data gaps: `research/kotiya-2/phase1-findings.md`.
+- Dulan's 2026-12-19 answers (in `decisions.md`): children under 12 only get things good with kids; the first choice needs a real stop (history → old cities, wildlife → safari base; tea → hills and beach → beach are builder, to confirm) and **wins over the season**; names "A Short Escape" and "Island Days, Your Way" kept; an asked stop that doesn't fit is dropped with a reason; Ella train 210 min (Kotiya 2.0 reads `experiences.minutes`; the live "7 h" label is unchanged); "Summer on the Other Shore" goes old cities → east coast → hills → wildlife.
 
-## 5b. Next task: the full Kotiya test (planned, not run)
+## 5b. Next steps (ask Dulan which first)
 
-Dulan asked for it on 2026-12-15 and answered the 5 "how" questions. It is not started yet: run it in a new session.
-- Plan and answers: `research/kotiya-testing/full-test-plan-2026-12-15.md`
-- Scope: home and the planner, with every kind of group (23 group types × every tile and pair × every month × 3–35 nights; pairwise for the other answers; every thing to do ticked once; 80 real-life groups). Experts: all 4. Side effects: list every one, Dulan decides. New trips: an idea list only. Suggestions: one at a time, every proven fault, with full reports (see the plan's "Reports" section).
-- Rule for the test: group size and hotel level never change the trip, only the price.
-- Kotiya stays frozen while testing. Every fix is measured on a scratch branch before it is proposed.
-- No AI in Kotiya (Dulan, 2026-12-15: "No need ai").
+| Option | What | Note |
+| --- | --- | --- |
+| 1. Fix Neon | Unblock the live deploy | Dulan only (account and money). Do this first |
+| 2. Season redesign | Dulan's idea (2026-12-19, voice talk, **not yet a decision**): drop the route types' own month lists; judge a route's month from its stops and key activities (weighted by nights and the first choice). Nothing banned; the monsoon logic already lives in the stop months | Plan it with Dulan step by step. His open question: when a route scores poorly, only rank it lower, or also swap the off-season stop for a similar in-season one? |
+| 3. Phase 4 plan | Commercial engine (suppliers, rates, margins, hotels with rooms, quotes). Not wired to pages | Write a plan, Dulan approves it |
+| 4. Phase 2b catalogue | Load the ~400 research items as drafts, fill facts in waves | Beside Phases 3–6 |
+| 5. Full Kotiya 1 test | Planned 2026-12-15 (`research/kotiya-testing/full-test-plan-2026-12-15.md`), not run | Ask Dulan if still wanted now Kotiya 2.0 replaces Kotiya 1 |
 
-## 6. Open items (none blocks the freeze)
+## 6. Open items
 
 | Item | Who | Note |
 | --- | --- | --- |
-| Merge branch `docs/no-ai-kotiya` (docs only) | Dulan | Needs a pull request first |
-| Operator data checklist | Operator, then a data change | Yala's September closure dates; Minneriya or Kaudulla by month; Arugam Bay surf safety and coaches; teen age limits for surf and the Ella zipline; Ella rain in summer; Negombo hotels for Soft Landing |
-| Real hotels, prices, tickets, treatments | Owner | Replace the samples. Each is a data change (migration that fills existing rows; the live database is never re-seeded) |
-| May and October are weak months | Dulan | Few trips are great then. A new trip is a data change, but ask Dulan first |
-| Cost model (`pricing.cost_model` = 0) | Owner's real costs | Off until real numbers come |
+| Neon quota | Dulan | See section 4 |
+| About 50 builder choices "to confirm with Dulan" | Dulan | `grep "to confirm with Dulan" decisions.md`. Main ones: score weights, first tile lead 0.3, beam 40, out-of-season factor 0.7, one-night stops as a soft penalty, tea-first and beach-first stops, all 3 options keep the first-choice stop |
+| Kotiya 2.0 data gaps | Dulan / operator | Polonnaruwa has no drive from Sigiriya; few north and east trips; 5 things have no stop or too long a time; most seeded things have `stop: null` (first-tile rule reads stops, not things) |
+| Summer on the Other Shore plain line | Dulan | Still says "Old cities, hills and the east coast beaches"; the order changed |
+| Kotiya 2.0 season line | Minor | Can say "a good month for these places" on an out-of-season route type (true for the places) |
+| Operator data checklist | Operator | Yala's September closure; Minneriya or Kaudulla by month; Arugam Bay surf safety; teen age limits for surf and the Ella zipline; Ella rain in summer; Negombo hotels |
+| Real hotels, prices, tickets, treatments | Owner | Replace the samples by migrations that fill existing rows; the live database is never re-seeded |
+| Cost model (`pricing.cost_model` = 0) | Owner | Off until real numbers come |
+| Search Console, Analytics, suppliers, Ahrefs plan, choosing the 12 trips | Dulan | Still to ask |
 | German pages | Later | `messages/de.json` |
 
 ## 7. Checks before every commit (in `app/`)
