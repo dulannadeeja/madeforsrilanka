@@ -42,16 +42,22 @@ const interestStop = (s: string, tiles: string[]) =>
 
 describe("WP1-13 short trips go to the guest's interests (N1, A14; Dulan 2026-12-27)", () => {
   it("couple, January and February, 3-7 nights: every option has a stop for the first tile, at the asked nights, and passes the checker", () => {
-    const bad: string[] = [];
+    const bad: string[] = [], missing: string[] = [];
     for (const tile of ["hist", "wild", "tea", "beach"]) for (const month of [0, 1]) for (let nights = 3; nights <= 7; nights++) {
       const a = couple({ tiles: [tile], nights, month });
       const r = planTrips(a, k);
       const tag = `${tile} ${nights}N m${month}`;
       if (!r.options.length) { bad.push(`${tag}: no option`); continue; }
       if (r.nights !== nights) bad.push(`${tag}: ${r.nights} nights`);
-      if (r.conflicts.some((c) => c.key === "firstTileMissing")) bad.push(`${tag}: firstTileMissing`);
-      // a short trip serves the first tile with a planned thing (Beaches: the stop), or says why (tileNoFit / tileNoneNear)
       const best = r.options[0];
+      // Tea hills in 3 nights: one night in the hills leaves no time for a tea thing, so that thin trip is not shown (Dulan
+      // 2026-12-27, "Park only if activity"); the nearer trip plans a tea thing near Kandy and says the hills are missing
+      if (r.conflicts.some((c) => c.key === "firstTileMissing")) {
+        missing.push(tag);
+        if (r.status !== "alternatives" || !planned(best).some((id) => k.things[id]?.tags[tile] === "primary")) bad.push(`${tag}: firstTileMissing, ${r.status}`);
+        continue;
+      }
+      // a short trip serves the first tile with a planned thing (Beaches: the stop), or says why (tileNoFit / tileNoneNear)
       if (tile !== "beach" && !planned(best).some((id) => k.things[id]?.tags[tile] === "primary") && !r.conflicts.some((c) => c.key === "tileNoFit" || c.key === "tileNoneNear"))
         bad.push(`${tag}: nothing for ${tile} planned and not said`);
       for (const o of r.options) {
@@ -60,6 +66,23 @@ describe("WP1-13 short trips go to the guest's interests (N1, A14; Dulan 2026-12
         if (v.length) bad.push(`${tag} ${o.role}: ${v.map((x) => x.rule).join(",")}`);
       }
     }
+    expect(bad).toEqual([]);
+    expect(missing).toEqual(["tea 3N m0", "tea 3N m1"]);
+  }, 120_000);
+
+  it("Relaxed guests, Wildlife first, 3 nights: no park without a wildlife activity; the nearer trip plans one (Dulan 2026-12-27, \"Park only if activity\")", () => {
+    // before: airport > Udawalawe > airport (680 min of driving) or Hikkaduwa > Udawalawe > airport (710 min) with nothing for
+    // Wildlife planned, and the Bentota trip with a wildlife thing dropped
+    const bad: string[] = [];
+    for (const g of [{ who: "family" as const, ages: [40, 38, 10, 7] }, { who: "slow" as const, ages: [68, 66] }])
+      for (const tiles of [["wild"], ["wild", "beach"]]) for (const month of [0, 5, 10, null]) {
+        const r = planTrips(couple({ ...g, tiles, nights: 3, month }), k);
+        const tag = `${g.who} ${tiles.join("+")} m${month}`;
+        if (!r.options.length) { bad.push(`${tag}: no option`); continue; }
+        if (!planned(r.options[0]).some((id) => k.things[id]?.tags.wild === "primary")) bad.push(`${tag}: Best plans nothing for Wildlife`);
+        for (const o of r.options) if (hasStop(o.itinerary.stays, "wild") && !planned(o).some((id) => k.things[id]?.tags.wild === "primary"))
+          bad.push(`${tag} ${o.role}: ${o.itinerary.stays.map((s) => s.stop + s.nights).join(">")} without a wildlife activity`);
+      }
     expect(bad).toEqual([]);
   }, 120_000);
 

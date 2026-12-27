@@ -264,15 +264,21 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
 
   // The first tile's stop (Dulan 2026-12-19, answer 2): when some trips have a night at a stop for the first tile, only those.
   // The others carry "first <tile>: …" (repair's assemble) and are shown only when no trip has one.
+  // A trip of up to SOFT.shortTripMax nights (a short route or a route type) is "thin" when it plans nothing for the first tile:
+  // its stop for the tile has no planned thing whose main tag is the tile (the tile's typed record noFit or noneNear), or, for a
+  // tile with no stop kind (Adventure, Local life …), nothing is planned for it. Days are planned at the guest's pace, so for a
+  // Relaxed guest this means nothing there fits the Relaxed limits. A thin trip does not keep the first choice (Dulan 2026-12-27,
+  // "Always, few stops" and "Park only if activity": a far stop such as a park only with an activity there): trips that keep it
+  // come first, then the trips without the stop (nearer, and honest: "first <tile>: …", firstTileMissing), and a thin trip only
+  // when nothing else is left (its record says noFit or noneNear).
   const tile = p.surprise ? null : (p.tiles[0] ?? null);
   const noFirst = (c: Cand) => !!tile && c.it.unresolved.some((u) => u.kind === "firstTile" && u.ref === tile);
-  if (cands.some((c) => !noFirst(c))) cands = cands.filter((c) => !noFirst(c));
-  else if (cands.length && tile) acc.diagnostics.push({ stage: "routing", at: `first ${tile}`, detail: "no trip with a stop for the first tile; planned without it" });
-  // A short trip (up to SOFT.shortTripMax nights) counts only when it serves the first tile with a planned thing (tileServed; Dulan
-  // 2026-12-27, "Always, few stops": few stops in the areas of the interests, for a real activity). When none does, the trips say so
-  // (the tile's typed record: noFit or noneNear), not a thin trip passed off as the guest's interest.
-  const thin = (c: Cand) => !!tile && c.it.totalNights <= SOFT.shortTripMax.value && c.it.unresolved.some((u) => u.kind === "tile" && u.ref === tile);
-  if (cands.some((c) => thin(c)) && cands.some((c) => !thin(c))) cands = cands.filter((c) => !thin(c));
+  const thin = (c: Cand) => !!tile && c.it.totalNights <= SOFT.shortTripMax.value && c.it.unresolved.some((u) => u.kind === "tile" && u.ref === tile && u.reason !== "noStop");
+  if (cands.some((c) => !noFirst(c) && !thin(c))) cands = cands.filter((c) => !noFirst(c) && !thin(c));
+  else {
+    if (cands.length && tile) acc.diagnostics.push({ stage: "routing", at: `first ${tile}`, detail: "no trip with a stop for the first tile and a planned thing for it; planned without it" });
+    if (cands.some((c) => !thin(c))) cands = cands.filter((c) => !thin(c));
+  }
 
   // one candidate per itinerary id (the first found); when some keep every must-do and chip, only those (research §13)
   const seen = new Set<string>();

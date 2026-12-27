@@ -160,7 +160,10 @@ describe("WP1-12 honest tiles, status and reasons", () => {
 
   it("repaired and unrepaired trips offer the same extras: an extra that serves a tile said not to fit is kept (fitExtras; review 2)", () => {
     // before: repair's fitExtras checked an extra against the trip's "noFit" tile record, which the extra makes false, and dropped it
-    const cases: Answers[] = [{ ...couple, tiles: ["tea"], nights: 3, month: 0 }, S09, ...ONE_TILE];
+    // only stops in the hills: the one-night Nuwara Eliya trip plans nothing for Tea hills (noFit) and is the only trip left (WP1-13
+    // review 2: a thin trip is shown only when no other trip is left)
+    const hillsOnly = Object.keys(k.stops).filter((s) => s !== "airport" && k.stops[s].region !== "hills");
+    const cases: Answers[] = [{ ...couple, tiles: ["tea"], nights: 3, month: 0, exclude: hillsOnly }, S09, ...ONE_TILE];
     let serving = 0;
     for (const a of cases) for (const o of planTrips(a, k).options) {
       const it = o.itinerary, g = guestOf({ ...toProfile(a), nights: it.totalNights });
