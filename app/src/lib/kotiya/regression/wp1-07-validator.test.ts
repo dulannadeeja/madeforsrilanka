@@ -6,14 +6,15 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { getDb } from "@/lib/data/db";
-import { thingLoad } from "@/lib/trips/day-load";
+import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, thingLoad } from "@/lib/trips/day-load";
+import { TRAIN_STATION } from "@/lib/trips/days";
 import { loadKnowledge } from "../knowledge/load";
 import type { Knowledge } from "../knowledge/types";
 import { guestOf, toProfile, type Answers } from "../profile/profile";
 import { planTrips } from "../plan";
-import { loadData, roadOf } from "../schedule/load";
+import { loadData, roadOf, TRAIN_TO as BUILDER_TRAIN_TO } from "../schedule/load";
 import type { Itinerary } from "../types";
-import { roadMinutes, thingCost } from "../validate/count";
+import { DAY_MAX, DRIVE_MAX, TRAIN, TRAIN_FROM, TRAIN_TO, roadMinutes, thingCost } from "../validate/count";
 import { validate } from "../validate/validate";
 
 let k: Knowledge, good: Itinerary;
@@ -76,6 +77,37 @@ describe("WP1-07 the checker rejects a broken trip with the right rule (A10)", (
 });
 
 describe("WP1-07 the checker counts on its own", () => {
+  it("the checker's own copies of the limits and train facts equal the builder's (a change to one must change both)", () => {
+    expect([DAY_MAX, DRIVE_MAX]).toEqual([DAY_LIMIT, DRIVE_LIMIT]);
+    expect([TRAIN_FROM, TRAIN_TO]).toEqual([TRAIN_STATION, BUILDER_TRAIN_TO]);
+    expect([...REPLACES_DRIVE]).toEqual([TRAIN]);
+  });
+
+  it("real planner trips pass the new rules: 3 nights, an early flight, must-dos (30 answers)", () => {
+    const answers: Answers[] = [];
+    for (const [tiles, month] of [[["hist"], 0], [["beach"], 1], [["tea"], 7], [["wild"], 2], [["coastal"], 11]] as [string[], number][]) answers.push({ ...a, tiles, month, nights: 3 });
+    for (const [tiles, nights, month] of [[["hist"], 7, 0], [["beach"], 10, 2], [["tea", "adv"], 8, 7], [["wild"], 5, 11], [["coastal"], 12, 1], [["hist", "wild", "beach"], 14, 0], [["loc"], 4, 6], [["ayur"], 9, 3]] as [string[], number, number][]) {
+      answers.push({ ...a, tiles, nights, month, earlyFlight: true });
+    }
+    for (const [mustDo, tiles, nights, month] of [[["sigiriya"], ["beach"], 7, 0], [["tooth"], ["wild"], 8, 2], [["seetha-amman"], ["hist"], 10, 1], [["train"], ["tea"], 9, 3], [["yala"], ["hist"], 10, 0],
+      [["sigiriya", "train"], ["coastal"], 12, 1], [["pidurangala"], ["tea"], 6, 7], [["dambulla"], ["beach"], 9, 11], [["whales"], ["hist"], 10, 0], [["ella-rock"], ["wild"], 8, 2],
+      [["sigiriya"], ["hist"], 3, 0], [["tooth"], ["tea"], 4, 7], [["train"], ["adv"], 7, 2], [["yala"], ["beach"], 7, 1], [["seetha-amman"], ["tea"], 5, 0], [["dambulla"], ["tea"], 8, 0], [["minneriya"], ["wild"], 7, 8]] as [string[], string[], number, number][]) {
+      expect(mustDo.filter((id) => !k.things[id]), "must-do ids").toEqual([]);
+      answers.push({ ...a, mustDo, tiles, nights, month });
+    }
+    expect(answers).toHaveLength(30);
+    let options = 0;
+    const bad: string[] = [];
+    for (const x of answers) for (const o of planTrips(x, k).options) {
+      options++;
+      const v = validate(o.itinerary, k, guestOf({ ...toProfile(x), nights: o.itinerary.totalNights }));
+      if (v.length) bad.push(`${JSON.stringify(x)}: ${v.map((y) => `${y.rule} ${y.at}`).join(", ")}`);
+    }
+    console.log(`WP1-07 spot check: ${answers.length} answers, ${options} options`);
+    expect(options).toBeGreaterThan(30);
+    expect(bad).toEqual([]);
+  }, 120_000);
+
   it("validate/ imports none of the builder's counting (day-load.ts, trips/days.ts, schedule/, legOf)", () => {
     const dir = new URL("../validate/", import.meta.url);
     for (const f of readdirSync(dir).filter((x) => x.endsWith(".ts") && !x.endsWith(".test.ts"))) {

@@ -7,7 +7,7 @@ import type { Knowledge } from "../knowledge/types";
 import type { ItineraryDay } from "../types";
 
 /** The Ella train replaces the road only on the day into Ella. */
-const TRAIN_TO = "ella";
+export const TRAIN_TO = "ella";
 
 /** The day's data in the shape the trip page counts with (day-load.ts): legs both ways, the stops' coordinates, the things' own
  * time and map points. */
