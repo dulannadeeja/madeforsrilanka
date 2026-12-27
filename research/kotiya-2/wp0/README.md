@@ -70,6 +70,5 @@ No human tourism expert or driver-guide reviewed this. That review is still need
 | — | WP2–WP7 | not started | see `05-plan.md` §3 |
 
 Open state to remember across sessions:
-- PR #125 is open; WP1 work should branch from its head (or from `development` after Dulan merges it).
 - Scratch reproduction tests live in `evidence/`; they move into `app/src/lib/kotiya/regression/` as the first step of each WP1 fix.
 - `app/AGENTS.md` still calls Kotiya "FROZEN"; decisions.md line of 2026-12-16 unfroze it. Fix that line in the first WP1 pull request.

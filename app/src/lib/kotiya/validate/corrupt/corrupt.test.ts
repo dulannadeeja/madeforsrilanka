@@ -28,6 +28,8 @@ async function writeBases(kk: Knowledge) {
     let fx: BaseFixture;
     if (b.made === "planner") {
       const itinerary = planTrips(b.answers, kk).options[0].itinerary;
+      // a base must be the trip the guest asked for: never copy other nights into the guest
+      if (itinerary.totalNights !== b.answers.nights) throw new Error(`${b.id}: planned ${itinerary.totalNights} nights, asked ${b.answers.nights}`);
       fx = { id: b.id, what: b.what, made: b.made, answers: b.answers, guest: guestOf({ ...toProfile(b.answers), nights: itinerary.totalNights }), known: [], itinerary };
     } else {
       const td = await getTripDetail(b.trip);
@@ -108,25 +110,34 @@ describe("WP1-10 known limits (not refused today; see cases.ts LIMITS)", () => {
   });
 });
 
+/**
+ * The rules whose breaks are always caught by another rule too: with one of them switched off, no case passes the checker.
+ * Pinned, so a change shows up: a new case that only such a rule catches (remove it here), or a rule that becomes the only catcher
+ * of nothing (add it here, and ask whether it still needs its own case). beachStay always comes with stopNights (no beach stop
+ * allows more than 6 nights).
+ */
+const ALWAYS_CAUGHT_ELSEWHERE = ["beachStay", "continuity", "dayCount", "knownStops", "nightsAddUp"];
+
 describe("WP1-10 mutation check: each hard rule switched off once", () => {
-  it("with any one rule off, at least one case loses its expected rule (and the cases it alone catches pass the checker)", () => {
+  it("with a rule off, its cases pass the checker unless another rule catches them; the rules always caught elsewhere are pinned", () => {
+    // A covered rule always loses its own cases when switched off (true by construction); the useful signal is which cases then
+    // pass the checker completely, i.e. which rules are the only catcher of some break.
     const report: string[] = [];
-    const missed: string[] = [];
+    const elsewhere: string[] = [];
     for (const r of HARD) {
       const check = r.check;
       r.check = () => [];
       try {
         const mine = CASES.filter((c) => c.expect.includes(r.id));
-        const failing = mine.filter((c) => !run(c).rules.includes(r.id));
         const through = mine.filter((c) => run(c).rules.length === 0);
-        if (!failing.length) missed.push(r.id);
-        report.push(`${r.id}: ${failing.length} of ${mine.length} cases fail; ${through.length} would pass the checker (${through.map((c) => c.id).join(" ") || "-"})`);
+        if (!through.length) elsewhere.push(r.id);
+        report.push(`${r.id}: ${mine.length} cases; ${through.length} would pass the checker (${through.map((c) => c.id).join(" ") || "-"})`);
       } finally {
         r.check = check;
       }
     }
     if (process.env.CORRUPT_REPORT) console.log(report.join("\n"));
-    expect(missed).toEqual([]);
+    expect(elsewhere.sort()).toEqual(ALWAYS_CAUGHT_ELSEWHERE);
     // the rules are back
     for (const c of CASES.slice(0, 5)) expect(run(c).rules).toEqual(expect.arrayContaining(c.expect));
   });
