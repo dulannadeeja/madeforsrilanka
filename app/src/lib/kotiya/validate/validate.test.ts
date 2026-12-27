@@ -10,7 +10,7 @@ import type { Knowledge, KThing } from "../knowledge/types";
 import type { Itinerary, ItineraryDay, DayItem, Substitution, Unresolved } from "../types";
 import { HARD } from "./rules";
 import { validate as check, type Guest } from "./validate";
-import { roadMinutes } from "./count";
+import { roadMinutes, trainMinutes } from "./count";
 import { guestOf, toProfile } from "../profile/profile";
 
 let seeded: Knowledge;
@@ -49,8 +49,14 @@ const trip = (over: Partial<Itinerary> = {}): Itinerary => ({
   provisional: [], substitutions: [], unresolved: [], rulesVersion: "r", dataVersion: "d", algoVersion: "a", ...over,
 });
 const guest = (over: Partial<Guest> = {}): Guest => ({ ages: [35, 33], month: 0, nights: 7, mustDo: [], ...over });
-/** The hand-built trips write each day's drive minutes as the checker counts them (driveMinTrue has its own tests, on `check`). */
-const withRoads = (it: Itinerary, k: Knowledge): Itinerary => ({ ...it, days: it.days.map((d) => ({ ...d, driveMin: roadMinutes(d, k) ?? 0 })) });
+/** The hand-built trips write each day's drive and train minutes as the checker counts them (driveMinTrue and trainMinTrue have
+ * their own tests, on `check`). */
+const withRoads = (it: Itinerary, k: Knowledge): Itinerary => ({ ...it, days: it.days.map((d) => {
+  const out: ItineraryDay = { ...d, driveMin: roadMinutes(d, k) ?? 0 };
+  delete out.trainMin;
+  const train = trainMinutes(d, k);
+  return train ? { ...out, trainMin: train } : out;
+}) });
 const validate = (it: Itinerary, k: Knowledge, g: Guest) => check(withRoads(it, k), k, g);
 const rules = (it: Itinerary, k: Knowledge, g: Guest) => validate(it, k, g).map((v) => v.rule);
 const withDays = (days: ItineraryDay[]) => trip({ days });
@@ -531,7 +537,7 @@ describe("validate", () => {
     expect(validate(trip(), k, guest()).filter((v) => v.rule === "roadKnown")).toEqual([]); // no train: Kandy -> Ella is known
   });
 
-  it("driveMinTrue: each day's drive minutes are the checker's own road minutes; on the train day into Ella the whole road too, until WP1-08", () => {
+  it("driveMinTrue: each day's drive minutes are the checker's own road minutes; on the train day into Ella only the drive to the station (WP1-08)", () => {
     const k = know();
     expect(check(withRoads(trip(), k), k, guest())).toEqual([]);
     const zero = { ...withRoads(trip(), k) };
@@ -539,15 +545,29 @@ describe("validate", () => {
     expect(check(zero, k, guest()).map((v) => `${v.rule} ${v.at}`)).toEqual(["driveMinTrue day 4"]);
     const whole = (k.legs.find((l) => [l.a, l.b].includes("kandy") && [l.a, l.b].includes("ella")))!.minutes;
     const station = (k.legs.find((l) => [l.a, l.b].includes("kandy") && [l.a, l.b].includes("nuwara")))!.minutes;
-    const trainDay = (driveMin: number) => ({ ...withRoads(trip(), k), days: withRoads(trip(), k).days.map((d) => (d.n === 4 ? { ...day(4, "ella", "kandy", ["train"]), driveMin } : d)) });
-    for (const m of [whole, station]) expect(check(trainDay(m), k, guest()).filter((v) => v.rule === "driveMinTrue")).toEqual([]);
-    expect(check(trainDay(whole + 10), k, guest()).filter((v) => v.rule === "driveMinTrue").map((v) => v.at)).toEqual(["day 4"]);
+    const trainDay = (driveMin: number) => ({ ...withRoads(trip(), k), days: withRoads(trip(), k).days.map((d) => (d.n === 4 ? { ...day(4, "ella", "kandy", ["train"]), driveMin, trainMin: 180 } : d)) });
+    expect(check(trainDay(station), k, guest()).filter((v) => v.rule === "driveMinTrue")).toEqual([]);
+    // the whole road to Ella is no longer accepted on the train day (the exception TRAIN_DAY_WHOLE_ROAD is gone, audit A08)
+    for (const m of [whole, whole + 10, 0]) expect(check(trainDay(m), k, guest()).filter((v) => v.rule === "driveMinTrue").map((v) => v.at)).toEqual(["day 4"]);
+  });
+
+  it("trainMinTrue: the train minutes are the train's own minutes on the train day into Ella and none on any other day", () => {
+    const k = know(); // the test train: "3 h" = 180 minutes
+    const at = (it: Itinerary) => check(it, k, guest()).filter((v) => v.rule === "trainMinTrue").map((v) => v.at);
+    const train = withRoads(trip({ days: trip().days.map((d) => (d.n === 4 ? day(4, "ella", "kandy", ["train"]) : d)) }), k);
+    expect(train.days[3].trainMin).toBe(180);
+    expect(at(train)).toEqual([]);
+    const set = (n: number, trainMin: number | undefined) => ({ ...train, days: train.days.map((d) => (d.n === n ? { ...d, trainMin } : d)) });
+    expect(at(set(4, undefined))).toEqual(["day 4"]); // the train day without its train time
+    expect(at(set(4, 210))).toEqual(["day 4"]); // not the train's own minutes
+    expect(at(set(5, 180))).toEqual(["day 5"]); // train time on a day with no train
+    expect(at(set(5, 0))).toEqual([]); // 0 is no train time
   });
 
   it("registry: every HARD id has a test here, named at the start of its title; kinds are hard or conditional", () => {
     const named = new Set([...readFileSync(new URL(import.meta.url).pathname, "utf8").matchAll(/^\s*it\("([^"]+?):\s/gm)].flatMap((m) => m[1].split(/,\s*/)));
     expect(HARD.map((r) => r.id).filter((id) => !named.has(id))).toEqual([]);
-    expect(HARD.map((r) => r.id).sort()).toEqual(["ageLimit", "airportDays", "askedNights", "beachStay", "chipKept", "continuity", "dayCount", "dayLimit", "dayNumbers", "daysFollowStays", "departureDayEmpty", "driveMinTrue", "excludedStops", "firstTileStop", "freeDayFree", "includedStops", "kidsOnly", "knownHotel", "knownStops", "legAllowed", "monthRange", "mustDoKept", "nightsAddUp", "noHardClimbs", "oneEachDay", "openInMonth", "plannableOnly", "roadKnown", "stopNights", "timeline", "variantOnce"]);
+    expect(HARD.map((r) => r.id).sort()).toEqual(["ageLimit", "airportDays", "askedNights", "beachStay", "chipKept", "continuity", "dayCount", "dayLimit", "dayNumbers", "daysFollowStays", "departureDayEmpty", "driveMinTrue", "excludedStops", "firstTileStop", "freeDayFree", "includedStops", "kidsOnly", "knownHotel", "knownStops", "legAllowed", "monthRange", "mustDoKept", "nightsAddUp", "noHardClimbs", "oneEachDay", "openInMonth", "plannableOnly", "roadKnown", "stopNights", "timeline", "trainMinTrue", "variantOnce"]);
     expect(HARD.find((r) => r.id === "stopNights")!.kind).toBe("conditional");
     expect(HARD.filter((r) => r.kind === "conditional").map((r) => r.id).sort()).toEqual(["chipKept", "firstTileStop", "stopNights"]);
     for (const r of HARD) expect(r.decided).toMatch(/^(S\d\d-\d\d|decisions\.md 20\d\d-\d\d-\d\d)/);

@@ -143,7 +143,8 @@ function diversity(it: Itinerary, k: Knowledge): number {
   return clamp(tags.size / things.length);
 }
 
-/** 1 − min(1, minutes over driveCap summed over days / (60 × days)) (S05-04). */
+/** 1 − min(1, minutes over driveCap summed over days / (60 × days)) (S05-04). driveMin is the road actually driven: on the train
+ * day the drive to the station; the train is not driving (as the scheduler's and the checker's drive limits; WP1-08, audit A08). */
 function pace(it: Itinerary, p: Profile): number {
   if (!it.days.length) return 0;
   const over = it.days.reduce((a, d) => a + Math.max(0, d.driveMin - p.driveCap), 0);

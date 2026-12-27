@@ -19,7 +19,10 @@ export type ItineraryDay = {
   n: number;
   stop: string;
   from: string | null;
+  // the minutes of road the car drives the guests: on the day into Ella with the train, only the drive to the station (WP1-08, A08)
   driveMin: number;
+  // the minutes on the Ella train, only on the day into Ella with the train; left out on every other day (WP1-08, A08)
+  trainMin?: number;
   items: DayItem[];
 };
 

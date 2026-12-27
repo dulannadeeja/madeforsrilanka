@@ -47,6 +47,9 @@ export function roadMinutes(d: ItineraryDay, k: Knowledge): number | null {
   return m;
 }
 
+/** The minutes on the Ella train the day takes: the train's own minutes on the train day into Ella, else 0 (WP1-08, audit A08). */
+export const trainMinutes = (d: ItineraryDay, k: Knowledge): number => (trainDay(d) ? ownMinutes(k.things[TRAIN]) : 0);
+
 /** A thing's own minutes: its Kotiya 2.0 minutes, else its label ("2 h", "2½ h", "30 min"; "1 night" is the stay = 0). */
 export function ownMinutes(t: KThing | undefined): number {
   if (!t) return NO_TIME;

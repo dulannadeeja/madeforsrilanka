@@ -1,12 +1,12 @@
 // The hard rules of the independent checker (plan 2026-12-17, task 4). Each rule reads only the
 // Itinerary, the Knowledge and the Guest: it never calls the engine that built the trip (S10-06).
-import type { CommitKind, Itinerary, ItineraryDay, MissReason, Substitution, Unresolved } from "../types";
+import type { CommitKind, Itinerary, MissReason, Substitution, Unresolved } from "../types";
 import { CHILD_UNDER, closedIn, kidsOk, plannable, type Knowledge, type KStop, type KThing } from "../knowledge/types";
 import { monthOfDay } from "../dates";
 import { RULES } from "@/lib/kotiya-rules";
 import { SOFT } from "../rules/soft";
 // The checker's own day counting and road lookup (WP1-07, audit A10): never the builder's day-load.ts or schedule/load.ts.
-import { DAY_MAX, DRIVE_MAX, TRAIN, dayCost, findLeg, legMinutes, roadLegs, roadMinutes, thingCost, trainDay } from "./count";
+import { DAY_MAX, DRIVE_MAX, TRAIN, dayCost, findLeg, legMinutes, roadLegs, roadMinutes, thingCost, trainMinutes } from "./count";
 
 // ages: empty list = no age check, so planners must always send every guest's age
 // The optional fields are the new answers (needs, stops, first tile, chips, early flight); old callers leave them out and no rule fires.
@@ -206,14 +206,15 @@ export const HARD: HardRule[] = [
     check: (it, k) => it.days.filter((d) => roadLegs(d).some(([a, b]) => legMinutes(k, a, b) == null)).map((d) => `day ${d.n}`),
   },
   {
-    id: "driveMinTrue", kind: "hard", ref: "—", decided: DECIDED_SHAPE + "; train-day exception until WP1-08 (audit A08)",
-    says: "Each day's drive minutes are the minutes of road the checker counts for it. Until WP1-08: on the train day into Ella the whole road from the start to Ella is also accepted (the drive minutes today show the whole road, not the drive to the station).",
-    check: (it, k) => it.days.filter((d) => {
-      const own = roadMinutes(d, k);
-      if (own == null || d.driveMin === own) return false; // an unknown road is roadKnown's
-      // TRAIN_DAY_WHOLE_ROAD: the one exception, removed by WP1-08 (A08), when driveMin becomes the real road
-      return !(trainDay(d) && d.driveMin === legMinutes(k, d.from as string, d.stop));
-    }).map((d) => `day ${d.n}`),
+    id: "driveMinTrue", kind: "hard", ref: "—", decided: DECIDED_SHAPE + "; the train day: decisions.md 2026-12-27 (WP1-08, audit A08)",
+    says: "Each day's drive minutes are the minutes of road the checker counts for it: on the train day into Ella, only the drive to the station near Nuwara Eliya (never the whole road to Ella).",
+    // an unknown road is roadKnown's
+    check: (it, k) => it.days.filter((d) => { const own = roadMinutes(d, k); return own != null && d.driveMin !== own; }).map((d) => `day ${d.n}`),
+  },
+  {
+    id: "trainMinTrue", kind: "hard", ref: "—", decided: "decisions.md 2026-12-27 (WP1-08, audit A08); the train's 210 minutes: decisions.md 2026-12-19 (answer 5)",
+    says: "Each day's train minutes are the checker's own count: the Ella train's minutes on the train day into Ella, none on every other day.",
+    check: (it, k) => it.days.filter((d) => (d.trainMin ?? 0) !== trainMinutes(d, k)).map((d) => `day ${d.n}`),
   },
   {
     id: "stopNights", kind: "conditional", ref: "C01, C02", decided: "S02-04, S02-05, S07-02; airport per stay: controller ruling 2026-12-18, to confirm with Dulan",

@@ -63,6 +63,8 @@ export function fromReadyTrip(t: TripDetail, p: Plan, month: number | null, k: K
     for (let j = 0; j < len; j++) {
       n++;
       const from = j === 0 ? r.from : r.to;
+      // slotDay writes the drive as counted: on the day into Ella with the train, the drive to the station, and the train's
+      // minutes (WP1-08, audit A08; the trip page's tripFacts counts the train day the same way)
       days.push(slotDay({ n, stop: r.to, from, driveMin: drive(from, r.to), items: all.filter((_, i) => on[i] === j) }, k, kd));
     }
     stay(r.to, dayLength(r.dayLabel));

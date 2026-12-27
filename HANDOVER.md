@@ -34,7 +34,7 @@ Change order: `decisions.md` → `website/DESIGN.md` → `app/`.
 | Merged earlier | PRs #121–#125: Kotiya 1 clean-up and freeze, Kotiya 2.0 phases 1–3 (the new engine in `app/src/lib/kotiya/`) |
 | Live site | Still runs **Kotiya 1**. No guest page uses Kotiya 2.0 yet |
 | Database | Neon. It was **over its quota** on 2026-12-19: the live `/plan` gave an error 500. Fixing it is Dulan's action (plan or quota), not ours. The live database is never re-seeded |
-| Tests | `npm run check`: 106 files, 1,453 tests pass; `npm run build` passes (at commit `29edfe0`) |
+| Tests | `npm run check`: 109 files, 1,494 tests pass; `npm run build` passes (WP1-08) |
 | Speed | Kotiya 2.0 benchmarks: about 425–470 ms per plan (half of them faster), slowest about 1.2 s; target under 2 s |
 | Booking | Closed on the live site until `BOOKING_OPEN=1`. PayHere in test mode |
 | Trips | 31+ live trips. Hotels, prices, tickets, treatments are **samples** |
@@ -44,7 +44,7 @@ Change order: `decisions.md` → `website/DESIGN.md` → `app/`.
 Kotiya 1 (`app/src/lib/match.ts`, `planner.ts`, `kotiya-rules.ts`) is **live and frozen**; its guard is `app/src/lib/kotiya-freeze.test.ts`. Do not change it.
 Kotiya was **unfrozen on 2026-12-16** only for the Kotiya 2.0 rebuild in `app/src/lib/kotiya/`. **No AI in Kotiya** (Dulan 2026-12-15).
 
-**The engine:** answers → `profile/` → `routing/` → `nights/` → `schedule/days.ts` (+ `timeline.ts`, `slot-day.ts`) → `validate/rules.ts` (the independent checker, hard rules) → `repair/repair.ts` → `rank/` → `explain/`. Entry: `planTrips(answers, k)` in `plan.ts`; knowledge: `loadKnowledge(await getDb())`. Versions in `version.ts` (rules 2.10.0, algorithm 2.4.0); the rule registry hash is pinned in `rules/registry.test.ts` (update both when a rule changes).
+**The engine:** answers → `profile/` → `routing/` → `nights/` → `schedule/days.ts` (+ `timeline.ts`, `slot-day.ts`) → `validate/rules.ts` (the independent checker, hard rules) → `repair/repair.ts` → `rank/` → `explain/`. Entry: `planTrips(answers, k)` in `plan.ts`; knowledge: `loadKnowledge(await getDb())`. Versions in `version.ts` (rules 2.11.0, algorithm 2.5.0); the rule registry hash is pinned in `rules/registry.test.ts` (update both when a rule changes).
 
 **The plan:** `research/kotiya-2/wp0/` (README = progress table; `05-plan.md` §4 = the WP1–WP7 backlog; `07-defects.md` = the audit faults A01–A16, N1–N3, T1, T7; `evidence/` = tests that reproduce them).
 
@@ -59,8 +59,9 @@ Kotiya was **unfrozen on 2026-12-16** only for the Kotiya 2.0 rebuild in `app/sr
 | WP1-05 | Done | Must-do swaps and unkept asks are typed records (`substitutions`, `unresolved` in `types.ts`); free text never satisfies the checker; extras only where a day can take them (A04, A13) |
 | WP1-06 | Done | One work budget (`SOFT.workBudget` 2,000) across all searches, an optional time limit, `searchComplete` with `truncation` reasons (A05, A07) |
 | WP1-07 | Done | Independent validator: the checker counts days and roads itself (`validate/count.ts`, never `day-load.ts` or `schedule/load.ts`); 11 shape rules (N+1 days, day numbers, days follow stays, continuity, no thing twice, free day, departure day, known hotel, month 0–11, unknown road = fault, true drive minutes) (A10, N5) |
-| **WP1-08** | **Next** | Train day: exported drive minutes and ranking use the real road + train (A08); then remove the `driveMinTrue` train-day exception |
-| WP1-09 … 16 | To do | route fallback, corruption suite, beach-limit determinism, tourism correctness, N1, N2, N3, T1/T7. See `05-plan.md` §4 and the owner answers below |
+| WP1-08 | Done | Train day: `driveMin` is the road actually driven (to the station), `trainMin` the train; pace scores the road, Slower pace compares road + train; the `driveMinTrue` exception is gone, new rule `trainMinTrue` (A08). 16 of 756 grid answers change options |
+| **WP1-09** | **Next** | Route-family fallback continues until a valid trip or the budget ends (A09) |
+| WP1-10 … 16 | To do | corruption suite, beach-limit determinism, tourism correctness, N1, N2, N3, T1/T7. See `05-plan.md` §4 and the owner answers below |
 
 **Owner answers that WP1 must follow** (decisions.md 2026-12-19): Q5 must-do vs first choice → show both (Best match keeps the must-do, another option keeps the first choice; WP1-16). Q6 asked stop does not fit → Best match keeps the nights without the stop, another option adds the nights (WP1-14). Q7 an Ayurveda treatment named as a must-do is planned even without the Ayurveda tile (WP1-16).
 

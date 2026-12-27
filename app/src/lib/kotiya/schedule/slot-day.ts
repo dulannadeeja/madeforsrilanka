@@ -5,7 +5,7 @@ import { REPLACES_DRIVE, thingLoad } from "@/lib/trips/day-load";
 import type { Knowledge, KThing } from "../knowledge/types";
 import { SOFT } from "../rules/soft";
 import type { ItineraryDay } from "../types";
-import { loadData, roadOf } from "./load";
+import { loadData, roadOf, withTravel } from "./load";
 import { arrivalHour, assignSlots, slotIndex, type TimeItem } from "./timeline";
 
 /** The thing is listed at the stop: its own stop, or a side trip from it of at most sideTripMax (the checker reads it the same way). */
@@ -32,11 +32,13 @@ export function fitsTimeline(day: ItineraryDay, k: Knowledge, data = loadData(k)
   return assignSlots(t.items, t.arrive) != null;
 }
 
-/** The day with each thing in its slot of the time line, sorted by slot; unchanged when the things do not fit. */
+/** The day with each thing in its slot of the time line, sorted by slot; its things unchanged when they do not fit. Its drive and
+ * train minutes are written as counted (withTravel). */
 export function slotDay(day: ItineraryDay, k: Knowledge, data = loadData(k)): ItineraryDay {
   const t = timeOfDay(day, k, data);
   const at = assignSlots(t.items, t.arrive);
-  if (!at) return day;
+  // the drive and train minutes follow the day's things (a dropped train gives the whole road back; WP1-08)
+  if (!at) return withTravel(day, k);
   const items = day.items.map((i) => (i.kind === "free" ? i : { ...i, slot: at[i.thing] ?? i.slot }));
-  return { ...day, items: items.sort((a, b) => slotIndex(a.slot) - slotIndex(b.slot) || (a.thing < b.thing ? -1 : a.thing > b.thing ? 1 : 0)) };
+  return withTravel({ ...day, items: items.sort((a, b) => slotIndex(a.slot) - slotIndex(b.slot) || (a.thing < b.thing ? -1 : a.thing > b.thing ? 1 : 0)) }, k);
 }

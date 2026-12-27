@@ -11,7 +11,7 @@ import { listedNear } from "./slot-day";
 import { FEELINGS, type Profile } from "../profile/profile";
 import { nearThings, type Route } from "../routing/routes";
 import { SOFT } from "../rules/soft";
-import { loadData } from "./load";
+import { loadData, withTravel } from "./load";
 import type { DayItem, ItineraryDay, ItineraryStay, Substitution, Unresolved } from "../types";
 
 export type Schedule = { stays: ItineraryStay[]; days: ItineraryDay[]; extras: Record<string, string[]>; provisional: string[]; substitutions: Substitution[]; unresolved: Unresolved[] };
@@ -293,10 +293,12 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
   const rank = (s: string) => { const i = (SLOTS as readonly string[]).indexOf(s); return i < 0 ? SLOTS.length : i; };
   const out: ItineraryDay[] = days.map((d) => {
     const at = slotsOf(d, k);
-    return {
+    // driveMin = the road actually driven (on the train day the drive to the station) and trainMin = the train, as dayLoad counts
+    // them (WP1-08, audit A08: driveMin was the whole road on the train day)
+    return withTravel({
       n: d.n, stop: d.stop, from: d.from, driveMin: d.road,
       items: d.free ? [FREE] : d.items.map((x) => item(x.id, at)).sort((a, b) => rank(a.slot) - rank(b.slot) || cmp(a.thing, b.thing)),
-    };
+    }, k);
   });
   for (const d of out) for (const i of d.items) if (k.things[i.thing]?.needsBooking) provisional.push(`${i.thing}: tickets to confirm`);
 

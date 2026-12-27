@@ -10,7 +10,7 @@ import { listedAt, nearBase, openAlternative, scheduleDays, thingValue } from ".
 import { SOFT } from "../rules/soft";
 import { fitsTimeline, slotDay } from "../schedule/slot-day";
 import { FIRST_TILE_STOPS, firstTileKey, hasFirstTileStop } from "../validate/rules";
-import { loadData, roadOf } from "../schedule/load";
+import { loadData, roadOf, withTravel } from "../schedule/load";
 import { validate, type Violation } from "../validate/validate";
 import type { DayItem, Itinerary, ItineraryDay, Substitution, Unresolved } from "../types";
 import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
@@ -218,10 +218,11 @@ function stayOf(it: Itinerary): number[] {
 }
 
 /** Drop the thing from the day, every provisional line about it ("<id>: …") and any substitution it stood in for. */
-function drop(it: Itinerary, id: string, n: number): Itinerary {
+function drop(it: Itinerary, id: string, n: number, k: Knowledge): Itinerary {
   return {
     ...it,
-    days: it.days.map((d) => (d.n === n ? { ...d, items: d.items.filter((i) => i.thing !== id) } : d)),
+    // the drive and train minutes follow the things: a dropped train gives the day its whole road back (WP1-08)
+    days: it.days.map((d) => (d.n === n ? withTravel({ ...d, items: d.items.filter((i) => i.thing !== id) }, k) : d)),
     provisional: it.provisional.filter((x) => !x.startsWith(`${id}:`)),
     substitutions: it.substitutions.filter((s) => s.replacedBy !== id),
   };
@@ -274,7 +275,7 @@ function fixDays(b: Built, at: Violation[], p: Profile, k: Knowledge): { b: Buil
     } else if (guarded(it, p).has(id)) {
       return null;
     } else {
-      it = drop(it, id, n);
+      it = drop(it, id, n, k);
       setDay(it.days[n - 1]);
     }
   }
@@ -302,7 +303,7 @@ function fixThings(b: Built, at: Violation[], p: Profile, k: Knowledge): { b: Bu
     const guard = guarded(it, p);
     if (!alt) {
       if (guard.has(id)) return null;
-      for (const d of days) it = drop(it, id, d.n);
+      for (const d of days) it = drop(it, id, d.n, k);
       continue;
     }
     const a = k.things[alt];
