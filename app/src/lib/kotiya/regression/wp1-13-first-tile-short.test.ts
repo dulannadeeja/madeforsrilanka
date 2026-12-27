@@ -121,6 +121,28 @@ describe("WP1-13 short trips go to the guest's interests (N1, A14; Dulan 2026-12
     expect(bad).toEqual([]);
   }, 120_000);
 
+  it("a stopover must be on the way: no airport > Wilpattu 1 (nothing planned) > Sigiriya for History (review 5)", () => {
+    // after review 4: airport to Sigiriya is 230 min (over the 180 min airport day), so Wilpattu counted as a stopover, though going
+    // through it is 400 min (170 more); a 1-night far stop the guest did not ask for, with nothing planned for a tile, off the way
+    const air = (a: string, b: string) => k.legs.find((l) => (l.a === a && l.b === b) || (l.a === b && l.b === a))?.minutes ?? Infinity;
+    const bad: string[] = [];
+    for (const g of [{ who: "family" as const, ages: [40, 38, 10, 7] }, { who: "slow" as const, ages: [68, 66] }]) for (const nights of [5, 6]) for (const month of [0, 5, 10]) {
+      const a = couple({ ...g, tiles: ["hist"], nights, month });
+      for (const o of planTrips(a, k).options) {
+        if (!isShort(o)) continue;
+        const st = o.itinerary.stays;
+        st.forEach(({ stop, nights: n }, i) => {
+          if (n !== 1 || stop === "airport" || air("airport", stop) <= SOFT.airportDrive.value) return;
+          const prev = st[i - 1]?.stop ?? "airport", next = st[i + 1]?.stop ?? "airport";
+          const detour = air(prev, stop) + air(stop, next) - air(prev, next);
+          const used = o.itinerary.days.some((d) => (d.stop === stop || d.from === stop) && d.items.some((x) => x.kind !== "free" && a.tiles.some((t) => k.things[x.thing]?.tags[t] === "primary")));
+          if (!used && detour > SOFT.stopoverDetour.value) bad.push(`${g.who} ${nights}N m${month} ${o.role}: ${st.map((x) => x.stop + x.nights).join(">")} (${stop} +${detour} min)`);
+        });
+      }
+    }
+    expect(bad).toEqual([]);
+  }, 120_000);
+
   it("a thin trip is dropped while another trip is left, also when no trip serves the first tile (review 4)", () => {
     // after review 3: Relaxed Tea 3 N, May: airport > Nuwara Eliya 1 > airport (660 min, nothing for Tea hills) was the Alternative
     const bad: string[] = [];

@@ -3,7 +3,7 @@ import { ALGO_VERSION, REGISTRY, RULES_VERSION, registryHash } from "./registry"
 import { BASES_PREFERRED, SOFT } from "./soft";
 
 // Pin: change a rule (text, source, kind or value) and this fails until RULES_VERSION and the pin change together (S08-20, S10-15).
-const PINNED = { version: "2.15.0", hash: "63017776c608" };
+const PINNED = { version: "2.16.0", hash: "e2d127a1777c" };
 const REF = /^(—|[HCS]\d\d(, [HCS]\d\d)*)$/;
 
 describe("registry", () => {
@@ -16,12 +16,13 @@ describe("registry", () => {
     }
   });
   it("the soft ids and values of the plan", () => {
-    expect(Object.keys(SOFT)).toHaveLength(44);
+    expect(Object.keys(SOFT)).toHaveLength(45);
     expect([SOFT.tile1.value, SOFT.tile2.value, SOFT.tile3.value]).toEqual([1, 0.6, 0.4]);
     expect([SOFT.paceDriveRelaxed.value, SOFT.paceDriveBalanced.value, SOFT.paceDriveActive.value]).toEqual([180, 240, 300]);
     expect(SOFT.airportDrive.value).toBe(180);
     expect(SOFT.beachStay.value).toBe(6);
     expect(SOFT.shortTripMax.value).toBe(6);
+    expect(SOFT.stopoverDetour.value).toBe(90);
     expect(SOFT.candidateLimit.value).toBe(300);
     expect(SOFT.workBudget.value).toBe(2000);
     expect(SOFT.wInterest.value + SOFT.wSeason.value + SOFT.wEfficiency.value + SOFT.wStay.value + SOFT.wDiversity.value + SOFT.wPace.value + SOFT.wCommercial.value).toBeCloseTo(1, 10);
@@ -32,9 +33,9 @@ describe("registry", () => {
       { maxNights: 21, min: 5, max: 7 }, { maxNights: 28, min: 6, max: 8 }, { maxNights: 35, min: 7, max: 10 },
     ]);
   });
-  it("rules version 2.15.0, algorithm 2.10.2, and the registry hash is pinned next to them", () => {
+  it("rules version 2.16.0, algorithm 2.10.3, and the registry hash is pinned next to them", () => {
     expect(RULES_VERSION).toBe(PINNED.version);
-    expect(ALGO_VERSION).toBe("2.10.2");
+    expect(ALGO_VERSION).toBe("2.10.3");
     expect(registryHash()).toMatch(/^[0-9a-f]{12}$/);
     expect(registryHash()).toBe(PINNED.hash);
   });

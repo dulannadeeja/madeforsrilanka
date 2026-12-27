@@ -288,12 +288,17 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
   // stop after it would pass the day's road limit: SOFT.airportDrive (180 min) when that drive starts or ends at the airport, else
   // DRIVE_LIMIT (360 min), or no allowed road. The stop before the first stay and after the last is the airport. Example: airport >
   // Kandy 1 > Nuwara Eliya: airport to Nuwara Eliya is 330 min, over 180, so Kandy breaks the drive. Polonnaruwa 2 nights is not.
+  // It must also be on the way (below).
   const stopover = (it: Itinerary, i: number) => {
     if (it.stays[i].nights !== 1) return false;
     const prev = it.stays[i - 1]?.stop ?? "airport", next = it.stays[i + 1]?.stop ?? "airport";
     if (prev === next) return false;
     const l = leg(prev, next);
-    return !l || !l.allowed || l.minutes > (prev === "airport" || next === "airport" ? SOFT.airportDrive.value : DRIVE_LIMIT);
+    if (l?.allowed && l.minutes <= (prev === "airport" || next === "airport" ? SOFT.airportDrive.value : DRIVE_LIMIT)) return false;
+    // on the way: through the stop at most SOFT.stopoverDetour longer than straight (Kandy to Nuwara Eliya: 210 + 190 = 400 against
+    // 330, 70 more; Wilpattu to Sigiriya: 400 against 230, 170 more, a detour) (WP1-13 review 5)
+    const via = (leg(prev, it.stays[i].stop)?.minutes ?? Infinity) + (leg(it.stays[i].stop, next)?.minutes ?? Infinity);
+    return !l || !l.allowed || via <= l.minutes + SOFT.stopoverDetour.value;
   };
   const idleFar = (it: Itinerary) => it.source.kind === "built" && it.source.skeleton.startsWith("short:") &&
     it.stays.some(({ stop, nights }, i) => nights > 0 && stop !== "airport" && !asked.has(stop) && fromAirport(stop) > SOFT.airportDrive.value &&
