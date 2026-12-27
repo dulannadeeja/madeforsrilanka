@@ -9,10 +9,11 @@ import { DAY_MAX, DRIVE_MAX, TRAIN, dayCost, findLeg, legMinutes, roadLegs, road
 
 // ages: empty list = no age check, so planners must always send every guest's age
 // The optional fields are the new answers (needs, stops, first tile, chips, early flight); old callers leave them out and no rule fires.
-// chips: the chip tags as the Profile has them ("chip-surf").
+// chips: the chip tags as the Profile has them ("chip-surf"). tiles: every feeling tile the guest picked, in order (WP1-12).
 export type Guest = {
   ages: number[]; month: number | null; nights: number; mustDo: string[];
   needs?: ("noclimb" | "easy")[]; exclude?: string[]; include?: string[]; firstTile?: string | null; chips?: string[]; earlyFlight?: boolean;
+  tiles?: string[];
 };
 
 export type HardRule = {
@@ -39,6 +40,7 @@ const MISS: Record<CommitKind, readonly MissReason[]> = {
   include: ["noTripFits"],
   firstTile: ["noTripFits"],
   stopNights: ["longStay"], // no engine writes it yet: a stay over a not-strict maximum still fails (as before WP1-05)
+  tile: ["noStop", "noneNear", "noFit"], // WP1-12: each picked tile
 };
 const plannedIds = (it: Itinerary) => new Set(it.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing)));
 /** Closed in the trip's month or on any of its days (WP1-02: a trip over a month end). */
@@ -113,6 +115,33 @@ export const firstTileKey = (tile: string) => `first ${tile}`;
 /** The stays have a night at a stop for the tile (FIRST_TILE_STOPS). */
 export const hasFirstTileStop = (stays: Itinerary["stays"], k: Knowledge, tile: string) =>
   stays.some((s) => s.nights > 0 && !!k.stops[s.stop] && !!FIRST_TILE_STOPS[tile]?.(k.stops[s.stop]));
+
+/**
+ * A picked tile is served by the trip (WP1-12, tourism panel F-16/F-17; builder, to confirm with Dulan): for Temples and kings,
+ * Wildlife and Tea hills a night at a stop of its kind (FIRST_TILE_STOPS) and at least one planned thing whose main tag is the tile;
+ * for Beaches a night at a beach stop (the beach is the thing); for the other tiles at least one planned thing whose main tag is it.
+ */
+export const tileHasStop = (it: Itinerary, k: Knowledge, tile: string) => !FIRST_TILE_STOPS[tile] || hasFirstTileStop(it.stays, k, tile);
+export const tileMainPlanned = (it: Itinerary, k: Knowledge, tile: string) => [...plannedIds(it)].some((id) => k.things[id]?.tags[tile] === "primary");
+export const tileServed = (it: Itinerary, k: Knowledge, tile: string) => tileHasStop(it, k, tile) && (tile === "beach" || tileMainPlanned(it, k, tile));
+/** The checker's own "near a stay": at the stop, or a side trip of at most sideTripMax (the scheduler's meaning, counted here again). */
+const nearStay = (t: KThing, s: string) => {
+  const max = SOFT.sideTripMax.value;
+  return t.stop === s || (t.driveStop === s && (t.driveMinutes ?? Infinity) <= max) || (t.drives[s] ?? Infinity) <= max;
+};
+/** No thing whose main tag is the tile is near any stay and open for this guest on the trip (plannable, open, age, kids, walking). */
+function tileNoneNear(it: Itinerary, k: Knowledge, g: Guest, tile: string): boolean {
+  const stops = [...new Set(it.stays.filter((s) => s.nights > 0).map((s) => s.stop))];
+  return !Object.values(k.things).some((t) => t.tags[tile] === "primary" && plannable(t) && !closedOnTrip(t, it, g)
+    && !(t.minAge != null && youngestOf(g) < t.minAge) && kidsOk(t, g.ages) && !tooHardFor(t, g) && stops.some((s) => nearStay(t, s)));
+}
+/** The tile's typed record is true: "noStop" only when the stop is missing; "noneNear" and "noFit" only with the stop (or no stop
+ * kind) and no planned thing for it; "noneNear" also only when nothing for it is near. "noFit" is taken as given (needs the search). */
+function tileMissTrue(r: MissReason, it: Itinerary, k: Knowledge, g: Guest, tile: string): boolean {
+  if (r === "noStop") return !tileHasStop(it, k, tile);
+  if (!tileHasStop(it, k, tile) || tileMainPlanned(it, k, tile)) return false;
+  return r === "noFit" || (r === "noneNear" && tileNoneNear(it, k, g, tile));
+}
 
 const nightsAt = (it: Itinerary) => {
   const n: Record<string, number> = {};
@@ -376,6 +405,15 @@ export const HARD: HardRule[] = [
       if (!tile || !FIRST_TILE_STOPS[tile] || hasFirstTileStop(it.stays, k, tile) || missSaid(it, k, g, "firstTile", tile)) return [];
       return [tile];
     },
+  },
+  {
+    id: "tileServed", kind: "conditional", ref: "S02", decided: "decisions.md 2026-12-27 (WP1-12, tourism panel F-16/F-17; builder, to confirm with Dulan)",
+    says: "Every feeling tile the guest picked is served: a night at a stop of its kind (old cities, safari base, hills, beach) where it has one, and, except for Beaches, a planned thing whose main tag is the tile. Otherwise the trip gives a true typed reason (noStop, noneNear, noFit), and never one for a tile it serves.",
+    check: (it, k, g) => (g.tiles ?? []).filter((tile) => {
+      const recs = (it.unresolved ?? []).filter((u) => u.kind === "tile" && u.ref === tile);
+      if (tileServed(it, k, tile)) return recs.length > 0;
+      return !recs.some((u) => MISS.tile.includes(u.reason) && tileMissTrue(u.reason, it, k, g, tile));
+    }),
   },
   {
     id: "chipKept", kind: "conditional", ref: "H12", decided: "decisions.md 2026-12-17 (Q3)",

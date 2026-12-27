@@ -6,10 +6,10 @@ import type { Knowledge } from "../knowledge/types";
 import { guestOf, type Profile } from "../profile/profile";
 import type { Route } from "../routing/routes";
 import { splitNights } from "../nights/split";
-import { listedAt, nearBase, openAlternative, scheduleDays, thingValue } from "../schedule/days";
+import { listedAt, nearBase, openAlternative, scheduleDays, suitable, thingValue } from "../schedule/days";
 import { SOFT } from "../rules/soft";
 import { fitsTimeline, slotDay } from "../schedule/slot-day";
-import { FIRST_TILE_STOPS, firstTileKey, hasFirstTileStop } from "../validate/rules";
+import { FIRST_TILE_STOPS, firstTileKey, hasFirstTileStop, tileHasStop, tileServed } from "../validate/rules";
 import { loadData, roadOf, withTravel } from "../schedule/load";
 import { validate, type Violation } from "../validate/validate";
 import type { DayItem, Itinerary, ItineraryDay, Substitution, Unresolved } from "../types";
@@ -49,23 +49,26 @@ const REGION_WORDS: Record<string, string> = {
  * lines; to confirm with Dulan). A safari is true in the wildlife parks or the north-west (Wilpattu); a plain "coast", "beach",
  * "surf" or "sea" on either coast.
  */
-const REGION_CLAIMS: { re: RegExp; regions: string[] }[] = [
+const REGION_CLAIMS: { re: RegExp; regions: string[]; act?: true }[] = [
   { re: /\b(old cit(y|ies)|ancient|temples?|kings)\b/gi, regions: ["culture"] },
   { re: /\b(hills?|tea)\b/gi, regions: ["hills"] },
-  { re: /\b(safaris?|wildlife|leopards?|elephants?)\b/gi, regions: ["wildlife", "north-west"] },
+  { re: /\b(safaris?|wildlife|leopards?|elephants?)\b/gi, regions: ["wildlife", "north-west"], act: true },
   { re: /\b(rainforest|jungle)\b/gi, regions: ["rainforest"] },
   { re: /\bsouth coast\b/gi, regions: ["south-coast"] },
   { re: /\beast coast\b/gi, regions: ["east-coast"] },
   { re: /\b((?<!(south|east) )coast|beach(es)?|surf|sunsets?|sea)\b/gi, regions: ["south-coast", "east-coast"] },
-  { re: /\b(wilpattu|kalpitiya|lagoons?)\b/gi, regions: ["north-west"] },
+  { re: /\bkalpitiya\b/gi, regions: ["north-west"] },
+  { re: /\b(wilpattu|lagoons?)\b/gi, regions: ["north-west"], act: true },
 ];
 
 /**
  * The words of a plain line that name a region the trip has no stay in (answer 3, the reviewer's residual of I3). Two claims
- * joined by "or" ("a short rest in the old cities or hills") are one claim: a stay in either is enough.
+ * joined by "or" ("a short rest in the old cities or hills") are one claim: a stay in either is enough. A word for something to do
+ * there (`act`: a safari, leopards, Wilpattu, lagoon days) needs a day in that region with something planned (`done`), not only a
+ * night (WP1-12, tourism panel F-19: "Wilpattu safari and Kalpitiya lagoon days" with nothing planned at Kalpitiya).
  */
-export function falseClaims(line: string, stayed: Set<string>): string[] {
-  const hits = REGION_CLAIMS.flatMap(({ re, regions }) => [...line.matchAll(re)].map((m) => ({ word: m[0], at: m.index!, end: m.index! + m[0].length, ok: regions.some((r) => stayed.has(r)) })))
+export function falseClaims(line: string, stayed: Set<string>, done: Set<string> = stayed): string[] {
+  const hits = REGION_CLAIMS.flatMap(({ re, regions, act }) => [...line.matchAll(re)].map((m) => ({ word: m[0], at: m.index!, end: m.index! + m[0].length, ok: regions.some((r) => (act ? done : stayed).has(r)) })))
     .sort((a, b) => a.at - b.at);
   const or = (a: { end: number }, b: { at: number }) => /^\s+or\s+(the\s+)?$/i.test(line.slice(a.end, b.at));
   return hits.filter((h, i) => {
@@ -95,15 +98,40 @@ export function regionLine(nights: number, ids: string[]): string {
  * ("10 nights in the old cities, the hills and on the south coast."); the feeling name stays when the nights are inside the range,
  * else a neutral one. A short route is "A Short Escape" with that line.
  */
-function naming(r: Route, nights: number, k: Knowledge): { name: string; plainLine: string } {
+function naming(r: Route, nights: number, k: Knowledge, days: ItineraryDay[]): { name: string; plainLine: string } {
   const sk = k.skeletons[r.skeleton];
   const hotels = new Set(r.bases.map((b) => b.stop).filter((s) => s !== AIRPORT)).size;
   const inRange = !!sk && nights >= sk.nights.min && nights <= sk.nights.max;
   const stayed = new Set(r.bases.map((b) => k.stops[b.stop]?.region).filter((x): x is string => !!x));
-  if (sk && inRange && (!/one or two/.test(sk.plainLine) || hotels <= 2) && !falseClaims(sk.plainLine, stayed).length) return { name: sk.name, plainLine: sk.plainLine };
+  // the regions of the days with something planned (WP1-12, F-19)
+  const done = new Set(days.filter((d) => d.items.some((i) => i.kind !== "free")).map((d) => k.stops[d.stop]?.region).filter((x): x is string => !!x));
+  // the feeling name too may promise nothing that is not planned ("Leopards and Lagoons"; WP1-12, F-19; builder, to confirm with Dulan)
+  const name = sk && inRange && !falseClaims(sk.name, stayed, done).length ? sk.name : OTHER_NAME;
+  if (sk && inRange && (!/one or two/.test(sk.plainLine) || hotels <= 2) && !falseClaims(sk.plainLine, stayed, done).length) return { name, plainLine: sk.plainLine };
   const ids = r.skeleton.startsWith("short:") ? r.skeleton.slice("short:".length).split("+")
     : [...new Set(r.bases.map((b) => k.stops[b.stop]?.region).filter((x): x is string => !!x && x !== "gateway"))];
-  return { name: !sk ? SHORT_NAME : inRange ? sk.name : OTHER_NAME, plainLine: regionLine(nights, ids) };
+  return { name: !sk ? SHORT_NAME : name, plainLine: regionLine(nights, ids) };
+}
+
+/**
+ * Each tile the guest picked that the trip does not serve (tileServed: its kind of stop, and a planned thing for it) gets a typed
+ * record (WP1-12, tourism panel F-16/F-17): "noStop" when no night is at a stop of its kind; else "noneNear" when no thing for it
+ * (its main tag) near the stays suits the guest in the month, and "noFit" when some do but none fitted the days.
+ */
+function tileRecords(it: Itinerary, p: Profile, k: Knowledge): Unresolved[] {
+  if (p.surprise) return [];
+  const stops = [...new Set(it.stays.filter((s) => s.nights > 0).map((s) => s.stop))];
+  return p.tiles.filter((t) => !tileServed(it, k, t)).map((t): Unresolved => {
+    if (!tileHasStop(it, k, t)) return { kind: "tile", ref: t, reason: "noStop" };
+    const near = Object.values(k.things).some((x) => x.tags[t] === "primary" && suitable(x, p) && stops.some((s) => nearBase(x, s)));
+    return { kind: "tile", ref: t, reason: near ? "noFit" : "noneNear" };
+  });
+}
+
+/** The trip's tile records and its name and plain line, counted again from its days (WP1-12). */
+function refresh(it: Itinerary, r: Route, p: Profile, k: Knowledge): Itinerary {
+  const next = { ...it, unresolved: it.unresolved.filter((u) => u.kind !== "tile") };
+  return { ...next, ...naming(r, it.totalNights, k, it.days), unresolved: [...next.unresolved, ...tileRecords(next, p, k)] };
 }
 
 /** The id is counted from the content and the versions are set on every trip that leaves here. */
@@ -124,7 +152,7 @@ function assemble(r: Route, nights: number[], p: Profile, k: Knowledge): Built {
   const noFirst = missFirst ? [`${firstTileKey(tile)}: no trip with a night at a stop for it fits the answers`] : [];
   const firstMiss: Unresolved[] = missFirst ? [{ kind: "firstTile", ref: tile, reason: "noTripFits" }] : [];
   const it = seal({
-    source: { kind: "built", skeleton: r.skeleton }, ...naming(r, total, k), start: p.start, month: p.month,
+    source: { kind: "built", skeleton: r.skeleton }, ...naming(r, total, k, s.days), start: p.start, month: p.month,
     totalNights: total, stays: s.stays, days: s.days,
     // an unknown month makes the trip provisional (S06-06, S10-10)
     provisional: [...s.provisional, ...(p.month == null ? ["month: unknown"] : []), ...noFirst],
@@ -165,6 +193,8 @@ function fix(b0: Built, r0: Route, p: Profile, k: Knowledge): Built | null {
   const g = guestOf(p);
   let b: Built = b0, r = r0;
   for (let round = 0; round <= MAX_ROUNDS; round++) {
+    // the tile records and the name follow the days as they are now (a repair round may have dropped a thing; WP1-12)
+    b = { ...b, itinerary: refresh(b.itinerary, r, p, k) };
     const v = validate(b.itinerary, k, g);
     if (!v.length) return { itinerary: seal(b.itinerary, k), extras: round ? fitExtras(b, b0.itinerary, k, g) : b.extras };
     if (round === MAX_ROUNDS || v.some((x) => !STEPS.some((s) => s.has(x.rule)))) return null;

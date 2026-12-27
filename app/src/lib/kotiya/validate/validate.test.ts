@@ -353,6 +353,43 @@ describe("validate", () => {
     expect(rules(at("ella"), k, guest())).toEqual([]);
   });
 
+  it("tileServed: every picked tile is served (its kind of stop, and a planned thing whose main tag is the tile; Beaches: the stop), or the trip gives a true typed reason (WP1-12, tourism panel F-16/F-17)", () => {
+    const k = know();
+    k.things["t-hist"] = thing("t-hist", { tags: { hist: "primary" } });
+    k.things["t-side-tea"] = thing("t-side-tea", { tags: { loc: "primary", tea: "secondary" } });
+    const tile = (ref: string, reason: Unresolved["reason"]): Unresolved => ({ kind: "tile", ref, reason });
+    const on2 = (id: string, over: Partial<Itinerary> = {}) => ({ ...withDays(trip().days.map((d) => (d.n === 2 ? day(2, "kandy", null, [id]) : d))), ...over });
+    // hist: Kandy is in the old cities, but nothing planned has hist as its main tag
+    expect(rules(trip(), k, guest({ tiles: ["hist"] }))).toEqual(["tileServed"]);
+    expect(validate(trip(), k, guest({ tiles: ["hist"] })).map((v) => v.at)).toEqual(["hist"]);
+    expect(rules(on2("t-hist"), k, guest({ tiles: ["hist"] }))).toEqual([]);
+    // a served tile never has a record ("does not fit" would be false)
+    expect(rules(on2("t-hist", { unresolved: [tile("hist", "noFit")] }), k, guest({ tiles: ["hist"] }))).toEqual(["tileServed"]);
+    // tea: Ella is in the hills; a side tag (secondary) does not serve the tile (F-18 counted those)
+    expect(rules(on2("t-side-tea"), k, guest({ tiles: ["tea"] }))).toEqual(["tileServed"]);
+    expect(rules(trip({ unresolved: [tile("tea", "noFit")] }), k, guest({ tiles: ["tea"] }))).toEqual([]);
+    // "noneNear" is checked: things for tea are near Ella in the seed; "noStop" is false with a night in the hills
+    expect(rules(trip({ unresolved: [tile("tea", "noneNear")] }), k, guest({ tiles: ["tea"] }))).toEqual(["tileServed"]);
+    expect(rules(trip({ unresolved: [tile("tea", "noStop")] }), k, guest({ tiles: ["tea"] }))).toEqual(["tileServed"]);
+    const noTea = know();
+    for (const th of Object.values(noTea.things)) if (th.tags.tea === "primary") delete th.tags.tea;
+    expect(rules(trip({ unresolved: [tile("tea", "noneNear")] }), noTea, guest({ tiles: ["tea"] }))).toEqual([]);
+    // beach: the beach stop is enough; with none, only "noStop" is true
+    expect(rules(trip(), k, guest({ tiles: ["beach"] }))).toEqual(["tileServed"]);
+    expect(rules(trip({ unresolved: [tile("beach", "noStop")] }), k, guest({ tiles: ["beach"] }))).toEqual([]);
+    expect(rules(trip({ unresolved: [tile("beach", "noFit")] }), k, guest({ tiles: ["beach"] }))).toEqual(["tileServed"]);
+    // every tile, not only the first (F-17); another kind's record and free text do not count
+    expect(rules(on2("t-hist"), k, guest({ tiles: ["hist", "beach"] }))).toEqual(["tileServed"]);
+    expect(validate(on2("t-hist"), k, guest({ tiles: ["hist", "beach"] })).map((v) => v.at)).toEqual(["beach"]);
+    expect(rules(on2("t-hist", { unresolved: [tile("beach", "noStop")] }), k, guest({ tiles: ["hist", "beach"] }))).toEqual([]);
+    expect(rules(on2("t-hist", { unresolved: [{ kind: "firstTile", ref: "beach", reason: "noTripFits" }] }), k, guest({ tiles: ["hist", "beach"] }))).toEqual(["tileServed"]);
+    expect(rules(on2("t-hist", { provisional: ["tile beach: no beach on this route"] }), k, guest({ tiles: ["hist", "beach"] }))).toEqual(["tileServed"]);
+    // a tile with no stop kind (adv) cannot be "noStop"; no tiles (old callers, surprise) ask nothing
+    expect(rules(trip({ unresolved: [tile("adv", "noStop")] }), k, guest({ tiles: ["adv"] }))).toEqual(["tileServed"]);
+    expect(rules(trip(), k, guest({ tiles: [] }))).toEqual([]);
+    expect(rules(trip(), k, guest())).toEqual([]);
+  });
+
   it("chipKept: each chip's thing is in the trip, or the trip gives a typed chip reason (chips are the Profile's chip-x tags)", () => {
     const k = know();
     k.things["t-surf"] = thing("t-surf", { chip: "surf" });
@@ -569,9 +606,9 @@ describe("validate", () => {
   it("registry: every HARD id has a test here, named at the start of its title; kinds are hard or conditional", () => {
     const named = new Set([...readFileSync(new URL(import.meta.url).pathname, "utf8").matchAll(/^\s*it\("([^"]+?):\s/gm)].flatMap((m) => m[1].split(/,\s*/)));
     expect(HARD.map((r) => r.id).filter((id) => !named.has(id))).toEqual([]);
-    expect(HARD.map((r) => r.id).sort()).toEqual(["ageLimit", "airportDays", "askedNights", "beachStay", "chipKept", "continuity", "dayCount", "dayLimit", "dayNumbers", "daysFollowStays", "departureDayEmpty", "driveMinTrue", "excludedStops", "firstTileStop", "freeDayFree", "includedStops", "kidsOnly", "knownHotel", "knownStops", "legAllowed", "monthRange", "mustDoKept", "nightsAddUp", "noHardClimbs", "oneEachDay", "openInMonth", "plannableOnly", "roadKnown", "stopNights", "timeline", "trainMinTrue", "variantOnce"]);
+    expect(HARD.map((r) => r.id).sort()).toEqual(["ageLimit", "airportDays", "askedNights", "beachStay", "chipKept", "continuity", "dayCount", "dayLimit", "dayNumbers", "daysFollowStays", "departureDayEmpty", "driveMinTrue", "excludedStops", "firstTileStop", "freeDayFree", "includedStops", "kidsOnly", "knownHotel", "knownStops", "legAllowed", "monthRange", "mustDoKept", "nightsAddUp", "noHardClimbs", "oneEachDay", "openInMonth", "plannableOnly", "roadKnown", "stopNights", "tileServed", "timeline", "trainMinTrue", "variantOnce"]);
     expect(HARD.find((r) => r.id === "stopNights")!.kind).toBe("conditional");
-    expect(HARD.filter((r) => r.kind === "conditional").map((r) => r.id).sort()).toEqual(["chipKept", "firstTileStop", "stopNights"]);
+    expect(HARD.filter((r) => r.kind === "conditional").map((r) => r.id).sort()).toEqual(["chipKept", "firstTileStop", "stopNights", "tileServed"]);
     for (const r of HARD) expect(r.decided).toMatch(/^(S\d\d-\d\d|decisions\.md 20\d\d-\d\d-\d\d)/);
     for (const r of HARD) expect(r.ref, r.id).toMatch(/^(—|[HCS]\d\d(, [HCS]\d\d)*)$/);
   });

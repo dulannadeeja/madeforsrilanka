@@ -54,15 +54,17 @@ const planned = (it: Itinerary) => it.days.flatMap((d) => d.items.filter((i) => 
 export const chipName = (chip: string, k: Knowledge) => k.tags[`chip-${chip}`]?.name ?? chip;
 
 /**
- * Exactly 2 reasons (S10-16): (1) the strongest tile: the tile with the most weight × days that hold a thing for it; (2) the
- * season of the trip's month (good or not), or with no month the pace. With no tile on any day, the pace comes first and the
+ * Exactly 2 reasons (S10-16): (1) the strongest tile: the tile with the most weight × days that hold a thing whose main tag is the
+ * tile (WP1-12, tourism panel F-18: a side tag made "Tea hills on 6 days" of a trip with 2 days in the hills); (2) the season of
+ * the trip's month: not the best when the trip's route type is out of season in it (WP1-12, defect N9: "seasonRoute"), else by the
+ * stops' and things' month score (good or not); with no month the pace. With no tile on any day, the pace comes first and the
  * season (or, with no month, provisionalMonth) second.
  */
 export function reasons(it: Itinerary, s: Score, p: Profile, k: Knowledge): Reason[] {
   const tiles = p.tiles.length ? p.tiles : [...FEELINGS];
   let tile: { t: string; days: number; v: number } | null = null;
   for (const t of tiles) {
-    const days = it.days.filter((d) => d.items.some((i) => i.kind !== "free" && k.things[i.thing]?.tags[t])).length;
+    const days = it.days.filter((d) => d.items.some((i) => i.kind !== "free" && k.things[i.thing]?.tags[t] === "primary")).length;
     const v = (p.weights[t] ?? 0) * days;
     if (days > 0 && (!tile || v > tile.v)) tile = { t, days, v };
   }
@@ -70,8 +72,9 @@ export function reasons(it: Itinerary, s: Score, p: Profile, k: Knowledge): Reas
   const longest = it.days.reduce((a, d) => Math.max(a, d.driveMin), 0);
   const pace: Reason = { key: "pace", params: { hours: Math.max(1, Math.ceil(longest / 60)) } };
   const month = it.month ?? p.month;
+  const sk = it.source.kind === "built" ? k.skeletons[it.source.skeleton] : undefined;
   const season: Reason | null = month == null ? null
-    : { key: s.parts.season >= SEASON_GOOD ? "season" : "seasonPoor", params: { month: MONTHS[month] } };
+    : { key: sk && !sk.months.includes(month) ? "seasonRoute" : s.parts.season >= SEASON_GOOD ? "season" : "seasonPoor", params: { month: MONTHS[month] } };
   if (tile) return [{ key: "tiles", params: { tile: k.tags[tile.t]?.name ?? tile.t, days: tile.days } }, season ?? pace];
   return [pace, season ?? { key: "provisionalMonth", params: {} }];
 }

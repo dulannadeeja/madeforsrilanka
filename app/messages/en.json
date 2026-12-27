@@ -2500,7 +2500,7 @@
   },
   "Kotiya2": {
     "reason": {
-      "tiles": "Lots of {tile} on {days} of your days",
+      "tiles": "{days} of your days have something for {tile}",
       "season": "{month} is a good month for these places",
       "seasonPoor": "{month} is not the best month here; we chose the best open places",
       "pace": "At most {hours} hours of driving on any day",
@@ -2510,7 +2510,11 @@
       "chipMissing": "{chip} does not fit this trip in {month}",
       "includeMissing": "We could not plan a night in {stop} in this trip; ask our crew",
       "mustDoNotOffered": "{thing} is no longer offered; ask our crew",
-      "firstTileMissing": "{tile} was your first choice, but no trip that stays near it fits your answers; ask our crew"
+      "firstTileMissing": "{tile} was your first choice, but no trip that stays near it fits your answers; ask our crew",
+      "seasonRoute": "{month} is not the best month for this kind of trip",
+      "tileNoStop": "This trip has no stay for {tile}; ask our crew",
+      "tileNoneNear": "We found nothing for {tile} near these stops in {month}; ask our crew",
+      "tileNoFit": "Nothing for {tile} fits this trip; ask our crew"
     }
   }
 }

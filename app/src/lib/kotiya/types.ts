@@ -53,11 +53,12 @@ export type SwapReason = "closed" | "age" | "kids" | "tooHard";
 export type Substitution = { kind: "mustDo"; ref: string; replacedBy: string; reason: SwapReason; authority: "rule" };
 
 /** What the guest asked for and the trip does not keep. */
-export type CommitKind = "mustDo" | "chip" | "include" | "firstTile" | "stopNights";
+export type CommitKind = "mustDo" | "chip" | "include" | "firstTile" | "stopNights" | "tile";
 export type MissReason =
   | "notOffered" | "closed" | "age" | "kids" | "tooHard" | "ayurTileOnly" | "alreadyIn" | "noFit" // must-do
   | "noOpenPlace" | "notForGroup" | "noPlaceOnRoute" // chip (and noFit)
   | "noTripFits" // asked stop, first tile
-  | "longStay"; // a stop over its (not strict) maximum
+  | "longStay" // a stop over its (not strict) maximum
+  | "noStop" | "noneNear"; // a picked tile (and noFit): no night at a stop for it; nothing for it near the stays (WP1-12)
 /** `via`: the open alternative that was tried for a closed must-do; `other`: the thing already in the trip (alreadyIn). */
 export type Unresolved = { kind: CommitKind; ref: string; reason: MissReason; via?: string; other?: string };

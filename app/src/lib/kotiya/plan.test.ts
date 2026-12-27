@@ -51,15 +51,17 @@ function expectChecked(a: Answers, res: PlanResult) {
 }
 
 describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
-  it("14 nights, February, couple, beach + hist: 2 or 3 checked options in role order, status exact", () => {
+  it("14 nights, February, couple, beach + hist: 2 or 3 checked options in role order; Best match has no night in the old cities, so the status is alternatives (WP1-12, F-17)", () => {
     const res = planTrips(couple, k);
     expect(res.options.length).toBeGreaterThanOrEqual(2);
     expect(res.options.length).toBeLessThanOrEqual(3);
     expect(res.options[0].role).toBe("best");
     expectChecked(couple, res);
     for (const o of res.options) expect(o.itinerary.totalNights).toBe(14);
-    expect(res.status).toBe("exact");
-    expect(res).toMatchObject({ asked: 14, nights: 14, closest: null, conflicts: [] });
+    // the second tile (Temples and kings) has no stay in Best match: said, and not "exact" (WP1-12, tourism panel F-17)
+    expect(res.options[0].itinerary.unresolved).toContainEqual({ kind: "tile", ref: "hist", reason: "noStop" });
+    expect(res.status).toBe("alternatives");
+    expect(res).toMatchObject({ asked: 14, nights: 14, closest: null, conflicts: [{ key: "tileNoStop", params: { tile: "Temples and kings", month: "February" } }] });
     expect(res.versions.data).toBe(k.version);
     expect(res.trace).toMatchObject({ who: "couple", tiles: ["beach", "hist"], month: 1, nights: 14 });
     expect(res.trace.passed).toBeGreaterThan(0);
@@ -132,7 +134,8 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
       expect(res.conflicts.map((c) => c.key), why).not.toContain("firstTileMissing");
       const best = res.options[0];
       expect(best.itinerary.stays.some((s) => k.stops[s.stop]?.roles.includes("safari-base")), why).toBe(true);
-      expect(best.reasons.some((r) => r.key === "season" || r.key === "seasonPoor"), why).toBe(true);
+      // the route type may be out of season in June: then the season reason says so (WP1-12, defect N9)
+      expect(best.reasons.some((r) => r.key === "season" || r.key === "seasonPoor" || r.key === "seasonRoute"), why).toBe(true);
       expect(res.trace.ms, why).toBeLessThan(2000);
     }
   });
@@ -394,7 +397,8 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
   });
 
   it("month null: provisional holds 'month: unknown' and the status is provisional", () => {
-    const a = { ...couple, month: null };
+    // one tile, so no unserved second tile makes the status "alternatives" (WP1-12)
+    const a = { ...couple, tiles: ["beach"], month: null };
     const res = planTrips(a, k);
     expect(res.options.length).toBeGreaterThan(0);
     expectChecked(a, res);

@@ -62,7 +62,7 @@ describe("toProfile", () => {
 describe("guestOf", () => {
   it("carries what the checker needs", () => {
     const g = guestOf(p({ start: "2027-02-10", mustDo: ["x"], needs: ["noclimb"], include: ["i"], exclude: ["e"], chips: ["surf"], earlyFlight: true }));
-    expect(g).toEqual({ ages: [35, 33], month: 1, nights: 10, mustDo: ["x"], needs: ["noclimb"], include: ["i"], exclude: ["e"], firstTile: "wild", chips: ["chip-surf"], earlyFlight: true });
+    expect(g).toEqual({ ages: [35, 33], month: 1, nights: 10, mustDo: ["x"], needs: ["noclimb"], include: ["i"], exclude: ["e"], firstTile: "wild", chips: ["chip-surf"], earlyFlight: true, tiles: ["wild", "beach", "hist"] });
   });
   it("firstTile is null without tiles", () => {
     expect(guestOf(p({ tiles: [] })).firstTile).toBeNull();

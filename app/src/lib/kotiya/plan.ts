@@ -78,6 +78,10 @@ const mustKept = (it: Itinerary, m: string) => {
 };
 /** A ticked chip ("chip-surf") is kept when one of its things is in the days. */
 const chipKept = (it: Itinerary, c: string, k: Knowledge) => planned(it).some((id) => `chip-${k.things[id]?.chip}` === c);
+/** The tiles the guest picked that the trip does not serve, as their typed records (WP1-12), in the guest's tile order. */
+const tileMisses = (c: Cand) => c.p.tiles.flatMap((t) => c.it.unresolved.filter((u) => u.kind === "tile" && u.ref === t));
+/** The guest text of each tile reason, under Kotiya2.reason in messages/en.json. */
+const TILE_KEY: Partial<Record<Unresolved["reason"], string>> = { noStop: "tileNoStop", noneNear: "tileNoneNear", noFit: "tileNoFit" };
 /** Every mandatory thing the guest asked for (must-dos, ticked chips) is in the trip. */
 const keepsAll = (c: Cand, k: Knowledge) => c.p.mustDo.every((m) => mustKept(c.it, m)) && c.p.chips.every((ch) => chipKept(c.it, ch, k));
 
@@ -292,11 +296,18 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
     }
     for (const s of dropped) conflicts.push({ key: "includeMissing", params: { stop: k.stops[s]?.name ?? s } });
     if (tile && noFirst(best)) conflicts.push({ key: "firstTileMissing", params: { tile: k.tags[tile]?.name ?? tile } });
+    // every other tile the guest picked that Best match does not serve, with its typed reason (WP1-12, tourism panel F-16/F-17);
+    // the first tile's missing stop is already said by firstTileMissing
+    for (const u of tileMisses(best)) {
+      if (u.ref === tile && noFirst(best)) continue;
+      conflicts.push({ key: TILE_KEY[u.reason] ?? "tileNoFit", params: { tile: k.tags[u.ref]?.name ?? u.ref, month: p.month != null ? MONTHS[p.month] : "your month" } });
+    }
     if (p.month == null) conflicts.push({ key: "provisionalMonth", params: {} });
   }
   const whole = options.map((o) => byId.get(o.itinerary.id)!).filter((c) => c.it.totalNights === target && keepsAll(c, k));
   const status: PlanResult["status"] = !options.length ? "needs-assistance"
-    : dropped.length || (best != null && noFirst(best)) ? "alternatives"
+    // a picked tile Best match does not serve costs "exact" (WP1-12, F-17; builder, to confirm with Dulan)
+    : dropped.length || (best != null && (noFirst(best) || tileMisses(best).length > 0)) ? "alternatives"
     : whole.some((c) => !c.it.provisional.length) ? "exact"
     : whole.length ? "provisional"
     : "alternatives";

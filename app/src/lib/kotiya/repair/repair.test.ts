@@ -105,6 +105,14 @@ describe("buildItinerary (plan 2026-12-17 phase 3 task 7)", () => {
     expect(falseClaims(wild, new Set(["wildlife", "rainforest", "hills"]))).toEqual([]);
     expect(falseClaims(wild, new Set(["wildlife", "rainforest", "culture"]))).toEqual([]);
     expect(falseClaims(wild, new Set(["wildlife", "rainforest"]))).toEqual(["old cities", "hills"]);
+    // a word for something to do there needs a day in that region with something planned, not only a night (WP1-12, F-19)
+    const ll = k.skeletons["leopards-and-lagoons"];
+    const stays = new Set(["gateway", "north-west", "culture"]);
+    expect(falseClaims(ll.plainLine, stays, new Set(["culture"]))).toEqual(["Wilpattu", "safari", "lagoon"]);
+    expect(falseClaims(ll.plainLine, stays, new Set(["culture", "north-west"]))).toEqual([]);
+    expect(falseClaims(ll.name, stays, new Set(["culture"]))).toEqual(["Leopards", "Lagoons"]);
+    // places need only the night ("Kalpitiya", "the old cities")
+    expect(falseClaims("Kalpitiya and the old cities", stays, new Set())).toEqual([]);
   });
 
   it("regionLine: \"in\" for inland regions, \"on\" for a coast, said again only when it changes (review M-1)", () => {

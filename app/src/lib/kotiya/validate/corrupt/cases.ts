@@ -268,6 +268,16 @@ export const CASES: Case[] = [
   C("n7-first-beach-wrong-reason", "n7", "firstTileStop", "first tile Beaches; the record gives a chip reason (noPlaceOnRoute)", ({ it, g }) => { g.firstTile = "beach"; unresolved(it, "firstTile", "beach", "noPlaceOnRoute"); }),
   C("nofit-first-hist", "nofit", "firstTileStop", "first tile Temples and kings, only Hikkaduwa", ({ g }) => { g.firstTile = "hist"; }),
 
+  // ---- every picked tile (tileServed; WP1-12, tourism panel F-16/F-17)
+  C("n7-tile-beach", "n7", "tileServed", "tiles Temples and kings + Beaches: no beach stop and no record", ({ g }) => { g.tiles = ["hist", "beach"]; }),
+  C("n7-tile-beach-wrong-reason", "n7", "tileServed", "tiles Temples and kings + Beaches; the record says 'does not fit' (the beach stop is missing: only 'no stop' is true)", ({ it, g }) => { g.tiles = ["hist", "beach"]; unresolved(it, "tile", "beach", "noFit"); }),
+  C("n7-tile-hist-false-record", "n7", "tileServed", "tile Temples and kings is served, but the trip says it 'does not fit'", ({ it, g }) => { g.tiles = ["hist"]; unresolved(it, "tile", "hist", "noFit"); }),
+  C("n7-tile-hist-things-out", "n7", "tileServed", "tile Temples and kings: the old-city nights stay, every planned thing is taken out", ({ it, g }) => { g.tiles = ["hist"]; for (const d of it.days) d.items = []; }),
+  C("n7-tile-ayur-none-near-false", "n7", "tileServed", "tiles Temples and kings + Ayurveda: 'nothing near' (the massage is near Sigiriya)", ({ it, g }) => { g.tiles = ["hist", "ayur"]; unresolved(it, "tile", "ayur", "noneNear"); }),
+  C("n7-tile-ayur-no-stop-false", "n7", "tileServed", "tiles Temples and kings + Ayurveda: 'no stop' (Ayurveda has no stop kind)", ({ it, g }) => { g.tiles = ["hist", "ayur"]; unresolved(it, "tile", "ayur", "noStop"); }),
+  C("train-tile-wild", "train", "tileServed", "tiles Tea hills + Wildlife: no safari base and no record", ({ g }) => { g.tiles = ["tea", "wild"]; }),
+  C("family-tile-tea-free-text", "family", "tileServed", "tiles Beaches + Tea hills: nothing for tea planned in the hills, only free text to say why", ({ it, g }) => { g.tiles = ["beach", "tea"]; it.provisional.push("Tea hills: no time for a tea estate"); }),
+
   // ---- chips (chipKept)
   C("n7-surf-chip", "n7", "chipKept", "the surf chip, nothing for surf and no record", ({ g }) => { g.chips = ["chip-surf"]; }),
   C("needs-chip-record-gone", "needs", "chipKept", "the surf chip's typed record is removed", ({ it }) => { it.unresolved = it.unresolved.filter((u) => u.kind !== "chip"); }),
@@ -327,6 +337,7 @@ export const LIMITS: Limit[] = [
     g.mustDo = ["seetha-amman"]; drop(it, 6, "seetha-amman"); unresolved(it, "mustDo", "seetha-amman", "noFit");
   }),
   L("limit-first-tile-notripfits", "n7", "given", "first tile Beaches with 'no trip fits' (a beach trip of 7 nights fits)", ({ it, g }) => { g.firstTile = "beach"; unresolved(it, "firstTile", "beach", "noTripFits"); }),
+  L("limit-tile-nofit", "family", "given", "tiles Beaches + Tea hills: nothing for tea in the hills, 'does not fit' (taken as given: proving it needs the search)", ({ it, g }) => { g.tiles = ["beach", "tea"]; unresolved(it, "tile", "tea", "noFit"); }),
   L("limit-include-notripfits", "n7", "given", "Kandy asked for, 'no trip fits' (one would)", ({ it, g }) => { g.include = ["kandy"]; unresolved(it, "include", "kandy", "noTripFits"); }),
   L("limit-chip-reason", "n14", "given", "surf chip, the surf things taken out, 'no place on the route' (Hiriketiya is on it)", ({ it, g }) => {
     g.chips = ["chip-surf"]; drop(it, 4, "weligama-surf"); drop(it, 6, "hiriketiya"); unresolved(it, "chip", "chip-surf", "noPlaceOnRoute");
