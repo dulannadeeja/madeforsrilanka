@@ -3,7 +3,7 @@
 // Requirement: exported drive = the road actually driven (checker's roadOf).
 import { describe, expect, it } from "vitest";
 import { planTrips } from "@/lib/kotiya/plan";
-import { roadOf } from "@/lib/kotiya/validate/rules";
+import { roadOf } from "@/lib/kotiya/schedule/load";
 import { base, knowledge } from "./helpers";
 
 describe("A08 driveMin on the train day", () => {

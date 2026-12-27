@@ -12,7 +12,7 @@ import { planTrips } from "../plan";
 import { pickThree, type Candidate } from "../rank/pick";
 import { scoreItinerary } from "../rank/score";
 import type { Route } from "../routing/routes";
-import { roadOf, trainOf } from "../schedule/load";
+import { roadOf, trainOf, withTravel } from "../schedule/load";
 import type { Itinerary, ItineraryDay } from "../types";
 import { roadMinutes, trainMinutes } from "../validate/count";
 import { validate } from "../validate/validate";
@@ -42,6 +42,21 @@ describe("WP1-08 the train day exports the road actually driven and the train (A
     expect(d).toBeDefined();
     expect([leg("kitulgala", "ella"), leg("kitulgala", "nuwara")]).toEqual([270, 180]);
     expect([d.driveMin, d.trainMin]).toEqual([180, 210]);
+  });
+
+  it("a train day that starts at Nuwara Eliya (the station): driveMin 0, trainMin 210, and the checker passes it", () => {
+    // the planner does not route Nuwara Eliya -> Ella today, so the trip is built by hand: airport, Nuwara Eliya 2, Ella 2, Ahangama 2, airport
+    const o = plan.options[0].itinerary;
+    const stays = [{ stop: "airport", nights: 1 }, { stop: "nuwara", nights: 2 }, { stop: "ella", nights: 2 }, { stop: "ahangama", nights: 2 }, { stop: "airport", nights: 1 }]
+      .map((x) => ({ ...x, transport: "driver" as const, hotel: null }));
+    const at = ["airport", "nuwara", "nuwara", "ella", "ella", "ahangama", "ahangama", "airport", "airport"];
+    const days = at.map((stop, i): ItineraryDay => withTravel({ n: i + 1, stop, from: i ? at[i - 1] : "airport", driveMin: 0,
+      items: i === 3 ? [{ thing: "train", slot: "morning", minutes: 210, kind: "included" }] : [] }, k));
+    const trip: Itinerary = { ...o, totalNights: 8, stays, days, substitutions: [], unresolved: [], provisional: [] };
+    expect([days[3].from, days[3].stop, days[3].driveMin, days[3].trainMin]).toEqual(["nuwara", "ella", 0, 210]);
+    expect(days.filter((d) => d.trainMin != null).map((d) => d.n)).toEqual([4]);
+    const g = guestOf({ ...toProfile(a), nights: 8 });
+    expect(validate(trip, k, g)).toEqual([]);
   });
 
   it("every day of trips with the Ella train: driveMin = the checker's road and the builder's; trainMin only on the train day (A08 grid)", () => {
