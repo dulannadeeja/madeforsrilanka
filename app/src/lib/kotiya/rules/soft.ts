@@ -1,5 +1,6 @@
 // The soft numbers of the Kotiya 2.0 planner (plan 2026-12-17 phase 3, task 2). A soft rule never fails a trip; it moves a score
-// or sets a search size. `decided` is a requirement id, a dated decisions.md line, or "builder; to confirm with Dulan".
+// or sets a search size. A few numbers here are also limits that a hard rule of the checker reads (sideTripMax, airportDrive,
+// beachStay); they live here so the registry hash covers them (WP1-11). `decided` is a requirement id, a dated decisions.md line, or "builder; to confirm with Dulan".
 // `ref` is the id in the research catalogue (research/kotiya-2/master-discussion-2026-12-18.md §17), or "—".
 export type SoftRule = { id: string; says: string; decided: string; ref: string; value: number; min: number; max: number };
 
@@ -37,6 +38,7 @@ export const SOFT: Record<string, SoftRule> = Object.fromEntries([
   rule("beamWidth", 40, 1, 500, "Partial routes kept per route type at each step of the search.", "research §16; builder, to confirm with Dulan", "—"),
   rule("workBudget", 2000, 50, 10000, "Most work units in one plan (each route search and each trip built counts 1); then Kotiya returns the best checked trips found and says the search was cut.", "WP1-06 (R08.19, R12.17, Q11.8, audit A05); 2000 = over twice the most measured (875, 2026-12-20); builder, to confirm with Dulan", "—"),
   rule("nightSplits", 3, 1, 10, "Best night splits kept for each route.", "research §16; builder, to confirm with Dulan", "—"),
+  rule("beachStay", 6, 1, 14, "Most nights at one beach stop: the route search plans no more, and the checker (hard rule beachStay) refuses more.", "decisions.md 2026-12-11 (the same decision as Kotiya 1's RULES.beachStay); a Kotiya 2.0 registry value since WP1-11 (Q01.5)", "C02"),
   rule("airportDrive", 180, 60, 360, "Most driving, in minutes, on the arrival day and on the departure day.", "Dulan 2026-12-18", "H14"),
   rule("legStopsMax", 2, 0, 5, "Most en-route stops on one road leg.", "debate 2026-12-18; builder, to confirm with Dulan", "S04"),
   rule("relaxedFreeMinutes", 60, 0, 240, "Free time a day on Relaxed, in minutes.", "debate 2026-12-18; builder, to confirm with Dulan", "S05"),

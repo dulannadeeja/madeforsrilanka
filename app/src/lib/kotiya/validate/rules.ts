@@ -3,7 +3,6 @@
 import type { CommitKind, Itinerary, MissReason, Substitution, Unresolved } from "../types";
 import { CHILD_UNDER, closedIn, kidsOk, plannable, type Knowledge, type KStop, type KThing } from "../knowledge/types";
 import { monthOfDay } from "../dates";
-import { RULES } from "@/lib/kotiya-rules";
 import { SOFT } from "../rules/soft";
 // The checker's own day counting and road lookup (WP1-07, audit A10): never the builder's day-load.ts or schedule/load.ts.
 import { DAY_MAX, DRIVE_MAX, TRAIN, dayCost, findLeg, legMinutes, roadLegs, roadMinutes, thingCost, trainMinutes } from "./count";
@@ -333,8 +332,8 @@ export const HARD: HardRule[] = [
   },
   {
     id: "beachStay", kind: "hard", ref: "C02", decided: "decisions.md 2026-12-11",
-    says: `At most ${RULES.beachStay.value} nights in one beach stop.`,
-    check: (it, k) => Object.entries(nightsAt(it)).filter(([id, n]) => k.stops[id]?.kind === "beach" && n > RULES.beachStay.value).map(([id]) => id),
+    says: `At most ${SOFT.beachStay.value} nights in one beach stop.`,
+    check: (it, k) => Object.entries(nightsAt(it)).filter(([id, n]) => k.stops[id]?.kind === "beach" && n > SOFT.beachStay.value).map(([id]) => id),
   },
   {
     id: "mustDoKept", kind: "hard", ref: "H12", decided: "S09-12",

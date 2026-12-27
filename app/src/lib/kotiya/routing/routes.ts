@@ -1,6 +1,5 @@
 // Routing for the Kotiya 2.0 planner (plan 2026-12-17 phase 3, task 4; S08-02…09): route skeletons -> ordered bases (hotels),
 // found by a bounded beam search (research §16). Pure and deterministic: no clock, no random, no time budget.
-import { RULES } from "@/lib/kotiya-rules";
 import { DRIVE_LIMIT } from "@/lib/trips/day-load";
 import { plannable, type KLeg, type KThing, type Knowledge } from "../knowledge/types";
 import type { Profile } from "../profile/profile";
@@ -137,8 +136,8 @@ function context(p: Profile, nights: number, k: Knowledge): Ctx {
 const minN = (c: Ctx, s: string) => Math.max(1, c.k.stops[s].minNights ?? 1);
 const maxN = (c: Ctx, s: string) => {
   const st = c.k.stops[s];
-  // at most RULES.beachStay nights at one beach, the checker's own number (decisions.md 2026-12-11; final review M5)
-  return Math.min(st.maxNights ?? minN(c, s), st.kind === "beach" ? RULES.beachStay.value : Infinity);
+  // at most SOFT.beachStay nights at one beach, the checker's own number, in the rule registry (decisions.md 2026-12-11; final review M5; WP1-11)
+  return Math.min(st.maxNights ?? minN(c, s), st.kind === "beach" ? SOFT.beachStay.value : Infinity);
 };
 /** A move between bases (or to and from the airport) needs an allowed leg of at most DRIVE_LIMIT (S05-03, S05-14). */
 const drive = (c: Ctx, a: string, b: string): number | null => {
