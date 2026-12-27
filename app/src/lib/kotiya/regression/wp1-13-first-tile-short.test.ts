@@ -1,18 +1,18 @@
 // Regression WP1-13 (defects N1 and A14; research/kotiya-2/wp0/07-defects.md, evidence/new-first-tile-gap.test.ts). A couple with
 // "history first", 5 nights in January or February, got no night in the old cities, and "wildlife first", 3 nights, no night at a
-// safari base: short routes existed only up to 4 nights and only in the culture, south-coast and hills regions, and the 5-7 night
-// route type with old cities needs 6 nights once the two airport nights are added (Dulan 2026-12-19, N-1: the first choice wins).
-// The fix: when the search with a first-tile stop needed still gives no trip with one, a last search uses short routes up to 6 nights,
-// in the needed stops' regions too. Last, so a guest whose first choice a route type already keeps gets the same trip.
-// Here: N1's grid (couple, January and February, 4 first tiles) at the short nights 3-7, and the honest status when no trip can
-// have the stop.
+// safari base: short routes existed only up to 4 nights and only in the culture, south-coast and hills regions "near the airport"
+// (Dulan 2026-12-17, Q2), and the 5-7 night route type with old cities needs 6 nights once the two airport nights are added.
+// Dulan 2026-12-27 ("I think we can offer better trips for short time travelers by limited stops to interested areas"; "Always, few
+// stops"): a short trip (3 to SOFT.shortTripMax nights) of a guest with tiles has one or two stops in the areas of the guest's
+// interests, with a planned thing for the first tile; a guest with no tile keeps the 3-4 night trips near the airport.
 import { beforeAll, describe, expect, it } from "vitest";
 import { getDb } from "@/lib/data/db";
 import { loadKnowledge } from "../knowledge/load";
 import type { Knowledge } from "../knowledge/types";
 import { guestOf, toProfile, type Answers } from "../profile/profile";
-import { planTrips } from "../plan";
+import { planTrips, type PlanResult } from "../plan";
 import { OTHER_NAME, SHORT_NAME } from "../repair/repair";
+import { SOFT } from "../rules/soft";
 import { validate } from "../validate/validate";
 import en from "../../../../messages/en.json";
 
@@ -28,9 +28,20 @@ const OWN: Record<string, (s: Knowledge["stops"][string]) => boolean> = {
   beach: (s) => s.kind === "beach",
 };
 const hasStop = (stays: { stop: string; nights: number }[], tile: string) => stays.some((s) => s.nights > 0 && OWN[tile](k.stops[s.stop]));
+const planned = (o: PlanResult["options"][number]) => o.itinerary.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing));
+const isShort = (o: PlanResult["options"][number]) => o.itinerary.source.kind === "built" && o.itinerary.source.skeleton.startsWith("short:");
+/** The test's own "near": at the stop, or a side trip of at most sideTripMax. */
+const near = (id: string, s: string) => {
+  const t = k.things[id] ?? Object.values(k.things).find((x) => x.id === id)!;
+  return t.stop === s || (t.driveStop === s && (t.driveMinutes ?? Infinity) <= SOFT.sideTripMax.value) || (t.drives[s] ?? Infinity) <= SOFT.sideTripMax.value;
+};
+/** A stop in the area of one of the tiles: a thing near it whose main tag is a tile (Beaches: a beach stop). */
+const interestStop = (s: string, tiles: string[]) =>
+  (tiles.includes("beach") && k.stops[s].kind === "beach") ||
+  Object.values(k.things).some((t) => tiles.some((tile) => t.tags[tile] === "primary") && near(t.id, s));
 
-describe("WP1-13 the first choice is kept on short trips (N1, A14)", () => {
-  it("couple, January and February, 3-7 nights: every option has a stop for the first tile, at the asked nights", () => {
+describe("WP1-13 short trips go to the guest's interests (N1, A14; Dulan 2026-12-27)", () => {
+  it("couple, January and February, 3-7 nights: every option has a stop for the first tile, at the asked nights, and passes the checker", () => {
     const bad: string[] = [];
     for (const tile of ["hist", "wild", "tea", "beach"]) for (const month of [0, 1]) for (let nights = 3; nights <= 7; nights++) {
       const a = couple({ tiles: [tile], nights, month });
@@ -39,9 +50,12 @@ describe("WP1-13 the first choice is kept on short trips (N1, A14)", () => {
       if (!r.options.length) { bad.push(`${tag}: no option`); continue; }
       if (r.nights !== nights) bad.push(`${tag}: ${r.nights} nights`);
       if (r.conflicts.some((c) => c.key === "firstTileMissing")) bad.push(`${tag}: firstTileMissing`);
+      // a short trip serves the first tile with a planned thing (Beaches: the stop), or says why (tileNoFit / tileNoneNear)
+      const best = r.options[0];
+      if (tile !== "beach" && !planned(best).some((id) => k.things[id]?.tags[tile] === "primary") && !r.conflicts.some((c) => c.key === "tileNoFit" || c.key === "tileNoneNear"))
+        bad.push(`${tag}: nothing for ${tile} planned and not said`);
       for (const o of r.options) {
         if (!hasStop(o.itinerary.stays, tile)) bad.push(`${tag} ${o.role}: ${o.itinerary.stays.map((s) => s.stop + s.nights).join(">")}`);
-        // the independent checker passes every shown trip
         const v = validate(o.itinerary, k, guestOf({ ...toProfile(a), nights: o.itinerary.totalNights }));
         if (v.length) bad.push(`${tag} ${o.role}: ${v.map((x) => x.rule).join(",")}`);
       }
@@ -49,39 +63,55 @@ describe("WP1-13 the first choice is kept on short trips (N1, A14)", () => {
     expect(bad).toEqual([]);
   }, 120_000);
 
-  it("history first, 5 nights, January: a night in the old cities, named as a trip no route type fits", () => {
-    const r = planTrips(couple({}), k);
-    const best = r.options[0].itinerary;
-    expect(hasStop(best.stays, "hist")).toBe(true);
-    expect(best.totalNights).toBe(5);
-    // a short route over 4 nights is not "A Short Escape" (Dulan 2026-12-19, question 3: that name is for 3-4 nights)
-    for (const o of r.options) if (o.itinerary.source.kind === "built" && o.itinerary.source.skeleton.startsWith("short:")) {
-      expect(o.itinerary.name).toBe(OTHER_NAME);
-      expect(o.itinerary.name).not.toBe(SHORT_NAME);
+  it("a short trip of a guest with tiles has one or two stops, each in the area of a tile", () => {
+    const bad: string[] = [];
+    let shorts = 0;
+    const cases: Answers[] = [];
+    for (const tiles of [["wild"], ["tea"], ["adv"], ["ayur"], ["hist", "beach"], ["wild", "beach"]]) for (const nights of [3, 4, 5, 6]) cases.push(couple({ tiles, nights, month: 2 }));
+    for (const a of cases) for (const o of planTrips(a, k).options) {
+      if (!isShort(o)) continue;
+      shorts++;
+      const stops = [...new Set(o.itinerary.stays.map((s) => s.stop).filter((s) => s !== "airport"))];
+      if (stops.length > 2) bad.push(`${a.tiles} ${a.nights}N: ${stops.length} stops`);
+      for (const s of stops) if (!interestStop(s, a.tiles)) bad.push(`${a.tiles} ${a.nights}N ${o.role}: ${s} is not in the area of ${a.tiles}`);
     }
+    expect(shorts).toBeGreaterThan(20);
+    expect(bad).toEqual([]);
+  }, 120_000);
+
+  it("Adventure first, 3 nights: the short trip goes to the interest, not only near the airport (before: old cities only)", () => {
+    // before WP1-13 the short regions were culture, south-coast and hills only; Kitulgala (rafting) is in the rainforest region
+    const r = planTrips({ who: "friends", ages: [28, 29, 30], tiles: ["adv"], nights: 3, month: 0, start: null }, k);
+    expect(r.options.some((o) => o.itinerary.stays.some((s) => k.stops[s.stop]?.region === "rainforest"))).toBe(true);
   }, 60_000);
 
-  it("wildlife first, 3 nights, January: a night at a safari base", () => {
+  it("no tile: short trips stay 3-4 nights near the airport (Q2), and 5 nights is not a short trip", () => {
+    const near = ["culture", "south-coast", "hills"];
+    for (const nights of [3, 4]) for (const o of planTrips(couple({ tiles: [], nights }), k).options) {
+      if (!isShort(o)) continue;
+      for (const s of o.itinerary.stays) if (s.stop !== "airport") expect(near).toContain(k.stops[s.stop].region);
+    }
+    for (const o of planTrips(couple({ tiles: [], nights: 5 }), k).options) expect(isShort(o)).toBe(false);
+  }, 60_000);
+
+  it("history first, 5 nights, January: a night in the old cities; a 5-6 night short trip is named as a trip no route type fits", () => {
+    const r = planTrips(couple({}), k);
+    expect(hasStop(r.options[0].itinerary.stays, "hist")).toBe(true);
+    expect(r.options[0].itinerary.totalNights).toBe(5);
+    const shorts = r.options.filter(isShort);
+    expect(shorts.length).toBeGreaterThan(0);
+    // "A Short Escape" is for 3-4 nights (Dulan 2026-12-19, question 3)
+    for (const o of shorts) expect(o.itinerary.name).toBe(OTHER_NAME);
+  }, 60_000);
+
+  it("wildlife first, 3 nights, January: a night at a safari base, named A Short Escape", () => {
     const r = planTrips(couple({ tiles: ["wild"], nights: 3 }), k);
     expect(r.nights).toBe(3);
     expect(hasStop(r.options[0].itinerary.stays, "wild")).toBe(true);
     expect(r.options[0].itinerary.name).toBe(SHORT_NAME);
   }, 60_000);
 
-  it("a guest whose first choice a route type already keeps gets no 5-6 night short route", () => {
-    // family, Tea hills first, 5 nights, November: a route type has a night in the hills (the first version of the fix gave a
-    // short route here, scored higher, provisional instead of exact)
-    const r = planTrips({ who: "family", ages: [40, 38, 10, 7], tiles: ["tea"], nights: 5, month: 10, start: null }, k);
-    expect(r.options.length).toBeGreaterThan(0);
-    for (const o of r.options) {
-      expect(hasStop(o.itinerary.stays, "tea")).toBe(true);
-      expect(o.itinerary.source.kind === "built" && o.itinerary.source.skeleton.startsWith("short:")).toBe(false);
-    }
-    expect(r.diagnostics.some((d) => d.detail.includes("searched the short routes"))).toBe(false);
-  }, 60_000);
-
   it("a trip that cannot have the stop says so: typed firstTileMissing, not exact, a guest line", () => {
-    // every old-city stop excluded: no trip can have one
     const culture = Object.values(k.stops).filter((s) => s.region === "culture").map((s) => s.id);
     const r = planTrips(couple({ exclude: culture }), k);
     expect(r.options.length).toBeGreaterThan(0);

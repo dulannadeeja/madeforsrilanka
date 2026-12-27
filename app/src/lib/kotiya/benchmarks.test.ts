@@ -1,9 +1,9 @@
 // Benchmarks (plan 2026-12-17 phase 3 task 10; S08-16, S12-18): for each of today's ready trips, the answers a guest who wants
 // that trip would give (its main feeling, its nights, its first great month). Since WP1-13 (defect A14) a benchmark passes only for
 // the right reason: a trip at the asked nights, with a night at a stop for the first tile (old cities, safari base, hills, beach;
-// Dulan 2026-12-19, answer 2), every picked tile served, every must-do kept, status exact or provisional (never exact with no month
-// or with a conflict), and the shape
-// checked by an oracle of its own (research/kotiya-2/wp0/evidence/new-boundaries.test.ts), not the engine's checker. A trip that
+// Dulan 2026-12-19, answer 2), every picked tile served, status exact or provisional (never exact with no month or with a
+// conflict), and the shape checked by an oracle of its own (research/kotiya-2/wp0/evidence/new-boundaries.test.ts), not the engine's checker; 95 % must pass
+// fully. A second run adds the trip's first included thing (one Kotiya plans) as a must-do: 95 % must keep it. In both, a trip that
 // misses something must say so (honest status): the typed conflict, and never "exact". Before WP1-13 it counted only "an option".
 // The ready trips are read the way Kotiya 1's matcher reads them (`src/lib/match.ts` MatchTrip: main, goodFor, whoFor, season);
 // read only, Kotiya 1 does not change. The 2026-12-18 decision cuts the trips later; this still uses today's 31.
@@ -139,5 +139,7 @@ describe("benchmarks: today's ready trips (plan 2026-12-17 phase 3 task 10; S08-
     for (const r of rows) if (r.weak.length) console.log(`  ${r.trip} + ${r.m}: ${r.weak.join("; ")}`);
     expect(rows.length).toBeGreaterThan(25);
     expect(rows.flatMap((r) => r.dishonest.map((x) => `${r.trip} + ${r.m}: ${x}`))).toEqual([]);
+    // the must-do is kept in 95 % (31 of 31 when WP1-13 was built)
+    expect(kept.length / rows.length, `not kept: ${rows.filter((r) => !kept.includes(r)).map((r) => `${r.trip} + ${r.m}`).join(", ")}`).toBeGreaterThanOrEqual(SHARE);
   }, 120_000);
 });

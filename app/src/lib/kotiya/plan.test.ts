@@ -260,8 +260,10 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
       expect(l).toMatch(/^5 nights in (the [a-z]|[A-Z][a-z])/);
       expect(l).not.toMatch(/the Wildlife|and rivers and|Rainforest/);
     }
-    // the regions in trip order (WP1-04 lets Udawalawe's afternoon safari come on the day of arrival, so the parks may come first)
-    expect(lines.some((l) => /^5 nights in (the rainforest|Kitulgala|Sinharaja) and the safari parks\.$|^5 nights in the safari parks and (the rainforest|Kitulgala|Sinharaja)\.$/.test(l)), lines.join(" | ")).toBe(true);
+    // the regions in trip order, joined by "and" (since WP1-13 a 5-night Wildlife-first trip is a short trip in the areas of the
+    // interest: Wilpattu in the north-west and the old cities; Dulan 2026-12-27, "Always, few stops")
+    expect(lines.some((l) => /^5 nights in (the [a-z -]+|[A-Z][a-z]+) and (the [a-z -]+|[A-Z][a-z]+)\.$/.test(l)), lines.join(" | ")).toBe(true);
+    expect(lines.every((l) => !/ and the [a-z-]+ and /.test(l))).toBe(true);
   });
 
   it("include: a stop both asked for and excluded is refused (final review I4)", () => {
@@ -363,6 +365,9 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     const missing = res.conflicts.some((c) => c.key === "mustDoMissing" && c.params.thing === k.things["kalpitiya-dolphins"].name);
     for (const o of res.options) expect(things(o).includes("kalpitiya-dolphins") || missing).toBe(true);
     if (missing) expect(res.status).toBe("alternatives");
+    // kept: exact or provisional, unless a picked tile is not served, which says so (WP1-12); since WP1-13 the 5 nights keep the
+    // must-do with a beach stop and Kalpitiya, so "Temples and kings" says it has no stop (before: the must-do was left out)
+    else if (res.conflicts.length && res.conflicts.every((c) => c.key.startsWith("tile"))) expect(res.status).toBe("alternatives");
     else expect(["exact", "provisional"]).toContain(res.status);
     expect(res.trace.ms).toBeLessThan(5000);
   });
