@@ -270,14 +270,30 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
   // Relaxed guest this means nothing there fits the Relaxed limits. A thin trip does not keep the first choice (Dulan 2026-12-27,
   // "Always, few stops" and "Park only if activity": a far stop such as a park only with an activity there): trips that keep it
   // come first, then the trips without the stop (nearer, and honest: "first <tile>: …", firstTileMissing), and a thin trip only
-  // when nothing else is left (its record says noFit or noneNear).
+  // when no other trip left plans something for the first tile (its record says noFit or noneNear); among the trips without the
+  // stop, those that plan a thing for the first tile come first.
   const tile = p.surprise ? null : (p.tiles[0] ?? null);
   const noFirst = (c: Cand) => !!tile && c.it.unresolved.some((u) => u.kind === "firstTile" && u.ref === tile);
-  const thin = (c: Cand) => !!tile && c.it.totalNights <= SOFT.shortTripMax.value && c.it.unresolved.some((u) => u.kind === "tile" && u.ref === tile && u.reason !== "noStop");
+  // A far interest stop with nothing planned for it (Dulan 2026-12-27, "Park only if activity"; WP1-13 review 3): in a short route
+  // (`short:`), a stop is an interest stop when the guest did not ask for it (not an asked stop, not a stop of a must-do); it is far
+  // when its road from the airport is longer than SOFT.airportDrive (180 min, a light airport day). Such a stop is in the trip only
+  // for the guest's tiles, so it must plan, on its own days, at least one thing whose main tag is one of the tiles (Beaches: a beach
+  // stop is enough; its days are the days that end there or leave from it). Otherwise the trip is thin. Nearer stops and asked
+  // stops are not checked here.
+  const asked = new Set([...p.include, ...p.mustDo.flatMap((id) => { const t = k.things[id]; return t ? [t.stop, t.driveStop, ...Object.keys(t.drives)] : []; })]);
+  const fromAirport = (s: string) => k.legs.find((l) => (l.a === "airport" && l.b === s) || (l.b === "airport" && l.a === s))?.minutes ?? Infinity;
+  const idleFar = (it: Itinerary) => it.source.kind === "built" && it.source.skeleton.startsWith("short:") &&
+    it.stays.some(({ stop, nights }) => nights > 0 && stop !== "airport" && !asked.has(stop) && fromAirport(stop) > SOFT.airportDrive.value &&
+      !(p.tiles.includes("beach") && k.stops[stop]?.kind === "beach") &&
+      !it.days.some((d) => (d.stop === stop || d.from === stop) && d.items.some((i) => i.kind !== "free" && p.tiles.some((t) => k.things[i.thing]?.tags[t] === "primary"))));
+  const thin = (c: Cand) => !!tile && c.it.totalNights <= SOFT.shortTripMax.value &&
+    (c.it.unresolved.some((u) => u.kind === "tile" && u.ref === tile && u.reason !== "noStop") || idleFar(c.it));
   if (cands.some((c) => !noFirst(c) && !thin(c))) cands = cands.filter((c) => !noFirst(c) && !thin(c));
   else {
     if (cands.length && tile) acc.diagnostics.push({ stage: "routing", at: `first ${tile}`, detail: "no trip with a stop for the first tile and a planned thing for it; planned without it" });
-    if (cands.some((c) => !thin(c))) cands = cands.filter((c) => !thin(c));
+    // when some trip left plans something for the first tile (and is not thin), only those (Beaches: a beach stop); else ranking decides
+    const serves = (c: Cand) => !thin(c) && (tile === "beach" ? !noFirst(c) : c.it.days.some((d) => d.items.some((i) => i.kind !== "free" && k.things[i.thing]?.tags[tile!] === "primary")));
+    if (cands.some(serves)) cands = cands.filter(serves);
   }
 
   // one candidate per itinerary id (the first found); when some keep every must-do and chip, only those (research §13)

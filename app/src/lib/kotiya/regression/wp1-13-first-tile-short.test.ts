@@ -86,6 +86,28 @@ describe("WP1-13 short trips go to the guest's interests (N1, A14; Dulan 2026-12
     expect(bad).toEqual([]);
   }, 120_000);
 
+  it("a far stop in a short trip plans a thing for the guest's tiles (Dulan 2026-12-27, \"Park only if activity\"; review 3)", () => {
+    // before: slow pair, Beaches first, May, 5 and 6 nights: Best airport > Polonnaruwa 2 N (nothing planned; it counted as an
+    // interest area for water sports at Pasikudah, within 2 h, never planned) > Bentota, 770 min of driving
+    const air = (s: string) => k.legs.find((l) => (l.a === "airport" && l.b === s) || (l.b === "airport" && l.a === s))?.minutes ?? Infinity;
+    const bad: string[] = [];
+    const cases: Answers[] = [];
+    for (const nights of [3, 4, 5, 6]) for (const month of [0, 4, 5, 10]) {
+      cases.push(couple({ who: "slow", ages: [68, 66], tiles: ["beach"], nights, month }));
+      cases.push(couple({ who: "family", ages: [40, 38, 10, 7], tiles: ["wild", "beach"], nights, month }));
+      cases.push(couple({ tiles: ["tea", "hist"], nights, month }));
+    }
+    for (const a of cases) for (const o of planTrips(a, k).options) {
+      if (!isShort(o)) continue;
+      for (const { stop, nights } of o.itinerary.stays) {
+        if (!nights || stop === "airport" || air(stop) <= SOFT.airportDrive.value || (a.tiles.includes("beach") && k.stops[stop].kind === "beach")) continue;
+        const ok = o.itinerary.days.some((d) => (d.stop === stop || d.from === stop) && d.items.some((i) => i.kind !== "free" && a.tiles.some((t) => k.things[i.thing]?.tags[t] === "primary")));
+        if (!ok) bad.push(`${a.who} ${a.tiles.join("+")} ${a.nights}N m${a.month} ${o.role}: ${o.itinerary.stays.map((x) => x.stop + x.nights).join(">")} (${stop})`);
+      }
+    }
+    expect(bad).toEqual([]);
+  }, 180_000);
+
   it("a short trip of a guest with tiles has one or two stops, each in the area of a tile", () => {
     const bad: string[] = [];
     let shorts = 0;
