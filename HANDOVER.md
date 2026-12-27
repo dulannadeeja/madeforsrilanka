@@ -34,7 +34,7 @@ Change order: `decisions.md` → `website/DESIGN.md` → `app/`.
 | Merged earlier | PRs #121–#125: Kotiya 1 clean-up and freeze, Kotiya 2.0 phases 1–3 (the new engine in `app/src/lib/kotiya/`) |
 | Live site | Still runs **Kotiya 1**. No guest page uses Kotiya 2.0 yet |
 | Database | Neon. It was **over its quota** on 2026-12-19: the live `/plan` gave an error 500. Fixing it is Dulan's action (plan or quota), not ours. The live database is never re-seeded |
-| Tests | `npm run check`: 110 files, 1,499 tests pass; `npm run build` passes (WP1-09) |
+| Tests | `npm run check`: 110 files, 1,500 tests pass; `npm run build` passes (WP1-09 review) |
 | Speed | Kotiya 2.0 benchmarks: about 425–470 ms per plan (half of them faster), slowest about 1.2 s; target under 2 s |
 | Booking | Closed on the live site until `BOOKING_OPEN=1`. PayHere in test mode |
 | Trips | 31+ live trips. Hotels, prices, tickets, treatments are **samples** |

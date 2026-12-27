@@ -90,6 +90,20 @@ describe("A09 the route search goes on to the next route family", () => {
     expect(r.status).toBe("needs-assistance");
   }, 300_000);
 
+  it("the later families use at most half the work budget, so the nights near the asked ones are still searched (WP1-09 review)", () => {
+    // every road from the airport is refused by the checker: every route of every family fails, at every night count
+    const kn = copy(k);
+    kn.legs = [...kn.legs.filter((l) => l.a === "airport" || l.b === "airport").map((l) => ({ ...l, allowed: false })), ...kn.legs];
+    const a: Answers = { ...answers, tiles: ["beach"], nights: 14 };
+    const r = planTrips(a, kn);
+    const reached = new Set(r.diagnostics.map((d) => d.detail.match(/\((\d+) nights/)?.[1]).filter(Boolean).map(Number));
+    // without the share the 4 families of 14 nights used the whole budget and only 13 more was tried; with it, 9 to 19
+    for (const n of [12, 13, 15, 16]) expect(reached.has(n), `${n} nights tried`).toBe(true);
+    expect(r.diagnostics.some((d) => d.detail.includes("used their half of the work budget"))).toBe(true);
+    expect(r.truncation).toContain("workBudget");
+    expect(r.trace.work).toBeLessThanOrEqual(SOFT.workBudget.value);
+  }, 300_000);
+
   it("A09 grid (smaller sample of the WP0 evidence): no answer loses its nights because only a first family was tried", () => {
     const allSeason = copy(k);
     for (const s of Object.values(allSeason.skeletons)) s.months = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];

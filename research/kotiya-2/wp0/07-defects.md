@@ -56,6 +56,7 @@
 | N6 Determinism | — | NOT A DEFECT | Test `new-determinism.test.ts` (60 answers): same answers twice → identical result (trace.ms aside); knowledge with every record order reversed → identical trips; reloaded knowledge → same version. `DET \| 0`. | Keep as regression. | — |
 | N7 Boundaries (3 and 35 nights, year-boundary starts) | — | NOT A DEFECT (structure) | Test `new-boundaries.test.ts` (160 answers: 3 N and 35 N × 12 tile sets × 6 groups, plus starts 2026-12-27/31, 2027-02-26, 2028-02-27): independent oracle (N+1 days, continuity, days follow stays, no duplicates, empty departure day) `failures 0`, every answer got its nights. (Month correctness across the boundary fails — that is A01.) | Keep the oracle as regression. | — |
 | N8 Bad answers silently changed (unknown tile → surprise; start wins over month) | Medium | CONFIRMED | Part of A06: `unknown tile only → accepted, status exact`; `start and month disagree → month 6`. | Same boundary schema as A06. | WP1 |
+| N9 The season line does not say when the route type is out of season | Medium | CONFIRMED (found in the WP1-09 review, 2026-12-27; older than WP1-09) | `explain/explain.ts` `reasons()` reads the season part of the score, which comes from the stops' and things' month scores, not from the route type's months. WP1-09 fixture (`regression/a09-route-families.test.ts`, couple hist 8 N June): the out-of-season route type into-the-wild comes out `exact`, no conflicts, "June is a good month". The AI review saw the same on 1 of 52 real out-of-season options. Before WP1-09 an out-of-season route was also used (when no in-season route existed), so the gap is older; WP1-09 makes it a little more frequent. | A trip of an out-of-season route type says so (a reason or a conflict) and is not "exact" without it. Do not fix in WP1-09. | WP1-12 (reasons lines match the plan) |
 
 ## 4. Timings (4 vCPU container; other test jobs were running at the same time, so numbers are upper-side)
 
@@ -81,7 +82,7 @@ All within S12-16 (2 s standard / 5 s complex) on today's data. No budget exists
 
 - A01–A16: CONFIRMED 11 (A01, A02, A04, A06, A07, A08, A10, A11, A12, A13, A14) + A16 confirmed/needs-data; PARTIAL 1 (A05); NOT REPRODUCED 2 (A09, A15); BY-DESIGN 1 (A03).
 - Targets T1–T11: CONFIRMED 6 (T2, T5, T8, T9, T10, T11); PARTIAL 2 (T1, T7, owner questions); NOT REPRODUCED 3 (T3, T4, T6).
-- New: CONFIRMED 5 (N1, N2, N3, N5, N8); NEEDS-DATA 1 (N4); not defects 2 (N6, N7).
+- New: CONFIRMED 5 (N1, N2, N3, N5, N8) + N9 (found in the WP1-09 review, 2026-12-27; for WP1-12); NEEDS-DATA 1 (N4); not defects 2 (N6, N7).
 
 ## 6. Owner questions raised (for Dulan, one at a time)
 
