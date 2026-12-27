@@ -22,9 +22,9 @@ const AIRPORT = "airport";
 const MAX_ROUNDS = 5;
 const SLOTS = ["sunrise", "morning", "midday", "afternoon", "evening"];
 /** A short route (3-4 nights, `short:<region>[+<region>]`) has no skeleton row: it is named here (builder; to confirm with Dulan). */
-const SHORT_NAME = "A Short Escape";
+export const SHORT_NAME = "A Short Escape";
 /** A route stretched outside its route type's nights gets this neutral name (final review I3; builder, to confirm with Dulan). */
-const OTHER_NAME = "Island Days, Your Way";
+export const OTHER_NAME = "Island Days, Your Way";
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 const rank = (s: string) => { const i = SLOTS.indexOf(s); return i < 0 ? SLOTS.length : i; };
 const sortItems = (items: DayItem[]) => [...items].sort((a, b) => rank(a.slot) - rank(b.slot) || cmp(a.thing, b.thing));
@@ -46,30 +46,51 @@ const REGION_WORDS: Record<string, string> = {
 };
 /**
  * The words in a route type's plain line that name a region, and the regions that make them true (builder reading of the 10
- * lines; to confirm with Dulan). A safari is true in the wildlife parks or the north-west (Wilpattu); a plain "coast", "beach",
- * "surf" or "sea" on either coast.
+ * lines; to confirm with Dulan). A plain "coast", "beach", "surf" or "sea" is true on either coast.
  */
-const REGION_CLAIMS: { re: RegExp; regions: string[]; act?: true }[] = [
+const REGION_CLAIMS: { re: RegExp; regions: string[] }[] = [
   { re: /\b(old cit(y|ies)|ancient|temples?|kings)\b/gi, regions: ["culture"] },
   { re: /\b(hills?|tea)\b/gi, regions: ["hills"] },
-  { re: /\b(safaris?|wildlife|leopards?|elephants?)\b/gi, regions: ["wildlife", "north-west"], act: true },
   { re: /\b(rainforest|jungle)\b/gi, regions: ["rainforest"] },
   { re: /\bsouth coast\b/gi, regions: ["south-coast"] },
   { re: /\beast coast\b/gi, regions: ["east-coast"] },
   { re: /\b((?<!(south|east) )coast|beach(es)?|surf|sunsets?|sea)\b/gi, regions: ["south-coast", "east-coast"] },
   { re: /\bkalpitiya\b/gi, regions: ["north-west"] },
-  { re: /\b(wilpattu|lagoons?)\b/gi, regions: ["north-west"], act: true },
 ];
+/**
+ * The words that promise something to do, and the planned thing that makes each true (WP1-12 review, tourism panel F-19; builder,
+ * to confirm with Dulan): a safari, wildlife, leopards or elephants need a planned thing whose main tag is wildlife; "Wilpattu"
+ * the Wilpattu safari; a lagoon a planned thing on a lagoon (its id or name says "lagoon"). A night in the region is not enough.
+ */
+export type Act = "wild" | "wilpattu" | "lagoon";
+const ACT_CLAIMS: { re: RegExp; act: Act }[] = [
+  { re: /\b(safaris?|wildlife|leopards?|elephants?)\b/gi, act: "wild" },
+  { re: /\bwilpattu\b/gi, act: "wilpattu" },
+  { re: /\blagoons?\b/gi, act: "lagoon" },
+];
+const WILPATTU_SAFARI = "wilpattu-leopard-safari";
+/** The promises the trip's planned things keep (ACT_CLAIMS). */
+export function actsPlanned(days: ItineraryDay[], k: Knowledge): Set<Act> {
+  const acts = new Set<Act>();
+  for (const id of days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing))) {
+    if (k.things[id]?.tags.wild === "primary") acts.add("wild");
+    if (id === WILPATTU_SAFARI) acts.add("wilpattu");
+    if (/lagoon/i.test(`${id} ${k.things[id]?.name ?? ""}`)) acts.add("lagoon");
+  }
+  return acts;
+}
 
 /**
- * The words of a plain line that name a region the trip has no stay in (answer 3, the reviewer's residual of I3). Two claims
- * joined by "or" ("a short rest in the old cities or hills") are one claim: a stay in either is enough. A word for something to do
- * there (`act`: a safari, leopards, Wilpattu, lagoon days) needs a day in that region with something planned (`done`), not only a
- * night (WP1-12, tourism panel F-19: "Wilpattu safari and Kalpitiya lagoon days" with nothing planned at Kalpitiya).
+ * The words of a plain line or a name that promise what the trip does not have (answer 3, the reviewer's residual of I3): a region
+ * with no stay, or something to do that is not planned (`acts`; WP1-12 review, F-19). Two claims joined by "or" ("a short rest in
+ * the old cities or hills") are one claim: either is enough. Without `acts` only the regions are checked.
  */
-export function falseClaims(line: string, stayed: Set<string>, done: Set<string> = stayed): string[] {
-  const hits = REGION_CLAIMS.flatMap(({ re, regions, act }) => [...line.matchAll(re)].map((m) => ({ word: m[0], at: m.index!, end: m.index! + m[0].length, ok: regions.some((r) => (act ? done : stayed).has(r)) })))
-    .sort((a, b) => a.at - b.at);
+export function falseClaims(line: string, stayed: Set<string>, acts?: Set<Act>): string[] {
+  const at = (re: RegExp, ok: boolean) => [...line.matchAll(re)].map((m) => ({ word: m[0], at: m.index!, end: m.index! + m[0].length, ok }));
+  const hits = [
+    ...REGION_CLAIMS.flatMap(({ re, regions }) => at(re, regions.some((r) => stayed.has(r)))),
+    ...ACT_CLAIMS.flatMap(({ re, act }) => at(re, !acts || acts.has(act))),
+  ].sort((a, b) => a.at - b.at);
   const or = (a: { end: number }, b: { at: number }) => /^\s+or\s+(the\s+)?$/i.test(line.slice(a.end, b.at));
   return hits.filter((h, i) => {
     if (h.ok) return false;
@@ -83,8 +104,9 @@ export function falseClaims(line: string, stayed: Set<string>, done: Set<string>
  * changes ("14 nights on the south coast and in the hills.", "10 nights in the old cities, the hills and on the south coast.";
  * review M-1 of Dulan's answer 3).
  */
-export function regionLine(nights: number, ids: string[]): string {
-  const items = ids.filter((id) => REGION_WORDS[id]).map((id) => ({ on: /coast$/.test(id), words: REGION_WORDS[id] }));
+export function regionLine(nights: number, ids: string[], own: Record<string, string> = {}): string {
+  const words = { ...REGION_WORDS, ...own };
+  const items = ids.filter((id) => words[id]).map((id) => ({ on: /coast$/.test(id), words: words[id] }));
   if (!items.length) return `${nights} nights.`;
   const parts = items.map((x, i) => (i === 0 || x.on !== items[i - 1].on ? `${x.on ? "on" : "in"} ${x.words}` : x.words));
   const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0];
@@ -103,14 +125,17 @@ function naming(r: Route, nights: number, k: Knowledge, days: ItineraryDay[]): {
   const hotels = new Set(r.bases.map((b) => b.stop).filter((s) => s !== AIRPORT)).size;
   const inRange = !!sk && nights >= sk.nights.min && nights <= sk.nights.max;
   const stayed = new Set(r.bases.map((b) => k.stops[b.stop]?.region).filter((x): x is string => !!x));
-  // the regions of the days with something planned (WP1-12, F-19)
-  const done = new Set(days.filter((d) => d.items.some((i) => i.kind !== "free")).map((d) => k.stops[d.stop]?.region).filter((x): x is string => !!x));
+  // what the planned things keep of the words that promise something to do (WP1-12 review, F-19)
+  const acts = actsPlanned(days, k);
   // the feeling name too may promise nothing that is not planned ("Leopards and Lagoons"; WP1-12, F-19; builder, to confirm with Dulan)
-  const name = sk && inRange && !falseClaims(sk.name, stayed, done).length ? sk.name : OTHER_NAME;
-  if (sk && inRange && (!/one or two/.test(sk.plainLine) || hotels <= 2) && !falseClaims(sk.plainLine, stayed, done).length) return { name, plainLine: sk.plainLine };
+  const name = sk && inRange && !falseClaims(sk.name, stayed, acts).length ? sk.name : OTHER_NAME;
+  if (sk && inRange && (!/one or two/.test(sk.plainLine) || hotels <= 2) && !falseClaims(sk.plainLine, stayed, acts).length) return { name, plainLine: sk.plainLine };
   const ids = r.skeleton.startsWith("short:") ? r.skeleton.slice("short:".length).split("+")
     : [...new Set(r.bases.map((b) => k.stops[b.stop]?.region).filter((x): x is string => !!x && x !== "gateway"))];
-  return { name: !sk ? SHORT_NAME : name, plainLine: regionLine(nights, ids) };
+  // "the safari parks" only with a safari planned; else the parks' stops by name ("in Udawalawe"; builder, to confirm with Dulan)
+  const parks = [...new Set(r.bases.map((b) => k.stops[b.stop]).filter((s) => s?.region === "wildlife").map((s) => s.name))];
+  const own: Record<string, string> = acts.has("wild") ? {} : { wildlife: parks.length ? parks.join(" and ") : "the south-east" };
+  return { name: !sk ? SHORT_NAME : name, plainLine: regionLine(nights, ids, own) };
 }
 
 /**

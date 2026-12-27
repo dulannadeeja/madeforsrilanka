@@ -13,7 +13,7 @@ import { loadData } from "../schedule/load";
 import { validate } from "../validate/validate";
 import type { Itinerary, ItineraryDay } from "../types";
 import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
-import { buildItinerary, falseClaims, regionLine, repair } from "./repair";
+import { actsPlanned, buildItinerary, falseClaims, regionLine, repair } from "./repair";
 import { plannable } from "../knowledge/types";
 import { scheduleDays } from "../schedule/days";
 
@@ -105,14 +105,26 @@ describe("buildItinerary (plan 2026-12-17 phase 3 task 7)", () => {
     expect(falseClaims(wild, new Set(["wildlife", "rainforest", "hills"]))).toEqual([]);
     expect(falseClaims(wild, new Set(["wildlife", "rainforest", "culture"]))).toEqual([]);
     expect(falseClaims(wild, new Set(["wildlife", "rainforest"]))).toEqual(["old cities", "hills"]);
-    // a word for something to do there needs a day in that region with something planned, not only a night (WP1-12, F-19)
+    // a word for something to do needs a planned thing that does it, not a night or a busy day in the region (WP1-12 review, F-19)
     const ll = k.skeletons["leopards-and-lagoons"];
     const stays = new Set(["gateway", "north-west", "culture"]);
-    expect(falseClaims(ll.plainLine, stays, new Set(["culture"]))).toEqual(["Wilpattu", "safari", "lagoon"]);
-    expect(falseClaims(ll.plainLine, stays, new Set(["culture", "north-west"]))).toEqual([]);
-    expect(falseClaims(ll.name, stays, new Set(["culture"]))).toEqual(["Leopards", "Lagoons"]);
+    expect(falseClaims(ll.plainLine, stays, new Set())).toEqual(["Wilpattu", "safari", "lagoon"]);
+    expect(falseClaims(ll.plainLine, stays, new Set(["wild"]))).toEqual(["Wilpattu", "lagoon"]);
+    expect(falseClaims(ll.plainLine, stays, new Set(["wild", "wilpattu", "lagoon"]))).toEqual([]);
+    expect(falseClaims(ll.name, stays, new Set(["wild"]))).toEqual(["Lagoons"]);
+    expect(falseClaims(k.skeletons["the-whole-island-slowly"].plainLine, new Set(["culture", "hills", "wildlife", "south-coast"]), new Set())).toEqual(["safari"]);
     // places need only the night ("Kalpitiya", "the old cities")
     expect(falseClaims("Kalpitiya and the old cities", stays, new Set())).toEqual([]);
+  });
+
+  it("actsPlanned: a main-tag wildlife thing keeps a safari, the Wilpattu safari keeps Wilpattu, a lagoon thing keeps a lagoon", () => {
+    const d = (ids: string[]) => [{ n: 1, stop: "kalpitiya", from: "kalpitiya", items: ids.map((thing) => ({ thing, slot: "any", minutes: 0, kind: "included" as const })) }] as unknown as Parameters<typeof actsPlanned>[0];
+    const live = (id: string) => !!k.things[id];
+    if (live("wilpattu-leopard-safari")) expect([...actsPlanned(d(["wilpattu-leopard-safari"]), k)].sort()).toEqual(["wild", "wilpattu"]);
+    if (live("kalpitiya-kitesurfing")) expect([...actsPlanned(d(["kalpitiya-kitesurfing"]), k)]).toEqual(["lagoon"]);
+    expect([...actsPlanned(d([]), k)]).toEqual([]);
+    const wild = Object.values(k.things).find((t) => t.tags.wild === "primary" && !/lagoon/i.test(`${t.id} ${t.name}`) && t.id !== "wilpattu-leopard-safari")!;
+    expect([...actsPlanned(d([wild.id]), k)]).toEqual(["wild"]);
   });
 
   it("regionLine: \"in\" for inland regions, \"on\" for a coast, said again only when it changes (review M-1)", () => {
@@ -122,6 +134,8 @@ describe("buildItinerary (plan 2026-12-17 phase 3 task 7)", () => {
     expect(regionLine(7, ["rainforest", "hills", "wildlife"])).toBe("7 nights in the rainforest, the hills and the safari parks.");
     expect(regionLine(12, ["culture", "east-coast", "hills", "wildlife"])).toBe("12 nights in the old cities, on the east coast, in the hills and the safari parks.");
     expect(regionLine(5, [])).toBe("5 nights.");
+    // no safari planned: the parks by name (WP1-12 review, F-19)
+    expect(regionLine(7, ["hills", "wildlife"], { wildlife: "Udawalawe" })).toBe("7 nights in the hills and Udawalawe.");
   });
 
   it("a short route (3 nights) is named from its regions", () => {

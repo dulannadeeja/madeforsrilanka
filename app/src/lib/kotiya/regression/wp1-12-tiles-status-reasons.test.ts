@@ -3,7 +3,8 @@
 // F-17 a second tile dropped (no stay for it), status still "exact", no conflict;
 // F-16 a one-tile guest: the trip has things for the tile, or a typed reason the checker tests;
 // F-18 the reason line counted side tags ("Tea hills on 6 days" with 2 days in the hills);
-// F-19 "Leopards and Lagoons: Wilpattu safari and Kalpitiya lagoon days" with nothing planned in the north-west;
+// F-19 "Leopards and Lagoons: Wilpattu safari and Kalpitiya lagoon days" with no safari or lagoon thing planned (review: a busy
+// day in the region was not enough);
 // N9 a trip of a route type out of season in the month said "June is a good month".
 import { beforeAll, describe, expect, it } from "vitest";
 import { getDb } from "@/lib/data/db";
@@ -14,6 +15,8 @@ import { planTrips, type PlanResult } from "../plan";
 import type { Itinerary } from "../types";
 import { tileServed } from "../validate/rules";
 import { validate } from "../validate/validate";
+import { dayCost } from "../validate/count";
+import { SOFT } from "../rules/soft";
 
 let k: Knowledge;
 beforeAll(async () => { k = await loadKnowledge(await getDb()); }, 120_000);
@@ -32,7 +35,7 @@ const ONE_TILE: Answers[] = [
   { ...couple, tiles: ["loc"], nights: 10, month: 7 },
   { who: "family", ages: [40, 38, 10, 7], tiles: ["adv"], nights: 7, month: 5, start: null },
   // from the WP1-07 grid: nothing for the tile planned (before WP1-12 "exact", with no word about it)
-  { ...couple, tiles: ["tea"], nights: 3, month: 0 }, // a night in the hills and nothing for tea planned; now its tea thing is planned
+  { ...couple, tiles: ["tea"], nights: 3, month: 0 }, // a night in the hills and nothing for tea planned; now it says "noFit" (nothing fits at the pace; Dulan 2026-12-27)
   { who: "family", ages: [40, 38, 10, 7], tiles: ["ayur"], nights: 5, month: 0, start: null }, // "noneNear": nothing for Ayurveda near the stays suits this family
 ];
 const thingDays = (it: Itinerary, tile: string) => it.days.filter((d) => d.items.some((i) => i.kind !== "free" && k.things[i.thing]?.tags[tile] === "primary")).length;
@@ -55,7 +58,7 @@ describe("WP1-12 honest tiles, status and reasons", () => {
   it("F-17: S09 (honeymoon, beach + tea, 9 N December) has no night in the hills: Tea hills is said and the status is not exact", () => {
     const r = planTrips(S09, k);
     expect(expectTilesHonest(S09, r)).toEqual(["tea"]);
-    expect(r.conflicts).toContainEqual({ key: "tileNoStop", params: { tile: "Tea hills", month: "December" } });
+    expect(r.conflicts).toContainEqual({ key: "tileNoStop", params: { tile: "Tea hills" } });
     expect(r.status).toBe("alternatives");
   });
 
@@ -96,20 +99,50 @@ describe("WP1-12 honest tiles, status and reasons", () => {
     expect(tr.params.tile === "Tea hills" && tr.params.days === 6).toBe(false);
   });
 
-  it("F-19: a name or plain line promises a safari, Wilpattu or lagoon days only with something planned in the north-west or the parks", () => {
-    const actWords = /\b(safaris?|leopards?|wilpattu|lagoons?)\b/i;
-    for (const a of [S07, { ...couple, tiles: ["hist"], nights: 8, month: 5 } as Answers]) {
-      const r = planTrips(a, k);
-      for (const o of r.options) {
-        const it = o.itinerary;
-        const busy = new Set(it.days.filter((d) => d.items.some((i) => i.kind !== "free")).map((d) => k.stops[d.stop]?.region));
-        if (actWords.test(`${it.name} ${it.plainLine}`)) expect(busy.has("north-west") || busy.has("wildlife"), `${JSON.stringify(a)} ${o.role}: ${it.name} / ${it.plainLine}`).toBe(true);
-      }
+  it("F-19: a name or plain line promises a safari, wildlife, leopards, elephants, Wilpattu or a lagoon only with a planned thing that does it", () => {
+    // each claim word needs a planned thing (WP1-12 review): a thing whose main tag is wildlife; the Wilpattu safari; a thing on a lagoon
+    const planned = (it: Itinerary) => it.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing));
+    const promises = (it: Itinerary) => {
+      const ids = planned(it), txt = `${it.name} | ${it.plainLine}`, bad: string[] = [];
+      if (/\b(safaris?|wildlife|leopards?|elephants?)\b/i.test(txt) && !ids.some((id) => k.things[id]?.tags.wild === "primary")) bad.push("safari");
+      if (/\bwilpattu\b/i.test(txt) && !ids.includes("wilpattu-leopard-safari")) bad.push("Wilpattu");
+      if (/\blagoons?\b/i.test(txt) && !ids.some((id) => /lagoon/i.test(`${id} ${k.things[id]?.name ?? ""}`))) bad.push("lagoon");
+      return bad;
+    };
+    const cases: Answers[] = [
+      S07, { ...couple, tiles: ["hist"], nights: 8, month: 5 },
+      // the review's two Best matches: Kalpitiya and Sigiriya with only birds and kitesurfing planned in the north-west ("Leopards and
+      // Lagoons: Wilpattu safari and Kalpitiya lagoon days"), and "The Whole Island, Slowly" ("... safari ...") with no safari planned
+      { ...couple, tiles: [], nights: 8, month: 4 },
+      { who: "honeymoon", ages: [30, 29], tiles: ["loc"], nights: 18, month: 0, start: null },
+    ];
+    for (const a of cases) for (const o of planTrips(a, k).options) {
+      expect(promises(o.itinerary), `${JSON.stringify(a)} ${o.role}: ${o.itinerary.name} / ${o.itinerary.plainLine}`).toEqual([]);
     }
     // S07's Slower pace: Kalpitiya 3 nights, nothing planned there (April)
     const kal = planTrips(S07, k).options.find((o) => o.itinerary.stays.some((s) => s.stop === "kalpitiya"));
     expect(kal).toBeDefined();
     expect(kal!.itinerary.name).not.toBe("Leopards and Lagoons");
+  });
+
+  it("Keep Relaxed limits (Dulan 2026-12-27): a thing for an unserved tile never takes a day past the guest's pace", () => {
+    // the review's case: a family on Relaxed, Temples and kings + Wildlife + Beaches, 10 N January got Horton Plains "for Wildlife" at
+    // Nuwara Eliya on a 520-minute day (Relaxed: 360 planned, 1 h of it free, 180 of road) and still no safari base ("noStop")
+    for (const month of [0, 2]) {
+      const a: Answers = { who: "family", ages: [40, 38, 10, 7], tiles: ["hist", "wild", "beach"], nights: 10, month, start: null };
+      const p = toProfile(a);
+      expect(p.pace).toBe("relaxed");
+      for (const o of planTrips(a, k).options) {
+        const it = o.itinerary;
+        const free = SOFT.relaxedFreeMinutes.value;
+        for (const d of it.days) {
+          const c = dayCost(d, k);
+          const cap = Math.min(p.dayCap, 600) - (d.from === d.stop ? free : 0);
+          const things = d.items.filter((i) => i.kind !== "free").map((i) => i.thing);
+          if (c.total > cap || c.drive > p.driveCap) expect(things.filter((id) => p.tiles.some((t) => t !== "beach" && k.things[id]?.tags[t] === "primary")), `${month} ${o.role} day ${d.n}`).toEqual([]);
+        }
+      }
+    }
   });
 
   it("N9: a trip of a route type out of season in the month says so in its season reason", () => {

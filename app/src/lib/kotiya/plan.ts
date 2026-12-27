@@ -292,7 +292,11 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
       conflicts.push({ key: offered ? "mustDoMissing" : "mustDoNotOffered", params: { thing: k.things[m]?.name ?? m } });
     }
     for (const c of p.chips) {
-      if (!chipKept(best.it, c, k)) conflicts.push({ key: "chipMissing", params: { chip: chipName(c.slice("chip-".length), k), month: p.month != null ? MONTHS[p.month] : "your month" } });
+      if (!chipKept(best.it, c, k)) {
+        const chip = chipName(c.slice("chip-".length), k);
+        // no month known: the line names none (WP1-12 review)
+        conflicts.push(p.month != null ? { key: "chipMissing", params: { chip, month: MONTHS[p.month] } } : { key: "chipMissingNoMonth", params: { chip } });
+      }
     }
     for (const s of dropped) conflicts.push({ key: "includeMissing", params: { stop: k.stops[s]?.name ?? s } });
     if (tile && noFirst(best)) conflicts.push({ key: "firstTileMissing", params: { tile: k.tags[tile]?.name ?? tile } });
@@ -300,7 +304,8 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
     // the first tile's missing stop is already said by firstTileMissing
     for (const u of tileMisses(best)) {
       if (u.ref === tile && noFirst(best)) continue;
-      conflicts.push({ key: TILE_KEY[u.reason] ?? "tileNoFit", params: { tile: k.tags[u.ref]?.name ?? u.ref, month: p.month != null ? MONTHS[p.month] : "your month" } });
+      // no month in these lines: "noneNear" may come from the month, the children's ages or walking (WP1-12 review)
+      conflicts.push({ key: TILE_KEY[u.reason] ?? "tileNoFit", params: { tile: k.tags[u.ref]?.name ?? u.ref } });
     }
     if (p.month == null) conflicts.push({ key: "provisionalMonth", params: {} });
   }

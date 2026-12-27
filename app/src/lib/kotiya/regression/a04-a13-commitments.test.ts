@@ -94,7 +94,10 @@ describe("S03-04 an extra is offered only when a day of its stay can take it (A1
         const days = it.days.filter((d) => d.stop === stop && d.n !== it.days.length && !d.items.some((i) => i.kind === "free"));
         const ok = days.some((d) => {
           const day = slotDay({ ...d, items: [...d.items, { thing: id, slot: "any", minutes: 0, kind: "extra" }] }, k, data);
-          return validate({ ...it, days: it.days.map((x) => (x.n === d.n ? day : x)) }, k, g).length === 0;
+          // an extra whose main tag is a picked tile the trip says it could not serve ("noFit": nothing fits at the guest's pace) serves
+          // it once the guest adds it, so that record goes (repair counts the records again from the days; WP1-12 review 2b)
+          const unresolved = it.unresolved.filter((u) => !(u.kind === "tile" && u.reason !== "noStop" && k.things[id]?.tags[u.ref] === "primary"));
+          return validate({ ...it, unresolved, days: it.days.map((x) => (x.n === d.n ? day : x)) }, k, g).length === 0;
         });
         if (!ok) bad.push(`${a.who} ${JSON.stringify(a.tiles)} ${a.nights}N m${a.month} ${o.role}: ${id} at ${stop}`);
       }

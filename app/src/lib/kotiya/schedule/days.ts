@@ -284,16 +284,9 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     pool.delete(best);
     if (!clash(best)) place(best, false);
   }
-  // then each picked tile with no planned thing whose main tag is it gets its best such thing within the hard limits, as a ticked
-  // chip does (WP1-12, tourism panel F-16: a one-tile guest got stops with nothing for the tile while one fitted the day; builder,
-  // to confirm with Dulan). Only when none fits, the trip says so (repair's tile records).
-  // Beaches needs no thing: the beach stop serves it (validate/rules.ts tileServed).
-  for (const t of p.surprise ? [] : p.tiles) {
-    if (t === "beach" || used.some((u) => k.things[u]?.tags[t] === "primary")) continue;
-    const ids = [...new Set(r.bases.flatMap((b) => [...cand[b.stop]]))].filter((id) => k.things[id]?.tags[t] === "primary" && !clash(id))
-      .sort((a, b) => thingValue(b, p, k, used) - thingValue(a, p, k, used) || cmp(a, b));
-    ids.find((id) => place(id, true));
-  }
+  // A picked tile with nothing planned for it gets no second try beyond the guest's pace (Dulan 2026-12-27, "Keep Relaxed limits"):
+  // every thing for it near the stays was tried above within the pace's day and drive caps and the relaxed free time, so the trip
+  // says so instead (repair's tile records: "noFit" when one is near but none fits, WP1-12).
 
   const item = (id: string, at: Record<string, string> | null): DayItem => {
     const t = k.things[id];

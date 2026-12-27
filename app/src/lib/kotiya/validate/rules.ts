@@ -129,11 +129,16 @@ const nearStay = (t: KThing, s: string) => {
   const max = SOFT.sideTripMax.value;
   return t.stop === s || (t.driveStop === s && (t.driveMinutes ?? Infinity) <= max) || (t.drives[s] ?? Infinity) <= max;
 };
-/** No thing whose main tag is the tile is near any stay and open for this guest on the trip (plannable, open, age, kids, walking). */
+/**
+ * No thing whose main tag is the tile is near any stay and open for this guest on the trip (plannable, open, age, kids, walking).
+ * A thing whose main tag is Ayurveda counts only for a guest who picked Ayurveda (the checker's own copy of the scheduler's rule;
+ * WP1-12 review: builder and checker agree).
+ */
 function tileNoneNear(it: Itinerary, k: Knowledge, g: Guest, tile: string): boolean {
   const stops = [...new Set(it.stays.filter((s) => s.nights > 0).map((s) => s.stop))];
   return !Object.values(k.things).some((t) => t.tags[tile] === "primary" && plannable(t) && !closedOnTrip(t, it, g)
-    && !(t.minAge != null && youngestOf(g) < t.minAge) && kidsOk(t, g.ages) && !tooHardFor(t, g) && stops.some((s) => nearStay(t, s)));
+    && !(t.minAge != null && youngestOf(g) < t.minAge) && kidsOk(t, g.ages) && !tooHardFor(t, g) && !(t.tags.ayur === "primary" && !(g.tiles ?? []).includes("ayur"))
+    && stops.some((s) => nearStay(t, s)));
 }
 /** The tile's typed record is true: "noStop" only when the stop is missing; "noneNear" and "noFit" only with the stop (or no stop
  * kind) and no planned thing for it; "noneNear" also only when nothing for it is near. "noFit" is taken as given (needs the search). */

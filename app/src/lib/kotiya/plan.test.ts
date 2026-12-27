@@ -13,7 +13,7 @@ import { CHIPS_SHOWN, chipsFor, reasons, type Reason } from "./explain/explain";
 import { planTrips, type PlanResult } from "./plan";
 import { scoreItinerary } from "./rank/score";
 import { candidateRoutes } from "./routing/routes";
-import { buildItinerary } from "./repair/repair";
+import { OTHER_NAME, actsPlanned, buildItinerary, falseClaims } from "./repair/repair";
 
 let k: Knowledge;
 beforeAll(async () => {
@@ -61,7 +61,7 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     // the second tile (Temples and kings) has no stay in Best match: said, and not "exact" (WP1-12, tourism panel F-17)
     expect(res.options[0].itinerary.unresolved).toContainEqual({ kind: "tile", ref: "hist", reason: "noStop" });
     expect(res.status).toBe("alternatives");
-    expect(res).toMatchObject({ asked: 14, nights: 14, closest: null, conflicts: [{ key: "tileNoStop", params: { tile: "Temples and kings", month: "February" } }] });
+    expect(res).toMatchObject({ asked: 14, nights: 14, closest: null, conflicts: [{ key: "tileNoStop", params: { tile: "Temples and kings" } }] });
     expect(res.versions.data).toBe(k.version);
     expect(res.trace).toMatchObject({ who: "couple", tiles: ["beach", "hist"], month: 1, nights: 14 });
     expect(res.trace.passed).toBeGreaterThan(0);
@@ -223,13 +223,15 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
         const fits = !!sk && inRange && (!/one or two/.test(sk.plainLine) || hotels <= 2);
         if (fits && it.plainLine === sk!.plainLine) { expect(it.name, why).toBe(sk!.name); continue; }
         // a line that fits the nights and hotels is left out only when the trip has no stay in one of its optional regions (answer 3)
-        if (fits) expect(sk!.stages.some((g) => !g.required && !it.stays.some((x) => k.stops[x.stop]?.region === g.region)), why).toBe(true);
+        // (answer 3), or when it promises something to do that nothing planned does (WP1-12 review, F-19)
+        const stayed = new Set(it.stays.map((x) => k.stops[x.stop]?.region).filter((x): x is string => !!x));
+        if (fits) expect(sk!.stages.some((g) => !g.required && !stayed.has(g.region)) || falseClaims(sk!.plainLine, stayed, actsPlanned(it.days, k)).length > 0, why).toBe(true);
         generated++;
         // plain words (Dulan 2026-12-19, answer 3: "8 nights in the hills and the south coast.")
-        expect(it.plainLine, why).toMatch(new RegExp(`^${it.totalNights} nights (in|on) the [a-z]`));
+        expect(it.plainLine, why).toMatch(new RegExp(`^${it.totalNights} nights (in|on) (the [a-z]|[A-Z])`));
         expect(it.plainLine, why).not.toMatch(/Wildlife|Rainforest|Triangle|Country|and rivers/);
         if (sk && !inRange) expect(it.name, why).not.toBe(sk.name);
-        if (sk && inRange) expect(it.name, why).toBe(sk.name);
+        if (sk && inRange) expect(it.name, why).toBe(falseClaims(sk.name, stayed, actsPlanned(it.days, k)).length ? OTHER_NAME : sk.name);
       }
     }
     expect(generated).toBeGreaterThan(0);

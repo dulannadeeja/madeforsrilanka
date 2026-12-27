@@ -374,6 +374,10 @@ describe("validate", () => {
     const noTea = know();
     for (const th of Object.values(noTea.things)) if (th.tags.tea === "primary") delete th.tags.tea;
     expect(rules(trip({ unresolved: [tile("tea", "noneNear")] }), noTea, guest({ tiles: ["tea"] }))).toEqual([]);
+    // a thing whose main tag is also Ayurveda counts only for a guest who picked Ayurveda, as the scheduler plans it (WP1-12 review)
+    noTea.things["t-ayur-tea"] = thing("t-ayur-tea", { stop: "ella", tags: { tea: "primary", ayur: "primary" } });
+    expect(rules(trip({ unresolved: [tile("tea", "noneNear")] }), noTea, guest({ tiles: ["tea"] }))).toEqual([]);
+    expect(rules(trip({ unresolved: [tile("tea", "noneNear"), tile("ayur", "noFit")] }), noTea, guest({ tiles: ["tea", "ayur"] }))).toEqual(["tileServed"]);
     // beach: the beach stop is enough; with none, only "noStop" is true
     expect(rules(trip(), k, guest({ tiles: ["beach"] }))).toEqual(["tileServed"]);
     expect(rules(trip({ unresolved: [tile("beach", "noStop")] }), k, guest({ tiles: ["beach"] }))).toEqual([]);
