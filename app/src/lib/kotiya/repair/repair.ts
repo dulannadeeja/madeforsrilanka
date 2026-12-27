@@ -51,20 +51,37 @@ const REGION_WORDS: Record<string, string> = {
 const REGION_CLAIMS: { re: RegExp; regions: string[] }[] = [
   { re: /\b(old cit(y|ies)|ancient|temples?|kings)\b/gi, regions: ["culture"] },
   { re: /\b(hills?|tea)\b/gi, regions: ["hills"] },
-  { re: /\b(rainforest|jungle)\b/gi, regions: ["rainforest"] },
+  { re: /\bjungle\b/gi, regions: ["rainforest"] },
   { re: /\bsouth coast\b/gi, regions: ["south-coast"] },
   { re: /\beast coast\b/gi, regions: ["east-coast"] },
   { re: /\b((?<!(south|east) )coast|beach(es)?|surf|sunsets?|sea)\b/gi, regions: ["south-coast", "east-coast"] },
   { re: /\bkalpitiya\b/gi, regions: ["north-west"] },
 ];
 /**
- * The words that promise something to do, and the planned thing that makes each true (WP1-12 review, tourism panel F-19; builder,
- * to confirm with Dulan): a safari, wildlife, leopards or elephants need a planned thing whose main tag is wildlife; "Wilpattu"
- * the Wilpattu safari; a lagoon a planned thing on a lagoon (its id or name says "lagoon"). A night in the region is not enough.
+ * The safari things: a jeep or boat drive in a national park or eco park, as the data names them (place "… National Park", "Eco
+ * Park", or "safari" in the id or name; checked against the data in repair.test.ts). Whale trips, turtle hatcheries, forest walks,
+ * Horton Plains, dolphins, bird walks and the elephant homes are wildlife but not a safari (WP1-12 review 2; builder, to confirm
+ * with Dulan). LEOPARD_PARKS: the safaris whose park the data names for leopards (Yala, Wilpattu, Kumana).
  */
-export type Act = "wild" | "wilpattu" | "lagoon";
+export const SAFARI_THINGS = ["yala", "udawalawe", "minneriya", "kaudulla", "wasgamuwa", "kumana-safari", "gal-oya-boat-safari", "hurulu", "wilpattu-leopard-safari", "bundala"];
+export const LEOPARD_PARKS = ["yala", "wilpattu-leopard-safari", "kumana-safari"];
+/** "Kalpitiya lagoon days" and "Leopards and Lagoons" are the only lagoon words in the route types: a lagoon thing in the north-west. */
+const LAGOON_REGION = "north-west";
+/**
+ * The words that promise something to do, and the planned thing that makes each true (WP1-12 review, tourism panel F-19; builder,
+ * to confirm with Dulan): a safari needs a safari thing; leopards a leopard park safari; elephants a wildlife thing with "elephant"
+ * in its id or name (the elephant parks, the elephant homes, Pinnawala); wildlife a thing whose main tag is wildlife; the rainforest
+ * a thing with "rainforest" in its id or name, or one planned on a day at a rainforest stop; "Wilpattu" the Wilpattu safari; a
+ * lagoon a thing on a lagoon (its id or name says "lagoon") planned on a day at a north-west stop (not the arrival day's Negombo
+ * lagoon). A night in the region is not enough.
+ */
+export type Act = "safari" | "leopard" | "elephant" | "wild" | "rainforest" | "wilpattu" | "lagoon";
 const ACT_CLAIMS: { re: RegExp; act: Act }[] = [
-  { re: /\b(safaris?|wildlife|leopards?|elephants?)\b/gi, act: "wild" },
+  { re: /\bsafaris?\b/gi, act: "safari" },
+  { re: /\bleopards?\b/gi, act: "leopard" },
+  { re: /\belephants?\b/gi, act: "elephant" },
+  { re: /\bwildlife\b/gi, act: "wild" },
+  { re: /\brainforest\b/gi, act: "rainforest" },
   { re: /\bwilpattu\b/gi, act: "wilpattu" },
   { re: /\blagoons?\b/gi, act: "lagoon" },
 ];
@@ -72,10 +89,16 @@ const WILPATTU_SAFARI = "wilpattu-leopard-safari";
 /** The promises the trip's planned things keep (ACT_CLAIMS). */
 export function actsPlanned(days: ItineraryDay[], k: Knowledge): Set<Act> {
   const acts = new Set<Act>();
-  for (const id of days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing))) {
-    if (k.things[id]?.tags.wild === "primary") acts.add("wild");
+  for (const d of days) for (const i of d.items) {
+    if (i.kind === "free") continue;
+    const id = i.thing, t = k.things[id], words = `${id} ${t?.name ?? ""}`, region = k.stops[d.stop]?.region;
+    if (SAFARI_THINGS.includes(id)) acts.add("safari");
+    if (LEOPARD_PARKS.includes(id)) acts.add("leopard");
+    if (t?.tags.wild === "primary") acts.add("wild");
+    if (t?.tags.wild === "primary" && /elephant/i.test(words)) acts.add("elephant");
+    if (/rainforest/i.test(words) || region === "rainforest") acts.add("rainforest");
     if (id === WILPATTU_SAFARI) acts.add("wilpattu");
-    if (/lagoon/i.test(`${id} ${k.things[id]?.name ?? ""}`)) acts.add("lagoon");
+    if (/lagoon/i.test(words) && region === LAGOON_REGION) acts.add("lagoon");
   }
   return acts;
 }
@@ -132,9 +155,16 @@ function naming(r: Route, nights: number, k: Knowledge, days: ItineraryDay[]): {
   if (sk && inRange && (!/one or two/.test(sk.plainLine) || hotels <= 2) && !falseClaims(sk.plainLine, stayed, acts).length) return { name, plainLine: sk.plainLine };
   const ids = r.skeleton.startsWith("short:") ? r.skeleton.slice("short:".length).split("+")
     : [...new Set(r.bases.map((b) => k.stops[b.stop]?.region).filter((x): x is string => !!x && x !== "gateway"))];
-  // "the safari parks" only with a safari planned; else the parks' stops by name ("in Udawalawe"; builder, to confirm with Dulan)
-  const parks = [...new Set(r.bases.map((b) => k.stops[b.stop]).filter((s) => s?.region === "wildlife").map((s) => s.name))];
-  const own: Record<string, string> = acts.has("wild") ? {} : { wildlife: parks.length ? parks.join(" and ") : "the south-east" };
+  // "the safari parks" only with a safari thing planned, "the rainforest" only with a rainforest thing; else their stops by name
+  // ("in Udawalawe", "in Sinharaja"; WP1-12 review; builder, to confirm with Dulan)
+  const named = (region: string, other: string) => {
+    const names = [...new Set(r.bases.map((b) => k.stops[b.stop]).filter((x) => x?.region === region).map((x) => x.name))];
+    return names.length ? names.join(" and ") : other;
+  };
+  const own: Record<string, string> = {
+    ...(acts.has("safari") ? {} : { wildlife: named("wildlife", "the south-east") }),
+    ...(acts.has("rainforest") ? {} : { rainforest: named("rainforest", "the south-west") }),
+  };
   return { name: !sk ? SHORT_NAME : name, plainLine: regionLine(nights, ids, own) };
 }
 
@@ -242,7 +272,7 @@ function fix(b0: Built, r0: Route, p: Profile, k: Knowledge): Built | null {
  * review finding 1): an extra stays only when one day of its stay (not the free day, not the flight home) takes it, slotted, and the
  * trip still passes the checker. The scheduler's own test is enough when no repair ran.
  */
-function fitExtras(b: Built, before: Itinerary, k: Knowledge, g: ReturnType<typeof guestOf>): Record<string, string[]> {
+export function fitExtras(b: Built, before: Itinerary, k: Knowledge, g: ReturnType<typeof guestOf>): Record<string, string[]> {
   const data = loadData(k);
   const it = b.itinerary, last = it.days.length;
   // only the stops whose days repair changed are checked again (the same days keep the scheduler's answer)
@@ -251,10 +281,18 @@ function fitExtras(b: Built, before: Itinerary, k: Knowledge, g: ReturnType<type
   const fits = (stop: string, id: string) => it.days.some((d) => {
     if (d.stop !== stop || d.n === last || d.items.some((i) => i.kind === "free" || i.thing === id)) return false;
     const day = slotDay({ ...d, items: [...d.items, { thing: id, slot: "any", minutes: 0, kind: "extra" }] }, k, data);
-    return validate({ ...it, days: it.days.map((x) => (x.n === d.n ? day : x)) }, k, g).length === 0;
+    return validate({ ...it, unresolved: withExtra(it.unresolved, id, k), days: it.days.map((x) => (x.n === d.n ? day : x)) }, k, g).length === 0;
   });
   return Object.fromEntries(Object.entries(b.extras).map(([s, ids]) => [s, same(s) ? ids : ids.filter((id) => fits(s, id))]));
 }
+
+/**
+ * The trip's records once the guest adds the extra: a picked tile the trip could not serve ("noFit", "noneNear") is served by an
+ * extra whose main tag is that tile, so its record goes (refresh counts the records again from the days); "noStop" stays, a thing
+ * does not add a stay (WP1-12 review 2: repaired and unrepaired trips offer the same extras).
+ */
+export const withExtra = (u: Unresolved[], id: string, k: Knowledge): Unresolved[] =>
+  u.filter((x) => !(x.kind === "tile" && x.reason !== "noStop" && k.things[id]?.tags[x.ref] === "primary"));
 
 /** A must-do, or the open alternative standing in for one (its typed substitution, WP1-05). */
 function guarded(it: Itinerary, p: Profile): Set<string> {

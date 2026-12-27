@@ -15,6 +15,7 @@ import { planTrips, type PlanResult } from "../plan";
 import type { Itinerary } from "../types";
 import { tileServed } from "../validate/rules";
 import { validate } from "../validate/validate";
+import { fitExtras } from "../repair/repair";
 import { dayCost } from "../validate/count";
 import { SOFT } from "../rules/soft";
 
@@ -99,22 +100,34 @@ describe("WP1-12 honest tiles, status and reasons", () => {
     expect(tr.params.tile === "Tea hills" && tr.params.days === 6).toBe(false);
   });
 
-  it("F-19: a name or plain line promises a safari, wildlife, leopards, elephants, Wilpattu or a lagoon only with a planned thing that does it", () => {
-    // each claim word needs a planned thing (WP1-12 review): a thing whose main tag is wildlife; the Wilpattu safari; a thing on a lagoon
-    const planned = (it: Itinerary) => it.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing));
+  it("F-19: a name or plain line says safari, leopards, elephants, wildlife, rainforest, Wilpattu or lagoon only with a planned thing that does it", () => {
+    // the review's own lists (review 2: a whale trip, Sinharaja or the baby elephant home is no safari), written here again
+    const SAFARI = ["yala", "udawalawe", "minneriya", "kaudulla", "wasgamuwa", "kumana-safari", "gal-oya-boat-safari", "hurulu", "wilpattu-leopard-safari", "bundala"];
+    const LEOPARD = ["yala", "wilpattu-leopard-safari", "kumana-safari"];
     const promises = (it: Itinerary) => {
-      const ids = planned(it), txt = `${it.name} | ${it.plainLine}`, bad: string[] = [];
-      if (/\b(safaris?|wildlife|leopards?|elephants?)\b/i.test(txt) && !ids.some((id) => k.things[id]?.tags.wild === "primary")) bad.push("safari");
-      if (/\bwilpattu\b/i.test(txt) && !ids.includes("wilpattu-leopard-safari")) bad.push("Wilpattu");
-      if (/\blagoons?\b/i.test(txt) && !ids.some((id) => /lagoon/i.test(`${id} ${k.things[id]?.name ?? ""}`))) bad.push("lagoon");
+      const items = it.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => ({ id: i.thing, region: k.stops[d.stop]?.region, words: `${i.thing} ${k.things[i.thing]?.name ?? ""}` })));
+      const has = (f: (x: (typeof items)[number]) => boolean) => items.some(f);
+      const txt = `${it.name} | ${it.plainLine}`, bad: string[] = [];
+      if (/\bsafaris?\b/i.test(txt) && !has((x) => SAFARI.includes(x.id))) bad.push("safari");
+      if (/\bleopards?\b/i.test(txt) && !has((x) => LEOPARD.includes(x.id))) bad.push("leopards");
+      if (/\belephants?\b/i.test(txt) && !has((x) => /elephant|udawalawe|minneriya|kaudulla|pinnawala/i.test(x.words))) bad.push("elephants");
+      if (/\bwildlife\b/i.test(txt) && !has((x) => k.things[x.id]?.tags.wild === "primary")) bad.push("wildlife");
+      if (/\brainforest\b/i.test(txt) && !has((x) => /rainforest/i.test(x.words) || x.region === "rainforest")) bad.push("rainforest");
+      if (/\bwilpattu\b/i.test(txt) && !has((x) => x.id === "wilpattu-leopard-safari")) bad.push("Wilpattu");
+      if (/\blagoons?\b/i.test(txt) && !has((x) => /lagoon/i.test(x.words) && x.region === "north-west")) bad.push("lagoon");
       return bad;
     };
     const cases: Answers[] = [
       S07, { ...couple, tiles: ["hist"], nights: 8, month: 5 },
-      // the review's two Best matches: Kalpitiya and Sigiriya with only birds and kitesurfing planned in the north-west ("Leopards and
+      // review 1's two Best matches: Kalpitiya and Sigiriya with only birds and kitesurfing planned in the north-west ("Leopards and
       // Lagoons: Wilpattu safari and Kalpitiya lagoon days"), and "The Whole Island, Slowly" ("... safari ...") with no safari planned
       { ...couple, tiles: [], nights: 8, month: 4 },
       { who: "honeymoon", ages: [30, 29], tiles: ["loc"], nights: 18, month: 0, start: null },
+      // review 2's three: "... safari ..." with only whales planned; with only Sinharaja and the baby elephant home; "Into the Wild:
+      // Safaris, elephants and rainforest" with only Sinharaja and Kataragama
+      { who: "honeymoon", ages: [30, 29], tiles: ["beach"], nights: 18, month: 0, start: null },
+      { who: "family", ages: [40, 38, 10, 7], tiles: ["wild"], nights: 18, month: 0, start: null },
+      { who: "family", ages: [40, 38, 10, 7], tiles: ["hist", "wild", "beach"], nights: 10, month: 6, start: null },
     ];
     for (const a of cases) for (const o of planTrips(a, k).options) {
       expect(promises(o.itinerary), `${JSON.stringify(a)} ${o.role}: ${o.itinerary.name} / ${o.itinerary.plainLine}`).toEqual([]);
@@ -143,6 +156,20 @@ describe("WP1-12 honest tiles, status and reasons", () => {
         }
       }
     }
+  });
+
+  it("repaired and unrepaired trips offer the same extras: an extra that serves a tile said not to fit is kept (fitExtras; review 2)", () => {
+    // before: repair's fitExtras checked an extra against the trip's "noFit" tile record, which the extra makes false, and dropped it
+    const cases: Answers[] = [{ ...couple, tiles: ["tea"], nights: 3, month: 0 }, S09, ...ONE_TILE];
+    let serving = 0;
+    for (const a of cases) for (const o of planTrips(a, k).options) {
+      const it = o.itinerary, g = guestOf({ ...toProfile(a), nights: it.totalNights });
+      const misses = it.unresolved.filter((u) => u.kind === "tile" && u.reason !== "noStop");
+      serving += Object.values(o.extras).flat().filter((id) => misses.some((u) => k.things[id]?.tags[u.ref] === "primary")).length;
+      // every stop checked again, as after a repair round that changed all days
+      expect(fitExtras({ itinerary: it, extras: o.extras }, { ...it, days: [] }, k, g), `${JSON.stringify(a)} ${o.role}`).toEqual(o.extras);
+    }
+    expect(serving).toBeGreaterThan(0);
   });
 
   it("N9: a trip of a route type out of season in the month says so in its season reason", () => {

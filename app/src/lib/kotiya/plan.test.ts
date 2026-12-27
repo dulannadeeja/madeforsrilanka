@@ -256,11 +256,12 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     const lines = planTrips(a, k).options.map((o) => o.itinerary.plainLine);
     expect(lines.length).toBeGreaterThan(0);
     for (const l of lines) {
-      expect(l).toMatch(/^5 nights in the [a-z]/);
+      // a region whose word promises something to do is named by its stops when nothing there does it ("in Kitulgala"; WP1-12 review)
+      expect(l).toMatch(/^5 nights in (the [a-z]|[A-Z][a-z])/);
       expect(l).not.toMatch(/the Wildlife|and rivers and|Rainforest/);
     }
     // the regions in trip order (WP1-04 lets Udawalawe's afternoon safari come on the day of arrival, so the parks may come first)
-    expect(lines.some((l) => /^5 nights in the (rainforest and the safari parks|safari parks and the rainforest)\.$/.test(l)), lines.join(" | ")).toBe(true);
+    expect(lines.some((l) => /^5 nights in (the rainforest|Kitulgala|Sinharaja) and the safari parks\.$|^5 nights in the safari parks and (the rainforest|Kitulgala|Sinharaja)\.$/.test(l)), lines.join(" | ")).toBe(true);
   });
 
   it("include: a stop both asked for and excluded is refused (final review I4)", () => {

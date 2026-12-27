@@ -13,7 +13,7 @@ import { loadData } from "../schedule/load";
 import { validate } from "../validate/validate";
 import type { Itinerary, ItineraryDay } from "../types";
 import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
-import { actsPlanned, buildItinerary, falseClaims, regionLine, repair } from "./repair";
+import { LEOPARD_PARKS, SAFARI_THINGS, actsPlanned, buildItinerary, falseClaims, regionLine, repair } from "./repair";
 import { plannable } from "../knowledge/types";
 import { scheduleDays } from "../schedule/days";
 
@@ -109,22 +109,37 @@ describe("buildItinerary (plan 2026-12-17 phase 3 task 7)", () => {
     const ll = k.skeletons["leopards-and-lagoons"];
     const stays = new Set(["gateway", "north-west", "culture"]);
     expect(falseClaims(ll.plainLine, stays, new Set())).toEqual(["Wilpattu", "safari", "lagoon"]);
-    expect(falseClaims(ll.plainLine, stays, new Set(["wild"]))).toEqual(["Wilpattu", "lagoon"]);
-    expect(falseClaims(ll.plainLine, stays, new Set(["wild", "wilpattu", "lagoon"]))).toEqual([]);
-    expect(falseClaims(ll.name, stays, new Set(["wild"]))).toEqual(["Lagoons"]);
-    expect(falseClaims(k.skeletons["the-whole-island-slowly"].plainLine, new Set(["culture", "hills", "wildlife", "south-coast"]), new Set())).toEqual(["safari"]);
+    // a whale trip or a forest walk is wildlife, not a safari (review 2)
+    expect(falseClaims(ll.plainLine, stays, new Set(["wild"]))).toEqual(["Wilpattu", "safari", "lagoon"]);
+    expect(falseClaims(ll.plainLine, stays, new Set(["safari", "wilpattu", "lagoon"]))).toEqual([]);
+    expect(falseClaims(ll.name, stays, new Set(["safari"]))).toEqual(["Leopards", "Lagoons"]);
+    expect(falseClaims(ll.name, stays, new Set(["leopard", "lagoon"]))).toEqual([]);
+    expect(falseClaims(wild, new Set(["wildlife", "rainforest", "hills"]), new Set(["wild", "rainforest"]))).toEqual(["Safaris", "elephants"]);
+    expect(falseClaims(wild, new Set(["wildlife", "rainforest", "hills"]), new Set(["safari", "elephant", "rainforest"]))).toEqual([]);
+    expect(falseClaims(k.skeletons["the-whole-island-slowly"].plainLine, new Set(["culture", "hills", "wildlife", "south-coast"]), new Set(["wild"]))).toEqual(["safari"]);
     // places need only the night ("Kalpitiya", "the old cities")
     expect(falseClaims("Kalpitiya and the old cities", stays, new Set())).toEqual([]);
   });
 
-  it("actsPlanned: a main-tag wildlife thing keeps a safari, the Wilpattu safari keeps Wilpattu, a lagoon thing keeps a lagoon", () => {
-    const d = (ids: string[]) => [{ n: 1, stop: "kalpitiya", from: "kalpitiya", items: ids.map((thing) => ({ thing, slot: "any", minutes: 0, kind: "included" as const })) }] as unknown as Parameters<typeof actsPlanned>[0];
+  it("SAFARI_THINGS and LEOPARD_PARKS match the data: wildlife things, every thing whose id or name says safari is one, leopard parks say leopard", () => {
+    for (const id of SAFARI_THINGS) if (k.things[id]) expect(k.things[id].tags.wild, id).toBe("primary");
+    for (const t of Object.values(k.things)) if (t.tags.wild === "primary" && /safari/i.test(`${t.id} ${t.name}`)) expect(SAFARI_THINGS, t.id).toContain(t.id);
+    for (const id of LEOPARD_PARKS) expect(SAFARI_THINGS).toContain(id);
+    for (const id of SAFARI_THINGS) if (k.things[id] && /leopard/i.test(`${id} ${k.things[id].name}`)) expect(LEOPARD_PARKS, id).toContain(id);
+  });
+
+  it("actsPlanned: a safari thing keeps a safari, a leopard park leopards, the Wilpattu safari Wilpattu, a lagoon thing in the north-west a lagoon", () => {
+    const d = (ids: string[], stop = "kalpitiya") => [{ n: 1, stop, from: stop, items: ids.map((thing) => ({ thing, slot: "any", minutes: 0, kind: "included" as const })) }] as unknown as Parameters<typeof actsPlanned>[0];
     const live = (id: string) => !!k.things[id];
-    if (live("wilpattu-leopard-safari")) expect([...actsPlanned(d(["wilpattu-leopard-safari"]), k)].sort()).toEqual(["wild", "wilpattu"]);
+    if (live("wilpattu-leopard-safari")) expect([...actsPlanned(d(["wilpattu-leopard-safari"]), k)].sort()).toEqual(["leopard", "safari", "wild", "wilpattu"]);
     if (live("kalpitiya-kitesurfing")) expect([...actsPlanned(d(["kalpitiya-kitesurfing"]), k)]).toEqual(["lagoon"]);
+    // the Negombo lagoon on the arrival day is not "Kalpitiya lagoon days"
+    if (live("negombo-lagoon-catamaran")) expect([...actsPlanned(d(["negombo-lagoon-catamaran"], "airport"), k)]).toEqual([]);
+    if (live("whales")) expect([...actsPlanned(d(["whales"], "mirissa"), k)]).toEqual(["wild"]);
+    if (live("sinharaja")) expect([...actsPlanned(d(["sinharaja"], "sinharaja"), k)].sort()).toEqual(["rainforest", "wild"]);
+    if (live("elephant-transit-home")) expect([...actsPlanned(d(["elephant-transit-home"], "udawalawe"), k)].sort()).toEqual(["elephant", "wild"]);
+    if (live("udawalawe")) expect([...actsPlanned(d(["udawalawe"], "udawalawe"), k)].sort()).toEqual(["elephant", "safari", "wild"]);
     expect([...actsPlanned(d([]), k)]).toEqual([]);
-    const wild = Object.values(k.things).find((t) => t.tags.wild === "primary" && !/lagoon/i.test(`${t.id} ${t.name}`) && t.id !== "wilpattu-leopard-safari")!;
-    expect([...actsPlanned(d([wild.id]), k)]).toEqual(["wild"]);
   });
 
   it("regionLine: \"in\" for inland regions, \"on\" for a coast, said again only when it changes (review M-1)", () => {

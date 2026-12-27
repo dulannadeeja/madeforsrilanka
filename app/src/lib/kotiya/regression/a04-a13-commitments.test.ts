@@ -12,6 +12,7 @@ import { slotDay } from "../schedule/slot-day";
 import type { Itinerary } from "../types";
 import { loadData } from "../schedule/load";
 import { validate } from "../validate/validate";
+import { withExtra } from "../repair/repair";
 
 let k: Knowledge;
 beforeAll(async () => { k = await loadKnowledge(await getDb()); }, 120_000);
@@ -96,7 +97,7 @@ describe("S03-04 an extra is offered only when a day of its stay can take it (A1
           const day = slotDay({ ...d, items: [...d.items, { thing: id, slot: "any", minutes: 0, kind: "extra" }] }, k, data);
           // an extra whose main tag is a picked tile the trip says it could not serve ("noFit": nothing fits at the guest's pace) serves
           // it once the guest adds it, so that record goes (repair counts the records again from the days; WP1-12 review 2b)
-          const unresolved = it.unresolved.filter((u) => !(u.kind === "tile" && u.reason !== "noStop" && k.things[id]?.tags[u.ref] === "primary"));
+          const unresolved = withExtra(it.unresolved, id, k);
           return validate({ ...it, unresolved, days: it.days.map((x) => (x.n === d.n ? day : x)) }, k, g).length === 0;
         });
         if (!ok) bad.push(`${a.who} ${JSON.stringify(a.tiles)} ${a.nights}N m${a.month} ${o.role}: ${id} at ${stop}`);
