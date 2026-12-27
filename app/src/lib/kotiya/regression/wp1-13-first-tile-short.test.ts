@@ -108,6 +108,30 @@ describe("WP1-13 short trips go to the guest's interests (N1, A14; Dulan 2026-12
     expect(bad).toEqual([]);
   }, 180_000);
 
+  it("a stopover is not an idle interest stop: Relaxed Tea 5 N keeps Kandy 1 > Nuwara Eliya (review 4)", () => {
+    // after review 3: Kandy (210 min from the airport, 1 night, nothing for Tea hills) on the way to Nuwara Eliya (airport to Nuwara
+    // Eliya 330 min, over the 180 min airport day) made the trip thin; the guests got Kandy 3, no hills, firstTileMissing
+    const bad: string[] = [];
+    for (const g of [{ who: "family" as const, ages: [40, 38, 10, 7] }, { who: "slow" as const, ages: [68, 66] }]) for (const month of [4, 5, 10]) {
+      const r = planTrips(couple({ ...g, tiles: ["tea"], nights: 5, month }), k);
+      const best = r.options[0];
+      if (!best || !hasStop(best.itinerary.stays, "tea") || r.conflicts.some((c) => c.key === "firstTileMissing"))
+        bad.push(`${g.who} m${month}: ${r.status} ${best?.itinerary.stays.map((x) => x.stop + x.nights).join(">")}`);
+    }
+    expect(bad).toEqual([]);
+  }, 120_000);
+
+  it("a thin trip is dropped while another trip is left, also when no trip serves the first tile (review 4)", () => {
+    // after review 3: Relaxed Tea 3 N, May: airport > Nuwara Eliya 1 > airport (660 min, nothing for Tea hills) was the Alternative
+    const bad: string[] = [];
+    for (const g of [{ who: "family" as const, ages: [40, 38, 10, 7] }, { who: "slow" as const, ages: [68, 66] }]) for (const month of [0, 4, 5, 10]) {
+      const r = planTrips(couple({ ...g, tiles: ["tea"], nights: 3, month }), k);
+      const idle = r.options.filter((o) => hasStop(o.itinerary.stays, "tea") && !planned(o).some((id) => k.things[id]?.tags.tea === "primary"));
+      if (idle.length && idle.length < r.options.length) for (const o of idle) bad.push(`${g.who} m${month} ${o.role}: ${o.itinerary.stays.map((x) => x.stop + x.nights).join(">")}`);
+    }
+    expect(bad).toEqual([]);
+  }, 120_000);
+
   it("a short trip of a guest with tiles has one or two stops, each in the area of a tile", () => {
     const bad: string[] = [];
     let shorts = 0;
