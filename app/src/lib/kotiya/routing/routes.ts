@@ -35,7 +35,18 @@ export type SearchOptions = { beamWidth: number; limit: number };
  * Filled by the search when given: `found` = distinct routes before the cut to `limit` (found > limit: the list was cut);
  * `beamPruned` = partial routes the beam dropped (> 0: a route the full search finds may be missing; WP1-06, audit A07).
  */
-export type SearchStats = { found: number; beamPruned?: number };
+export type SearchStats = { found: number; beamPruned?: number;
+  /** the index in ROUTE_FAMILIES of the family that gave the routes; -1 when no family from `from` on gave a route (WP1-09) */
+  family?: number };
+
+/**
+ * The route families, in the order the search tries them (S06-08; controller ruling 2026-12-18): in season, in season stretched,
+ * out of season, out of season stretched. The search returns the routes of the first family, from `from` on, that gives any route;
+ * planTrips asks for the next family when none of them passes the checker (WP1-09, audit A09).
+ */
+export const ROUTE_FAMILIES: readonly { season: boolean; stretch: boolean }[] = [
+  { season: true, stretch: false }, { season: true, stretch: true }, { season: false, stretch: false }, { season: false, stretch: true },
+];
 
 /**
  * Up to `candidateLimit` routes for the profile, best `preScore` first (ties by `skeleton|direction|stops`).
@@ -43,12 +54,15 @@ export type SearchStats = { found: number; beamPruned?: number };
  * `need` (optional): one of these stops must be a base, as an asked stop must (planTrips' search for a first-tile stop after a cut
  * list; review I-1 of Dulan's answer 2).
  */
-export function candidateRoutes(p: Profile, k: Knowledge, stats?: SearchStats, need?: string[]): Route[] {
-  return searchRoutes(p, k, { beamWidth: SOFT.beamWidth.value, limit: SOFT.candidateLimit.value }, stats, need);
+export function candidateRoutes(p: Profile, k: Knowledge, stats?: SearchStats, need?: string[], from = 0): Route[] {
+  return searchRoutes(p, k, { beamWidth: SOFT.beamWidth.value, limit: SOFT.candidateLimit.value }, stats, need, from);
 }
 
-/** The search itself; tests run it with `beamWidth: Infinity` as the full search. */
-export function searchRoutes(p: Profile, k: Knowledge, o: SearchOptions, stats?: SearchStats, need?: string[]): Route[] {
+/**
+ * The search itself; tests run it with `beamWidth: Infinity` as the full search. `from`: the first family of ROUTE_FAMILIES to try
+ * (0 = all; the families before it gave routes that did not pass the checker; WP1-09).
+ */
+export function searchRoutes(p: Profile, k: Knowledge, o: SearchOptions, stats?: SearchStats, need?: string[], from = 0): Route[] {
   if (p.nights == null) throw new RangeError("candidateRoutes needs the trip's nights; set them first");
   const c = context(p, p.nights, k);
   if (need) c.reqs.push(need);
@@ -56,11 +70,13 @@ export function searchRoutes(p: Profile, k: Knowledge, o: SearchOptions, stats?:
   // bases (Q2) only when no route fits the nights without it: trips no route type covers, or a needed stop only a shorter
   // route type has (controller ruling 2026-12-18).
   let out: Route[] = [];
-  for (const season of [true, false]) {
-    for (const stretch of [false, true]) {
-      if (!out.length) out = beam(c, variants(c, stretch).filter((v) => v.inSeason === season), o, stats);
-    }
+  let family = -1;
+  for (let f = from; f < ROUTE_FAMILIES.length && !out.length; f++) {
+    const { season, stretch } = ROUTE_FAMILIES[f];
+    out = beam(c, variants(c, stretch).filter((v) => v.inSeason === season), o, stats);
+    if (out.length) family = f;
   }
+  if (stats) stats.family = family;
   const text = (r: Route) => `${r.skeleton}|${r.direction}|${r.bases.map((b) => b.stop).join(",")}`;
   const seen = new Set<string>();
   const all = out

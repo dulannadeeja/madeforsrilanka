@@ -7,7 +7,7 @@ import { guestOf, toProfile, type Answers, type Profile } from "./profile/profil
 import { pickThree } from "./rank/pick";
 import { scoreItinerary, type Score } from "./rank/score";
 import { buildItinerary } from "./repair/repair";
-import { candidateRoutes, nearThings, type Route, type SearchStats } from "./routing/routes";
+import { ROUTE_FAMILIES, candidateRoutes, nearThings, type Route, type SearchStats } from "./routing/routes";
 import { SOFT } from "./rules/soft";
 import type { Itinerary, Unresolved } from "./types";
 import { FIRST_TILE_STOPS, hasFirstTileStop, stopKey } from "./validate/rules";
@@ -49,16 +49,20 @@ function spent(acc: Acc): boolean {
   }
   return false;
 }
-/** One route search, counted, with its cuts recorded (the found list cut to candidateLimit; partial routes dropped by the beam). */
-function search1(p: Profile, k: Knowledge, acc: Acc, need?: string[]): Route[] {
-  if (spent(acc)) return [];
+/**
+ * One route search, counted, with its cuts recorded (the found list cut to candidateLimit; partial routes dropped by the beam).
+ * `from`: the first route family to try; `family`: the family that gave the routes (-1: none, or the budget is spent).
+ */
+function search1(p: Profile, k: Knowledge, acc: Acc, need?: string[], from = 0): { routes: Route[]; family: number } {
+  if (spent(acc)) return { routes: [], family: -1 };
   acc.searches++;
   const stats: SearchStats = { found: 0, beamPruned: 0 };
-  const out = candidateRoutes(p, k, stats, need);
+  const routes = candidateRoutes(p, k, stats, need, from);
   if (stats.found > SOFT.candidateLimit.value) acc.truncation.add("candidateLimit");
   if ((stats.beamPruned ?? 0) > 0) acc.truncation.add("beam");
-  return out;
+  return { routes, family: stats.family ?? -1 };
 }
+const familyName = (f: number) => `${ROUTE_FAMILIES[f].season ? "in season" : "out of season"}${ROUTE_FAMILIES[f].stretch ? ", stretched" : ""}`;
 
 const planned = (it: Itinerary) => it.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing));
 const routeText = (r: Route) => `${r.skeleton}|${r.direction}|${r.bases.map((b) => b.stop).join(",")}`;
@@ -86,7 +90,7 @@ function attempt(p0: Profile, n: number, k: Knowledge, acc: Acc, only?: Set<stri
   const tile = p.surprise ? null : (p.tiles[0] ?? null);
   const firstStops = tile && FIRST_TILE_STOPS[tile] ? Object.values(k.stops).filter((s) => s.roles.includes("stay") && FIRST_TILE_STOPS[tile](s)).map((s) => s.id).sort() : [];
   const run = (routeP: Profile, label: string): Cand[] => {
-    const out = build(search1(routeP, k, acc), label);
+    const out = families(routeP, label);
     // No built trip has a stop for the first choice: search again with one of those stops needed as a base, before any trip says
     // "no trip that stays near it fits". The cut ranks by preScore, which gives those stops no priority (review I-1); and the
     // first choice wins over the season (Dulan 2026-12-19, N-1): this search may use route types out of season or stretched, as a
@@ -94,9 +98,32 @@ function attempt(p0: Profile, n: number, k: Knowledge, acc: Acc, only?: Set<stri
     if (firstStops.length && !out.some((c) => hasFirstTileStop(c.it.stays, k, tile!))) {
       acc.diagnostics.push({ stage: "routing", at: `nights ${n}`, detail: `no trip with a first-tile stop; searched again with one needed${label}` });
       // counted and its cuts recorded like any search (WP1-06, audit A07: this search passed no stats)
-      out.push(...build(search1(routeP, k, acc, firstStops), `${label}, first-tile stop needed`));
+      out.push(...families(routeP, `${label}, first-tile stop needed`, firstStops));
     }
     return out;
+  };
+  // The routes of the first route family that gives any; when none of them passes the checker (after repair), the next family's
+  // routes, until a checked trip or the work budget ends (WP1-09, audit A09: the search used to stop at the first family that gave
+  // any route, so a trip at the asked nights from a later family was never tried). A route already tried is not built again (a
+  // stretched family repeats the routes that need no stretching). With `only` (home nights), a family with none of those route types
+  // in its season is skipped.
+  const families = (routeP: Profile, label: string, need?: string[]): Cand[] => {
+    const tried = new Set<string>();
+    const fits = (f: number) => !only || [...only].some((id) => (p.month == null || !!k.skeletons[id]?.months.includes(p.month)) === ROUTE_FAMILIES[f].season);
+    for (let from = 0; ;) {
+      const { routes, family } = search1(routeP, k, acc, need, from);
+      // the first search is as it always was (its "no route" diagnostic too); a later family that gives no route ends the search
+      if (from > 0 && family < 0) return [];
+      const fresh = routes.filter((r) => !tried.has(routeText(r)));
+      for (const r of routes) tried.add(routeText(r));
+      const out = from === 0 || fresh.some((r) => !only || only.has(r.skeleton)) ? build(fresh, label) : [];
+      if (out.length || family < 0) return out;
+      let next = family + 1;
+      while (next < ROUTE_FAMILIES.length && !fits(next)) next++;
+      if (next >= ROUTE_FAMILIES.length) return out;
+      acc.diagnostics.push({ stage: "routing", at: `nights ${n}`, detail: `no route of the route family "${familyName(family)}" passes the checker; trying "${familyName(next)}"${label}` });
+      from = next;
+    }
   };
   const build = (all: Route[], label: string): Cand[] => {
     const routes = all.filter((r) => !only || only.has(r.skeleton));

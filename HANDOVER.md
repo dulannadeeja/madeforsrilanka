@@ -44,7 +44,7 @@ Change order: `decisions.md` → `website/DESIGN.md` → `app/`.
 Kotiya 1 (`app/src/lib/match.ts`, `planner.ts`, `kotiya-rules.ts`) is **live and frozen**; its guard is `app/src/lib/kotiya-freeze.test.ts`. Do not change it.
 Kotiya was **unfrozen on 2026-12-16** only for the Kotiya 2.0 rebuild in `app/src/lib/kotiya/`. **No AI in Kotiya** (Dulan 2026-12-15).
 
-**The engine:** answers → `profile/` → `routing/` → `nights/` → `schedule/days.ts` (+ `timeline.ts`, `slot-day.ts`) → `validate/rules.ts` (the independent checker, hard rules) → `repair/repair.ts` → `rank/` → `explain/`. Entry: `planTrips(answers, k)` in `plan.ts`; knowledge: `loadKnowledge(await getDb())`. Versions in `version.ts` (rules 2.11.0, algorithm 2.5.0); the rule registry hash is pinned in `rules/registry.test.ts` (update both when a rule changes).
+**The engine:** answers → `profile/` → `routing/` → `nights/` → `schedule/days.ts` (+ `timeline.ts`, `slot-day.ts`) → `validate/rules.ts` (the independent checker, hard rules) → `repair/repair.ts` → `rank/` → `explain/`. Entry: `planTrips(answers, k)` in `plan.ts`; knowledge: `loadKnowledge(await getDb())`. Versions in `version.ts` (rules 2.11.0, algorithm 2.6.0); the rule registry hash is pinned in `rules/registry.test.ts` (update both when a rule changes).
 
 **The plan:** `research/kotiya-2/wp0/` (README = progress table; `05-plan.md` §4 = the WP1–WP7 backlog; `07-defects.md` = the audit faults A01–A16, N1–N3, T1, T7; `evidence/` = tests that reproduce them).
 
@@ -60,8 +60,9 @@ Kotiya was **unfrozen on 2026-12-16** only for the Kotiya 2.0 rebuild in `app/sr
 | WP1-06 | Done | One work budget (`SOFT.workBudget` 2,000) across all searches, an optional time limit, `searchComplete` with `truncation` reasons (A05, A07) |
 | WP1-07 | Done | Independent validator: the checker counts days and roads itself (`validate/count.ts`, never `day-load.ts` or `schedule/load.ts`); 11 shape rules (N+1 days, day numbers, days follow stays, continuity, no thing twice, free day, departure day, known hotel, month 0–11, unknown road = fault, true drive minutes) (A10, N5) |
 | WP1-08 | Done | Train day: `driveMin` is the road actually driven (to the station), `trainMin` the train; pace scores the road, Slower pace compares road + train; the `driveMinTrue` exception is gone, new rule `trainMinTrue` (A08). 16 of 756 grid answers change options |
-| **WP1-09** | **Next** | Route-family fallback continues until a valid trip or the budget ends (A09) |
-| WP1-10 … 16 | To do | corruption suite, beach-limit determinism, tourism correctness, N1, N2, N3, T1/T7. See `05-plan.md` §4 and the owner answers below |
+| WP1-09 | Done | Route-family fallback: when no route of a family (in season, in season stretched, out of season, out of season stretched) passes the checker, the search goes on to the next family at the asked nights, until a checked trip or the work budget ends (A09). 0 of 766 grid answers change |
+| **WP1-10** | **Next** | Corruption suite: 100+ broken trips, each refused by the checker with its rule id (R12.04, A14) |
+| WP1-11 … 16 | To do | beach-limit determinism, tourism correctness, N1, N2, N3, T1/T7. See `05-plan.md` §4 and the owner answers below |
 
 **Owner answers that WP1 must follow** (decisions.md 2026-12-19): Q5 must-do vs first choice → show both (Best match keeps the must-do, another option keeps the first choice; WP1-16). Q6 asked stop does not fit → Best match keeps the nights without the stop, another option adds the nights (WP1-14). Q7 an Ayurveda treatment named as a must-do is planned even without the Ayurveda tile (WP1-16).
 
