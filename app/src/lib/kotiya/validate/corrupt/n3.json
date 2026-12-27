@@ -1,0 +1,135 @@
+{
+ "id": "n3",
+ "what": "couple, history, 3 nights, January",
+ "made": "planner",
+ "answers": {
+  "who": "couple",
+  "ages": [
+   35,
+   33
+  ],
+  "start": null,
+  "tiles": [
+   "hist"
+  ],
+  "nights": 3,
+  "month": 0
+ },
+ "guest": {
+  "ages": [
+   35,
+   33
+  ],
+  "month": 0,
+  "nights": 3,
+  "mustDo": [],
+  "needs": [],
+  "include": [],
+  "exclude": [],
+  "firstTile": "hist",
+  "chips": [],
+  "earlyFlight": false
+ },
+ "known": [],
+ "itinerary": {
+  "id": "8e2158a8f277",
+  "source": {
+   "kind": "built",
+   "skeleton": "short:culture"
+  },
+  "name": "A Short Escape",
+  "plainLine": "3 nights in the old cities.",
+  "start": null,
+  "month": 0,
+  "totalNights": 3,
+  "stays": [
+   {
+    "stop": "airport",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "sigiriya",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "airport",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   }
+  ],
+  "days": [
+   {
+    "n": 1,
+    "stop": "airport",
+    "from": "airport",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "colombo-national-museum",
+      "slot": "morning",
+      "minutes": 90,
+      "kind": "included"
+     },
+     {
+      "thing": "gangaramaya-temple",
+      "slot": "afternoon",
+      "minutes": 90,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "stop": "sigiriya",
+    "from": "airport",
+    "driveMin": 230,
+    "items": [
+     {
+      "thing": "sigiriya",
+      "slot": "midday",
+      "minutes": 240,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "stop": "airport",
+    "from": "sigiriya",
+    "driveMin": 230,
+    "items": [
+     {
+      "thing": "pidurangala",
+      "slot": "sunrise",
+      "minutes": 120,
+      "kind": "included"
+     },
+     {
+      "thing": "dambulla",
+      "slot": "morning",
+      "minutes": 120,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "stop": "airport",
+    "from": "airport",
+    "driveMin": 0,
+    "items": []
+   }
+  ],
+  "provisional": [],
+  "substitutions": [],
+  "unresolved": [],
+  "rulesVersion": "2.12.0",
+  "dataVersion": "4762248d68ce",
+  "algoVersion": "2.6.0"
+ }
+}

@@ -30,11 +30,11 @@ Change order: `decisions.md` → `website/DESIGN.md` → `app/`.
 | Item | State |
 | --- | --- |
 | Current work | **Kotiya 2.0, WP1 (correctness)**, on branch `feat/kotiya-2-wp1`, pushed. Worktree used: `/home/user/mfsl-p3` |
-| Branch vs `development` | 9 commits ahead: the WP0 report (`research/kotiya-2/wp0/`), Dulan's WP0 answers, WP1-01 to WP1-05. **No pull request yet.** Open one only when Dulan says yes (target `development`; Dulan merges) |
+| Branch vs `development` | The WP0 report (`research/kotiya-2/wp0/`), Dulan's WP0 answers, WP1-01 to WP1-10. **Pull request #126 is open** (target `development`; Dulan merges); new WP1 commits are pushed to the same branch |
 | Merged earlier | PRs #121–#125: Kotiya 1 clean-up and freeze, Kotiya 2.0 phases 1–3 (the new engine in `app/src/lib/kotiya/`) |
 | Live site | Still runs **Kotiya 1**. No guest page uses Kotiya 2.0 yet |
 | Database | Neon. It was **over its quota** on 2026-12-19: the live `/plan` gave an error 500. Fixing it is Dulan's action (plan or quota), not ours. The live database is never re-seeded |
-| Tests | `npm run check`: 110 files, 1,500 tests pass; `npm run build` passes (WP1-09 review) |
+| Tests | `npm run check`: 111 files, 1,696 tests pass; `npm run build` passes (WP1-10) |
 | Speed | Kotiya 2.0 benchmarks: about 425–470 ms per plan (half of them faster), slowest about 1.2 s; target under 2 s |
 | Booking | Closed on the live site until `BOOKING_OPEN=1`. PayHere in test mode |
 | Trips | 31+ live trips. Hotels, prices, tickets, treatments are **samples** |
@@ -44,7 +44,7 @@ Change order: `decisions.md` → `website/DESIGN.md` → `app/`.
 Kotiya 1 (`app/src/lib/match.ts`, `planner.ts`, `kotiya-rules.ts`) is **live and frozen**; its guard is `app/src/lib/kotiya-freeze.test.ts`. Do not change it.
 Kotiya was **unfrozen on 2026-12-16** only for the Kotiya 2.0 rebuild in `app/src/lib/kotiya/`. **No AI in Kotiya** (Dulan 2026-12-15).
 
-**The engine:** answers → `profile/` → `routing/` → `nights/` → `schedule/days.ts` (+ `timeline.ts`, `slot-day.ts`) → `validate/rules.ts` (the independent checker, hard rules) → `repair/repair.ts` → `rank/` → `explain/`. Entry: `planTrips(answers, k)` in `plan.ts`; knowledge: `loadKnowledge(await getDb())`. Versions in `version.ts` (rules 2.11.0, algorithm 2.6.0); the rule registry hash is pinned in `rules/registry.test.ts` (update both when a rule changes).
+**The engine:** answers → `profile/` → `routing/` → `nights/` → `schedule/days.ts` (+ `timeline.ts`, `slot-day.ts`) → `validate/rules.ts` (the independent checker, hard rules) → `repair/repair.ts` → `rank/` → `explain/`. Entry: `planTrips(answers, k)` in `plan.ts`; knowledge: `loadKnowledge(await getDb())`. Versions in `version.ts` (rules 2.12.0, algorithm 2.6.0); the rule registry hash is pinned in `rules/registry.test.ts` (update both when a rule changes).
 
 **The plan:** `research/kotiya-2/wp0/` (README = progress table; `05-plan.md` §4 = the WP1–WP7 backlog; `07-defects.md` = the audit faults A01–A16, N1–N3, T1, T7; `evidence/` = tests that reproduce them).
 
@@ -61,8 +61,9 @@ Kotiya was **unfrozen on 2026-12-16** only for the Kotiya 2.0 rebuild in `app/sr
 | WP1-07 | Done | Independent validator: the checker counts days and roads itself (`validate/count.ts`, never `day-load.ts` or `schedule/load.ts`); 11 shape rules (N+1 days, day numbers, days follow stays, continuity, no thing twice, free day, departure day, known hotel, month 0–11, unknown road = fault, true drive minutes) (A10, N5) |
 | WP1-08 | Done | Train day: `driveMin` is the road actually driven (to the station), `trainMin` the train; pace scores the road, Slower pace compares road + train; the `driveMinTrue` exception is gone, new rule `trainMinTrue` (A08). 16 of 756 grid answers change options |
 | WP1-09 | Done | Route-family fallback: when no route of a family (in season, in season stretched, out of season, out of season stretched) passes the checker, the search goes on to the next family at the asked nights, until a checked trip or the work budget ends (A09). 0 of 766 grid answers change |
-| **WP1-10** | **Next** | Corruption suite: 100+ broken trips, each refused by the checker with its rule id (R12.04, A14) |
-| WP1-11 … 16 | To do | beach-limit determinism, tourism correctness, N1, N2, N3, T1/T7. See `05-plan.md` §4 and the owner answers below |
+| WP1-10 | Done | Corruption suite (`validate/corrupt/`): 10 saved base trips, 172 named breaks, each refused with its rule id; every hard rule has a case (a new rule needs one); a rule switched off fails at least one case. Gap fixed: a thing marked as free time passed every rule (`freeDayFree`, rules 2.12.0). Known limits (taken as given, or no rule yet) listed in `cases.ts` `LIMITS` (R12.04, A14) |
+| **WP1-11** | **Next** | Beach-limit determinism |
+| WP1-12 … 16 | To do | tourism correctness, N1, N2, N3, T1/T7. See `05-plan.md` §4 and the owner answers below |
 
 **Owner answers that WP1 must follow** (decisions.md 2026-12-19): Q5 must-do vs first choice → show both (Best match keeps the must-do, another option keeps the first choice; WP1-16). Q6 asked stop does not fit → Best match keeps the nights without the stop, another option adds the nights (WP1-14). Q7 an Ayurveda treatment named as a must-do is planned even without the Ayurveda tile (WP1-16).
 

@@ -1,0 +1,244 @@
+{
+ "id": "needs",
+ "what": "couple 60 + 62, history, 9 nights from 25 July 2027, easy walking, must-do Sigiriya (too hard), Kandy asked, Ella excluded, surf chip",
+ "made": "planner",
+ "answers": {
+  "who": "couple",
+  "ages": [
+   60,
+   62
+  ],
+  "tiles": [
+   "hist"
+  ],
+  "nights": 9,
+  "month": 6,
+  "start": "2027-07-25",
+  "needs": [
+   "easy"
+  ],
+  "mustDo": [
+   "sigiriya"
+  ],
+  "include": [
+   "kandy"
+  ],
+  "exclude": [
+   "ella"
+  ],
+  "chips": [
+   "surf"
+  ]
+ },
+ "guest": {
+  "ages": [
+   60,
+   62
+  ],
+  "month": 6,
+  "nights": 9,
+  "mustDo": [
+   "sigiriya"
+  ],
+  "needs": [
+   "easy",
+   "noclimb"
+  ],
+  "include": [
+   "kandy"
+  ],
+  "exclude": [
+   "ella"
+  ],
+  "firstTile": "hist",
+  "chips": [
+   "chip-surf"
+  ],
+  "earlyFlight": false
+ },
+ "known": [],
+ "itinerary": {
+  "id": "1367f4889e83",
+  "source": {
+   "kind": "built",
+   "skeleton": "a-little-island-magic"
+  },
+  "name": "Island Days, Your Way",
+  "plainLine": "9 nights in the old cities and the hills.",
+  "start": "2027-07-25",
+  "month": 6,
+  "totalNights": 9,
+  "stays": [
+   {
+    "stop": "airport",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "sigiriya",
+    "nights": 3,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "kandy",
+    "nights": 2,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "nuwara",
+    "nights": 2,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "airport",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   }
+  ],
+  "days": [
+   {
+    "n": 1,
+    "stop": "airport",
+    "from": "airport",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "colombo-national-museum",
+      "slot": "morning",
+      "minutes": 90,
+      "kind": "included"
+     },
+     {
+      "thing": "gangaramaya-temple",
+      "slot": "afternoon",
+      "minutes": 90,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "stop": "sigiriya",
+    "from": "airport",
+    "driveMin": 230,
+    "items": [
+     {
+      "thing": "dambulla",
+      "slot": "midday",
+      "minutes": 120,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "stop": "sigiriya",
+    "from": "sigiriya",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "aukana",
+      "slot": "sunrise",
+      "minutes": 60,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "stop": "sigiriya",
+    "from": "sigiriya",
+    "driveMin": 0,
+    "items": []
+   },
+   {
+    "n": 5,
+    "stop": "kandy",
+    "from": "sigiriya",
+    "driveMin": 150,
+    "items": [
+     {
+      "thing": "tooth",
+      "slot": "evening",
+      "minutes": 120,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "stop": "kandy",
+    "from": "kandy",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "esala-perahera",
+      "slot": "evening",
+      "minutes": 240,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "stop": "nuwara",
+    "from": "kandy",
+    "driveMin": 190,
+    "items": [
+     {
+      "thing": "seetha-amman",
+      "slot": "afternoon",
+      "minutes": 60,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "stop": "nuwara",
+    "from": "nuwara",
+    "driveMin": 0,
+    "items": []
+   },
+   {
+    "n": 9,
+    "stop": "airport",
+    "from": "nuwara",
+    "driveMin": 330,
+    "items": []
+   },
+   {
+    "n": 10,
+    "stop": "airport",
+    "from": "airport",
+    "driveMin": 0,
+    "items": []
+   }
+  ],
+  "provisional": [
+   "sigiriya: too hard for the walking you chose",
+   "chip-surf: no place on this route"
+  ],
+  "substitutions": [],
+  "unresolved": [
+   {
+    "kind": "mustDo",
+    "ref": "sigiriya",
+    "reason": "tooHard"
+   },
+   {
+    "kind": "chip",
+    "ref": "chip-surf",
+    "reason": "noPlaceOnRoute"
+   }
+  ],
+  "rulesVersion": "2.12.0",
+  "dataVersion": "4762248d68ce",
+  "algoVersion": "2.6.0"
+ }
+}

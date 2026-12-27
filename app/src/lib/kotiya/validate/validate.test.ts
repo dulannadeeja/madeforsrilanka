@@ -411,7 +411,9 @@ describe("validate", () => {
     expect(rules(on("t-draft"), k, guest())).toEqual(["plannableOnly"]);
     expect(rules(on("t-edit", "extra"), k, guest())).toEqual(["plannableOnly"]);
     expect(rules(on("t-off"), k, guest())).toEqual(["plannableOnly"]);
-    expect(rules(on("t-draft", "free"), k, guest())).toEqual([]); // free time is not a thing
+    expect(rules(on("free", "free"), k, guest())).toEqual([]); // free time is not a thing
+    // WP1-10: a thing marked as free time is still a thing (the other rules skip free time, so freeDayFree refuses it)
+    expect(rules(on("t-draft", "free"), k, guest())).toEqual(["freeDayFree"]);
     expect(rules(on("not-a-thing"), k, guest()).includes("plannableOnly")).toBe(true); // unknown is never plannable
   });
 

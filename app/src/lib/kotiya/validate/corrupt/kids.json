@@ -1,0 +1,179 @@
+{
+ "id": "kids",
+ "what": "family with a child of 6, wildlife, 8 nights, January, must-do Ella Rock (not for kids: a typed record)",
+ "made": "planner",
+ "answers": {
+  "who": "family",
+  "ages": [
+   40,
+   38,
+   6
+  ],
+  "tiles": [
+   "wild"
+  ],
+  "nights": 8,
+  "month": 0,
+  "start": null,
+  "mustDo": [
+   "ella-rock"
+  ]
+ },
+ "guest": {
+  "ages": [
+   40,
+   38,
+   6
+  ],
+  "month": 0,
+  "nights": 8,
+  "mustDo": [
+   "ella-rock"
+  ],
+  "needs": [],
+  "include": [],
+  "exclude": [],
+  "firstTile": "wild",
+  "chips": [],
+  "earlyFlight": false
+ },
+ "known": [],
+ "itinerary": {
+  "id": "8d6be7e7f0cd",
+  "source": {
+   "kind": "built",
+   "skeleton": "trails-and-thrills"
+  },
+  "name": "Trails and Thrills",
+  "plainLine": "Rafting, hikes, surf and jungle days across the hills, rainforest and coast.",
+  "start": null,
+  "month": 0,
+  "totalNights": 8,
+  "stays": [
+   {
+    "stop": "kitulgala",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "haputale",
+    "nights": 2,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "udawalawe",
+    "nights": 2,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "hikkaduwa",
+    "nights": 3,
+    "transport": "driver",
+    "hotel": null
+   }
+  ],
+  "days": [
+   {
+    "n": 1,
+    "stop": "kitulgala",
+    "from": "airport",
+    "driveMin": 160,
+    "items": []
+   },
+   {
+    "n": 2,
+    "stop": "haputale",
+    "from": "kitulgala",
+    "driveMin": 240,
+    "items": []
+   },
+   {
+    "n": 3,
+    "stop": "haputale",
+    "from": "haputale",
+    "driveMin": 0,
+    "items": []
+   },
+   {
+    "n": 4,
+    "stop": "udawalawe",
+    "from": "haputale",
+    "driveMin": 170,
+    "items": []
+   },
+   {
+    "n": 5,
+    "stop": "udawalawe",
+    "from": "udawalawe",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "elephant-transit-home",
+      "slot": "midday",
+      "minutes": 60,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "stop": "hikkaduwa",
+    "from": "udawalawe",
+    "driveMin": 200,
+    "items": []
+   },
+   {
+    "n": 7,
+    "stop": "hikkaduwa",
+    "from": "hikkaduwa",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "madu-river",
+      "slot": "morning",
+      "minutes": 120,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "stop": "hikkaduwa",
+    "from": "hikkaduwa",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "free",
+      "slot": "any",
+      "minutes": 0,
+      "kind": "free"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "stop": "airport",
+    "from": "hikkaduwa",
+    "driveMin": 170,
+    "items": []
+   }
+  ],
+  "provisional": [
+   "ella-rock: not for young children"
+  ],
+  "substitutions": [],
+  "unresolved": [
+   {
+    "kind": "mustDo",
+    "ref": "ella-rock",
+    "reason": "kids"
+   }
+  ],
+  "rulesVersion": "2.12.0",
+  "dataVersion": "4762248d68ce",
+  "algoVersion": "2.6.0"
+ }
+}

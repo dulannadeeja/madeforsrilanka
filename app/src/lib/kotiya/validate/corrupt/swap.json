@@ -1,0 +1,192 @@
+{
+ "id": "swap",
+ "what": "couple, wildlife, 8 nights, January, must-do Minneriya (closed): done as Hurulu (a typed substitution)",
+ "made": "planner",
+ "answers": {
+  "who": "couple",
+  "ages": [
+   35,
+   33
+  ],
+  "start": null,
+  "tiles": [
+   "wild"
+  ],
+  "nights": 8,
+  "month": 0,
+  "mustDo": [
+   "minneriya"
+  ]
+ },
+ "guest": {
+  "ages": [
+   35,
+   33
+  ],
+  "month": 0,
+  "nights": 8,
+  "mustDo": [
+   "minneriya"
+  ],
+  "needs": [],
+  "include": [],
+  "exclude": [],
+  "firstTile": "wild",
+  "chips": [],
+  "earlyFlight": false
+ },
+ "known": [],
+ "itinerary": {
+  "id": "83f1e6f7c189",
+  "source": {
+   "kind": "built",
+   "skeleton": "into-the-wild"
+  },
+  "name": "Into the Wild",
+  "plainLine": "Safaris, elephants and rainforest, with a short rest in the old cities or hills.",
+  "start": null,
+  "month": 0,
+  "totalNights": 8,
+  "stays": [
+   {
+    "stop": "airport",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "yala",
+    "nights": 3,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "kitulgala",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "polonnaruwa",
+    "nights": 2,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "airport",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   }
+  ],
+  "days": [
+   {
+    "n": 1,
+    "stop": "airport",
+    "from": "airport",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "anawilundawa-birdwatching",
+      "slot": "sunrise",
+      "minutes": 180,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "stop": "yala",
+    "from": "airport",
+    "driveMin": 350,
+    "items": []
+   },
+   {
+    "n": 3,
+    "stop": "yala",
+    "from": "yala",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "yala",
+      "slot": "sunrise",
+      "minutes": 720,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "stop": "yala",
+    "from": "yala",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "bundala",
+      "slot": "sunrise",
+      "minutes": 240,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "stop": "kitulgala",
+    "from": "yala",
+    "driveMin": 350,
+    "items": []
+   },
+   {
+    "n": 6,
+    "stop": "polonnaruwa",
+    "from": "kitulgala",
+    "driveMin": 300,
+    "items": []
+   },
+   {
+    "n": 7,
+    "stop": "polonnaruwa",
+    "from": "polonnaruwa",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "hurulu",
+      "slot": "sunrise",
+      "minutes": 180,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "stop": "airport",
+    "from": "polonnaruwa",
+    "driveMin": 280,
+    "items": []
+   },
+   {
+    "n": 9,
+    "stop": "airport",
+    "from": "airport",
+    "driveMin": 0,
+    "items": []
+   }
+  ],
+  "provisional": [
+   "minneriya: closed in the trip's month, hurulu instead"
+  ],
+  "substitutions": [
+   {
+    "kind": "mustDo",
+    "ref": "minneriya",
+    "replacedBy": "hurulu",
+    "reason": "closed",
+    "authority": "rule"
+   }
+  ],
+  "unresolved": [],
+  "rulesVersion": "2.12.0",
+  "dataVersion": "4762248d68ce",
+  "algoVersion": "2.6.0"
+ }
+}

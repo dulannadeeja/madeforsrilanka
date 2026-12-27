@@ -122,6 +122,8 @@ const nightsAt = (it: Itinerary) => {
 };
 
 const AIRPORT = "airport";
+/** The free-time mark of a protected free day (the scheduler's FREE item). */
+const FREE = "free";
 const DECIDED_SHAPE = "decisions.md 2026-12-27 (WP1-07, audit A10, R12.04, Q12.2; builder, to confirm with Dulan)";
 
 /** The day's time line (decisions.md 2026-12-06, as day-order.ts): slots from 6, 9, 12, 15 and 18 o'clock; 180 minutes each, the
@@ -181,9 +183,10 @@ export const HARD: HardRule[] = [
     check: (it) => it.days.filter((d) => { const ids = d.items.filter((i) => i.kind !== "free").map((i) => i.thing); return new Set(ids).size !== ids.length; }).map((d) => `day ${d.n}`),
   },
   {
-    id: "freeDayFree", kind: "hard", ref: "—", decided: DECIDED_SHAPE + "; the free day: S03-10, decisions.md 2026-12-18 (Task 6) and 2026-12-20 (WP1-05: the free day stays free)",
-    says: "A protected free day holds nothing else: no thing is planned on it.",
-    check: (it) => it.days.filter((d) => d.items.some((i) => i.kind === "free") && d.items.some((i) => i.kind !== "free")).map((d) => `day ${d.n}`),
+    id: "freeDayFree", kind: "hard", ref: "—", decided: DECIDED_SHAPE + "; the free day: S03-10, decisions.md 2026-12-18 (Task 6) and 2026-12-20 (WP1-05: the free day stays free); the free mark: decisions.md 2026-12-27 (WP1-10; builder, to confirm with Dulan)",
+    says: "A protected free day holds nothing else: no thing is planned on it. The free mark is only the free mark: a thing marked as free time is a thing on a free day.",
+    // WP1-10 (corruption suite): the other rules skip free time, so a thing marked "free" would pass them all (on the departure day too)
+    check: (it) => it.days.filter((d) => d.items.some((i) => i.kind === "free") && d.items.some((i) => i.kind !== "free" || i.thing !== FREE)).map((d) => `day ${d.n}`),
   },
   {
     id: "departureDayEmpty", kind: "hard", ref: "H14", decided: DECIDED_SHAPE + "; the flight home: decisions.md 2026-12-18 (Task 6: nothing on the last day) and 2026-12-20 (WP1-05: the flight home is never used)",
