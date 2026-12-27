@@ -18,6 +18,14 @@ export type Route = {
 const AIRPORT = "airport";
 /** Short trips (3-4 nights) stay in one or two of these regions near the airport (Dulan 2026-12-17 Q2, S08-08). */
 const SHORT_REGIONS = ["culture", "south-coast", "hills"];
+/** Short trips have no route type up to these nights. */
+const SHORT_MAX = 4;
+/**
+ * The last search for a first-tile stop (`shortOnly`; Dulan 2026-12-19, N-1: the first choice wins) uses short routes up to these
+ * nights, in the short regions and the regions of the needed stops (WP1-13, defect N1; builder, to confirm with Dulan): at 5 nights
+ * no route type with old cities fits once the airport nights are added, and no short region has a safari base.
+ */
+export const SHORT_FIRST_TILE_MAX = 6;
 
 // two: the stage may take a second base; cluster: for the region's two clusters (else only when the nights need it)
 type Stage = { region: string; min: number; max: number; two: boolean; cluster: boolean };
@@ -28,6 +36,8 @@ type Partial = { v: Variant; i: number; bases: Base[]; stageNights: { min: numbe
 type Ctx = {
   p: Profile; nights: number; k: Knowledge; legs: Map<string, KLeg>; near: Record<string, Near[]>;
   cand: Record<string, string[]>; reqs: string[][]; shortest: Map<string, number>;
+  /** short routes (no route type): up to `max` nights, in these regions; `only`: no route type, and none of the usual short routes */
+  short: { max: number; regions: string[]; only: boolean };
 };
 export type SearchOptions = { beamWidth: number; limit: number };
 /**
@@ -52,19 +62,26 @@ export const ROUTE_FAMILIES: readonly { season: boolean; stretch: boolean }[] = 
  * `stats` (optional) tells the caller whether the limit cut the list (planTrips' `searchComplete`); the routes do not change.
  * `need` (optional): one of these stops must be a base, as an asked stop must (planTrips' search for a first-tile stop after a cut
  * list; review I-1 of Dulan's answer 2).
+ * `shortOnly` (with `need`): only the short routes the usual search does not have: up to SHORT_FIRST_TILE_MAX nights, also in the
+ * needed stops' regions (planTrips' last search for a first-tile stop; WP1-13, N1).
  */
-export function candidateRoutes(p: Profile, k: Knowledge, stats?: SearchStats, need?: string[], from = 0): Route[] {
-  return searchRoutes(p, k, { beamWidth: SOFT.beamWidth.value, limit: SOFT.candidateLimit.value }, stats, need, from);
+export function candidateRoutes(p: Profile, k: Knowledge, stats?: SearchStats, need?: string[], from = 0, shortOnly = false): Route[] {
+  return searchRoutes(p, k, { beamWidth: SOFT.beamWidth.value, limit: SOFT.candidateLimit.value }, stats, need, from, shortOnly);
 }
 
 /**
  * The search itself; tests run it with `beamWidth: Infinity` as the full search. `from`: the first family of ROUTE_FAMILIES to try
  * (0 = all; the families before it gave routes that did not pass the checker; WP1-09).
  */
-export function searchRoutes(p: Profile, k: Knowledge, o: SearchOptions, stats?: SearchStats, need?: string[], from = 0): Route[] {
+export function searchRoutes(p: Profile, k: Knowledge, o: SearchOptions, stats?: SearchStats, need?: string[], from = 0, shortOnly = false): Route[] {
   if (p.nights == null) throw new RangeError("candidateRoutes needs the trip's nights; set them first");
   const c = context(p, p.nights, k);
   if (need) c.reqs.push(need);
+  if (need && shortOnly) {
+    // the last first-tile search: short routes also at 5-6 nights, and in the needed stops' regions (WP1-13, N1)
+    const own = [...new Set(need.map((s) => k.stops[s]?.region).filter((r): r is string => !!r && r !== "gateway" && !SHORT_REGIONS.includes(r)))].sort();
+    c.short = { max: SHORT_FIRST_TILE_MAX, regions: [...SHORT_REGIONS, ...own], only: true };
+  }
   // Skeletons out of season are used only when no in-season route is found (S06-08). A skeleton is stretched with second
   // bases (Q2) only when no route fits the nights without it: trips no route type covers, or a needed stop only a shorter
   // route type has (controller ruling 2026-12-18).
@@ -130,7 +147,7 @@ function context(p: Profile, nights: number, k: Knowledge): Ctx {
     // a must-do we do not plan (unknown, hidden, unchecked) needs no stop: the scheduler says "no longer offered" (final review M2)
     ...p.mustDo.filter((id) => k.things[id] && plannable(k.things[id])).map((id) => { const t = k.things[id]; return [...new Set([t.stop, t.driveStop, ...Object.keys(t.drives)].filter((s): s is string => !!s))]; }),
   ];
-  return { p, nights, k, legs, near, cand, reqs, shortest: new Map() };
+  return { p, nights, k, legs, near, cand, reqs, shortest: new Map(), short: { max: SHORT_MAX, regions: SHORT_REGIONS, only: false } };
 }
 
 const minN = (c: Ctx, s: string) => Math.max(1, c.k.stops[s].minNights ?? 1);
@@ -150,7 +167,7 @@ const clusterCount = (k: Knowledge, region: string) => Object.values(k.clusters)
 function variants(c: Ctx, stretch: boolean): Variant[] {
   const { k, p, nights } = c;
   const out: Variant[] = [];
-  for (const id of Object.keys(k.skeletons).sort()) {
+  for (const id of c.short.only ? [] : Object.keys(k.skeletons).sort()) {
     const sk = k.skeletons[id];
     const inSeason = p.month == null || sk.months.includes(p.month);
     const gateMax = sk.stages.filter((g) => g.region === "gateway").reduce((a, g) => a + g.maxNights, 0);
@@ -171,11 +188,13 @@ function variants(c: Ctx, stretch: boolean): Variant[] {
       }
     }
   }
-  if (nights <= 4) {
+  if (nights <= c.short.max) {
     const one = (region: string): Stage => ({ region, min: 1, max: nights, two: false, cluster: false });
-    for (const a of SHORT_REGIONS) {
-      out.push({ skeleton: `short:${a}`, direction: "linear", stages: [one(a)], inSeason: true, needs: false });
-      for (const b of SHORT_REGIONS) if (a !== b) out.push({ skeleton: `short:${a}+${b}`, direction: "linear", stages: [one(a), one(b)], inSeason: true, needs: false });
+    // shortOnly at 3-4 nights: the usual short routes were already searched, so only those with a new region
+    const fresh = (rs: string[]) => !(c.short.only && nights <= SHORT_MAX && rs.every((r) => SHORT_REGIONS.includes(r)));
+    for (const a of c.short.regions) {
+      if (fresh([a])) out.push({ skeleton: `short:${a}`, direction: "linear", stages: [one(a)], inSeason: true, needs: false });
+      for (const b of c.short.regions) if (a !== b && fresh([a, b])) out.push({ skeleton: `short:${a}+${b}`, direction: "linear", stages: [one(a), one(b)], inSeason: true, needs: false });
     }
   }
   return out;

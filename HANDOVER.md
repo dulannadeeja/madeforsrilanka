@@ -30,11 +30,11 @@ Change order: `decisions.md` → `website/DESIGN.md` → `app/`.
 | Item | State |
 | --- | --- |
 | Current work | **Kotiya 2.0, WP1 (correctness)**, on branch `feat/kotiya-2-wp1`, pushed. Worktree used: `/home/user/mfsl-p3` |
-| Branch vs `development` | The WP0 report (`research/kotiya-2/wp0/`), Dulan's WP0 answers, WP1-01 to WP1-12. **Pull request #126 is open** (target `development`; Dulan merges); new WP1 commits are pushed to the same branch |
+| Branch vs `development` | The WP0 report (`research/kotiya-2/wp0/`), Dulan's WP0 answers, WP1-01 to WP1-13. **Pull request #126 is open** (target `development`; Dulan merges); new WP1 commits are pushed to the same branch |
 | Merged earlier | PRs #121–#125: Kotiya 1 clean-up and freeze, Kotiya 2.0 phases 1–3 (the new engine in `app/src/lib/kotiya/`) |
 | Live site | Still runs **Kotiya 1**. No guest page uses Kotiya 2.0 yet |
 | Database | Neon. It was **over its quota** on 2026-12-19: the live `/plan` gave an error 500. Fixing it is Dulan's action (plan or quota), not ours. The live database is never re-seeded |
-| Tests | `npm run check`: 113 files, 1,721 tests pass; `npm run build` passes (WP1-12 review 2) |
+| Tests | `npm run check`: 114 files pass (WP1-13, run in two parts: lint and types, `src/lib/kotiya`, the rest); `npm run build` passes |
 | Speed | Kotiya 2.0 benchmarks: about 425–470 ms per plan (half of them faster), slowest about 1.2 s; target under 2 s |
 | Booking | Closed on the live site until `BOOKING_OPEN=1`. PayHere in test mode |
 | Trips | 31+ live trips. Hotels, prices, tickets, treatments are **samples** |
@@ -44,7 +44,7 @@ Change order: `decisions.md` → `website/DESIGN.md` → `app/`.
 Kotiya 1 (`app/src/lib/match.ts`, `planner.ts`, `kotiya-rules.ts`) is **live and frozen**; its guard is `app/src/lib/kotiya-freeze.test.ts`. Do not change it.
 Kotiya was **unfrozen on 2026-12-16** only for the Kotiya 2.0 rebuild in `app/src/lib/kotiya/`. **No AI in Kotiya** (Dulan 2026-12-15).
 
-**The engine:** answers → `profile/` → `routing/` → `nights/` → `schedule/days.ts` (+ `timeline.ts`, `slot-day.ts`) → `validate/rules.ts` (the independent checker, hard rules) → `repair/repair.ts` → `rank/` → `explain/`. Entry: `planTrips(answers, k)` in `plan.ts`; knowledge: `loadKnowledge(await getDb())`. Versions in `version.ts` (rules 2.14.1, algorithm 2.7.2); the rule registry hash is pinned in `rules/registry.test.ts` (update both when a rule changes).
+**The engine:** answers → `profile/` → `routing/` → `nights/` → `schedule/days.ts` (+ `timeline.ts`, `slot-day.ts`) → `validate/rules.ts` (the independent checker, hard rules) → `repair/repair.ts` → `rank/` → `explain/`. Entry: `planTrips(answers, k)` in `plan.ts`; knowledge: `loadKnowledge(await getDb())`. Versions in `version.ts` (rules 2.14.1, algorithm 2.8.0); the rule registry hash is pinned in `rules/registry.test.ts` (update both when a rule changes).
 
 **The plan:** `research/kotiya-2/wp0/` (README = progress table; `05-plan.md` §4 = the WP1–WP7 backlog; `07-defects.md` = the audit faults A01–A16, N1–N3, T1, T7; `evidence/` = tests that reproduce them).
 
@@ -64,8 +64,9 @@ Kotiya was **unfrozen on 2026-12-16** only for the Kotiya 2.0 rebuild in `app/sr
 | WP1-10 | Done | Corruption suite (`validate/corrupt/`): 10 saved base trips, 172 named breaks, each refused with its rule id; every hard rule has a case (a new rule needs one); a rule switched off fails at least one case. Gap fixed: a thing marked as free time passed every rule (`freeDayFree`, rules 2.12.0). Known limits (taken as given, or no rule yet) listed in `cases.ts` `LIMITS` (R12.04, A14) |
 | WP1-11 | Done | Beach limit: the 6-night beach limit is a Kotiya 2.0 rule value (`SOFT.beachStay`), in the registry hash; Kotiya 1's run-time `RULES.beachStay` no longer moves Kotiya 2.0; a test keeps the two equal (Q01.5, rules 2.13.0). 0 of 766 grid answers change |
 | WP1-12 | Done | Tourism correctness (panel F-16 to F-19, N9): every picked tile is served (its kind of stop and a planned thing with it as main tag; Beaches: the stop) or has a typed reason (`tile`: noStop, noneNear, noFit), checked by the new rule `tileServed`; a tile Best match does not serve is a conflict (`tileNoStop`, `tileNoneNear`, `tileNoFit`) and the status is "alternatives", not "exact"; the reason line counts only things whose main tag is the tile ("{days} of your days have something for {tile}"); the season line says when the route type is out of season (`seasonRoute`); names and plain lines say "safari", "leopards", "elephants", "wildlife", "rainforest", "Wilpattu" or "lagoon" only with a planned thing that does it (a safari needs a park drive, `SAFARI_THINGS`; 0 of 1,864 grid options promise something not planned; 354 before); a picked tile with nothing planned gets no try beyond the guest's pace (Dulan 2026-12-27, "Keep Relaxed limits") (rules 2.14.1, algorithm 2.7.2). Grid: 0 of 766 answers change a trip, 63 change status, 68 get a tile line |
-| **WP1-13** | **Next** | First choice kept at short trips (N1, A14) |
-| WP1-14 … 16 | To do | N2, N3, T1/T7. See `05-plan.md` §4 and the owner answers below |
+| WP1-13 | Done | First choice on short trips (N1, A14): when the search with a first-tile stop needed still gives none, a last search uses short routes up to 6 nights (before 4), also in the needed stops' regions (for wildlife: the parks and the north-west); a 5–6 night short route is "Island Days, Your Way" (builder, to confirm with Dulan). Benchmarks pass only for the right reason (asked nights, first-tile stop, tiles, status, own oracle, a must-do run): 31/31. Grid: 25 of 766 answers change a trip, all gain the first-tile stop, 20 alternatives → exact, 0 change nights (algorithm 2.8.0) |
+| **WP1-14** | **Next** | An asked stop never moves the nights far (N2) |
+| WP1-15 … 16 | To do | N3, T1/T7. See `05-plan.md` §4 and the owner answers below |
 
 **Owner answers that WP1 must follow** (decisions.md 2026-12-19): Q5 must-do vs first choice → show both (Best match keeps the must-do, another option keeps the first choice; WP1-16). Q6 asked stop does not fit → Best match keeps the nights without the stop, another option adds the nights (WP1-14). Q7 an Ayurveda treatment named as a must-do is planned even without the Ayurveda tile (WP1-16).
 

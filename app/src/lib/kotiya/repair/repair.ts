@@ -23,6 +23,9 @@ const MAX_ROUNDS = 5;
 const SLOTS = ["sunrise", "morning", "midday", "afternoon", "evening"];
 /** A short route (3-4 nights, `short:<region>[+<region>]`) has no skeleton row: it is named here (builder; to confirm with Dulan). */
 export const SHORT_NAME = "A Short Escape";
+/** "A Short Escape" is for very short trips, 3-4 nights (Dulan 2026-12-19, question 3); a longer short route (5-6 nights, WP1-13) is a
+ * trip no route type's nights fit, so it gets the neutral name (builder, to confirm with Dulan). */
+const SHORT_NAME_MAX = 4;
 /** A route stretched outside its route type's nights gets this neutral name (final review I3; builder, to confirm with Dulan). */
 export const OTHER_NAME = "Island Days, Your Way";
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
@@ -141,7 +144,7 @@ export function regionLine(nights: number, ids: string[], own: Record<string, st
  * its range, its hotels fit the line ("one or two bases" means at most 2 hotels) and the line names no region the trip has no stay
  * in (answer 3: an optional stage left out). Otherwise the line is made from the regions in plain words, as for short routes
  * ("10 nights in the old cities, the hills and on the south coast."); the feeling name stays when the nights are inside the range,
- * else a neutral one. A short route is "A Short Escape" with that line.
+ * else a neutral one. A short route is "A Short Escape" with that line (at 5-6 nights the neutral name; WP1-13).
  */
 function naming(r: Route, nights: number, k: Knowledge, days: ItineraryDay[]): { name: string; plainLine: string } {
   const sk = k.skeletons[r.skeleton];
@@ -165,7 +168,7 @@ function naming(r: Route, nights: number, k: Knowledge, days: ItineraryDay[]): {
     ...(acts.has("safari") ? {} : { wildlife: named("wildlife", "the south-east") }),
     ...(acts.has("rainforest") ? {} : { rainforest: named("rainforest", "the south-west") }),
   };
-  return { name: !sk ? SHORT_NAME : name, plainLine: regionLine(nights, ids, own) };
+  return { name: !sk ? (nights <= SHORT_NAME_MAX ? SHORT_NAME : OTHER_NAME) : name, plainLine: regionLine(nights, ids, own) };
 }
 
 /**

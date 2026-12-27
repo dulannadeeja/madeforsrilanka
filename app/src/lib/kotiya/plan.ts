@@ -7,7 +7,7 @@ import { guestOf, toProfile, type Answers, type Profile } from "./profile/profil
 import { pickThree } from "./rank/pick";
 import { scoreItinerary, type Score } from "./rank/score";
 import { buildItinerary } from "./repair/repair";
-import { ROUTE_FAMILIES, candidateRoutes, nearThings, type Route, type SearchStats } from "./routing/routes";
+import { ROUTE_FAMILIES, SHORT_FIRST_TILE_MAX, candidateRoutes, nearThings, type Route, type SearchStats } from "./routing/routes";
 import { SOFT } from "./rules/soft";
 import type { Itinerary, Unresolved } from "./types";
 import { FIRST_TILE_STOPS, hasFirstTileStop, stopKey } from "./validate/rules";
@@ -56,11 +56,11 @@ function spent(acc: Acc): boolean {
  * One route search, counted, with its cuts recorded (the found list cut to candidateLimit; partial routes dropped by the beam).
  * `from`: the first route family to try; `family`: the family that gave the routes (-1: none, or the budget is spent).
  */
-function search1(p: Profile, k: Knowledge, acc: Acc, need?: string[], from = 0): { routes: Route[]; family: number } {
+function search1(p: Profile, k: Knowledge, acc: Acc, need?: string[], from = 0, shortOnly = false): { routes: Route[]; family: number } {
   if (spent(acc)) return { routes: [], family: -1 };
   acc.searches++;
   const stats: SearchStats = { found: 0, beamPruned: 0 };
-  const routes = candidateRoutes(p, k, stats, need, from);
+  const routes = candidateRoutes(p, k, stats, need, from, shortOnly);
   if (stats.found > SOFT.candidateLimit.value) acc.truncation.add("candidateLimit");
   if ((stats.beamPruned ?? 0) > 0) acc.truncation.add("beam");
   return { routes, family: stats.family ?? -1 };
@@ -106,6 +106,13 @@ function attempt(p0: Profile, n: number, k: Knowledge, acc: Acc, only?: Set<stri
       acc.diagnostics.push({ stage: "routing", at: `nights ${n}`, detail: `no trip with a first-tile stop; searched again with one needed${label}` });
       // counted and its cuts recorded like any search (WP1-06, audit A07: this search passed no stats)
       out.push(...families(routeP, `${label}, first-tile stop needed`, firstStops));
+      // Still none: the short routes the usual search does not have, up to 6 nights and also in the regions of those stops (WP1-13,
+      // defect N1: "history first" at 5 nights fit no route type once the airport nights are added; "wildlife first" at 3 nights had
+      // no short region with a safari base). Last, so a guest whose first choice a route type already keeps gets the same trip.
+      if (!out.some((c) => hasFirstTileStop(c.it.stays, k, tile!)) && n <= SHORT_FIRST_TILE_MAX) {
+        acc.diagnostics.push({ stage: "routing", at: `nights ${n}`, detail: `no trip with a first-tile stop; searched the short routes with one needed${label}` });
+        out.push(...families(routeP, `${label}, first-tile stop needed, short routes`, firstStops, true));
+      }
     }
     return out;
   };
@@ -117,12 +124,12 @@ function attempt(p0: Profile, n: number, k: Knowledge, acc: Acc, only?: Set<stri
   // The later families share half the work budget (RESERVE): the other half stays for what comes after them (the must-do stops
   // let go, the nights near the asked ones), most of what they had before WP1-09 (review: up to 4 families could use the whole budget at the
   // asked nights, so a trip at other nights the planner found before was no longer reached).
-  const families = (routeP: Profile, label: string, need?: string[]): Cand[] => {
+  const families = (routeP: Profile, label: string, need?: string[], shortOnly = false): Cand[] => {
     const tried = new Set<string>();
     const fits = (f: number) => !only || [...only].some((id) => (p.month == null || !!k.skeletons[id]?.months.includes(p.month)) === ROUTE_FAMILIES[f].season);
     const half = SOFT.workBudget.value * RESERVE;
     for (let from = 0; ;) {
-      const { routes, family } = search1(routeP, k, acc, need, from);
+      const { routes, family } = search1(routeP, k, acc, need, from, shortOnly);
       // the first search is as it always was (its "no route" diagnostic too); a later family that gives no route ends the search
       if (from > 0 && family < 0) return [];
       const fresh = routes.filter((r) => !tried.has(routeText(r)));
