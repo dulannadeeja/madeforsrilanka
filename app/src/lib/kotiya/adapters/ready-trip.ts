@@ -10,7 +10,7 @@ import type { Knowledge } from "../knowledge/types";
 import { legOf } from "../knowledge/load";
 import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
 import { slotDay } from "../schedule/slot-day";
-import { loadData } from "../validate/rules";
+import { loadData } from "../schedule/load";
 
 /** Which night of a stay each thing is on, as the trip page spreads them (spreadLoad in day-load.ts): the road is on night 1,
  * the biggest thing first, each to the first night with room, else the least loaded. */

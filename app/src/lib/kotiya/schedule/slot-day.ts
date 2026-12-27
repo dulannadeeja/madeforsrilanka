@@ -5,7 +5,7 @@ import { REPLACES_DRIVE, thingLoad } from "@/lib/trips/day-load";
 import type { Knowledge, KThing } from "../knowledge/types";
 import { SOFT } from "../rules/soft";
 import type { ItineraryDay } from "../types";
-import { loadData, roadOf } from "../validate/rules";
+import { loadData, roadOf } from "./load";
 import { arrivalHour, assignSlots, slotIndex, type TimeItem } from "./timeline";
 
 /** The thing is listed at the stop: its own stop, or a side trip from it of at most sideTripMax (the checker reads it the same way). */

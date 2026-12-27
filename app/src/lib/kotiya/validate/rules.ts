@@ -2,12 +2,11 @@
 // Itinerary, the Knowledge and the Guest: it never calls the engine that built the trip (S10-06).
 import type { CommitKind, Itinerary, ItineraryDay, MissReason, Substitution, Unresolved } from "../types";
 import { CHILD_UNDER, closedIn, kidsOk, plannable, type Knowledge, type KStop, type KThing } from "../knowledge/types";
-import { legOf } from "../knowledge/load";
 import { monthOfDay } from "../dates";
 import { RULES } from "@/lib/kotiya-rules";
 import { SOFT } from "../rules/soft";
-import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, spreadLoad, thingLoad, type LoadData } from "@/lib/trips/day-load";
-import { TRAIN_STATION, type Leg } from "@/lib/trips/days";
+// The checker's own day counting and road lookup (WP1-07, audit A10): never the builder's day-load.ts or schedule/load.ts.
+import { DAY_MAX, DRIVE_MAX, TRAIN, dayCost, findLeg, legMinutes, roadLegs, roadMinutes, thingCost, trainDay } from "./count";
 
 // ages: empty list = no age check, so planners must always send every guest's age
 // The optional fields are the new answers (needs, stops, first tile, chips, early flight); old callers leave them out and no rule fires.
@@ -123,38 +122,13 @@ const nightsAt = (it: Itinerary) => {
 };
 
 const AIRPORT = "airport";
-/** The Ella train replaces the road only on the day into Ella. */
-const TRAIN_TO = "ella";
+const DECIDED_SHAPE = "decisions.md 2026-12-27 (WP1-07, audit A10, R12.04, Q12.2; builder, to confirm with Dulan)";
 
 /** The day's time line (decisions.md 2026-12-06, as day-order.ts): slots from 6, 9, 12, 15 and 18 o'clock; 180 minutes each, the
  * evening 240 (one outing up to 300); the drive leaves at 8 am. The checker's own copy of these facts (WP1-04). */
 const T_SLOTS = ["sunrise", "morning", "midday", "afternoon", "evening"], T_START = [6, 9, 12, 15, 18], T_MINUTES = [180, 180, 180, 180, 240], T_LEAVE = 8;
 
 const thingsOf = (it: Itinerary) => it.days.flatMap((d) => d.items.map((i) => ({ id: i.thing, day: d.n, stop: d.stop })));
-
-/** The day's data in the shape the trip page counts with (day-load.ts): legs both ways, the stops' coordinates, the things' own
- * time and map points. */
-export function loadData(k: Knowledge): LoadData {
-  const legs: Record<string, Leg> = {};
-  for (const l of k.legs) { legs[l.a + "|" + l.b] = { km: l.km, minutes: l.minutes }; legs[l.b + "|" + l.a] = { km: l.km, minutes: l.minutes }; }
-  const things: LoadData["things"] = {};
-  // a thing's own minutes (Kotiya 2.0 data) win over its label: the Ella train is 210 minutes, its "7 h" label stays for
-  // today's site (Dulan 2026-12-19, answer 5); the day-load rule reads "<n> min" as n minutes
-  for (const x of Object.values(k.things)) things[x.id] = { timeText: x.minutes != null ? `${x.minutes} min` : x.timeText, driveStop: x.driveStop, driveMinutes: x.driveMinutes };
-  const coords: LoadData["coords"] = {}, points: NonNullable<LoadData["points"]> = {};
-  for (const s of Object.values(k.stops)) coords[s.id] = s.lat != null && s.lng != null ? [s.lat, s.lng] : null;
-  for (const x of Object.values(k.things)) points[x.id] = { lat: x.lat, lng: x.lng };
-  return { legs, coords, things, points };
-}
-
-/** The minutes of road of a day, counted like dayLimit. On the day into Ella with the train, the road is only the drive to the
- * station near Nuwara Eliya (Kotiya 1's dayDrive; controller ruling 2026-12-18); a train on any other day replaces nothing. */
-export const roadOf = (d: ItineraryDay, k: Knowledge) => {
-  if (!d.from || d.from === d.stop) return 0;
-  const train = d.stop === TRAIN_TO && d.items.some((i) => i.kind !== "free" && REPLACES_DRIVE.has(i.thing));
-  if (train) return d.from === TRAIN_STATION ? 0 : (legOf(k, d.from, TRAIN_STATION)?.minutes ?? 0);
-  return legOf(k, d.from, d.stop)?.minutes ?? 0;
-};
 
 const moves = (it: Itinerary) => it.days.filter((d) => d.from && d.from !== d.stop);
 
@@ -174,6 +148,73 @@ export const HARD: HardRule[] = [
     says: "Every stop in the trip is a stop we know.",
     check: (it, k) => [...new Set([...it.stays.map((s) => s.stop), ...it.days.flatMap((d) => [d.stop, ...(d.from ? [d.from] : [])])])].filter((s) => !k.stops[s]),
   },
+  // The trip's shape (WP1-07, audit A10, N5; R12.04, Q12.2): the checker counts the days itself and never trusts a number the
+  // builder wrote. decisions.md 2026-12-27 (builder, to confirm with Dulan).
+  {
+    id: "dayCount", kind: "hard", ref: "H01", decided: DECIDED_SHAPE,
+    says: "A trip of N nights has N + 1 days: one day per night and the departure day.",
+    check: (it) => (it.days.length === it.totalNights + 1 ? [] : ["days"]),
+  },
+  {
+    id: "dayNumbers", kind: "hard", ref: "—", decided: DECIDED_SHAPE,
+    says: "The days are numbered 1, 2, 3 … in order, with no gap and no number twice.",
+    check: (it) => [...new Set(it.days.filter((d, i) => d.n !== i + 1).map((d) => `day ${d.n}`))],
+  },
+  {
+    id: "daysFollowStays", kind: "hard", ref: "H01", decided: DECIDED_SHAPE,
+    says: "Every stay has a whole number of nights, at least 1, and the days follow the stays in order: each night's day sleeps at its stay's stop, and the last day ends at the airport.",
+    check: (it) => {
+      const bad = it.stays.filter((s) => !Number.isInteger(s.nights) || s.nights < 1).map((s) => `stay ${s.stop}`);
+      const want = [...it.stays.flatMap((s) => Array.from({ length: Number.isInteger(s.nights) && s.nights > 0 ? s.nights : 0 }, () => s.stop)), AIRPORT];
+      for (let i = 0; i < Math.max(want.length, it.days.length); i++) if (it.days[i]?.stop !== want[i]) bad.push(`day ${i + 1}`);
+      return [...new Set(bad)];
+    },
+  },
+  {
+    id: "continuity", kind: "hard", ref: "—", decided: DECIDED_SHAPE,
+    says: "Each day starts where the day before slept (day 1 at the airport): no day jumps to another place. A day with no start stays where it slept.",
+    check: (it) => it.days.filter((d, i) => (d.from ?? d.stop) !== (i === 0 ? AIRPORT : it.days[i - 1].stop)).map((d) => `day ${d.n}`),
+  },
+  {
+    id: "oneEachDay", kind: "hard", ref: "—", decided: DECIDED_SHAPE + "; audit N5",
+    says: "No thing is planned twice on one day.",
+    check: (it) => it.days.filter((d) => { const ids = d.items.filter((i) => i.kind !== "free").map((i) => i.thing); return new Set(ids).size !== ids.length; }).map((d) => `day ${d.n}`),
+  },
+  {
+    id: "freeDayFree", kind: "hard", ref: "—", decided: DECIDED_SHAPE + "; the free day: S03-10, decisions.md 2026-12-18 (Task 6) and 2026-12-20 (WP1-05: the free day stays free)",
+    says: "A protected free day holds nothing else: no thing is planned on it.",
+    check: (it) => it.days.filter((d) => d.items.some((i) => i.kind === "free") && d.items.some((i) => i.kind !== "free")).map((d) => `day ${d.n}`),
+  },
+  {
+    id: "departureDayEmpty", kind: "hard", ref: "H14", decided: DECIDED_SHAPE + "; the flight home: decisions.md 2026-12-18 (Task 6: nothing on the last day) and 2026-12-20 (WP1-05: the flight home is never used)",
+    says: "Nothing is planned on the departure day (the last day, the drive to the flight home).",
+    check: (it) => { const d = it.days[it.days.length - 1]; return d && d.items.some((i) => i.kind !== "free") ? [`day ${d.n}`] : []; },
+  },
+  {
+    id: "knownHotel", kind: "hard", ref: "H02", decided: DECIDED_SHAPE,
+    says: "A stay's hotel is not chosen yet (none) or is a hotel we know at that stop.",
+    check: (it, k) => [...new Set(it.stays.filter((s) => s.hotel != null && k.hotels?.[s.hotel]?.stop !== s.stop).map((s) => s.hotel as string))],
+  },
+  {
+    id: "monthRange", kind: "hard", ref: "—", decided: DECIDED_SHAPE + "; months 0–11: decisions.md 2026-12-19 (WP1-01)",
+    says: "The trip's month is not set, or a whole number from 0 (January) to 11 (December).",
+    check: (it) => (it.month == null || (Number.isInteger(it.month) && it.month >= 0 && it.month <= 11) ? [] : ["month"]),
+  },
+  {
+    id: "roadKnown", kind: "hard", ref: "H03", decided: DECIDED_SHAPE,
+    says: "Every road a day drives is a measured road leg (on the train day into Ella, the drive to the station). An unknown road is a fault, never 0 minutes.",
+    check: (it, k) => it.days.filter((d) => roadLegs(d).some(([a, b]) => legMinutes(k, a, b) == null)).map((d) => `day ${d.n}`),
+  },
+  {
+    id: "driveMinTrue", kind: "hard", ref: "—", decided: DECIDED_SHAPE + "; train-day exception until WP1-08 (audit A08)",
+    says: "Each day's drive minutes are the minutes of road the checker counts for it. Until WP1-08: on the train day into Ella the whole road from the start to Ella is also accepted (the drive minutes today show the whole road, not the drive to the station).",
+    check: (it, k) => it.days.filter((d) => {
+      const own = roadMinutes(d, k);
+      if (own == null || d.driveMin === own) return false; // an unknown road is roadKnown's
+      // TRAIN_DAY_WHOLE_ROAD: the one exception, removed by WP1-08 (A08), when driveMin becomes the real road
+      return !(trainDay(d) && d.driveMin === legMinutes(k, d.from as string, d.stop));
+    }).map((d) => `day ${d.n}`),
+  },
   {
     id: "stopNights", kind: "conditional", ref: "C01, C02", decided: "S02-04, S02-05, S07-02; airport per stay: controller ruling 2026-12-18, to confirm with Dulan",
     says: "Nights at a stop stay between its minimum and maximum. Over the maximum only when the maximum is not strict and the trip gives the typed reason (longStay). The airport is a gateway visited at both ends: each airport stay is checked on its own.",
@@ -191,29 +232,22 @@ export const HARD: HardRule[] = [
   {
     id: "legAllowed", kind: "hard", ref: "H03", decided: "S05-02",
     says: "Every move between stops uses a road leg that is allowed.",
-    check: (it, k) => moves(it).filter((d) => !legOf(k, d.from as string, d.stop)?.allowed).map((d) => `day ${d.n}`),
+    check: (it, k) => moves(it).filter((d) => !findLeg(k, d.from as string, d.stop)?.allowed).map((d) => `day ${d.n}`),
   },
   {
     id: "dayLimit", kind: "hard", ref: "H04, H05", decided: "S05-03, S05-05, decisions.md 2026-12-17 point 5",
-    says: `A day is at most ${DAY_LIMIT / 60} hours and has at most ${DRIVE_LIMIT / 60} hours of driving (an airport day is judged too; airportDays asks less of it). On the day into Ella with the train, the road is the drive to the station near Nuwara Eliya; a train on any other day replaces no road.`,
+    says: `A day is at most ${DAY_MAX / 60} hours and has at most ${DRIVE_MAX / 60} hours of driving (an airport day is judged too; airportDays asks less of it). On the day into Ella with the train, the road is the drive to the station near Nuwara Eliya; a train on any other day replaces no road.`,
     check: (it, k) => {
-      const d0 = loadData(k);
-      return it.days.filter((d) => {
-        // "free" is protected free time, not a thing: the trip page has no such item, so it adds no load and is skipped.
-        const used = d.items.filter((i) => i.kind !== "free");
-        // the day into Ella with the train: only the drive to the station (Kotiya 1's dayDrive); the bags go on by road
-        const road = roadOf(d, k);
-        const loads = used.map((i) => thingLoad(i.thing, d.stop, d0, d.from ?? undefined));
-        return spreadLoad(road, loads, 1).over;
-      }).map((d) => `day ${d.n}`);
+      // the checker's own count (count.ts): the road (on the day into Ella with the train, only the drive to the station) + each
+      // thing; "free" is protected free time, not a thing. An unknown road adds nothing here: roadKnown fails that day.
+      return it.days.filter((d) => { const c = dayCost(d, k); return c.total > DAY_MAX || c.drive > DRIVE_MAX; }).map((d) => `day ${d.n}`);
     },
   },
   {
     id: "timeline", kind: "hard", ref: "H04", decided: "decisions.md 2026-12-19 (WP0 approved; WP1-04, audit A02, R03.06, Q08.2); slots and the 8 am start: decisions.md 2026-12-06 (day-order.ts)",
-    says: "Each day's things fit its time line: a fixed time is kept (its slot or its other slot) and has that slot alone, a slot never holds more than its minutes, nothing at the night's stop starts before the guest arrives (8 am + the road), a fixed-time thing on the road starts before then, and no thing is planned twice on one day.",
+    says: "Each day's things fit its time line: a fixed time is kept (its slot or its other slot) and has that slot alone, a slot never holds more than its minutes, nothing at the night's stop starts before the guest arrives (8 am + the road), and a fixed-time thing on the road starts before then (a thing twice on one day: oneEachDay).",
     check: (it, k) => {
       // The checker's own reading of the written slots (it does not reuse the scheduler's slot choice).
-      const data = loadData(k);
       const side = SOFT.sideTripMax.value;
       const bad: string[] = [];
       for (const d of it.days) {
@@ -221,12 +255,12 @@ export const HARD: HardRule[] = [
         if (!items.length) continue;
         const move = !!d.from && d.from !== d.stop;
         const near = (t: KThing) => t.stop === d.stop || (t.driveStop === d.stop && (t.driveMinutes ?? Infinity) <= side) || (t.drives[d.stop] ?? Infinity) <= side;
-        const dest = (id: string) => { const t = k.things[id]; return !move || (!!t && !REPLACES_DRIVE.has(id) && near(t)); };
-        const load = (id: string) => thingLoad(id, d.stop, data, move ? d.from! : undefined).total;
+        const dest = (id: string) => { const t = k.things[id]; return !move || (!!t && id !== TRAIN && near(t)); };
+        const load = (id: string) => thingCost(id, d.stop, k, move ? d.from : undefined).total;
         const onRoad = items.filter((i) => !dest(i.thing)).reduce((a, i) => a + load(i.thing), 0);
-        const arrive = move ? T_LEAVE + (roadOf(d, k) + onRoad) / 60 : 0;
+        const arrive = move ? T_LEAVE + ((roadMinutes(d, k) ?? 0) + onRoad) / 60 : 0;
         const used = T_MINUTES.map(() => 0), alone = T_MINUTES.map(() => 0), count = T_MINUTES.map(() => 0);
-        let ok = new Set(items.map((i) => i.thing)).size === items.length;
+        let ok = true;
         for (const i of items) {
           const t = k.things[i.thing];
           const s = T_SLOTS.indexOf(i.slot);
@@ -356,7 +390,7 @@ export const HARD: HardRule[] = [
     says: `The arrival day (day 1) and the departure day (the last day) have at most ${SOFT.airportDrive.value} minutes of road. With an early flight the last night is at the airport.`,
     check: (it, k, g) => {
       const ends = it.days.length ? [...new Set([it.days[0], it.days[it.days.length - 1]])] : [];
-      const long = ends.filter((d) => roadOf(d, k) > SOFT.airportDrive.value).map((d) => `day ${d.n}`);
+      const long = ends.filter((d) => (roadMinutes(d, k) ?? 0) > SOFT.airportDrive.value).map((d) => `day ${d.n}`);
       const last = it.stays[it.stays.length - 1];
       return g.earlyFlight && last?.stop !== "airport" ? [...long, "last night"] : long;
     },

@@ -11,7 +11,8 @@ import { guestOf, toProfile, type Answers, type Profile } from "../profile/profi
 import { SOFT } from "../rules/soft";
 import { candidateRoutes, nearThings, type Route } from "../routing/routes";
 import { splitNights } from "../nights/split";
-import { loadData, roadOf as checkerRoad } from "../validate/rules";
+import { loadData } from "../schedule/load";
+import { roadMinutes } from "../validate/count";
 import { validate } from "../validate/validate";
 import type { Itinerary, ItineraryDay } from "../types";
 import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
@@ -332,7 +333,7 @@ describe("scheduleDays (Kotiya 2.0 day scheduler, plan 2026-12-17 phase 3 task 6
     expect(day).toBeDefined();
     const l = loadOf(day!, k);
     // the checker's road of the day: the drive to the station near Nuwara Eliya (Kandy -> Nuwara Eliya)
-    expect(checkerRoad(day!, k) + l.total).toBeGreaterThan(p.dayCap); // over the Relaxed day: it used the second try
+    expect((roadMinutes(day!, k) ?? 0) + l.total).toBeGreaterThan(p.dayCap); // over the Relaxed day: it used the second try
     expect(l.total).toBeLessThanOrEqual(DAY_LIMIT);
     expect(l.drive).toBeLessThanOrEqual(DRIVE_LIMIT);
     expect(thingsIn(s)).toContain("tooth");

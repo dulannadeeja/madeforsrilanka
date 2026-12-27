@@ -9,7 +9,7 @@ import { legOf, loadKnowledge, type Db } from "../knowledge/load";
 import type { Knowledge } from "../knowledge/types";
 import { guestOf, toProfile, type Answers, type Profile } from "../profile/profile";
 import { candidateRoutes, type Route } from "../routing/routes";
-import { loadData } from "../validate/rules";
+import { loadData } from "../schedule/load";
 import { validate } from "../validate/validate";
 import type { Itinerary, ItineraryDay } from "../types";
 import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
@@ -374,8 +374,8 @@ describe("repair (S10-07, S10-08, S10-09)", () => {
     const it0: Omit<Itinerary, "id"> = {
       source: { kind: "built", skeleton: r.skeleton }, name: "x", plainLine: "", start: null, month: 0, totalNights: 6,
       stays: [{ stop: "mirissa", nights: 6, transport: "driver", hotel: null }],
-      days: [...Array.from({ length: 6 }, (_, i) => ({ n: i + 1, stop: "mirissa", from: i ? "mirissa" : "airport", driveMin: 0, items: [] })),
-        { n: 7, stop: "airport", from: "mirissa", driveMin: 0, items: [] }],
+      days: [...Array.from({ length: 6 }, (_, i) => ({ n: i + 1, stop: "mirissa", from: i ? "mirissa" : "airport", driveMin: i ? 0 : legOf(k, "airport", "mirissa")!.minutes, items: [] })),
+        { n: 7, stop: "airport", from: "mirissa", driveMin: legOf(k, "airport", "mirissa")!.minutes, items: [] }],
       provisional: [], substitutions: [], unresolved: [], rulesVersion: RULES_VERSION, dataVersion: k.version, algoVersion: ALGO_VERSION,
     };
     const bad = { id: itineraryId(it0), ...it0 };

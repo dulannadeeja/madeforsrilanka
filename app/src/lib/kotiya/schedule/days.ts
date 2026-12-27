@@ -1,6 +1,6 @@
 // Day scheduler of the Kotiya 2.0 planner (plan 2026-12-17 phase 3, task 6; S03-03…10, S05-07, S07-08…11): a route and its
 // nights -> stays and days with things, extras per base and provisional notes. Pure and deterministic: no clock, no random.
-// Day loads are counted only with thingLoad / spreadLoad (day-load.ts), the way the checker's dayLimit counts them.
+// Day loads are counted only with thingLoad / spreadLoad (day-load.ts); the checker counts the same rules with its own code (validate/count.ts, WP1-07).
 import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, labelMinutes, spreadLoad, thingLoad, type LoadData } from "@/lib/trips/day-load";
 import { TRAIN_STATION } from "@/lib/trips/days";
 import { legOf } from "../knowledge/load";
@@ -11,7 +11,7 @@ import { listedNear } from "./slot-day";
 import { FEELINGS, type Profile } from "../profile/profile";
 import { nearThings, type Route } from "../routing/routes";
 import { SOFT } from "../rules/soft";
-import { loadData } from "../validate/rules";
+import { loadData } from "./load";
 import type { DayItem, ItineraryDay, ItineraryStay, Substitution, Unresolved } from "../types";
 
 export type Schedule = { stays: ItineraryStay[]; days: ItineraryDay[]; extras: Record<string, string[]>; provisional: string[]; substitutions: Substitution[]; unresolved: Unresolved[] };

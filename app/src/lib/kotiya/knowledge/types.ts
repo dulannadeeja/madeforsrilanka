@@ -124,5 +124,8 @@ export type Knowledge = {
   skeletons: Record<string, KSkeleton>;
   tags: Record<string, KTag>;
   legStops: KLegStop[];
+  // Hotels a stay may name, by id, with their stop (WP1-07, checker rule knownHotel). Not loaded yet: Kotiya 2.0 chooses no hotel
+  // (every stay's hotel is null) until the commercial work (WP4) gives hotels ids; until then a named hotel fails.
+  hotels?: Record<string, { stop: string }>;
   version: string;
 };

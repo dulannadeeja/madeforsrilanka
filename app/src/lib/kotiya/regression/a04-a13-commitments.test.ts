@@ -10,7 +10,7 @@ import { guestOf, toProfile, type Answers } from "../profile/profile";
 import { planTrips } from "../plan";
 import { slotDay } from "../schedule/slot-day";
 import type { Itinerary } from "../types";
-import { loadData } from "../validate/rules";
+import { loadData } from "../schedule/load";
 import { validate } from "../validate/validate";
 
 let k: Knowledge;
