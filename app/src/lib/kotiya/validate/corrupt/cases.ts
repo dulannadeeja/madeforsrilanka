@@ -339,6 +339,7 @@ export const LIMITS: Limit[] = [
   L("limit-first-tile-notripfits", "n7", "given", "first tile Beaches with 'no trip fits' (a beach trip of 7 nights fits)", ({ it, g }) => { g.firstTile = "beach"; unresolved(it, "firstTile", "beach", "noTripFits"); }),
   L("limit-tile-nofit", "family", "given", "tiles Beaches + Tea hills: nothing for tea in the hills, 'does not fit' (taken as given: proving it needs the search)", ({ it, g }) => { g.tiles = ["beach", "tea"]; unresolved(it, "tile", "tea", "noFit"); }),
   L("limit-include-notripfits", "n7", "given", "Kandy asked for, 'no trip fits' (one would)", ({ it, g }) => { g.include = ["kandy"]; unresolved(it, "include", "kandy", "noTripFits"); }),
+  L("limit-include-needsnights", "n7", "given", "Kandy asked for, 'needs more nights' (it fits at these nights; WP1-14: proving it needs the search)", ({ it, g }) => { g.include = ["kandy"]; unresolved(it, "include", "kandy", "needsNights"); }),
   L("limit-chip-reason", "n14", "given", "surf chip, the surf things taken out, 'no place on the route' (Hiriketiya is on it)", ({ it, g }) => {
     g.chips = ["chip-surf"]; drop(it, 4, "weligama-surf"); drop(it, 6, "hiriketiya"); unresolved(it, "chip", "chip-surf", "noPlaceOnRoute");
   }),

@@ -12,7 +12,8 @@ import type { Itinerary } from "../types";
 export type Reason = { key: string; params: Record<string, string | number> };
 /** Why a route or a night count gave no trip (for the crew and the tests, not for guests). */
 export type Diagnostic = { stage: "routing" | "nights" | "schedule" | "validate" | "repair"; at: string; detail: string };
-export type PlanOption = { role: Role; itinerary: Itinerary; score: number; reasons: Reason[]; extras: Record<string, string[]> };
+/** `longer`: on the Alternative that has every asked stop at more nights than asked (WP1-14; Kotiya2.reason.longerForStop). */
+export type PlanOption = { role: Role; itinerary: Itinerary; score: number; reasons: Reason[]; extras: Record<string, string[]>; longer?: Reason };
 /** The fields the marketing team's events need (debate 2026-12-18). No personal data; `ms` is the only clock value. */
 export type PlanTrace = {
   inputHash: string; who: string; tiles: string[]; month: number | null; nights: number | null;

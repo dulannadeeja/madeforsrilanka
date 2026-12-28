@@ -2515,7 +2515,9 @@
       "seasonRoute": "{month} is not the best month for this kind of trip",
       "tileNoStop": "This trip has no stay for {tile}; ask our crew",
       "tileNoneNear": "We found nothing for {tile} near these stops that suits this trip; ask our crew",
-      "tileNoFit": "Nothing for {tile} fits the days of this trip at your pace; ask our crew"
+      "tileNoFit": "Nothing for {tile} fits the days of this trip at your pace; ask our crew",
+    "includeNeedsNights": "{stop} does not fit in {asked} nights, so this trip goes without it; another option has {nights} nights with a stay there",
+    "longerForStop": "This trip has {nights} nights, {extra} more than you asked, so it can stay in {stops}"
     }
   }
 }
