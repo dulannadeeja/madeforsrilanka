@@ -257,8 +257,12 @@ function search(p: Profile, k: Knowledge, acc: Acc, moveNights = false): { cands
  * regression test (audit-g-final-gate.test.ts).
  */
 export function finalGate(options: PlanOption[], k: Knowledge, p: Profile, acc: Pick<Acc, "diagnostics">): PlanOption[] {
+  let dropped = false;
   for (;;) {
     if (!options.length) return options;
+    // after a drop, a record that pointed at the dropped option is said again from what is shown (reviewer M1): Best match is not
+    // thrown away for a line about another trip
+    if (dropped) options = options.map((o) => repoint(o, options, k));
     const v = validateResult(options, k, guestOf({ ...p, nights: options[0].itinerary.totalNights }));
     if (!v.length) return options;
     const bad = new Set(v.map((x) => x.option));
@@ -271,7 +275,32 @@ export function finalGate(options: PlanOption[], k: Knowledge, p: Profile, acc: 
       return [];
     }
     options = options.filter((_, i) => !bad.has(i));
+    dropped = true;
   }
+}
+
+/**
+ * A shown option's records that point at another option ("another option has it", "the longer trip has it"), said again when no
+ * shown option has it any more (a dropped option had it): the typed record becomes noTripFits and the line "does not fit in this
+ * trip with your other answers" (the stop or the first tile is in no shown trip; a trip that had it failed the final check).
+ */
+function repoint(o: PlanOption, os: PlanOption[], k: Knowledge): PlanOption {
+  const others = os.filter((x) => x !== o);
+  const stayAt = (x: PlanOption, s: string) => x.itinerary.stays.some((y) => y.stop === s && y.nights > 0);
+  const gone = (u: Unresolved) =>
+    (u.kind === "include" && u.reason === "otherOption" && !others.some((x) => stayAt(x, u.ref)))
+    || (u.kind === "include" && u.reason === "needsNights" && !others.some((x) => x.longer != null && x.itinerary.totalNights > o.itinerary.totalNights && stayAt(x, u.ref)))
+    || (u.kind === "firstTile" && u.reason === "otherOption" && !others.some((x) => hasFirstTileStop(x.itinerary.stays, k, u.ref)));
+  const moved = o.itinerary.unresolved.filter(gone);
+  if (!moved.length) return o;
+  const keyOf = (u: Unresolved) => (u.kind === "include" ? stopKey(u.ref) : firstTileKey(u.ref));
+  const keys = new Set(moved.map(keyOf));
+  const it = {
+    ...o.itinerary,
+    unresolved: o.itinerary.unresolved.map((u): Unresolved => (gone(u) ? { ...u, reason: "noTripFits" } : u)),
+    provisional: o.itinerary.provisional.map((x) => { const key = x.slice(0, x.indexOf(":")); return keys.has(key) ? `${key}: does not fit in this trip with your other answers` : x; }),
+  };
+  return { ...o, itinerary: it };
 }
 
 export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): PlanResult {
@@ -629,6 +658,8 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
   // Each shown trip says why it lacks an asked stop ("stop <id>: …" and a typed record, as includedStops reads it): needsNights only
   // for a stop that does not fit at the asked nights and that the shown longer trip has (WP1-14 review 2).
   const needs = (s: string) => !!shown && stays(shown, s) && needsMore(s);
+  /** needsNights in a guest line only while the longer trip is still shown (a dropped one is not; reviewer M1, M4). */
+  const needsShown = (s: string) => needs(s) && options.some((o) => o.itinerary.id === shown!.it.id);
   const elsewhere = (s: string) => fitsAsked.has(s) || options.some((o) => o.itinerary.stays.some((x) => x.stop === s && x.nights > 0));
   options = options.map((o) => {
     const c = byId.get(o.itinerary.id)!;
@@ -655,6 +686,8 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
   // no safe fallback); the others are checked again, since their records may point at it. When Best match fails, nothing ships:
   // "needs-assistance" (the other options' records and roles rest on it).
   options = finalGate(options, k, p, acc);
+  // the options as they ship (a record said again after a drop: reviewer M1); the lines below read only shown options
+  for (const o of options) byId.set(o.itinerary.id, { ...byId.get(o.itinerary.id)!, it: o.itinerary });
 
   const best = options.length ? byId.get(options[0].itinerary.id)! : null;
   const target = p.nights ?? best?.it.totalNights ?? null;
@@ -679,7 +712,7 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
     // from Best match's own stays (target T2: a stop that is in the trip is never said to be missing)
     for (const s of missingAt(best)) {
       const stop = k.stops[s]?.name ?? s;
-      conflicts.push(needs(s) ? { key: "includeNeedsNights", params: { stop, asked: p.nights!, nights: shown!.it.totalNights } }
+      conflicts.push(needsShown(s) ? { key: "includeNeedsNights", params: { stop, asked: p.nights!, nights: shown!.it.totalNights } }
         // the must-do is what blocks it: a trip at Best match's nights stays there with fewer must-dos ("Must-do wins", WP1-16 review)
         : options.some((o) => o.itinerary.stays.some((x) => x.stop === s && x.nights > 0)) ? (mustBlocks(s) ? { key: "includeOtherTripMust", params: { stop, things: mustNames } } : { key: "includeOtherTrip", params: { stop } })
         : { key: "includeMissing", params: { stop } });

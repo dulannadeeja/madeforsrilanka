@@ -367,7 +367,12 @@ describe("validate", () => {
     expect(rules(on2("t-hist", { unresolved: [tile("hist", "noFit")] }), k, guest({ tiles: ["hist"] }))).toEqual(["tileServed"]);
     // tea: Ella is in the hills; a side tag (secondary) does not serve the tile (F-18 counted those)
     expect(rules(on2("t-side-tea"), k, guest({ tiles: ["tea"] }))).toEqual(["tileServed"]);
-    expect(rules(trip({ unresolved: [tile("tea", "noFit")] }), k, guest({ tiles: ["tea"] }))).toEqual([]);
+    // "noFit" is tested on the trip's days (audit B, 2026-12-28): a tea thing near Ella fits a day of this trip, so it is false;
+    // with every tea thing too long for a day at the guest's pace it holds
+    expect(rules(trip({ unresolved: [tile("tea", "noFit")] }), k, guest({ tiles: ["tea"] }))).toEqual(["tileServed"]);
+    const longTea = know();
+    for (const th of Object.values(longTea.things)) if (th.tags.tea === "primary") longTea.things[th.id] = { ...th, minutes: 590 };
+    expect(rules(trip({ unresolved: [tile("tea", "noFit")] }), longTea, guest({ tiles: ["tea"] }))).toEqual([]);
     // "noneNear" is checked: things for tea are near Ella in the seed; "noStop" is false with a night in the hills
     expect(rules(trip({ unresolved: [tile("tea", "noneNear")] }), k, guest({ tiles: ["tea"] }))).toEqual(["tileServed"]);
     expect(rules(trip({ unresolved: [tile("tea", "noStop")] }), k, guest({ tiles: ["tea"] }))).toEqual(["tileServed"]);
@@ -377,7 +382,8 @@ describe("validate", () => {
     // a thing whose main tag is also Ayurveda counts only for a guest who picked Ayurveda, as the scheduler plans it (WP1-12 review)
     noTea.things["t-ayur-tea"] = thing("t-ayur-tea", { stop: "ella", tags: { tea: "primary", ayur: "primary" } });
     expect(rules(trip({ unresolved: [tile("tea", "noneNear")] }), noTea, guest({ tiles: ["tea"] }))).toEqual([]);
-    expect(rules(trip({ unresolved: [tile("tea", "noneNear"), tile("ayur", "noFit")] }), noTea, guest({ tiles: ["tea", "ayur"] }))).toEqual(["tileServed"]);
+    // with the Ayurveda tile it is near (tea "noneNear" is false) and it fits a day (ayur "noFit" is false too, audit B)
+    expect(validate(trip({ unresolved: [tile("tea", "noneNear"), tile("ayur", "noFit")] }), noTea, guest({ tiles: ["tea", "ayur"] })).map((v) => v.at)).toEqual(["tea", "ayur"]);
     // beach: the beach stop is enough; with none, only "noStop" is true
     expect(rules(trip(), k, guest({ tiles: ["beach"] }))).toEqual(["tileServed"]);
     expect(rules(trip({ unresolved: [tile("beach", "noStop")] }), k, guest({ tiles: ["beach"] }))).toEqual([]);

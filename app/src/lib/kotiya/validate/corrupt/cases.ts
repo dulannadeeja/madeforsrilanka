@@ -291,6 +291,8 @@ export const CASES: Case[] = [
   C("train-tile-wild", "train", "tileServed", "tiles Tea hills + Wildlife: no safari base and no record", ({ g }) => { g.tiles = ["tea", "wild"]; }),
   C("family-tile-tea-free-text", "family", "tileServed", "tiles Beaches + Tea hills: nothing for tea planned in the hills, only free text to say why", ({ it, g }) => { g.tiles = ["beach", "tea"]; it.provisional.push("Tea hills: no time for a tea estate"); }),
 
+  // "does not fit" proved on the trip's own days (audit B, 2026-12-28; were known limits)
+  C("family-tile-tea-nofit-fits", "family", "tileServed", "tiles Beaches + Tea hills: nothing for tea in the hills, 'does not fit' (a tea thing fits a day of the trip at the guest's pace)", ({ it, g }) => { g.tiles = ["beach", "tea"]; unresolved(it, "tile", "tea", "noFit"); }),
   // ---- chips (chipKept)
   C("n7-surf-chip", "n7", "chipKept", "the surf chip, nothing for surf and no record", ({ g }) => { g.chips = ["chip-surf"]; }),
   C("needs-chip-record-gone", "needs", "chipKept", "the surf chip's typed record is removed", ({ it }) => { it.unresolved = it.unresolved.filter((u) => u.kind !== "chip"); }),
@@ -298,10 +300,16 @@ export const CASES: Case[] = [
   C("train-diving-chip", "train", "chipKept", "the diving chip, nothing for diving", ({ g }) => { g.chips = ["chip-diving"]; }),
   C("needs-chip-free-text", "needs", "chipKept", "the surf chip's record replaced by free text", ({ it }) => { it.unresolved = it.unresolved.filter((u) => u.kind !== "chip"); it.provisional.push("No surf on this route"); }),
 
+  C("n14-chip-nofit-fits", "n14", "chipKept", "surf chip, the surf things taken out, 'does not fit' (Hiriketiya fits the day it was on)", ({ it, g }) => {
+    g.chips = ["chip-surf"]; drop(it, 4, "weligama-surf"); drop(it, 6, "hiriketiya"); unresolved(it, "chip", "chip-surf", "noFit");
+  }),
   // ---- must-dos (mustDoKept)
   C("n7-must-yala", "n7", "mustDoKept", "a must-do (Yala) not planned, no record", ({ g }) => { g.mustDo = ["yala"]; }),
   C("family-whales-removed", "family", "mustDoKept", "the must-do whale trip taken out", ({ it }) => { drop(it, 7, "whales"); }),
   C("family-whales-free-text", "family", "mustDoKept", "the whale trip taken out with only free text to say why", ({ it }) => { drop(it, 7, "whales"); it.provisional.push("Whales skipped: the sea is rough"); }),
+  C("n7-must-nofit-fits", "n7", "mustDoKept", "must-do Seetha Amman taken out of its day with 'does not fit' (the same day took it; audit B, 2026-12-28)", ({ it, g }) => {
+    g.mustDo = ["seetha-amman"]; drop(it, 6, "seetha-amman"); unresolved(it, "mustDo", "seetha-amman", "noFit");
+  }),
   C("n14-must-yala-by-stay", "n14", "mustDoKept", "must-do Yala kept only by a night at the Yala stop (the safari taken out)", ({ it, g }) => { g.mustDo = ["yala"]; drop(it, 8, "yala"); }),
   C("nofit-closed-false", "nofit", "mustDoKept", "Sigiriya 'closed' in January (it is open)", ({ it }) => { unresolved(it, "mustDo", "sigiriya", "closed"); }),
   C("nofit-kind-chip", "nofit", "mustDoKept", "Sigiriya's record has the chip kind", ({ it }) => { it.unresolved = it.unresolved.map((u) => (u.ref === "sigiriya" ? { ...u, kind: "chip" } : u)); }),
@@ -348,11 +356,7 @@ export const CASES: Case[] = [
 export type Limit = Case & { why: "given" | "no rule" };
 const L = (id: string, base: string, why: Limit["why"], says: string, f: (c: Ctx) => void, knowledge = false): Limit => ({ id, base, says, expect: [], knowledge, f, why });
 export const LIMITS: Limit[] = [
-  L("limit-mustdo-nofit", "n7", "given", "must-do Seetha Amman taken out with 'does not fit' (it fitted)", ({ it, g }) => {
-    g.mustDo = ["seetha-amman"]; drop(it, 6, "seetha-amman"); unresolved(it, "mustDo", "seetha-amman", "noFit");
-  }),
   L("limit-first-tile-notripfits", "n7", "given", "first tile Beaches with 'no trip fits' (a beach trip of 7 nights fits)", ({ it, g }) => { g.firstTile = "beach"; unresolved(it, "firstTile", "beach", "noTripFits"); }),
-  L("limit-tile-nofit", "family", "given", "tiles Beaches + Tea hills: nothing for tea in the hills, 'does not fit' (taken as given: proving it needs the search)", ({ it, g }) => { g.tiles = ["beach", "tea"]; unresolved(it, "tile", "tea", "noFit"); }),
   L("limit-include-notripfits", "n7", "given", "Kandy asked for, 'no trip fits' (one would)", ({ it, g }) => { g.include = ["kandy"]; unresolved(it, "include", "kandy", "noTripFits"); }),
   L("limit-include-needsnights", "n7", "given", "Kandy asked for, 'needs more nights' (it fits at these nights; WP1-14: one trip cannot prove it; the result check, validate/result.ts needsNightsLonger, tests it against the shown options, audit G)", ({ it, g }) => { g.include = ["kandy"]; unresolved(it, "include", "kandy", "needsNights"); }),
   L("limit-include-otheroption", "n7", "given", "Kandy asked for, 'another option has it' (the checker sees one trip; the result check, validate/result.ts includeOtherOption, tests it against the shown options, audit G)", ({ it, g }) => { g.include = ["kandy"]; unresolved(it, "include", "kandy", "otherOption"); }),

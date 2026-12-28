@@ -1,11 +1,11 @@
 // The hard rules of the independent checker (plan 2026-12-17, task 4). Each rule reads only the
 // Itinerary, the Knowledge and the Guest: it never calls the engine that built the trip (S10-06).
-import type { CommitKind, Itinerary, MissReason, Substitution, Unresolved } from "../types";
+import type { CommitKind, Itinerary, ItineraryDay, MissReason, Substitution, Unresolved } from "../types";
 import { CHILD_UNDER, closedIn, kidsOk, plannable, type Knowledge, type KStop, type KThing } from "../knowledge/types";
 import { monthOfDay } from "../dates";
 import { SOFT } from "../rules/soft";
 // The checker's own day counting and road lookup (WP1-07, audit A10): never the builder's day-load.ts or schedule/load.ts.
-import { DAY_MAX, DRIVE_MAX, TRAIN, dayCost, findLeg, legMinutes, roadLegs, roadMinutes, thingCost, trainMinutes } from "./count";
+import { DAY_MAX, DRIVE_MAX, TRAIN, TRAIN_TO, dayCost, findLeg, legMinutes, roadLegs, roadMinutes, thingCost, trainMinutes } from "./count";
 
 // ages: empty list = no age check, so planners must always send every guest's age
 // The optional fields are the new answers (needs, stops, first tile, chips, early flight); old callers leave them out and no rule fires.
@@ -14,6 +14,9 @@ export type Guest = {
   ages: number[]; month: number | null; nights: number; mustDo: string[];
   needs?: ("noclimb" | "easy")[]; exclude?: string[]; include?: string[]; firstTile?: string | null; chips?: string[]; earlyFlight?: boolean;
   tiles?: string[];
+  // the guest's pace (Relaxed, Balanced, Active): the checker reads its day and drive caps from the registry (audit B: a tile
+  // "does not fit" is judged at the guest's pace); left out, the checker takes the tightest (Relaxed), so it never refuses more
+  pace?: "relaxed" | "balanced" | "active";
 };
 
 export type HardRule = {
@@ -78,12 +81,15 @@ export function missSaid(it: Itinerary, k: Knowledge, g: Guest, kind: CommitKind
   return (it.unresolved ?? []).some((u) => u.kind === kind && u.ref === ref && MISS[kind].includes(u.reason) && missTrue(u, it, k, g));
 }
 function missTrue(u: Unresolved, it: Itinerary, k: Knowledge, g: Guest): boolean {
+  // audit B: a chip's "does not fit": no thing of the chip fits a day of the trip within the hard limits (its second try)
+  if (u.kind === "chip" && u.reason === "noFit") return !Object.values(k.things).some((t) => t.chip != null && `chip-${t.chip}` === u.ref && fitsSomeDay(it, t.id, k, g, true));
   if (u.kind !== "mustDo") return true;
   const t = k.things[u.ref];
   if (u.reason === "notOffered") return !t || !plannable(t);
   if (!t || !plannable(t)) return false;
   if (u.reason === "closed") return closedOnTrip(t, it, g);
-  if (u.reason === "noFit") return true;
+  // audit B: the must-do (or its stand-in, `via`) fits on no day of the trip within the hard limits (the scheduler's last try)
+  if (u.reason === "noFit") return u.via == null ? !fitsSomeDay(it, u.ref, k, g, true, true) : !fitsSomeDay(it, u.via, k, g, true);
   // the other reasons are about the thing that was tried: the must-do, or its open alternative (`via`) when it is closed
   if (u.via != null && !(standIns(u.ref, k).has(u.via) && closedOnTrip(t, it, g))) return false;
   const x = k.things[u.via ?? u.ref];
@@ -146,7 +152,10 @@ function tileNoneNear(it: Itinerary, k: Knowledge, g: Guest, tile: string): bool
 function tileMissTrue(r: MissReason, it: Itinerary, k: Knowledge, g: Guest, tile: string): boolean {
   if (r === "noStop") return !tileHasStop(it, k, tile);
   if (!tileHasStop(it, k, tile) || tileMainPlanned(it, k, tile)) return false;
-  return r === "noFit" || (r === "noneNear" && tileNoneNear(it, k, g, tile));
+  // audit B: "noFit" only when no thing whose main tag is the tile fits a day of the trip at the guest's pace (no try beyond it,
+  // Dulan 2026-12-27, "Keep Relaxed limits")
+  if (r === "noFit") return !Object.values(k.things).some((t) => t.tags[tile] === "primary" && fitsSomeDay(it, t.id, k, g, false));
+  return r === "noneNear" && tileNoneNear(it, k, g, tile);
 }
 
 const nightsAt = (it: Itinerary) => {
@@ -167,6 +176,106 @@ const T_SLOTS = ["sunrise", "morning", "midday", "afternoon", "evening"], T_STAR
 const thingsOf = (it: Itinerary) => it.days.flatMap((d) => d.items.map((i) => ({ id: i.thing, day: d.n, stop: d.stop })));
 
 const moves = (it: Itinerary) => it.days.filter((d) => d.from && d.from !== d.stop);
+
+/** The checker's own reading of a day's written slots (WP1-04; the timeline rule): it does not reuse the scheduler's slot choice. */
+export function timelineOk(d: ItineraryDay, k: Knowledge): boolean {
+  const side = SOFT.sideTripMax.value;
+  const items = d.items.filter((i) => i.kind !== "free");
+  if (!items.length) return true;
+  const move = !!d.from && d.from !== d.stop;
+  const near = (t: KThing) => t.stop === d.stop || (t.driveStop === d.stop && (t.driveMinutes ?? Infinity) <= side) || (t.drives[d.stop] ?? Infinity) <= side;
+  const dest = (id: string) => { const t = k.things[id]; return !move || (!!t && id !== TRAIN && near(t)); };
+  const load = (id: string) => thingCost(id, d.stop, k, move ? d.from : undefined).total;
+  const onRoad = items.filter((i) => !dest(i.thing)).reduce((a, i) => a + load(i.thing), 0);
+  const arrive = move ? T_LEAVE + ((roadMinutes(d, k) ?? 0) + onRoad) / 60 : 0;
+  const used = T_MINUTES.map(() => 0), alone = T_MINUTES.map(() => 0), count = T_MINUTES.map(() => 0);
+  for (const i of items) {
+    const t = k.things[i.thing];
+    const s = T_SLOTS.indexOf(i.slot);
+    if (!t || s < 0) return false;
+    if (!slotsFor(t).includes(s)) return false;
+    // on the road a fixed time must start before the guest arrives; at the stop nothing starts before
+    if (!dest(i.thing)) { if (t.slotFixed && T_START[s] >= arrive) return false; continue; }
+    if (T_START[s] < arrive) return false;
+    const m = load(i.thing);
+    const span = s === 4 && m <= 300 ? 1 : m <= T_MINUTES[s] ? 1 : Math.ceil(m / 180);
+    if (s + span > T_SLOTS.length) return false;
+    for (let j = s; j < s + span; j++) {
+      used[j] += span === 1 ? m : T_MINUTES[j];
+      count[j]++;
+      if (t.slotFixed) alone[j]++;
+    }
+  }
+  for (let j = 0; j < T_SLOTS.length; j++) {
+    if (alone[j] && count[j] > 1) return false;
+    if (used[j] > T_MINUTES[j] && !(j === 4 && count[j] === 1 && used[j] <= 300)) return false;
+  }
+  return true;
+}
+/** The slots a thing may take: its slot or its other slot (a fixed time is one of the two); without a fixed time, later in the
+ * day from a morning, midday or afternoon wish. */
+function slotsFor(t: KThing): number[] {
+  const own = T_SLOTS.indexOf(t.slot ?? "morning");
+  const first = own < 0 ? 1 : own;
+  const alt = t.slotAlt != null ? T_SLOTS.indexOf(t.slotAlt) : -1;
+  return T_SLOTS.map((_, s) => s).filter((s) => s === first || s === alt || (!t.slotFixed && first >= 1 && first <= 3 && s > first && s <= 3));
+}
+
+/**
+ * Audit B (2026-12-28): "does not fit" (noFit) is tested on the trip's own days, with the checker's own counts. A thing fits a day
+ * when the guest may do it (plannable, open in the trip's month and on that day, ages, children, walking, the Ayurveda tile), it is
+ * not in the trip and no variant of it is, and the day takes it: not the free day and not the flight home; listed at the night's
+ * stop (a must-do at any distance, else at most sideTripMax), or, on a moving day after day 1, at the stop the day leaves (the
+ * train: only on the day into Ella); the day stays within the caps (the hard limits, or the guest's pace: its day and drive caps,
+ * and on Relaxed a day without a move keeps relaxedFreeMinutes free) and its time line holds with the thing in one of its slots
+ * (the day's other things may take another of their slots). This is a necessary condition only: the scheduler's choices (things
+ * on the road between stops, the order it places things in) are not proved here, so the checker refuses "does not fit" only when
+ * a day of the trip clearly takes the thing.
+ */
+const PACE_NAME = { relaxed: "Relaxed", balanced: "Balanced", active: "Active" } as const;
+type Caps = { day: number; drive: number; free: number };
+const capsOf = (g: Guest, hard: boolean): Caps => {
+  if (hard) return { day: DAY_MAX, drive: DRIVE_MAX, free: 0 };
+  const pace = g.pace ?? "relaxed";
+  const name = PACE_NAME[pace];
+  return { day: Math.min(SOFT[`paceDay${name}`].value, DAY_MAX), drive: Math.min(SOFT[`paceDrive${name}`].value, DRIVE_MAX), free: pace === "relaxed" ? SOFT.relaxedFreeMinutes.value : 0 };
+};
+/** The guest may do the thing (the checker's own reading of the guest's answers; the month of the trip). */
+const mayDo = (t: KThing, g: Guest) => plannable(t) && !(g.month != null && closedIn(t, g.month)) && !(t.minAge != null && youngestOf(g) < t.minAge)
+  && kidsOk(t, g.ages) && !tooHardFor(t, g) && !(t.tags.ayur === "primary" && !(g.tiles ?? []).includes("ayur") && !g.mustDo.includes(t.id));
+/** The day takes the thing (see above). `far`: listed at any distance (a must-do the guest named). */
+function dayTakes(it: Itinerary, d: ItineraryDay, t: KThing, k: Knowledge, caps: Caps, far: boolean): boolean {
+  const last = it.days[it.days.length - 1];
+  if (d === last || d.items.some((i) => i.kind === "free")) return false;
+  const m = monthOfDay(it.start, it.month, d.n);
+  if (m != null && closedIn(t, m)) return false;
+  const move = !!d.from && d.from !== d.stop;
+  const at = (s: string) => t.stop === s || (far ? t.driveStop === s || s in t.drives : nearStay(t, s));
+  if (t.id === TRAIN ? !(move && d.n > 1 && d.stop === TRAIN_TO) : !(at(d.stop) || (move && d.n > 1 && !!d.from && at(d.from)))) return false;
+  const items = d.items.filter((i) => i.kind !== "free");
+  const day = { ...d, items: [...items, { thing: t.id, slot: "", minutes: 0, kind: "included" as const }] };
+  const c = dayCost(day, k);
+  if (c.total > caps.day - (move ? 0 : caps.free) || c.drive > caps.drive) return false;
+  // the time line: every slot choice of the day's things (a day holds a few, so at most a few thousand tries)
+  const options = day.items.map((i) => { const x = k.things[i.thing]; return x ? slotsFor(x) : []; });
+  if (options.some((o) => !o.length) || options.reduce((a, o) => a * o.length, 1) > 4096) return false;
+  const pick = new Array<number>(options.length).fill(0);
+  for (;;) {
+    if (timelineOk({ ...day, items: day.items.map((i, j) => ({ ...i, slot: T_SLOTS[options[j][pick[j]]] })) }, k)) return true;
+    let j = 0;
+    while (j < pick.length && ++pick[j] === options[j].length) pick[j++] = 0;
+    if (j === pick.length) return false;
+  }
+}
+/** Some day of the trip takes the thing; never a thing in the trip, or a variant or main thing of one in it. */
+export function fitsSomeDay(it: Itinerary, id: string, k: Knowledge, g: Guest, hard: boolean, far = false): boolean {
+  const t = k.things[id];
+  if (!t || !mayDo(t, g)) return false;
+  const inTrip = plannedIds(it);
+  if (inTrip.has(id) || (t.parent != null && inTrip.has(t.parent)) || [...inTrip].some((x) => k.things[x]?.parent === id)) return false;
+  const caps = capsOf(g, hard);
+  return it.days.some((d) => dayTakes(it, d, t, k, caps, far));
+}
 
 export const HARD: HardRule[] = [
   {
@@ -284,51 +393,7 @@ export const HARD: HardRule[] = [
   {
     id: "timeline", kind: "hard", ref: "H04", decided: "decisions.md 2026-12-19 (WP0 approved; WP1-04, audit A02, R03.06, Q08.2); slots and the 8 am start: decisions.md 2026-12-06 (day-order.ts)",
     says: "Each day's things fit its time line: a fixed time is kept (its slot or its other slot) and has that slot alone, a slot never holds more than its minutes, nothing at the night's stop starts before the guest arrives (8 am + the road), and a fixed-time thing on the road starts before then (a thing twice on one day: oneEachDay).",
-    check: (it, k) => {
-      // The checker's own reading of the written slots (it does not reuse the scheduler's slot choice).
-      const side = SOFT.sideTripMax.value;
-      const bad: string[] = [];
-      for (const d of it.days) {
-        const items = d.items.filter((i) => i.kind !== "free");
-        if (!items.length) continue;
-        const move = !!d.from && d.from !== d.stop;
-        const near = (t: KThing) => t.stop === d.stop || (t.driveStop === d.stop && (t.driveMinutes ?? Infinity) <= side) || (t.drives[d.stop] ?? Infinity) <= side;
-        const dest = (id: string) => { const t = k.things[id]; return !move || (!!t && id !== TRAIN && near(t)); };
-        const load = (id: string) => thingCost(id, d.stop, k, move ? d.from : undefined).total;
-        const onRoad = items.filter((i) => !dest(i.thing)).reduce((a, i) => a + load(i.thing), 0);
-        const arrive = move ? T_LEAVE + ((roadMinutes(d, k) ?? 0) + onRoad) / 60 : 0;
-        const used = T_MINUTES.map(() => 0), alone = T_MINUTES.map(() => 0), count = T_MINUTES.map(() => 0);
-        let ok = true;
-        for (const i of items) {
-          const t = k.things[i.thing];
-          const s = T_SLOTS.indexOf(i.slot);
-          if (!t || s < 0) { ok = false; continue; }
-          const own = T_SLOTS.indexOf(t.slot ?? "morning");
-          const first = own < 0 ? 1 : own;
-          const alt = t.slotAlt != null ? T_SLOTS.indexOf(t.slotAlt) : -1;
-          // its slot or its other slot (a fixed time is one of the two); without a fixed time, later in the day from a morning,
-          // midday or afternoon wish
-          if (!(s === first || s === alt || (!t.slotFixed && first >= 1 && first <= 3 && s > first && s <= 3))) ok = false;
-          // on the road a fixed time must start before the guest arrives; at the stop nothing starts before
-          if (!dest(i.thing)) { if (t.slotFixed && T_START[s] >= arrive) ok = false; continue; }
-          if (T_START[s] < arrive) ok = false;
-          const m = load(i.thing);
-          const span = s === 4 && m <= 300 ? 1 : m <= T_MINUTES[s] ? 1 : Math.ceil(m / 180);
-          if (s + span > T_SLOTS.length) { ok = false; continue; }
-          for (let j = s; j < s + span; j++) {
-            used[j] += span === 1 ? m : T_MINUTES[j];
-            count[j]++;
-            if (t.slotFixed) alone[j]++;
-          }
-        }
-        for (let j = 0; j < T_SLOTS.length; j++) {
-          if (alone[j] && count[j] > 1) ok = false;
-          if (used[j] > T_MINUTES[j] && !(j === 4 && count[j] === 1 && used[j] <= 300)) ok = false;
-        }
-        if (!ok) bad.push(`day ${d.n}`);
-      }
-      return bad;
-    },
+    check: (it, k) => it.days.filter((d) => !timelineOk(d, k)).map((d) => `day ${d.n}`),
   },
   {
     id: "openInMonth", kind: "hard", ref: "H07", decided: "S06-07",
@@ -372,7 +437,7 @@ export const HARD: HardRule[] = [
   },
   {
     id: "mustDoKept", kind: "hard", ref: "H12", decided: "S09-12; decisions.md 2026-12-19 (Dulan, WP0 question 4: an Ayurveda treatment named as a must-do needs no Ayurveda tile)",
-    says: "Every must-do thing is planned in the days, or done as one of its open alternatives (a typed substitution, its stand-in planned, its reason true), or the trip gives a typed reason that holds (a stay at a stop of the same id does not count; free text never counts). \"Only with the Ayurveda tile\" holds only for a stand-in treatment, never for the treatment the guest named.",
+    says: "Every must-do thing is planned in the days, or done as one of its open alternatives (a typed substitution, its stand-in planned, its reason true), or the trip gives a typed reason that holds (a stay at a stop of the same id does not count; free text never counts). \"Only with the Ayurveda tile\" holds only for a stand-in treatment, never for the treatment the guest named. \"Does not fit\" holds only when no day of the trip takes the thing within the hard limits (audit B, 2026-12-28).",
     check: (it, k, g) => {
       // a must-do is a thing: planned in the days, never "kept" by a stay at a stop of the same id (final review M1); else a typed
       // substitution whose stand-in is planned, or a typed reason that holds (WP1-05, audit A04)
@@ -414,7 +479,7 @@ export const HARD: HardRule[] = [
   },
   {
     id: "tileServed", kind: "conditional", ref: "S02", decided: "decisions.md 2026-12-27 (WP1-12, tourism panel F-16/F-17; builder, to confirm with Dulan)",
-    says: "Every feeling tile the guest picked is served: a night at a stop of its kind (old cities, safari base, hills, beach) where it has one, and, except for Beaches, a planned thing whose main tag is the tile. Otherwise the trip gives a true typed reason (noStop, noneNear, noFit), and never one for a tile it serves.",
+    says: "Every feeling tile the guest picked is served: a night at a stop of its kind (old cities, safari base, hills, beach) where it has one, and, except for Beaches, a planned thing whose main tag is the tile. Otherwise the trip gives a true typed reason (noStop, noneNear, noFit), and never one for a tile it serves; noFit only when no thing for the tile fits a day of the trip at the guest's pace (audit B, 2026-12-28).",
     check: (it, k, g) => (g.tiles ?? []).filter((tile) => {
       const recs = (it.unresolved ?? []).filter((u) => u.kind === "tile" && u.ref === tile);
       if (tileServed(it, k, tile)) return recs.length > 0;
@@ -423,7 +488,7 @@ export const HARD: HardRule[] = [
   },
   {
     id: "chipKept", kind: "conditional", ref: "H12", decided: "decisions.md 2026-12-17 (Q3)",
-    says: "Each chip the guest tapped has its thing in the trip, or the trip gives a typed reason of a chip.",
+    says: "Each chip the guest tapped has its thing in the trip, or the trip gives a typed reason of a chip; \"does not fit\" only when no thing of the chip fits a day of the trip within the hard limits (audit B, 2026-12-28).",
     // g.chips holds the tags as the Profile has them ("chip-surf"); a thing's `chip` is the bare name ("surf") (controller ruling 2026-12-18)
     check: (it, k, g) => {
       const inTrip = new Set(thingsOf(it).map((x) => x.id));
