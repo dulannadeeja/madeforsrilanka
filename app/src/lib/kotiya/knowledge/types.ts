@@ -32,6 +32,9 @@ export type KThing = {
   stop: string | null;
   minutes: number | null;
   timeText: string | null;
+  // the label is the whole day trip from the pickup town, road included: no road is added (experiences.road_included; interim for
+  // 4 day trips until Dulan gives their time at the place, WP1-15 review)
+  roadIncluded?: boolean;
   // months it runs, 0-11; null = all year
   months: number[] | null;
   effort: "Easy" | "Moderate" | "Hard" | null;

@@ -77,13 +77,15 @@ const stopPoint = (k: Knowledge, id: string): Point | null => { const s = k.stop
  * One thing on a day that sleeps at `at`: its time in all and the driving in it (decisions.md 2026-12-06). Its own time + the side
  * trip there and back (its drive stop's minutes, else the map estimate). On a day that moves from `from`, a thing costs only its
  * detour from the road when that is less (second audit, 2026-12-14). A long label (6 h or more) counts its road too (WP1-15,
- * defect N3: Kotiya 1 counted it as a full day "road included", so Delft, 9 h from Anuradhapura, had no driving).
+ * defect N3: Kotiya 1 counted it as a full day "road included", so Delft, 9 h from Anuradhapura, had no driving). A thing whose
+ * data says roadIncluded counts its label as the whole day trip, with no road (interim, WP1-15 review).
  */
 export function thingCost(id: string, at: string, k: Knowledge, from?: string | null): Cost {
   const t = k.things[id];
   if (id === YALA && t?.driveStop === at) return { ...YALA_FROM_STOP };
   const own = ownMinutes(t);
-  if (id === TRAIN || id === YALA) return { total: own, drive: 0 };
+  // the label is the whole day trip from the pickup town, road included (experiences.road_included; interim, WP1-15 review)
+  if (id === TRAIN || id === YALA || t?.roadIncluded) return { total: own, drive: 0 };
   const pt: Point | null = t && t.lat != null && t.lng != null ? [t.lat, t.lng] : null;
   let side = 0;
   if (t?.driveStop === at && t.driveMinutes != null) side = 2 * t.driveMinutes;

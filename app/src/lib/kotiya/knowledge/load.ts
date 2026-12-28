@@ -67,6 +67,7 @@ export async function loadKnowledge(db: Db): Promise<Knowledge> {
       stop: e.placeId && stops[e.placeId] ? e.placeId : null,
       minutes: e.minutes ?? null,
       timeText: e.timeText ?? null,
+      roadIncluded: e.roadIncluded,
       months: e.months ? [...e.months].sort((x, y) => x - y) : null,
       effort: e.effort ?? null,
       minAge: e.minAge ?? null,

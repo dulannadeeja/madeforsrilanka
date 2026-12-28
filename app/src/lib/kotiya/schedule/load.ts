@@ -9,9 +9,12 @@ import type { ItineraryDay } from "../types";
 /** The Ella train replaces the road only on the day into Ella. */
 export const TRAIN_TO = "ella";
 
+/** Kotiya 2.0's day data: the trip page's (day-load.ts) and the things whose label already includes the road (WP1-15 review). */
+export type KLoadData = LoadData & { roadIncluded?: ReadonlySet<string> };
+
 /** The day's data in the shape the trip page counts with (day-load.ts): legs both ways, the stops' coordinates, the things' own
- * time and map points. */
-export function loadData(k: Knowledge): LoadData {
+ * time and map points; and the things whose label is the whole day trip, road included. */
+export function loadData(k: Knowledge): KLoadData {
   const legs: Record<string, Leg> = {};
   for (const l of k.legs) { legs[l.a + "|" + l.b] = { km: l.km, minutes: l.minutes }; legs[l.b + "|" + l.a] = { km: l.km, minutes: l.minutes }; }
   const things: LoadData["things"] = {};
@@ -21,12 +24,12 @@ export function loadData(k: Knowledge): LoadData {
   const coords: LoadData["coords"] = {}, points: NonNullable<LoadData["points"]> = {};
   for (const s of Object.values(k.stops)) coords[s.id] = s.lat != null && s.lng != null ? [s.lat, s.lng] : null;
   for (const x of Object.values(k.things)) points[x.id] = { lat: x.lat, lng: x.lng };
-  return { legs, coords, things, points };
+  return { legs, coords, things, points, roadIncluded: new Set(Object.values(k.things).filter((x) => x.roadIncluded).map((x) => x.id)) };
 }
 
 /** The same data with every thing's own time set to 0, so the trip page's count gives only the road to the thing and back. */
 const roadOnly = new WeakMap<LoadData, LoadData>();
-function roadOnlyOf(d: LoadData): LoadData {
+function roadOnlyOf(d: KLoadData): LoadData {
   let r = roadOnly.get(d);
   if (!r) {
     const things: LoadData["things"] = {};
@@ -43,10 +46,13 @@ function roadOnlyOf(d: LoadData): LoadData {
  * day "road included", with 0 driving; Kotiya 2.0 counts the road for every thing (WP1-15, defect N3: Delft "9 h" was planned
  * from Anuradhapura, 540 minutes away, with no driving). Kept: the Ella train (it replaces the day's road) and Yala from a Yala
  * hotel (FROM_STOP). Yala from elsewhere keeps its label as the whole day trip ("12 h from the coast": the label names the road).
+ * A thing marked roadIncluded (its label is the whole day from the pickup town) counts its label and no road (interim, WP1-15
+ * review, until Dulan gives its time at the place).
  */
-export function thingLoad(id: string, at: string, d: LoadData, from?: string): { total: number; drive: number } {
+export function thingLoad(id: string, at: string, d: KLoadData, from?: string): { total: number; drive: number } {
   if (REPLACES_DRIVE.has(id) || FROM_STOP[id]) return pageThingLoad(id, at, d, from);
   const own = labelMinutes(d.things[id]?.timeText);
+  if (d.roadIncluded?.has(id)) return { total: own, drive: 0 };
   const road = pageThingLoad(id, at, roadOnlyOf(d), from);
   return { total: own + road.drive, drive: road.drive };
 }

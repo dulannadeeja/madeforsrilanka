@@ -477,6 +477,13 @@
       "when": 1797666654919,
       "tag": "0067_kotiya2_other_shore_order",
       "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1798449433568,
+      "tag": "0068_kotiya2_road_included",
+      "breakpoints": true
     }
   ]
 }

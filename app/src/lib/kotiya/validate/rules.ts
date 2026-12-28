@@ -273,7 +273,7 @@ export const HARD: HardRule[] = [
   },
   {
     id: "dayLimit", kind: "hard", ref: "H04, H05", decided: "S05-03, S05-05, decisions.md 2026-12-17 point 5; WP1-15 (defect N3), decisions.md 2026-12-28",
-    says: `A day is at most ${DAY_MAX / 60} hours and has at most ${DRIVE_MAX / 60} hours of driving (an airport day is judged too; airportDays asks less of it). Every thing counts its own time and its road there and back from the night's stop, a long one (6 hours or more) too; only Yala away from its stop keeps its label as the whole day trip. On the day into Ella with the train, the road is the drive to the station near Nuwara Eliya; a train on any other day replaces no road.`,
+    says: `A day is at most ${DAY_MAX / 60} hours and has at most ${DRIVE_MAX / 60} hours of driving (an airport day is judged too; airportDays asks less of it). Every thing counts its own time and its road there and back from the night's stop, a long one (6 hours or more) too; only Yala away from its stop, and a thing whose data says its label is the whole day trip from the pickup town (road_included: 4 day trips, interim until Dulan gives their time at the place), count the label alone. On the day into Ella with the train, the road is the drive to the station near Nuwara Eliya; a train on any other day replaces no road.`,
     check: (it, k) => {
       // the checker's own count (count.ts): the road (on the day into Ella with the train, only the drive to the station) + each
       // thing; "free" is protected free time, not a thing. An unknown road adds nothing here: roadKnown fails that day.

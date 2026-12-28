@@ -198,8 +198,14 @@ export const CASES: Case[] = [
   C("n7-adams-peak-from-nuwara", "n7", "dayLimit", "Adam's Peak (7 h) on the full Nuwara Eliya day: 190 minutes each way, so 800 minutes with 380 of driving", ({ it }) => {
     drop(it, 6, "seetha-amman"); add(it, 6, item("adams-peak", "sunrise"));
   }),
-  C("needs-knuckles-from-kandy", "needs", "dayLimit", "the Knuckles trek (8 h) on the full Kandy day: 130 minutes each way, so 740 minutes", ({ it }) => {
+  // WP1-15 review: the checker reads experiences.road_included on its own. Knuckles (8 h) is flagged: its label is the whole day from
+  // Kandy, road included (interim until Dulan gives its time at the place). Without the flag its road counts: 480 + 2 x 130 = 740.
+  C("needs-knuckles-unflagged", "needs", "dayLimit", "the Knuckles trek (8 h) on the full Kandy day, its flag 'road included' taken off: 130 minutes each way are added, 740 minutes", ({ it, k }) => {
     drop(it, 6, "esala-perahera"); add(it, 6, item("knuckles-trek", "morning"));
+    k.things["knuckles-trek"] = { ...k.things["knuckles-trek"], roadIncluded: false };
+  }, true),
+  C("needs-knuckles-flagged-plus-more", "needs", "dayLimit", "the Knuckles trek (8 h, road included) added to the full Kandy day of the Esala Perahera: the label is the whole day, so with a second thing it is over 10 hours", ({ it }) => {
+    add(it, 6, item("knuckles-trek", "morning"));
   }),
   C("train-jeep-on-train-day", "train", "dayLimit", "a 9-hour jeep trip on the train day", ({ it }) => { add(it, 4, item("ella-jeep", "afternoon")); }),
   C("family-move-plus-things", "family", "dayLimit", "Sigiriya + Dambulla + Pidurangala on the 360-minute day to Mirissa", ({ it }) => {

@@ -35,7 +35,23 @@ describe("WP1-15 a long label counts its road (N3)", () => {
     expect(thingLoad("delft-nainativu-islands", "anuradhapura", loadData(k))).toEqual({ total: 1620, drive: 1080 });
     expect(thingCost("delft-nainativu-islands", "anuradhapura", k)).toEqual({ total: 1620, drive: 1080 });
     expect(thingCost("adams-peak", "nuwara", k)).toEqual({ total: 800, drive: 380 });
-    expect(thingCost("ratnapura-gem-mining", "sinharaja", k)).toEqual({ total: 560, drive: 200 });
+  });
+
+  it("review: the 4 day trips whose label is the whole day from the pickup town add no road (interim until Dulan gives their times)", () => {
+    const data = loadData(k);
+    const flagged = Object.values(k.things).filter((t) => t.roadIncluded).map((t) => t.id).sort();
+    expect(flagged).toEqual(["falls", "knuckles-trek", "mannar-baobab-adams-bridge", "ratnapura-gem-mining"]);
+    // label as the whole day, no driving, in the builder and in the checker (each reads the data flag itself)
+    expect(thingLoad("ratnapura-gem-mining", "sinharaja", data)).toEqual({ total: 360, drive: 0 });
+    expect(thingCost("ratnapura-gem-mining", "sinharaja", k)).toEqual({ total: 360, drive: 0 });
+    expect(thingCost("knuckles-trek", "kandy", k)).toEqual({ total: 480, drive: 0 });
+    // the same thing without the flag counts its road (the checker reads the flag, not the scheduler)
+    const kk = structuredClone(k);
+    kk.things["ratnapura-gem-mining"].roadIncluded = false;
+    expect(thingCost("ratnapura-gem-mining", "sinharaja", kk)).toEqual({ total: 560, drive: 200 });
+    expect(thingLoad("ratnapura-gem-mining", "sinharaja", loadData(kk))).toEqual({ total: 560, drive: 200 });
+    // and a thing that is time at the place keeps its road
+    expect(k.things["adams-peak"].roadIncluded).toBe(false);
   });
 
   it("the Ella train and Yala keep their own counts", () => {
