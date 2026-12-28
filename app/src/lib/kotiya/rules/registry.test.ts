@@ -3,7 +3,7 @@ import { ALGO_VERSION, REGISTRY, RULES_VERSION, registryHash } from "./registry"
 import { BASES_PREFERRED, SOFT } from "./soft";
 
 // Pin: change a rule (text, source, kind or value) and this fails until RULES_VERSION and the pin change together (S08-20, S10-15).
-const PINNED = { version: "2.20.0", hash: "934cc1ad9a3d" };
+const PINNED = { version: "2.21.0", hash: "fe5b23bcd0ed" };
 const REF = /^(—|[HCS]\d\d(, [HCS]\d\d)*)$/;
 
 describe("registry", () => {
@@ -11,7 +11,7 @@ describe("registry", () => {
     for (const r of Object.values(SOFT)) { expect(r.id in SOFT && SOFT[r.id] === r).toBe(true); expect(r.min, r.id).toBeLessThanOrEqual(r.value); expect(r.value, r.id).toBeLessThanOrEqual(r.max); }
   });
   it("every rule has a decided, a says and a ref from the research catalogue", () => {
-    for (const r of [...REGISTRY.hard, ...Object.values(REGISTRY.soft)]) {
+    for (const r of [...REGISTRY.hard, ...REGISTRY.result, ...Object.values(REGISTRY.soft)]) {
       expect(r.decided.trim(), r.id).not.toBe(""); expect(r.says.trim(), r.id).not.toBe(""); expect(r.ref, r.id).toMatch(REF);
     }
   });
@@ -34,9 +34,9 @@ describe("registry", () => {
       { maxNights: 21, min: 5, max: 7 }, { maxNights: 28, min: 6, max: 8 }, { maxNights: 35, min: 7, max: 10 },
     ]);
   });
-  it("rules version 2.20.0, algorithm 2.18.0, and the registry hash is pinned next to them", () => {
+  it("rules version 2.21.0, algorithm 2.19.0, and the registry hash is pinned next to them", () => {
     expect(RULES_VERSION).toBe(PINNED.version);
-    expect(ALGO_VERSION).toBe("2.18.0");
+    expect(ALGO_VERSION).toBe("2.19.0");
     expect(registryHash()).toMatch(/^[0-9a-f]{12}$/);
     expect(registryHash()).toBe(PINNED.hash);
   });

@@ -12,6 +12,7 @@ import { SOFT } from "./rules/soft";
 import { DRIVE_LIMIT } from "@/lib/trips/day-load";
 import type { Itinerary, MissReason, Unresolved } from "./types";
 import { FIRST_TILE_STOPS, firstTileKey, hasFirstTileStop, stopKey } from "./validate/rules";
+import { validateResult } from "./validate/result";
 import { validate } from "./validate/validate";
 import { ALGO_VERSION, RULES_VERSION, dataVersion } from "./version";
 
@@ -248,6 +249,29 @@ function search(p: Profile, k: Knowledge, acc: Acc, moveNights = false): { cands
   if (cands.length || !tried.size) return { cands, closest: null };
   // home: the computed nights gave nothing (an asked stop, for example): the nights near them, every route type (final review I4)
   return near([...tried].sort((x, y) => x - y), "home nights", null);
+}
+
+/**
+ * The final check over the options as they ship (audit G): `validateResult` with the guest's full answers. A failing option is
+ * dropped with a diagnostic, and the rest checked again until none fails; a failing Best match drops every option. Exported for the
+ * regression test (audit-g-final-gate.test.ts).
+ */
+export function finalGate(options: PlanOption[], k: Knowledge, p: Profile, acc: Pick<Acc, "diagnostics">): PlanOption[] {
+  for (;;) {
+    if (!options.length) return options;
+    const v = validateResult(options, k, guestOf({ ...p, nights: options[0].itinerary.totalNights }));
+    if (!v.length) return options;
+    const bad = new Set(v.map((x) => x.option));
+    for (const i of [...bad].sort((x, y) => x - y)) {
+      const o = options[i];
+      acc.diagnostics.push({ stage: "validate", at: `final check, ${o.role} ${o.itinerary.id}`, detail: `dropped: ${v.filter((x) => x.option === i).map((x) => `${x.rule} at ${x.at}`).join("; ")}` });
+    }
+    if (bad.has(0)) {
+      acc.diagnostics.push({ stage: "validate", at: "final check", detail: "Best match failed the final check: no option is shown" });
+      return [];
+    }
+    options = options.filter((_, i) => !bad.has(i));
+  }
 }
 
 export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): PlanResult {
@@ -623,6 +647,14 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
     byId.set(it.id, { ...c, it });
     return { ...o, itinerary: it };
   });
+
+  // The final check (audit G, 2026-12-28; builder, to confirm with Dulan): the options above were changed after the checker passed
+  // them (records and lines added, checked then against a sub-search's asked stops). Every shipped option is checked again as it
+  // ships, with the guest's full answers at its own nights, and the records that point at the other options are tested
+  // (validateResult). An option that fails is dropped, never shipped (its earlier form was checked against other answers, so it is
+  // no safe fallback); the others are checked again, since their records may point at it. When Best match fails, nothing ships:
+  // "needs-assistance" (the other options' records and roles rest on it).
+  options = finalGate(options, k, p, acc);
 
   const best = options.length ? byId.get(options[0].itinerary.id)! : null;
   const target = p.nights ?? best?.it.totalNights ?? null;

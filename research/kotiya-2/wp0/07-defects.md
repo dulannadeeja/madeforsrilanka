@@ -94,3 +94,19 @@ All within S12-16 (2 s standard / 5 s complex) on today's data. No budget exists
 2. Asked stop vs asked nights (N2): drop the stop before moving the nights by more than 2? Recommended: yes.
 3. Unknown month = 100 (decisions.md 1270) vs "unknown is never safe" (1263) (A11). Recommended: unknown = low + "to check".
 4. Does an explicit Ayurveda must-do override the "only with the Ayurveda tile" rule (T7)? Recommended: yes.
+
+## 7. Independent mid-implementation audit of `a10e34f` (2026-12-28), findings A–I
+
+Triage and scratch reproductions: supervisor scratchpad (`audit-triage.md`); each fixed finding has its regression test in `app/src/lib/kotiya/regression/audit-*.test.ts`.
+
+| ID | Finding | Status | Decision / evidence | WP |
+|---|---|---|---|---|
+| A | Status "exact" while Best match has an open item ("train: tickets to confirm"), because another option has none | **APPROVED BEHAVIOUR** | Dulan 2026-12-28, "Any option is enough" (decisions.md). Pinned by `regression/audit-a-status.test.ts` (couple, Tea hills + Adventure, 5 N, January: exact). | — |
+| B | Typed reasons taken as given (noFit, noTripFits, needsNights …) without evidence | CONFIRMED, part architectural | The records that point at other shown options are now tested by the result check (audit G, `validate/result.ts`). Search-proven reasons (noFit, route-level noTripFits) still need evidence records. | WP1 (rest) + WP2-05 |
+| C | A search cut by the budget is shown as "no trip fits" | CONFIRMED | Dulan 2026-12-28, "Search longer", up to 5 s; then the honest line "we did not get to check …". | WP1 audit fixes |
+| D | A must-do closed in the arrival month is swapped though it is open on a later trip day | CONFIRMED | Dulan 2026-12-28, "Plan Yala on open day". | WP1 audit fixes |
+| E | Fixed-time things on the road (en-route) may clash | CONFIRMED, latent | — | WP1 audit fixes |
+| F | The work budget does not count expensive inner work (repair, scheduling) | CONFIRMED, architectural | — | WP2-03 / WP5 |
+| G | The shipped trip was changed (records and lines added) after the checker passed it | CONFIRMED, **FIXED (2026-12-28)** | Final check over every shipped option, as it ships (`plan.ts` `finalGate`, `validate/result.ts`; rules 2.21.0, algorithm 2.19.0). A failing option is dropped; a failing Best match shows no option (builder, to confirm with Dulan). `regression/audit-g-final-gate.test.ts` fails on `682ea81`. 766 grid and must-do grid: 0 options dropped. | WP1 (controlled changes: WP2-05) |
+| H | Itinerary id and revision: records change while the id stays the same | CONFIRMED, architectural | Still true after G: the id hashes stays, days, month and start only; records added after the search keep the id. | WP2-01/02/05 |
+| I | Knowledge loaded without an atomic published snapshot | CONFIRMED, architectural | — | WP2-01 |

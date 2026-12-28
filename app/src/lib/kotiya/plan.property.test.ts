@@ -14,8 +14,7 @@ import { WHOS, type Who } from "@/lib/planner";
 import { loadKnowledge, type Db } from "./knowledge/load";
 import type { Knowledge } from "./knowledge/types";
 import { FEELINGS, guestOf, toProfile, type Answers } from "./profile/profile";
-import { hasFirstTileStop } from "./validate/rules";
-import { validate } from "./validate/validate";
+import { validateResult } from "./validate/result";
 import { planTrips, type PlanResult } from "./plan";
 
 const SEED = 42;
@@ -82,33 +81,12 @@ function check(a: Answers, res: PlanResult, kk: Knowledge = k) {
   if (seen.filter((x) => x === "alternative").length > 1) expect(res.options.some((o) => o.keeps) && res.options.some((o) => o.longer), `two Alternatives; ${why}`).toBe(true);
   const ids = res.options.map((o) => o.itinerary.id);
   expect(new Set(ids).size, `ids unique; ${why}`).toBe(ids.length);
-  for (const o of res.options) {
-    const it = o.itinerary;
-    expect(it.stays.reduce((s, x) => s + x.nights, 0), `nights add up; ${why}`).toBe(it.totalNights);
-    const g = guestOf({ ...toProfile({ ...a, nights: null }), nights: it.totalNights });
-    // validate = [], with no known-violations list (S08-18, S10-03)
-    expect(validate(it, kk, g), `${o.role} ${it.id}; ${why}`).toEqual([]);
-  }
+  for (const o of res.options) expect(o.itinerary.stays.reduce((s, x) => s + x.nights, 0), `nights add up; ${why}`).toBe(o.itinerary.totalNights);
+  // validate = [] for every option at its own nights, with no known-violations list (S08-18, S10-03), and the records that point at
+  // the other options are true (needsNights, otherOption, noTripFits): the checker's own result check (validateResult, audit G;
+  // these were plan-level checks here before, WP1-14 reviews 1-3, WP1-16 review M1)
+  if (res.options.length) expect(validateResult(res.options, kk, guestOf({ ...toProfile({ ...a, nights: null }), nights: res.options[0].itinerary.totalNights })), why).toEqual([]);
   expect(res.options.length > 0 || res.closest != null || res.status === "needs-assistance", `an option, a closest or needs-assistance; ${why}`).toBe(true);
-  // the result's own lines are true (WP1-14 reviews 1 and 2): "needs more nights" only while no option at those nights stays there
-  // (and a longer one does); "no trip stays near the first choice" only while no other option of the same nights has a stop for it
-  const stayAt = (o: PlanResult["options"][number], s: string) => o.itinerary.stays.some((x) => x.stop === s && x.nights > 0);
-  for (const o of res.options) for (const u of o.itinerary.unresolved) {
-    if (u.kind !== "include" || u.reason !== "needsNights") continue;
-    expect(res.options.some((x) => x.itinerary.totalNights === o.itinerary.totalNights && stayAt(x, u.ref)), `needsNights ${u.ref}, an option at ${o.itinerary.totalNights} nights has it; ${why}`).toBe(false);
-    expect(res.options.some((x) => x.itinerary.totalNights > o.itinerary.totalNights && stayAt(x, u.ref)), `needsNights ${u.ref}, no longer option; ${why}`).toBe(true);
-  }
-  // "another option has it" (otherOption, WP1-14 review 3) only while another shown option stays there
-  for (const o of res.options) for (const u of o.itinerary.unresolved) {
-    if (u.kind === "include" && u.reason === "otherOption") expect(res.options.some((x) => x !== o && stayAt(x, u.ref)), `otherOption ${u.ref}, no other option stays there; ${why}`).toBe(true);
-    // the first tile's "another option has it" (WP1-16) only while another shown option has a stop for it (WP1-16 review M1)
-    if (u.kind === "firstTile" && u.reason === "otherOption") expect(res.options.some((x) => x !== o && hasFirstTileStop(x.itinerary.stays, kk, u.ref)), `firstTile otherOption ${u.ref}, no other option has a stop for it; ${why}`).toBe(true);
-  }
-  const best = res.options[0];
-  const ft = best?.itinerary.unresolved.find((u) => u.kind === "firstTile" && u.reason === "noTripFits");
-  if (best && ft) for (const o of res.options) {
-    if (o.itinerary.totalNights === best.itinerary.totalNights) expect(hasFirstTileStop(o.itinerary.stays, kk, ft.ref), `firstTile ${ft.ref} said missing, ${o.role} has it; ${why}`).toBe(false);
-  }
 }
 
 describe(`planTrips property (plan 2026-12-17 phase 3 task 10; ${RUNS} runs, seed ${SEED})`, () => {
