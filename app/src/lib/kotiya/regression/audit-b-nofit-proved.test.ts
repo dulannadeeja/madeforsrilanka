@@ -75,16 +75,18 @@ describe("audit B: the checker proves \"does not fit\" from the trip's own days"
     }
   });
 
-  it("scenario 2: Kandy asked for, a trip without it: 'another option has it' and 'needs more nights' are refused by the result check; 'no trip fits' with one option is WP2-05", () => {
+  it("scenario 2: Kandy asked for, a trip without it: 'another option has it' and 'needs more nights' are refused by the result check; 'no trip fits' needs the search's evidence (audit C)", () => {
     const beach = planTrips(couple({ tiles: ["beach"] }), k).options[0];
     expect(beach.itinerary.stays.some((s) => s.stop === "kandy")).toBe(false);
     const a = couple({ tiles: ["beach"], include: ["kandy"] });
     const one = (reason: Unresolved["reason"]): PlanResult["options"] => [{ ...beach, itinerary: { ...beach.itinerary, unresolved: [...beach.itinerary.unresolved, { kind: "include", ref: "kandy", reason }] } }];
     const g = guestAt(a, beach.itinerary.totalNights);
-    expect(validateResult(one("otherOption"), k, g).map((v) => v.rule)).toContain("includeOtherOption");
-    expect(validateResult(one("needsNights"), k, g).map((v) => v.rule)).toContain("needsNightsLonger");
-    // known limit: one option, "no trip fits" (Kotiya finds a 7-night Beaches trip with Kandy) is not refuted without search evidence
-    expect(validateResult(one("noTripFits"), k, g)).toEqual([]);
+    const none = { cut: false, alone: [], fits: [], firstFits: false };
+    expect(validateResult(one("otherOption"), k, g, none).map((v) => v.rule)).toContain("includeOtherOption");
+    expect(validateResult(one("needsNights"), k, g, none).map((v) => v.rule)).toContain("needsNightsLonger");
+    // "no trip fits" needs the search's evidence (audit C, reviewer M3): refused unless the search tried Kandy alone, not cut
+    expect(validateResult(one("noTripFits"), k, g, none).map((v) => v.rule)).toContain("includeNoTripFits");
+    expect(validateResult(one("noTripFits"), k, g, { ...none, alone: ["kandy"] })).toEqual([]);
   });
 
   it("every real Best match's noFit records hold (a few guests with must-dos, chips and tiles)", () => {
@@ -95,7 +97,7 @@ describe("audit B: the checker proves \"does not fit\" from the trip's own days"
     ];
     for (const a of grid) {
       const r = planTrips(a, k);
-      if (r.options.length) expect(validateResult(r.options, k, guestAt(a, r.options[0].itinerary.totalNights)), JSON.stringify(a)).toEqual([]);
+      if (r.options.length) expect(validateResult(r.options, k, guestAt(a, r.options[0].itinerary.totalNights), r.evidence), JSON.stringify(a)).toEqual([]);
     }
   });
 });

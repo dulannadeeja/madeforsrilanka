@@ -81,9 +81,11 @@ describe("A09 the route search goes on to the next route family", () => {
     const full = planTrips(answers, kn);
     // a budget that covers the first family's search and routes but not the next family
     const first = full.diagnostics.filter((d) => (d.stage === "validate" || d.stage === "repair") && d.at.startsWith(`${ONLY}|`)).length;
-    SOFT.workBudget.value = 1 + first;
-    const r = planTrips(answers, kn);
-    expect(r.trace.work).toBeLessThanOrEqual(1 + first);
+    // the smallest budget that builds every route of the first family (work units count what the plan costs: audit C)
+    let r = full;
+    for (let b = 1; b < BUDGET; b++) { SOFT.workBudget.value = b; r = planTrips(answers, kn); if (r.trace.routesTried >= first) break; }
+    expect(r.trace.routesTried).toBe(first);
+    expect(r.trace.searches).toBe(1);
     expect(r.truncation).toContain("workBudget");
     expect(r.searchComplete).toBe(false);
     expect(r.options).toEqual([]);
@@ -101,7 +103,8 @@ describe("A09 the route search goes on to the next route family", () => {
     for (const n of [12, 13, 15, 16]) expect(reached.has(n), `${n} nights tried`).toBe(true);
     expect(r.diagnostics.some((d) => d.detail.includes("used their half of the work budget"))).toBe(true);
     expect(r.truncation).toContain("workBudget");
-    expect(r.trace.work).toBeLessThanOrEqual(SOFT.workBudget.value);
+    // the limit is checked before each route search and route built: the work ends at most one of them past it (audit C)
+    expect(r.trace.work).toBeLessThanOrEqual(SOFT.workBudget.value * SOFT.workLonger.value + 50);
   }, 300_000);
 
   it("A09 grid (smaller sample of the WP0 evidence): no answer loses its nights because only a first family was tried", () => {

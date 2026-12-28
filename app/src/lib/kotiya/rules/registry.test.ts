@@ -3,7 +3,7 @@ import { ALGO_VERSION, REGISTRY, RULES_VERSION, registryHash } from "./registry"
 import { BASES_PREFERRED, SOFT } from "./soft";
 
 // Pin: change a rule (text, source, kind or value) and this fails until RULES_VERSION and the pin change together (S08-20, S10-15).
-const PINNED = { version: "2.22.1", hash: "17e2b40b8d0c" };
+const PINNED = { version: "2.23.0", hash: "9f7fd4d66975" };
 const REF = /^(—|[HCS]\d\d(, [HCS]\d\d)*)$/;
 
 describe("registry", () => {
@@ -16,7 +16,7 @@ describe("registry", () => {
     }
   });
   it("the soft ids and values of the plan", () => {
-    expect(Object.keys(SOFT)).toHaveLength(46);
+    expect(Object.keys(SOFT)).toHaveLength(47);
     expect([SOFT.tile1.value, SOFT.tile2.value, SOFT.tile3.value]).toEqual([1, 0.6, 0.4]);
     expect([SOFT.paceDriveRelaxed.value, SOFT.paceDriveBalanced.value, SOFT.paceDriveActive.value]).toEqual([180, 240, 300]);
     expect(SOFT.airportDrive.value).toBe(180);
@@ -26,6 +26,7 @@ describe("registry", () => {
     expect(SOFT.askedStopFactor.value).toBe(2);
     expect(SOFT.candidateLimit.value).toBe(300);
     expect(SOFT.workBudget.value).toBe(2000);
+    expect(SOFT.workLonger.value).toBe(2);
     expect(SOFT.wInterest.value + SOFT.wSeason.value + SOFT.wEfficiency.value + SOFT.wStay.value + SOFT.wDiversity.value + SOFT.wPace.value + SOFT.wCommercial.value).toBeCloseTo(1, 10);
   });
   it("preferred hotels per trip length (Dulan 2026-12-18)", () => {
@@ -34,9 +35,9 @@ describe("registry", () => {
       { maxNights: 21, min: 5, max: 7 }, { maxNights: 28, min: 6, max: 8 }, { maxNights: 35, min: 7, max: 10 },
     ]);
   });
-  it("rules version 2.22.0, algorithm 2.20.0, and the registry hash is pinned next to them", () => {
+  it("rules version 2.23.0, algorithm 2.21.0, and the registry hash is pinned next to them", () => {
     expect(RULES_VERSION).toBe(PINNED.version);
-    expect(ALGO_VERSION).toBe("2.20.1");
+    expect(ALGO_VERSION).toBe("2.21.0");
     expect(registryHash()).toMatch(/^[0-9a-f]{12}$/);
     expect(registryHash()).toBe(PINNED.hash);
   });

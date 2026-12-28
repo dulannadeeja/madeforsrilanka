@@ -85,7 +85,7 @@ function check(a: Answers, res: PlanResult, kk: Knowledge = k) {
   // validate = [] for every option at its own nights, with no known-violations list (S08-18, S10-03), and the records that point at
   // the other options are true (needsNights, otherOption, noTripFits): the checker's own result check (validateResult, audit G;
   // these were plan-level checks here before, WP1-14 reviews 1-3, WP1-16 review M1)
-  if (res.options.length) expect(validateResult(res.options, kk, guestOf({ ...toProfile({ ...a, nights: null }), nights: res.options[0].itinerary.totalNights })), why).toEqual([]);
+  if (res.options.length) expect(validateResult(res.options, kk, guestOf({ ...toProfile({ ...a, nights: null }), nights: res.options[0].itinerary.totalNights }), res.evidence), why).toEqual([]);
   expect(res.options.length > 0 || res.closest != null || res.status === "needs-assistance", `an option, a closest or needs-assistance; ${why}`).toBe(true);
 }
 

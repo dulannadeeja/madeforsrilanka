@@ -12,17 +12,27 @@ import { SOFT } from "./rules/soft";
 import { DRIVE_LIMIT } from "@/lib/trips/day-load";
 import type { Itinerary, MissReason, Unresolved } from "./types";
 import { FIRST_TILE_STOPS, firstTileKey, hasFirstTileStop, stopKey } from "./validate/rules";
-import { validateResult } from "./validate/result";
+import { validateResult, type SearchEvidence } from "./validate/result";
 import { validate } from "./validate/validate";
 import { ALGO_VERSION, RULES_VERSION, dataVersion } from "./version";
+import { metered, type Meter } from "./work";
 
 export { CHIPS_SHOWN, chipsFor, reasons } from "./explain/explain";
 export type { Diagnostic, PlanOption, PlanResult, PlanTrace, Reason, Truncation } from "./explain/explain";
 
 const MIN_NIGHTS = 3, MAX_NIGHTS = 35;
+/** The first tile's line when the search was cut before it could prove that no trip with its stop fits (audit C). */
+const FIRST_NOT_CHECKED = "we did not get to check every trip with a stay near it; ask our crew";
 type Cand = { it: Itinerary; route: Route; score: Score; extras: Record<string, string[]>; p: Profile };
 type Acc = {
   routesTried: number; built: number; passed: number; searches: number; diagnostics: Diagnostic[];
+  // the partial routes of every route search (reported), and the nights of every route built times the guest's tiles, at least 1
+  // (its score's work; the work meter's plan side, audit C)
+  searchSteps: number; routeNights: number;
+  // the scheduler's and the checker's counts (work.ts)
+  meter: Meter;
+  // how often the work budget or the time limit stopped a part of the search (0: nothing was cut; audit C)
+  cuts: number;
   truncation: Set<Truncation>;
   // performance.now() after which the search stops (planTrips' optional timeoutMs); Infinity = no time limit
   deadline: number;
@@ -32,26 +42,39 @@ type Acc = {
 export type PlanOptions = { timeoutMs?: number };
 
 /**
- * The work spent so far: each route search and each route built counts 1 (WP1-06, audit A05). Over SOFT.workBudget, or past the
- * deadline, the search stops; the truncation says why, once.
+ * The work spent so far, in units of about a millisecond on the machine the budget was set on (audit C, the part of audit F
+ * needed for "Search longer"; builder, to confirm with Dulan): what really costs time is counted, never the clock, so the same
+ * answers give the same trips on any machine. WORK weighs each count (measured 2026-12-28 on 1,745 answers, decisions.md):
+ * a route search, a route built, each night of a built route for each tile the guest picked (its score), each try of the
+ * scheduler (a thing tried on a day, a thing valued) and each night the checker reads. Over the limit (SOFT.workBudget, and for a search that
+ * is cut there, up to SOFT.workLonger times it: Dulan 2026-12-28, "Search longer", "Up to 5 seconds"), or past the deadline, the
+ * search stops; the truncation says why, once.
  */
-const work = (acc: Acc) => acc.searches + acc.routesTried;
+export const WORK = { search: 1.5, route: 0.75, night: 0.023, schedule: 0.0012, check: 0.004 } as const;
+const work = (acc: Acc) => Math.round(WORK.search * acc.searches + WORK.route * acc.routesTried + WORK.night * acc.routeNights
+  + WORK.schedule * acc.meter.schedules + WORK.check * acc.meter.checks);
+/** The most work of a plan: the budget, and the longer search for a guest whose search the budget cuts (Dulan 2026-12-28). */
+const limit = () => SOFT.workBudget.value * SOFT.workLonger.value;
+/** The search was cut by the work budget or the time limit (not by the search's width: beam, candidateLimit). */
+const budgetCut = (acc: Acc) => acc.cuts > 0;
 /** The later route families of a search may use this share of the work budget (WP1-09 review; builder, to confirm with Dulan). */
 const RESERVE = 0.5;
 /** Options are shown in this order of roles. */
 const ROLE_ORDER = { best: 0, slower: 1, alternative: 2 } as const;
 /** The budget or the time is used up (a pure check: records nothing). */
-const over = (acc: Acc) => acc.searches + acc.routesTried >= SOFT.workBudget.value || performance.now() > acc.deadline;
+const over = (acc: Acc) => work(acc) >= limit() || performance.now() > acc.deadline;
 /** Called only where work would be skipped: records why the search stops. */
 function spent(acc: Acc): boolean {
-  if (acc.searches + acc.routesTried >= SOFT.workBudget.value) {
-    if (!acc.truncation.has("workBudget")) acc.diagnostics.push({ stage: "routing", at: "work budget", detail: `stopped after ${acc.searches} searches and ${acc.routesTried} routes (workBudget ${SOFT.workBudget.value})` });
+  if (work(acc) >= limit()) {
+    if (!acc.truncation.has("workBudget")) acc.diagnostics.push({ stage: "routing", at: "work budget", detail: `stopped after ${acc.searches} searches and ${acc.routesTried} routes, ${work(acc)} work units (workBudget ${SOFT.workBudget.value} × workLonger ${SOFT.workLonger.value})` });
     acc.truncation.add("workBudget");
+    acc.cuts++;
     return true;
   }
   if (performance.now() > acc.deadline) {
     if (!acc.truncation.has("timeout")) acc.diagnostics.push({ stage: "routing", at: "time limit", detail: `stopped after ${acc.searches} searches and ${acc.routesTried} routes` });
     acc.truncation.add("timeout");
+    acc.cuts++;
     return true;
   }
   return false;
@@ -63,10 +86,12 @@ function spent(acc: Acc): boolean {
 function search1(p: Profile, k: Knowledge, acc: Acc, need?: string[], from = 0): { routes: Route[]; family: number } {
   if (spent(acc)) return { routes: [], family: -1 };
   acc.searches++;
+
   const stats: SearchStats = { found: 0, beamPruned: 0 };
   const routes = candidateRoutes(p, k, stats, need, from);
   if (stats.found > SOFT.candidateLimit.value) acc.truncation.add("candidateLimit");
   if ((stats.beamPruned ?? 0) > 0) acc.truncation.add("beam");
+  acc.searchSteps += stats.made ?? 0;
   return { routes, family: stats.family ?? -1 };
 }
 /** The sets of `size` items of `xs`, in order (asked stops to drop, WP1-14). */
@@ -131,7 +156,7 @@ function attempt(p0: Profile, n: number, k: Knowledge, acc: Acc, only?: Set<stri
   const families = (routeP: Profile, label: string, need?: string[]): Cand[] => {
     const tried = new Set<string>();
     const fits = (f: number) => !only || [...only].some((id) => (p.month == null || !!k.skeletons[id]?.months.includes(p.month)) === ROUTE_FAMILIES[f].season);
-    const half = SOFT.workBudget.value * RESERVE;
+    const half = limit() * RESERVE;
     for (let from = 0; ;) {
       const { routes, family } = search1(routeP, k, acc, need, from);
       // the first search is as it always was (its "no route" diagnostic too); a later family that gives no route ends the search
@@ -153,7 +178,8 @@ function attempt(p0: Profile, n: number, k: Knowledge, acc: Acc, only?: Set<stri
       if (!why) {
         // the share of the later families is used up: the rest of the budget is kept
         acc.truncation.add("workBudget");
-        acc.diagnostics.push({ stage: "routing", at: `nights ${n}`, detail: `no checked trip from the route family "${familyName(family)}"; "${familyName(next)}" not tried: the later route families used their half of the work budget (${work(acc)} of ${SOFT.workBudget.value})${label}` });
+        acc.cuts++;
+        acc.diagnostics.push({ stage: "routing", at: `nights ${n}`, detail: `no checked trip from the route family "${familyName(family)}"; "${familyName(next)}" not tried: the later route families used their half of the work budget (${work(acc)} of ${limit()})${label}` });
         return out;
       }
       acc.diagnostics.push({ stage: "routing", at: `nights ${n}`, detail: `the route family "${familyName(family)}" ${why}; trying "${familyName(next)}"${label}` });
@@ -168,6 +194,7 @@ function attempt(p0: Profile, n: number, k: Knowledge, acc: Acc, only?: Set<stri
     for (const route of routes) {
       if (spent(acc) || work(acc) >= stopAt) break;
       acc.routesTried++;
+      acc.routeNights += n * Math.max(1, p.tiles.length);
       const b = buildItinerary(route, p, k);
       if (!b) { acc.diagnostics.push({ stage: "repair", at: routeText(route), detail: `no night split passes the checker after repair (${n} nights${label})` }); continue; }
       acc.built++;
@@ -256,14 +283,14 @@ function search(p: Profile, k: Knowledge, acc: Acc, moveNights = false): { cands
  * dropped with a diagnostic, and the rest checked again until none fails; a failing Best match drops every option. Exported for the
  * regression test (audit-g-final-gate.test.ts).
  */
-export function finalGate(options: PlanOption[], k: Knowledge, p: Profile, acc: Pick<Acc, "diagnostics">): PlanOption[] {
+export function finalGate(options: PlanOption[], k: Knowledge, p: Profile, acc: Pick<Acc, "diagnostics">, ev: SearchEvidence): PlanOption[] {
   let dropped = false;
   for (;;) {
     if (!options.length) return options;
     // after a drop, a record that pointed at the dropped option is said again from what is shown (reviewer M1): Best match is not
     // thrown away for a line about another trip
-    if (dropped) options = options.map((o) => repoint(o, options, k));
-    const v = validateResult(options, k, guestOf({ ...p, nights: options[0].itinerary.totalNights }));
+    if (dropped) options = options.map((o) => repoint(o, options, k, ev));
+    const v = validateResult(options, k, guestOf({ ...p, nights: options[0].itinerary.totalNights }), ev);
     if (!v.length) return options;
     const bad = new Set(v.map((x) => x.option));
     for (const i of [...bad].sort((x, y) => x - y)) {
@@ -281,10 +308,11 @@ export function finalGate(options: PlanOption[], k: Knowledge, p: Profile, acc: 
 
 /**
  * A shown option's records that point at another option ("another option has it", "the longer trip has it"), said again when no
- * shown option has it any more (a dropped option had it): the typed record becomes noTripFits and the line "does not fit in this
- * trip with your other answers" (the stop or the first tile is in no shown trip; a trip that had it failed the final check).
+ * shown option has it any more (a dropped option had it), from the search's evidence (audit C): notWithOthers ("does not fit in this
+ * trip with your other answers": a trip that had it failed the final check), noTripFits only for a stop tried alone in a search
+ * that was not cut, notChecked when the search was cut.
  */
-function repoint(o: PlanOption, os: PlanOption[], k: Knowledge): PlanOption {
+function repoint(o: PlanOption, os: PlanOption[], k: Knowledge, ev: SearchEvidence): PlanOption {
   const others = os.filter((x) => x !== o);
   const stayAt = (x: PlanOption, s: string) => x.itinerary.stays.some((y) => y.stop === s && y.nights > 0);
   const gone = (u: Unresolved) =>
@@ -294,16 +322,23 @@ function repoint(o: PlanOption, os: PlanOption[], k: Knowledge): PlanOption {
   const moved = o.itinerary.unresolved.filter(gone);
   if (!moved.length) return o;
   const keyOf = (u: Unresolved) => (u.kind === "include" ? stopKey(u.ref) : firstTileKey(u.ref));
-  const keys = new Set(moved.map(keyOf));
+  const reasonOf = (u: Unresolved): MissReason => u.kind === "firstTile" ? (ev.firstFits ? "notWithOthers" : ev.cut ? "notChecked" : "noTripFits")
+    : ev.fits.includes(u.ref) ? "notWithOthers" : ev.alone.includes(u.ref) ? "noTripFits" : "notChecked";
+  const lines = new Map(moved.map((u) => [keyOf(u), reasonOf(u) === "notChecked" ? (u.kind === "include" ? "we did not get to check a night here; ask our crew" : FIRST_NOT_CHECKED) : "does not fit in this trip with your other answers"]));
   const it = {
     ...o.itinerary,
-    unresolved: o.itinerary.unresolved.map((u): Unresolved => (gone(u) ? { ...u, reason: "noTripFits" } : u)),
-    provisional: o.itinerary.provisional.map((x) => { const key = x.slice(0, x.indexOf(":")); return keys.has(key) ? `${key}: does not fit in this trip with your other answers` : x; }),
+    unresolved: o.itinerary.unresolved.map((u): Unresolved => (gone(u) ? { ...u, reason: reasonOf(u) } : u)),
+    provisional: o.itinerary.provisional.map((x) => { const key = x.slice(0, x.indexOf(":")); return lines.has(key) ? `${key}: ${lines.get(key)}` : x; }),
   };
   return { ...o, itinerary: it };
 }
 
 export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): PlanResult {
+  const meter: Meter = { schedules: 0, checks: 0 };
+  return metered(meter, () => plan(a, k, opts, meter));
+}
+
+function plan(a: Answers, k: Knowledge, opts: PlanOptions, meter: Meter): PlanResult {
   const t0 = performance.now();
   const p = toProfile(a); // bad input is refused, not changed (research §21)
   // A chip comes from a fixed list on the page, so an unknown chip is bad input, refused (S01-02; WP1-01, audit A06); a chip is known
@@ -315,7 +350,7 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
   for (const s of p.exclude) if (k.stops[s]?.region === "gateway") throw new RangeError(`${s} is where every trip starts and ends; it cannot be excluded`);
   // a stop both asked for and excluded is bad input, refused (final review I4)
   for (const s of p.include) if (p.exclude.includes(s)) throw new RangeError(`${s} is both asked for and excluded`);
-  const acc: Acc = { routesTried: 0, built: 0, passed: 0, searches: 0, diagnostics: [], truncation: new Set(), deadline: opts.timeoutMs != null ? t0 + opts.timeoutMs : Infinity };
+  const acc: Acc = { routesTried: 0, built: 0, passed: 0, searches: 0, searchSteps: 0, routeNights: 0, meter, cuts: 0, diagnostics: [], truncation: new Set(), deadline: opts.timeoutMs != null ? t0 + opts.timeoutMs : Infinity };
   let { cands, closest } = search(p, k, acc);
 
   // The first tile's stop (Dulan 2026-12-19, answer 2): when some trips have a night at a stop for the first tile, only those.
@@ -435,15 +470,16 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
   const cutAt = (until: number, what: string) => () => {
     if (spent(acc)) return true;
     if (work(acc) < until) return false;
-    if (!acc.truncation.has("workBudget")) acc.diagnostics.push({ stage: "routing", at: `include ${p.include.join(",")}`, detail: `${what} stopped at its share of the work budget (${work(acc)} of ${SOFT.workBudget.value})` });
+    if (!acc.truncation.has("workBudget")) acc.diagnostics.push({ stage: "routing", at: `include ${p.include.join(",")}`, detail: `${what} stopped at its share of the work budget (${work(acc)} of ${limit()})` });
     acc.truncation.add("workBudget");
+    acc.cuts++;
     return true;
   };
   // the asked stops a trip stays at
   const count = (c: Cand) => p.include.length - missingAt(c).length;
   // The asked-stop search after the plain one (below) may use half the work left (RESERVE; builder, to confirm with Dulan): the
   // trip without asked stops and the longer trip always get the other half. A normal answer of 3-4 asked stops needs far less.
-  const share = () => work(acc) + (SOFT.workBudget.value - work(acc)) * RESERVE;
+  const share = () => work(acc) + (limit() - work(acc)) * RESERVE;
 
   // Nothing builds with every asked stop (WP1-14, defects N2 and T2; Dulan 2026-12-19, "Plan without it" and "Offer a longer
   // option"; Dulan 2026-12-28, "First interest wins"): the nights stay the asked ones.
@@ -455,8 +491,16 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
   // (3) Still no trip that keeps the first choice: the trip without asked stops too.
   // Best match is the trip that keeps the first choice with the most asked stops (below); the "most places" trip keeps the most.
   let found: Cand[] = [];
-  /** Asked stops some trip at the asked nights stays at; asked stops tried alone at the asked nights. */
-  const fitsAsked = new Set<string>(), triedAlone = new Set<string>();
+  /** Asked stops some trip at the asked nights stays at; asked stops tried alone at the asked nights in a search that was not cut
+   * (audit C: only that proves "no trip fits"); asked stops tried alone at all (each is tried once). */
+  const fitsAsked = new Set<string>(), triedAlone = new Set<string>(), aloneRan = new Set<string>();
+  /** The trips with only `keep` of the asked stops; one stop alone counts as tried only when no part of its search was cut. */
+  const tryAlone = (keep: string[]): Cand[] => {
+    const cuts = acc.cuts;
+    const got = note(find(keep));
+    if (keep.length === 1) { aloneRan.add(keep[0]); if (acc.cuts === cuts) triedAlone.add(keep[0]); }
+    return got;
+  };
   const find = (keep: string[]) => { const q: Profile = { ...p, include: keep }; return p.nights != null ? attempt(q, p.nights, k, acc) : search(q, k, acc).cands; };
   const note = (got: Cand[]) => { for (const c of got) for (const s of p.include) if (stays(c, s)) fitsAsked.add(s); found.push(...got); return got; };
   // "Must-do wins" (Dulan 2026-12-28): when every trip with all the asked stops leaves out a must-do, the asked-stop search runs
@@ -467,11 +511,11 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
   const askedRan = (!cands.length || mustLostAll) && p.include.length > 0 && !over(acc);
   if (askedRan) {
     note(all);
-    // one asked stop was already tried alone, with every asked stop
-    if (p.include.length === 1) triedAlone.add(p.include[0]);
+    // one asked stop was already tried alone, with every asked stop (proved only when nothing of that search was cut)
+    if (p.include.length === 1) { aloneRan.add(p.include[0]); if (!budgetCut(acc)) triedAlone.add(p.include[0]); }
     const known = p.include.filter(canStay);
     const tried = new Set<string>([[...p.include].sort().join(",")]);
-    const tryKeep = (keep: string[]) => { const key = [...keep].sort().join(","); if (tried.has(key)) return; tried.add(key); if (keep.length === 1) triedAlone.add(keep[0]); note(find(keep)); };
+    const tryKeep = (keep: string[]) => { const key = [...keep].sort().join(","); if (tried.has(key)) return; tried.add(key); tryAlone(keep); };
     const top = known.length < p.include.length ? known.length : known.length - 1;
     if (top >= 1) for (const keep of subsets(known, top)) { if (spent(acc)) break; tryKeep(keep); }
     const firstWith = (size: number) => found.some((c) => goal(c) && count(c) >= size);
@@ -480,10 +524,9 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
       const fit: string[] = [];
       for (const s of known) {
         if (fitsAsked.has(s)) { fit.push(s); continue; }
-        if (triedAlone.has(s)) continue;
+        if (aloneRan.has(s)) continue;
         if (cut()) break;
-        triedAlone.add(s);
-        if (note(find([s])).length) fit.push(s);
+        if (tryAlone([s]).length) fit.push(s);
       }
       outer: for (let size = Math.min(fit.length, top - 1); size >= 2 && !firstWith(size); size--) {
         for (const keep of subsets(fit, size)) { if (cut()) break outer; tryKeep(keep); }
@@ -541,10 +584,11 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
   const mustLost = firstChoice && first ? join(p.mustDo.filter((m) => mustKept(first.it, m) && !mustKept(firstChoice!.it, m)).map((m) => k.things[m]?.name ?? m)) : "";
 
   // Does a stop Best match lacks fit at the asked nights at all? Each one not yet known is tried alone, so "needs more nights" is
-  // said only of a stop that does not fit at the asked nights (WP1-14 review 2).
+  // said only of a stop that does not fit at the asked nights (WP1-14 review 2), and "no trip fits" only of a stop tried alone in
+  // a search that was not cut (audit C); a stop the budget did not reach is "not checked".
   const lackKnown = lacks.filter(canStay);
-  if (first && p.nights != null && !closest && askedRan) {
-    for (const s of lackKnown) if (!fitsAsked.has(s) && !triedAlone.has(s) && !spent(acc)) { triedAlone.add(s); note(find([s])); }
+  if (first && askedRan) {
+    for (const s of lackKnown) if (!fitsAsked.has(s) && !aloneRan.has(s) && !spent(acc)) tryAlone([s]);
   }
   const needsMore = (s: string) => p.nights != null && triedAlone.has(s) && !fitsAsked.has(s);
 
@@ -556,7 +600,7 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
   // (3) the first interest is let go only when no trip keeps it, and the trip says so (longerForStopNoFirst).
   const longer: Cand[] = [];
   if (first && p.nights != null && !closest && lackKnown.length) {
-    const cut = cutAt(SOFT.workBudget.value, "the search for a longer trip");
+    const cut = cutAt(limit(), "the search for a longer trip");
     const top = Math.min(MAX_NIGHTS, Math.floor(p.nights * SOFT.askedStopFactor.value));
     const kept = p.include.filter((s) => stays(first, s));
     const needFirst = keepsFirst(first);
@@ -655,24 +699,46 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
       return { ...o, itinerary: it };
     });
   }
+  // "No trip that stays near it fits" only when nothing of the search was cut (audit C; Dulan 2026-12-28, "Search longer"): else
+  // the first tile's record is notChecked and its line says we did not get to check
+  if (tile && budgetCut(acc)) {
+    const fk = firstTileKey(tile);
+    options = options.map((o) => {
+      if (!o.itinerary.unresolved.some((u) => u.kind === "firstTile" && u.ref === tile && u.reason === "noTripFits")) return o;
+      const c = byId.get(o.itinerary.id)!;
+      const it = {
+        ...c.it,
+        provisional: c.it.provisional.map((x) => (x.startsWith(`${fk}:`) ? `${fk}: ${FIRST_NOT_CHECKED}` : x)),
+        unresolved: c.it.unresolved.map((u): Unresolved => (u.kind === "firstTile" && u.ref === tile && u.reason === "noTripFits" ? { ...u, reason: "notChecked" } : u)),
+      };
+      byId.set(it.id, { ...c, it });
+      return { ...o, itinerary: it };
+    });
+  }
   // Each shown trip says why it lacks an asked stop ("stop <id>: …" and a typed record, as includedStops reads it): needsNights only
   // for a stop that does not fit at the asked nights and that the shown longer trip has (WP1-14 review 2).
   const needs = (s: string) => !!shown && stays(shown, s) && needsMore(s);
   /** needsNights in a guest line only while the longer trip is still shown (a dropped one is not; reviewer M1, M4). */
   const needsShown = (s: string) => needs(s) && options.some((o) => o.itinerary.id === shown!.it.id);
-  const elsewhere = (s: string) => fitsAsked.has(s) || options.some((o) => o.itinerary.stays.some((x) => x.stop === s && x.nights > 0));
   options = options.map((o) => {
     const c = byId.get(o.itinerary.id)!;
     const miss = missingAt(c);
     if (!miss.length) return o;
-    // the reason of each missing stop: needsNights; otherOption (another shown option stays there, WP1-14 review 3); noTripFits
+    // the reason of each missing stop: needsNights; otherOption (another shown option stays there, WP1-14 review 3); then, with
+    // proof only (audit C): noTripFits for a stop no one can stay at, or tried alone in a search that was not cut, with no trip;
+    // notWithOthers for a stop some trip at the asked nights stays at; else notChecked (the search did not get to it)
     const why = (s: string): MissReason => needs(s) && c !== shown ? "needsNights"
-      : options.some((x) => x.itinerary.id !== o.itinerary.id && x.itinerary.stays.some((y) => y.stop === s && y.nights > 0)) ? "otherOption" : "noTripFits";
+      : options.some((x) => x.itinerary.id !== o.itinerary.id && x.itinerary.stays.some((y) => y.stop === s && y.nights > 0)) ? "otherOption"
+      : fitsAsked.has(s) ? "notWithOthers"
+      : !canStay(s) || triedAlone.has(s) ? "noTripFits" : "notChecked";
+    const LINE: Partial<Record<MissReason, string>> = {
+      needsNights: "needs more nights than asked; the longer trip has it", otherOption: "does not fit in this trip with your other answers; another option has it",
+      notWithOthers: "does not fit in this trip with your other answers", noTripFits: "no trip with a night here fits your answers",
+      notChecked: "we did not get to check a night here; ask our crew",
+    };
     const it = {
       ...c.it,
-      provisional: [...c.it.provisional, ...miss.map((s) => `${stopKey(s)}: ${why(s) === "needsNights" ? "needs more nights than asked; the longer trip has it"
-        : why(s) === "otherOption" ? "does not fit in this trip with your other answers; another option has it"
-        : elsewhere(s) ? "does not fit in this trip with your other answers" : "no trip with a night here fits your answers"}`)],
+      provisional: [...c.it.provisional, ...miss.map((s) => `${stopKey(s)}: ${LINE[why(s)]}`)],
       unresolved: [...c.it.unresolved, ...miss.map((s): Unresolved => ({ kind: "include", ref: s, reason: why(s) }))],
     };
     byId.set(it.id, { ...c, it });
@@ -685,10 +751,14 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
   // (validateResult). An option that fails is dropped, never shipped (its earlier form was checked against other answers, so it is
   // no safe fallback); the others are checked again, since their records may point at it. When Best match fails, nothing ships:
   // "needs-assistance" (the other options' records and roles rest on it).
-  const beforeGate = options;
-  options = finalGate(options, k, p, acc);
-  // a dropped option had a stop for the first tile: "no trip that stays near it fits" would be untrue (audit B review, minor 3)
-  const firstDropped = !!tile && beforeGate.some((o) => !options.some((x) => x.itinerary.id === o.itinerary.id) && hasFirstTileStop(o.itinerary.stays, k, tile));
+  // The search's evidence, carried in the result for the result check (audit C): it reads these flags, never runs the search.
+  const evidence: SearchEvidence = {
+    cut: budgetCut(acc),
+    alone: [...triedAlone].filter((s) => !fitsAsked.has(s)).sort(),
+    fits: [...new Set([...fitsAsked, ...options.flatMap((o) => o.itinerary.stays.filter((x) => x.nights > 0 && p.include.includes(x.stop)).map((x) => x.stop))])].sort(),
+    firstFits: !!tile && (options.some((o) => hasFirstTileStop(o.itinerary.stays, k, tile)) || cands.some((c) => hasFirstTileStop(c.it.stays, k, tile))),
+  };
+  options = finalGate(options, k, p, acc, evidence);
   // the options as they ship (a record said again after a drop: reviewer M1); the lines below read only shown options
   for (const o of options) byId.set(o.itinerary.id, { ...byId.get(o.itinerary.id)!, it: o.itinerary });
 
@@ -718,15 +788,20 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
       conflicts.push(needsShown(s) ? { key: "includeNeedsNights", params: { stop, asked: p.nights!, nights: shown!.it.totalNights } }
         // the must-do is what blocks it: a trip at Best match's nights stays there with fewer must-dos ("Must-do wins", WP1-16 review)
         : options.some((o) => o.itinerary.stays.some((x) => x.stop === s && x.nights > 0)) ? (mustBlocks(s) ? { key: "includeOtherTripMust", params: { stop, things: mustNames } } : { key: "includeOtherTrip", params: { stop } })
+        : best.it.unresolved.some((u) => u.kind === "include" && u.ref === s && u.reason === "notChecked") ? { key: "includeNotChecked", params: { stop } }
         : { key: "includeMissing", params: { stop } });
     }
     // the first choice is in another option (WP1-16): said once, in place of the first tile's own line
     const shownFirst = !!firstChoice && options.some((o) => o.itinerary.id === firstChoice!.it.id);
     if (tile && shownFirst) conflicts.push({ key: "firstTileOtherTrip", params: { tile: k.tags[tile]?.name ?? tile, things: mustLost } });
     // Best match's own record says another option has a stop for it: the line says so, not "no trip … fits" (WP1-16 review)
-    else if (tile && noFirst(best)) conflicts.push(options[0]?.itinerary.unresolved.some((u) => u.kind === "firstTile" && u.ref === tile && u.reason === "otherOption")
-      ? { key: "firstTileOtherOption", params: { tile: k.tags[tile]?.name ?? tile } }
-      : { key: firstDropped ? "firstTileNotThisTrip" : "firstTileMissing", params: { tile: k.tags[tile]?.name ?? tile } });
+    else if (tile && noFirst(best)) {
+      // the line follows Best match's own record: another option has it; a trip with it was dropped by the final check (audit B
+      // review, minor 3); the search was cut (audit C); else no trip fits
+      const r = best.it.unresolved.find((u) => u.kind === "firstTile" && u.ref === tile)?.reason;
+      const key = r === "otherOption" ? "firstTileOtherOption" : r === "notWithOthers" ? "firstTileNotThisTrip" : r === "notChecked" ? "firstTileNotChecked" : "firstTileMissing";
+      conflicts.push({ key, params: { tile: k.tags[tile]?.name ?? tile } });
+    }
     // every other tile the guest picked that Best match does not serve, with its typed reason (WP1-12, tourism panel F-16/F-17);
     // the first tile's missing stop is already said by firstTileMissing
     for (const u of tileMisses(best)) {
@@ -746,13 +821,14 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
 
   return {
     status, options, asked: a.nights, nights: best?.it.totalNights ?? a.nights ?? 0, closest, conflicts,
-    searchComplete: acc.truncation.size === 0,
+    searchComplete: acc.truncation.size === 0, evidence,
     truncation: [...acc.truncation].sort(),
     versions: { algo: ALGO_VERSION, rules: RULES_VERSION, data: k.version },
     trace: {
       inputHash: dataVersion(a), who: p.who, tiles: p.tiles, month: p.month, nights: a.nights,
       routesTried: acc.routesTried, built: acc.built, passed: acc.passed, ms: performance.now() - t0,
-      searches: acc.searches, work: acc.searches + acc.routesTried,
+      searches: acc.searches, work: work(acc), longer: work(acc) > SOFT.workBudget.value,
+      schedules: meter.schedules, checks: meter.checks, searchSteps: acc.searchSteps, routeNights: acc.routeNights,
     },
     diagnostics: acc.diagnostics,
   };

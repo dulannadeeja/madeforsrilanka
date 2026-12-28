@@ -60,9 +60,12 @@ describe("S12-17 a deterministic work budget, a separate time limit (A05)", () =
 
   it("workBudget: a small budget stops the search, says so, keeps only checked trips, and gives the same result twice", () => {
     SOFT.workBudget.value = 60;
+    // the limit (the budget, and the longer search: audit C) is checked before each route search and route built: the work ends
+    // at most one of them past it
+    const most = 60 * SOFT.workLonger.value + 50;
     const a = base({ nights: 14, tiles: ["wild"] });
     const r1 = planTrips(a, k), r2 = planTrips(a, k);
-    expect(r1.trace.work).toBeLessThanOrEqual(60);
+    expect(r1.trace.work).toBeLessThanOrEqual(most);
     expect(r1.truncation).toContain("workBudget");
     expect(r1.searchComplete).toBe(false);
     expect(r1.diagnostics.some((d) => d.at === "work budget")).toBe(true);
@@ -72,7 +75,7 @@ describe("S12-17 a deterministic work budget, a separate time limit (A05)", () =
     expect(r2.trace.work).toBe(r1.trace.work);
     // the near-nights loop and the include fallback stop too (they used to run up to 64 searches each)
     const far = planTrips(base({ nights: 3, include: ["kalpitiya", "arugam", "jaffna"] }), k);
-    expect(far.trace.work).toBeLessThanOrEqual(60);
+    expect(far.trace.work).toBeLessThanOrEqual(most);
     // a budget of 1 still answers, with no trip and an honest status
     SOFT.workBudget.value = 1;
     const none = planTrips(a, k);

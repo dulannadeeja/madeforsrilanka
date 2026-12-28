@@ -13,6 +13,10 @@ import { guestOf, toProfile, type Answers } from "../profile/profile";
 import * as plan from "../plan";
 import type { PlanResult } from "../plan";
 import type { Itinerary } from "../types";
+import type { SearchEvidence } from "../validate/result";
+
+/** No search evidence: nothing was cut, nothing proved (audit C). */
+const NONE: SearchEvidence = { cut: false, alone: [], fits: [], firstFits: false };
 
 /** Every itinerary the checker passed (no violation), with the guest it was checked for. */
 const passed = vi.hoisted(() => new Set<string>());
@@ -75,13 +79,13 @@ describe("audit G: every shipped option is checked as it ships", () => {
 describe("audit G: the result checker refuses forged records (corruption cases)", () => {
   // loaded here so the module under the mock is the same the planner uses
   const load = () => import("../validate/result");
-  const gate = (a: Answers, os: Opt[]) => { const acc = { diagnostics: [] as PlanResult["diagnostics"] }; return { kept: plan.finalGate(os, k, toProfile(a), acc), acc }; };
+  const gate = (a: Answers, os: Opt[], ev: SearchEvidence) => { const acc = { diagnostics: [] as PlanResult["diagnostics"] }; return { kept: plan.finalGate(os, k, toProfile(a), acc, ev), acc }; };
 
   it("the real results pass", async () => {
     const { validateResult } = await load();
     for (const a of CASES) {
       const r = plan.planTrips(a, k);
-      expect(validateResult(r.options, k, guestAt(a, r.options[0].itinerary.totalNights)), JSON.stringify(a)).toEqual([]);
+      expect(validateResult(r.options, k, guestAt(a, r.options[0].itinerary.totalNights), r.evidence), JSON.stringify(a)).toEqual([]);
     }
   });
 
@@ -92,10 +96,10 @@ describe("audit G: the result checker refuses forged records (corruption cases)"
     expect(r.options.some((o) => o.longer)).toBe(true);
     // the longer option taken away: Best match still says the longer trip has Arugam Bay
     const os = r.options.filter((o) => !o.longer);
-    expect(validateResult(os, k, guestAt(a, 7)).map((v) => `${v.option} ${v.rule} ${v.at}`)).toContain("0 needsNightsLonger arugam");
+    expect(validateResult(os, k, guestAt(a, 7), NONE).map((v) => `${v.option} ${v.rule} ${v.at}`)).toContain("0 needsNightsLonger arugam");
     // the longer option kept, but no longer marked as longer
     const os2 = r.options.map((o) => ({ ...o, longer: undefined }));
-    expect(validateResult(os2, k, guestAt(a, 7)).map((v) => v.rule)).toContain("needsNightsLonger");
+    expect(validateResult(os2, k, guestAt(a, 7), NONE).map((v) => v.rule)).toContain("needsNightsLonger");
   });
 
   it("a forged otherOption for an asked stop no other option stays at is refused (includeOtherOption)", async () => {
@@ -104,7 +108,7 @@ describe("audit G: the result checker refuses forged records (corruption cases)"
     const r = plan.planTrips(couple({}), k);
     expect(r.options.some((o) => o.itinerary.stays.some((s) => s.stop === "jaffna"))).toBe(false);
     const os = r.options.map((o, i) => i ? o : { ...o, itinerary: { ...o.itinerary, unresolved: [...o.itinerary.unresolved, { kind: "include" as const, ref: "jaffna", reason: "otherOption" as const }] } });
-    expect(validateResult(os, k, guestAt(a, 7)).map((v) => `${v.option} ${v.rule} ${v.at}`)).toContain("0 includeOtherOption jaffna");
+    expect(validateResult(os, k, guestAt(a, 7), NONE).map((v) => `${v.option} ${v.rule} ${v.at}`)).toContain("0 includeOtherOption jaffna");
   });
 
   it("a forged first-tile otherOption with no other option at a stop of its kind is refused (firstTileOtherOption)", async () => {
@@ -117,23 +121,24 @@ describe("audit G: the result checker refuses forged records (corruption cases)"
     const none = os.filter((o) => !safari(o));
     expect(none.length).toBeGreaterThan(0);
     none[0] = { ...none[0], itinerary: { ...none[0].itinerary, unresolved: [...none[0].itinerary.unresolved, { kind: "firstTile", ref: "wild", reason: "otherOption" }] } };
-    expect(validateResult(none, k, guestAt(a, 7)).map((v) => `${v.option} ${v.rule} ${v.at}`)).toContain("0 firstTileOtherOption wild");
+    expect(validateResult(none, k, guestAt(a, 7), NONE).map((v) => `${v.option} ${v.rule} ${v.at}`)).toContain("0 firstTileOtherOption wild");
   });
 
   it("a record added after validation: the final gate drops that option; on Best match nothing ships", () => {
     const a = couple({ include: ["sigiriya", "arugam"] });
     const r = plan.planTrips(a, k);
     expect(r.options.length).toBeGreaterThan(1);
-    expect(gate(a, r.options).kept).toHaveLength(r.options.length);
+    expect(gate(a, r.options, r.evidence).kept).toHaveLength(r.options.length);
     // "no trip with a night in Sigiriya fits" added after the check: every option stays at Sigiriya (includeNoTripFits)
     const forge = (o: Opt): Opt => ({ ...o, itinerary: { ...o.itinerary, unresolved: [...o.itinerary.unresolved, { kind: "include", ref: "sigiriya", reason: "noTripFits" }] } });
     const last = r.options.length - 1;
-    const g1 = gate(a, r.options.map((o, i) => (i === last ? forge(o) : o)));
+    const g1 = gate(a, r.options.map((o, i) => (i === last ? forge(o) : o)), r.evidence);
     // the longer option is dropped; Best match's "the longer trip has Arugam Bay" (needsNights) is said again from what is shown
-    // (reviewer M1): noTripFits and "does not fit in this trip with your other answers"; Best match itself is valid and ships
+    // (reviewer M1) from the search's evidence (audit C): a checked trip stays there, so notWithOthers and "does not fit in this
+    // trip with your other answers"; Best match itself is valid and ships
     expect(r.options[last].longer).toBeDefined();
     expect(g1.kept.map((o) => o.itinerary.id)).toEqual(r.options.slice(0, last).map((o) => o.itinerary.id));
-    expect(g1.kept[0].itinerary.unresolved).toContainEqual({ kind: "include", ref: "arugam", reason: "noTripFits" });
+    expect(g1.kept[0].itinerary.unresolved).toContainEqual({ kind: "include", ref: "arugam", reason: "notWithOthers" });
     expect(g1.kept[0].itinerary.unresolved).not.toContainEqual({ kind: "include", ref: "arugam", reason: "needsNights" });
     expect(g1.kept[0].itinerary.provisional).toContain("stop arugam: does not fit in this trip with your other answers");
     const said = g1.acc.diagnostics.map((d) => `${d.at}: ${d.detail}`).join(" | ");
@@ -145,11 +150,11 @@ describe("audit G: the result checker refuses forged records (corruption cases)"
     const r0 = plan.planTrips(p0, k);
     expect(r0.options.length).toBeGreaterThan(1);
     const l0 = r0.options.length - 1;
-    const g0 = gate(p0, r0.options.map((o, i) => (i === l0 ? { ...o, itinerary: { ...o.itinerary, unresolved: [...o.itinerary.unresolved, { kind: "firstTile" as const, ref: "hist", reason: "noTripFits" as const }] } } : o)));
+    const g0 = gate(p0, r0.options.map((o, i) => (i === l0 ? { ...o, itinerary: { ...o.itinerary, unresolved: [...o.itinerary.unresolved, { kind: "firstTile" as const, ref: "hist", reason: "noTripFits" as const }] } } : o)), r0.evidence);
     expect(g0.kept.map((o) => o.itinerary.id)).toEqual(r0.options.slice(0, l0).map((o) => o.itinerary.id));
     expect(g0.acc.diagnostics.map((d) => d.detail).join(" | ")).toMatch(/firstTileNoTripFits at hist/);
     // the same on Best match: no option is shown
-    const g2 = gate(a, r.options.map((o, i) => (i === 0 ? forge(o) : o)));
+    const g2 = gate(a, r.options.map((o, i) => (i === 0 ? forge(o) : o)), r.evidence);
     expect(g2.kept).toEqual([]);
     expect(g2.acc.diagnostics.some((d) => /Best match failed the final check/.test(d.detail))).toBe(true);
   });
@@ -174,16 +179,16 @@ describe("audit G: the result checker refuses forged records (corruption cases)"
     const longerId = r0.options.find((o) => o.longer)!.itinerary.id;
     // the longer trip is said to fail the gate once; everything else is checked for real
     let first = true;
-    const spy = vi.spyOn(mod, "validateResult").mockImplementation((os, kk, g) => {
+    const spy = vi.spyOn(mod, "validateResult").mockImplementation((os, kk, g, ev) => {
       const i = os.findIndex((o) => o.itinerary.id === longerId);
       if (first && i > 0) { first = false; return [{ rule: "forged", at: "test", option: i }]; }
-      return real(os, kk, g);
+      return real(os, kk, g, ev);
     });
     try {
       const r = plan.planTrips(a, k);
       expect(r.options.map((o) => o.itinerary.id)).toEqual(r0.options.filter((o) => o.itinerary.id !== longerId).map((o) => o.itinerary.id));
       const best = r.options[0];
-      expect(best.itinerary.unresolved).toContainEqual({ kind: "include", ref: "arugam", reason: "noTripFits" });
+      expect(best.itinerary.unresolved).toContainEqual({ kind: "include", ref: "arugam", reason: "notWithOthers" });
       // M4: roles in order, one Best match, no label that names a trip not shown, no "needs more nights" line without the longer trip
       const roles = r.options.map((o) => o.role);
       expect(roles[0]).toBe("best");
@@ -191,7 +196,7 @@ describe("audit G: the result checker refuses forged records (corruption cases)"
       expect(r.options.some((o) => o.longer)).toBe(false);
       expect(r.conflicts.map((c) => c.key)).not.toContain("includeNeedsNights");
       expect(r.status).not.toBe("exact");
-      expect(real(r.options, k, guestAt(a, 7))).toEqual([]);
+      expect(real(r.options, k, guestAt(a, 7), r.evidence)).toEqual([]);
     } finally { spy.mockRestore(); }
   });
   it("audit B review minor 3: when the option with the first tile's stop is dropped, Best match does not say 'no trip … fits'", async () => {
@@ -202,14 +207,14 @@ describe("audit G: the result checker refuses forged records (corruption cases)"
     expect(r0.conflicts.map((c) => c.key)).toContain("firstTileOtherTrip");
     const bestId = r0.options[0].itinerary.id;
     // every option but Best match is said to fail the gate; Best match is checked for real
-    const spy = vi.spyOn(mod, "validateResult").mockImplementation((os, kk, g) => {
+    const spy = vi.spyOn(mod, "validateResult").mockImplementation((os, kk, g, ev) => {
       const i = os.findIndex((o) => o.itinerary.id !== bestId);
-      return i > 0 ? [{ rule: "forged", at: "test", option: i }] : real(os, kk, g);
+      return i > 0 ? [{ rule: "forged", at: "test", option: i }] : real(os, kk, g, ev);
     });
     try {
       const r = plan.planTrips(a, k);
       expect(r.options.map((o) => o.itinerary.id)).toEqual([bestId]);
-      expect(r.options[0].itinerary.unresolved).toContainEqual({ kind: "firstTile", ref: "hist", reason: "noTripFits" });
+      expect(r.options[0].itinerary.unresolved).toContainEqual({ kind: "firstTile", ref: "hist", reason: "notWithOthers" });
       const keys = r.conflicts.map((c) => c.key);
       expect(keys).toContain("firstTileNotThisTrip");
       expect(keys).not.toContain("firstTileMissing");

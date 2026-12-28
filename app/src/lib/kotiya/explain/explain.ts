@@ -7,6 +7,7 @@ import type { Role } from "../rank/pick";
 import type { Score } from "../rank/score";
 import { nearBase, suitable } from "../schedule/days";
 import type { Itinerary } from "../types";
+import type { SearchEvidence } from "../validate/result";
 
 /** A guest text: `key` under `Kotiya2.reason` in messages/en.json, with its params. */
 export type Reason = { key: string; params: Record<string, string | number> };
@@ -22,8 +23,12 @@ export type PlanOption = { role: Role; itinerary: Itinerary; score: number; reas
 export type PlanTrace = {
   inputHash: string; who: string; tiles: string[]; month: number | null; nights: number | null;
   routesTried: number; built: number; passed: number; ms: number;
-  // route searches run and the work units spent (searches + routes tried), against SOFT.workBudget
+  // route searches run and the work units spent (plan.ts WORK: what the plan really costs, counted), against SOFT.workBudget
   searches: number; work: number;
+  // the search went past SOFT.workBudget (a cut search searches longer, up to SOFT.workLonger times it; audit C)
+  longer: boolean;
+  // the work meter (audit C): the scheduler's tries, the nights the checker read, the partial routes made, the nights built
+  schedules: number; checks: number; searchSteps: number; routeNights: number;
 };
 /**
  * Why the search may have missed a trip (WP1-06; R08.19, R12.17, audits A05, A07): the found routes were cut to candidateLimit, the
@@ -40,6 +45,8 @@ export type PlanResult = {
   conflicts: Reason[];
   // true only when `truncation` is empty
   searchComplete: boolean;
+  // what the search proved, for the result check (audit C): read, never searched again
+  evidence: SearchEvidence;
   truncation: Truncation[];
   versions: { algo: string; rules: string; data: string };
   trace: PlanTrace;

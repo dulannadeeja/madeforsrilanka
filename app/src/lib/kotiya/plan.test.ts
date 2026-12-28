@@ -465,7 +465,7 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expect(r.trace.inputHash).toMatch(/^[0-9a-f]{12}$/);
     expect(planTrips({ ...couple }, k).trace.inputHash).toBe(r.trace.inputHash);
     expect(planTrips({ ...couple, nights: 13 }, k).trace.inputHash).not.toBe(r.trace.inputHash);
-    expect(Object.keys(r.trace).sort()).toEqual(["built", "inputHash", "month", "ms", "nights", "passed", "routesTried", "searches", "tiles", "who", "work"]);
+    expect(Object.keys(r.trace).sort()).toEqual(["built", "checks", "inputHash", "longer", "month", "ms", "nights", "passed", "routeNights", "routesTried", "schedules", "searchSteps", "searches", "tiles", "who", "work"]);
   });
 
   it("no trip at all: needs-assistance, no options, a diagnostic", () => {

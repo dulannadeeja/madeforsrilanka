@@ -40,8 +40,10 @@ export type HardRule = {
 const MISS: Record<CommitKind, readonly MissReason[]> = {
   mustDo: ["notOffered", "closed", "age", "kids", "tooHard", "ayurTileOnly", "alreadyIn", "noFit"],
   chip: ["noFit", "noOpenPlace", "notForGroup", "noPlaceOnRoute"],
-  include: ["noTripFits", "needsNights", "otherOption"],
-  firstTile: ["noTripFits", "otherOption"], // otherOption: another shown option has a stop for the first tile (WP1-16, Dulan 2026-12-19 Q5)
+  // notWithOthers: some checked trip stays there, not with the other answers; notChecked: the search was cut before it got there
+  // (audit C; the result check tests both against the search's evidence)
+  include: ["noTripFits", "needsNights", "otherOption", "notWithOthers", "notChecked"],
+  firstTile: ["noTripFits", "otherOption", "notWithOthers", "notChecked"], // otherOption: another shown option has a stop for the first tile (WP1-16, Dulan 2026-12-19 Q5)
   stopNights: ["longStay"], // no engine writes it yet: a stay over a not-strict maximum still fails (as before WP1-05)
   tile: ["noStop", "noneNear", "noFit"], // WP1-12: each picked tile
 };

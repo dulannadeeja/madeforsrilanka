@@ -11,6 +11,13 @@ import { validate, type Violation } from "./validate";
 /** What the result checker reads of a shown option (structural: no import of the planner's types). `longer`: the option adds nights
  * for asked stops (WP1-14). */
 export type ShownOption = { itinerary: Itinerary; longer?: unknown };
+/**
+ * What the search found, carried in the result (audit C, 2026-12-28): flags the checker reads; it never runs the search again.
+ * `cut`: the work budget or the time limit stopped a part of the search; `alone`: asked stops tried alone at the asked nights in a
+ * search that was not cut, with no trip; `fits`: asked stops some checked trip stays at; `firstFits`: some checked trip has a stop
+ * for the first tile.
+ */
+export type SearchEvidence = { cut: boolean; alone: string[]; fits: string[]; firstFits: boolean };
 
 export type ResultRule = {
   id: string;
@@ -19,13 +26,16 @@ export type ResultRule = {
   decided: string;
   ref: string;
   /** where it fails for option `i` ("" lines are never returned) */
-  check: (os: ShownOption[], i: number, k: Knowledge) => string[];
+  check: (os: ShownOption[], i: number, k: Knowledge, g: Guest, ev: SearchEvidence) => string[];
 };
 
 const stayAt = (o: ShownOption, s: string) => o.itinerary.stays.some((x) => x.stop === s && x.nights > 0);
 const others = (os: ShownOption[], i: number) => os.filter((_, j) => j !== i);
 const records = (o: ShownOption, kind: string, reason: string) => o.itinerary.unresolved.filter((u) => u.kind === kind && u.reason === reason);
 const DECIDED_G = "decisions.md 2026-12-28 (audit G: a final check over every shipped option; builder, to confirm with Dulan)";
+const DECIDED_C = "decisions.md 2026-12-28 (audit C: Dulan, \"Search longer\", \"Up to 5 seconds\"; reviewer M3)";
+/** The checker's own reading: a stop the guest can stay at (a stay stop we know, not closed in the trip's month). */
+const stayable = (s: string, k: Knowledge, g: Guest) => !!k.stops[s]?.roles.includes("stay") && !(g.month != null && k.stops[s].months[g.month]?.closed);
 
 export const RESULT: ResultRule[] = [
   {
@@ -42,8 +52,19 @@ export const RESULT: ResultRule[] = [
   },
   {
     id: "includeNoTripFits", kind: "hard", ref: "H11", decided: `${DECIDED_G}; noTripFits: decisions.md 2026-12-20 (WP1-05)`,
-    says: "An asked stop said to fit no trip (noTripFits) has a night in no other shown option.",
-    check: (os, i) => records(os[i], "include", "noTripFits").map((u) => u.ref).filter((s) => others(os, i).some((x) => stayAt(x, s))),
+    says: "An asked stop said to fit no trip (noTripFits) has a night in no other shown option, and it is proved: no one can stay there (the checker's own reading), or the search tried it alone at the asked nights, was not cut, and found no trip (audit C).",
+    check: (os, i, k, g, ev) => records(os[i], "include", "noTripFits").map((u) => u.ref).filter((s) => others(os, i).some((x) => stayAt(x, s))
+      || (stayable(s, k, g) && !ev.alone.includes(s))),
+  },
+  {
+    id: "includeNotChecked", kind: "hard", ref: "H11", decided: DECIDED_C,
+    says: "An asked stop said not to be checked (notChecked) belongs to a search that was cut, was not tried alone to the end, fits no checked trip, and has a night in no other shown option.",
+    check: (os, i, _k, _g, ev) => records(os[i], "include", "notChecked").map((u) => u.ref).filter((s) => !ev.cut || ev.alone.includes(s) || ev.fits.includes(s) || others(os, i).some((x) => stayAt(x, s))),
+  },
+  {
+    id: "includeNotWithOthers", kind: "hard", ref: "H11", decided: DECIDED_C,
+    says: "An asked stop said not to fit with the other answers (notWithOthers) has a night in some checked trip, and in no other shown option (else otherOption).",
+    check: (os, i, _k, _g, ev) => records(os[i], "include", "notWithOthers").map((u) => u.ref).filter((s) => !ev.fits.includes(s) || others(os, i).some((x) => stayAt(x, s))),
   },
   {
     id: "firstTileOtherOption", kind: "hard", ref: "S02", decided: `${DECIDED_G}; otherOption: decisions.md 2026-12-19 (WP0 question 2, "Show both as options"; WP1-16)`,
@@ -52,8 +73,18 @@ export const RESULT: ResultRule[] = [
   },
   {
     id: "firstTileNoTripFits", kind: "hard", ref: "S02", decided: `${DECIDED_G}; noTripFits: decisions.md 2026-12-19 (Dulan, answer 2)`,
-    says: "A first tile said to fit no trip (noTripFits) has a stop of its kind in no other shown option.",
-    check: (os, i, k) => records(os[i], "firstTile", "noTripFits").map((u) => u.ref).filter((t) => others(os, i).some((x) => hasFirstTileStop(x.itinerary.stays, k, t))),
+    says: "A first tile said to fit no trip (noTripFits) has a stop of its kind in no other shown option, and the search was not cut (audit C).",
+    check: (os, i, k, _g, ev) => records(os[i], "firstTile", "noTripFits").map((u) => u.ref).filter((t) => ev.cut || others(os, i).some((x) => hasFirstTileStop(x.itinerary.stays, k, t))),
+  },
+  {
+    id: "firstTileNotChecked", kind: "hard", ref: "S02", decided: DECIDED_C,
+    says: "A first tile said not to be checked (notChecked) belongs to a search that was cut, and no other shown option has a stop of its kind.",
+    check: (os, i, k, _g, ev) => records(os[i], "firstTile", "notChecked").map((u) => u.ref).filter((t) => !ev.cut || others(os, i).some((x) => hasFirstTileStop(x.itinerary.stays, k, t))),
+  },
+  {
+    id: "firstTileNotWithOthers", kind: "hard", ref: "S02", decided: DECIDED_C,
+    says: "A first tile said not to fit with the other answers (notWithOthers) has a stop of its kind in some checked trip, and in no other shown option.",
+    check: (os, i, k, _g, ev) => records(os[i], "firstTile", "notWithOthers").map((u) => u.ref).filter((t) => !ev.firstFits || others(os, i).some((x) => hasFirstTileStop(x.itinerary.stays, k, t))),
   },
 ];
 
@@ -62,11 +93,11 @@ export type ResultViolation = Violation & { option: number };
 
 /**
  * Check every shown option as shipped: the hard rules at the option's own nights (the guest's full answers, `g` with the nights
- * set per option), then the result rules. An empty list means the result passes.
+ * set per option), then the result rules with the search's evidence the result carries (`ev`). An empty list means the result passes.
  */
-export function validateResult(os: ShownOption[], k: Knowledge, g: Guest): ResultViolation[] {
+export function validateResult(os: ShownOption[], k: Knowledge, g: Guest, ev: SearchEvidence): ResultViolation[] {
   return os.flatMap((o, i) => [
     ...validate(o.itinerary, k, { ...g, nights: o.itinerary.totalNights }).map((v) => ({ ...v, option: i })),
-    ...RESULT.flatMap((r) => r.check(os, i, k).map((at) => ({ rule: r.id, at, option: i }))),
+    ...RESULT.flatMap((r) => r.check(os, i, k, g, ev).map((at) => ({ rule: r.id, at, option: i }))),
   ]);
 }

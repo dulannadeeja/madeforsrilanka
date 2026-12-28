@@ -1,6 +1,7 @@
 // Day scheduler of the Kotiya 2.0 planner (plan 2026-12-17 phase 3, task 6; S03-03…10, S05-07, S07-08…11): a route and its
 // nights -> stays and days with things, extras per base and provisional notes. Pure and deterministic: no clock, no random.
 // Day loads are counted only with thingLoad (schedule/load.ts: every thing counts its road, WP1-15) / spreadLoad (day-load.ts); the checker counts the same rules with its own code (validate/count.ts, WP1-07).
+import { tick } from "../work";
 import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, labelMinutes, spreadLoad, type LoadData } from "@/lib/trips/day-load";
 import { TRAIN_STATION } from "@/lib/trips/days";
 import { legOf } from "../knowledge/load";
@@ -172,6 +173,7 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
 
   /** The ways a thing can go on a day, or null. */
   function slot(d: Day, id: string): Placed | null {
+    tick("schedules", 1);
     if (d.stay < 0 || d.free) return null;
     // WP1-02 (A01): a trip over a month end judges each day by its own date, not only the arrival month
     const dm = monthOfDay(p.start, p.month, d.n);
@@ -281,6 +283,7 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
   // then the best thing by value, highest first (ties by id)
   while (pool.size) {
     let best = "", bv = -Infinity;
+    tick("schedules", pool.size);
     for (const id of [...pool].sort(cmp)) { const v = thingValue(id, p, k, used); if (v > bv) { bv = v; best = id; } }
     pool.delete(best);
     if (!clash(best)) place(best, false);

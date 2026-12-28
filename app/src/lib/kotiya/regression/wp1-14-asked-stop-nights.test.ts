@@ -142,7 +142,8 @@ describe("WP1-14 an asked stop keeps the asked nights (N2, T2; Dulan 2026-12-19,
       expect(r.status, why).toBe("alternatives");
       expect(nightsOf(r.options[0]), why).toBe(nights);
       expect(hasFirstTileStop(r.options[0].itinerary.stays, k, "hist"), why).toBe(true);
-      expect(r.trace.work, why).toBeLessThanOrEqual(SOFT.workBudget.value);
+      // the limit is checked before each route search and route built, so the work ends at most one of them past it (audit C)
+      expect(r.trace.work, why).toBeLessThanOrEqual(SOFT.workBudget.value * SOFT.workLonger.value + 50);
       // a cut search is never called complete
       expect(r.searchComplete, why).toBe(r.truncation.length === 0);
       expect(r.trace.ms, why).toBeLessThan(5000);

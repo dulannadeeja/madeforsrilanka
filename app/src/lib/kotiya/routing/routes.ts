@@ -43,6 +43,8 @@ export type SearchOptions = { beamWidth: number; limit: number };
  * `beamPruned` = partial routes the beam dropped (> 0: a route the full search finds may be missing; WP1-06, audit A07).
  */
 export type SearchStats = { found: number; beamPruned?: number;
+  /** partial routes the search made (its work, counted by planTrips' work budget; audit C) */
+  made?: number;
   /** the index in ROUTE_FAMILIES of the family that gave the routes; -1 when no family from `from` on gave a route (WP1-09) */
   family?: number };
 
@@ -229,6 +231,7 @@ function beam(c: Ctx, vs: Variant[], o: SearchOptions, stats?: SearchStats): Rou
     const next: Partial[] = [];
     for (const q of open) {
       for (const ch of expand(c, q)) {
+        if (stats) stats.made = (stats.made ?? 0) + 1;
         if (ch.i < ch.v.stages.length) next.push(ch);
         else { const r = finish(c, ch); if (r) done.push(r); }
       }
