@@ -87,10 +87,10 @@ function judge(a: Answers, r: PlanResult): { weak: string[]; dishonest: string[]
   const tile = a.tiles[0];
   if (tile && FIRST[tile] && !hasFirst(best, tile)) {
     weak.push(`no stop for the first tile ${tile}`);
-    if (!keys.has("firstTileMissing") || r.status !== "alternatives") dishonest.push(`no stop for ${tile}, not said`);
+    if (!(keys.has("firstTileMissing") || keys.has("firstTileNotThisTrip")) || r.status !== "alternatives") dishonest.push(`no stop for ${tile}, not said`);
   }
   // every picked tile served, or its typed record said
-  const tileKeys = ["firstTileMissing", "tileNoStop", "tileNoneNear", "tileNoFit"];
+  const tileKeys = ["firstTileMissing", "firstTileNotThisTrip", "tileNoStop", "tileNoneNear", "tileNoFit"];
   if (best.unresolved.some((u) => u.kind === "tile")) weak.push(`tiles not served: ${best.unresolved.filter((u) => u.kind === "tile").map((u) => `${u.ref} ${u.reason}`).join(", ")}`);
   if (best.unresolved.some((u) => u.kind === "tile") && (!tileKeys.some((x) => keys.has(x)) || r.status === "exact")) dishonest.push("a tile not served, not said");
   // every must-do kept (itself or its typed stand-in), or mustDoMissing said

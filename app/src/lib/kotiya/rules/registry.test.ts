@@ -3,7 +3,7 @@ import { ALGO_VERSION, REGISTRY, RULES_VERSION, registryHash } from "./registry"
 import { BASES_PREFERRED, SOFT } from "./soft";
 
 // Pin: change a rule (text, source, kind or value) and this fails until RULES_VERSION and the pin change together (S08-20, S10-15).
-const PINNED = { version: "2.22.0", hash: "17e2b40b8d0c" };
+const PINNED = { version: "2.22.1", hash: "17e2b40b8d0c" };
 const REF = /^(—|[HCS]\d\d(, [HCS]\d\d)*)$/;
 
 describe("registry", () => {
@@ -36,7 +36,7 @@ describe("registry", () => {
   });
   it("rules version 2.22.0, algorithm 2.20.0, and the registry hash is pinned next to them", () => {
     expect(RULES_VERSION).toBe(PINNED.version);
-    expect(ALGO_VERSION).toBe("2.20.0");
+    expect(ALGO_VERSION).toBe("2.20.1");
     expect(registryHash()).toMatch(/^[0-9a-f]{12}$/);
     expect(registryHash()).toBe(PINNED.hash);
   });

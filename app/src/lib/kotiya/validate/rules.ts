@@ -177,14 +177,17 @@ const thingsOf = (it: Itinerary) => it.days.flatMap((d) => d.items.map((i) => ({
 
 const moves = (it: Itinerary) => it.days.filter((d) => d.from && d.from !== d.stop);
 
-/** The checker's own reading of a day's written slots (WP1-04; the timeline rule): it does not reuse the scheduler's slot choice. */
-export function timelineOk(d: ItineraryDay, k: Knowledge): boolean {
+/** The checker's own reading of a day's written slots (WP1-04; the timeline rule): it does not reuse the scheduler's slot choice. On a
+ * moving day a thing listed at the night's stop (within sideTripMax) is done there after arriving; the others are on the road. */
+export function timelineOk(d: ItineraryDay, k: Knowledge, atStop?: ReadonlySet<string>): boolean {
   const side = SOFT.sideTripMax.value;
   const items = d.items.filter((i) => i.kind !== "free");
   if (!items.length) return true;
   const move = !!d.from && d.from !== d.stop;
   const near = (t: KThing) => t.stop === d.stop || (t.driveStop === d.stop && (t.driveMinutes ?? Infinity) <= side) || (t.drives[d.stop] ?? Infinity) <= side;
-  const dest = (id: string) => { const t = k.things[id]; return !move || (!!t && id !== TRAIN && near(t)); };
+  // `atStop`: things the guest does at the night's stop although listed there from further away (a named must-do taken there on a
+  // moving day, as the scheduler counts it: after arriving, with room in its slot; audit B review)
+  const dest = (id: string) => { const t = k.things[id]; return !move || !!atStop?.has(id) || (!!t && id !== TRAIN && near(t)); };
   const load = (id: string) => thingCost(id, d.stop, k, move ? d.from : undefined).total;
   const onRoad = items.filter((i) => !dest(i.thing)).reduce((a, i) => a + load(i.thing), 0);
   const arrive = move ? T_LEAVE + ((roadMinutes(d, k) ?? 0) + onRoad) / 60 : 0;
@@ -227,8 +230,10 @@ function slotsFor(t: KThing): number[] {
  * not in the trip and no variant of it is, and the day takes it: not the free day and not the flight home; listed at the night's
  * stop (a must-do at any distance, else at most sideTripMax), or, on a moving day after day 1, at the stop the day leaves (the
  * train: only on the day into Ella); the day stays within the caps (the hard limits, or the guest's pace: its day and drive caps,
- * and on Relaxed a day without a move keeps relaxedFreeMinutes free) and its time line holds with the thing in one of its slots
- * (the day's other things may take another of their slots). This is a necessary condition only: the scheduler's choices (things
+ * and on Relaxed a full day at a stop, not a move and not the stay's first day, keeps relaxedFreeMinutes free) and its time line holds with the thing in one of its slots
+ * (the day's other things may take another of their slots; on a moving day a thing listed at the night's stop, a named must-do at
+ * any distance, is done there after arriving with room in its slot, as the scheduler counts it, else on the road: audit B review).
+ * This is a necessary condition only: the scheduler's choices (things
  * on the road between stops, the order it places things in) are not proved here, so the checker refuses "does not fit" only when
  * a day of the trip clearly takes the thing.
  */
@@ -240,11 +245,12 @@ const capsOf = (g: Guest, hard: boolean): Caps => {
   const name = PACE_NAME[pace];
   return { day: Math.min(SOFT[`paceDay${name}`].value, DAY_MAX), drive: Math.min(SOFT[`paceDrive${name}`].value, DRIVE_MAX), free: pace === "relaxed" ? SOFT.relaxedFreeMinutes.value : 0 };
 };
-/** The guest may do the thing (the checker's own reading of the guest's answers; the month of the trip). */
-const mayDo = (t: KThing, g: Guest) => plannable(t) && !(g.month != null && closedIn(t, g.month)) && !(t.minAge != null && youngestOf(g) < t.minAge)
+/** The guest may do the thing (the checker's own reading of the guest's answers). */
+// open or closed is judged per day (dayTakes), not by the arrival month (audit B review, minor 2; audit D)
+const mayDo = (t: KThing, g: Guest) => plannable(t) && !(t.minAge != null && youngestOf(g) < t.minAge)
   && kidsOk(t, g.ages) && !tooHardFor(t, g) && !(t.tags.ayur === "primary" && !(g.tiles ?? []).includes("ayur") && !g.mustDo.includes(t.id));
 /** The day takes the thing (see above). `far`: listed at any distance (a must-do the guest named). */
-function dayTakes(it: Itinerary, d: ItineraryDay, t: KThing, k: Knowledge, caps: Caps, far: boolean): boolean {
+function dayTakes(it: Itinerary, d: ItineraryDay, t: KThing, k: Knowledge, caps: Caps, far: boolean, must: ReadonlySet<string>): boolean {
   const last = it.days[it.days.length - 1];
   if (d === last || d.items.some((i) => i.kind === "free")) return false;
   const m = monthOfDay(it.start, it.month, d.n);
@@ -255,13 +261,24 @@ function dayTakes(it: Itinerary, d: ItineraryDay, t: KThing, k: Knowledge, caps:
   const items = d.items.filter((i) => i.kind !== "free");
   const day = { ...d, items: [...items, { thing: t.id, slot: "", minutes: 0, kind: "included" as const }] };
   const c = dayCost(day, k);
-  if (c.total > caps.day - (move ? 0 : caps.free) || c.drive > caps.drive) return false;
+  // Relaxed keeps its free hour on a full day at a stop: a day without a move that is not the stay's first day (day 1 at an airport
+  // stay is its first day; audit B review, minor 1), as the scheduler keeps it
+  const full = !move && d.n > 1;
+  if (c.total > caps.day - (full ? caps.free : 0) || c.drive > caps.drive) return false;
+  // on a moving day the thing is done at the night's stop when it is listed there (as the scheduler counts it), else on the road
+  // (a named must-do listed at any distance, anything else within sideTripMax); the day's own must-dos the same way
+  const listedAny = (x: KThing | undefined, s: string) => !!x && (x.stop === s || x.driveStop === s || s in x.drives);
+  const here = new Set<string>();
+  if (move) {
+    if (t.id !== TRAIN && at(d.stop)) here.add(t.id);
+    for (const i of items) if (must.has(i.thing) && listedAny(k.things[i.thing], d.stop)) here.add(i.thing);
+  }
   // the time line: every slot choice of the day's things (a day holds a few, so at most a few thousand tries)
   const options = day.items.map((i) => { const x = k.things[i.thing]; return x ? slotsFor(x) : []; });
   if (options.some((o) => !o.length) || options.reduce((a, o) => a * o.length, 1) > 4096) return false;
   const pick = new Array<number>(options.length).fill(0);
   for (;;) {
-    if (timelineOk({ ...day, items: day.items.map((i, j) => ({ ...i, slot: T_SLOTS[options[j][pick[j]]] })) }, k)) return true;
+    if (timelineOk({ ...day, items: day.items.map((i, j) => ({ ...i, slot: T_SLOTS[options[j][pick[j]]] })) }, k, here)) return true;
     let j = 0;
     while (j < pick.length && ++pick[j] === options[j].length) pick[j++] = 0;
     if (j === pick.length) return false;
@@ -274,7 +291,8 @@ export function fitsSomeDay(it: Itinerary, id: string, k: Knowledge, g: Guest, h
   const inTrip = plannedIds(it);
   if (inTrip.has(id) || (t.parent != null && inTrip.has(t.parent)) || [...inTrip].some((x) => k.things[x]?.parent === id)) return false;
   const caps = capsOf(g, hard);
-  return it.days.some((d) => dayTakes(it, d, t, k, caps, far));
+  const must = new Set(g.mustDo);
+  return it.days.some((d) => dayTakes(it, d, t, k, caps, far, must));
 }
 
 export const HARD: HardRule[] = [

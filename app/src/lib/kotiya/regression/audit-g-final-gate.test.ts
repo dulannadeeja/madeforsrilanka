@@ -194,5 +194,27 @@ describe("audit G: the result checker refuses forged records (corruption cases)"
       expect(real(r.options, k, guestAt(a, 7))).toEqual([]);
     } finally { spy.mockRestore(); }
   });
+  it("audit B review minor 3: when the option with the first tile's stop is dropped, Best match does not say 'no trip … fits'", async () => {
+    const mod = await load();
+    const real = mod.validateResult;
+    const a = couple({ mustDo: ["wilpattu-leopard-safari"], nights: 3, month: 1 });
+    const r0 = plan.planTrips(a, k);
+    expect(r0.conflicts.map((c) => c.key)).toContain("firstTileOtherTrip");
+    const bestId = r0.options[0].itinerary.id;
+    // every option but Best match is said to fail the gate; Best match is checked for real
+    const spy = vi.spyOn(mod, "validateResult").mockImplementation((os, kk, g) => {
+      const i = os.findIndex((o) => o.itinerary.id !== bestId);
+      return i > 0 ? [{ rule: "forged", at: "test", option: i }] : real(os, kk, g);
+    });
+    try {
+      const r = plan.planTrips(a, k);
+      expect(r.options.map((o) => o.itinerary.id)).toEqual([bestId]);
+      expect(r.options[0].itinerary.unresolved).toContainEqual({ kind: "firstTile", ref: "hist", reason: "noTripFits" });
+      const keys = r.conflicts.map((c) => c.key);
+      expect(keys).toContain("firstTileNotThisTrip");
+      expect(keys).not.toContain("firstTileMissing");
+      expect(keys).not.toContain("firstTileOtherTrip");
+    } finally { spy.mockRestore(); }
+  });
 });
 

@@ -685,7 +685,10 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
   // (validateResult). An option that fails is dropped, never shipped (its earlier form was checked against other answers, so it is
   // no safe fallback); the others are checked again, since their records may point at it. When Best match fails, nothing ships:
   // "needs-assistance" (the other options' records and roles rest on it).
+  const beforeGate = options;
   options = finalGate(options, k, p, acc);
+  // a dropped option had a stop for the first tile: "no trip that stays near it fits" would be untrue (audit B review, minor 3)
+  const firstDropped = !!tile && beforeGate.some((o) => !options.some((x) => x.itinerary.id === o.itinerary.id) && hasFirstTileStop(o.itinerary.stays, k, tile));
   // the options as they ship (a record said again after a drop: reviewer M1); the lines below read only shown options
   for (const o of options) byId.set(o.itinerary.id, { ...byId.get(o.itinerary.id)!, it: o.itinerary });
 
@@ -722,7 +725,8 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
     if (tile && shownFirst) conflicts.push({ key: "firstTileOtherTrip", params: { tile: k.tags[tile]?.name ?? tile, things: mustLost } });
     // Best match's own record says another option has a stop for it: the line says so, not "no trip … fits" (WP1-16 review)
     else if (tile && noFirst(best)) conflicts.push(options[0]?.itinerary.unresolved.some((u) => u.kind === "firstTile" && u.ref === tile && u.reason === "otherOption")
-      ? { key: "firstTileOtherOption", params: { tile: k.tags[tile]?.name ?? tile } } : { key: "firstTileMissing", params: { tile: k.tags[tile]?.name ?? tile } });
+      ? { key: "firstTileOtherOption", params: { tile: k.tags[tile]?.name ?? tile } }
+      : { key: firstDropped ? "firstTileNotThisTrip" : "firstTileMissing", params: { tile: k.tags[tile]?.name ?? tile } });
     // every other tile the guest picked that Best match does not serve, with its typed reason (WP1-12, tourism panel F-16/F-17);
     // the first tile's missing stop is already said by firstTileMissing
     for (const u of tileMisses(best)) {

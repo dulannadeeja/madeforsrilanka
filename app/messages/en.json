@@ -2513,6 +2513,7 @@
       "mustDoNotOffered": "{thing} is no longer offered; ask our crew",
       "firstTileMissing": "{tile} was your first choice, but no trip that stays near it fits your answers; ask our crew",
       "firstTileOtherOption": "{tile} was your first choice; it does not fit in this trip with your other answers, so another option has a stay near it",
+      "firstTileNotThisTrip": "{tile} was your first choice; it does not fit in this trip with your other answers; ask our crew",
       "seasonRoute": "{month} is not the best month for this kind of trip",
       "tileNoStop": "This trip has no stay for {tile}; ask our crew",
       "tileNoneNear": "We found nothing for {tile} near these stops that suits this trip; ask our crew",
