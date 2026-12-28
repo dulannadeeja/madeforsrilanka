@@ -312,6 +312,8 @@ export const CASES: Case[] = [
   C("nofit-alreadyin-false", "nofit", "mustDoKept", "Yala 'already in the trip' with nothing named", ({ it }) => { unresolved(it, "mustDo", "yala", "alreadyIn"); }),
   C("nofit-alreadyin-not-planned", "nofit", "mustDoKept", "Sigiriya 'already in' as Pidurangala, which is not planned", ({ it }) => { unresolved(it, "mustDo", "sigiriya", "alreadyIn", { other: "pidurangala" }); }),
   C("nofit-ayur-false", "nofit", "mustDoKept", "Yala 'needs the Ayurveda tile' (it is not a treatment)", ({ it }) => { unresolved(it, "mustDo", "yala", "ayurTileOnly"); }),
+  // WP1-16, Dulan 2026-12-19 (WP0 question 4, "Plan it"): a treatment the guest names as a must-do needs no Ayurveda tile
+  C("nofit-ayur-named", "nofit", "mustDoKept", "the Ayurveda treatment, named as a must-do, 'needs the Ayurveda tile'", ({ it, g }) => { g.mustDo = [...g.mustDo, "ayurveda"]; unresolved(it, "mustDo", "ayurveda", "ayurTileOnly"); }),
   C("nofit-notoffered-false", "nofit", "mustDoKept", "Sigiriya 'not offered' (it is offered)", ({ it }) => { unresolved(it, "mustDo", "sigiriya", "notOffered"); }),
   C("nofit-record-wrong-ref", "nofit", "mustDoKept", "the Yala record names another thing (udawalawe)", ({ it }) => { it.unresolved = it.unresolved.map((u) => (u.ref === "yala" ? { ...u, ref: "udawalawe" } : u)); }),
   C("nofit-records-gone", "nofit", "mustDoKept", "both records removed", ({ it }) => { it.unresolved = []; }),

@@ -14,7 +14,9 @@ export type Reason = { key: string; params: Record<string, string | number> };
 export type Diagnostic = { stage: "routing" | "nights" | "schedule" | "validate" | "repair"; at: string; detail: string };
 /** `longer`: on the Alternative with asked stops at more nights than asked (WP1-14; Kotiya2.reason.longerForStop, or longerForStopNoFirst when it lets the first interest go, review 3); `keeps`: on the
  * Alternative at Best match's nights that keeps more asked stops than Best match (Dulan 2026-12-28, "First interest wins";
- * keepsAskedStops). Both may be shown: Best match, then `keeps`, then `longer` (Dulan 2026-12-28, "Drop Slower pace"). */
+ * keepsAskedStops), or on the Alternative that keeps the first choice when Best match keeps a must-do in its place (Dulan 2026-12-19,
+ * WP0 question 2, "Show both as options"; keepsFirstChoice; WP1-16). Both may be shown: Best match, then `keeps`, then `longer` (Dulan
+ * 2026-12-28, "Drop Slower pace"). */
 export type PlanOption = { role: Role; itinerary: Itinerary; score: number; reasons: Reason[]; extras: Record<string, string[]>; longer?: Reason; keeps?: Reason };
 /** The fields the marketing team's events need (debate 2026-12-18). No personal data; `ms` is the only clock value. */
 export type PlanTrace = {

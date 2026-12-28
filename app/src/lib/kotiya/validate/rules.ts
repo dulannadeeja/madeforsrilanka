@@ -38,7 +38,7 @@ const MISS: Record<CommitKind, readonly MissReason[]> = {
   mustDo: ["notOffered", "closed", "age", "kids", "tooHard", "ayurTileOnly", "alreadyIn", "noFit"],
   chip: ["noFit", "noOpenPlace", "notForGroup", "noPlaceOnRoute"],
   include: ["noTripFits", "needsNights", "otherOption"],
-  firstTile: ["noTripFits"],
+  firstTile: ["noTripFits", "otherOption"], // otherOption: another shown option has a stop for the first tile (WP1-16, Dulan 2026-12-19 Q5)
   stopNights: ["longStay"], // no engine writes it yet: a stay over a not-strict maximum still fails (as before WP1-05)
   tile: ["noStop", "noneNear", "noFit"], // WP1-12: each picked tile
 };
@@ -88,7 +88,8 @@ function missTrue(u: Unresolved, it: Itinerary, k: Knowledge, g: Guest): boolean
   if (u.via != null && !(standIns(u.ref, k).has(u.via) && closedOnTrip(t, it, g))) return false;
   const x = k.things[u.via ?? u.ref];
   if (!x) return false;
-  if (u.reason === "ayurTileOnly") return x.tags.ayur === "primary";
+  // a treatment the guest named as a must-do needs no Ayurveda tile (Dulan 2026-12-19, WP0 question 4; WP1-16): only a stand-in can
+  if (u.reason === "ayurTileOnly") return x.tags.ayur === "primary" && !(g.tiles ?? []).includes("ayur") && !g.mustDo.includes(x.id);
   if (u.reason === "alreadyIn") {
     const o = u.other;
     return o != null && plannedIds(it).has(o) && (o === x.parent || k.things[o]?.parent === x.id);
@@ -370,8 +371,8 @@ export const HARD: HardRule[] = [
     check: (it, k) => Object.entries(nightsAt(it)).filter(([id, n]) => k.stops[id]?.kind === "beach" && n > SOFT.beachStay.value).map(([id]) => id),
   },
   {
-    id: "mustDoKept", kind: "hard", ref: "H12", decided: "S09-12",
-    says: "Every must-do thing is planned in the days, or done as one of its open alternatives (a typed substitution, its stand-in planned, its reason true), or the trip gives a typed reason that holds (a stay at a stop of the same id does not count; free text never counts).",
+    id: "mustDoKept", kind: "hard", ref: "H12", decided: "S09-12; decisions.md 2026-12-19 (Dulan, WP0 question 4: an Ayurveda treatment named as a must-do needs no Ayurveda tile)",
+    says: "Every must-do thing is planned in the days, or done as one of its open alternatives (a typed substitution, its stand-in planned, its reason true), or the trip gives a typed reason that holds (a stay at a stop of the same id does not count; free text never counts). \"Only with the Ayurveda tile\" holds only for a stand-in treatment, never for the treatment the guest named.",
     check: (it, k, g) => {
       // a must-do is a thing: planned in the days, never "kept" by a stay at a stop of the same id (final review M1); else a typed
       // substitution whose stand-in is planned, or a typed reason that holds (WP1-05, audit A04)
@@ -403,8 +404,8 @@ export const HARD: HardRule[] = [
     check: (it, k, g) => (g.include ?? []).filter((id) => !nightsAt(it)[id] && !missSaid(it, k, g, "include", id)),
   },
   {
-    id: "firstTileStop", kind: "conditional", ref: "S02", decided: "decisions.md 2026-12-19 (Dulan, answer 2: the first choice needs a real stop)",
-    says: "When the first feeling tile is Temples and kings, Wildlife, Tea hills or Beaches, the trip has a night in the old cities (region culture), at a safari base, in the hills (region hills) or at a beach stop. Only when no trip with one fits the answers, the trip goes without it and gives the typed reason (noTripFits).",
+    id: "firstTileStop", kind: "conditional", ref: "S02", decided: "decisions.md 2026-12-19 (Dulan, answer 2: the first choice needs a real stop; WP0 question 2: a must-do comes first, another option keeps the first choice)",
+    says: "When the first feeling tile is Temples and kings, Wildlife, Tea hills or Beaches, the trip has a night in the old cities (region culture), at a safari base, in the hills (region hills) or at a beach stop. Only when no trip with one fits the answers, the trip goes without it and gives the typed reason (noTripFits); when another shown option has one, the reason is otherOption.",
     check: (it, k, g) => {
       const tile = g.firstTile;
       if (!tile || !FIRST_TILE_STOPS[tile] || hasFirstTileStop(it.stays, k, tile) || missSaid(it, k, g, "firstTile", tile)) return [];

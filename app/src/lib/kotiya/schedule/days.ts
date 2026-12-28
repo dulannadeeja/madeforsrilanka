@@ -57,7 +57,8 @@ export function thingValue(id: string, p: Profile, k: Knowledge, used: string[])
 }
 
 /** The guest may do it: plannable, open in the month, every age allowed, good with kids when a guest is under 12, not ruled out by the needs (Q4), and no Ayurveda
- * treatment (ayur primary) unless Ayurveda is a tile (carry-over row 37). */
+ * treatment (ayur primary) unless Ayurveda is a tile (carry-over row 37) or the guest named that treatment as a must-do (Dulan
+ * 2026-12-19, WP0 question 4, "Plan it"; WP1-16, defect T7). A stand-in for a closed must-do is not named by the guest: row 37 holds. */
 export function suitable(t: KThing | undefined, p: Profile): t is KThing {
   if (!t || !plannable(t)) return false;
   if (p.month != null && closedIn(t, p.month)) return false;
@@ -67,7 +68,7 @@ export function suitable(t: KThing | undefined, p: Profile): t is KThing {
   if (!kidsOk(t, p.ages)) return false;
   if (p.needs.includes("noclimb") && t.effort === "Hard") return false;
   if (p.needs.includes("easy") && t.effort === "Moderate") return false;
-  return !(t.tags.ayur === "primary" && !p.tiles.includes("ayur"));
+  return !(t.tags.ayur === "primary" && !p.tiles.includes("ayur") && !p.mustDo.includes(t.id));
 }
 
 /**
@@ -234,7 +235,7 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     if (x.minAge != null && youngest < x.minAge) return u("age", `from age ${x.minAge}`);
     if (!kidsOk(x, p.ages)) return u("kids", "not for young children");
     if ((p.needs.includes("noclimb") && x.effort === "Hard") || (p.needs.includes("easy") && x.effort === "Moderate")) return u("tooHard", "too hard for the walking you chose");
-    if (x.tags.ayur === "primary" && !p.tiles.includes("ayur")) return u("ayurTileOnly", "an Ayurveda treatment, only with the Ayurveda tile");
+    if (x.tags.ayur === "primary" && !p.tiles.includes("ayur") && !p.mustDo.includes(x.id)) return u("ayurTileOnly", "an Ayurveda treatment, only with the Ayurveda tile");
     if (clash(x.id)) {
       const other = used.find((u) => u === x.parent || k.things[u]?.parent === x.id) ?? x.parent;
       return u("alreadyIn", `${other} is already in the trip`, other ? { other } : {});

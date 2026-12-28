@@ -2520,7 +2520,9 @@
       "includeOtherTrip": "{stop} does not fit in this trip with your first choice; another option has a stay there",
       "keepsAskedStops": "This trip has the same nights as the first one and stays in {stops}, which the first one could not fit",
       "longerForStop": "This trip has {nights} nights, {extra} more than you asked, so it can stay in {stops}",
-      "longerForStopNoFirst": "This trip has {nights} nights, {extra} more than you asked, so it can stay in {stops}; it has less for {tile}, your first choice"
+      "longerForStopNoFirst": "This trip has {nights} nights, {extra} more than you asked, so it can stay in {stops}; it has less for {tile}, your first choice",
+      "keepsFirstChoice": "This trip has more for {tile}, your first choice, but it has no room for {things}",
+      "firstTileOtherTrip": "{tile} was your first choice; it does not fit in this trip with {things}, so another option keeps it"
     }
   }
 }

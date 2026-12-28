@@ -309,7 +309,8 @@ describe("WP1-14 an asked stop keeps the asked nights (N2, T2; Dulan 2026-12-19,
     expect(has(longer, "arugam")).toBe(true);
     expect(anyWith(a, ["arugam"], "wild")).toBeNull();
     expect(longer.longer).toEqual({ key: "longerForStopNoFirst", params: { nights: nightsOf(longer), extra: nightsOf(longer) - 5, stops: "Arugam Bay", tile: "Wildlife" } });
-    expect(longer.itinerary.unresolved).toContainEqual({ kind: "firstTile", ref: "wild", reason: "noTripFits" });
+    // Best match stays at a safari base, so the record says another option has one (WP1-16; was noTripFits, untrue here)
+    expect(longer.itinerary.unresolved).toContainEqual({ kind: "firstTile", ref: "wild", reason: "otherOption" });
   }, 300_000);
 
   it("a stop another shown option stays at has the record otherOption", () => {
