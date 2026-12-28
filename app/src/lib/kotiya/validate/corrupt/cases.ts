@@ -237,6 +237,16 @@ export const CASES: Case[] = [
   C("n7-unknown-slot", "n7", "timeline", "a thing in a slot that does not exist (brunch)", ({ it }) => { slotOf(it, 6, "seetha-amman", "brunch"); }),
   C("n7-ritigala-evening", "n7", "timeline", "a morning hike moved to the evening", ({ it }) => { slotOf(it, 4, "ritigala", "evening"); }),
   C("n7-ritigala-sunrise", "n7", "timeline", "a morning thing moved before its time (sunrise), into Pidurangala's slot", ({ it }) => { slotOf(it, 4, "ritigala", "sunrise"); }),
+  // audit E (2026-12-28): fixed times on the road are counted too
+  C("train-pinnawala-with-train", "train", "timeline", "Pinnawala (fixed morning) on the road with the Ella train (fixed morning), both at 9 am", ({ it }) => {
+    drop(it, 4, "ravana-falls");
+    add(it, 4, item("pinnawala", "morning"));
+  }),
+  C("train-fixed-midday-in-train", "train", "timeline", "a fixed midday thing on the road while the train (3.5 h from 9 am) still runs", ({ it, k }) => {
+    k.things = { ...k.things, pinnawala: { ...k.things.pinnawala, slot: "midday", slotAlt: null } };
+    drop(it, 4, "ravana-falls");
+    add(it, 4, item("pinnawala", "midday"));
+  }, true),
   C("needs-two-fixed-evenings", "needs", "timeline", "the Tooth temple and the Perahera both in the evening of one day (two fixed times)", ({ it }) => { add(it, 6, item("tooth", "evening")); }),
   C("n7-slot-overfull", "n7", "timeline", "two 2-hour things in one morning slot", ({ it }) => { slotOf(it, 3, "dambulla", "morning"); add(it, 3, item("ritigala", "morning")); }),
   C("ready-tooth-morning", "ready", "timeline", "the ready trip's Tooth temple (fixed evening) in the morning", ({ it }) => { slotOf(it, 3, "tooth", "morning"); }),

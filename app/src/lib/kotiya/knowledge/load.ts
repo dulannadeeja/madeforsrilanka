@@ -15,19 +15,26 @@ const cmp = (x: string, y: string) => (x < y ? -1 : x > y ? 1 : 0);
  * Stops: places with a stay_kind (the 24 launch stops; the 17 old ones have stay_kind = stop_kind). Kotiya 1 reads stop_kind (lib/data/stops.ts), which the 7 new stops do not have, so it does not see them.
  */
 export async function loadKnowledge(db: Db): Promise<Knowledge> {
-  const [places, months, legRows, exps, expMonths, clusterRows, skelRows, tagRows, thingTagRows, driveRows, legStopRows] = await Promise.all([
-    db.select().from(t.places).where(isNotNull(t.places.stayKind)).orderBy(asc(t.places.id)),
-    db.select().from(t.locationMonths),
-    db.select().from(t.roadLegs),
-    db.select().from(t.experiences).orderBy(asc(t.experiences.id)),
-    db.select().from(t.experienceMonths),
-    db.select().from(t.clusters).orderBy(asc(t.clusters.id)),
-    db.select().from(t.skeletons).where(eq(t.skeletons.status, "live")).orderBy(asc(t.skeletons.id)),
-    db.select().from(t.tags).orderBy(asc(t.tags.id)),
-    db.select().from(t.thingTags),
-    db.select().from(t.thingDrives),
-    db.select().from(t.legStops),
-  ]);
+  // One snapshot (audit I, 2026-12-28): the 11 reads run in one read-only REPEATABLE READ transaction, so a publish that commits
+  // between two of them is either seen by all or by none (each read on its own saw its own moment: a mixed version). The
+  // transaction always ends: committed after the reads, rolled back when one fails (Drizzle's transaction). A published,
+  // immutable knowledge version is WP2-01.
+  const [places, months, legRows, exps, expMonths, clusterRows, skelRows, tagRows, thingTagRows, driveRows, legStopRows] = await db.transaction(
+    (tx: Db) => Promise.all([
+      tx.select().from(t.places).where(isNotNull(t.places.stayKind)).orderBy(asc(t.places.id)),
+      tx.select().from(t.locationMonths),
+      tx.select().from(t.roadLegs),
+      tx.select().from(t.experiences).orderBy(asc(t.experiences.id)),
+      tx.select().from(t.experienceMonths),
+      tx.select().from(t.clusters).orderBy(asc(t.clusters.id)),
+      tx.select().from(t.skeletons).where(eq(t.skeletons.status, "live")).orderBy(asc(t.skeletons.id)),
+      tx.select().from(t.tags).orderBy(asc(t.tags.id)),
+      tx.select().from(t.thingTags),
+      tx.select().from(t.thingDrives),
+      tx.select().from(t.legStops),
+    ]),
+    { isolationLevel: "repeatable read", accessMode: "read only" },
+  );
 
   const stops: Record<string, KStop> = {};
   for (const p of places as (typeof t.places.$inferSelect)[]) {

@@ -281,6 +281,27 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
       }
       continue;
     }
+    // open on some days it could be done but closed on others, and no open day fits it: its open alternative, as when it is closed
+    // on all of them (audit D review, minor 1; Dulan 2026-12-28, the alternative "only when no open day fits"). The alternative is
+    // tried at the stops where the must-do is listed, as candidates() takes one; it joins those stops' candidates only here, so it
+    // never enters the general pool.
+    if (id === m && t && doable(t).some((d) => { const mo = monthAt(d); return mo != null && closedIn(t, mo); })) {
+      const stops = r.bases.map((b) => b.stop).filter((b) => listedAt(t, b));
+      const ok = (x: string, b: string) => suitable(k.things[x], p, false) && openAt(k.things[x], b) && thingLoad(x, b, data).drive <= 2 * SOFT.sideTripMax.value;
+      const alt = alts.find((x) => !clash(x) && !used.includes(x) && stops.some((b) => ok(x, b)));
+      if (alt) {
+        const added = stops.filter((b) => ok(alt, b) && !cand[b].has(alt));
+        added.forEach((b) => cand[b].add(alt));
+        const had = pool.delete(alt);
+        if (place(alt, false) || place(alt, true)) {
+          substitutions.push({ kind: "mustDo", ref: m, replacedBy: alt, reason: "closed", authority: "rule" });
+          provisional.push(`${m}: no open day fits, ${alt} instead`);
+          continue;
+        }
+        added.forEach((b) => cand[b].delete(alt));
+        if (had) pool.add(alt);
+      }
+    }
     const w = whyNot(m, id);
     unresolved.push(w.u);
     provisional.push(`${m}: ${w.text}`);

@@ -86,4 +86,22 @@ describe("audit D: a must-do closed on arrival is planned on an open day first",
       }
     }
   }, 300_000);
+
+  // audit D review, minor 1 (Dulan's words: the alternative "only when no open day FITS"): open on some days it could be done, but
+  // none of them fits it. Couple, Wildlife, 5 nights, arrival 28 October 2027: Yala's days are in October (closed) and on 1-2
+  // November (open), and the November days do not take it. Before: "does not fit" and nothing in its place; now Udawalawe.
+  it("open on some days but no open day fits: its open alternative, and the checker proves no open day takes it", () => {
+    const a = wild({ nights: 5, start: "2027-10-28" });
+    const r = planTrips(a, k);
+    honest(a, r);
+    const it0 = r.options[0].itinerary;
+    expect(planned(it0, "yala")).toEqual([]);
+    expect(it0.substitutions.filter((s) => s.ref === "yala").map((s) => [s.replacedBy, s.reason])).toEqual([["udawalawe", "closed"]]);
+    expect(planned(it0, "udawalawe").length).toBeGreaterThan(0);
+    // some of Yala's days on the trip are open: it is not closed on all of them
+    expect(it0.days.some((d) => { const m = monthOfDay(it0.start, it0.month, d.n); return m != null && !closedIn(k.things.yala, m); })).toBe(true);
+    // the same trip a week later (every day open): the stand-in is refused
+    const g = guestAt({ ...a, start: "2027-11-04", month: 10 }, it0.totalNights);
+    expect(validate({ ...it0, start: "2027-11-04", month: 10 }, k, g).map((v) => v.rule)).toContain("mustDoKept");
+  });
 });

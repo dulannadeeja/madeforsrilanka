@@ -51,19 +51,35 @@ export function allowedSlots(slot: string | null, alt: string | null, fixed: boo
  * slot, alone there, trying every combination (a day holds only a few, so the search is small: review finding 1); then the others by
  * their slot, each in the first allowed slot with room that starts at or after the arrival hour. Things on the road take no room;
  * a fixed-time one needs a slot that starts before the arrival hour. The first combination that fits wins, so the result is
- * deterministic.
+ * deterministic. Fixed times on the road get slots of their own too, none shared and none overlapping (audit E).
  */
 export function assignSlots(items: TimeItem[], arrive: number): Record<string, string> | null {
   const byId = (a: TimeItem, b: TimeItem) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   const out: Record<string, string> = {};
-  // on the road (before arriving): a fixed time must start before the guest arrives (a turtle watch at the start stop in the
-  // evening cannot be on the day the guest drives on); other things keep their slot as a label
-  for (const x of items.filter((i) => !i.dest).sort(byId)) {
-    if (!x.fixed) { out[x.id] = SLOTS[slotIndex(x.slot)]; continue; }
-    const s = allowedSlots(x.slot, x.alt, true).find((j) => SLOT_START[j] < arrive);
-    if (s == null) return null;
-    out[x.id] = SLOTS[s];
-  }
+  // on the road (before arriving): other things keep their slot as a label. A fixed time must start before the guest arrives (a
+  // turtle watch at the start stop in the evening cannot be on the day the guest drives on), and two fixed times on the road never
+  // share a slot or overlap: the journey does one thing at a time (audit E, 2026-12-28). Every combination is tried, in order, so
+  // the first that fits wins and the result stays deterministic.
+  for (const x of items.filter((i) => !i.dest && !i.fixed)) out[x.id] = SLOTS[slotIndex(x.slot)];
+  const roadFixed = items.filter((i) => !i.dest && i.fixed).sort(byId);
+  const road = SLOT_MINUTES.map(() => false);
+  const onRoad = (i: number): Record<string, string> | null => {
+    if (i === roadFixed.length) return {};
+    const x = roadFixed[i];
+    for (const s of allowedSlots(x.slot, x.alt, true)) {
+      if (SLOT_START[s] >= arrive) continue;
+      const span = Math.min(spanOf(s, x.minutes), SLOTS.length - s);
+      if (road.slice(s, s + span).some(Boolean)) continue;
+      for (let j = s; j < s + span; j++) road[j] = true;
+      const got = onRoad(i + 1);
+      for (let j = s; j < s + span; j++) road[j] = false;
+      if (got) return { ...got, [x.id]: SLOTS[s] };
+    }
+    return null;
+  };
+  const fixedOnRoad = onRoad(0);
+  if (!fixedOnRoad) return null;
+  Object.assign(out, fixedOnRoad);
   const fixed = items.filter((i) => i.dest && i.fixed).sort((a, b) => slotIndex(a.slot) - slotIndex(b.slot) || byId(a, b));
   const free = items.filter((i) => i.dest && !i.fixed).sort((a, b) => slotIndex(a.slot) - slotIndex(b.slot) || byId(a, b));
   const used = SLOT_MINUTES.map(() => 0);

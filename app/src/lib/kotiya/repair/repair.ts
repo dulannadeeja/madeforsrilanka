@@ -2,7 +2,8 @@
 // -> one checked Itinerary. A trip the checker fails gets at most 5 bounded repair rounds; a trip that still fails, or that
 // would only pass by dropping a must-do, is null and the caller skips the route. Pure and deterministic: no clock, no random.
 import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, labelMinutes, spreadLoad } from "@/lib/trips/day-load";
-import type { Knowledge } from "../knowledge/types";
+import { closedIn, type Knowledge, type KThing } from "../knowledge/types";
+import { monthOfDay } from "../dates";
 import { guestOf, type Profile } from "../profile/profile";
 import type { Route } from "../routing/routes";
 import { splitNights } from "../nights/split";
@@ -174,14 +175,17 @@ function naming(r: Route, nights: number, k: Knowledge, days: ItineraryDay[]): {
 /**
  * Each tile the guest picked that the trip does not serve (tileServed: its kind of stop, and a planned thing for it) gets a typed
  * record (WP1-12, tourism panel F-16/F-17): "noStop" when no night is at a stop of its kind; else "noneNear" when no thing for it
- * (its main tag) near the stays suits the guest in the month, and "noFit" when some do but none fitted the days.
+ * (its main tag) near the stays suits the guest and is open on a day there (audit D review, minor 3), and "noFit" when some do but none fitted the days.
  */
 function tileRecords(it: Itinerary, p: Profile, k: Knowledge): Unresolved[] {
   if (p.surprise) return [];
-  const stops = [...new Set(it.stays.filter((s) => s.nights > 0).map((s) => s.stop))];
+  const stops = new Set(it.stays.filter((s) => s.nights > 0).map((s) => s.stop));
+  // open or closed per day (audit D review, minor 3): near a stay's stop and open on some day of the trip there (not the flight home)
+  const days = it.days.slice(0, -1).filter((d) => stops.has(d.stop));
+  const openNear = (x: KThing) => days.some((d) => { const m = monthOfDay(it.start, it.month, d.n); return nearBase(x, d.stop) && !(m != null && closedIn(x, m)); });
   return p.tiles.filter((t) => !tileServed(it, k, t)).map((t): Unresolved => {
     if (!tileHasStop(it, k, t)) return { kind: "tile", ref: t, reason: "noStop" };
-    const near = Object.values(k.things).some((x) => x.tags[t] === "primary" && suitable(x, p) && stops.some((s) => nearBase(x, s)));
+    const near = Object.values(k.things).some((x) => x.tags[t] === "primary" && suitable(x, p, false) && openNear(x));
     return { kind: "tile", ref: t, reason: near ? "noFit" : "noneNear" };
   });
 }

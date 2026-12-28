@@ -48,9 +48,6 @@ const MISS: Record<CommitKind, readonly MissReason[]> = {
   tile: ["noStop", "noneNear", "noFit"], // WP1-12: each picked tile
 };
 const plannedIds = (it: Itinerary) => new Set(it.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing)));
-/** Closed in the trip's month or on any of its days (WP1-02: a trip over a month end). */
-const closedOnTrip = (t: KThing, it: Itinerary, g: Guest) =>
-  (g.month != null && closedIn(t, g.month)) || it.days.some((d) => { const m = monthOfDay(it.start, it.month, d.n); return m != null && closedIn(t, m); });
 /**
  * Closed on every day the thing could be done (audit D; Dulan 2026-12-28, "Plan Yala on open day"): the checker's own count of the
  * days: not the flight home, not the free day; the night's stop lists the thing (at any distance), or on a move day after day 1 the
@@ -58,13 +55,22 @@ const closedOnTrip = (t: KThing, it: Itinerary, g: Guest) =>
  * is open. So a must-do closed on arrival but open on a later day at its stop is not "closed": it must be planned there, and a
  * stand-in for it is refused.
  */
-const shutOnTrip = (t: KThing, it: Itinerary) => {
+const daysFor = (t: KThing, it: Itinerary) => {
   const last = it.days[it.days.length - 1];
   const usable = it.days.filter((d) => d !== last && !d.items.some((i) => i.kind === "free"));
   const listed = (s: string | undefined) => !!s && (t.stop === s || t.driveStop === s || s in t.drives);
   const at = usable.filter((d) => listed(d.stop) || (!!d.from && d.from !== d.stop && d.n > 1 && listed(d.from)));
-  const ds = at.length ? at : usable;
-  return ds.length > 0 && ds.every((d) => { const m = monthOfDay(it.start, it.month, d.n); return m != null && closedIn(t, m); });
+  return at.length ? at : usable;
+};
+const closedOn = (t: KThing, it: Itinerary, d: ItineraryDay) => { const m = monthOfDay(it.start, it.month, d.n); return m != null && closedIn(t, m); };
+const shutOnTrip = (t: KThing, it: Itinerary) => { const ds = daysFor(t, it); return ds.length > 0 && ds.every((d) => closedOn(t, it, d)); };
+/** Closed on some day it could be done, and it fits on none of the others: the open days do not take it (audit D review, minor 1;
+ * Dulan 2026-12-28, the alternative "only when no open day fits"). Proved on the trip's own days without the stand-in (the place
+ * the stand-in took is not proof that the must-do had none); a necessary condition, as for "does not fit". */
+const noOpenDayFits = (t: KThing, it: Itinerary, k: Knowledge, g: Guest, standIn: string) => {
+  if (!daysFor(t, it).some((d) => closedOn(t, it, d))) return false;
+  const without = { ...it, days: it.days.map((d) => ({ ...d, items: d.items.filter((i) => i.thing !== standIn) })) };
+  return !fitsSomeDay(without, t.id, k, g, true, true);
 };
 const youngestOf = (g: Guest) => (g.ages.length ? Math.min(...g.ages) : Infinity);
 const tooHardFor = (t: KThing, g: Guest) => { const n = g.needs ?? []; return (n.includes("noclimb") && t.effort === "Hard") || (n.includes("easy") && t.effort === "Moderate"); };
@@ -86,12 +92,15 @@ function standIns(id: string, k: Knowledge): Set<string> {
   }
   return out;
 }
-/** A must-do is done as another thing: the stand-in is planned, is one of its open alternatives, and the reason is true. */
+/** A must-do is done as another thing: the stand-in is planned, is one of its open alternatives, and the reason is true ("closed":
+ * closed on every day it could be done, or closed on some and no open day fits it). */
 export function swapKept(it: Itinerary, k: Knowledge, g: Guest, m: string): boolean {
   const t = k.things[m];
   if (!t) return false;
   const inTrip = plannedIds(it);
-  return (it.substitutions ?? []).some((s) => s.ref === m && s.kind === "mustDo" && inTrip.has(s.replacedBy) && standIns(m, k).has(s.replacedBy) && reasonTrue(s.reason, t, it, g));
+  return (it.substitutions ?? []).some((s) => s.ref === m && s.kind === "mustDo" && inTrip.has(s.replacedBy) && standIns(m, k).has(s.replacedBy)
+    // closed: on every day it could be done, or on some of them while no open day fits it (audit D review, minor 1)
+    && (reasonTrue(s.reason, t, it, g) || (s.reason === "closed" && noOpenDayFits(t, it, k, g, s.replacedBy))));
 }
 /** The trip says, with a reason key of the right kind that holds, why it does not keep this commitment. */
 export function missSaid(it: Itinerary, k: Knowledge, g: Guest, kind: CommitKind, ref: string): boolean {
@@ -154,15 +163,19 @@ const nearStay = (t: KThing, s: string) => {
   return t.stop === s || (t.driveStop === s && (t.driveMinutes ?? Infinity) <= max) || (t.drives[s] ?? Infinity) <= max;
 };
 /**
- * No thing whose main tag is the tile is near any stay and open for this guest on the trip (plannable, open, age, kids, walking).
+ * No thing whose main tag is the tile is near any stay and open for this guest on the trip (plannable, age, kids, walking).
  * A thing whose main tag is Ayurveda counts only for a guest who picked Ayurveda (the checker's own copy of the scheduler's rule;
- * WP1-12 review: builder and checker agree).
+ * WP1-12 review: builder and checker agree). Open or closed per day (audit D review, minor 3): a thing counts as near when it is near
+ * a stay's stop and open on some day of the trip at that stop (not the flight home), each day by its own date; a day of unknown month
+ * is open.
  */
 function tileNoneNear(it: Itinerary, k: Knowledge, g: Guest, tile: string): boolean {
-  const stops = [...new Set(it.stays.filter((s) => s.nights > 0).map((s) => s.stop))];
-  return !Object.values(k.things).some((t) => t.tags[tile] === "primary" && plannable(t) && !closedOnTrip(t, it, g)
+  const stops = new Set(it.stays.filter((s) => s.nights > 0).map((s) => s.stop));
+  const last = it.days[it.days.length - 1];
+  const days = it.days.filter((d) => d !== last && stops.has(d.stop));
+  return !Object.values(k.things).some((t) => t.tags[tile] === "primary" && plannable(t)
     && !(t.minAge != null && youngestOf(g) < t.minAge) && kidsOk(t, g.ages) && !tooHardFor(t, g) && !(t.tags.ayur === "primary" && !(g.tiles ?? []).includes("ayur"))
-    && stops.some((s) => nearStay(t, s)));
+    && days.some((d) => { const m = monthOfDay(it.start, it.month, d.n); return nearStay(t, d.stop) && !(m != null && closedIn(t, m)); }));
 }
 /** The tile's typed record is true: "noStop" only when the stop is missing; "noneNear" and "noFit" only with the stop (or no stop
  * kind) and no planned thing for it; "noneNear" also only when nothing for it is near. "noFit" is taken as given (needs the search). */
@@ -208,17 +221,23 @@ export function timelineOk(d: ItineraryDay, k: Knowledge, atStop?: ReadonlySet<s
   const load = (id: string) => thingCost(id, d.stop, k, move ? d.from : undefined).total;
   const onRoad = items.filter((i) => !dest(i.thing)).reduce((a, i) => a + load(i.thing), 0);
   const arrive = move ? T_LEAVE + ((roadMinutes(d, k) ?? 0) + onRoad) / 60 : 0;
-  const used = T_MINUTES.map(() => 0), alone = T_MINUTES.map(() => 0), count = T_MINUTES.map(() => 0);
+  const used = T_MINUTES.map(() => 0), alone = T_MINUTES.map(() => 0), count = T_MINUTES.map(() => 0), road = T_MINUTES.map(() => 0);
   for (const i of items) {
     const t = k.things[i.thing];
     const s = T_SLOTS.indexOf(i.slot);
     if (!t || s < 0) return false;
     if (!slotsFor(t).includes(s)) return false;
-    // on the road a fixed time must start before the guest arrives; at the stop nothing starts before
-    if (!dest(i.thing)) { if (t.slotFixed && T_START[s] >= arrive) return false; continue; }
-    if (T_START[s] < arrive) return false;
     const m = load(i.thing);
     const span = s === 4 && m <= 300 ? 1 : m <= T_MINUTES[s] ? 1 : Math.ceil(m / 180);
+    // on the road a fixed time must start before the guest arrives, and fixed times on the road are counted too: two never share a
+    // slot or overlap (audit E, 2026-12-28); at the stop nothing starts before
+    if (!dest(i.thing)) {
+      if (!t.slotFixed) continue;
+      if (T_START[s] >= arrive) return false;
+      for (let j = s; j < Math.min(s + span, T_SLOTS.length); j++) if (road[j]++) return false;
+      continue;
+    }
+    if (T_START[s] < arrive) return false;
     if (s + span > T_SLOTS.length) return false;
     for (let j = s; j < s + span; j++) {
       used[j] += span === 1 ? m : T_MINUTES[j];
@@ -426,8 +445,8 @@ export const HARD: HardRule[] = [
     },
   },
   {
-    id: "timeline", kind: "hard", ref: "H04", decided: "decisions.md 2026-12-19 (WP0 approved; WP1-04, audit A02, R03.06, Q08.2); slots and the 8 am start: decisions.md 2026-12-06 (day-order.ts)",
-    says: "Each day's things fit its time line: a fixed time is kept (its slot or its other slot) and has that slot alone, a slot never holds more than its minutes, nothing at the night's stop starts before the guest arrives (8 am + the road), and a fixed-time thing on the road starts before then (a thing twice on one day: oneEachDay).",
+    id: "timeline", kind: "hard", ref: "H04", decided: "decisions.md 2026-12-19 (WP0 approved; WP1-04, audit A02, R03.06, Q08.2); slots and the 8 am start: decisions.md 2026-12-06 (day-order.ts); fixed times on the road: audit E, 2026-12-28",
+    says: "Each day's things fit its time line: a fixed time is kept (its slot or its other slot) and has that slot alone, a slot never holds more than its minutes, nothing at the night's stop starts before the guest arrives (8 am + the road), and a fixed-time thing on the road starts before then and has its slot alone among the fixed times on the road (audit E, 2026-12-28) (a thing twice on one day: oneEachDay).",
     check: (it, k) => it.days.filter((d) => !timelineOk(d, k)).map((d) => `day ${d.n}`),
   },
   {
@@ -472,7 +491,7 @@ export const HARD: HardRule[] = [
   },
   {
     id: "mustDoKept", kind: "hard", ref: "H12", decided: "S09-12; decisions.md 2026-12-19 (Dulan, WP0 question 4: an Ayurveda treatment named as a must-do needs no Ayurveda tile); decisions.md 2026-12-28 (Dulan, audit D, \"Plan Yala on open day\")",
-    says: "Every must-do thing is planned in the days, or done as one of its open alternatives (a typed substitution, its stand-in planned, its reason true), or the trip gives a typed reason that holds (a stay at a stop of the same id does not count; free text never counts). \"Closed\" holds only when the must-do is closed on every day it could be done, each day by its own date (audit D). \"Only with the Ayurveda tile\" holds only for a stand-in treatment, never for the treatment the guest named. \"Does not fit\" holds only when no day of the trip takes the thing within the hard limits (audit B, 2026-12-28).",
+    says: "Every must-do thing is planned in the days, or done as one of its open alternatives (a typed substitution, its stand-in planned, its reason true), or the trip gives a typed reason that holds (a stay at a stop of the same id does not count; free text never counts). \"Closed\" holds only when the must-do is closed on every day it could be done, each day by its own date (audit D), or, for a stand-in, closed on some of them while no open day of the trip takes it within the hard limits (audit D review: the alternative only when no open day fits). \"Only with the Ayurveda tile\" holds only for a stand-in treatment, never for the treatment the guest named. \"Does not fit\" holds only when no day of the trip takes the thing within the hard limits (audit B, 2026-12-28).",
     check: (it, k, g) => {
       // a must-do is a thing: planned in the days, never "kept" by a stay at a stop of the same id (final review M1); else a typed
       // substitution whose stand-in is planned, or a typed reason that holds (WP1-05, audit A04)
@@ -514,7 +533,7 @@ export const HARD: HardRule[] = [
   },
   {
     id: "tileServed", kind: "conditional", ref: "S02", decided: "decisions.md 2026-12-27 (WP1-12, tourism panel F-16/F-17; builder, to confirm with Dulan)",
-    says: "Every feeling tile the guest picked is served: a night at a stop of its kind (old cities, safari base, hills, beach) where it has one, and, except for Beaches, a planned thing whose main tag is the tile. Otherwise the trip gives a true typed reason (noStop, noneNear, noFit), and never one for a tile it serves; noFit only when no thing for the tile fits a day of the trip at the guest's pace (audit B, 2026-12-28).",
+    says: "Every feeling tile the guest picked is served: a night at a stop of its kind (old cities, safari base, hills, beach) where it has one, and, except for Beaches, a planned thing whose main tag is the tile. Otherwise the trip gives a true typed reason (noStop, noneNear, noFit), and never one for a tile it serves; noFit only when no thing for the tile fits a day of the trip at the guest's pace (audit B, 2026-12-28); noneNear only when no thing for it near a stay is open on a day of the trip at that stop (audit D review).",
     check: (it, k, g) => (g.tiles ?? []).filter((tile) => {
       const recs = (it.unresolved ?? []).filter((u) => u.kind === "tile" && u.ref === tile);
       if (tileServed(it, k, tile)) return recs.length > 0;
