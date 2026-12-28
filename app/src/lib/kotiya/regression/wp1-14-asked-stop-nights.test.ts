@@ -96,7 +96,7 @@ describe("WP1-14 an asked stop keeps the asked nights (N2, T2; Dulan 2026-12-19,
     for (let n = 6; n < nightsOf(alt); n++) expect(has(planTrips({ ...a, nights: n }, k).options[0], "arugam"), `${n} N`).toBe(false);
   }, 300_000);
 
-  it("3 nights + Kalpitiya: Best match 3 nights without it (was a 4-night Best match), the Alternative 4 nights with it", () => {
+  it("3 nights + Kalpitiya: Best match 3 nights without it (was a 4-night Best match), the Alternative 5 nights with it and History", () => {
     const a = couple({ nights: 3, include: ["kalpitiya"] });
     const r = planTrips(a, k);
     checked(a, r);
@@ -104,10 +104,12 @@ describe("WP1-14 an asked stop keeps the asked nights (N2, T2; Dulan 2026-12-19,
     expect(r.closest).toBeNull();
     expect(has(r.options[0], "kalpitiya")).toBe(false);
     const alt = r.options.find((o) => o.longer)!;
-    expect(nightsOf(alt)).toBe(4);
-    expect(has(alt, "kalpitiya")).toBe(true);
-    expect(alt.longer!.params).toMatchObject({ nights: 4, extra: 1, stops: "Kalpitiya" });
-    expect(r.conflicts).toContainEqual({ key: "includeNeedsNights", params: { stop: "Kalpitiya", asked: 3, nights: 4 } });
+    // review 3: the longer trip keeps the first interest; the 4-night trips with Kalpitiya have no History stop
+    expect(planTrips(couple({ nights: 4, include: ["kalpitiya"] }), k).options.some((o) => nightsOf(o) === 4 && has(o, "kalpitiya") && hasFirstTileStop(o.itinerary.stays, k, "hist"))).toBe(false);
+    expect(nightsOf(alt)).toBe(5);
+    expect(has(alt, "kalpitiya") && hasFirstTileStop(alt.itinerary.stays, k, "hist")).toBe(true);
+    expect(alt.longer).toEqual({ key: "longerForStop", params: { nights: 5, extra: 2, stops: "Kalpitiya" } });
+    expect(r.conflicts).toContainEqual({ key: "includeNeedsNights", params: { stop: "Kalpitiya", asked: 3, nights: 5 } });
   }, 120_000);
 
   it("T2: 7 nights + Sigiriya + a stop we do not know: Sigiriya stays, only the unknown stop is said to be missing", () => {
@@ -262,5 +264,62 @@ describe("WP1-14 an asked stop keeps the asked nights (N2, T2; Dulan 2026-12-19,
       const id = Object.keys(k.stops).find((s) => k.stops[s].name === name)!;
       expect(has(r.options[0], id) || !has(longer, id), name).toBe(false);
     }
+  }, 120_000);
+
+  // Review 3 (Dulan 2026-12-19, "another option adds the nights the stop needs"): the longer trip is Best match's trip plus the
+  // asked stops it lacks; it keeps the asked stops Best match keeps and the first interest
+  const longerOf = (r: PlanResult) => { const o = r.options.find((x) => x.longer); expect(o, "a longer option").toBeDefined(); return o!; };
+  /** The test's own search: some trip of n nights (asked+1 .. cap) stays at every one of `stops`, with the first interest. */
+  const anyWith = (a: Answers, stops: string[], tile: string) => {
+    for (let n = a.nights! + 1; n <= a.nights! * SOFT.askedStopFactor.value; n++) {
+      if (planTrips({ ...a, nights: n, include: stops }, k).options.some((o) => nightsOf(o) === n && stops.every((s) => has(o, s)) && hasFirstTileStop(o.itinerary.stays, k, tile))) return n;
+    }
+    return null;
+  };
+
+  it("9 nights, Tea, Arugam Bay, Yala, Ella and Kitulgala: the longer trip keeps Ella, Yala and Tea and adds Arugam Bay (was Arugam Bay alone)", () => {
+    const a = couple({ nights: 9, tiles: ["tea"], include: ["arugam", "yala", "ella", "kitulgala"] });
+    const r = planTrips(a, k);
+    checked(a, r);
+    expect(["yala", "ella", "kitulgala"].every((s) => has(r.options[0], s))).toBe(true);
+    const longer = longerOf(r);
+    expect(["arugam", "yala", "ella"].every((s) => has(longer, s)), "Arugam Bay, Yala and Ella").toBe(true);
+    expect(hasFirstTileStop(longer.itinerary.stays, k, "tea")).toBe(true);
+    expect(longer.longer!.key).toBe("longerForStop");
+    expect(nightsOf(longer)).toBeLessThanOrEqual(18);
+    // own check: no trip up to 18 nights has all four (so one stop Best match keeps is let go)
+    expect(anyWith(a, ["arugam", "yala", "ella", "kitulgala"], "tea")).toBeNull();
+  }, 300_000);
+
+  it("7 nights, History, Arugam Bay, Galle and Kalpitiya: the longer trip keeps History and adds Arugam Bay; Galle with Arugam Bay fits no trip up to 14 nights", () => {
+    const a = couple({ nights: 7, include: ["arugam", "galle", "kalpitiya"] });
+    const r = planTrips(a, k);
+    checked(a, r);
+    expect(has(r.options[0], "galle")).toBe(true);
+    const longer = longerOf(r);
+    expect(has(longer, "arugam") && hasFirstTileStop(longer.itinerary.stays, k, "hist")).toBe(true);
+    expect(anyWith(a, ["galle", "arugam"], "hist")).toBeNull();
+  }, 300_000);
+
+  it("5 nights, Wildlife, family: the longer trip lets Wildlife go only because no Wildlife trip with Arugam Bay fits in 10 nights, and says so", () => {
+    const a: Answers = { who: "family", ages: [40, 38, 8, 5], tiles: ["wild"], nights: 5, month: 0, start: null, include: ["arugam", "yala", "ella", "kitulgala"] };
+    const r = planTrips(a, k);
+    checked(a, r);
+    const longer = longerOf(r);
+    expect(has(longer, "arugam")).toBe(true);
+    expect(anyWith(a, ["arugam"], "wild")).toBeNull();
+    expect(longer.longer).toEqual({ key: "longerForStopNoFirst", params: { nights: nightsOf(longer), extra: nightsOf(longer) - 5, stops: "Arugam Bay", tile: "Wildlife" } });
+    expect(longer.itinerary.unresolved).toContainEqual({ kind: "firstTile", ref: "wild", reason: "noTripFits" });
+  }, 300_000);
+
+  it("a stop another shown option stays at has the record otherOption", () => {
+    const a = couple({ nights: 7, include: ["arugam", "galle", "kalpitiya"] });
+    const r = planTrips(a, k);
+    for (const o of r.options) for (const u of o.itinerary.unresolved.filter((x) => x.kind === "include")) {
+      const other = r.options.some((x) => x !== o && has(x, u.ref));
+      if (u.reason === "otherOption") expect(other, `${o.role} ${u.ref}`).toBe(true);
+      if (u.reason === "noTripFits") expect(other, `${o.role} ${u.ref}`).toBe(false);
+    }
+    expect(r.options.some((o) => o.itinerary.unresolved.some((u) => u.reason === "otherOption"))).toBe(true);
   }, 120_000);
 });

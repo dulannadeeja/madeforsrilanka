@@ -59,6 +59,7 @@ export type MissReason =
   | "noOpenPlace" | "notForGroup" | "noPlaceOnRoute" // chip (and noFit)
   | "noTripFits" // asked stop, first tile
   | "needsNights" // asked stop: it fits only at more nights than asked; the Alternative has it (WP1-14)
+  | "otherOption" // asked stop: not in this trip with the other answers; another shown option stays there (WP1-14 review 3)
   | "longStay" // a stop over its (not strict) maximum
   | "noStop" | "noneNear"; // a picked tile (and noFit): no night at a stop for it; nothing for it near the stays (WP1-12)
 /** `via`: the open alternative that was tried for a closed must-do; `other`: the thing already in the trip (alreadyIn). */

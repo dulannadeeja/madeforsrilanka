@@ -12,7 +12,7 @@ import type { Itinerary } from "../types";
 export type Reason = { key: string; params: Record<string, string | number> };
 /** Why a route or a night count gave no trip (for the crew and the tests, not for guests). */
 export type Diagnostic = { stage: "routing" | "nights" | "schedule" | "validate" | "repair"; at: string; detail: string };
-/** `longer`: on the Alternative with asked stops at more nights than asked (WP1-14; Kotiya2.reason.longerForStop); `keeps`: on the
+/** `longer`: on the Alternative with asked stops at more nights than asked (WP1-14; Kotiya2.reason.longerForStop, or longerForStopNoFirst when it lets the first interest go, review 3); `keeps`: on the
  * Alternative at Best match's nights that keeps more asked stops than Best match (Dulan 2026-12-28, "First interest wins";
  * keepsAskedStops). Both may be shown: Best match, then `keeps`, then `longer` (Dulan 2026-12-28, "Drop Slower pace"). */
 export type PlanOption = { role: Role; itinerary: Itinerary; score: number; reasons: Reason[]; extras: Record<string, string[]>; longer?: Reason; keeps?: Reason };

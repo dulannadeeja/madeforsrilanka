@@ -37,7 +37,7 @@ export type HardRule = {
 const MISS: Record<CommitKind, readonly MissReason[]> = {
   mustDo: ["notOffered", "closed", "age", "kids", "tooHard", "ayurTileOnly", "alreadyIn", "noFit"],
   chip: ["noFit", "noOpenPlace", "notForGroup", "noPlaceOnRoute"],
-  include: ["noTripFits", "needsNights"],
+  include: ["noTripFits", "needsNights", "otherOption"],
   firstTile: ["noTripFits"],
   stopNights: ["longStay"], // no engine writes it yet: a stay over a not-strict maximum still fails (as before WP1-05)
   tile: ["noStop", "noneNear", "noFit"], // WP1-12: each picked tile
@@ -399,7 +399,7 @@ export const HARD: HardRule[] = [
   },
   {
     id: "includedStops", kind: "hard", ref: "H11", decided: "S09-11",
-    says: "Every stop the guest asked for has a night in the trip, or the trip gives the typed reason (noTripFits; needsNights: it fits only at more nights, WP1-14).",
+    says: "Every stop the guest asked for has a night in the trip, or the trip gives the typed reason (noTripFits; needsNights: it fits only at more nights, WP1-14; otherOption: another option stays there, WP1-14 review 3).",
     check: (it, k, g) => (g.include ?? []).filter((id) => !nightsAt(it)[id] && !missSaid(it, k, g, "include", id)),
   },
   {
