@@ -1,6 +1,6 @@
 // The builder's day counting data (scheduler, repair, the ready-trip adapter). The checker in validate/ never uses this file: it
 // counts days and looks up roads on its own (validate/count.ts; WP1-07, audit A10), so a shared bug cannot pass both.
-import { REPLACES_DRIVE, labelMinutes, type LoadData } from "@/lib/trips/day-load";
+import { FROM_STOP, REPLACES_DRIVE, labelMinutes, thingLoad as pageThingLoad, type LoadData } from "@/lib/trips/day-load";
 import { TRAIN_STATION, type Leg } from "@/lib/trips/days";
 import { legOf } from "../knowledge/load";
 import type { Knowledge } from "../knowledge/types";
@@ -22,6 +22,33 @@ export function loadData(k: Knowledge): LoadData {
   for (const s of Object.values(k.stops)) coords[s.id] = s.lat != null && s.lng != null ? [s.lat, s.lng] : null;
   for (const x of Object.values(k.things)) points[x.id] = { lat: x.lat, lng: x.lng };
   return { legs, coords, things, points };
+}
+
+/** The same data with every thing's own time set to 0, so the trip page's count gives only the road to the thing and back. */
+const roadOnly = new WeakMap<LoadData, LoadData>();
+function roadOnlyOf(d: LoadData): LoadData {
+  let r = roadOnly.get(d);
+  if (!r) {
+    const things: LoadData["things"] = {};
+    for (const [id, x] of Object.entries(d.things)) things[id] = x && { ...x, timeText: "0 min" };
+    r = { ...d, things };
+    roadOnly.set(d, r);
+  }
+  return r;
+}
+
+/**
+ * One thing on a Kotiya 2.0 day: its own time + its road there and back from the night's stop (on a moving day the detour when
+ * that is less), and the driving in it. The trip page (day-load.ts thingLoad, Kotiya 1) counts a label of 6 h or more as a full
+ * day "road included", with 0 driving; Kotiya 2.0 counts the road for every thing (WP1-15, defect N3: Delft "9 h" was planned
+ * from Anuradhapura, 540 minutes away, with no driving). Kept: the Ella train (it replaces the day's road) and Yala from a Yala
+ * hotel (FROM_STOP). Yala from elsewhere keeps its label as the whole day trip ("12 h from the coast": the label names the road).
+ */
+export function thingLoad(id: string, at: string, d: LoadData, from?: string): { total: number; drive: number } {
+  if (REPLACES_DRIVE.has(id) || FROM_STOP[id]) return pageThingLoad(id, at, d, from);
+  const own = labelMinutes(d.things[id]?.timeText);
+  const road = pageThingLoad(id, at, roadOnlyOf(d), from);
+  return { total: own + road.drive, drive: road.drive };
 }
 
 /** The day takes the Ella train: it moves into Ella and the train is one of its things (the only day the train replaces the road). */

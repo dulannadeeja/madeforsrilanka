@@ -194,6 +194,13 @@ export const CASES: Case[] = [
   C("n7-sigiriya-to-yala", "n7", "dayLimit", "a 460-minute drive Sigiriya -> Yala (over 6 hours)", (c) => {
     reshape(c, [[AIRPORT, 1], ["sigiriya", 3], ["yala", 2], [AIRPORT, 1]]);
   }),
+  // WP1-15 (defect N3): a long label (6 h+) counts its road; Kotiya 1 counted Adam's Peak (7 h, 190 min each way) as 420 min, 0 driving
+  C("n7-adams-peak-from-nuwara", "n7", "dayLimit", "Adam's Peak (7 h) on the full Nuwara Eliya day: 190 minutes each way, so 800 minutes with 380 of driving", ({ it }) => {
+    drop(it, 6, "seetha-amman"); add(it, 6, item("adams-peak", "sunrise"));
+  }),
+  C("needs-knuckles-from-kandy", "needs", "dayLimit", "the Knuckles trek (8 h) on the full Kandy day: 130 minutes each way, so 740 minutes", ({ it }) => {
+    drop(it, 6, "esala-perahera"); add(it, 6, item("knuckles-trek", "morning"));
+  }),
   C("train-jeep-on-train-day", "train", "dayLimit", "a 9-hour jeep trip on the train day", ({ it }) => { add(it, 4, item("ella-jeep", "afternoon")); }),
   C("family-move-plus-things", "family", "dayLimit", "Sigiriya + Dambulla + Pidurangala on the 360-minute day to Mirissa", ({ it }) => {
     add(it, 6, item("dambulla", "sunrise"), item("pidurangala", "morning"));

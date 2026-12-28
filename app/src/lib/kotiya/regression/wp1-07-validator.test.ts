@@ -6,13 +6,13 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { getDb } from "@/lib/data/db";
-import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, thingLoad } from "@/lib/trips/day-load";
+import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE } from "@/lib/trips/day-load";
 import { TRAIN_STATION } from "@/lib/trips/days";
 import { loadKnowledge } from "../knowledge/load";
 import type { Knowledge } from "../knowledge/types";
 import { guestOf, toProfile, type Answers } from "../profile/profile";
 import { planTrips } from "../plan";
-import { loadData, roadOf, TRAIN_TO as BUILDER_TRAIN_TO } from "../schedule/load";
+import { loadData, roadOf, thingLoad, TRAIN_TO as BUILDER_TRAIN_TO } from "../schedule/load";
 import type { Itinerary } from "../types";
 import { DAY_MAX, DRIVE_MAX, TRAIN, TRAIN_FROM, TRAIN_TO, roadMinutes, thingCost } from "../validate/count";
 import { validate } from "../validate/validate";

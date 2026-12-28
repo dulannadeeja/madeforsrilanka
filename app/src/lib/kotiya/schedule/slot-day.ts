@@ -1,11 +1,11 @@
 // A finished day's things with real slots of its time line (WP1-04), for days not made by the scheduler: today's ready trips
 // (adapters/ready-trip.ts) and days repair changed (repair/repair.ts). A thing is at the night's stop when it is listed there
 // (its stop, or a side trip of at most sideTripMax); on a moving day the others are on the road and take no slot.
-import { REPLACES_DRIVE, thingLoad } from "@/lib/trips/day-load";
+import { REPLACES_DRIVE } from "@/lib/trips/day-load";
 import type { Knowledge, KThing } from "../knowledge/types";
 import { SOFT } from "../rules/soft";
 import type { ItineraryDay } from "../types";
-import { loadData, roadOf, withTravel } from "./load";
+import { loadData, roadOf, thingLoad, withTravel } from "./load";
 import { arrivalHour, assignSlots, slotIndex, type TimeItem } from "./timeline";
 
 /** The thing is listed at the stop: its own stop, or a side trip from it of at most sideTripMax (the checker reads it the same way). */

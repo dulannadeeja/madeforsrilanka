@@ -8,13 +8,12 @@ import type { ItineraryDay } from "../types";
 export const DAY_MAX = 600, DRIVE_MAX = 360;
 /** A thing with no time and no label counts 2 hours (decisions.md 2026-12-06, the day-length check). */
 const NO_TIME = 120;
-/** A thing of 6 hours or more is a full-day outing: its time already includes the road. */
-const FULL_DAY = 360;
 /** The Ella train: the guests ride from the station near Nuwara Eliya to Ella and the car takes the bags by road (Dulan
  * 2026-12-11); it replaces the road only on the day into Ella (controller ruling 2026-12-18). */
 export const TRAIN = "train", TRAIN_FROM = "nuwara", TRAIN_TO = "ella";
-/** A Yala safari from a Yala hotel: about 5 hours, 1 hour of it driving (its label is for a day trip from the coast). */
-const YALA_FROM_STOP = { total: 300, drive: 60 };
+/** A Yala safari from a Yala hotel: about 5 hours, 1 hour of it driving. From anywhere else its label is the whole day trip, road
+ * included ("12 h from the coast"): the one label that names its road. */
+const YALA = "yala", YALA_FROM_STOP = { total: 300, drive: 60 };
 
 export type Cost = { total: number; drive: number };
 
@@ -77,13 +76,14 @@ const stopPoint = (k: Knowledge, id: string): Point | null => { const s = k.stop
 /**
  * One thing on a day that sleeps at `at`: its time in all and the driving in it (decisions.md 2026-12-06). Its own time + the side
  * trip there and back (its drive stop's minutes, else the map estimate). On a day that moves from `from`, a thing costs only its
- * detour from the road when that is less (second audit, 2026-12-14).
+ * detour from the road when that is less (second audit, 2026-12-14). A long label (6 h or more) counts its road too (WP1-15,
+ * defect N3: Kotiya 1 counted it as a full day "road included", so Delft, 9 h from Anuradhapura, had no driving).
  */
 export function thingCost(id: string, at: string, k: Knowledge, from?: string | null): Cost {
   const t = k.things[id];
-  if (id === "yala" && t?.driveStop === at) return { ...YALA_FROM_STOP };
+  if (id === YALA && t?.driveStop === at) return { ...YALA_FROM_STOP };
   const own = ownMinutes(t);
-  if (own >= FULL_DAY || id === TRAIN) return { total: own, drive: 0 };
+  if (id === TRAIN || id === YALA) return { total: own, drive: 0 };
   const pt: Point | null = t && t.lat != null && t.lng != null ? [t.lat, t.lng] : null;
   let side = 0;
   if (t?.driveStop === at && t.driveMinutes != null) side = 2 * t.driveMinutes;

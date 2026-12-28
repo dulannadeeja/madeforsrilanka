@@ -1,7 +1,7 @@
 // Build, check and repair (plan 2026-12-17 phase 3, task 7; S10-07…09, S06-06, S10-10): a route -> its night splits -> days
 // -> one checked Itinerary. A trip the checker fails gets at most 5 bounded repair rounds; a trip that still fails, or that
 // would only pass by dropping a must-do, is null and the caller skips the route. Pure and deterministic: no clock, no random.
-import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, labelMinutes, spreadLoad, thingLoad } from "@/lib/trips/day-load";
+import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, labelMinutes, spreadLoad } from "@/lib/trips/day-load";
 import type { Knowledge } from "../knowledge/types";
 import { guestOf, type Profile } from "../profile/profile";
 import type { Route } from "../routing/routes";
@@ -10,7 +10,7 @@ import { listedAt, nearBase, openAlternative, scheduleDays, suitable, thingValue
 import { SOFT } from "../rules/soft";
 import { fitsTimeline, slotDay } from "../schedule/slot-day";
 import { FIRST_TILE_STOPS, firstTileKey, hasFirstTileStop, tileHasStop, tileServed } from "../validate/rules";
-import { loadData, roadOf, withTravel } from "../schedule/load";
+import { loadData, roadOf, thingLoad, withTravel } from "../schedule/load";
 import { validate, type Violation } from "../validate/validate";
 import type { DayItem, Itinerary, ItineraryDay, Substitution, Unresolved } from "../types";
 import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
