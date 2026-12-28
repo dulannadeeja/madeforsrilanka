@@ -74,8 +74,12 @@ const complex = (a: Answers) => (a.mustDo?.length ?? 0) > 0 || (a.nights ?? 0) >
 /** Every rule the brief asks of one answer set; throws with the answers on the first break. */
 function check(a: Answers, res: PlanResult, kk: Knowledge = k) {
   const why = `answers ${JSON.stringify(a)}`;
+  // roles in order; Best match once; two Alternatives only for the "most places" and the longer trip (Dulan 2026-12-28, "Drop Slower pace")
   const seen = res.options.map((o) => o.role);
-  expect(seen, `roles in order; ${why}`).toEqual(ROLES.filter((x) => seen.includes(x as never)));
+  expect(seen, `roles in order; ${why}`).toEqual([...seen].sort((x, y) => ROLES.indexOf(x) - ROLES.indexOf(y)));
+  expect(seen.filter((x) => x === "best").length === 1 || !seen.length, `one Best match; ${why}`).toBe(true);
+  expect(seen.filter((x) => x === "slower").length, `at most one Slower pace; ${why}`).toBeLessThanOrEqual(1);
+  if (seen.filter((x) => x === "alternative").length > 1) expect(res.options.some((o) => o.keeps) && res.options.some((o) => o.longer), `two Alternatives; ${why}`).toBe(true);
   const ids = res.options.map((o) => o.itinerary.id);
   expect(new Set(ids).size, `ids unique; ${why}`).toBe(ids.length);
   for (const o of res.options) {
@@ -86,11 +90,13 @@ function check(a: Answers, res: PlanResult, kk: Knowledge = k) {
     expect(validate(it, kk, g), `${o.role} ${it.id}; ${why}`).toEqual([]);
   }
   expect(res.options.length > 0 || res.closest != null || res.status === "needs-assistance", `an option, a closest or needs-assistance; ${why}`).toBe(true);
-  // the result's own lines are true (WP1-14 review): "needs more nights" only with a shown longer trip that stays there; "no trip
-  // stays near the first choice" only while no other option of the same nights has a stop for it
+  // the result's own lines are true (WP1-14 reviews 1 and 2): "needs more nights" only while no option at those nights stays there
+  // (and a longer one does); "no trip stays near the first choice" only while no other option of the same nights has a stop for it
   const stayAt = (o: PlanResult["options"][number], s: string) => o.itinerary.stays.some((x) => x.stop === s && x.nights > 0);
   for (const o of res.options) for (const u of o.itinerary.unresolved) {
-    if (u.kind === "include" && u.reason === "needsNights") expect(res.options.some((x) => x.longer && stayAt(x, u.ref)), `needsNights ${u.ref}; ${why}`).toBe(true);
+    if (u.kind !== "include" || u.reason !== "needsNights") continue;
+    expect(res.options.some((x) => x.itinerary.totalNights === o.itinerary.totalNights && stayAt(x, u.ref)), `needsNights ${u.ref}, an option at ${o.itinerary.totalNights} nights has it; ${why}`).toBe(false);
+    expect(res.options.some((x) => x.itinerary.totalNights > o.itinerary.totalNights && stayAt(x, u.ref)), `needsNights ${u.ref}, no longer option; ${why}`).toBe(true);
   }
   const best = res.options[0];
   const ft = best?.itinerary.unresolved.find((u) => u.kind === "firstTile" && u.reason === "noTripFits");
