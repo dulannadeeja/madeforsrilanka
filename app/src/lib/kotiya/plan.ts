@@ -9,9 +9,7 @@ import { scoreItinerary, type Score } from "./rank/score";
 import { buildItinerary } from "./repair/repair";
 import { ROUTE_FAMILIES, candidateRoutes, nearThings, type Route, type SearchStats } from "./routing/routes";
 import { SOFT } from "./rules/soft";
-import { DAY_LIMIT, DRIVE_LIMIT } from "@/lib/trips/day-load";
-import { nearBase, suitable } from "./schedule/days";
-import { loadData, thingLoad } from "./schedule/load";
+import { DRIVE_LIMIT } from "@/lib/trips/day-load";
 import type { Itinerary, MissReason, Unresolved } from "./types";
 import { FIRST_TILE_STOPS, hasFirstTileStop, stopKey } from "./validate/rules";
 import { validate } from "./validate/validate";
@@ -301,42 +299,41 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
     const via = (leg(prev, it.stays[i].stop)?.minutes ?? Infinity) + (leg(it.stays[i].stop, next)?.minutes ?? Infinity);
     return !l || !l.allowed || via <= l.minutes + SOFT.stopoverDetour.value;
   };
-  const idleFar = (it: Itinerary) => it.source.kind === "built" && it.source.skeleton.startsWith("short:") &&
+  // a stay at a stop the guest did not ask for, far from the airport, not a stopover, where the trip's days (those that end there or
+  // leave from it) plan nothing whose main tag is one of the tiles; a beach stop is allowed for a beach guest only (Dulan 2026-12-28,
+  // "Only for beach guests")
+  const idleStay = (it: Itinerary) => p.tiles.length > 0 &&
     it.stays.some(({ stop, nights }, i) => nights > 0 && stop !== "airport" && !asked.has(stop) && fromAirport(stop) > SOFT.airportDrive.value &&
       !(p.tiles.includes("beach") && k.stops[stop]?.kind === "beach") && !stopover(it, i) &&
       !it.days.some((d) => (d.stop === stop || d.from === stop) && d.items.some((i) => i.kind !== "free" && p.tiles.some((t) => k.things[i.thing]?.tags[t] === "primary"))));
+  const idleFar = (it: Itinerary) => it.source.kind === "built" && it.source.skeleton.startsWith("short:") && idleStay(it);
   const thin = (c: Cand) => !!tile && c.it.totalNights <= SOFT.shortTripMax.value &&
     (c.it.unresolved.some((u) => u.kind === "tile" && u.ref === tile && u.reason !== "noStop") || idleFar(c.it));
-  // A stop chosen for the guest's feelings where nothing for them fits the guest's pace (Dulan 2026-12-28, "Skip such stops"; the
-  // same idea as "Park only if activity"): the stop has things near it whose main tag is one of the tiles and that suit the guest,
-  // but none fits an empty full day at the pace, counted as the scheduler counts it (thingLoad; the pace's day and drive caps, the
-  // Relaxed free time), and the trip's days there plan nothing for the tiles. Example: Sinharaja for a Relaxed Local life guest,
-  // whose gem mines (6 h) are over a Relaxed day (5 h).
-  // Allowed all the same: the airport and stops near it (road at most SOFT.airportDrive), asked and must-do stops, stopovers, and
-  // beach stops (a beach stay is a rest, not only there for the feelings; builder, to confirm with Dulan). A trip with such a stop comes after the trips without one (paceOk, in narrow below).
-  const data = loadData(k);
-  const capT = Math.min(p.dayCap, DAY_LIMIT) - (p.pace === "relaxed" ? SOFT.relaxedFreeMinutes.value : 0), capD = Math.min(p.driveCap, DRIVE_LIMIT);
-  const idleMemo = new Map<string, boolean>();
-  const paceIdle = (stop: string) => {
-    if (!idleMemo.has(stop)) {
-      const near = Object.values(k.things).filter((t) => suitable(t, p) && p.tiles.some((g) => t.tags?.[g] === "primary") && !!t.drives && nearBase(t, stop));
-      idleMemo.set(stop, near.length > 0 && !near.some((t) => { const l = thingLoad(t.id, stop, data); return l.total <= capT && l.drive <= capD; }));
-    }
-    return idleMemo.get(stop)!;
-  };
-  const idleForPace = (it: Itinerary) => !p.surprise && it.stays.some(({ stop, nights }, i) => nights > 0 && stop !== "airport" && !asked.has(stop) &&
-    fromAirport(stop) > SOFT.airportDrive.value && k.stops[stop]?.kind !== "beach" && !stopover(it, i) && paceIdle(stop) &&
-    // and the trip's own days plan nothing for the tiles there (the scheduler may still fit one on the day it arrives or leaves)
-    !it.days.some((d) => (d.stop === stop || d.from === stop) && d.items.some((x) => x.kind !== "free" && p.tiles.some((g) => k.things[x.thing]?.tags[g] === "primary"))));
-  /** Among the trips that keep as many asked stops and serve the same tiles, those without such a stop when there are any: no
-   * asked stop and no tile is lost for it. */
+  // A stop chosen for the guest's feelings where the trip plans nothing for them (Dulan 2026-12-28, "Skip such stops"; the same idea
+  // as "Park only if activity"): idleStay above, for any trip. Example: Sinharaja for a Relaxed Local life guest, whose gem mines
+  // (6 h) are over a Relaxed day (5 h); or a stop with nothing for the feelings near it at all (WP1-15 review).
+  // Such a trip gives way to a trip without such a stop that serves as much (paceOk): every asked stop it stays at, every tile it
+  // serves, every must-do and chip it keeps, no open item when it has none. When no such trip exists it stays (the honest last resort).
+  const idleTrip = (it: Itinerary) => !p.surprise && idleStay(it);
+  const byScore = (x: Cand, y: Cand) => y.score.total - x.score.total || (x.it.id < y.it.id ? -1 : x.it.id > y.it.id ? 1 : 0);
   const paceOk = (cs: Cand[]): Cand[] => {
-    const levels = new Map<string, Cand[]>();
-    const level = (c: Cand) => `${count(c)}|${c.it.unresolved.filter((u) => u.kind === "tile" || u.kind === "firstTile").map((u) => u.ref).sort().join(",")}`;
-    for (const c of cs) levels.set(level(c), [...(levels.get(level(c)) ?? []), c]);
-    const keep = new Set<Cand>();
-    for (const g of levels.values()) { const ok = g.filter((c) => !idleForPace(c.it)); for (const c of ok.length ? ok : g) keep.add(c); }
-    return cs.filter((c) => keep.has(c));
+    const miss = new Map(cs.map((c) => [c, new Set(c.it.unresolved.filter((u) => u.kind === "tile" || u.kind === "firstTile").map((u) => u.ref))]));
+    const all = new Map(cs.map((c) => [c, keepsAll(c, k)]));
+    /** d serves at least what c serves (and has no open item when c has none: the result's "exact" may rest on any option). */
+    const atLeast = (d: Cand, c: Cand) => p.include.every((s) => stays(d, s) || !stays(c, s)) && (all.get(d)! || !all.get(c)) &&
+      (!d.it.provisional.length || !!c.it.provisional.length) && [...miss.get(d)!].every((r) => miss.get(c)!.has(r));
+    const idle = new Set(cs.filter((c) => idleTrip(c.it)));
+    if (!idle.size) return cs;
+    const clean = cs.filter((c) => !idle.has(c));
+    let keep = cs.filter((c) => !idle.has(c) || !clean.some((d) => atLeast(d, c)));
+    // Best match (pickThree: the top score) never loses what the old one served: when the old one gives way, the best trip without
+    // such a stop that serves at least as much is Best match, so the trips scoring above it go too.
+    const b0 = [...cs].sort(byScore)[0];
+    if (b0 && !keep.includes(b0)) {
+      const d = clean.filter((x) => atLeast(x, b0)).sort(byScore)[0];
+      keep = keep.filter((c) => byScore(d, c) <= 0);
+    }
+    return keep;
   };
   // the same order for the trips at the asked nights and for the longer trips with every asked stop (WP1-14)
   const narrow = (cands: Cand[], label: string): Cand[] => paceOk(narrowFirst(cands, label));

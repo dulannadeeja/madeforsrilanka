@@ -18,14 +18,18 @@ import { roadMinutes, trainMinutes } from "../validate/count";
 import { validate } from "../validate/validate";
 
 let k: Knowledge;
-// friends, tea, 8 nights, January: Best match drives Kandy -> Ella with the train, the Alternative Kitulgala -> Ella (WP1-08 grid)
+// friends, tea, 8 nights, January: Best match drives Kandy -> Ella with the train (WP1-08 grid). Kitulgala -> Ella: friends, Tea and
+// Adventure, 8 nights, January, the Alternative (since WP1-15 review: the Tea-only Alternative stayed at a beach with nothing for Tea,
+// so another trip takes its place; Dulan 2026-12-28, "Only for beach guests")
 const a: Answers = { who: "friends", ages: [28, 29, 30], tiles: ["tea"], nights: 8, month: 0, start: null };
-let plan: ReturnType<typeof planTrips>;
+const a2: Answers = { ...a, tiles: ["tea", "adv"] };
+let plan: ReturnType<typeof planTrips>, plan2: ReturnType<typeof planTrips>;
 const leg = (x: string, y: string) => k.legs.find((l) => [l.a, l.b].includes(x) && [l.a, l.b].includes(y))!.minutes;
 const isTrainDay = (d: ItineraryDay) => d.items.some((i) => i.thing === "train");
 beforeAll(async () => {
   k = await loadKnowledge(await getDb());
   plan = planTrips(a, k);
+  plan2 = planTrips(a2, k);
 }, 120_000);
 
 describe("WP1-08 the train day exports the road actually driven and the train (A08)", () => {
@@ -38,7 +42,7 @@ describe("WP1-08 the train day exports the road actually driven and the train (A
   });
 
   it("Kitulgala -> Ella: driveMin 180, not 270; trainMin 210", () => {
-    const d = plan.options.flatMap((o) => o.itinerary.days).find((x) => x.from === "kitulgala" && x.stop === "ella" && isTrainDay(x))!;
+    const d = plan2.options.flatMap((o) => o.itinerary.days).find((x) => x.from === "kitulgala" && x.stop === "ella" && isTrainDay(x))!;
     expect(d).toBeDefined();
     expect([leg("kitulgala", "ella"), leg("kitulgala", "nuwara")]).toEqual([270, 180]);
     expect([d.driveMin, d.trainMin]).toEqual([180, 210]);

@@ -2,6 +2,8 @@
 // who pick Local life got a Sinharaja stay with nothing planned: the stop is there for the Ratnapura gem mines (6 h), and a Relaxed
 // full day allows 5 h (6 h minus 1 h free). Kotiya now does not choose a stop when nothing there that serves the guest's feelings
 // fits their pace; it picks another trip, unless no other trip is left (the honest last-resort order of WP1-13).
+// Review 1 (Dulan 2026-12-28, "Only for beach guests"): skipping such a stop never costs Best match a tile it served, and a stop with
+// nothing at all near it for the feelings counts too (Udawalawe and Kitulgala for History + Local life).
 import { beforeAll, describe, expect, it } from "vitest";
 import { getDb } from "@/lib/data/db";
 import { loadKnowledge } from "../knowledge/load";
@@ -61,6 +63,42 @@ describe("WP1-15 add-on: skip a stop whose activity does not fit the pace (Dulan
     expect(o.stays.map((s) => s.stop)).toContain("sinharaja");
     expect(o.days.some((d) => d.items.some((i) => i.thing === "ratnapura-gem-mining"))).toBe(true);
   }, 120_000);
+
+  /** Stays at a stop the guest did not ask for, far from the airport (over 3 h), not a beach, where no day that ends there or
+   * leaves from it plans a thing for the tiles. A 1-night stay counts only when the trip has no other answer (see below). */
+  const idleStays = (a: Answers, it: ReturnType<typeof planTrips>["options"][number]["itinerary"]) => {
+    const p = toProfile(a);
+    const air = (s: string) => k.legs.find((l) => (l.a === "airport" && l.b === s) || (l.b === "airport" && l.a === s))?.minutes ?? Infinity;
+    return it.stays.filter((s) => s.stop !== "airport" && s.nights > 1 && air(s.stop) > 180 && k.stops[s.stop]?.kind !== "beach" &&
+      !it.days.some((d) => (d.stop === s.stop || d.from === s.stop) && d.items.some((i) => i.kind !== "free" && p.tiles.some((g) => k.things[i.thing]?.tags[g] === "primary"))))
+      .map((s) => s.stop + s.nights);
+  };
+  // a10e34f: Best = yala3 sinharaja2 haputale2 sigiriya3, every tile served, exact; 50c4a53 swapped Haputale for Nuwara Eliya and
+  // lost Local life (alternatives), Sinharaja still empty
+  for (const who of [family, slow]) {
+    it(`review: History + Local life, ${who.who}, 12 N October: Best match keeps every tile and "exact", without an empty stop`, () => {
+      const a: Answers = { ...who, tiles: ["hist", "loc"], nights: 12, month: 9, start: null };
+      const r = planTrips(a, k);
+      const best = r.options[0].itinerary;
+      expect(best.unresolved).toEqual([]);
+      expect(r.status).toBe("exact");
+      expect(idleStays(a, best)).toEqual([]);
+      for (const o of r.options) expect(validate(o.itinerary, k, guestOf({ ...toProfile(a), nights: o.itinerary.totalNights }))).toEqual([]);
+    }, 120_000);
+  }
+  // 50c4a53: Sinharaja gave way to udawalawe2 + kitulgala1 or yala2, with nothing for Local life either (nothing near them at all)
+  for (const nights of [9, 10]) {
+    it(`review: History + Local life, family, ${nights} N October: no option has a stop of 2+ nights with nothing for the feelings`, () => {
+      const a: Answers = { ...family, tiles: ["hist", "loc"], nights, month: 9, start: null };
+      const r = planTrips(a, k);
+      expect(r.options.length).toBeGreaterThan(0);
+      for (const o of r.options) {
+        expect(idleStays(a, o.itinerary), `${o.role}: ${o.itinerary.stays.map((s) => s.stop + s.nights).join(" ")}`).toEqual([]);
+        expect(o.itinerary.totalNights).toBe(nights);
+        expect(validate(o.itinerary, k, guestOf({ ...toProfile(a), nights }))).toEqual([]);
+      }
+    }, 120_000);
+  }
 
   it("an asked stop stays allowed: a Relaxed Local life guest who asks for Sinharaja keeps it", () => {
     const r = planTrips({ ...slow, tiles: ["loc"], nights: 12, month: 7, start: null, include: ["sinharaja"] }, k);

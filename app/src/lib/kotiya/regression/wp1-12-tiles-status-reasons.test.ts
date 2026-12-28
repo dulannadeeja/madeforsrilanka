@@ -132,8 +132,10 @@ describe("WP1-12 honest tiles, status and reasons", () => {
     for (const a of cases) for (const o of planTrips(a, k).options) {
       expect(promises(o.itinerary), `${JSON.stringify(a)} ${o.role}: ${o.itinerary.name} / ${o.itinerary.plainLine}`).toEqual([]);
     }
-    // S07's Slower pace: Kalpitiya 3 nights, nothing planned there (April)
-    const kal = planTrips(S07, k).options.find((o) => o.itinerary.stays.some((s) => s.stop === "kalpitiya"));
+    // Kalpitiya 3 nights with no lagoon thing planned: slow travellers, Ayurveda, 7 nights, January (S07's Slower pace was such a trip,
+    // with nothing for Adventure there; since WP1-15 review another trip takes its place)
+    const kal = planTrips({ who: "slow", ages: [68, 66], tiles: ["ayur"], nights: 7, month: 0, start: null }, k).options
+      .find((o) => o.itinerary.stays.some((s) => s.stop === "kalpitiya") && !o.itinerary.days.some((d) => d.items.some((i) => i.thing?.includes("lagoon"))));
     expect(kal).toBeDefined();
     expect(kal!.itinerary.name).not.toBe("Leopards and Lagoons");
   });
