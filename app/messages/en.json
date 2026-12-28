@@ -2516,8 +2516,10 @@
       "tileNoStop": "This trip has no stay for {tile}; ask our crew",
       "tileNoneNear": "We found nothing for {tile} near these stops that suits this trip; ask our crew",
       "tileNoFit": "Nothing for {tile} fits the days of this trip at your pace; ask our crew",
-    "includeNeedsNights": "{stop} does not fit in {asked} nights, so this trip goes without it; another option has {nights} nights with a stay there",
-    "longerForStop": "This trip has {nights} nights, {extra} more than you asked, so it can stay in {stops}"
+      "includeNeedsNights": "{stop} does not fit in {asked} nights, so this trip goes without it; another option has {nights} nights with a stay there",
+      "includeOtherTrip": "{stop} does not fit in this trip with your first choice; another option has a stay there",
+      "keepsAskedStops": "This trip stays in {stops}, which the first trip could not fit, but it has less for your first choice",
+      "longerForStop": "This trip has {nights} nights, {extra} more than you asked, so it can stay in {stops}"
     }
   }
 }

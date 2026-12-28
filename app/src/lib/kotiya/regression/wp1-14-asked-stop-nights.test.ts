@@ -4,7 +4,9 @@
 // planned without ALL the asked stops, and said "We could not plan a night in Sigiriya" when the trip had one (T2).
 // Dulan 2026-12-19 ("Offer a longer option"): when an asked stop does not fit the guest's nights, Best match keeps the nights and
 // plans without the stop, saying why; another option adds the nights the stop needs. The cap of those nights is
-// SOFT.askedStopFactor (builder; to confirm with Dulan).
+// SOFT.askedStopFactor (Dulan 2026-12-28, "Up to 2 × nights"). Review (Dulan 2026-12-28, "First interest wins"): when the asked
+// stops and the first interest do not fit together, Best match keeps the first interest; another option keeps the most asked stops.
+// Many asked stops used up the work budget and gave no trip at all, with the search said to be complete.
 import { beforeAll, describe, expect, it } from "vitest";
 import { getDb } from "@/lib/data/db";
 import { loadKnowledge } from "../knowledge/load";
@@ -12,6 +14,7 @@ import type { Knowledge } from "../knowledge/types";
 import { guestOf, toProfile, type Answers } from "../profile/profile";
 import { planTrips, type PlanResult } from "../plan";
 import { SOFT } from "../rules/soft";
+import { hasFirstTileStop } from "../validate/rules";
 import { validate } from "../validate/validate";
 import en from "../../../../messages/en.json";
 
@@ -125,5 +128,81 @@ describe("WP1-14 an asked stop keeps the asked nights (N2, T2; Dulan 2026-12-19,
     expect(r.status).toBe("exact");
     for (const o of r.options) { expect(nightsOf(o)).toBe(5); expect(has(o, "kalpitiya")).toBe(true); expect(o.longer).toBeUndefined(); }
     expect(r.conflicts).toEqual([]);
+  }, 120_000);
+
+  it("many asked stops (10, 12) at 3 nights: a trip with the first interest, the search stays in the budget and says when it was cut", () => {
+    const all = ["trinco", "arugam", "wilpattu", "yala", "kalpitiya", "ella", "galle", "mirissa", "pasikudah", "sinharaja", "udawalawe", "tangalle"];
+    for (const [n, nights] of [[10, 3], [12, 3], [12, 7]]) {
+      const a = couple({ nights, include: all.slice(0, n) });
+      const r = planTrips(a, k);
+      checked(a, r);
+      const why = `${n} stops ${nights} N: ${r.status} work ${r.trace.work} ${r.truncation}`;
+      expect(r.status, why).toBe("alternatives");
+      expect(nightsOf(r.options[0]), why).toBe(nights);
+      expect(hasFirstTileStop(r.options[0].itinerary.stays, k, "hist"), why).toBe(true);
+      expect(r.trace.work, why).toBeLessThanOrEqual(SOFT.workBudget.value);
+      // a cut search is never called complete
+      expect(r.searchComplete, why).toBe(r.truncation.length === 0);
+      expect(r.trace.ms, why).toBeLessThan(5000);
+    }
+  }, 300_000);
+
+  it("first interest wins (Dulan 2026-12-28): 3 nights, History, 6 asked stops: Best match keeps the old cities; the Alternative keeps the most asked stops", () => {
+    const a = couple({ nights: 3, include: ["trinco", "arugam", "wilpattu", "yala", "kalpitiya", "ella"] });
+    const r = planTrips(a, k);
+    checked(a, r);
+    const [best] = r.options;
+    expect(nightsOf(best)).toBe(3);
+    expect(hasFirstTileStop(best.itinerary.stays, k, "hist")).toBe(true);
+    expect(r.conflicts.some((c) => c.key === "firstTileMissing")).toBe(false);
+    const alt = r.options.find((o) => o.role === "alternative")!;
+    const kept = (o: PlanResult["options"][number]) => a.include!.filter((s) => has(o, s)).length;
+    expect(kept(alt)).toBeGreaterThan(kept(best));
+    expect(alt.keeps?.key ?? alt.longer?.key).toBeDefined();
+    // a stop another option has is said so ("another option has a stay there")
+    for (const s of a.include!) if (!has(best, s) && r.options.some((o) => o.itinerary.totalNights === 3 && has(o, s))) expect(r.conflicts).toContainEqual({ key: "includeOtherTrip", params: { stop: k.stops[s].name } });
+  }, 120_000);
+
+  it("first interest wins: 5 nights in June with Kalpitiya, Arugam Bay and Kitulgala: Best match keeps Sigiriya, the Alternative keeps Kalpitiya and Kitulgala", () => {
+    const a = couple({ nights: 5, month: 5, include: ["kalpitiya", "arugam", "kitulgala"] });
+    const r = planTrips(a, k);
+    checked(a, r);
+    expect(hasFirstTileStop(r.options[0].itinerary.stays, k, "hist")).toBe(true);
+    const alt = r.options.find((o) => o.role === "alternative")!;
+    expect(nightsOf(alt)).toBe(5);
+    expect(has(alt, "kalpitiya") && has(alt, "kitulgala")).toBe(true);
+    expect(alt.keeps).toEqual({ key: "keepsAskedStops", params: { stops: "Kalpitiya and Kitulgala" } });
+  }, 120_000);
+
+  it("an unknown stop does not block the longer option for the others: 7 nights with Sigiriya, Arugam Bay and atlantis", () => {
+    const a = couple({ nights: 7, include: ["sigiriya", "arugam", "atlantis"] });
+    const r = planTrips(a, k);
+    checked(a, r);
+    const alt = r.options.find((o) => o.longer)!;
+    expect(has(alt, "arugam")).toBe(true);
+    expect(r.options[0].itinerary.unresolved).toContainEqual({ kind: "include", ref: "arugam", reason: "needsNights" });
+    expect(r.options[0].itinerary.unresolved).toContainEqual({ kind: "include", ref: "atlantis", reason: "noTripFits" });
+  }, 120_000);
+
+  it("needsNights only with a shown longer trip that stays there (grid of asked stops)", () => {
+    for (const include of [["kalpitiya", "yala"], ["wilpattu", "kalpitiya"], ["arugam"], ["trinco", "kalpitiya"]]) for (const nights of [3, 5]) {
+      const r = planTrips(couple({ nights, include }), k);
+      for (const o of r.options) for (const u of o.itinerary.unresolved) {
+        if (u.reason === "needsNights") expect(r.options.some((x) => x.longer && has(x, u.ref)), `${include} ${nights} N ${u.ref}`).toBe(true);
+      }
+    }
+  }, 300_000);
+
+  it("no trip at the asked nights even without the asked stop: the nights near them, as before (closest said)", () => {
+    // most stay stops left out (the east coast and Kalpitiya stay): 3 nights cannot be planned at all, 4 nights with Kalpitiya can
+    const exclude = ["sigiriya", "kandy", "galle", "bentota", "hikkaduwa", "kitulgala", "anuradhapura", "polonnaruwa", "wilpattu", "nuwara", "yala",
+      "udawalawe", "ella", "haputale", "sinharaja", "ahangama", "mirissa", "tangalle", "hiriketiya"].filter((s) => k.stops[s]);
+    // own check: without the asked stop, 3 nights cannot be planned either
+    expect(planTrips(couple({ nights: 3, exclude }), k).options.filter((o) => nightsOf(o) === 3)).toEqual([]);
+    const a = couple({ nights: 3, include: ["kalpitiya"], exclude });
+    const r = planTrips(a, k);
+    expect(r.closest).toEqual({ key: "closestNights", params: { asked: 3, nights: nightsOf(r.options[0]) } });
+    expect(has(r.options[0], "kalpitiya")).toBe(true);
+    expect(r.options.some((o) => o.longer)).toBe(false);
   }, 120_000);
 });

@@ -14,6 +14,7 @@ import { WHOS, type Who } from "@/lib/planner";
 import { loadKnowledge, type Db } from "./knowledge/load";
 import type { Knowledge } from "./knowledge/types";
 import { FEELINGS, guestOf, toProfile, type Answers } from "./profile/profile";
+import { hasFirstTileStop } from "./validate/rules";
 import { validate } from "./validate/validate";
 import { planTrips, type PlanResult } from "./plan";
 
@@ -85,6 +86,17 @@ function check(a: Answers, res: PlanResult, kk: Knowledge = k) {
     expect(validate(it, kk, g), `${o.role} ${it.id}; ${why}`).toEqual([]);
   }
   expect(res.options.length > 0 || res.closest != null || res.status === "needs-assistance", `an option, a closest or needs-assistance; ${why}`).toBe(true);
+  // the result's own lines are true (WP1-14 review): "needs more nights" only with a shown longer trip that stays there; "no trip
+  // stays near the first choice" only while no other option of the same nights has a stop for it
+  const stayAt = (o: PlanResult["options"][number], s: string) => o.itinerary.stays.some((x) => x.stop === s && x.nights > 0);
+  for (const o of res.options) for (const u of o.itinerary.unresolved) {
+    if (u.kind === "include" && u.reason === "needsNights") expect(res.options.some((x) => x.longer && stayAt(x, u.ref)), `needsNights ${u.ref}; ${why}`).toBe(true);
+  }
+  const best = res.options[0];
+  const ft = best?.itinerary.unresolved.find((u) => u.kind === "firstTile" && u.reason === "noTripFits");
+  if (best && ft) for (const o of res.options) {
+    if (o.itinerary.totalNights === best.itinerary.totalNights) expect(hasFirstTileStop(o.itinerary.stays, kk, ft.ref), `firstTile ${ft.ref} said missing, ${o.role} has it; ${why}`).toBe(false);
+  }
 }
 
 describe(`planTrips property (plan 2026-12-17 phase 3 task 10; ${RUNS} runs, seed ${SEED})`, () => {
