@@ -60,9 +60,10 @@ export function thingValue(id: string, p: Profile, k: Knowledge, used: string[])
 /** The guest may do it: plannable, open in the month, every age allowed, good with kids when a guest is under 12, not ruled out by the needs (Q4), and no Ayurveda
  * treatment (ayur primary) unless Ayurveda is a tile (carry-over row 37) or the guest named that treatment as a must-do (Dulan
  * 2026-12-19, WP0 question 4, "Plan it"; WP1-16, defect T7). A stand-in for a closed must-do is not named by the guest: row 37 holds. */
-export function suitable(t: KThing | undefined, p: Profile): t is KThing {
+export function suitable(t: KThing | undefined, p: Profile, byMonth = true): t is KThing {
   if (!t || !plannable(t)) return false;
-  if (p.month != null && closedIn(t, p.month)) return false;
+  // byMonth false: open or closed is judged per day by the caller (the scheduler, audit D)
+  if (byMonth && p.month != null && closedIn(t, p.month)) return false;
   const youngest = p.ages.length ? Math.min(...p.ages) : Infinity;
   if (t.minAge != null && youngest < t.minAge) return false;
   // a guest under 12: only things good with kids, or with a minimum age the youngest meets (checker kidsOnly; final review I2)
@@ -90,21 +91,24 @@ export const listedAt = (t: KThing, s: string) => t.stop === s || t.driveStop ==
 
 /**
  * The things the guest could do from base `b`: nearThings (open, plannable, a tile matches), plus a ticked chip's things near it
- * and the must-dos listed at it. A closed one is replaced by its first open `openInstead` that suits the guest and is a side trip
- * of at most sideTripMax from the base (S03-09).
+ * and the must-dos listed at it. Open or closed is judged on the days of the stay at `b` (each day by its own date; with no start
+ * date, the arrival month: audit D, Dulan 2026-12-28, "Plan Yala on open day"): a thing open on one of them stays a candidate
+ * (the scheduler plans it only on an open day); one closed on all of them is replaced by its first `openInstead` that suits the
+ * guest, is open on one of them and is a side trip of at most sideTripMax from the base (S03-09). A must-do is replaced only when
+ * it is closed on every day it could be done (`shut`).
  */
-function candidates(b: string, p: Profile, k: Knowledge, data: LoadData, near: ReturnType<typeof nearThings>): string[] {
+function candidates(b: string, p: Profile, k: Knowledge, data: LoadData, near: ReturnType<typeof nearThings>, openAt: (t: KThing, b: string) => boolean, shut: (t: KThing) => boolean): string[] {
   const out = new Set<string>((near[b] ?? []).map((x) => x.id));
   for (const t of Object.values(k.things).sort((x, y) => cmp(x.id, y.id))) {
     if (!plannable(t)) continue;
     const must = p.mustDo.includes(t.id) && listedAt(t, b);
     const want = must || (nearBase(t, b) && (tagSum(t, p) > 0 || ticked(t, p)));
     if (!want) continue;
-    if (p.month == null || !closedIn(t, p.month)) { out.add(t.id); continue; }
-    const alt = openAlternative(t, b, p, k, data);
+    if (must ? !shut(t) : openAt(t, b)) { out.add(t.id); continue; }
+    const alt = t.openInstead.find((id) => suitable(k.things[id], p, false) && openAt(k.things[id], b) && thingLoad(id, b, data).drive <= 2 * SOFT.sideTripMax.value);
     if (alt) out.add(alt);
   }
-  return [...out].filter((id) => suitable(k.things[id], p)).sort(cmp);
+  return [...out].filter((id) => suitable(k.things[id], p, false) && (p.mustDo.includes(id) || openAt(k.things[id], b))).sort(cmp);
 }
 
 /** The frame as adapters/ready-trip.ts builds days: each base's first day is its move day; the last day drives to the airport. */
@@ -161,8 +165,23 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
   const data = loadData(k);
   const near = nearThings(p, k);
   const { stays, days } = frame(r, nights, p, k);
+  // Open or closed per day (audit D; Dulan 2026-12-28, "Plan Yala on open day"): each day by its own date (monthOfDay; with no
+  // start date every day is in the arrival month, so this is the month-level reading as before). A day "could take" a thing when
+  // it is not the free day or the flight home and its night's stop lists it, or, on a move day after day 1, the stop left lists it
+  // (as slot() and the checker's dayTakes read it); with no such day, every such day of the trip.
+  const monthAt = (d: Day) => monthOfDay(p.start, p.month, d.n);
+  const usable = days.filter((d) => d.stay >= 0 && !d.free);
+  const doable = (t: KThing) => {
+    const ds = usable.filter((d) => listedAt(t, d.stop) || (d.move && !d.airport && d.stay > 0 && listedAt(t, r.bases[d.stay - 1].stop)));
+    return ds.length ? ds : usable;
+  };
+  const openOn = (t: KThing, ds: Day[]) => ds.some((d) => { const m = monthAt(d); return m == null || !closedIn(t, m); });
+  /** Closed on every day it could be done: only then a must-do is done as its open alternative, or said closed. */
+  const shut = (t: KThing) => usable.length > 0 && !openOn(t, doable(t));
+  /** Open on a day of the stay at `b` (its days and the move day that leaves it). */
+  const openAt = (t: KThing, b: string) => openOn(t, usable.filter((d) => d.stop === b || (d.move && d.stay > 0 && r.bases[d.stay - 1].stop === b)));
   const cand: Record<string, Set<string>> = {};
-  for (const b of r.bases) cand[b.stop] ??= new Set(candidates(b.stop, p, k, data, near));
+  for (const b of r.bases) cand[b.stop] ??= new Set(candidates(b.stop, p, k, data, near, openAt, shut));
 
   const used: string[] = [];
   const clash = (id: string) => {
@@ -211,7 +230,7 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     return false;
   }
 
-  const wanted = (id: string) => suitable(k.things[id], p) && (tagSum(k.things[id], p) > 0 || ticked(k.things[id], p) || p.mustDo.includes(id));
+  const wanted = (id: string) => suitable(k.things[id], p, false) && openOn(k.things[id], usable) && (tagSum(k.things[id], p) > 0 || ticked(k.things[id], p) || p.mustDo.includes(id));
   // the en-route things of this route's legs that suit the guest and that they would like
   const enRoute = k.legStops
     .filter((x) => days.some((d) => d.move && !d.airport && ((x.a === d.from && x.b === d.stop) || (x.b === d.from && x.a === d.stop))))
@@ -231,7 +250,7 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     const u = (reason: Unresolved["reason"], text: string, more: Partial<Unresolved> = {}) => ({ u: { kind: "mustDo" as const, ref: m, reason, ...(id && id !== m ? { via: id } : {}), ...more }, text });
     const t = k.things[m];
     if (!t || !plannable(t)) return u("notOffered", "no longer offered");
-    if (p.month != null && closedIn(t, p.month) && !id) return u("closed", `closed in ${month}`);
+    if (shut(t) && !id) return u("closed", p.start ? "closed on the trip's days there" : `closed in ${month}`);
     const x = k.things[id ?? m];
     const youngest = p.ages.length ? Math.min(...p.ages) : Infinity;
     if (x.minAge != null && youngest < x.minAge) return u("age", `from age ${x.minAge}`);
@@ -247,16 +266,18 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
   // must-dos first (S03-05), as asked or as their open alternative
   for (const m of p.mustDo) {
     const t: KThing | undefined = k.things[m];
-    const closed = !!t && plannable(t) && p.month != null && closedIn(t, p.month);
+    // closed on every day it could be done: its open alternative; open on one: the must-do itself, on an open day (slot() judges
+    // each day by its own date), never the alternative (audit D, Dulan 2026-12-28, "Plan Yala on open day")
+    const closed = !!t && plannable(t) && shut(t);
     const alts: string[] = t?.openInstead ?? [];
-    const id = suitable(t, p) ? m : closed ? alts.find((x) => pool.has(x)) : undefined;
+    const id = suitable(t, p, false) && !closed ? m : closed ? alts.find((x) => pool.has(x)) : undefined;
     pool.delete(m);
     if (id) pool.delete(id);
     if (id && (used.includes(id) || (!clash(id) && (place(id, false) || place(id, true))))) {
       // the checker's mustDoKept reads the typed record (WP1-05); the line is for people
       if (id !== m) {
         substitutions.push({ kind: "mustDo", ref: m, replacedBy: id, reason: "closed", authority: "rule" });
-        provisional.push(`${m}: closed in the trip's month, ${id} instead`);
+        provisional.push(p.start ? `${m}: closed on the trip's days there, ${id} instead` : `${m}: closed in the trip's month, ${id} instead`);
       }
       continue;
     }

@@ -2522,6 +2522,7 @@
       "tileNoFit": "Nothing for {tile} fits the days of this trip at your pace; ask our crew",
       "includeNeedsNights": "{stop} does not fit in {asked} nights, so this trip goes without it; another option has {nights} nights with a stay there",
       "includeOtherTrip": "{stop} does not fit in this trip with your first choice; another option has a stay there",
+      "includeOtherOptionStay": "{stop}: another option has a stay there",
       "includeOtherTripMust": "{stop} does not fit in this trip with {things}, your must-do; another option has a stay there",
       "keepsAskedStops": "This trip has the same nights as the first one and stays in {stops}, which the first one could not fit",
       "longerForStop": "This trip has {nights} nights, {extra} more than you asked, so it can stay in {stops}",

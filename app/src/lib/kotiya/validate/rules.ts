@@ -51,11 +51,26 @@ const plannedIds = (it: Itinerary) => new Set(it.days.flatMap((d) => d.items.fil
 /** Closed in the trip's month or on any of its days (WP1-02: a trip over a month end). */
 const closedOnTrip = (t: KThing, it: Itinerary, g: Guest) =>
   (g.month != null && closedIn(t, g.month)) || it.days.some((d) => { const m = monthOfDay(it.start, it.month, d.n); return m != null && closedIn(t, m); });
+/**
+ * Closed on every day the thing could be done (audit D; Dulan 2026-12-28, "Plan Yala on open day"): the checker's own count of the
+ * days: not the flight home, not the free day; the night's stop lists the thing (at any distance), or on a move day after day 1 the
+ * stop left lists it; with no such day, every such day of the trip. Each day by its own date (monthOfDay); a day of unknown month
+ * is open. So a must-do closed on arrival but open on a later day at its stop is not "closed": it must be planned there, and a
+ * stand-in for it is refused.
+ */
+const shutOnTrip = (t: KThing, it: Itinerary) => {
+  const last = it.days[it.days.length - 1];
+  const usable = it.days.filter((d) => d !== last && !d.items.some((i) => i.kind === "free"));
+  const listed = (s: string | undefined) => !!s && (t.stop === s || t.driveStop === s || s in t.drives);
+  const at = usable.filter((d) => listed(d.stop) || (!!d.from && d.from !== d.stop && d.n > 1 && listed(d.from)));
+  const ds = at.length ? at : usable;
+  return ds.length > 0 && ds.every((d) => { const m = monthOfDay(it.start, it.month, d.n); return m != null && closedIn(t, m); });
+};
 const youngestOf = (g: Guest) => (g.ages.length ? Math.min(...g.ages) : Infinity);
 const tooHardFor = (t: KThing, g: Guest) => { const n = g.needs ?? []; return (n.includes("noclimb") && t.effort === "Hard") || (n.includes("easy") && t.effort === "Moderate"); };
 /** A reason about the guest or the month, true for this thing. */
 function reasonTrue(r: MissReason | Substitution["reason"], t: KThing, it: Itinerary, g: Guest): boolean {
-  if (r === "closed") return closedOnTrip(t, it, g);
+  if (r === "closed") return shutOnTrip(t, it);
   if (r === "age") return t.minAge != null && youngestOf(g) < t.minAge;
   if (r === "kids") return !kidsOk(t, g.ages);
   if (r === "tooHard") return tooHardFor(t, g);
@@ -89,11 +104,11 @@ function missTrue(u: Unresolved, it: Itinerary, k: Knowledge, g: Guest): boolean
   const t = k.things[u.ref];
   if (u.reason === "notOffered") return !t || !plannable(t);
   if (!t || !plannable(t)) return false;
-  if (u.reason === "closed") return closedOnTrip(t, it, g);
+  if (u.reason === "closed") return shutOnTrip(t, it);
   // audit B: the must-do (or its stand-in, `via`) fits on no day of the trip within the hard limits (the scheduler's last try)
   if (u.reason === "noFit") return u.via == null ? !fitsSomeDay(it, u.ref, k, g, true, true) : !fitsSomeDay(it, u.via, k, g, true);
   // the other reasons are about the thing that was tried: the must-do, or its open alternative (`via`) when it is closed
-  if (u.via != null && !(standIns(u.ref, k).has(u.via) && closedOnTrip(t, it, g))) return false;
+  if (u.via != null && !(standIns(u.ref, k).has(u.via) && shutOnTrip(t, it))) return false;
   const x = k.things[u.via ?? u.ref];
   if (!x) return false;
   // a treatment the guest named as a must-do needs no Ayurveda tile (Dulan 2026-12-19, WP0 question 4; WP1-16): only a stand-in can
@@ -456,8 +471,8 @@ export const HARD: HardRule[] = [
     check: (it, k) => Object.entries(nightsAt(it)).filter(([id, n]) => k.stops[id]?.kind === "beach" && n > SOFT.beachStay.value).map(([id]) => id),
   },
   {
-    id: "mustDoKept", kind: "hard", ref: "H12", decided: "S09-12; decisions.md 2026-12-19 (Dulan, WP0 question 4: an Ayurveda treatment named as a must-do needs no Ayurveda tile)",
-    says: "Every must-do thing is planned in the days, or done as one of its open alternatives (a typed substitution, its stand-in planned, its reason true), or the trip gives a typed reason that holds (a stay at a stop of the same id does not count; free text never counts). \"Only with the Ayurveda tile\" holds only for a stand-in treatment, never for the treatment the guest named. \"Does not fit\" holds only when no day of the trip takes the thing within the hard limits (audit B, 2026-12-28).",
+    id: "mustDoKept", kind: "hard", ref: "H12", decided: "S09-12; decisions.md 2026-12-19 (Dulan, WP0 question 4: an Ayurveda treatment named as a must-do needs no Ayurveda tile); decisions.md 2026-12-28 (Dulan, audit D, \"Plan Yala on open day\")",
+    says: "Every must-do thing is planned in the days, or done as one of its open alternatives (a typed substitution, its stand-in planned, its reason true), or the trip gives a typed reason that holds (a stay at a stop of the same id does not count; free text never counts). \"Closed\" holds only when the must-do is closed on every day it could be done, each day by its own date (audit D). \"Only with the Ayurveda tile\" holds only for a stand-in treatment, never for the treatment the guest named. \"Does not fit\" holds only when no day of the trip takes the thing within the hard limits (audit B, 2026-12-28).",
     check: (it, k, g) => {
       // a must-do is a thing: planned in the days, never "kept" by a stay at a stop of the same id (final review M1); else a typed
       // substitution whose stand-in is planned, or a typed reason that holds (WP1-05, audit A04)

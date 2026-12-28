@@ -443,9 +443,16 @@ function plan(a: Answers, k: Knowledge, opts: PlanOptions, meter: Meter): PlanRe
   // the must-do; another option keeps the first choice (firstChoice, below). The must-dos are counted by name (a typed stand-in
   // counts, as in mustKept). Ticked chips keep their place after the first choice (poolOf).
   const mustCount = (c: Cand) => p.mustDo.filter((m) => mustKept(c.it, m)).length;
+  /** The must-dos planned as themselves (not as an open alternative). */
+  const mustOwn = (c: Cand) => { const ids = planned(c.it); return p.mustDo.filter((m) => ids.includes(m)).length; };
+  // the trips that keep the most must-dos; among them, those that plan the most must-dos as themselves: a must-do closed on some
+  // days is planned on an open day first, its open alternative only when no trip has an open day for it (audit D, Dulan
+  // 2026-12-28, "Plan Yala on open day"; builder reading for the choice between trips, to confirm with Dulan)
   const mustFirst = (cs: Cand[]): Cand[] => {
     const top = Math.max(0, ...cs.map(mustCount));
-    return top ? cs.filter((c) => mustCount(c) === top) : cs;
+    const most = top ? cs.filter((c) => mustCount(c) === top) : cs;
+    const own = Math.max(0, ...most.map(mustOwn));
+    return own ? most.filter((c) => mustOwn(c) === own) : most;
   };
   // the same order for the trips at the asked nights and for the longer trips with every asked stop (WP1-14)
   const narrow = (cands: Cand[], label: string): Cand[] => paceOk(narrowFirst(mustFirst(cands), label));
@@ -801,12 +808,15 @@ function plan(a: Answers, k: Knowledge, opts: PlanOptions, meter: Meter): PlanRe
     }
     const mustNames = join(p.mustDo.filter((m) => mustKept(best.it, m)).map((m) => k.things[m]?.name ?? m));
     const mustBlocks = (s: string) => mustCount(best) > 0 && found.some((c) => stays(c, s) && c.it.totalNights === best.it.totalNights && mustCount(c) < mustCount(best));
+    // the first choice is what blocks it only when a checked trip at Best match's nights stays there without the first choice
+    // (audit C re-review: else the line names no cause, "another option has a stay there")
+    const firstBlocks = (s: string) => !!tile && keepsFirst(best) && found.some((c) => stays(c, s) && c.it.totalNights === best.it.totalNights && !keepsFirst(c));
     // from Best match's own stays (target T2: a stop that is in the trip is never said to be missing)
     for (const s of missingAt(best)) {
       const stop = k.stops[s]?.name ?? s;
       conflicts.push(needsShown(s) ? { key: "includeNeedsNights", params: { stop, asked: p.nights!, nights: shown!.it.totalNights } }
         // the must-do is what blocks it: a trip at Best match's nights stays there with fewer must-dos ("Must-do wins", WP1-16 review)
-        : options.some((o) => o.itinerary.stays.some((x) => x.stop === s && x.nights > 0)) ? (mustBlocks(s) ? { key: "includeOtherTripMust", params: { stop, things: mustNames } } : { key: "includeOtherTrip", params: { stop } })
+        : options.some((o) => o.itinerary.stays.some((x) => x.stop === s && x.nights > 0)) ? (mustBlocks(s) ? { key: "includeOtherTripMust", params: { stop, things: mustNames } } : (firstBlocks(s) ? { key: "includeOtherTrip", params: { stop } } : { key: "includeOtherOptionStay", params: { stop } }))
         : best.it.unresolved.some((u) => u.kind === "include" && u.ref === s && u.reason === "notChecked") ? { key: "includeNotChecked", params: { stop } }
         : { key: "includeMissing", params: { stop } });
     }

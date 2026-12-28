@@ -220,7 +220,9 @@ describe("WP1-14 an asked stop keeps the asked nights (N2, T2; Dulan 2026-12-19,
     expect(planTrips(couple({ nights: 7, include: ["kalpitiya"] }), k).options.some((o) => nightsOf(o) === 7 && has(o, "kalpitiya"))).toBe(true);
     expect(planTrips(couple({ nights: 7, include: ["arugam"] }), k).options.some((o) => nightsOf(o) === 7 && has(o, "arugam"))).toBe(false);
     for (const o of r.options) expect(o.itinerary.unresolved.filter((u) => u.reason === "needsNights").map((u) => u.ref), o.role).not.toContain("kalpitiya");
-    expect(r.conflicts).toContainEqual({ key: "includeOtherTrip", params: { stop: "Kalpitiya" } });
+    // another option stays there; no checked 7-night trip with Kalpitiya lacks the first choice, so the line names no cause (audit C
+    // re-review): "Kalpitiya: another option has a stay there"
+    expect(r.conflicts).toContainEqual({ key: "includeOtherOptionStay", params: { stop: "Kalpitiya" } });
     expect(r.conflicts.find((c) => c.key === "includeNeedsNights")?.params.stop).toBe("Arugam Bay");
   }, 120_000);
 
