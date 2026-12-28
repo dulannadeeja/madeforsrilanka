@@ -62,6 +62,7 @@ Change order: `decisions.md` → `website/DESIGN.md` → `app/`.
 | 3. Phase 4 plan | Commercial engine (suppliers, rates, margins, hotels with rooms, quotes). Not wired to pages | Write a plan, Dulan approves it |
 | 4. Phase 2b catalogue | Load the ~400 research items as drafts, fill facts in waves | Beside Phases 3–6 |
 | 5. Full Kotiya 1 test | Planned 2026-12-15 (`research/kotiya-testing/full-test-plan-2026-12-15.md`), not run | Ask Dulan if still wanted now Kotiya 2.0 replaces Kotiya 1 |
+| 6. Mascot redesign (started 2026-12-28) | Simpler Kotiya, same character. Continue the design research | **Read `research/mascot/HANDOVER.md`.** Nothing chosen yet; the site is unchanged |
 
 ## 6. Open items
 
