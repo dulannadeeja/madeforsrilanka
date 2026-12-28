@@ -98,6 +98,10 @@ function check(a: Answers, res: PlanResult, kk: Knowledge = k) {
     expect(res.options.some((x) => x.itinerary.totalNights === o.itinerary.totalNights && stayAt(x, u.ref)), `needsNights ${u.ref}, an option at ${o.itinerary.totalNights} nights has it; ${why}`).toBe(false);
     expect(res.options.some((x) => x.itinerary.totalNights > o.itinerary.totalNights && stayAt(x, u.ref)), `needsNights ${u.ref}, no longer option; ${why}`).toBe(true);
   }
+  // "another option has it" (otherOption, WP1-14 review 3) only while another shown option stays there
+  for (const o of res.options) for (const u of o.itinerary.unresolved) {
+    if (u.kind === "include" && u.reason === "otherOption") expect(res.options.some((x) => x !== o && stayAt(x, u.ref)), `otherOption ${u.ref}, no other option stays there; ${why}`).toBe(true);
+  }
   const best = res.options[0];
   const ft = best?.itinerary.unresolved.find((u) => u.kind === "firstTile" && u.reason === "noTripFits");
   if (best && ft) for (const o of res.options) {
