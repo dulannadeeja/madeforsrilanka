@@ -10,19 +10,22 @@
 // "notChecked" ("We did not get to check a night in {stop}; ask our crew"); the result carries the evidence and the result check
 // tests each record against it; the work budget counts the nights scheduled, checked, searched and built, and a cut search goes on
 // up to SOFT.workLonger times the budget.
+// Review round 1 (2026-12-28): (I1) a search trimmed by its width (beam, candidateLimit) also proves nothing, for an asked stop alone
+// and for the first tile; (I2) the checker cross-checks the evidence against the result it ships (evidenceAlone, evidenceFits,
+// evidenceCut; a notChecked record needs a result that is not searchComplete).
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { getDb } from "@/lib/data/db";
 import { loadKnowledge } from "@/lib/kotiya/knowledge/load";
 import type { Knowledge } from "@/lib/kotiya/knowledge/types";
-import { planTrips, type PlanResult } from "@/lib/kotiya/plan";
+import { finalGate, planTrips, type PlanResult } from "@/lib/kotiya/plan";
 import { guestOf, toProfile, type Answers } from "@/lib/kotiya/profile/profile";
 import { SOFT } from "@/lib/kotiya/rules/soft";
-import { validateResult } from "@/lib/kotiya/validate/result";
+import { validateResult, type SearchEvidence, type SearchRun } from "@/lib/kotiya/validate/result";
 
 let k: Knowledge;
 beforeAll(async () => { k = await loadKnowledge(await getDb()); }, 120_000);
-const BUDGET = SOFT.workBudget.value;
-afterEach(() => { SOFT.workBudget.value = BUDGET; });
+const BUDGET = SOFT.workBudget.value, BEAM = SOFT.beamWidth.value, LIMIT = SOFT.candidateLimit.value;
+afterEach(() => { SOFT.workBudget.value = BUDGET; SOFT.beamWidth.value = BEAM; SOFT.candidateLimit.value = LIMIT; });
 
 const couple = (o: Partial<Answers>): Answers => ({ who: "couple", ages: [35, 33], tiles: ["hist"], nights: 7, month: 0, start: null, ...o });
 const guestAt = (a: Answers, n: number) => guestOf({ ...toProfile({ ...a, nights: null }), nights: n });
@@ -31,7 +34,7 @@ const stays = (r: PlanResult, s: string, n = 7) => r.options.some((o) => o.itine
 /** Every asked-stop record of the shown options, as "stop reason". */
 const records = (r: PlanResult) => [...new Set(r.options.flatMap((o) => o.itinerary.unresolved.filter((u) => u.kind === "include").map((u) => `${u.ref} ${u.reason}`)))];
 /** The result passes its own check, with the evidence it carries. */
-const honest = (a: Answers, r: PlanResult) => { if (r.options.length) expect(validateResult(r.options, k, guestAt(a, r.options[0].itinerary.totalNights), r.evidence), JSON.stringify(a)).toEqual([]); };
+const honest = (a: Answers, r: PlanResult) => { if (r.options.length) expect(validateResult(r.options, k, guestAt(a, r.options[0].itinerary.totalNights), r.evidence, r), JSON.stringify(a)).toEqual([]); };
 
 describe("audit C: a cut search is never shown as \"no trip fits\"", () => {
   it("12 asked stops at 7 nights: a stop that fits alone is never 'no trip fits'; every 'no trip fits' is proved alone", () => {
@@ -62,7 +65,7 @@ describe("audit C: a cut search is never shown as \"no trip fits\"", () => {
       expect(recs, `budget ${budget}`).not.toContain("sigiriya noTripFits");
       if (recs.some((x) => x.endsWith(" notChecked"))) {
         notChecked++;
-        expect(r.evidence.cut, `budget ${budget}`).toBe(true);
+        expect(r.searchComplete, `budget ${budget}`).toBe(false);
         expect(r.conflicts.map((c) => c.key), `budget ${budget}`).toContain("includeNotChecked");
       }
       honest(a, r);
@@ -82,5 +85,71 @@ describe("audit C: a cut search is never shown as \"no trip fits\"", () => {
     honest(a, r);
     // no "no trip fits" without proof: a cut search says "not checked"
     for (const o of r.options) for (const u of o.itinerary.unresolved) if (u.reason === "noTripFits") expect(r.evidence.cut && u.kind === "firstTile", JSON.stringify(u)).toBe(false);
+  }, 60_000);
+
+  it("review I1: a search trimmed by the beam or the candidate limit proves nothing (asked stop alone, first tile)", () => {
+    // Trincomalee and Arugam Bay at 3 nights in January: with the full beam no part of the search is trimmed and each, tried alone,
+    // gives no trip (noTripFits, proven); with a beam of 3 partial routes the alone searches are trimmed, so they are notChecked
+    const a = couple({ nights: 3, include: ["trinco", "arugam", "yala"] });
+    const full = planTrips(a, k);
+    expect(full.truncation).toEqual([]);
+    expect(records(full)).toEqual(expect.arrayContaining(["trinco noTripFits", "arugam noTripFits"]));
+    SOFT.beamWidth.value = 3;
+    const r = planTrips(a, k);
+    expect(r.truncation).toContain("beam");
+    expect(r.evidence.cut).toBe(false);
+    expect(records(r)).toEqual(expect.arrayContaining(["trinco notChecked", "arugam notChecked"]));
+    expect(r.conflicts.map((c) => c.key)).toContain("includeNotChecked");
+    honest(a, r);
+    // the first tile: History (or Beaches) at 3 nights with a must-do far from it; trimmed, "no trip that stays near it fits" is not proven
+    for (const b of [couple({ nights: 3, month: 1, mustDo: ["yala"] }), couple({ nights: 3, month: 1, tiles: ["beach"], mustDo: ["adams-peak"] })]) {
+      SOFT.beamWidth.value = BEAM;
+      const f = planTrips(b, k);
+      const t = b.tiles[0];
+      expect(f.options[0].itinerary.unresolved, JSON.stringify(b)).toContainEqual({ kind: "firstTile", ref: t, reason: "noTripFits" });
+      SOFT.beamWidth.value = 3;
+      const g = planTrips(b, k);
+      expect(g.evidence.firstChecked, JSON.stringify(b)).toBe(false);
+      expect(g.options[0].itinerary.unresolved, JSON.stringify(b)).toContainEqual({ kind: "firstTile", ref: t, reason: "notChecked" });
+      expect(g.conflicts.map((c) => c.key), JSON.stringify(b)).toContain("firstTileNotChecked");
+      honest(b, g);
+    }
+    // the candidate limit: every "no trip fits" left is one no one can stay at, or a stop tried alone in an untrimmed search
+    SOFT.beamWidth.value = BEAM;
+    SOFT.candidateLimit.value = 2;
+    const c = planTrips(a, k);
+    expect(c.truncation).toContain("candidateLimit");
+    honest(a, c);
+    for (const o of c.options) for (const u of o.itinerary.unresolved) if (u.reason === "noTripFits") expect(u.kind === "include" && c.evidence.alone.includes(u.ref) || (u.kind === "firstTile" && c.evidence.firstChecked), JSON.stringify(u)).toBe(true);
+  }, 120_000);
+});
+
+describe("review I2: the checker cross-checks the search's evidence against the result (corruption cases)", () => {
+  const a = couple({ nights: 3, include: ["trinco", "arugam", "yala"] });
+  const rules = (r: PlanResult, ev: SearchEvidence, run: SearchRun = r) => validateResult(r.options, k, guestAt(a, r.options[0].itinerary.totalNights), ev, run).map((v) => `${v.option} ${v.rule}`);
+  it("each forged evidence or search record is refused with its rule; the real one passes; the final gate ships nothing", () => {
+    const r = planTrips(a, k);
+    expect(r.options.length).toBeGreaterThan(1);
+    expect(rules(r, r.evidence)).toEqual([]);
+    const shown = r.options.find((o) => o.itinerary.totalNights === 3 && o.itinerary.stays.some((x) => x.stop === "yala"));
+    expect(shown).toBeDefined();
+    // a stop said tried alone with no trip, yet a shown trip at those nights stays there
+    expect(rules(r, { ...r.evidence, alone: [...r.evidence.alone, "yala"] })).toContain("0 evidenceAlone");
+    // a shown asked stop missing from the stops some checked trip has
+    expect(rules(r, { ...r.evidence, fits: r.evidence.fits.filter((s) => s !== "yala") })).toContain("0 evidenceFits");
+    // cut, with no workBudget or timeout in the truncation; and the other way round
+    expect(rules(r, { ...r.evidence, cut: true })).toContain("0 evidenceCut");
+    expect(rules(r, r.evidence, { truncation: ["workBudget"], searchComplete: false })).toContain("0 evidenceCut");
+    // a trimmed first-tile search with no truncation; searchComplete with a truncation
+    expect(rules(r, { ...r.evidence, firstChecked: false })).toContain("0 evidenceCut");
+    expect(rules(r, r.evidence, { truncation: ["beam"], searchComplete: true })).toContain("0 evidenceCut");
+    // a notChecked record in a result that says its search ran to the end
+    const nc = { ...r, options: r.options.map((o, i) => (i === 0 ? { ...o, itinerary: { ...o.itinerary, unresolved: o.itinerary.unresolved.map((u) => (u.kind === "include" && u.ref === "arugam" ? { ...u, reason: "notChecked" as const } : u)) } } : o)) };
+    const ev = { ...r.evidence, alone: r.evidence.alone.filter((s) => s !== "arugam") };
+    expect(rules(nc, ev)).toContain("0 includeNotChecked");
+    expect(rules(nc, ev, { truncation: ["beam"], searchComplete: false })).not.toContain("0 includeNotChecked");
+    // the final gate: forged evidence on the whole result, so Best match fails and no option ships
+    const acc = { diagnostics: [] as PlanResult["diagnostics"] };
+    expect(finalGate(r.options, k, toProfile(a), acc, { ...r.evidence, cut: true }, r)).toEqual([]);
   }, 60_000);
 });

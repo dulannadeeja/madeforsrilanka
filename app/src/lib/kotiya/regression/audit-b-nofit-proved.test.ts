@@ -81,12 +81,13 @@ describe("audit B: the checker proves \"does not fit\" from the trip's own days"
     const a = couple({ tiles: ["beach"], include: ["kandy"] });
     const one = (reason: Unresolved["reason"]): PlanResult["options"] => [{ ...beach, itinerary: { ...beach.itinerary, unresolved: [...beach.itinerary.unresolved, { kind: "include", ref: "kandy", reason }] } }];
     const g = guestAt(a, beach.itinerary.totalNights);
-    const none = { cut: false, alone: [], fits: [], firstFits: false };
-    expect(validateResult(one("otherOption"), k, g, none).map((v) => v.rule)).toContain("includeOtherOption");
-    expect(validateResult(one("needsNights"), k, g, none).map((v) => v.rule)).toContain("needsNightsLonger");
+    const none = { cut: false, alone: [], fits: [], firstFits: false, firstChecked: true, nights: null };
+    const done = { truncation: [], searchComplete: true };
+    expect(validateResult(one("otherOption"), k, g, none, done).map((v) => v.rule)).toContain("includeOtherOption");
+    expect(validateResult(one("needsNights"), k, g, none, done).map((v) => v.rule)).toContain("needsNightsLonger");
     // "no trip fits" needs the search's evidence (audit C, reviewer M3): refused unless the search tried Kandy alone, not cut
-    expect(validateResult(one("noTripFits"), k, g, none).map((v) => v.rule)).toContain("includeNoTripFits");
-    expect(validateResult(one("noTripFits"), k, g, { ...none, alone: ["kandy"] })).toEqual([]);
+    expect(validateResult(one("noTripFits"), k, g, none, done).map((v) => v.rule)).toContain("includeNoTripFits");
+    expect(validateResult(one("noTripFits"), k, g, { ...none, alone: ["kandy"] }, done)).toEqual([]);
   });
 
   it("every real Best match's noFit records hold (a few guests with must-dos, chips and tiles)", () => {
@@ -97,7 +98,7 @@ describe("audit B: the checker proves \"does not fit\" from the trip's own days"
     ];
     for (const a of grid) {
       const r = planTrips(a, k);
-      if (r.options.length) expect(validateResult(r.options, k, guestAt(a, r.options[0].itinerary.totalNights), r.evidence), JSON.stringify(a)).toEqual([]);
+      if (r.options.length) expect(validateResult(r.options, k, guestAt(a, r.options[0].itinerary.totalNights), r.evidence, r), JSON.stringify(a)).toEqual([]);
     }
   });
 });
