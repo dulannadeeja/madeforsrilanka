@@ -100,7 +100,7 @@ const keepsAll = (c: Cand, k: Knowledge) => c.p.mustDo.every((m) => mustKept(c.i
  * When no trip comes out and the guest has must-dos, the routes are searched again without needing a must-do's stop as a base;
  * the scheduler then still tries each must-do and says why when it does not fit (S03-05; builder reading, to confirm with Dulan).
  */
-function attempt(p0: Profile, n: number, k: Knowledge, acc: Acc, only?: Set<string>): Cand[] {
+function attempt(p0: Profile, n: number, k: Knowledge, acc: Acc, only?: Set<string>, freeMust = false): Cand[] {
   const p: Profile = { ...p0, nights: n };
   const g = guestOf(p);
   // the stay stops that answer the first tile (Dulan 2026-12-19, answer 2)
@@ -177,6 +177,9 @@ function attempt(p0: Profile, n: number, k: Knowledge, acc: Acc, only?: Set<stri
     }
     return out;
   };
+  // freeMust: the routes need no must-do stop (the search for the first-choice trip, WP1-16 review I1); the trips still try each
+  // must-do and say why when it does not fit
+  if (freeMust && p.mustDo.length) return run({ ...p, mustDo: [] }, ", must-do stops not required");
   const strict = run(p, "");
   return strict.length || !p.mustDo.length ? strict : run({ ...p, mustDo: [] }, ", must-do stops not required");
 }
@@ -403,8 +406,14 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
   const fitsAsked = new Set<string>(), triedAlone = new Set<string>();
   const find = (keep: string[]) => { const q: Profile = { ...p, include: keep }; return p.nights != null ? attempt(q, p.nights, k, acc) : search(q, k, acc).cands; };
   const note = (got: Cand[]) => { for (const c of got) for (const s of p.include) if (stays(c, s)) fitsAsked.add(s); found.push(...got); return got; };
-  const askedRan = !cands.length && p.include.length > 0 && !over(acc);
+  // "Must-do wins" (Dulan 2026-12-28): when every trip with all the asked stops leaves out a must-do, the asked-stop search runs
+  // too, so Best match keeps the must-do with as many asked stops as fit (WP1-16 review I2); the trips with every asked stop stay
+  // in the pool (for the other options).
+  const all = cands;
+  const mustLostAll = p.mustDo.length > 0 && cands.length > 0 && !cands.some((c) => mustCount(c) === p.mustDo.length);
+  const askedRan = (!cands.length || mustLostAll) && p.include.length > 0 && !over(acc);
   if (askedRan) {
+    note(all);
     // one asked stop was already tried alone, with every asked stop
     if (p.include.length === 1) triedAlone.add(p.include[0]);
     const known = p.include.filter(canStay);
@@ -431,7 +440,7 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
     // without them, when no trip with them keeps both
     const plain = !found.some(goal) && !spent(acc) ? find([]) : [];
     cands = [...found, ...plain];
-    if (cands.length) acc.diagnostics.push({ stage: "routing", at: `include ${p.include.join(",")}`, detail: `no trip with every asked stop; planned with ${found.length ? `at most ${Math.max(...found.map(count))} of them` : "none of them"}${plain.length ? ", and without them" : ""}` });
+    if (cands.length && !all.length) acc.diagnostics.push({ stage: "routing", at: `include ${p.include.join(",")}`, detail: `no trip with every asked stop; planned with ${found.length ? `at most ${Math.max(...found.map(count))} of them` : "none of them"}${plain.length ? ", and without them" : ""}` });
     // no trip at the asked nights even without the asked stops: the nights near them, as before (with the stops, then without)
     if (!cands.length && p.nights != null && !over(acc)) {
       ({ cands, closest } = search(p, k, acc, true));
@@ -463,8 +472,17 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
   let firstChoice: Cand | null = null;
   if (first && tile && p.mustDo.length && !keepsFirst(first)) {
     const cs = poolOf(paceOk(cands.filter((c) => keepsFirst(c) && c.it.totalNights === first.it.totalNights && mustCount(c) < mustCount(first))));
-    const x = pickThree(cs.map((c) => ({ it: c.it, route: c.route, score: c.score })))[0];
-    firstChoice = x ? cs.find((c) => c.it.id === x.it.id)! : null;
+    const pick = (cs: Cand[]) => { const x = pickThree(cs.map((c) => ({ it: c.it, route: c.route, score: c.score })))[0]; return x ? cs.find((c) => c.it.id === x.it.id)! : null; };
+    firstChoice = pick(cs);
+    // none among the trips found: Best match's nights are searched again with routes that need no must-do stop, first with the asked
+    // stops Best match keeps, then without asked stops (WP1-16 review I1: "show both" needs the first-choice trip when one fits)
+    const n0 = first.it.totalNights;
+    for (const keep of [p.include.filter((s) => stays(first, s)), []]) {
+      if (firstChoice || spent(acc)) break;
+      const got = attempt({ ...p, include: keep }, n0, k, acc, undefined, true);
+      firstChoice = pick(poolOf(paceOk(got.filter((c) => keepsFirst(c) && c.it.totalNights === n0 && mustCount(c) < mustCount(first)))));
+      if (!keep.length) break;
+    }
   }
   /** The must-dos Best match keeps that the first-choice option leaves out, by name. */
   const mustLost = firstChoice && first ? join(p.mustDo.filter((m) => mustKept(first.it, m) && !mustKept(firstChoice!.it, m)).map((m) => k.things[m]?.name ?? m)) : "";
@@ -484,31 +502,38 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
   // the fewest first; (2) then each lacking stop that does not fit at the asked nights, on its own, again with the kept stops first;
   // (3) the first interest is let go only when no trip keeps it, and the trip says so (longerForStopNoFirst).
   const longer: Cand[] = [];
-  let longerFirst = true;
   if (first && p.nights != null && !closest && lackKnown.length) {
     const cut = cutAt(SOFT.workBudget.value, "the search for a longer trip");
     const top = Math.min(MAX_NIGHTS, Math.floor(p.nights * SOFT.askedStopFactor.value));
     const kept = p.include.filter((s) => stays(first, s));
     const needFirst = keepsFirst(first);
+    // the longer trip keeps the must-dos Best match keeps ("Must-do wins", Dulan 2026-12-28; WP1-16 review M2)
+    const needMust = mustCount(first);
     const alone = lackKnown.filter(needsMore);
     const groups: string[][] = [lackKnown, ...(lackKnown.length > 1 ? alone.map((s) => [s]) : [])];
-    let fallback: Cand[] = [];
+    let fallback: Cand[] = [], fallbackAny: Cand[] = [];
     search: for (const add of groups) {
       for (let drop = 0; drop <= kept.length; drop++) {
         const sets = subsets(kept, kept.length - drop).map((ks) => [...ks, ...add]);
         for (let n = p.nights + 1; n <= top; n++) {
           const got: Cand[] = [];
           for (const set of sets) { if (cut()) break search; got.push(...attempt({ ...p, include: set }, n, k, acc)); }
-          const good = needFirst ? got.filter(keepsFirst) : got;
+          const good = got.filter((c) => (!needFirst || keepsFirst(c)) && mustCount(c) >= needMust);
           if (good.length) { longer.push(...good); acc.diagnostics.push({ stage: "nights", at: `include ${p.include.join(",")}`, detail: `a longer trip at ${n} nights${drop ? `, without ${drop} of the asked stops Best match keeps` : ""}` }); break search; }
-          if (got.length && !fallback.length) fallback = got;
+          const withMust = got.filter((c) => mustCount(c) >= needMust);
+          if (withMust.length && !fallback.length) fallback = withMust;
+          if (got.length && !fallbackAny.length) fallbackAny = got;
         }
       }
     }
     if (!longer.length && fallback.length) {
       longer.push(...fallback);
-      longerFirst = false;
       acc.diagnostics.push({ stage: "nights", at: `include ${p.include.join(",")}`, detail: "a longer trip only without the first interest" });
+    }
+    // last: a longer trip without a must-do Best match keeps; it says so (longerForStopNoMust; WP1-16 review M2)
+    if (!longer.length && fallbackAny.length) {
+      longer.push(...fallbackAny);
+      acc.diagnostics.push({ stage: "nights", at: `include ${p.include.join(",")}`, detail: "a longer trip only without a must-do Best match keeps" });
     }
     if (!longer.length && !over(acc)) acc.diagnostics.push({ stage: "nights", at: `include ${p.include.join(",")}`, detail: `no longer trip with an asked stop Best match lacks, up to ${top} nights` });
   }
@@ -545,7 +570,14 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
     byId.set(shown.it.id, shown);
     const params = { nights: shown.it.totalNights, extra: shown.it.totalNights - p.nights, stops: names(lacks.filter((s) => stays(shown, s))) };
     // without the first interest only when no longer trip keeps it, and then it says so (WP1-14 review 3)
-    extra.push({ ...option("alternative", shown), longer: longerFirst ? { key: "longerForStop", params } : { key: "longerForStopNoFirst", params: { ...params, tile: k.tags[tile!]?.name ?? tile! } } });
+    // it says what it lacks: a must-do Best match keeps (longerForStopNoMust), the first choice (longerForStopNoFirst), also when Best
+    // match lacks the first choice (WP1-16 review M2)
+    const lostMust = first ? p.mustDo.filter((m) => mustKept(first.it, m) && !mustKept(shown.it, m)).map((m) => k.things[m]?.name ?? m) : [];
+    const noFirst1 = !!tile && !keepsFirst(shown);
+    const tname = tile ? (k.tags[tile]?.name ?? tile) : "";
+    const lkey: Reason = lostMust.length ? (noFirst1 && tile ? { key: "longerForStopNoMustFirst", params: { ...params, things: join(lostMust), tile: tname } } : { key: "longerForStopNoMust", params: { ...params, things: join(lostMust) } })
+      : noFirst1 && tile ? { key: "longerForStopNoFirst", params: { ...params, tile: tname } } : { key: "longerForStop", params };
+    extra.push({ ...option("alternative", shown), longer: lkey });
   }
   if (extra.length) {
     const rest = options.filter((o) => o.role === "slower" && !extra.some((x) => x.itinerary.id === o.itinerary.id));
@@ -610,17 +642,22 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
         conflicts.push(p.month != null ? { key: "chipMissing", params: { chip, month: MONTHS[p.month] } } : { key: "chipMissingNoMonth", params: { chip } });
       }
     }
+    const mustNames = join(p.mustDo.filter((m) => mustKept(best.it, m)).map((m) => k.things[m]?.name ?? m));
+    const mustBlocks = (s: string) => mustCount(best) > 0 && found.some((c) => stays(c, s) && c.it.totalNights === best.it.totalNights && mustCount(c) < mustCount(best));
     // from Best match's own stays (target T2: a stop that is in the trip is never said to be missing)
     for (const s of missingAt(best)) {
       const stop = k.stops[s]?.name ?? s;
       conflicts.push(needs(s) ? { key: "includeNeedsNights", params: { stop, asked: p.nights!, nights: shown!.it.totalNights } }
-        : options.some((o) => o.itinerary.stays.some((x) => x.stop === s && x.nights > 0)) ? { key: "includeOtherTrip", params: { stop } }
+        // the must-do is what blocks it: a trip at Best match's nights stays there with fewer must-dos ("Must-do wins", WP1-16 review)
+        : options.some((o) => o.itinerary.stays.some((x) => x.stop === s && x.nights > 0)) ? (mustBlocks(s) ? { key: "includeOtherTripMust", params: { stop, things: mustNames } } : { key: "includeOtherTrip", params: { stop } })
         : { key: "includeMissing", params: { stop } });
     }
     // the first choice is in another option (WP1-16): said once, in place of the first tile's own line
     const shownFirst = !!firstChoice && options.some((o) => o.itinerary.id === firstChoice!.it.id);
     if (tile && shownFirst) conflicts.push({ key: "firstTileOtherTrip", params: { tile: k.tags[tile]?.name ?? tile, things: mustLost } });
-    else if (tile && noFirst(best)) conflicts.push({ key: "firstTileMissing", params: { tile: k.tags[tile]?.name ?? tile } });
+    // Best match's own record says another option has a stop for it: the line says so, not "no trip … fits" (WP1-16 review)
+    else if (tile && noFirst(best)) conflicts.push(options[0]?.itinerary.unresolved.some((u) => u.kind === "firstTile" && u.ref === tile && u.reason === "otherOption")
+      ? { key: "firstTileOtherOption", params: { tile: k.tags[tile]?.name ?? tile } } : { key: "firstTileMissing", params: { tile: k.tags[tile]?.name ?? tile } });
     // every other tile the guest picked that Best match does not serve, with its typed reason (WP1-12, tourism panel F-16/F-17);
     // the first tile's missing stop is already said by firstTileMissing
     for (const u of tileMisses(best)) {

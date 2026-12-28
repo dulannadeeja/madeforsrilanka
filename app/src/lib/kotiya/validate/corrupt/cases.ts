@@ -356,6 +356,7 @@ export const LIMITS: Limit[] = [
   L("limit-include-notripfits", "n7", "given", "Kandy asked for, 'no trip fits' (one would)", ({ it, g }) => { g.include = ["kandy"]; unresolved(it, "include", "kandy", "noTripFits"); }),
   L("limit-include-needsnights", "n7", "given", "Kandy asked for, 'needs more nights' (it fits at these nights; WP1-14: proving it needs the search)", ({ it, g }) => { g.include = ["kandy"]; unresolved(it, "include", "kandy", "needsNights"); }),
   L("limit-include-otheroption", "n7", "given", "Kandy asked for, 'another option has it' (the checker sees one trip; WP1-14 review 3: proving it needs the other options)", ({ it, g }) => { g.include = ["kandy"]; unresolved(it, "include", "kandy", "otherOption"); }),
+  L("limit-first-tile-otheroption", "n7", "given", "first tile Beaches, 'another option has it' (the checker sees one trip; WP1-16 review M1: plan.property.test.ts checks it against the other options)", ({ it, g }) => { g.firstTile = "beach"; unresolved(it, "firstTile", "beach", "otherOption"); }),
   L("limit-chip-reason", "n14", "given", "surf chip, the surf things taken out, 'no place on the route' (Hiriketiya is on it)", ({ it, g }) => {
     g.chips = ["chip-surf"]; drop(it, 4, "weligama-surf"); drop(it, 6, "hiriketiya"); unresolved(it, "chip", "chip-surf", "noPlaceOnRoute");
   }),

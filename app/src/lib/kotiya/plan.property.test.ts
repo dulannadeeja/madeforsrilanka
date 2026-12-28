@@ -101,6 +101,8 @@ function check(a: Answers, res: PlanResult, kk: Knowledge = k) {
   // "another option has it" (otherOption, WP1-14 review 3) only while another shown option stays there
   for (const o of res.options) for (const u of o.itinerary.unresolved) {
     if (u.kind === "include" && u.reason === "otherOption") expect(res.options.some((x) => x !== o && stayAt(x, u.ref)), `otherOption ${u.ref}, no other option stays there; ${why}`).toBe(true);
+    // the first tile's "another option has it" (WP1-16) only while another shown option has a stop for it (WP1-16 review M1)
+    if (u.kind === "firstTile" && u.reason === "otherOption") expect(res.options.some((x) => x !== o && hasFirstTileStop(x.itinerary.stays, kk, u.ref)), `firstTile otherOption ${u.ref}, no other option has a stop for it; ${why}`).toBe(true);
   }
   const best = res.options[0];
   const ft = best?.itinerary.unresolved.find((u) => u.kind === "firstTile" && u.reason === "noTripFits");

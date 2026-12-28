@@ -34,9 +34,9 @@ describe("registry", () => {
       { maxNights: 21, min: 5, max: 7 }, { maxNights: 28, min: 6, max: 8 }, { maxNights: 35, min: 7, max: 10 },
     ]);
   });
-  it("rules version 2.20.0, algorithm 2.17.0, and the registry hash is pinned next to them", () => {
+  it("rules version 2.20.0, algorithm 2.18.0, and the registry hash is pinned next to them", () => {
     expect(RULES_VERSION).toBe(PINNED.version);
-    expect(ALGO_VERSION).toBe("2.17.0");
+    expect(ALGO_VERSION).toBe("2.18.0");
     expect(registryHash()).toMatch(/^[0-9a-f]{12}$/);
     expect(registryHash()).toBe(PINNED.hash);
   });

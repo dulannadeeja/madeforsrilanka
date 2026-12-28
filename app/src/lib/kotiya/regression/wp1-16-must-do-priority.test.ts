@@ -151,6 +151,55 @@ describe("WP1-16: a must-do, the first choice and asked places that do not all f
   }
 });
 
+describe("WP1-16 review: the first-choice trip is searched; \"Must-do wins\" over asked places (Dulan 2026-12-28)", () => {
+  it("I1: History, must-do Yala, 5 N, August: Best match keeps Yala, another option keeps the old cities (it was \"no trip … fits\")", () => {
+    const a = couple({ mustDo: ["yala"], nights: 5, month: 7 });
+    const r = planTrips(a, k);
+    checked(a, r);
+    expect(keepsMust(r.options[0], "yala"), stays(r.options[0])).toBe(true);
+    const fo = r.options.find((o) => o.keeps?.key === "keepsFirstChoice");
+    expect(fo, r.options.map(stays).join(" / ")).toBeDefined();
+    expect(keepsFirst(fo!, "hist")).toBe(true);
+    expect(fo!.itinerary.totalNights).toBe(5);
+    expect(r.conflicts.map((c) => c.key)).toContain("firstTileOtherTrip");
+    expect(r.conflicts.map((c) => c.key)).not.toContain("firstTileMissing");
+  }, 120_000);
+
+  it("I2: History, must-do Sigiriya, asked Kandy + Yala, 7 N, October: Best match keeps Sigiriya and as many asked places as fit", () => {
+    const a = couple({ mustDo: ["sigiriya"], include: ["kandy", "yala"], nights: 7, month: 9 });
+    const r = planTrips(a, k);
+    checked(a, r);
+    const best = r.options[0];
+    expect(keepsMust(best, "sigiriya"), stays(best)).toBe(true);
+    expect(best.itinerary.totalNights).toBe(7);
+    // Sigiriya + Yala fit together at 7 nights
+    expect(best.itinerary.stays.some((x) => x.stop === "yala" && x.nights > 0), stays(best)).toBe(true);
+    // the place that does not fit is in another option, and Best match says why: the must-do
+    expect(r.options.slice(1).some((o) => o.itinerary.stays.some((x) => x.stop === "kandy" && x.nights > 0)), r.options.map(stays).join(" / ")).toBe(true);
+    expect(r.conflicts).toContainEqual({ key: "includeOtherTripMust", params: { stop: k.stops.kandy.name, things: k.things.sigiriya.name } });
+    expect(r.conflicts.map((c) => c.key)).not.toContain("mustDoMissing");
+  }, 300_000);
+
+  it("M2: a longer trip says what it lacks: a must-do Best match keeps, or the first choice", () => {
+    for (const a of [
+      couple({ tiles: ["tea"], mustDo: ["wilpattu-leopard-safari"], include: ["kandy", "yala"], nights: 5, month: 7 }),
+      couple({ mustDo: ["sigiriya"], include: ["kandy", "yala"], nights: 7, month: 9 }),
+      couple({ mustDo: ["wilpattu-leopard-safari"], include: ["kandy", "yala"], nights: 3, month: 1 }),
+    ]) {
+      const r = planTrips(a, k);
+      checked(a, r);
+      const m = a.mustDo![0];
+      for (const o of r.options.filter((x) => x.longer)) {
+        const lacksMust = keepsMust(r.options[0], m) && !keepsMust(o, m);
+        expect(o.longer!.key.startsWith("longerForStopNoMust"), `${JSON.stringify(a)}: ${stays(o)} ${o.longer!.key}`).toBe(lacksMust);
+        if (lacksMust) expect(o.longer!.params.things).toBe(k.things[m].name);
+        const noFirstKey = o.longer!.key === "longerForStopNoFirst" || o.longer!.key === "longerForStopNoMustFirst";
+        expect(noFirstKey, `${JSON.stringify(a)}: ${stays(o)} ${o.longer!.key}`).toBe(!keepsFirst(o, a.tiles[0]));
+      }
+    }
+  }, 300_000);
+});
+
 describe("WP1-16 T7: an Ayurveda treatment named as a must-do is planned without the Ayurveda tile (Dulan 2026-12-19, Q7)", () => {
   it("must-do Ayurveda, Beaches, 7 N, January: Best match plans it; no 'only with the Ayurveda tile' record", () => {
     expect(k.things.ayurveda.tags.ayur).toBe("primary");
