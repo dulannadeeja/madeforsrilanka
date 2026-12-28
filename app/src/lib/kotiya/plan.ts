@@ -318,9 +318,11 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
   const byScore = (x: Cand, y: Cand) => y.score.total - x.score.total || (x.it.id < y.it.id ? -1 : x.it.id > y.it.id ? 1 : 0);
   const paceOk = (cs: Cand[]): Cand[] => {
     const miss = new Map(cs.map((c) => [c, new Set(c.it.unresolved.filter((u) => u.kind === "tile" || u.kind === "firstTile").map((u) => u.ref))]));
-    const all = new Map(cs.map((c) => [c, keepsAll(c, k)]));
+    // the must-dos and chips each trip keeps, by name (WP1-15 review 2: "keeps all or not" let a trip with a must-do give way to one
+    // with none)
+    const kept = new Map(cs.map((c) => [c, new Set([...p.mustDo.filter((m) => mustKept(c.it, m)), ...p.chips.filter((ch) => chipKept(c.it, ch, k))])]));
     /** d serves at least what c serves (and has no open item when c has none: the result's "exact" may rest on any option). */
-    const atLeast = (d: Cand, c: Cand) => p.include.every((s) => stays(d, s) || !stays(c, s)) && (all.get(d)! || !all.get(c)) &&
+    const atLeast = (d: Cand, c: Cand) => p.include.every((s) => stays(d, s) || !stays(c, s)) && [...kept.get(c)!].every((x) => kept.get(d)!.has(x)) &&
       (!d.it.provisional.length || !!c.it.provisional.length) && [...miss.get(d)!].every((r) => miss.get(c)!.has(r));
     const idle = new Set(cs.filter((c) => idleTrip(c.it)));
     if (!idle.size) return cs;

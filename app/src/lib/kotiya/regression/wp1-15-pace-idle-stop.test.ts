@@ -100,6 +100,21 @@ describe("WP1-15 add-on: skip a stop whose activity does not fit the pace (Dulan
     }, 120_000);
   }
 
+  // review 2: when no trip keeps every must-do, a trip that keeps one gave way to a trip that keeps none ("keeps all or not"; the
+  // reviewer's couple, Local life, 6 N, October, Minneriya + whales, showed it inside the filter). Shown here: c29c600 offered one
+  // trip, with no must-do; now the trip with Minneriya is offered too.
+  for (const who of [{ who: "couple" as const, ages: [35, 33] }, slow]) {
+    it(`review 2: ${who.who}, Tea, 10 N, August, must-dos Minneriya and Trincomalee whales: an option keeps Minneriya`, () => {
+      const a: Answers = { ...who, tiles: ["tea"], nights: 10, month: 7, start: null, mustDo: ["minneriya", "trinco-whales"] };
+      const r = planTrips(a, k);
+      expect(r.options.some((o) => o.itinerary.days.some((d) => d.items.some((i) => i.thing === "minneriya")))).toBe(true);
+      for (const o of r.options) {
+        expect(o.itinerary.totalNights).toBe(10);
+        expect(validate(o.itinerary, k, guestOf({ ...toProfile(a), nights: 10 }))).toEqual([]);
+      }
+    }, 120_000);
+  }
+
   it("an asked stop stays allowed: a Relaxed Local life guest who asks for Sinharaja keeps it", () => {
     const r = planTrips({ ...slow, tiles: ["loc"], nights: 12, month: 7, start: null, include: ["sinharaja"] }, k);
     expect(r.options[0].itinerary.stays.map((s) => s.stop)).toContain("sinharaja");

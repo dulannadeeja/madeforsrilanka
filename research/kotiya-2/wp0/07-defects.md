@@ -43,6 +43,7 @@
 | T9 nearThings ignores age/effort | Low | CONFIRMED | `routing/routes.ts:79-94`. Test T9, family with a 7-year-old: routing values `ahangama:south-diving, bentota:bentota-watersports, ella:ella-rock, haputale:ella-rock, hikkaduwa:south-diving, kalpitiya:kalpitiya-kitesurfing, kitulgala:rafting` (all not for kids). | Use `suitable()` in nearThings. | WP3 |
 | T10 short routes always in season | Low | CONFIRMED | `routing/routes.ts:159-160` `inSeason: true`. Test T10: beach 3 N June, `short:south-coast routes 4, inSeason true; south-coast June scores ahangama:20, bentota:24, galle:28 … tangalle:34`. | Derive short-route season from its stops' month scores. | WP3 |
 | T11 load.ts snapshot / defaults | Low | CONFIRMED (inspection) | `knowledge/load.ts:18` `Promise.all` of 11 selects, no transaction; `:58` `km ?? 0`; `:127` `nightsMin ?? 0`; legs without minutes and drives without minutes silently dropped. | One transaction; refuse missing required facts. | WP2 |
+| W15 3-option pick and "exact" | Low | CONFIRMED (766 grid, WP1-15 review) | `rank/pick.ts` `pickThree` picks Slower pace and Alternative by score and difference only. Since WP1-15 review 1, 15 results on the 766 grid drop from exact to provisional: the trip without an open item (the coast train tickets) was dropped for an empty beach stop, and the trip that replaces it in the candidates is not picked. | The 3-option pick should prefer an exact option when one exists. | WP2 |
 
 ## 3. New defects (hunt)
 
