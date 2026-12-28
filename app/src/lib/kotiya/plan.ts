@@ -9,7 +9,9 @@ import { scoreItinerary, type Score } from "./rank/score";
 import { buildItinerary } from "./repair/repair";
 import { ROUTE_FAMILIES, candidateRoutes, nearThings, type Route, type SearchStats } from "./routing/routes";
 import { SOFT } from "./rules/soft";
-import { DRIVE_LIMIT } from "@/lib/trips/day-load";
+import { DAY_LIMIT, DRIVE_LIMIT } from "@/lib/trips/day-load";
+import { nearBase, suitable } from "./schedule/days";
+import { loadData, thingLoad } from "./schedule/load";
 import type { Itinerary, MissReason, Unresolved } from "./types";
 import { FIRST_TILE_STOPS, hasFirstTileStop, stopKey } from "./validate/rules";
 import { validate } from "./validate/validate";
@@ -305,8 +307,40 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
       !it.days.some((d) => (d.stop === stop || d.from === stop) && d.items.some((i) => i.kind !== "free" && p.tiles.some((t) => k.things[i.thing]?.tags[t] === "primary"))));
   const thin = (c: Cand) => !!tile && c.it.totalNights <= SOFT.shortTripMax.value &&
     (c.it.unresolved.some((u) => u.kind === "tile" && u.ref === tile && u.reason !== "noStop") || idleFar(c.it));
+  // A stop chosen for the guest's feelings where nothing for them fits the guest's pace (Dulan 2026-12-28, "Skip such stops"; the
+  // same idea as "Park only if activity"): the stop has things near it whose main tag is one of the tiles and that suit the guest,
+  // but none fits an empty full day at the pace, counted as the scheduler counts it (thingLoad; the pace's day and drive caps, the
+  // Relaxed free time), and the trip's days there plan nothing for the tiles. Example: Sinharaja for a Relaxed Local life guest,
+  // whose gem mines (6 h) are over a Relaxed day (5 h).
+  // Allowed all the same: the airport and stops near it (road at most SOFT.airportDrive), asked and must-do stops, stopovers, and
+  // beach stops (a beach stay is a rest, not only there for the feelings; builder, to confirm with Dulan). A trip with such a stop comes after the trips without one (paceOk, in narrow below).
+  const data = loadData(k);
+  const capT = Math.min(p.dayCap, DAY_LIMIT) - (p.pace === "relaxed" ? SOFT.relaxedFreeMinutes.value : 0), capD = Math.min(p.driveCap, DRIVE_LIMIT);
+  const idleMemo = new Map<string, boolean>();
+  const paceIdle = (stop: string) => {
+    if (!idleMemo.has(stop)) {
+      const near = Object.values(k.things).filter((t) => suitable(t, p) && p.tiles.some((g) => t.tags?.[g] === "primary") && !!t.drives && nearBase(t, stop));
+      idleMemo.set(stop, near.length > 0 && !near.some((t) => { const l = thingLoad(t.id, stop, data); return l.total <= capT && l.drive <= capD; }));
+    }
+    return idleMemo.get(stop)!;
+  };
+  const idleForPace = (it: Itinerary) => !p.surprise && it.stays.some(({ stop, nights }, i) => nights > 0 && stop !== "airport" && !asked.has(stop) &&
+    fromAirport(stop) > SOFT.airportDrive.value && k.stops[stop]?.kind !== "beach" && !stopover(it, i) && paceIdle(stop) &&
+    // and the trip's own days plan nothing for the tiles there (the scheduler may still fit one on the day it arrives or leaves)
+    !it.days.some((d) => (d.stop === stop || d.from === stop) && d.items.some((x) => x.kind !== "free" && p.tiles.some((g) => k.things[x.thing]?.tags[g] === "primary"))));
+  /** Among the trips that keep as many asked stops and serve the same tiles, those without such a stop when there are any: no
+   * asked stop and no tile is lost for it. */
+  const paceOk = (cs: Cand[]): Cand[] => {
+    const levels = new Map<string, Cand[]>();
+    const level = (c: Cand) => `${count(c)}|${c.it.unresolved.filter((u) => u.kind === "tile" || u.kind === "firstTile").map((u) => u.ref).sort().join(",")}`;
+    for (const c of cs) levels.set(level(c), [...(levels.get(level(c)) ?? []), c]);
+    const keep = new Set<Cand>();
+    for (const g of levels.values()) { const ok = g.filter((c) => !idleForPace(c.it)); for (const c of ok.length ? ok : g) keep.add(c); }
+    return cs.filter((c) => keep.has(c));
+  };
   // the same order for the trips at the asked nights and for the longer trips with every asked stop (WP1-14)
-  const narrow = (cands: Cand[], label: string): Cand[] => {
+  const narrow = (cands: Cand[], label: string): Cand[] => paceOk(narrowFirst(cands, label));
+  const narrowFirst = (cands: Cand[], label: string): Cand[] => {
     if (cands.some((c) => !noFirst(c) && !thin(c))) return cands.filter((c) => !noFirst(c) && !thin(c));
     if (cands.length && tile) acc.diagnostics.push({ stage: "routing", at: `first ${tile}`, detail: `no trip with a stop for the first tile and a planned thing for it; planned without it${label}` });
     // order: trips without the stop that plan a thing for the first tile (Beaches: a beach stop), then other trips without the stop,
