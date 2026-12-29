@@ -76,6 +76,10 @@ export function checkKnowledge(k: Knowledge): string[] {
 
   let coastal = 0;
   for (const [id, th] of Object.entries(k.things)) {
+    // without a map point the day count has no detour for a thing near the stop left that morning, so it would count 0
+    // minutes of driving (Dulan, 2026-12-29); hidden things too, as a trip day may still have one
+    if (th.driveStop != null && (th.lat == null || th.lng == null))
+      out.push(`mapPointWithDriveStop: ${id} has a nearest stop (${th.driveStop}) but no map point`);
     if (!th.live) continue;
     const feelings = Object.entries(th.tags)
       .filter(([tag, v]) => v === "primary" && k.tags[tag]?.kind === "feeling")

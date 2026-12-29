@@ -38,6 +38,20 @@ describe("checkKnowledge", () => {
     expect(checkKnowledge(K)).toEqual([]);
   });
 
+  it("mapPointWithDriveStop: a thing with a nearest stop but no map point fails, hidden or live", () => {
+    const [id, th] = Object.entries(K.things).find(([, x]) => x.driveStop != null && x.lat != null)!;
+    for (const [live, half] of [[true, { lat: null }], [false, { lng: null }]] as const) {
+      const k = copy();
+      Object.assign(k.things[id], { live }, half);
+      expect(msgs(k, "mapPointWithDriveStop")).toEqual([
+        `mapPointWithDriveStop: ${id} has a nearest stop (${th.driveStop}) but no map point`,
+      ]);
+    }
+    const k = copy();
+    Object.assign(k.things[id], { driveStop: null, lat: null });
+    expect(msgs(k, "mapPointWithDriveStop"), "no nearest stop: nothing to count").toEqual([]);
+  });
+
   it("twelveMonths: a stop with fewer than 12 month rows fails", () => {
     const k = copy();
     delete k.stops.ella.months[5];
