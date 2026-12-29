@@ -8,20 +8,20 @@
 // gate (the final check), lines (Best match's lines and the status).
 import { reasons, type PlanOption, type PlanResult } from "./explain/explain";
 import type { Knowledge } from "./knowledge/types";
-import { guestOf, toProfile, type Answers } from "./profile/profile";
+import { guestOf, toProfile, type Answers, type Profile } from "./profile/profile";
 import { pickThree } from "./rank/pick";
 import { SOFT } from "./rules/soft";
 import { hasFirstTileStop } from "./validate/rules";
 import { resultLines, type SearchEvidence } from "./validate/result";
 import { ALGO_VERSION, RULES_VERSION, dataVersion } from "./version";
 import { metered, type Meter } from "./work";
-import { askedStops } from "./planner/asked";
-import { budgetCut, newAcc, work, type Cand } from "./planner/budget";
+import { askedStops, type Asked } from "./planner/asked";
+import { budgetCut, newAcc, work, type Acc, type Cand } from "./planner/budget";
 import { finalGate } from "./planner/gate";
 import { linesAndStatus } from "./planner/lines";
 import { longerTrip } from "./planner/longer";
 import { addOptions } from "./planner/options";
-import { policy } from "./planner/policy";
+import { policy, type Policy } from "./planner/policy";
 import { sayRecords } from "./planner/records";
 import { search } from "./planner/search";
 import { showBoth } from "./planner/show-both";
@@ -45,33 +45,15 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
 function plan(a: Answers, k: Knowledge, opts: PlanOptions, meter: Meter): PlanResult {
   const t0 = performance.now();
   const p = toProfile(a); // bad input is refused, not changed (research §21)
-  // A chip comes from a fixed list on the page, so an unknown chip is bad input, refused (S01-02; WP1-01, audit A06); a
-  // chip is known when some thing carries its chip tag. An unknown must-do or asked stop is NOT refused: an old link
-  // may name one we no longer offer, and the trip says so (Dulan 2026-12-19, answer 4: "no longer offered; ask our
-  // crew").
-  for (const c of p.chips)
-    if (!Object.values(k.things).some((t) => t.tags?.[c]))
-      throw new RangeError(`unknown chip ${c.replace(/^chip-/, "")}`);
-  // Every trip starts and ends at the airport (the gateway): excluding it is bad input, refused (research §21). Found
-  // by the Task 10 property test: every night count failed, so one call took 55-90 s and gave no trip.
-  for (const s of p.exclude)
-    if (k.stops[s]?.region === "gateway")
-      throw new RangeError(`${s} is where every trip starts and ends; it cannot be excluded`);
-  // a stop both asked for and excluded is bad input, refused (final review I4)
-  for (const s of p.include) if (p.exclude.includes(s)) throw new RangeError(`${s} is both asked for and excluded`);
+  refuseBadInput(p, k);
   const acc = newAcc(meter, opts.timeoutMs != null ? t0 + opts.timeoutMs : Infinity);
   const searched = search(p, k, acc);
   const pol = policy(p, k, acc);
-  const { tile, narrow, poolOf, count, missingAt } = pol;
+  const { tile, missingAt } = pol;
   const st = askedStops(p, k, acc, pol, searched.cands, searched.closest);
   const { cands, closest } = st;
 
-  // "First interest wins" (Dulan 2026-12-28): among the trips that keep the first choice, only those with the most
-  // asked stops
-  const narrowed = poolOf(narrow(cands, ""));
-  const topCount = Math.max(0, ...narrowed.map(count));
-  const pool =
-    st.found.length && narrowed.every(pol.keepsFirst) ? narrowed.filter((c) => count(c) === topCount) : narrowed;
+  const pool = rankPool(pol, st);
   const byId = new Map(pool.map((c) => [c.it.id, c]));
   const option = (role: PlanOption["role"], c: Cand): PlanOption => ({
     role,
@@ -111,23 +93,7 @@ function plan(a: Answers, k: Knowledge, opts: PlanOptions, meter: Meter): PlanRe
   // checked against other answers, so it is no safe fallback); the others are checked again, since their records may
   // point at it. When Best match fails, nothing ships: "needs-assistance" (the other options' records and roles rest on
   // it).
-  // The search's evidence, carried in the result for the result check (audit C): it reads these flags, never runs the
-  // search.
-  const evidence: SearchEvidence = {
-    cut: budgetCut(acc),
-    firstChecked: !acc.firstTrimmed,
-    nights: p.nights,
-    alone: [...st.triedAlone].filter((s) => !st.fitsAsked.has(s)).sort(),
-    fits: [
-      ...new Set([
-        ...st.fitsAsked,
-        ...options.flatMap((o) =>
-          o.itinerary.stays.filter((x) => x.nights > 0 && p.include.includes(x.stop)).map((x) => x.stop),
-        ),
-      ]),
-    ].sort(),
-    firstFits: !!tile && (options.some((o) => hasFirstTileStop(o.itinerary.stays, k, tile)) || firstFits),
-  };
+  const evidence = searchEvidence(p, k, acc, st, options, tile, firstFits);
   options = finalGate(options, k, p, acc, evidence, {
     truncation: [...acc.truncation],
     searchComplete: acc.truncation.size === 0,
@@ -142,21 +108,9 @@ function plan(a: Answers, k: Knowledge, opts: PlanOptions, meter: Meter): PlanRe
   } = linesAndStatus(p, k, pol, { options, byId, found: st.found, shown, firstChoice, mustLost, needs });
   let status = shippedStatus;
 
-  // the guest lines and the status, checked against the trips as they ship (gate review I2, M1): a result whose lines
-  // or status do not hold ships no option ("needs-assistance"), as when Best match fails the final check
-  const lineFaults = options.length
-    ? resultLines(options, k, guestOf({ ...p, nights: options[0].itinerary.totalNights }), evidence, {
-        truncation: [...acc.truncation],
-        searchComplete: acc.truncation.size === 0,
-        status,
-        asked: a.nights,
-        closest,
-        conflicts,
-      })
-    : [];
-  for (const v of lineFaults)
-    acc.diagnostics.push({ stage: "validate", at: `result option ${v.option}`, detail: `${v.rule} at ${v.at}` });
-  if (lineFaults.length) {
+  // a result whose guest lines or status do not hold ships no option ("needs-assistance"), as when Best match fails
+  // the final check
+  if (!linesHold({ options, k, p, acc, evidence, status, asked: a.nights, closest, conflicts })) {
     options = [];
     status = "needs-assistance";
     conflicts.length = 0;
@@ -173,24 +127,120 @@ function plan(a: Answers, k: Knowledge, opts: PlanOptions, meter: Meter): PlanRe
     evidence,
     truncation: [...acc.truncation].sort(),
     versions: { algo: ALGO_VERSION, rules: RULES_VERSION, data: k.version },
-    trace: {
-      inputHash: dataVersion(a),
-      who: p.who,
-      tiles: p.tiles,
-      month: p.month,
-      nights: a.nights,
-      routesTried: acc.routesTried,
-      built: acc.built,
-      passed: acc.passed,
-      ms: performance.now() - t0,
-      searches: acc.searches,
-      work: work(acc),
-      longer: work(acc) > SOFT.workBudget.value,
-      schedules: meter.schedules,
-      checks: meter.checks,
-      searchSteps: acc.searchSteps,
-      routeNights: acc.routeNights,
-    },
+    trace: traceOf(a, p, acc, meter, t0),
     diagnostics: acc.diagnostics,
   };
+}
+
+/** Answers no trip can be planned for are refused (a RangeError), never changed. */
+function refuseBadInput(p: Profile, k: Knowledge): void {
+  // A chip comes from a fixed list on the page, so an unknown chip is bad input, refused (S01-02; WP1-01, audit A06); a
+  // chip is known when some thing carries its chip tag. An unknown must-do or asked stop is NOT refused: an old link
+  // may name one we no longer offer, and the trip says so (Dulan 2026-12-19, answer 4: "no longer offered; ask our
+  // crew").
+  for (const c of p.chips)
+    if (!Object.values(k.things).some((t) => t.tags?.[c]))
+      throw new RangeError(`unknown chip ${c.replace(/^chip-/, "")}`);
+  // Every trip starts and ends at the airport (the gateway): excluding it is bad input, refused (research §21). Found
+  // by the Task 10 property test: every night count failed, so one call took 55-90 s and gave no trip.
+  for (const s of p.exclude)
+    if (k.stops[s]?.region === "gateway")
+      throw new RangeError(`${s} is where every trip starts and ends; it cannot be excluded`);
+  // a stop both asked for and excluded is bad input, refused (final review I4)
+  for (const s of p.include) if (p.exclude.includes(s)) throw new RangeError(`${s} is both asked for and excluded`);
+}
+
+/**
+ * The search's evidence, carried in the result for the result check (audit C): it reads these flags, never runs the
+ * search.
+ */
+function searchEvidence(
+  p: Profile,
+  k: Knowledge,
+  acc: Acc,
+  st: Asked,
+  options: PlanOption[],
+  tile: Policy["tile"],
+  firstFits: boolean,
+): SearchEvidence {
+  return {
+    cut: budgetCut(acc),
+    firstChecked: !acc.firstTrimmed,
+    nights: p.nights,
+    alone: [...st.triedAlone].filter((s) => !st.fitsAsked.has(s)).sort(),
+    fits: [
+      ...new Set([
+        ...st.fitsAsked,
+        ...options.flatMap((o) =>
+          o.itinerary.stays.filter((x) => x.nights > 0 && p.include.includes(x.stop)).map((x) => x.stop),
+        ),
+      ]),
+    ].sort(),
+    firstFits: !!tile && (options.some((o) => hasFirstTileStop(o.itinerary.stays, k, tile)) || firstFits),
+  };
+}
+
+/** What the search did, for people and the speed tests; `ms` is the only clock value and never changes a decision. */
+function traceOf(a: Answers, p: Profile, acc: Acc, meter: Meter, t0: number): PlanResult["trace"] {
+  return {
+    inputHash: dataVersion(a),
+    who: p.who,
+    tiles: p.tiles,
+    month: p.month,
+    nights: a.nights,
+    routesTried: acc.routesTried,
+    built: acc.built,
+    passed: acc.passed,
+    ms: performance.now() - t0,
+    searches: acc.searches,
+    work: work(acc),
+    longer: work(acc) > SOFT.workBudget.value,
+    schedules: meter.schedules,
+    checks: meter.checks,
+    searchSteps: acc.searchSteps,
+    routeNights: acc.routeNights,
+  };
+}
+
+/**
+ * The trips to rank. "First interest wins" (Dulan 2026-12-28): among the trips that keep the first choice, only those
+ * with the most asked stops.
+ */
+function rankPool(pol: Policy, st: Asked): Cand[] {
+  const narrowed = pol.poolOf(pol.narrow(st.cands, ""));
+  const topCount = Math.max(0, ...narrowed.map(pol.count));
+  return st.found.length && narrowed.every(pol.keepsFirst)
+    ? narrowed.filter((c) => pol.count(c) === topCount)
+    : narrowed;
+}
+
+/**
+ * The guest lines and the status, checked against the trips as they ship (gate review I2, M1). Each fault is a
+ * diagnostic; true when there is none.
+ */
+function linesHold(x: {
+  options: PlanOption[];
+  k: Knowledge;
+  p: Profile;
+  acc: Acc;
+  evidence: SearchEvidence;
+  status: PlanResult["status"];
+  asked: Answers["nights"];
+  closest: PlanResult["closest"];
+  conflicts: PlanResult["conflicts"];
+}): boolean {
+  const { options, k, p, acc } = x;
+  const faults = options.length
+    ? resultLines(options, k, guestOf({ ...p, nights: options[0].itinerary.totalNights }), x.evidence, {
+        truncation: [...acc.truncation],
+        searchComplete: acc.truncation.size === 0,
+        status: x.status,
+        asked: x.asked,
+        closest: x.closest,
+        conflicts: x.conflicts,
+      })
+    : [];
+  for (const v of faults)
+    acc.diagnostics.push({ stage: "validate", at: `result option ${v.option}`, detail: `${v.rule} at ${v.at}` });
+  return faults.length === 0;
 }
