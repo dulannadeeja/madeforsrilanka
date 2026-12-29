@@ -155,3 +155,31 @@ The re-review approved `8695c2f` with one owner point. Dulan answered it on 2026
 - Exact → provisional: mostly the coast train's "tickets to confirm" on day 1, unchanged.
 
 **Speed:** slowest 4.90 s (sweep, the known family Galle + Bentota + Mirissa case; 4.66 s at `8695c2f`, on a machine with other work; under the 5 s guest limit). 766 grid median 342 ms, slowest 1.74 s; must-do grid slowest 0.79 s; chip grid 0.55 s.
+
+## 10. Code coverage of the Kotiya 2.0 engine (2026-12-29, Phase A)
+
+Measured with `@vitest/coverage-v8` on `a3281e5` plus the coverage commit: the 51 Kotiya 2.0 test files, in 5 batches (`vitest.coverage.config.mts`, `COVERAGE_SHARD=1`; 30–136 s each), merged into one report. A first run that also ran the other 85 test files (AI review found it) gave exactly the same numbers. Only the engine in `src/lib/kotiya/` (26 files): not Kotiya 1, not the tests, the golden grid, the corruption fixtures or the test helpers. All 5 batches passed.
+
+| Measure | Covered | Level | Threshold (rounded down to 5 %) |
+| --- | --- | --- | --- |
+| Statements | 3,274 / 3,355 | 97.6 % | 95 % |
+| Branches | 2,945 / 3,210 | 91.7 % | 90 % |
+| Functions | 1,039 / 1,065 | 97.6 % | 95 % |
+| Lines | 1,984 / 1,995 | 99.4 % | 95 % |
+
+Lines are high because many engine lines are long; branches are the useful measure. The 10 files with the fewest branches covered:
+
+| File | Branches | Statements | Functions |
+| --- | --- | --- | --- |
+| `knowledge/load.ts` | 77.4 % (72/93) | 98.0 % | 92.3 % |
+| `adapters/ready-trip.ts` | 81.6 % (40/49) | 95.9 % | 91.3 % |
+| `rank/score.ts` | 83.1 % (69/83) | 96.7 % | 100 % |
+| `dates.ts` | 83.3 % (5/6) | 100 % | 100 % |
+| `schedule/slot-day.ts` | 85.7 % (30/35) | 100 % | 100 % |
+| `repair/repair.ts` | 86.0 % (227/264) | 94.5 % | 93.6 % |
+| `version.ts` | 87.5 % (7/8) | 100 % | 100 % |
+| `validate/result.ts` | 88.0 % (146/166) | 94.2 % | 94.6 % |
+| `schedule/load.ts` | 90.5 % (38/42) | 100 % | 100 % |
+| `plan.ts` | 91.3 % (753/825) | 96.8 % | 96.5 % |
+
+Coverage says a line ran in some test, not that a test checks it. `knowledge/load.ts` is low because the tests read the in-memory sample database only (its postgres-js paths are Phase B item 8). `validate/result.ts` and `repair/repair.ts` are the first files for more tests (Phase B item 7, mutation testing on `validate/`).

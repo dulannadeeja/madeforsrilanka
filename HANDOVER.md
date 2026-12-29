@@ -10,19 +10,18 @@ Dulan stopped the work here and asked for a handover to the next agent. Where th
 | --- | --- |
 | WP1 | **Complete.** The whole-branch gate review (AI review, not human) approved `737a933`. PR #126 (`feat/kotiya-2-wp1` → `development`) has an up-to-date description. **Dulan merges; never merge it yourself.** |
 | PR checks | The Vercel preview fails at `db:setup` because **Neon is over its quota** ("exceeded the quota"). That is not a code fault, and every preview since before WP1-16 failed the same way. Fixing the quota is Dulan's job. GitHub `check` was still running at the stop |
-| Improvements (Dulan 2026-12-29: "Make improvements all mentioned in earlier report") | Phase A started on `feat/kotiya-2-wp1`. **Commits 1 and 2 are pushed but NOT reviewed yet**: `0ff4a90` (the golden 766-answer grid in `app/src/lib/kotiya/golden/`, the grid scripts in `app/scripts/kotiya-grids/`, `npm run grid:run`, `npm run grid:diff`) and `3d318aa` (speed tests count work units, not seconds). Commit 3 (coverage) is **unfinished** on branch `wip/kotiya-coverage` (`@vitest/coverage-v8`, `vitest.coverage.config.mts`, thresholds still 0) |
+| Improvements (Dulan 2026-12-29: "Make improvements all mentioned in earlier report") | **Phase A done** on `feat/kotiya-2-wp1`: the golden 766-answer grid (`0ff4a90`), speed tests in work units (`3d318aa`), their review fixes (AI review, not human), and code coverage with thresholds (`npm run test:coverage`; statements 97.6, branches 91.7, functions 97.6, lines 99.4 %; thresholds 95/90/95/95; `10-wp1-evidence.md` §10). Its work from `wip/kotiya-coverage` is folded in; that remote branch is no longer needed and can be deleted (Dulan's OK) |
 
 **Next steps, in order, one builder at a time (Dulan: "go one by one"):**
-1. Have a separate agent review `0ff4a90` and `3d318aa` (test-only: no trip may change; the golden grid must pass at HEAD).
-2. Finish coverage: run `test:coverage` in shards (each under 3 min). Set the thresholds at the measured level, rounded down to 5 %. Add §10 to `research/kotiya-2/wp0/10-wp1-evidence.md` (the 10 least-covered files). Bring the commit from `wip/kotiya-coverage` onto `feat/kotiya-2-wp1`, review it, then delete the wip branch.
-3. Phase B, on a new branch `feat/kotiya-2-quality` from the WP1 head. **No behaviour change**: the golden grid must stay identical.
+1. Phase A is done (see the table). Review the coverage commit if it is not yet reviewed (the commit body says).
+2. Phase B, on a new branch `feat/kotiya-2-quality` from the WP1 head. **No behaviour change**: the golden grid must stay identical.
    - **4.** Split `plan.ts` (896 lines) into a small coordinator plus policy files (must-do, asked places, show-both, pace). This matches WP2-05.
    - **5.** Make the checker fully independent: its own copies of `kidsOk`, `closedIn`, `plannable` and `monthOfDay` (register Q12.1).
    - **6.** Readability: a line-length limit in lint (about 120), clear names, short functions.
    - **7.** Mutation testing (Stryker) on `validate/`, as its own script, not part of `npm run check`.
    - **8.** Test the one-snapshot read (`knowledge/load.ts`, REPEATABLE READ) on postgres-js against a **local** Postgres in the container. Never test it against the live Neon database.
    - **9.** Write a short guide for a human code reviewer (`checker` + `plan.ts`). Only Dulan can choose the person.
-4. Then the WP2 plan (`research/kotiya-2/wp0/05-plan.md` §WP2: snapshot, stored itinerary, replay, evidence, coordinator, objective registry).
+3. Then the WP2 plan (`research/kotiya-2/wp0/05-plan.md` §WP2: snapshot, stored itinerary, replay, evidence, coordinator, objective registry).
 
 **Waiting on Dulan:**
 - the `08-owner-confirm.md` page;

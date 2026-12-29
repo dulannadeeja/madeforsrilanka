@@ -12,6 +12,7 @@ Next.js (App Router) + TypeScript + Tailwind CSS. Live at https://www.madeforsri
 | `npm test` | Vitest only (`src/**/*.test.ts`); builds the database in memory (PGlite) |
 | `npm run grid:run` / `grid:diff` | Kotiya 2.0 answer grids: digests of every answer, and the changes between two runs by cause (`scripts/kotiya-grids/README.md`). The golden test (`src/lib/kotiya/golden/`, 766 answers) must give its saved digests; `UPDATE_GOLDEN=1` writes them again |
 | `KOTIYA_TIMING=1 npx vitest run --no-file-parallelism <files>` | Kotiya 2.0 speed in seconds (normally tests count work units); the files are in `HANDOVER.md`, or run the manual GitHub job "kotiya timing" |
+| `npm run test:coverage` | Kotiya 2.0 code coverage with its thresholds (`vitest.coverage.config.mts`; about 10 minutes, or in 5 batches as its header says). Not part of `npm run check` |
 | `npm run db:generate` / `db:migrate` / `db:seed` | Database: see `src/db/README.md` (needs `DATABASE_URL`) |
 
 ## Building blocks (`src/components/`)
