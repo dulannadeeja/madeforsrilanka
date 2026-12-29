@@ -397,7 +397,8 @@ function fixThings(b: Built, at: Violation[], p: Profile, k: Knowledge): { b: Bu
     const days = it.days.filter((d) => d.items.some((i) => i.thing === id));
     if (!days.length) continue; // already swapped or dropped this round
     const inTrip = new Set(thingsIn(it));
-    const clash = (x: string) => inTrip.has(x) || [...inTrip].some((u) => u !== id && (k.things[u]?.parent === x || k.things[x]?.parent === u));
+    // never a thing already planned, nor one of the guest's own must-dos (Dulan 2026-12-29, "No second safari")
+    const clash = (x: string) => inTrip.has(x) || p.mustDo.includes(x) || [...inTrip].some((u) => u !== id && (k.things[u]?.parent === x || k.things[x]?.parent === u));
     // the scheduler's own test (openAlternative): suits the guest in the trip's month, a side trip of at most sideTripMax
     const alt = openAlternative(t, days[0].stop, { ...p, month: it.month }, k, data, (x) => !clash(x));
     const guard = guarded(it, p);

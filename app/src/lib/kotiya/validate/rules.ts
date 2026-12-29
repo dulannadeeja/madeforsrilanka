@@ -95,12 +95,16 @@ function standIns(id: string, k: Knowledge): Set<string> {
   return out;
 }
 /** A must-do is done as another thing: the stand-in is planned, is one of its open alternatives, and the reason is true ("closed":
- * closed on every day it could be done, or closed on some and no open day fits it). */
+ * closed on every day it could be done, or closed on some and no open day fits it). The stand-in is there for this must-do only:
+ * not another of the guest's must-dos, and not claimed by a second substitution (Dulan 2026-12-29, "No second safari": a closed
+ * must-do is never kept by a thing planned for another reason). */
 export function swapKept(it: Itinerary, k: Knowledge, g: Guest, m: string): boolean {
   const t = k.things[m];
   if (!t) return false;
   const inTrip = plannedIds(it);
-  return (it.substitutions ?? []).some((s) => s.ref === m && s.kind === "mustDo" && inTrip.has(s.replacedBy) && standIns(m, k).has(s.replacedBy)
+  const subs = (it.substitutions ?? []).filter((s) => s.kind === "mustDo");
+  const own = (x: string) => !g.mustDo.includes(x) && new Set(subs.filter((s) => s.replacedBy === x).map((s) => s.ref)).size === 1;
+  return subs.some((s) => s.ref === m && inTrip.has(s.replacedBy) && own(s.replacedBy) && standIns(m, k).has(s.replacedBy)
     // closed: on every day it could be done, or on some of them while no open day fits it (audit D review, minor 1)
     && (reasonTrue(s.reason, t, it, g) || (s.reason === "closed" && noOpenDayFits(t, it, k, g, s.replacedBy))));
 }
@@ -545,8 +549,8 @@ export const HARD: HardRule[] = [
     check: (it, k) => Object.entries(nightsAt(it)).filter(([id, n]) => k.stops[id]?.kind === "beach" && n > SOFT.beachStay.value).map(([id]) => id),
   },
   {
-    id: "mustDoKept", kind: "hard", ref: "H12", decided: "S09-12; decisions.md 2026-12-19 (Dulan, WP0 question 4: an Ayurveda treatment named as a must-do needs no Ayurveda tile); decisions.md 2026-12-28 (Dulan, audit D, \"Plan Yala on open day\")",
-    says: "Every must-do thing is planned in the days, or done as one of its open alternatives (a typed substitution, its stand-in planned, its reason true), or the trip gives a typed reason that holds (a stay at a stop of the same id does not count; free text never counts). \"Closed\" holds only when the must-do is closed on every day it could be done, each day by its own date (audit D), or, for a stand-in, closed on some of them while no open day of the trip takes it within the hard limits (audit D review: the alternative only when no open day fits). \"Only with the Ayurveda tile\" holds only for a stand-in treatment, never for the treatment the guest named. \"Does not fit\" holds only when no day of the trip takes the thing within the hard limits (audit B, 2026-12-28).",
+    id: "mustDoKept", kind: "hard", ref: "H12", decided: "S09-12; decisions.md 2026-12-19 (Dulan, WP0 question 4: an Ayurveda treatment named as a must-do needs no Ayurveda tile); decisions.md 2026-12-28 (Dulan, audit D, \"Plan Yala on open day\"); decisions.md 2026-12-29 (Dulan, \"No second safari\")",
+    says: "Every must-do thing is planned in the days, or done as one of its open alternatives (a typed substitution, its stand-in planned, its reason true; the stand-in is not another of the guest's must-dos and stands in for this must-do only), or the trip gives a typed reason that holds (a stay at a stop of the same id does not count; free text never counts). \"Closed\" holds only when the must-do is closed on every day it could be done, each day by its own date (audit D), or, for a stand-in, closed on some of them while no open day of the trip takes it within the hard limits (audit D review: the alternative only when no open day fits). \"Only with the Ayurveda tile\" holds only for a stand-in treatment, never for the treatment the guest named. \"Does not fit\" holds only when no day of the trip takes the thing within the hard limits (audit B, 2026-12-28).",
     check: (it, k, g) => {
       // a must-do is a thing: planned in the days, never "kept" by a stay at a stop of the same id (final review M1); else a typed
       // substitution whose stand-in is planned, or a typed reason that holds (WP1-05, audit A04)

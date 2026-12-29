@@ -270,10 +270,13 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     // each day by its own date), never the alternative (audit D, Dulan 2026-12-28, "Plan Yala on open day")
     const closed = !!t && plannable(t) && shut(t);
     const alts: string[] = t?.openInstead ?? [];
-    const id = suitable(t, p, false) && !closed ? m : closed ? alts.find((x) => pool.has(x)) : undefined;
+    // a stand-in is never a thing already planned, nor another of the guest's must-dos (it is planned for itself): a closed
+    // must-do is not kept by a thing that is in the trip for another reason (Dulan 2026-12-29, "No second safari")
+    const free = (x: string) => !used.includes(x) && !p.mustDo.includes(x);
+    const id = suitable(t, p, false) && !closed ? m : closed ? alts.find((x) => pool.has(x) && free(x)) : undefined;
     pool.delete(m);
     if (id) pool.delete(id);
-    if (id && (used.includes(id) || (!clash(id) && (place(id, false) || place(id, true))))) {
+    if (id && ((id === m && used.includes(id)) || (!clash(id) && (place(id, false) || place(id, true))))) {
       // the checker's mustDoKept reads the typed record (WP1-05); the line is for people
       if (id !== m) {
         substitutions.push({ kind: "mustDo", ref: m, replacedBy: id, reason: "closed", authority: "rule" });
@@ -288,7 +291,7 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     if (id === m && t && doable(t).some((d) => { const mo = monthAt(d); return mo != null && closedIn(t, mo); })) {
       const stops = r.bases.map((b) => b.stop).filter((b) => listedAt(t, b));
       const ok = (x: string, b: string) => suitable(k.things[x], p, false) && openAt(k.things[x], b) && thingLoad(x, b, data).drive <= 2 * SOFT.sideTripMax.value;
-      const alt = alts.find((x) => !clash(x) && !used.includes(x) && stops.some((b) => ok(x, b)));
+      const alt = alts.find((x) => !clash(x) && free(x) && stops.some((b) => ok(x, b)));
       if (alt) {
         const added = stops.filter((b) => ok(alt, b) && !cand[b].has(alt));
         added.forEach((b) => cand[b].add(alt));

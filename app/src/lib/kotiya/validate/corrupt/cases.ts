@@ -359,6 +359,8 @@ export const CASES: Case[] = [
   C("swap-open-month", "swap", "mustDoKept", "the trip moved to July, when Minneriya is open: 'closed' is false", ({ it, g }) => { it.month = 6; g.month = 6; }),
   C("swap-substitution-gone", "swap", "mustDoKept", "the substitution is removed", ({ it }) => { it.substitutions = []; }),
   C("swap-free-text", "swap", "mustDoKept", "the substitution replaced by free text", ({ it }) => { it.substitutions = []; it.provisional.push("Minneriya is closed, Hurulu instead"); }),
+  // a closed must-do is never kept by a thing planned for another reason (Dulan 2026-12-29, "No second safari")
+  C("swap-standin-own-mustdo", "swap", "mustDoKept", "Minneriya 'done as' Hurulu, which the guest also named as a must-do (planned for itself)", ({ g }) => { g.mustDo = [...g.mustDo, "hurulu"]; }),
   C("needs-toohard-no-need", "needs", "mustDoKept", "Sigiriya 'too hard', but the guest has no walking need", ({ g }) => { g.needs = []; }),
   C("kids-adults-only", "kids", "mustDoKept", "Ella Rock 'not for kids', but the guests are 40, 38 and 13", ({ g }) => { g.ages = [40, 38, 13]; }),
   C("kids-record-gone", "kids", "mustDoKept", "Ella Rock's record removed", ({ it }) => { it.unresolved = []; }),
