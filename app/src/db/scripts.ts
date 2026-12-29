@@ -3,6 +3,7 @@
  *   migrate  create or update the tables
  *   seed     load the mockup samples (replaces content, never bookings)
  *   setup    migrate, then seed only if there are no trips yet. Runs on every Vercel build; skips when DATABASE_URL is not set.
+ *   publish  publish Kotiya 2.0's knowledge from the tables (WP2-01): only when the data check passes. PUBLISHED_BY=<role or first name>
  */
 import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
@@ -10,6 +11,7 @@ import postgres from "postgres";
 import * as schema from "./schema";
 import { seed } from "./seed/seed";
 import { count } from "drizzle-orm";
+import { publishKnowledge } from "../lib/kotiya/knowledge/publish";
 
 async function main() {
   const cmd = process.argv[2];
@@ -26,7 +28,12 @@ async function main() {
     else console.log("setup: tables ready, content kept (" + n + " trips)");
   } else if (cmd === "migrate") await migrate(db, { migrationsFolder: "src/db/migrations" });
   else if (cmd === "seed") await seed(db);
-  else throw new Error("Use: migrate | seed | setup");
+  else if (cmd === "publish") {
+    const by = process.env.PUBLISHED_BY?.trim();
+    if (!by) throw new Error("Set PUBLISHED_BY first (who publishes: a role or a first name)");
+    const r = await publishKnowledge(db, by);
+    console.log(r.published ? `published knowledge ${r.version}${r.newSnapshot ? " (new copy)" : " (an earlier copy)"}` : `knowledge ${r.version} is already published`);
+  } else throw new Error("Use: migrate | seed | setup | publish");
   await sql.end();
   console.log(cmd, "done");
 }
