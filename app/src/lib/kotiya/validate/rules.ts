@@ -1,8 +1,8 @@
 // The hard rules of the independent checker (plan 2026-12-17, task 4). Each rule reads only the
 // Itinerary, the Knowledge and the Guest: it never calls the engine that built the trip (S10-06).
 import type { CommitKind, Itinerary, ItineraryDay, MissReason, Substitution, Unresolved } from "../types";
-import { CHILD_UNDER, closedIn, kidsOk, plannable, type Knowledge, type KStop, type KThing } from "../knowledge/types";
-import { monthOfDay } from "../dates";
+import type { Knowledge, KStop, KThing } from "../knowledge/types";
+import { YOUNG_CHILD, childFine, dayMonth, offered, shutIn } from "./facts";
 import { SOFT } from "../rules/soft";
 // The checker's own day counting and road lookup (WP1-07, audit A10): never the builder's day-load.ts or schedule/load.ts.
 import { DAY_MAX, DRIVE_MAX, TRAIN, TRAIN_TO, dayCost, findLeg, legMinutes, roadLegs, roadMinutes, thingCost, trainMinutes } from "./count";
@@ -53,7 +53,7 @@ const plannedIds = (it: Itinerary) => new Set(it.days.flatMap((d) => d.items.fil
 /**
  * Closed on every day the thing could be done (audit D; Dulan 2026-12-28, "Plan Yala on open day"): the checker's own count of the
  * days: not the flight home, not the free day; the night's stop lists the thing (at any distance), or on a move day after day 1 the
- * stop left lists it; with no such day, every such day of the trip. Each day by its own date (monthOfDay); a day of unknown month
+ * stop left lists it; with no such day, every such day of the trip. Each day by its own date (dayMonth); a day of unknown month
  * is open. So a must-do closed on arrival but open on a later day at its stop is not "closed": it must be planned there, and a
  * stand-in for it is refused.
  */
@@ -64,7 +64,7 @@ const daysFor = (t: KThing, it: Itinerary) => {
   const at = usable.filter((d) => listed(d.stop) || (!!d.from && d.from !== d.stop && d.n > 1 && listed(d.from)));
   return at.length ? at : usable;
 };
-const closedOn = (t: KThing, it: Itinerary, d: ItineraryDay) => { const m = monthOfDay(it.start, it.month, d.n); return m != null && closedIn(t, m); };
+const closedOn = (t: KThing, it: Itinerary, d: ItineraryDay) => { const m = dayMonth(it.start, it.month, d.n); return m != null && shutIn(t, m); };
 const shutOnTrip = (t: KThing, it: Itinerary) => { const ds = daysFor(t, it); return ds.length > 0 && ds.every((d) => closedOn(t, it, d)); };
 /** Closed on some day it could be done, and it fits on none of the others: the open days do not take it (audit D review, minor 1;
  * Dulan 2026-12-28, the alternative "only when no open day fits"). Proved on the trip's own days without the stand-in (the place
@@ -82,7 +82,7 @@ const tooHardFor = (t: KThing, g: Guest) => { const n = g.needs ?? []; return (n
 function reasonTrue(r: MissReason | Substitution["reason"], t: KThing, it: Itinerary, g: Guest): boolean {
   if (r === "closed") return shutOnTrip(t, it);
   if (r === "age") return t.minAge != null && youngestOf(g) < t.minAge;
-  if (r === "kids") return !kidsOk(t, g.ages);
+  if (r === "kids") return !childFine(t, g.ages);
   if (r === "tooHard") return tooHardFor(t, g);
   return false;
 }
@@ -113,7 +113,7 @@ export function swapKept(it: Itinerary, k: Knowledge, g: Guest, m: string): bool
 }
 /**
  * A chip's other reasons, proved from the data and the trip's own days (WP1-10 gaps, 2026-12-29; they were taken as given). The
- * chip's places on this trip: plannable things of the chip near a stay's stop (at the stop, or a side trip of at most sideTripMax).
+ * chip's places on this trip: offered things of the chip near a stay's stop (at the stop, or a side trip of at most sideTripMax).
  * - noPlaceOnRoute: there are none.
  * - noOpenPlace: there are some, and each is closed on every day it could be done: a day (not the flight home, not the free day)
  *   whose night's stop has it near, or a move day after day 1 that leaves such a stop (with no such day, every such day of the
@@ -123,7 +123,7 @@ export function swapKept(it: Itinerary, k: Knowledge, g: Guest, m: string): bool
  */
 function chipReasonTrue(r: MissReason, chip: string, it: Itinerary, k: Knowledge, g: Guest): boolean {
   const stops = new Set(it.stays.map((s) => s.stop));
-  const near = Object.values(k.things).filter((t) => t.chip != null && `chip-${t.chip}` === chip && plannable(t) && [...stops].some((s) => nearStay(t, s)));
+  const near = Object.values(k.things).filter((t) => t.chip != null && `chip-${t.chip}` === chip && offered(t) && [...stops].some((s) => nearStay(t, s)));
   if (r === "noPlaceOnRoute") return near.length === 0;
   const last = it.days[it.days.length - 1];
   const days = it.days.filter((d) => d !== last && !d.items.some((i) => i.kind === "free"));
@@ -134,7 +134,7 @@ function chipReasonTrue(r: MissReason, chip: string, it: Itinerary, k: Knowledge
   };
   const open = near.filter((t) => !shut(t));
   if (r === "noOpenPlace") return near.length > 0 && open.length === 0;
-  const forGuest = (t: KThing) => !(t.minAge != null && youngestOf(g) < t.minAge) && kidsOk(t, g.ages) && !tooHardFor(t, g)
+  const forGuest = (t: KThing) => !(t.minAge != null && youngestOf(g) < t.minAge) && childFine(t, g.ages) && !tooHardFor(t, g)
     && !(t.tags.ayur === "primary" && !(g.tiles ?? []).includes("ayur") && !g.mustDo.includes(t.id));
   if (r === "notForGroup") return open.length > 0 && !open.some(forGuest);
   return false;
@@ -149,8 +149,8 @@ function missTrue(u: Unresolved, it: Itinerary, k: Knowledge, g: Guest): boolean
   if (u.kind === "chip") return chipReasonTrue(u.reason, u.ref, it, k, g);
   if (u.kind !== "mustDo") return true;
   const t = k.things[u.ref];
-  if (u.reason === "notOffered") return !t || !plannable(t);
-  if (!t || !plannable(t)) return false;
+  if (u.reason === "notOffered") return !t || !offered(t);
+  if (!t || !offered(t)) return false;
   if (u.reason === "closed") return shutOnTrip(t, it);
   // every reason is about the thing that was tried: the must-do, or its open alternative (`via`) when it is closed; a `via` that is
   // not a stand-in of the must-do, or with the must-do open on the trip, makes the record false (gate review I1: checked first)
@@ -202,7 +202,7 @@ const nearStay = (t: KThing, s: string) => {
   return t.stop === s || (t.driveStop === s && (t.driveMinutes ?? Infinity) <= max) || (t.drives[s] ?? Infinity) <= max;
 };
 /**
- * No thing whose main tag is the tile is near any stay and open for this guest on the trip (plannable, age, kids, walking).
+ * No thing whose main tag is the tile is near any stay and open for this guest on the trip (offered, age, kids, walking).
  * A thing whose main tag is Ayurveda counts only for a guest who picked Ayurveda (the checker's own copy of the scheduler's rule;
  * WP1-12 review: builder and checker agree). Open or closed per day (audit D review, minor 3): a thing counts as near when it is near
  * a stay's stop and open on some day of the trip at that stop (not the flight home), each day by its own date; a day of unknown month
@@ -212,9 +212,9 @@ function tileNoneNear(it: Itinerary, k: Knowledge, g: Guest, tile: string): bool
   const stops = new Set(it.stays.filter((s) => s.nights > 0).map((s) => s.stop));
   const last = it.days[it.days.length - 1];
   const days = it.days.filter((d) => d !== last && stops.has(d.stop));
-  return !Object.values(k.things).some((t) => t.tags[tile] === "primary" && plannable(t)
-    && !(t.minAge != null && youngestOf(g) < t.minAge) && kidsOk(t, g.ages) && !tooHardFor(t, g) && !(t.tags.ayur === "primary" && !(g.tiles ?? []).includes("ayur"))
-    && days.some((d) => { const m = monthOfDay(it.start, it.month, d.n); return nearStay(t, d.stop) && !(m != null && closedIn(t, m)); }));
+  return !Object.values(k.things).some((t) => t.tags[tile] === "primary" && offered(t)
+    && !(t.minAge != null && youngestOf(g) < t.minAge) && childFine(t, g.ages) && !tooHardFor(t, g) && !(t.tags.ayur === "primary" && !(g.tiles ?? []).includes("ayur"))
+    && days.some((d) => { const m = dayMonth(it.start, it.month, d.n); return nearStay(t, d.stop) && !(m != null && shutIn(t, m)); }));
 }
 /** The tile's typed record is true: "noStop" only when the stop is missing; "noneNear" and "noFit" only with the stop (or no stop
  * kind) and no planned thing for it; "noneNear" also only when nothing for it is near. "noFit" is taken as given (needs the search). */
@@ -303,7 +303,7 @@ function slotsFor(t: KThing): number[] {
 
 /**
  * Audit B (2026-12-28): "does not fit" (noFit) is tested on the trip's own days, with the checker's own counts. A thing fits a day
- * when the guest may do it (plannable, open in the trip's month and on that day, ages, children, walking, the Ayurveda tile), it is
+ * when the guest may do it (offered, open in the trip's month and on that day, ages, children, walking, the Ayurveda tile), it is
  * not in the trip and no variant of it is, and the day takes it: not the free day and not the flight home; listed at the night's
  * stop (a must-do at any distance, else at most sideTripMax), or, on a moving day after day 1, at the stop the day leaves (the
  * train: only on the day into Ella); the day stays within the caps (the hard limits, or the guest's pace: its day and drive caps,
@@ -324,14 +324,14 @@ const capsOf = (g: Guest, hard: boolean): Caps => {
 };
 /** The guest may do the thing (the checker's own reading of the guest's answers). */
 // open or closed is judged per day (dayTakes), not by the arrival month (audit B review, minor 2; audit D)
-const mayDo = (t: KThing, g: Guest) => plannable(t) && !(t.minAge != null && youngestOf(g) < t.minAge)
-  && kidsOk(t, g.ages) && !tooHardFor(t, g) && !(t.tags.ayur === "primary" && !(g.tiles ?? []).includes("ayur") && !g.mustDo.includes(t.id));
+const mayDo = (t: KThing, g: Guest) => offered(t) && !(t.minAge != null && youngestOf(g) < t.minAge)
+  && childFine(t, g.ages) && !tooHardFor(t, g) && !(t.tags.ayur === "primary" && !(g.tiles ?? []).includes("ayur") && !g.mustDo.includes(t.id));
 /** The day takes the thing (see above). `far`: listed at any distance (a must-do the guest named). */
 function dayTakes(it: Itinerary, d: ItineraryDay, t: KThing, k: Knowledge, caps: Caps, far: boolean, must: ReadonlySet<string>): boolean {
   const last = it.days[it.days.length - 1];
   if (d === last || d.items.some((i) => i.kind === "free")) return false;
-  const m = monthOfDay(it.start, it.month, d.n);
-  if (m != null && closedIn(t, m)) return false;
+  const m = dayMonth(it.start, it.month, d.n);
+  if (m != null && shutIn(t, m)) return false;
   const move = !!d.from && d.from !== d.stop;
   const at = (s: string) => t.stop === s || (far ? t.driveStop === s || s in t.drives : nearStay(t, s));
   if (t.id === TRAIN ? !(move && d.n > 1 && d.stop === TRAIN_TO) : !(at(d.stop) || (move && d.n > 1 && !!d.from && at(d.from)))) return false;
@@ -527,12 +527,12 @@ export const HARD: HardRule[] = [
       // WP1-02 (A01): each day is judged by its own month (from the start date); with no start date every day is it.month
       const bad = new Set<string>();
       for (const d of it.days) {
-        const m = monthOfDay(it.start, it.month, d.n);
+        const m = dayMonth(it.start, it.month, d.n);
         if (m == null) continue;
         for (const x of d.items) {
           const t = k.things[x.thing];
           // Kotiya 2 month rows win (rafting is open all year, Dulan 2026-12-17); Kotiya 1 months are the fallback
-          if (t && closedIn(t, m)) bad.add(x.thing);
+          if (t && shutIn(t, m)) bad.add(x.thing);
         }
         if (k.stops[d.stop]?.months[m]?.closed) bad.add(d.stop);
       }
@@ -552,8 +552,8 @@ export const HARD: HardRule[] = [
   },
   {
     id: "kidsOnly", kind: "hard", ref: "H08", decided: "S09-07; carry-over row 90 (Kotiya 1 planner addOk); decisions.md 2026-12-18 (final review I2; builder, to confirm with Dulan)",
-    says: `With a guest under ${CHILD_UNDER}, every thing in the trip is good with kids, or has a minimum age the youngest guest meets. Unknown is not safe.`,
-    check: (it, k, g) => [...new Set(thingsOf(it).filter((x) => x.id !== "free").map((x) => x.id))].filter((id) => k.things[id] && !kidsOk(k.things[id], g.ages)),
+    says: `With a guest under ${YOUNG_CHILD}, every thing in the trip is good with kids, or has a minimum age the youngest guest meets. Unknown is not safe.`,
+    check: (it, k, g) => [...new Set(thingsOf(it).filter((x) => x.id !== "free").map((x) => x.id))].filter((id) => k.things[id] && !childFine(k.things[id], g.ages)),
   },
   {
     id: "beachStay", kind: "hard", ref: "C02", decided: "decisions.md 2026-12-11",
@@ -635,7 +635,7 @@ export const HARD: HardRule[] = [
   {
     id: "plannableOnly", kind: "hard", ref: "H17", decided: "decisions.md 2026-12-18 (unknown is never free, open or safe; builder, to confirm with Dulan)",
     says: "Every thing in the trip is live, has checked facts and is offered as paid or discovery.",
-    check: (it, k) => [...new Set(it.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing)))].filter((id) => !k.things[id] || !plannable(k.things[id])),
+    check: (it, k) => [...new Set(it.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing)))].filter((id) => !k.things[id] || !offered(k.things[id])),
   },
   {
     id: "variantOnce", kind: "hard", ref: "C08", decided: "decisions.md 2026-12-18 (variants; builder, to confirm with Dulan)",

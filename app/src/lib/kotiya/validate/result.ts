@@ -4,7 +4,8 @@
 // The single-trip rules take "another option has it" and "needs more nights" as given (corrupt/cases.ts LIMITS): one trip cannot
 // prove them. Here the other shown options are known, so these records are tested.
 import type { Itinerary } from "../types";
-import { plannable, type Knowledge, type KThing } from "../knowledge/types";
+import type { Knowledge, KThing } from "../knowledge/types";
+import { offered } from "./facts";
 import { dayCost } from "./count";
 import { hasFirstTileStop, type Guest } from "./rules";
 import { validate, type Violation } from "./validate";
@@ -65,7 +66,7 @@ function mustLine(it: Itinerary, k: Knowledge, g: Guest, m: string): Line | null
   const swap = (it.substitutions ?? []).find((x) => x.kind === "mustDo" && x.ref === m && ids.has(x.replacedBy));
   if (swap) return { key: swap.reason === "closed" ? "mustDoSwapped" : swap.reason === "noOpenDay" ? "mustDoSwappedNoDay" : "mustDoSwappedGroup", params: { thing, other: nameOf(k, swap.replacedBy) } };
   const t = k.things[m];
-  if (!t || !plannable(t)) return { key: "mustDoNotOffered", params: { thing } };
+  if (!t || !offered(t)) return { key: "mustDoNotOffered", params: { thing } };
   const u = it.unresolved.find((x) => x.kind === "mustDo" && x.ref === m);
   if (!u) return { key: "mustDoMissing", params: { thing } };
   if (u.via != null || u.reason === "closed") return { key: "mustDoClosed", params: { thing } };
