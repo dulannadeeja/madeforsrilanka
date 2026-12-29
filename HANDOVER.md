@@ -1,4 +1,4 @@
-# Handover: MadeForSriLanka (2026-12-20)
+# Handover: MadeForSriLanka (2026-12-29)
 
 For the next Claude session (or person). Read this first, then `AGENTS.md`, then `app/AGENTS.md`.
 
@@ -29,13 +29,13 @@ Change order: `decisions.md` → `website/DESIGN.md` → `app/`.
 
 | Item | State |
 | --- | --- |
-| Current work | **Kotiya 2.0, WP1 (correctness)**, on branch `feat/kotiya-2-wp1`, pushed. Worktree used: `/home/user/mfsl-p3` |
+| Current work | **Kotiya 2.0, WP1 (correctness) is complete**, pending the independent gate review and Dulan's merge of PR #126 (branch `feat/kotiya-2-wp1`, pushed). WP1 is the correctness layer: it makes trips honest and checkable. It is **not** the finished 17-stage intelligence engine; most intelligence stages are still Partial or Missing (`04-trace-169-summary.md`) and are WP2–WP6 |
 | Branch vs `development` | The WP0 report (`research/kotiya-2/wp0/`), Dulan's WP0 answers, WP1-01 to WP1-16. **Pull request #126 is open** (target `development`; Dulan merges); new WP1 commits are pushed to the same branch |
 | Merged earlier | PRs #121–#125: Kotiya 1 clean-up and freeze, Kotiya 2.0 phases 1–3 (the new engine in `app/src/lib/kotiya/`) |
 | Live site | Still runs **Kotiya 1**. No guest page uses Kotiya 2.0 yet |
 | Database | Neon. It was **over its quota** on 2026-12-19: the live `/plan` gave an error 500. Fixing it is Dulan's action (plan or quota), not ours. The live database is never re-seeded |
-| Tests | `npm run check` passes (WP1-16 review; run in parts: lint and types; `src/lib/kotiya`, 37 files, 692 tests; the rest, 85 files, 1,185 tests); `npm run build` passes; benchmarks 31/31 for the right reason, 31/31 keep the must-do |
-| Speed | Kotiya 2.0 on the 766-answer test grid (WP1-16 review): half the plans under about 335 ms, slowest about 2.0 s (35-night trips, no must-do; the same answers take 1.6–1.7 s at both 1d77886 and now when timed alone, so machine load, not the change); target under 2 s, close at 35 nights |
+| Tests | WP1 gate (2026-12-29, `research/kotiya-2/wp0/10-wp1-evidence.md`): lint and types pass; Kotiya 2.0 engine 683 tests in 44 files (4 batches); the rest of `src/lib` 874; other folders 311; `npm run build` passes. Each batch under 3 minutes |
+| Speed | Slowest answer on the gate grids 4.67 s (the sweep's family Galle + Bentota + Mirissa case, a cut search that goes on to the longer budget, Dulan "Up to 5 seconds"); the known slow normal answer (C-M1) 2.3 s, for WP2-03 budget calibration |
 | Booking | Closed on the live site until `BOOKING_OPEN=1`. PayHere in test mode |
 | Trips | 31+ live trips. Hotels, prices, tickets, treatments are **samples** |
 
@@ -78,7 +78,8 @@ Kotiya was **unfrozen on 2026-12-16** only for the Kotiya 2.0 rebuild in `app/sr
 | Audit I | Hotfix done | `loadKnowledge` reads its 11 tables in one read-only REPEATABLE READ transaction (always closed, also on a failed read); `regression/audit-i-snapshot.test.ts`. The published, immutable knowledge version is WP2-01 |
 | Checker gaps | Done | WP1-10 limits and audit B leftovers closed (2026-12-29): `onceATrip` (no thing on two days), `startMonth` (start date real, its month, the guest's date and month), a chip's noOpenPlace / notForGroup / noPlaceOnRoute proved from the data and the days (planner's noOpenPlace per day too). T5: unknown effort counts as easy (Dulan 2026-12-29, "Treat as easy"), pinned (also a NULL effort read from the database). A second Udawalawe safari for a closed Yala: Kotiya 1 only; Kotiya 2.0 never plans an activity twice (Dulan 2026-12-29, "No second safari"; answered); a closed must-do is never kept by a stand-in already planned or named as another must-do, in the planner and the checker (rules 2.27.0, algorithm 2.25.0; 0 answers changed). Reasons that need the search: WP2-05 (`07-defects.md` §8). All grids: 0 honest results refused (rules 2.26.0, algorithm 2.24.0) |
 | Audit status | | A approved behaviour; B, C, D, E, G fixed; F needed part done, rest deferred (WP2-03 / WP5); H deferred (WP2-01/02/05); I hotfix done, published snapshot deferred (WP2-01). Details: `07-defects.md` §7 |
-| **Next** | | **WP1 acceptance gate** (independent review of the audit fixes, full regression), then WP2 (canonical contracts, immutable knowledge snapshots, deterministic replay, controlled candidate changes) |
+| Registers | Updated | `03-trace-207.csv` (207 requirements: 66 Verified, 4 Implemented-untested, 66 Partial, 63 Missing, 8 Conflict/clarify) and `04-trace-169.csv` (169 decisions: 3 Verified, 1 Implemented-untested, 120 Partial, 38 Missing, 1 Incorrect, 6 Conflict/clarify); judged at 4dfea83, with the supervisor rulings and b6f1b38 / 1078d19 applied at the gate |
+| **Next** | | WP1 gate review, then Dulan's merge. Then **WP2**: canonical contracts, an immutable published knowledge snapshot (WP2-01), objective synthesis, deterministic replay, controlled candidate changes with id and revision (audit H), search evidence for reasons (WP2-05), budget calibration (WP2-03). Gate evidence: `10-wp1-evidence.md`; choices for Dulan: `08-owner-confirm.md`; east coast design: `09-east-coast-design.md` |
 
 **Owner answers that WP1 follows** (decisions.md 2026-12-19): Q5 must-do vs first choice → show both (Best match keeps the must-do, another option keeps the first choice; done in WP1-16). Q6 asked stop does not fit → Best match keeps the nights without the stop, another option adds the nights (WP1-14). Q7 an Ayurveda treatment named as a must-do is planned even without the Ayurveda tile (done in WP1-16).
 
@@ -96,12 +97,12 @@ Note: `npm run check` can show one timing failure ("14 nights … < 2000 ms") wh
 
 | Item | Note |
 | --- | --- |
-| Builder lines to confirm | decisions.md 2026-12-19 (WP1-01 input checks) and 2026-12-20 (WP1-04 time line; WP1-05: "does not fit" taken as given, the free day keeps no extra). Also: stops with no season data = always open (same rule as things). WP1-16 (2026-12-28): 5 builder choices (most must-dos; chips after the first choice; same nights; "another option has it"; a stand-in treatment still needs the tile). Audit G (2026-12-28): a shipped option that fails the final check is dropped; a failing Best match shows no option. Audit B: noFit proved on the trip's days (a minimum check). Audit C: the work count (1 unit about 1 ms). Audit D: "a day it could be done"; the stand-in when no open day fits; must-dos before the first choice; "nothing near" per day. Audit E: fixed times on the road never share a slot. Checker gaps: onceATrip, startMonth, the chip reasons |
+| Builder lines to confirm | All WP1 builder choices "to confirm with Dulan", with a guest example and a recommended answer, are on one page: `research/kotiya-2/wp0/08-owner-confirm.md` (29 rows), with the open owner questions (who scores quality Q13.9/Q16.6, stops with no month rows R10.11, `mustFirst`, the 4 day-trip times, the season draft) |
 | Season draft for 68 things | `research/kotiya-2/season-68/`: approve before it goes into the database; a possible Wasgamuwa closure 1 Sep–15 Oct is to check |
 | Pull request for `feat/kotiya-2-wp1` | Only when Dulan says yes |
 | Neon quota | The live `/plan` page fails until the database is back |
 | Times at the place for 4 day trips | Dulan 2026-12-28: "I will give the times". Ratnapura gem mines (6 h from Colombo), Mannar (6 h from Anuradhapura), Knuckles trek (8 h from Kandy), waterfalls by 4×4 (7 h, south coast): their labels include the road, so they are marked `experiences.road_included` (migration 0068) as an interim. When the times come: **one** migration sets `minutes` and clears `road_included` for the 4 together (never one without the other; reviewer, 2026-12-28), and the seed the same |
-| N10: east coast in short trips | How many stops a short trip may have, so it can reach the east coast (Arugam Bay at about 7 nights; today it needs 10, Trincomalee 16). Dulan 2026-12-28: after WP1 ("okay, look at it after WP1"). No code change yet |
+| N10: east coast in short trips | Design ready, not built: `research/kotiya-2/wp0/09-east-coast-design.md` (new route rows in the data, no special code; WP3). Its 6 questions are on `08-owner-confirm.md` §3. Dulan 2026-12-28: after WP1 |
 | Later owner questions | Q1 rollout (before WP7), Q3 season source (WP3), Q4 meaning of "Slower pace" (WP5); `05-plan.md` §14 has the recommended answers |
 | Operator data | Yala's September closure dates; Minneriya or Kaudulla by month; Arugam Bay surf safety; teen age limits for surf and the Ella zipline; Negombo hotels for Soft Landing |
 | Real hotels, prices, tickets, treatments, costs | Owner. Each is a data change (a migration that also fills existing rows) |
