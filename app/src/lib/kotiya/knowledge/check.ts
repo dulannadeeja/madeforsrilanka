@@ -5,6 +5,42 @@ import type { Knowledge } from "./types";
 const OPEN_SCORE = 50; // a stop "open" in a month scores at least this and is not closed (same rule as the drafts test)
 const MAX_LEG = 360; // minutes: the longest road a new stop may need to reach a neighbour
 const BEACH_MIN_THINGS = 5; // Coastal Living needs at least this many live things
+// a map point inside Sri Lanka (the database has the same box, experiences_point_check; builder, to confirm with Dulan)
+const SRI_LANKA = { lat: [5.85, 9.9], lng: [79.5, 81.95] } as const;
+// a side trip of at least this long whose point is this close (straight km per hour of driving) is worth a look
+const SLOW_MIN = 60;
+const SLOW_KMH = 8;
+const FAST_KMH = 45; // faster than this in a straight line is not possible on Sri Lankan roads
+
+const inSriLanka = (lat: number, lng: number) =>
+  lat >= SRI_LANKA.lat[0] && lat <= SRI_LANKA.lat[1] && lng >= SRI_LANKA.lng[0] && lng <= SRI_LANKA.lng[1];
+
+/** Straight-line km between two map points. */
+const km = (a: number, b: number, c: number, d: number) => {
+  const r = Math.PI / 180;
+  const x = Math.sin(((c - a) * r) / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(((d - b) * r) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(x));
+};
+
+/**
+ * Data worth a person's look, not refused (Dulan, 2026-12-29): a map point that does not fit its nearest stop's drive
+ * minutes. Mountain roads are slow, so this only warns. Things whose label includes the road are left out.
+ */
+export function knowledgeWarnings(k: Knowledge): string[] {
+  const out: string[] = [];
+  for (const [id, th] of Object.entries(k.things)) {
+    const s = th.driveStop ? k.stops[th.driveStop] : null;
+    if (th.roadIncluded || !th.driveMinutes || !s || s.lat == null || s.lng == null || th.lat == null || th.lng == null)
+      continue;
+    const dist = km(th.lat, th.lng, s.lat, s.lng);
+    const kmh = (dist / th.driveMinutes) * 60;
+    if ((th.driveMinutes >= SLOW_MIN && kmh < SLOW_KMH) || kmh > FAST_KMH)
+      out.push(
+        `pointFitsStop: ${id} is ${dist.toFixed(1)} km in a straight line from ${th.driveStop} but ${th.driveMinutes} minutes`,
+      );
+  }
+  return out;
+}
 
 export function checkKnowledge(k: Knowledge): string[] {
   const out: string[] = [];
@@ -80,6 +116,14 @@ export function checkKnowledge(k: Knowledge): string[] {
     // minutes of driving (Dulan, 2026-12-29); hidden things too, as a trip day may still have one
     if (th.driveStop != null && (th.lat == null || th.lng == null))
       out.push(`mapPointWithDriveStop: ${id} has a nearest stop (${th.driveStop}) but no map point`);
+    // where it happens (Dulan, 2026-12-29): at a place needs a map point; where the guest stays has no place at all
+    const stay = th.placeKind === "stay";
+    if (!stay && (th.lat == null || th.lng == null))
+      out.push(`placeHasPoint: ${id} happens at a place but has no map point`);
+    if (stay && (th.lat != null || th.lng != null || th.driveStop != null))
+      out.push(`stayHasNoPlace: ${id} happens where the guest stays but has a map point or a nearest stop`);
+    if ((th.lat == null) !== (th.lng == null) || (th.lat != null && !inSriLanka(th.lat, th.lng!)))
+      out.push(`pointInSriLanka: ${id} has the map point ${th.lat}, ${th.lng}`);
     if (!th.live) continue;
     const feelings = Object.entries(th.tags)
       .filter(([tag, v]) => v === "primary" && k.tags[tag]?.kind === "feeling")

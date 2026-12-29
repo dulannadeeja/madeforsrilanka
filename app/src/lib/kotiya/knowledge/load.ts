@@ -148,6 +148,7 @@ function toThings(
       driveMinutes: e.driveMinutes ?? null,
       lat: e.lat ?? null,
       lng: e.lng ?? null,
+      placeKind: e.placeKind === "stay" ? "stay" : "place",
       monthScores: {},
       tags: {},
       offer: e.offer as KThing["offer"],

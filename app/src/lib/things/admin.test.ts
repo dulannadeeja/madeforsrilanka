@@ -18,7 +18,7 @@ import { hideThing, isThingUsed, removeThing, renameThing, showThing, thingIdsIn
 
 /** The full safety set for things to do (Dulan, 2026-12-05): packages must never break. Sample data only. */
 const guest = { name: "Sample Guest", wa: "+44 7000 000000", email: "sample@example.com", method: "bank_transfer" as const, country: "", wish: null };
-const newThing = async (id: string) => (await getDb()).insert(t.experiences).values({ id, name: "Sample " + id, placeLabel: "Sample place" });
+const newThing = async (id: string) => (await getDb()).insert(t.experiences).values({ id, name: "Sample " + id, placeLabel: "Sample place", lat: 7.29, lng: 80.64 }); // a sample point near Kandy: a thing at a place needs one (migration 0069)
 /** Runs a raw SQL statement and returns the database's error message ("" when it worked). */
 const fails = async (q: ReturnType<typeof sql>) => { try { await (await getDb()).execute(q); return ""; } catch (e) { const x = e as Error & { cause?: Error }; return `${x.message} ${x.cause?.message ?? ""}`; } };
 /** Hide a thing for one test, then show it again. */

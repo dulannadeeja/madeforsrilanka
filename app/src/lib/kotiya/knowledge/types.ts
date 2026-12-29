@@ -45,6 +45,9 @@ export type KThing = {
   // map point of the thing (decimal degrees); null = none. The day-load rule needs it for side trips.
   lat: number | null;
   lng: number | null;
+  // where it happens (experiences.place_kind, Dulan 2026-12-29): "place" needs a map point; "stay" = where the guest
+  // stays or all over the island (no point, no nearest stop); missing = "place"
+  placeKind?: "place" | "stay";
   // month 0-11 -> score 0-100 and whether it is closed; empty when experience_months has no rows for the thing
   monthScores: Record<number, { score: number; closed: boolean }>;
   // tag id -> how strongly the thing fits it (thing_tags strength 2 = primary, 1 = secondary)

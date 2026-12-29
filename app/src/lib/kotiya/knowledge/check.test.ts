@@ -6,12 +6,14 @@ import { migrate } from "drizzle-orm/pglite/migrator";
 import * as t from "@/db/schema";
 import { seed } from "@/db/seed/seed";
 import { loadKnowledge, type Db } from "./load";
-import { checkKnowledge } from "./check";
+import { sql } from "drizzle-orm";
+import { checkKnowledge, knowledgeWarnings } from "./check";
 import type { Knowledge } from "./types";
 
 let K: Knowledge;
+let d: ReturnType<typeof drizzle<typeof t>>;
 beforeAll(async () => {
-  const d = drizzle(new PGlite(), { schema: t });
+  d = drizzle(new PGlite(), { schema: t });
   await migrate(d, { migrationsFolder: "src/db/migrations" });
   await seed(d);
   K = await loadKnowledge(d as unknown as Db);
@@ -50,6 +52,73 @@ describe("checkKnowledge", () => {
     const k = copy();
     Object.assign(k.things[id], { driveStop: null, lat: null });
     expect(msgs(k, "mapPointWithDriveStop"), "no nearest stop: nothing to count").toEqual([]);
+  });
+
+  it("placeHasPoint: a thing at a place with no map point fails, hidden or live", () => {
+    for (const live of [true, false]) {
+      const k = copy();
+      Object.assign(k.things.galle, { live, lat: null, lng: null });
+      expect(msgs(k, "placeHasPoint")).toEqual(["placeHasPoint: galle happens at a place but has no map point"]);
+    }
+  });
+
+  it("stayHasNoPlace: the 2 things that happen where the guest stays have no place; one with a point or stop fails", () => {
+    const stays = Object.values(K.things).filter((x) => x.placeKind === "stay").map((x) => x.id).sort();
+    expect(stays).toEqual(["vesak-lantern-festival", "yoga-class-lanka"]);
+    for (const extra of [{ lat: 7.29, lng: 80.64 }, { driveStop: "kandy" }]) {
+      const k = copy();
+      Object.assign(k.things["yoga-class-lanka"], extra);
+      expect(msgs(k, "stayHasNoPlace")).toEqual([
+        "stayHasNoPlace: yoga-class-lanka happens where the guest stays but has a map point or a nearest stop",
+      ]);
+    }
+  });
+
+  it("pointInSriLanka: a point outside Sri Lanka, swapped numbers or only one number fails; the edges pass", () => {
+    const bad = [{ lat: 80.217, lng: 6.026 }, { lat: 6.026, lng: 100 }, { lat: 5.8, lng: 80.2 }, { lat: 6.026, lng: null }];
+    for (const p of bad) {
+      const k = copy();
+      Object.assign(k.things.galle, p);
+      expect(msgs(k, "pointInSriLanka"), JSON.stringify(p)).toEqual([`pointInSriLanka: galle has the map point ${p.lat}, ${p.lng}`]);
+    }
+    for (const p of [{ lat: 5.85, lng: 79.5 }, { lat: 9.9, lng: 81.95 }]) {
+      const k = copy();
+      Object.assign(k.things.galle, p);
+      expect(msgs(k, "pointInSriLanka"), JSON.stringify(p)).toEqual([]);
+    }
+  });
+
+  it("the database refuses a bad map point on a new or changed row", async () => {
+    const tryIt = (q: ReturnType<typeof sql>) => d.execute(q).then(() => "ok", (e) => String(e?.cause?.message ?? e));
+    expect(await tryIt(sql`update experiences set lat = null, lng = null where id = 'galle'`)).toMatch(/experiences_place_point_check/);
+    expect(await tryIt(sql`update experiences set lng = 100 where id = 'galle'`)).toMatch(/experiences_point_check/);
+    expect(await tryIt(sql`update experiences set lng = null where id = 'galle'`)).toMatch(/experiences_point_check/);
+    expect(await tryIt(sql`update experiences set place_kind = 'home' where id = 'galle'`)).toMatch(/experiences_place_kind_check/);
+    expect(await tryIt(sql`update experiences set lat = 7.0 where id = 'yoga-class-lanka'`)).toMatch(/experiences_point_check/);
+    expect(await tryIt(sql`update experiences set lat = 7.0, lng = 80.6 where id = 'yoga-class-lanka'`)).toMatch(/experiences_stay_place_check/);
+    expect(await tryIt(sql`update experiences set drive_stop = 'kandy' where id = 'yoga-class-lanka'`)).toMatch(/experiences_stay_place_check/);
+    expect(await tryIt(sql`update experiences set lat = 6.03, lng = 80.22 where id = 'galle'`)).toBe("ok");
+  });
+
+  it("knowledgeWarnings: a point far closer than its drive minutes suggest, or impossibly far, is listed for a look", () => {
+    const k = copy();
+    Object.assign(k.things.galle, { driveMinutes: 120 }); // 0.8 km from Galle, 2 hours
+    expect(knowledgeWarnings(k).filter((m) => m.startsWith("pointFitsStop: galle "))).toEqual([
+      "pointFitsStop: galle is 0.8 km in a straight line from galle but 120 minutes",
+    ]);
+    Object.assign(k.things.galle, { driveMinutes: 10, lat: 7.29, lng: 80.64 }); // Kandy's point, 10 minutes from Galle
+    expect(knowledgeWarnings(k).some((m) => m.startsWith("pointFitsStop: galle is 1"))).toBe(true);
+    Object.assign(k.things.galle, { roadIncluded: true });
+    expect(knowledgeWarnings(k).filter((m) => m.startsWith("pointFitsStop: galle "))).toEqual([]);
+  });
+
+  it("knowledgeWarnings: the seeded data has 3 points for Dulan to look at (2026-12-29), nothing else", () => {
+    // listed in HANDOVER.md; change this list only when the data is checked (fixed, or confirmed right)
+    expect(knowledgeWarnings(K)).toEqual([
+      "pointFitsStop: lipton-seat is 9.3 km in a straight line from ella but 90 minutes",
+      "pointFitsStop: train is 11.6 km in a straight line from nuwara but 110 minutes",
+      "pointFitsStop: wasgamuwa is 25.9 km in a straight line from polonnaruwa but 230 minutes",
+    ]);
   });
 
   it("twelveMonths: a stop with fewer than 12 month rows fails", () => {
