@@ -56,7 +56,6 @@ export const routeText = (r: Route) => `${r.skeleton}|${r.direction}|${r.bases.m
  */
 export function attempt(p0: Profile, n: number, k: Knowledge, acc: Acc, only?: Set<string>, freeMust = false): Cand[] {
   const p: Profile = { ...p0, nights: n };
-  const g = guestOf(p);
   // the stay stops that answer the first tile (Dulan 2026-12-19, answer 2)
   const tile = p.surprise ? null : (p.tiles[0] ?? null);
   const firstStops =
@@ -66,126 +65,152 @@ export function attempt(p0: Profile, n: number, k: Knowledge, acc: Acc, only?: S
           .map((s) => s.id)
           .sort()
       : [];
-  const run = (routeP: Profile, label: string): Cand[] => {
-    const out = families(routeP, label);
-    // No built trip has a stop for the first choice: search again with one of those stops needed as a base, before any
-    // trip says "no trip that stays near it fits". The cut ranks by preScore, which gives those stops no priority
-    // (review I-1); and the first choice wins over the season (Dulan 2026-12-19, N-1): this search may use route types
-    // out of season or stretched, as a needed stop allows, and the trip's season reason says honestly when the month is
-    // not the best.
-    if (firstStops.length && !out.some((c) => hasFirstTileStop(c.it.stays, k, tile!))) {
-      acc.diagnostics.push({
-        stage: "routing",
-        at: `nights ${n}`,
-        detail: `no trip with a first-tile stop; searched again with one needed${label}`,
-      });
-      // counted and its cuts recorded like any search (WP1-06, audit A07: this search passed no stats); trimmed or cut,
-      // it proves no "no trip that stays near it fits" (audit C review I1)
-      const before = acc.cuts + acc.trims;
-      out.push(...families(routeP, `${label}, first-tile stop needed`, firstStops));
-      if (acc.cuts + acc.trims !== before) acc.firstTrimmed = true;
-    }
-    return out;
-  };
-  // The routes of the first route family that gives any; when none of them passes the checker (after repair), the next
-  // family's routes, until a checked trip or the work budget ends (WP1-09, audit A09: the search used to stop at the
-  // first family that gave any route, so a trip at the asked nights from a later family was never tried). A route
-  // already tried is not built again (a stretched family repeats the routes that need no stretching). With `only` (home
-  // nights), a family with none of those route types in its season is skipped. The later families share half the work
-  // budget (RESERVE): the other half stays for what comes after them (the must-do stops let go, the nights near the
-  // asked ones), most of what they had before WP1-09 (review: up to 4 families could use the whole budget at the asked
-  // nights, so a trip at other nights the planner found before was no longer reached).
-  const families = (routeP: Profile, label: string, need?: string[]): Cand[] => {
-    const tried = new Set<string>();
-    const fits = (f: number) =>
-      !only ||
-      [...only].some(
-        (id) => (p.month == null || !!k.skeletons[id]?.months.includes(p.month)) === ROUTE_FAMILIES[f].season,
-      );
-    const half = limit() * RESERVE;
-    for (let from = 0; ;) {
-      const { routes, family } = search1(routeP, k, acc, need, from);
-      // the first search is as it always was (its "no route" diagnostic too); a later family that gives no route ends
-      // the search
-      if (from > 0 && family < 0) return [];
-      const fresh = routes.filter((r) => !tried.has(routeText(r)));
-      for (const r of routes) tried.add(routeText(r));
-      const ofType = fresh.filter((r) => !only || only.has(r.skeleton)).length;
-      const out = from === 0 || ofType ? build(fresh, label, from > 0 ? half : Infinity) : [];
-      if (out.length || family < 0) return out;
-      // the budget cut the build: spent() says so (workBudget), no "passes the checker" line
-      if (spent(acc)) return out;
-      let next = family + 1;
-      while (next < ROUTE_FAMILIES.length && !fits(next)) next++;
-      if (next >= ROUTE_FAMILIES.length) return out;
-      const why =
-        work(acc) >= half
-          ? ""
-          : !fresh.length
-            ? "gave only routes already tried"
-            : !ofType
-              ? `gave no route of this night's route types (${[...(only ?? [])].sort().join(", ")})`
-              : `gave ${ofType} new route${ofType === 1 ? "" : "s"}; none passes the checker`;
-      if (!why) {
-        // the share of the later families is used up: the rest of the budget is kept
-        acc.truncation.add("workBudget");
-        acc.cuts++;
-        acc.diagnostics.push({
-          stage: "routing",
-          at: `nights ${n}`,
-          detail: `no checked trip from the route family "${familyName(family)}"; "${familyName(next)}" not tried: the later route families used their half of the work budget (${work(acc)} of ${limit()})${label}`,
-        });
-        return out;
-      }
-      acc.diagnostics.push({
-        stage: "routing",
-        at: `nights ${n}`,
-        detail: `the route family "${familyName(family)}" ${why}; trying "${familyName(next)}"${label}`,
-      });
-      from = next;
-    }
-  };
-  // stopAt: a later family's routes are built only while the work is under the later families' share (see families)
-  const build = (all: Route[], label: string, stopAt = Infinity): Cand[] => {
-    const routes = all.filter((r) => !only || only.has(r.skeleton));
-    if (!routes.length) {
-      if (!over(acc)) acc.diagnostics.push({ stage: "routing", at: `nights ${n}`, detail: `no route${label}` });
-      return [];
-    }
-    const out: Cand[] = [];
-    for (const route of routes) {
-      if (spent(acc) || work(acc) >= stopAt) break;
-      acc.routesTried++;
-      acc.routeNights += n * Math.max(1, p.tiles.length);
-      const b = buildItinerary(route, p, k);
-      if (!b) {
-        acc.diagnostics.push({
-          stage: "repair",
-          at: routeText(route),
-          detail: `no night split passes the checker after repair (${n} nights${label})`,
-        });
-        continue;
-      }
-      acc.built++;
-      const v = validate(b.itinerary, k, g);
-      if (v.length) {
-        acc.diagnostics.push({
-          stage: "validate",
-          at: routeText(route),
-          detail: v.map((x) => `${x.rule} at ${x.at}`).join("; "),
-        });
-        continue;
-      }
-      acc.passed++;
-      out.push({ it: b.itinerary, route, score: scoreItinerary(b.itinerary, route, p, k), extras: b.extras, p });
-    }
-    return out;
-  };
+  const t: Try = { p, n, k, acc, only, g: guestOf(p), tile, firstStops };
   // freeMust: the routes need no must-do stop (the search for the first-choice trip, WP1-16 review I1); the trips still
   // try each must-do and say why when it does not fit
-  if (freeMust && p.mustDo.length) return run({ ...p, mustDo: [] }, ", must-do stops not required");
-  const strict = run(p, "");
-  return strict.length || !p.mustDo.length ? strict : run({ ...p, mustDo: [] }, ", must-do stops not required");
+  if (freeMust && p.mustDo.length) return run(t, { ...p, mustDo: [] }, ", must-do stops not required");
+  const strict = run(t, p, "");
+  return strict.length || !p.mustDo.length ? strict : run(t, { ...p, mustDo: [] }, ", must-do stops not required");
+}
+
+/** One attempt: the guest at one night count and what it needs (attempt builds it; run, families, build read it). */
+type Try = {
+  p: Profile;
+  n: number;
+  k: Knowledge;
+  acc: Acc;
+  /** Only routes of these skeletons (home nights). */
+  only?: Set<string>;
+  g: ReturnType<typeof guestOf>;
+  tile: string | null;
+  firstStops: string[];
+};
+
+/** The checked trips of the route families for `routeP`; searched again needing a first-tile stop if none has one. */
+function run(t: Try, routeP: Profile, label: string): Cand[] {
+  const { k, acc, n } = t;
+  const out = families(t, routeP, label);
+  // No built trip has a stop for the first choice: search again with one of those stops needed as a base, before any
+  // trip says "no trip that stays near it fits". The cut ranks by preScore, which gives those stops no priority
+  // (review I-1); and the first choice wins over the season (Dulan 2026-12-19, N-1): this search may use route types
+  // out of season or stretched, as a needed stop allows, and the trip's season reason says honestly when the month is
+  // not the best.
+  if (t.firstStops.length && !out.some((c) => hasFirstTileStop(c.it.stays, k, t.tile!))) {
+    acc.diagnostics.push({
+      stage: "routing",
+      at: `nights ${n}`,
+      detail: `no trip with a first-tile stop; searched again with one needed${label}`,
+    });
+    // counted and its cuts recorded like any search (WP1-06, audit A07: this search passed no stats); trimmed or cut,
+    // it proves no "no trip that stays near it fits" (audit C review I1)
+    const before = acc.cuts + acc.trims;
+    out.push(...families(t, routeP, `${label}, first-tile stop needed`, t.firstStops));
+    if (acc.cuts + acc.trims !== before) acc.firstTrimmed = true;
+  }
+  return out;
+}
+
+/**
+ * The routes of the first route family that gives any; when none of them passes the checker (after repair), the next
+ * family's routes, until a checked trip or the work budget ends (WP1-09, audit A09: the search used to stop at the
+ * first family that gave any route, so a trip at the asked nights from a later family was never tried). A route
+ * already tried is not built again (a stretched family repeats the routes that need no stretching). With `only` (home
+ * nights), a family with none of those route types in its season is skipped. The later families share half the work
+ * budget (RESERVE): the other half stays for what comes after them (the must-do stops let go, the nights near the
+ * asked ones), most of what they had before WP1-09 (review: up to 4 families could use the whole budget at the asked
+ * nights, so a trip at other nights the planner found before was no longer reached).
+ */
+function families(t: Try, routeP: Profile, label: string, need?: string[]): Cand[] {
+  const { p, k, acc, n, only } = t;
+  const tried = new Set<string>();
+  const fits = (f: number) =>
+    !only ||
+    [...only].some(
+      (id) => (p.month == null || !!k.skeletons[id]?.months.includes(p.month)) === ROUTE_FAMILIES[f].season,
+    );
+  const half = limit() * RESERVE;
+  for (let from = 0; ;) {
+    const { routes, family } = search1(routeP, k, acc, need, from);
+    // the first search is as it always was (its "no route" diagnostic too); a later family that gives no route ends
+    // the search
+    if (from > 0 && family < 0) return [];
+    const fresh = routes.filter((r) => !tried.has(routeText(r)));
+    for (const r of routes) tried.add(routeText(r));
+    const ofType = fresh.filter((r) => !only || only.has(r.skeleton)).length;
+    const out = from === 0 || ofType ? build(t, fresh, label, from > 0 ? half : Infinity) : [];
+    if (out.length || family < 0) return out;
+    // the budget cut the build: spent() says so (workBudget), no "passes the checker" line
+    if (spent(acc)) return out;
+    let next = family + 1;
+    while (next < ROUTE_FAMILIES.length && !fits(next)) next++;
+    if (next >= ROUTE_FAMILIES.length) return out;
+    const why =
+      work(acc) >= half
+        ? ""
+        : !fresh.length
+          ? "gave only routes already tried"
+          : !ofType
+            ? `gave no route of this night's route types (${[...(only ?? [])].sort().join(", ")})`
+            : `gave ${ofType} new route${ofType === 1 ? "" : "s"}; none passes the checker`;
+    if (!why) {
+      // the share of the later families is used up: the rest of the budget is kept
+      acc.truncation.add("workBudget");
+      acc.cuts++;
+      acc.diagnostics.push({
+        stage: "routing",
+        at: `nights ${n}`,
+        detail: `no checked trip from the route family "${familyName(family)}"; "${familyName(next)}" not tried: the later route families used their half of the work budget (${work(acc)} of ${limit()})${label}`,
+      });
+      return out;
+    }
+    acc.diagnostics.push({
+      stage: "routing",
+      at: `nights ${n}`,
+      detail: `the route family "${familyName(family)}" ${why}; trying "${familyName(next)}"${label}`,
+    });
+    from = next;
+  }
+}
+
+/**
+ * The checked trips of some routes: built (repair included), then checked. `stopAt`: a later family's routes are built
+ * only while the work is under the later families' share (see families).
+ */
+function build(t: Try, all: Route[], label: string, stopAt = Infinity): Cand[] {
+  const { p, k, acc, n, only, g } = t;
+  const routes = all.filter((r) => !only || only.has(r.skeleton));
+  if (!routes.length) {
+    if (!over(acc)) acc.diagnostics.push({ stage: "routing", at: `nights ${n}`, detail: `no route${label}` });
+    return [];
+  }
+  const out: Cand[] = [];
+  for (const route of routes) {
+    if (spent(acc) || work(acc) >= stopAt) break;
+    acc.routesTried++;
+    acc.routeNights += n * Math.max(1, p.tiles.length);
+    const b = buildItinerary(route, p, k);
+    if (!b) {
+      acc.diagnostics.push({
+        stage: "repair",
+        at: routeText(route),
+        detail: `no night split passes the checker after repair (${n} nights${label})`,
+      });
+      continue;
+    }
+    acc.built++;
+    const v = validate(b.itinerary, k, g);
+    if (v.length) {
+      acc.diagnostics.push({
+        stage: "validate",
+        at: routeText(route),
+        detail: v.map((x) => `${x.rule} at ${x.at}`).join("; "),
+      });
+      continue;
+    }
+    acc.passed++;
+    out.push({ it: b.itinerary, route, score: scoreItinerary(b.itinerary, route, p, k), extras: b.extras, p });
+  }
+  return out;
 }
 
 /**
