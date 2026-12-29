@@ -47,11 +47,38 @@ export function askedStops(
   cands: Cand[],
   closest: Reason | null,
 ): Asked {
-  const { mustCount, goal, canStay, count } = pol;
-  // The asked-stop search after the plain one may use half the work left (RESERVE; builder, to confirm with Dulan): the
-  // trip without asked stops and the longer trip always get the other half. A normal answer of 3-4 asked stops needs
-  // far less.
-  const share = () => work(acc) + (limit() - work(acc)) * RESERVE;
+  const { st, find, note } = askedState(p, k, acc, cands, closest);
+  // "Must-do wins" (Dulan 2026-12-28): when every trip with all the asked stops leaves out a must-do, the asked-stop
+  // search runs too, so Best match keeps the must-do with as many asked stops as fit (WP1-16 review I2); the trips with
+  // every asked stop stay in the pool (for the other options).
+  const all = cands;
+  const mustLostAll =
+    p.mustDo.length > 0 && cands.length > 0 && !cands.some((c) => pol.mustCount(c) === p.mustDo.length);
+  st.askedRan = (!cands.length || mustLostAll) && p.include.length > 0 && !over(acc);
+  if (!st.askedRan) return st;
+  note(all);
+  // one asked stop was already tried alone, with every asked stop (proved only when no search so far was cut or
+  // trimmed)
+  if (p.include.length === 1) {
+    st.aloneRan.add(p.include[0]);
+    if (proven(acc)) st.triedAlone.add(p.include[0]);
+  }
+  const known = p.include.filter(pol.canStay);
+  const tryKeep = keeper(st, p.include);
+  // (1) when some asked stop cannot stay, all the ones that can, together; else every asked stop but one, each in turn
+  const top = known.length < p.include.length ? known.length : known.length - 1;
+  if (top >= 1)
+    for (const keep of subsets(known, top)) {
+      if (spent(acc)) break;
+      tryKeep(keep);
+    }
+  fewerTogether(p, acc, pol, st, known, top, tryKeep);
+  withoutAsked(p, k, acc, pol, st, find, all);
+  return st;
+}
+
+/** The search's shared state, and `find` (the trips with only some asked stops) and `note` (record what they keep). */
+function askedState(p: Profile, k: Knowledge, acc: Acc, cands: Cand[], closest: Reason | null) {
   // one asked stop alone counts as tried only when no part of its search was cut or trimmed (beam, candidateLimit:
   // audit C review I1)
   function tryAlone(keep: string[]): Cand[] {
@@ -82,34 +109,38 @@ export function askedStops(
     st.found.push(...got);
     return got;
   };
-  // "Must-do wins" (Dulan 2026-12-28): when every trip with all the asked stops leaves out a must-do, the asked-stop
-  // search runs too, so Best match keeps the must-do with as many asked stops as fit (WP1-16 review I2); the trips with
-  // every asked stop stay in the pool (for the other options).
-  const all = cands;
-  const mustLostAll = p.mustDo.length > 0 && cands.length > 0 && !cands.some((c) => mustCount(c) === p.mustDo.length);
-  st.askedRan = (!cands.length || mustLostAll) && p.include.length > 0 && !over(acc);
-  if (!st.askedRan) return st;
-  note(all);
-  // one asked stop was already tried alone, with every asked stop (proved only when no search so far was cut or
-  // trimmed)
-  if (p.include.length === 1) {
-    st.aloneRan.add(p.include[0]);
-    if (proven(acc)) st.triedAlone.add(p.include[0]);
-  }
-  const known = p.include.filter(canStay);
-  const tried = new Set<string>([[...p.include].sort().join(",")]);
-  const tryKeep = (keep: string[]) => {
+  return { st, find, note };
+}
+
+/** Tries each set of asked stops once (the set of every asked stop counts as tried). */
+function keeper(st: Asked, include: string[]): (keep: string[]) => void {
+  const tried = new Set<string>([[...include].sort().join(",")]);
+  return (keep: string[]) => {
     const key = [...keep].sort().join(",");
     if (tried.has(key)) return;
     tried.add(key);
     st.tryAlone(keep);
   };
-  const top = known.length < p.include.length ? known.length : known.length - 1;
-  if (top >= 1)
-    for (const keep of subsets(known, top)) {
-      if (spent(acc)) break;
-      tryKeep(keep);
-    }
+}
+
+/**
+ * (2) While no trip found keeps the first choice: each asked stop not yet seen in a trip alone, then the stops that
+ * fit, one fewer at a time, within the search's share of the work.
+ */
+function fewerTogether(
+  p: Profile,
+  acc: Acc,
+  pol: Policy,
+  st: Asked,
+  known: string[],
+  top: number,
+  tryKeep: (keep: string[]) => void,
+): void {
+  const { goal, count } = pol;
+  // The asked-stop search after the plain one may use half the work left (RESERVE; builder, to confirm with Dulan): the
+  // trip without asked stops and the longer trip always get the other half. A normal answer of 3-4 asked stops needs
+  // far less.
+  const share = () => work(acc) + (limit() - work(acc)) * RESERVE;
   const firstWith = (size: number) => st.found.some((c) => goal(c) && count(c) >= size);
   if (!firstWith(1) && top >= 2) {
     const cut = cutAt(acc, p.include, share(), "the search for the asked stops that fit");
@@ -130,6 +161,22 @@ export function askedStops(
       }
     }
   }
+}
+
+/**
+ * (3) The trip without the asked stops, when no trip with them keeps the first choice; with no trip at the asked
+ * nights at all, the nights near them.
+ */
+function withoutAsked(
+  p: Profile,
+  k: Knowledge,
+  acc: Acc,
+  pol: Policy,
+  st: Asked,
+  find: (keep: string[]) => Cand[],
+  all: Cand[],
+): void {
+  const { goal, count } = pol;
   // the first choice wins over asked stops (Dulan 2026-12-28), and the must-dos over the first choice (Q5, WP1-16): the
   // trip without them, when no trip with them keeps both
   const plain = !st.found.some(goal) && !spent(acc) ? find([]) : [];
@@ -155,5 +202,4 @@ export function askedStops(
     }
     st.found = [];
   }
-  return st;
 }
