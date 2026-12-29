@@ -15,6 +15,7 @@ Input pack (not copied, not changed): branch `docs/kotiya-2-intelligence-handove
 | 06 | `06-tourism-panel.md`, `06-panel-outputs.md` | Tourism, driver-guide, hotel and guest review of 24 real planner outputs (**AI reviewers, not human experts**) |
 | 07 | `07-defects.md`, `evidence/` | 4 Confirmed defect and gap register, with the reproduction tests |
 | 12 | `12-wp2-plan.md` | WP2 plan: what exists, 6 tickets in order, 4 questions for Dulan (draft, 2026-12-29) |
+| 13 | `13-switchover-plan.md` | Kotiya 2.0 on the site, Kotiya 1 deleted: where Kotiya 1 is used, steps S1–S8, 4 questions for Dulan (draft, 2026-12-29) |
 
 ## Who did what (and what it is worth)
 
