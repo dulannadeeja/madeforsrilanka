@@ -21,6 +21,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Left behind by an interrupted mutation run (stryker.config.mjs):
+    ".stryker-tmp/**",
     // Copied from node_modules on install (map worker), not our code:
     "public/maplibre-gl-worker.mjs",
   ]),
