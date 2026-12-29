@@ -5,7 +5,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { getDb } from "@/lib/data/db";
 import { loadKnowledge } from "../knowledge/load";
-import type { Knowledge } from "../knowledge/types";
+import { plannable, type Knowledge } from "../knowledge/types";
 import { toProfile, type Answers } from "../profile/profile";
 import { suitable } from "../schedule/days";
 import type { Itinerary } from "../types";
@@ -46,4 +46,34 @@ describe("T5: unknown effort counts as easy (Dulan 2026-12-29, \"Treat as easy\"
     const kk = { ...k, things: { ...k.things, [ID]: { ...k.things[ID], effort: "Moderate" as const } } };
     expect(validate(it0, kk, g).filter((v) => v.rule === "noHardClimbs").map((v) => v.at)).toEqual([ID]);
   });
+
+  // reviewer minor (2026-12-29): the loader's own mapping. A NULL effort in the database reaches the planner and the checker as
+  // "unknown" (null), and both treat it as easy. Here a plannable Hard thing gets a NULL effort in PGlite, then is put back.
+  it("a NULL effort in the database: loadKnowledge maps it to null, and the planner and the checker treat it as easy", async () => {
+    const db = await getDb();
+    const pg = (db as unknown as { $client: { query: (q: string, p?: unknown[]) => Promise<unknown> } }).$client;
+    const hard = Object.values(k.things).filter((t) => plannable(t) && t.effort === "Hard").map((t) => t.id).sort()[0];
+    expect(hard, "a plannable Hard thing").toBeTruthy();
+    expect(suitable(k.things[hard], toProfile({ ...easy, needs: ["noclimb"] }))).toBe(false); // Hard: refused before
+    await pg.query("update experiences set effort = null where id = $1", [hard]);
+    try {
+      const k2 = await loadKnowledge(db);
+      expect(k2.things[hard].effort).toBeNull();
+      expect(plannable(k2.things[hard])).toBe(true);
+      for (const needs of [["easy"], ["noclimb"]] as const) expect(suitable(k2.things[hard], toProfile({ ...easy, needs: [...needs] }))).toBe(true);
+      const it0 = {
+        id: "t5b", name: "t5b", plainLine: "", month: 0, start: null, totalNights: 1, provisional: [], substitutions: [], unresolved: [],
+        stays: [{ stop: "airport", nights: 1, transport: "driver", hotel: null }],
+        days: [{ n: 1, stop: "airport", from: "airport", driveMin: 0, items: [{ thing: hard, slot: "morning", minutes: 120, kind: "included" }] }, { n: 2, stop: "airport", from: "airport", driveMin: 0, items: [] }],
+      } as unknown as Itinerary;
+      for (const needs of [["easy"], ["noclimb"]] as const) {
+        expect(validate(it0, k2, { ages: [68, 66], month: 0, nights: 1, mustDo: [], needs: [...needs] }).filter((v) => v.rule === "noHardClimbs")).toEqual([]);
+      }
+      // control: with the loaded Hard effort the same day is refused
+      expect(validate(it0, k, { ages: [68, 66], month: 0, nights: 1, mustDo: [], needs: ["noclimb"] }).filter((v) => v.rule === "noHardClimbs").map((v) => v.at)).toEqual([hard]);
+    } finally {
+      await pg.query("update experiences set effort = 'Hard' where id = $1", [hard]);
+    }
+    expect((await loadKnowledge(db)).things[hard].effort).toBe("Hard");
+  }, 120_000);
 });
