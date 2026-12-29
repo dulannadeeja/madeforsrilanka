@@ -1,0 +1,5 @@
+# Prettier and the line-length check expect LF line ends (npm run format:check)
+*.ts text eol=lf
+*.mts text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf

@@ -1,10 +1,11 @@
-// planTrips: the Kotiya 2.0 planner (plan 2026-12-17 phase 3, task 9; research §13 result shape; S01-06/07, S03-05, S07-15,
-// S08-19, S10-16, S10-21). answers -> profile -> routes -> built, checked and repaired trips -> score -> 3 roles -> reasons.
-// Pure and deterministic: no random, no time budget. `trace.ms` is the only clock value and never changes a decision.
-// This file is the coordinator: each step is in planner/ (Phase B, 2026-12-29; the split changed no answer, the golden grid is the
-// proof): budget (work and cuts), search (routes and nights), kept (what a trip keeps), pace and policy (the order of trips),
-// must-do (must-dos first), asked (the asked-stop search), show-both (the first-choice trip), longer (the longer trip), options (the 3 options), records
-// (records that point at other options), gate (the final check), lines (Best match's lines and the status).
+// planTrips: the Kotiya 2.0 planner (plan 2026-12-17 phase 3, task 9; research §13 result shape; S01-06/07, S03-05,
+// S07-15, S08-19, S10-16, S10-21). answers -> profile -> routes -> built, checked and repaired trips -> score -> 3
+// roles -> reasons. Pure and deterministic: no random, no time budget. `trace.ms` is the only clock value and never
+// changes a decision. This file is the coordinator: each step is in planner/ (Phase B, 2026-12-29; the split changed no
+// answer, the golden grid is the proof): budget (work and cuts), search (routes and nights), kept (what a trip keeps),
+// pace and policy (the order of trips), must-do (must-dos first), asked (the asked-stop search), show-both (the
+// first-choice trip), longer (the longer trip), options (the 3 options), records (records that point at other options),
+// gate (the final check), lines (Best match's lines and the status).
 import { reasons, type PlanOption, type PlanResult } from "./explain/explain";
 import type { Knowledge } from "./knowledge/types";
 import { guestOf, toProfile, type Answers } from "./profile/profile";
@@ -30,8 +31,10 @@ export type { Diagnostic, PlanOption, PlanResult, PlanTrace, Reason, Truncation 
 export { WORK } from "./planner/budget";
 export { finalGate } from "./planner/gate";
 
-/** Planner options. `timeoutMs`: a wall-clock limit, separate from the deterministic work budget (R12.17); off by default, so the
- * same answers always give the same result. */
+/**
+ * Planner options. `timeoutMs`: a wall-clock limit, separate from the deterministic work budget (R12.17); off by
+ * default, so the same answers always give the same result.
+ */
 export type PlanOptions = { timeoutMs?: number };
 
 export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): PlanResult {
@@ -42,13 +45,18 @@ export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): Pla
 function plan(a: Answers, k: Knowledge, opts: PlanOptions, meter: Meter): PlanResult {
   const t0 = performance.now();
   const p = toProfile(a); // bad input is refused, not changed (research §21)
-  // A chip comes from a fixed list on the page, so an unknown chip is bad input, refused (S01-02; WP1-01, audit A06); a chip is known
-  // when some thing carries its chip tag. An unknown must-do or asked stop is NOT refused: an old link may name one we no longer
-  // offer, and the trip says so (Dulan 2026-12-19, answer 4: "no longer offered; ask our crew").
-  for (const c of p.chips) if (!Object.values(k.things).some((t) => t.tags?.[c])) throw new RangeError(`unknown chip ${c.replace(/^chip-/, "")}`);
-  // Every trip starts and ends at the airport (the gateway): excluding it is bad input, refused (research §21). Found by the
-  // Task 10 property test: every night count failed, so one call took 55-90 s and gave no trip.
-  for (const s of p.exclude) if (k.stops[s]?.region === "gateway") throw new RangeError(`${s} is where every trip starts and ends; it cannot be excluded`);
+  // A chip comes from a fixed list on the page, so an unknown chip is bad input, refused (S01-02; WP1-01, audit A06); a
+  // chip is known when some thing carries its chip tag. An unknown must-do or asked stop is NOT refused: an old link
+  // may name one we no longer offer, and the trip says so (Dulan 2026-12-19, answer 4: "no longer offered; ask our
+  // crew").
+  for (const c of p.chips)
+    if (!Object.values(k.things).some((t) => t.tags?.[c]))
+      throw new RangeError(`unknown chip ${c.replace(/^chip-/, "")}`);
+  // Every trip starts and ends at the airport (the gateway): excluding it is bad input, refused (research §21). Found
+  // by the Task 10 property test: every night count failed, so one call took 55-90 s and gave no trip.
+  for (const s of p.exclude)
+    if (k.stops[s]?.region === "gateway")
+      throw new RangeError(`${s} is where every trip starts and ends; it cannot be excluded`);
   // a stop both asked for and excluded is bad input, refused (final review I4)
   for (const s of p.include) if (p.exclude.includes(s)) throw new RangeError(`${s} is both asked for and excluded`);
   const acc = newAcc(meter, opts.timeoutMs != null ? t0 + opts.timeoutMs : Infinity);
@@ -58,63 +66,130 @@ function plan(a: Answers, k: Knowledge, opts: PlanOptions, meter: Meter): PlanRe
   const st = askedStops(p, k, acc, pol, searched.cands, searched.closest);
   const { cands, closest } = st;
 
-  // "First interest wins" (Dulan 2026-12-28): among the trips that keep the first choice, only those with the most asked stops
+  // "First interest wins" (Dulan 2026-12-28): among the trips that keep the first choice, only those with the most
+  // asked stops
   const narrowed = poolOf(narrow(cands, ""));
   const topCount = Math.max(0, ...narrowed.map(count));
-  const pool = st.found.length && narrowed.every(pol.keepsFirst) ? narrowed.filter((c) => count(c) === topCount) : narrowed;
+  const pool =
+    st.found.length && narrowed.every(pol.keepsFirst) ? narrowed.filter((c) => count(c) === topCount) : narrowed;
   const byId = new Map(pool.map((c) => [c.it.id, c]));
-  const option = (role: PlanOption["role"], c: Cand): PlanOption => ({ role, itinerary: c.it, score: c.score.total, reasons: reasons(c.it, c.score, c.p, k), extras: c.extras });
-  let options: PlanOption[] = pickThree(pool.map((c) => ({ it: c.it, route: c.route, score: c.score }))).map((x) => option(x.role, byId.get(x.it.id)!));
+  const option = (role: PlanOption["role"], c: Cand): PlanOption => ({
+    role,
+    itinerary: c.it,
+    score: c.score.total,
+    reasons: reasons(c.it, c.score, c.p, k),
+    extras: c.extras,
+  });
+  let options: PlanOption[] = pickThree(pool.map((c) => ({ it: c.it, route: c.route, score: c.score }))).map((x) =>
+    option(x.role, byId.get(x.it.id)!),
+  );
   const first = options.length ? byId.get(options[0].itinerary.id)! : null;
   const lacks = first ? missingAt(first) : [];
 
   const { firstChoice, mustLost } = showBoth(p, k, acc, pol, cands, first);
   const { lc, needsMore } = longerTrip(p, k, acc, pol, st, first, closest, lacks);
-  const added = addOptions(p, k, acc, pol, { options, byId, option, first, lacks, firstChoice, mustLost, found: st.found, lc });
+  const added = addOptions(p, k, acc, pol, {
+    options,
+    byId,
+    option,
+    first,
+    lacks,
+    firstChoice,
+    mustLost,
+    found: st.found,
+    lc,
+  });
   const shown = added.shown;
   const said = sayRecords(k, acc, pol, st, added.options, byId, shown, needsMore);
   const { firstFits, needs } = said;
   options = said.options;
 
-  // The final check (audit G, 2026-12-28; builder, to confirm with Dulan): the options above were changed after the checker passed
-  // them (records and lines added, checked then against a sub-search's asked stops). Every shipped option is checked again as it
-  // ships, with the guest's full answers at its own nights, and the records that point at the other options are tested
-  // (validateResult). An option that fails is dropped, never shipped (its earlier form was checked against other answers, so it is
-  // no safe fallback); the others are checked again, since their records may point at it. When Best match fails, nothing ships:
-  // "needs-assistance" (the other options' records and roles rest on it).
-  // The search's evidence, carried in the result for the result check (audit C): it reads these flags, never runs the search.
+  // The final check (audit G, 2026-12-28; builder, to confirm with Dulan): the options above were changed after the
+  // checker passed them (records and lines added, checked then against a sub-search's asked stops). Every shipped
+  // option is checked again as it ships, with the guest's full answers at its own nights, and the records that point at
+  // the other options are tested (validateResult). An option that fails is dropped, never shipped (its earlier form was
+  // checked against other answers, so it is no safe fallback); the others are checked again, since their records may
+  // point at it. When Best match fails, nothing ships: "needs-assistance" (the other options' records and roles rest on
+  // it).
+  // The search's evidence, carried in the result for the result check (audit C): it reads these flags, never runs the
+  // search.
   const evidence: SearchEvidence = {
     cut: budgetCut(acc),
     firstChecked: !acc.firstTrimmed,
     nights: p.nights,
     alone: [...st.triedAlone].filter((s) => !st.fitsAsked.has(s)).sort(),
-    fits: [...new Set([...st.fitsAsked, ...options.flatMap((o) => o.itinerary.stays.filter((x) => x.nights > 0 && p.include.includes(x.stop)).map((x) => x.stop))])].sort(),
+    fits: [
+      ...new Set([
+        ...st.fitsAsked,
+        ...options.flatMap((o) =>
+          o.itinerary.stays.filter((x) => x.nights > 0 && p.include.includes(x.stop)).map((x) => x.stop),
+        ),
+      ]),
+    ].sort(),
     firstFits: !!tile && (options.some((o) => hasFirstTileStop(o.itinerary.stays, k, tile)) || firstFits),
   };
-  options = finalGate(options, k, p, acc, evidence, { truncation: [...acc.truncation], searchComplete: acc.truncation.size === 0 });
+  options = finalGate(options, k, p, acc, evidence, {
+    truncation: [...acc.truncation],
+    searchComplete: acc.truncation.size === 0,
+  });
   // the options as they ship (a record said again after a drop: reviewer M1); the lines below read only shown options
   for (const o of options) byId.set(o.itinerary.id, { ...byId.get(o.itinerary.id)!, it: o.itinerary });
 
-  const { best, conflicts, status: shippedStatus } = linesAndStatus(p, k, pol, { options, byId, found: st.found, shown, firstChoice, mustLost, needs });
+  const {
+    best,
+    conflicts,
+    status: shippedStatus,
+  } = linesAndStatus(p, k, pol, { options, byId, found: st.found, shown, firstChoice, mustLost, needs });
   let status = shippedStatus;
 
-  // the guest lines and the status, checked against the trips as they ship (gate review I2, M1): a result whose lines or status do
-  // not hold ships no option ("needs-assistance"), as when Best match fails the final check
-  const lineFaults = options.length ? resultLines(options, k, guestOf({ ...p, nights: options[0].itinerary.totalNights }), evidence,
-    { truncation: [...acc.truncation], searchComplete: acc.truncation.size === 0, status, asked: a.nights, closest, conflicts }) : [];
-  for (const v of lineFaults) acc.diagnostics.push({ stage: "validate", at: `result option ${v.option}`, detail: `${v.rule} at ${v.at}` });
-  if (lineFaults.length) { options = []; status = "needs-assistance"; conflicts.length = 0; }
+  // the guest lines and the status, checked against the trips as they ship (gate review I2, M1): a result whose lines
+  // or status do not hold ships no option ("needs-assistance"), as when Best match fails the final check
+  const lineFaults = options.length
+    ? resultLines(options, k, guestOf({ ...p, nights: options[0].itinerary.totalNights }), evidence, {
+        truncation: [...acc.truncation],
+        searchComplete: acc.truncation.size === 0,
+        status,
+        asked: a.nights,
+        closest,
+        conflicts,
+      })
+    : [];
+  for (const v of lineFaults)
+    acc.diagnostics.push({ stage: "validate", at: `result option ${v.option}`, detail: `${v.rule} at ${v.at}` });
+  if (lineFaults.length) {
+    options = [];
+    status = "needs-assistance";
+    conflicts.length = 0;
+  }
 
   return {
-    status, options, asked: a.nights, nights: best?.it.totalNights ?? a.nights ?? 0, closest, conflicts,
-    searchComplete: acc.truncation.size === 0, evidence,
+    status,
+    options,
+    asked: a.nights,
+    nights: best?.it.totalNights ?? a.nights ?? 0,
+    closest,
+    conflicts,
+    searchComplete: acc.truncation.size === 0,
+    evidence,
     truncation: [...acc.truncation].sort(),
     versions: { algo: ALGO_VERSION, rules: RULES_VERSION, data: k.version },
     trace: {
-      inputHash: dataVersion(a), who: p.who, tiles: p.tiles, month: p.month, nights: a.nights,
-      routesTried: acc.routesTried, built: acc.built, passed: acc.passed, ms: performance.now() - t0,
-      searches: acc.searches, work: work(acc), longer: work(acc) > SOFT.workBudget.value,
-      schedules: meter.schedules, checks: meter.checks, searchSteps: acc.searchSteps, routeNights: acc.routeNights,
+      inputHash: dataVersion(a),
+      who: p.who,
+      tiles: p.tiles,
+      month: p.month,
+      nights: a.nights,
+      routesTried: acc.routesTried,
+      built: acc.built,
+      passed: acc.passed,
+      ms: performance.now() - t0,
+      searches: acc.searches,
+      work: work(acc),
+      longer: work(acc) > SOFT.workBudget.value,
+      schedules: meter.schedules,
+      checks: meter.checks,
+      searchSteps: acc.searchSteps,
+      routeNights: acc.routeNights,
     },
     diagnostics: acc.diagnostics,
   };

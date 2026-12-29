@@ -1,10 +1,13 @@
-// The work meter (audit C, the part of audit F needed for "Search longer", 2026-12-28): the planner (planner/budget.ts) counts the steps that cost time, so
-// its work budget follows what the plan really costs, deterministically (counts, never the clock). planTrips starts a meter;
-// scheduleDays and the checker count each call into it. A call outside planTrips counts nothing. Pure and synchronous: one plan
-// runs at a time on a thread, so the meter in use is the plan's own.
+// The work meter (audit C, the part of audit F needed for "Search longer", 2026-12-28): the planner (planner/budget.ts)
+// counts the steps that cost time, so its work budget follows what the plan really costs, deterministically (counts,
+// never the clock). planTrips starts a meter; scheduleDays and the checker count each call into it. A call outside
+// planTrips counts nothing. Pure and synchronous: one plan runs at a time on a thread, so the meter in use is the
+// plan's own.
 
-/** The counted steps of one plan: `schedules` the scheduler's tries (a thing tried on a day, a thing valued), `checks` the nights of
- * every checker run (validate). */
+/**
+ * The counted steps of one plan: `schedules` the scheduler's tries (a thing tried on a day, a thing valued), `checks`
+ * the nights of every checker run (validate).
+ */
 export type Meter = { schedules: number; checks: number };
 let active: Meter | null = null;
 
