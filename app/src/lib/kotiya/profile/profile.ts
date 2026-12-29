@@ -88,7 +88,7 @@ export function toProfile(a: Answers): Profile {
 export function guestOf(p: Profile): Guest {
   if (p.nights == null) throw new RangeError("guestOf needs the trip's nights; set them first");
   return {
-    ages: p.ages, month: p.month, nights: p.nights, mustDo: p.mustDo, needs: p.needs, include: p.include, exclude: p.exclude,
+    ages: p.ages, month: p.month, start: p.start, nights: p.nights, mustDo: p.mustDo, needs: p.needs, include: p.include, exclude: p.exclude,
     firstTile: p.tiles[0] ?? null, chips: p.chips, earlyFlight: p.earlyFlight, tiles: p.tiles, pace: p.pace,
   };
 }

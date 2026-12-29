@@ -45,7 +45,8 @@ const day = (n: number, stop: string, from: string | null, items: string[] = ["t
 const trip = (over: Partial<Itinerary> = {}): Itinerary => ({
   id: "it-1", source: { kind: "built", skeleton: "test" }, name: "Test", plainLine: "Test trip", start: null, month: 0, totalNights: 7,
   stays: [{ stop: "kandy", nights: 3, transport: "driver", hotel: null }, { stop: "ella", nights: 4, transport: "driver", hotel: null }],
-  days: [day(1, "kandy", "airport"), day(2, "kandy", null), day(3, "kandy", null), day(4, "ella", "kandy"), day(5, "ella", null), day(6, "ella", null), day(7, "ella", null), day(8, "airport", "ella", [])],
+  // t-short once (on day 2): no thing is planned on two days of one trip (onceATrip, WP1-10 gaps)
+  days: [day(1, "kandy", "airport", []), day(2, "kandy", null), day(3, "kandy", null, []), day(4, "ella", "kandy", []), day(5, "ella", null, []), day(6, "ella", null, []), day(7, "ella", null, []), day(8, "airport", "ella", [])],
   provisional: [], substitutions: [], unresolved: [], rulesVersion: "r", dataVersion: "d", algoVersion: "a", ...over,
 });
 const guest = (over: Partial<Guest> = {}): Guest => ({ ages: [35, 33], month: 0, nights: 7, mustDo: [], ...over });
@@ -182,8 +183,8 @@ describe("validate", () => {
     const k = know();
     const it = withDays(trip().days.map((d) => (d.n === 2 ? day(2, "kandy", null, ["t-summer"]) : d)));
     expect(rules(it, k, guest())).toEqual(["openInMonth"]); // month 0, thing runs Jul-Aug
-    expect(rules({ ...it, month: 6 }, k, guest())).toEqual([]); // 6 = July runs
-    expect(rules({ ...it, month: null }, k, guest())).toEqual([]); // no month: skipped
+    expect(rules({ ...it, month: 6 }, k, guest({ month: 6 }))).toEqual([]); // 6 = July runs
+    expect(rules({ ...it, month: null }, k, guest({ month: null }))).toEqual([]); // no month: skipped
     k.stops.ella.months = { 0: { score: 0, closed: true } };
     expect(rules(trip(), k, guest())).toEqual(["openInMonth"]);
   });
@@ -435,7 +436,7 @@ describe("validate", () => {
     set("ella", 150);
     expect(rules(trip(), k, guest({ earlyFlight: true }))).toEqual(["airportDays"]); // last night is not at the airport
     const nearAirport = trip({ stays: [{ stop: "kandy", nights: 3, transport: "driver", hotel: null }, { stop: "ella", nights: 3, transport: "driver", hotel: null }, { stop: "airport", nights: 1, transport: "driver", hotel: null }],
-      days: [...trip().days.slice(0, 6), day(7, "airport", "ella"), day(8, "airport", null, [])] });
+      days: [...trip().days.slice(0, 6), day(7, "airport", "ella", []), day(8, "airport", null, [])] });
     expect(rules(nearAirport, k, guest({ earlyFlight: true }))).toEqual([]);
     expect(rules(nearAirport, k, guest({ earlyFlight: false }))).toEqual([]);
     // Arrival and departure days only (controller ruling 2026-12-18): a night at the airport, then a 210-minute day 2 to Kandy passes,
@@ -549,11 +550,31 @@ describe("validate", () => {
     expect(validate(twice, know(), guest()).filter((v) => v.rule === "oneEachDay").map((v) => v.at)).toEqual(["day 2"]);
   });
 
+  it("onceATrip: no thing is planned on two days of one trip; free time may repeat (WP1-10 gaps)", () => {
+    const k = know();
+    const free: DayItem = { thing: "free", slot: "any", minutes: 0, kind: "free" };
+    expect(rules(trip({ days: trip().days.map((d) => (d.n === 3 || d.n === 6 ? { ...d, items: [free] } : d)) }), k, guest())).toEqual([]);
+    const twice = trip({ days: trip().days.map((d) => (d.n === 5 ? day(5, "ella", null, ["t-short"]) : d)) });
+    expect(validate(twice, k, guest()).map((v) => `${v.rule} ${v.at}`)).toEqual(["onceATrip t-short"]);
+  });
+
+  it("startMonth: a start date is a real date in the trip's month, the guest's date, and the trip is in the guest's month (WP1-10 gaps)", () => {
+    const k = know();
+    expect(rules(trip({ start: "2027-01-05" }), k, guest({ start: "2027-01-05" }))).toEqual([]);
+    expect(rules(trip({ start: "2027-01-05" }), k, guest())).toEqual([]); // the guest's date not given: not compared
+    const at = (it: Itinerary, g: Guest) => validate(it, k, g).filter((v) => v.rule === "startMonth").map((v) => v.at);
+    expect(at(trip({ start: "2027-03-05" }), guest())).toEqual(["month"]); // March date, January trip
+    expect(at(trip({ start: "2027-02-30", month: 1 }), guest({ month: 1 }))).toEqual(["start"]); // no such date
+    expect(at(trip({ start: "2027-01-06" }), guest({ start: "2027-01-05" }))).toEqual(["start date"]);
+    expect(at(trip({ month: 1 }), guest())).toEqual(["month"]); // a February trip for a January guest
+    expect(at(trip({ month: null }), guest({ month: null }))).toEqual([]);
+  });
+
   it("freeDayFree: a protected free day holds no thing", () => {
     const free: DayItem = { thing: "free", slot: "any", minutes: 0, kind: "free" };
     const ok = trip({ days: trip().days.map((d) => (d.n === 3 ? { ...d, items: [free] } : d)) });
     expect(rules(ok, know(), guest())).toEqual([]);
-    const bad = trip({ days: trip().days.map((d) => (d.n === 3 ? { ...d, items: [free, item("t-short")] } : d)) });
+    const bad = trip({ days: trip().days.map((d) => (d.n === 3 ? { ...d, items: [free, item("t-hour")] } : d)) });
     expect(rules(bad, know(), guest())).toEqual(["freeDayFree"]);
   });
 
@@ -616,7 +637,7 @@ describe("validate", () => {
   it("registry: every HARD id has a test here, named at the start of its title; kinds are hard or conditional", () => {
     const named = new Set([...readFileSync(new URL(import.meta.url).pathname, "utf8").matchAll(/^\s*it\("([^"]+?):\s/gm)].flatMap((m) => m[1].split(/,\s*/)));
     expect(HARD.map((r) => r.id).filter((id) => !named.has(id))).toEqual([]);
-    expect(HARD.map((r) => r.id).sort()).toEqual(["ageLimit", "airportDays", "askedNights", "beachStay", "chipKept", "continuity", "dayCount", "dayLimit", "dayNumbers", "daysFollowStays", "departureDayEmpty", "driveMinTrue", "excludedStops", "firstTileStop", "freeDayFree", "includedStops", "kidsOnly", "knownHotel", "knownStops", "legAllowed", "monthRange", "mustDoKept", "nightsAddUp", "noHardClimbs", "oneEachDay", "openInMonth", "plannableOnly", "roadKnown", "stopNights", "tileServed", "timeline", "trainMinTrue", "variantOnce"]);
+    expect(HARD.map((r) => r.id).sort()).toEqual(["ageLimit", "airportDays", "askedNights", "beachStay", "chipKept", "continuity", "dayCount", "dayLimit", "dayNumbers", "daysFollowStays", "departureDayEmpty", "driveMinTrue", "excludedStops", "firstTileStop", "freeDayFree", "includedStops", "kidsOnly", "knownHotel", "knownStops", "legAllowed", "monthRange", "mustDoKept", "nightsAddUp", "noHardClimbs", "onceATrip", "oneEachDay", "openInMonth", "plannableOnly", "roadKnown", "startMonth", "stopNights", "tileServed", "timeline", "trainMinTrue", "variantOnce"]);
     expect(HARD.find((r) => r.id === "stopNights")!.kind).toBe("conditional");
     expect(HARD.filter((r) => r.kind === "conditional").map((r) => r.id).sort()).toEqual(["chipKept", "firstTileStop", "stopNights", "tileServed"]);
     for (const r of HARD) expect(r.decided).toMatch(/^(S\d\d-\d\d|decisions\.md 20\d\d-\d\d-\d\d)/);

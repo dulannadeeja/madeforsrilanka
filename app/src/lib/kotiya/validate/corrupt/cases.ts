@@ -237,6 +237,23 @@ export const CASES: Case[] = [
   C("n7-unknown-slot", "n7", "timeline", "a thing in a slot that does not exist (brunch)", ({ it }) => { slotOf(it, 6, "seetha-amman", "brunch"); }),
   C("n7-ritigala-evening", "n7", "timeline", "a morning hike moved to the evening", ({ it }) => { slotOf(it, 4, "ritigala", "evening"); }),
   C("n7-ritigala-sunrise", "n7", "timeline", "a morning thing moved before its time (sunrise), into Pidurangala's slot", ({ it }) => { slotOf(it, 4, "ritigala", "sunrise"); }),
+  // WP1-10 gaps (2026-12-29): a thing on two days of one trip (onceATrip); start date and month (startMonth); chip reasons proved
+  // (the four known limits of WP1-10 that the checker now refuses)
+  C("n14-chip-surf-no-place", "n14", "chipKept", "surf chip, the surf things taken out, 'no place on the route' (Hiriketiya is on it)", ({ it, g }) => {
+    g.chips = ["chip-surf"]; drop(it, 4, "weligama-surf"); drop(it, 6, "hiriketiya"); unresolved(it, "chip", "chip-surf", "noPlaceOnRoute");
+  }),
+  C("n7-start-in-july", "n7", "startMonth", "the start date is in July, the month says January", ({ it }) => { it.start = "2027-07-01"; }),
+  C("needs-start-31-june", "needs", "startMonth", "the start date is 31 June (not a date)", ({ it }) => { it.start = "2027-06-31"; }),
+  C("n14-dambulla-two-days", "n14", "onceATrip", "Dambulla planned on two days at Sigiriya", ({ it }) => { add(it, 13, item("dambulla", "midday")); }),
+  C("train-ravana-twice", "train", "onceATrip", "Ravana Falls planned on day 4 and again on day 5 (Ella)", ({ it }) => { add(it, 5, item("ravana-falls", "afternoon")); }),
+  C("family-sigiriya-twice", "family", "onceATrip", "the must-do Sigiriya planned on day 5 and again on day 4", ({ it }) => { add(it, 4, item("sigiriya", "afternoon")); }),
+  C("n7-start-in-march", "n7", "startMonth", "a start date in March on a January trip", ({ it }) => { it.start = "2027-03-05"; }),
+  C("n7-start-not-a-date", "n7", "startMonth", "a start date that does not exist (30 February)", ({ it }) => { it.start = "2027-02-30"; it.month = 1; }),
+  C("needs-other-start-day", "needs", "startMonth", "the trip starts a day after the date the guest gave (same month)", ({ it, g }) => { g.start = "2027-07-25"; it.start = "2027-07-26"; }),
+  C("n7-month-not-asked", "n7", "startMonth", "a February trip for a guest who asked for January (no start date)", ({ it }) => { it.month = 1; }),
+  C("family-surf-no-open-place", "family", "chipKept", "chip Surf said \"no open place\", but Weligama (near Mirissa) is open in January", ({ it, g }) => { g.chips = ["chip-surf"]; unresolved(it, "chip", "chip-surf", "noOpenPlace"); }),
+  C("family-surf-not-for-group", "family", "chipKept", "chip Surf said \"not for this group\", but Weligama is good with kids and has no minimum age", ({ it, g }) => { g.chips = ["chip-surf"]; unresolved(it, "chip", "chip-surf", "notForGroup"); }),
+  C("family-surf-no-place", "family", "chipKept", "chip Surf said \"no place on this route\", but Weligama is 10 minutes from Mirissa", ({ it, g }) => { g.chips = ["chip-surf"]; unresolved(it, "chip", "chip-surf", "noPlaceOnRoute"); }),
   // audit E (2026-12-28): fixed times on the road are counted too
   C("train-pinnawala-with-train", "train", "timeline", "Pinnawala (fixed morning) on the road with the Ella train (fixed morning), both at 9 am", ({ it }) => {
     drop(it, 4, "ravana-falls");
@@ -371,17 +388,12 @@ export const LIMITS: Limit[] = [
   L("limit-include-needsnights", "n7", "given", "Kandy asked for, 'needs more nights' (it fits at these nights; WP1-14: one trip cannot prove it; the result check, validate/result.ts needsNightsLonger, tests it against the shown options, audit G)", ({ it, g }) => { g.include = ["kandy"]; unresolved(it, "include", "kandy", "needsNights"); }),
   L("limit-include-otheroption", "n7", "given", "Kandy asked for, 'another option has it' (the checker sees one trip; the result check, validate/result.ts includeOtherOption, tests it against the shown options, audit G)", ({ it, g }) => { g.include = ["kandy"]; unresolved(it, "include", "kandy", "otherOption"); }),
   L("limit-first-tile-otheroption", "n7", "given", "first tile Beaches, 'another option has it' (the checker sees one trip; the result check, validate/result.ts firstTileOtherOption, tests it against the shown options, audit G)", ({ it, g }) => { g.firstTile = "beach"; unresolved(it, "firstTile", "beach", "otherOption"); }),
-  L("limit-chip-reason", "n14", "given", "surf chip, the surf things taken out, 'no place on the route' (Hiriketiya is on it)", ({ it, g }) => {
-    g.chips = ["chip-surf"]; drop(it, 4, "weligama-surf"); drop(it, 6, "hiriketiya"); unresolved(it, "chip", "chip-surf", "noPlaceOnRoute");
-  }),
   L("limit-longstay", "n7", "given", "3 nights at Nuwara Eliya (at most 2, not strict) with a longStay record", (c) => {
     reshape(c, [[AIRPORT, 1], ["sigiriya", 2], ["nuwara", 3], [AIRPORT, 1]]); unresolved(c.it, "stopNights", "nuwara", "longStay");
   }),
-  L("limit-start-month-disagree", "n7", "no rule", "the start date is in July, the month says January (checker only: a guest cannot cause it, the profile takes the month from the start date)", ({ it }) => { it.start = "2027-07-01"; }),
-  L("limit-start-not-a-date", "needs", "no rule", "the start date is 31 June (not a date; read as 1 July) (checker only: a guest cannot cause it, the answers check refuses such a date)", ({ it }) => { it.start = "2027-06-31"; }),
   L("limit-item-minutes", "n7", "no rule", "Sigiriya written as 0 minutes (the checker counts its own minutes, so no limit is broken)", ({ it }) => { day(it, 2).items[0].minutes = 0; }),
-  L("limit-thing-two-days", "n14", "no rule", "Dambulla planned on two days at Sigiriya", ({ it }) => { add(it, 13, item("dambulla", "midday")); }),
-  L("limit-unknown-effort", "n7", "no rule", "a guest with 'No hard climbs'; Sigiriya's effort unknown (no plannable thing has an unknown effort today)", ({ g, k }) => {
+  // approved behaviour, not a gap: unknown effort counts as easy (Dulan 2026-12-29, "Treat as easy"; regression/t5-unknown-effort.test.ts)
+  L("limit-unknown-effort", "n7", "no rule", "a guest with 'No hard climbs'; Sigiriya's effort unknown: counts as easy (Dulan 2026-12-29, \"Treat as easy\")", ({ g, k }) => {
     g.needs = ["noclimb"]; k.things.sigiriya = { ...k.things.sigiriya, effort: null };
   }, true),
 ];

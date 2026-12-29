@@ -1,4 +1,5 @@
 {
+  "onceATrip|wildlife-birds|udawalawe": "Designed second visit of a Kotiya 1 ready trip: in Sep-Oct the Yala day becomes a second Udawalawe safari with its own ticket (Dulan 2026-12-14, swap.ts secondVisits). Kotiya 2.0 never plans a thing twice (WP1-10 gaps, onceATrip; whether Kotiya 2.0 should offer a second safari is a question for Dulan).",
   "beachStay|ayurveda-retreat|bentota": "Designed beach stay over the 6-night beach limit; ready trips keep their designed stays (Dulan 2026-12-17, question 4)",
   "beachStay|big-kids-island|arugam": "Kotiya 1 fault, fixed by 2.0: added beach nights put a stop's total over 6 (a second visit to Arugam after Trincomalee).",
   "beachStay|winter-sun|arugam": "Designed stay of the ready trip. Dulan confirmed 2026-12-17: the designed stays of the ready trip are kept; Kotiya 1's own tests allow max(6, the trip's own nights) (nights-edges.test.ts:394). Kotiya 2.0 uses each stop's max nights.",

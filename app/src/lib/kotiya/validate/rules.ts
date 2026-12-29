@@ -12,6 +12,8 @@ import { DAY_MAX, DRIVE_MAX, TRAIN, TRAIN_TO, dayCost, findLeg, legMinutes, road
 // chips: the chip tags as the Profile has them ("chip-surf"). tiles: every feeling tile the guest picked, in order (WP1-12).
 export type Guest = {
   ages: number[]; month: number | null; nights: number; mustDo: string[];
+  // the start date the guest gave (left out: not checked; WP1-10 gaps, startMonth)
+  start?: string | null;
   needs?: ("noclimb" | "easy")[]; exclude?: string[]; include?: string[]; firstTile?: string | null; chips?: string[]; earlyFlight?: boolean;
   tiles?: string[];
   // the guest's pace (Relaxed, Balanced, Active): the checker reads its day and drive caps from the registry (audit B: a tile
@@ -102,6 +104,34 @@ export function swapKept(it: Itinerary, k: Knowledge, g: Guest, m: string): bool
     // closed: on every day it could be done, or on some of them while no open day fits it (audit D review, minor 1)
     && (reasonTrue(s.reason, t, it, g) || (s.reason === "closed" && noOpenDayFits(t, it, k, g, s.replacedBy))));
 }
+/**
+ * A chip's other reasons, proved from the data and the trip's own days (WP1-10 gaps, 2026-12-29; they were taken as given). The
+ * chip's places on this trip: plannable things of the chip near a stay's stop (at the stop, or a side trip of at most sideTripMax).
+ * - noPlaceOnRoute: there are none.
+ * - noOpenPlace: there are some, and each is closed on every day it could be done: a day (not the flight home, not the free day)
+ *   whose night's stop has it near, or a move day after day 1 that leaves such a stop (with no such day, every such day of the
+ *   trip); each day by its own date, a day of unknown month open.
+ * - notForGroup: some are not closed so, and every open one is not for this guest (the youngest under its minimum age, not
+ *   for young children, too hard for the walking asked, or an Ayurveda treatment without the Ayurveda tile).
+ */
+function chipReasonTrue(r: MissReason, chip: string, it: Itinerary, k: Knowledge, g: Guest): boolean {
+  const stops = new Set(it.stays.map((s) => s.stop));
+  const near = Object.values(k.things).filter((t) => t.chip != null && `chip-${t.chip}` === chip && plannable(t) && [...stops].some((s) => nearStay(t, s)));
+  if (r === "noPlaceOnRoute") return near.length === 0;
+  const last = it.days[it.days.length - 1];
+  const days = it.days.filter((d) => d !== last && !d.items.some((i) => i.kind === "free"));
+  const shut = (t: KThing) => {
+    const at = days.filter((d) => nearStay(t, d.stop) || (!!d.from && d.from !== d.stop && d.n > 1 && nearStay(t, d.from)));
+    const ds = at.length ? at : days;
+    return ds.length > 0 && ds.every((d) => closedOn(t, it, d));
+  };
+  const open = near.filter((t) => !shut(t));
+  if (r === "noOpenPlace") return near.length > 0 && open.length === 0;
+  const forGuest = (t: KThing) => !(t.minAge != null && youngestOf(g) < t.minAge) && kidsOk(t, g.ages) && !tooHardFor(t, g)
+    && !(t.tags.ayur === "primary" && !(g.tiles ?? []).includes("ayur") && !g.mustDo.includes(t.id));
+  if (r === "notForGroup") return open.length > 0 && !open.some(forGuest);
+  return false;
+}
 /** The trip says, with a reason key of the right kind that holds, why it does not keep this commitment. */
 export function missSaid(it: Itinerary, k: Knowledge, g: Guest, kind: CommitKind, ref: string): boolean {
   return (it.unresolved ?? []).some((u) => u.kind === kind && u.ref === ref && MISS[kind].includes(u.reason) && missTrue(u, it, k, g));
@@ -109,6 +139,7 @@ export function missSaid(it: Itinerary, k: Knowledge, g: Guest, kind: CommitKind
 function missTrue(u: Unresolved, it: Itinerary, k: Knowledge, g: Guest): boolean {
   // audit B: a chip's "does not fit": no thing of the chip fits a day of the trip within the hard limits (its second try)
   if (u.kind === "chip" && u.reason === "noFit") return !Object.values(k.things).some((t) => t.chip != null && `chip-${t.chip}` === u.ref && fitsSomeDay(it, t.id, k, g, true));
+  if (u.kind === "chip") return chipReasonTrue(u.reason, u.ref, it, k, g);
   if (u.kind !== "mustDo") return true;
   const t = k.things[u.ref];
   if (u.reason === "notOffered") return !t || !plannable(t);
@@ -380,6 +411,15 @@ export const HARD: HardRule[] = [
     check: (it) => it.days.filter((d) => { const ids = d.items.filter((i) => i.kind !== "free").map((i) => i.thing); return new Set(ids).size !== ids.length; }).map((d) => `day ${d.n}`),
   },
   {
+    id: "onceATrip", kind: "hard", ref: "—", decided: DECIDED_SHAPE + "; WP1-10 gaps, 2026-12-29 (builder, to confirm with Dulan)",
+    says: "No thing is planned on two days of one trip (free time is not a thing).",
+    check: (it) => {
+      const seen = new Map<string, number>(), twice = new Set<string>();
+      for (const d of it.days) for (const i of d.items) if (i.kind !== "free") { const n = seen.get(i.thing); if (n != null && n !== d.n) twice.add(i.thing); seen.set(i.thing, n ?? d.n); }
+      return [...twice].sort();
+    },
+  },
+  {
     id: "freeDayFree", kind: "hard", ref: "—", decided: DECIDED_SHAPE + "; the free day: S03-10, decisions.md 2026-12-18 (Task 6) and 2026-12-20 (WP1-05: the free day stays free); the free mark: decisions.md 2026-12-27 (WP1-10; builder, to confirm with Dulan)",
     says: "A protected free day holds nothing else: no thing is planned on it. The free mark is only the free mark: a thing marked as free time is a thing on a free day.",
     // WP1-10 (corruption suite): the other rules skip free time, so a thing marked "free" would pass them all (on the departure day too)
@@ -399,6 +439,21 @@ export const HARD: HardRule[] = [
     id: "monthRange", kind: "hard", ref: "—", decided: DECIDED_SHAPE + "; months 0–11: decisions.md 2026-12-19 (WP1-01)",
     says: "The trip's month is not set, or a whole number from 0 (January) to 11 (December).",
     check: (it) => (it.month == null || (Number.isInteger(it.month) && it.month >= 0 && it.month <= 11) ? [] : ["month"]),
+  },
+  {
+    id: "startMonth", kind: "hard", ref: "—", decided: DECIDED_SHAPE + "; the start date gives the month: decisions.md 2026-12-19 (WP1-01, S06-05); WP1-10 gaps, 2026-12-29",
+    says: "A trip with a start date has a real date (YYYY-MM-DD) and the month of that date; it starts on the date the guest gave and is in the guest's month.",
+    check: (it, _k, g) => {
+      const out: string[] = [];
+      if (it.start != null) {
+        const ok = /^\d{4}-\d{2}-\d{2}$/.test(it.start) && !Number.isNaN(Date.parse(`${it.start}T00:00:00Z`)) && new Date(`${it.start}T00:00:00Z`).toISOString().slice(0, 10) === it.start;
+        if (!ok) out.push("start");
+        else if (it.month !== Number(it.start.slice(5, 7)) - 1) out.push("month");
+      }
+      if (g.start !== undefined && (g.start ?? null) !== (it.start ?? null)) out.push("start date");
+      if (g.month != null && it.month !== g.month && !out.includes("month")) out.push("month");
+      return out;
+    },
   },
   {
     id: "roadKnown", kind: "hard", ref: "H03", decided: DECIDED_SHAPE,
@@ -500,8 +555,8 @@ export const HARD: HardRule[] = [
     },
   },
   {
-    id: "noHardClimbs", kind: "hard", ref: "H10", decided: "S09-16, decisions.md 2026-12-14, decisions.md 2026-12-17",
-    says: "With \"No hard climbs\" no Hard thing is planned; with \"Easy walking\" no Hard and no Moderate thing.",
+    id: "noHardClimbs", kind: "hard", ref: "H10", decided: "S09-16, decisions.md 2026-12-14, decisions.md 2026-12-17; unknown effort: decisions.md 2026-12-29 (Dulan, \"Treat as easy\")",
+    says: "With \"No hard climbs\" no Hard thing is planned; with \"Easy walking\" no Hard and no Moderate thing. A thing with no effort level counts as easy (Dulan 2026-12-29, \"Treat as easy\").",
     check: (it, k, g) => {
       const needs = g.needs ?? [];
       if (!needs.length) return [];
@@ -541,8 +596,8 @@ export const HARD: HardRule[] = [
     }),
   },
   {
-    id: "chipKept", kind: "conditional", ref: "H12", decided: "decisions.md 2026-12-17 (Q3)",
-    says: "Each chip the guest tapped has its thing in the trip, or the trip gives a typed reason of a chip; \"does not fit\" only when no thing of the chip fits a day of the trip within the hard limits (audit B, 2026-12-28).",
+    id: "chipKept", kind: "conditional", ref: "H12", decided: "decisions.md 2026-12-17 (Q3); the reasons proved: WP1-10 gaps, 2026-12-29 (builder, to confirm with Dulan)",
+    says: "Each chip the guest tapped has its thing in the trip, or the trip gives a typed reason of a chip; \"does not fit\" only when no thing of the chip fits a day of the trip within the hard limits (audit B, 2026-12-28); \"no place on this route\" only when no place of the chip is near a stay, \"no open place\" only when each is closed on every day it could be done, \"not for this group\" only when every open one is not for the guest (WP1-10 gaps, 2026-12-29).",
     // g.chips holds the tags as the Profile has them ("chip-surf"); a thing's `chip` is the bare name ("surf") (controller ruling 2026-12-18)
     check: (it, k, g) => {
       const inTrip = new Set(thingsOf(it).map((x) => x.id));

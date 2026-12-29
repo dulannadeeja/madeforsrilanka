@@ -308,6 +308,13 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
   }
   // then each ticked chip (Q3): the guest asked for it, so its best thing gets the must-do's second try within the hard limits
   // when no thing of the chip fits the pace caps; it comes after the must-dos, so it never takes their place (controller ruling 2026-12-18)
+  /** Closed on every day it could be done near (a day whose stop has it near, or a move day leaving such a stop; with no such day,
+   * every usable day): a chip's "no open place" (WP1-10 gaps). */
+  const shutNear = (t: KThing) => {
+    const at = usable.filter((d) => nearBase(t, d.stop) || (d.move && d.stay > 0 && nearBase(t, r.bases[d.stay - 1].stop)));
+    const ds = at.length ? at : usable;
+    return ds.length > 0 && !openOn(t, ds);
+  };
   for (const c of p.chips) {
     if (used.some((u) => ticked(k.things[u], p) && `chip-${k.things[u].chip}` === c)) continue;
     const ids = [...pool].filter((id) => `chip-${k.things[id]?.chip}` === c)
@@ -317,7 +324,9 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     // nothing of the chip in the trip: say why (controller ruling 2026-12-18), as chipKept asks
     const atRoute = Object.values(k.things).filter((t) => `chip-${t.chip}` === c && plannable(t) && r.bases.some((b) => nearBase(t, b.stop)));
     const [reason, why]: [Unresolved["reason"], string] = ids.length ? ["noFit", `does not fit in ${total} nights`]
-      : atRoute.length && p.month != null && atRoute.every((t) => closedIn(t, p.month!)) ? ["noOpenPlace", `no open place in ${month}`]
+      // open or closed per day, as for the must-dos (audit D): no place of the chip is open on a day of a stay it is near (WP1-10 gaps;
+      // with no start date every day is in the arrival month, as before; with no month nothing is closed)
+      : atRoute.length && atRoute.every(shutNear) ? ["noOpenPlace", p.start ? "no open place on the trip's days" : `no open place in ${month}`]
       : atRoute.length ? ["notForGroup", "not for this group"] : ["noPlaceOnRoute", "no place on this route"];
     unresolved.push({ kind: "chip", ref: c, reason });
     provisional.push(`${c}: ${why}`);

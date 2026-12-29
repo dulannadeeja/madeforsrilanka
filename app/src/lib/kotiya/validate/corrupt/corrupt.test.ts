@@ -114,9 +114,9 @@ describe("WP1-10 known limits (not refused today; see cases.ts LIMITS)", () => {
  * The rules whose breaks are always caught by another rule too: with one of them switched off, no case passes the checker.
  * Pinned, so a change shows up: a new case that only such a rule catches (remove it here), or a rule that becomes the only catcher
  * of nothing (add it here, and ask whether it still needs its own case). beachStay always comes with stopNights (no beach stop
- * allows more than 6 nights).
+ * allows more than 6 nights); monthRange always comes with startMonth (a month out of range is never the guest's month; WP1-10 gaps).
  */
-const ALWAYS_CAUGHT_ELSEWHERE = ["beachStay", "continuity", "dayCount", "knownStops", "nightsAddUp"];
+const ALWAYS_CAUGHT_ELSEWHERE = ["beachStay", "continuity", "dayCount", "knownStops", "monthRange", "nightsAddUp"];
 
 describe("WP1-10 mutation check: each hard rule switched off once", () => {
   it("with a rule off, its cases pass the checker unless another rule catches them; the rules always caught elsewhere are pinned", () => {
