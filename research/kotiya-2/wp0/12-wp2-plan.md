@@ -1,4 +1,4 @@
-# Kotiya 2.0 — WP2 plan: the shared foundation (draft for Dulan)
+# Kotiya 2.0 — WP2 plan: the shared foundation (questions answered by Dulan, 2026-12-29)
 
 Date 2026-12-29. Base: branch `feat/kotiya-2-quality` (WP1 + Phase B; PR #126 not merged yet). Source: `05-plan.md` §4 WP2, `07-defects.md` (items deferred to WP2). Labels as in `05-plan.md`: **[V]** verified in the code today, **[R]** recommendation, **[Q]** owner question.
 
@@ -49,7 +49,7 @@ Order reason: 1 and 2 are the base of everything else; 3 needs 2; 4 needs 2 (to 
 | W2-Q1 | When does new data (a new thing, a changed time) reach guests: when someone presses "Publish" (the admin later; until then a command we run), or straight away? | Only on Publish, after the data check passes. **Answered 2026-12-29: only on Publish** | Ticket 1 |
 | W2-Q2 | Which plans do we keep: every answer Kotiya gives, or only plans a guest sends to themselves or books? | Only sent or booked plans (smaller database, no tracking of browsing). **Answered 2026-12-29: every answer, unsent and unbooked ones deleted after 30 days** (measure one answer's size first) | Ticket 3 |
 | W2-Q3 | "Good with kids" for a thing nobody has checked: may it say "not known yet" (Kotiya then never counts it as good)? | Yes. **Answered 2026-12-29: no, keep yes or no** (ticket 6 without it) | Ticket 6 |
-| W2-Q4 | Removing a double count can change some trips. Fix it and show you every changed answer first, or keep today's answers? | Fix, show the list, you approve | Ticket 5 |
+| W2-Q4 | Removing a double count can change some trips. Fix it and show you every changed answer first, or keep today's answers? | Fix, show the list, you approve. **Answered 2026-12-29: fix, show the list first** | Ticket 5 |
 
 ## 5. Risks
 
