@@ -1,0 +1,24 @@
+name: kotiya timing
+# Seconds, not work units (AI review 2026-12-29): the planner's guest limits, standard 2 s and complex 5 s (S12-16). Manual only,
+# because a shared runner's speed varies; run it before a merge that touches app/src/lib/kotiya/.
+on:
+  workflow_dispatch:
+jobs:
+  timing:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: >-
+          KOTIYA_TIMING=1 npx vitest run --no-file-parallelism
+          src/lib/kotiya/plan.test.ts src/lib/kotiya/plan.property.test.ts src/lib/kotiya/routing/routes.test.ts
+          src/lib/kotiya/regression/audit-c-cut-search.test.ts src/lib/kotiya/regression/audit-f-work-bands.test.ts
+          src/lib/kotiya/regression/wp1-14-asked-stop-nights.test.ts

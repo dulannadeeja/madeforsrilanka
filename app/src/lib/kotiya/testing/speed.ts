@@ -1,6 +1,8 @@
 // Speed checks for tests (Phase A, 2026-12-29): the hard checks count the planner's own work units (plan.ts WORK: what the plan
 // costs, never the clock), so they give the same answer on a busy machine. Seconds are only printed, or checked when
 // KOTIYA_TIMING=1 (a quiet machine: the guest limits, standard 2 s and complex 5 s, S12-16; Dulan "Up to 5 seconds").
+// Known limit (AI review 2026-12-29): work units count steps, not their cost, so code that makes each step slower (no extra steps)
+// passes these checks. Seconds are checked by the manual GitHub job "kotiya timing" (.github/workflows/kotiya-timing.yml).
 import { expect } from "vitest";
 import type { PlanResult } from "../plan";
 import { SOFT } from "../rules/soft";
