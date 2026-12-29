@@ -19,7 +19,9 @@
     "postinstall": "node -e \"require('fs').copyFileSync('node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs','public/maplibre-gl-worker.mjs')\"",
     "sweep": "node scripts/sweep.mjs",
     "test:kotiya-property": "KOTIYA_RUNS=2000 vitest run src/lib/kotiya/plan.property.test.ts --silent=false",
-    "traceability": "tsx scripts/traceability.ts"
+    "traceability": "tsx scripts/traceability.ts",
+    "grid:run": "node scripts/kotiya-grids/run.mjs",
+    "grid:diff": "node scripts/kotiya-grids/diff.mjs"
   },
   "dependencies": {
     "@protomaps/basemaps": "^5.7.2",

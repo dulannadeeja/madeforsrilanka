@@ -89,6 +89,7 @@ Kotiya was **unfrozen on 2026-12-16** only for the Kotiya 2.0 rebuild in `app/sr
 2. Fix in the engine; add a regression test in `app/src/lib/kotiya/regression/` that fails without the fix (check this by switching the fix off once).
 3. If a rule changes: bump `version.ts`, update the pinned hash, write a dated line in `decisions.md` (a builder choice says "**to confirm with Dulan**").
 4. `npm run check`, `npm run build`, benchmarks (`npx vitest run src/lib/kotiya/benchmarks.test.ts --silent=false`), then a fresh **code-reviewer** agent (Sonnet). Say in the report that it is an AI review, not a human one.
+4b. **Golden grid** (`app/src/lib/kotiya/golden/`, 5 test files, each under 90 s): the 766-answer grid must give its saved digests byte for byte. A change that moves answers on purpose writes them again (`UPDATE_GOLDEN=1 npx vitest run src/lib/kotiya/golden`), and **the commit body lists the changed answers** (`npm run grid:diff` on the old and new digests). An answer that changes without a reason is a bug. To measure a change on all grids against another commit: `app/scripts/kotiya-grids/README.md` (`npm run grid:run`, `npm run grid:diff`).
 5. Update the progress line in `research/kotiya-2/wp0/README.md`; one commit `fix(kotiya): … (WP1-nn)`; push to `feat/kotiya-2-wp1`.
 6. Report to Dulan in simple English (table), then ask whether to start the next item.
 
