@@ -46,7 +46,7 @@ Order reason: 1 and 2 are the base of everything else; 3 needs 2; 4 needs 2 (to 
 
 | # | Question | Recommended | Needed by |
 | --- | --- | --- | --- |
-| W2-Q1 | When does new data (a new thing, a changed time) reach guests: when someone presses "Publish" (the admin later; until then a command we run), or straight away? | Only on Publish, after the data check passes | Ticket 1 |
+| W2-Q1 | When does new data (a new thing, a changed time) reach guests: when someone presses "Publish" (the admin later; until then a command we run), or straight away? | Only on Publish, after the data check passes. **Answered 2026-12-29: only on Publish** | Ticket 1 |
 | W2-Q2 | Which plans do we keep: every answer Kotiya gives, or only plans a guest sends to themselves or books? | Only sent or booked plans (smaller database, no tracking of browsing) | Ticket 3 |
 | W2-Q3 | "Good with kids" for a thing nobody has checked: may it say "not known yet" (Kotiya then never counts it as good)? | Yes | Ticket 6 |
 | W2-Q4 | Removing a double count can change some trips. Fix it and show you every changed answer first, or keep today's answers? | Fix, show the list, you approve | Ticket 5 |
