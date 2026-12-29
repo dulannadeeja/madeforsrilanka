@@ -93,7 +93,7 @@ Kotiya was **unfrozen on 2026-12-16** only for the Kotiya 2.0 rebuild in `app/sr
 5. Update the progress line in `research/kotiya-2/wp0/README.md`; one commit `fix(kotiya): … (WP1-nn)`; push to `feat/kotiya-2-wp1`.
 6. Report to Dulan in simple English (table), then ask whether to start the next item.
 
-Note: `npm run check` can show one timing failure ("14 nights … < 2000 ms") when the machine is busy. Run `plan.test.ts` alone; it passes.
+Speed tests count the planner's work units, not seconds (`app/src/lib/kotiya/testing/speed.ts`; pinned bands in `regression/audit-f-work-bands.test.ts`), so a busy machine does not fail them. To check seconds on a quiet machine: `KOTIYA_TIMING=1 npx vitest run src/lib/kotiya`.
 
 ## 6. Open items for Dulan
 

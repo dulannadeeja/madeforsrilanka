@@ -10,6 +10,7 @@ import type { Knowledge } from "./knowledge/types";
 import { guestOf, toProfile, type Answers } from "./profile/profile";
 import { validate } from "./validate/validate";
 import { dayCost } from "./validate/count";
+import { expectFast } from "./testing/speed";
 import { CHIPS_SHOWN, chipsFor, reasons, type Reason } from "./explain/explain";
 import { planTrips, type PlanResult } from "./plan";
 import { scoreItinerary } from "./rank/score";
@@ -68,8 +69,8 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expect(res.trace.passed).toBeGreaterThan(0);
     expect(res.trace.passed).toBeLessThanOrEqual(res.trace.built);
     expect(res.trace.built).toBeLessThanOrEqual(res.trace.routesTried);
-    // a standard request: at most 2 s (S12-16)
-    expect(res.trace.ms).toBeLessThan(2000);
+    // a standard request: within the work budget (about 2 s, S12-16; seconds only with KOTIYA_TIMING=1)
+    expectFast(res, "standard");
   });
 
   it("firstTileLead: hist then beach, January, 10 nights: Best match stays in the ancient cities or Kandy (final review I1)", () => {
@@ -118,7 +119,7 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
         expect(o.itinerary.stays.some((s) => k.stops[s.stop]?.region === "culture"), `${m} ${o.role}`).toBe(true);
         expect(things(o), `${m} ${o.role}`).toContain(m);
       }
-      expect(res.trace.ms).toBeLessThan(5000); // a must-do: complex request
+      expectFast(res, "complex", m); // a must-do: complex request
     }
   });
 
@@ -137,7 +138,7 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
       expect(best.itinerary.stays.some((s) => k.stops[s.stop]?.roles.includes("safari-base")), why).toBe(true);
       // the route type may be out of season in June: then the season reason says so (WP1-12, defect N9)
       expect(best.reasons.some((r) => r.key === "season" || r.key === "seasonPoor" || r.key === "seasonRoute"), why).toBe(true);
-      expect(res.trace.ms, why).toBeLessThan(2000);
+      expectFast(res, "standard", why);
     }
   });
 
@@ -147,7 +148,7 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expectChecked(a, res);
     expect(res.conflicts.map((c) => c.key)).not.toContain("firstTileMissing");
     expect(res.options[0].itinerary.stays.some((s) => k.stops[s.stop]?.region === "hills")).toBe(true);
-    expect(res.trace.ms).toBeLessThan(2000);
+    expectFast(res, "standard");
   });
 
   it("firstTileStop: when no trip has a stop for the first tile, the trips say why, the guest is told, status alternatives (Dulan 2026-12-19, answer 2)", () => {
@@ -304,7 +305,7 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expect(res.conflicts).toContainEqual({ key: "includeMissing", params: { stop: "Hikkaduwa" } });
     res.conflicts.forEach(expectReason);
     expect(res.status).toBe("alternatives");
-    expect(res.trace.ms).toBeLessThan(5000);
+    expectFast(res, "complex");
   }, 120_000);
 
   it("a must-do we no longer offer: no route needs its stop, the trip says so, the guest is told it is not offered (final review M2)", () => {
@@ -354,8 +355,8 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
         // the nights always add up
         expect(o.itinerary.stays.reduce((s, x) => s + x.nights, 0)).toBe(o.itinerary.totalNights);
       }
-      // complex request (21+ nights): at most 5 s
-      expect(res.trace.ms).toBeLessThan(nights >= 21 ? 5000 : 2000);
+      // complex request (21+ nights): within the cap (about 5 s); else within the budget (about 2 s)
+      expectFast(res, nights >= 21 ? "complex" : "standard", `${nights} nights`);
     }
   });
 
@@ -371,7 +372,7 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     // must-do with a beach stop and Kalpitiya, so "Temples and kings" says it has no stop (before: the must-do was left out)
     else if (res.conflicts.length && res.conflicts.every((c) => c.key.startsWith("tile"))) expect(res.status).toBe("alternatives");
     else expect(["exact", "provisional"]).toContain(res.status);
-    expect(res.trace.ms).toBeLessThan(5000);
+    expectFast(res, "complex");
   });
 
   it("a must-do that fits stays in every option and the status is not alternatives", () => {
@@ -403,7 +404,7 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expect(res.closest).toBeNull();
     expect(["exact", "provisional"]).toContain(res.status);
     expect(noMs(planTrips(a, k))).toEqual(noMs(res));
-    expect(res.trace.ms).toBeLessThan(5000);
+    expectFast(res, "complex");
   });
 
   it("month null: provisional holds 'month: unknown' and the status is provisional", () => {

@@ -20,6 +20,7 @@ import type { Knowledge } from "@/lib/kotiya/knowledge/types";
 import { finalGate, planTrips, type PlanResult } from "@/lib/kotiya/plan";
 import { guestOf, toProfile, type Answers } from "@/lib/kotiya/profile/profile";
 import { SOFT } from "@/lib/kotiya/rules/soft";
+import { expectFast, expectWorkBand } from "@/lib/kotiya/testing/speed";
 import { validateResult, type SearchEvidence, type SearchRun } from "@/lib/kotiya/validate/result";
 
 let k: Knowledge;
@@ -27,6 +28,8 @@ beforeAll(async () => { k = await loadKnowledge(await getDb()); }, 120_000);
 const BUDGET = SOFT.workBudget.value, BEAM = SOFT.beamWidth.value, LIMIT = SOFT.candidateLimit.value;
 afterEach(() => { SOFT.workBudget.value = BUDGET; SOFT.beamWidth.value = BEAM; SOFT.candidateLimit.value = LIMIT; });
 
+/** The family case's work, pinned (Phase A, 2026-12-29: 4,002 units, a cut search that searches longer to the cap). */
+const WORK_BAND = [3400, 4050] as const;
 const couple = (o: Partial<Answers>): Answers => ({ who: "couple", ages: [35, 33], tiles: ["hist"], nights: 7, month: 0, start: null, ...o });
 const guestAt = (a: Answers, n: number) => guestOf({ ...toProfile({ ...a, nights: null }), nights: n });
 /** Some option at `n` nights stays at `s`. */
@@ -73,16 +76,13 @@ describe("audit C: a cut search is never shown as \"no trip fits\"", () => {
     expect(notChecked).toBeGreaterThan(0);
   }, 120_000);
 
-  it("family, 21 nights, Kandy + Sigiriya asked, must-do Wilpattu: done within the longer budget and 5 s, and honest", () => {
+  it("family, 21 nights, Kandy + Sigiriya asked, must-do Wilpattu: done within the longer budget (work units; 5 s with KOTIYA_TIMING=1), and honest", () => {
     const a = { who: "family", ages: [40, 38, 14], tiles: ["loc", "adv"], nights: 21, month: 11, start: null, include: ["kandy", "sigiriya"], mustDo: ["wilpattu-leopard-safari"], chips: [] } as Answers;
-    planTrips(couple({}), k);
-    const t = performance.now();
     const r = planTrips(a, k);
-    const ms = performance.now() - t;
-    // the meter stops at the first step past the cap, so the last step may pass it by a few units (4,002 at the gate review,
-    // 2026-12-29); the 5 s below is the guest's limit (Dulan, "Up to 5 seconds")
-    expect(r.trace.work).toBeLessThanOrEqual(SOFT.workBudget.value * SOFT.workLonger.value * 1.01);
-    expect(ms).toBeLessThanOrEqual(5000);
+    // within the cap (the meter may pass it by its last step: 4,002 at the gate review); the guest's 5 s (Dulan, "Up to 5 seconds")
+    // only with KOTIYA_TIMING=1; the work itself is pinned (a cut search that searches longer: just over the cap)
+    expectFast(r, "complex");
+    expectWorkBand(r, WORK_BAND[0], WORK_BAND[1]);
     expect(r.options.length).toBeGreaterThan(0);
     honest(a, r);
     // no "no trip fits" without proof: a cut search says "not checked"

@@ -1,8 +1,9 @@
 // Property test: every trip planTrips returns passes the checker, for random guests (plan 2026-12-17 phase 3, task 10;
 // S08-18, S10-03, S12-12, S12-16). fast-check with a fixed seed: the same runs every time; a failure prints the seed and answers.
 // Run count (controller ruling 2026-12-18): 100 runs in `npm run check`; the full 2000 with `npm run test:kotiya-property`
-// (KOTIYA_RUNS=2000, about 25 minutes). Speed: the full run asserts the exact limits (2 s standard, 5 s complex); the default
-// run allows 1.5 × those, so a busy or slow test machine does not fail the check (builder; to confirm with Dulan).
+// (KOTIYA_RUNS=2000, about 25 minutes). Speed: checked in work units (a standard call within the work budget, a complex one within
+// the cap; testing/speed.ts), the same on any machine. Seconds only with KOTIYA_TIMING=1: the full run asserts the exact limits
+// (2 s standard, 5 s complex), the default run 1.5 × those (builder; to confirm with Dulan).
 import { describe, it, expect, beforeAll } from "vitest";
 import * as fc from "fast-check";
 import { PGlite } from "@electric-sql/pglite";
@@ -16,11 +17,13 @@ import type { Knowledge } from "./knowledge/types";
 import { FEELINGS, guestOf, toProfile, type Answers } from "./profile/profile";
 import { validateResult } from "./validate/result";
 import { planTrips, type PlanResult } from "./plan";
+import { CAP_WORK, STANDARD_WORK, TIMING } from "./testing/speed";
 
 const SEED = 42;
 const FULL = !!process.env.KOTIYA_RUNS;
 const RUNS = Number(process.env.KOTIYA_RUNS ?? 100);
-// S12-16: standard request ≤ 2 s, complex (a must-do, or 21+ nights) ≤ 5 s; 1.5 × in the default run (see the header)
+// S12-16: standard request ≤ 2 s, complex (a must-do, or 21+ nights) ≤ 5 s. Checked in work units (testing/speed.ts: the budget and
+// the cap); seconds only with KOTIYA_TIMING=1, then 1.5 × in the default run (a busy machine)
 const MARGIN = FULL ? 1 : 1.5;
 const STANDARD_MS = 2000 * MARGIN, COMPLEX_MS = 5000 * MARGIN;
 const ROLES = ["best", "slower", "alternative"];
@@ -92,6 +95,7 @@ function check(a: Answers, res: PlanResult, kk: Knowledge = k) {
 describe(`planTrips property (plan 2026-12-17 phase 3 task 10; ${RUNS} runs, seed ${SEED})`, () => {
   it("every option passes the checker; nights add up; ids unique; roles in order; standard ≤ 2 s and complex ≤ 5 s", () => {
     const slowest = { standard: { ms: 0, a: null as Answers | null }, complex: { ms: 0, a: null as Answers | null } };
+    const most = { standard: { work: 0, a: null as Answers | null }, complex: { work: 0, a: null as Answers | null } };
     let runs = 0, noOption = 0;
     try {
       fc.assert(fc.property(answersArb(), (a) => {
@@ -102,14 +106,20 @@ describe(`planTrips property (plan 2026-12-17 phase 3 task 10; ${RUNS} runs, see
         if (!res.options.length) noOption++;
         const cls = complex(a) ? slowest.complex : slowest.standard;
         if (ms > cls.ms) { cls.ms = ms; cls.a = a; }
+        const w = complex(a) ? most.complex : most.standard;
+        if (res.trace.work > w.work) { w.work = res.trace.work; w.a = a; }
         check(a, res);
       }), { numRuns: RUNS, seed: SEED, endOnFailure: !FULL });
     } finally {
       // printed every run so the report can quote it (S12-12, S12-16)
-      console.log(`kotiya property: ${runs} calls (seed ${SEED}), ${noOption} with no option; slowest standard ${Math.round(slowest.standard.ms)} ms ${JSON.stringify(slowest.standard.a)}; slowest complex ${Math.round(slowest.complex.ms)} ms ${JSON.stringify(slowest.complex.a)}`);
+      console.log(`kotiya property: ${runs} calls (seed ${SEED}), ${noOption} with no option; slowest standard ${Math.round(slowest.standard.ms)} ms ${JSON.stringify(slowest.standard.a)}; slowest complex ${Math.round(slowest.complex.ms)} ms ${JSON.stringify(slowest.complex.a)}; most work standard ${most.standard.work}, complex ${most.complex.work} units`);
     }
-    expect(slowest.standard.ms, `slowest standard call ${JSON.stringify(slowest.standard.a)}`).toBeLessThanOrEqual(STANDARD_MS);
-    expect(slowest.complex.ms, `slowest complex call ${JSON.stringify(slowest.complex.a)}`).toBeLessThanOrEqual(COMPLEX_MS);
+    expect(most.standard.work, `most work of a standard call ${JSON.stringify(most.standard.a)}`).toBeLessThanOrEqual(STANDARD_WORK());
+    expect(most.complex.work, `most work of a complex call ${JSON.stringify(most.complex.a)}`).toBeLessThanOrEqual(CAP_WORK());
+    if (TIMING) {
+      expect(slowest.standard.ms, `slowest standard call ${JSON.stringify(slowest.standard.a)}`).toBeLessThanOrEqual(STANDARD_MS);
+      expect(slowest.complex.ms, `slowest complex call ${JSON.stringify(slowest.complex.a)}`).toBeLessThanOrEqual(COMPLEX_MS);
+    }
   }, RUNS * 5_000 + 60_000);
 });
 
