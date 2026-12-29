@@ -13,15 +13,17 @@ let k: Knowledge;
 beforeAll(async () => { k = await loadKnowledge(await getDb()); }, 120_000);
 
 describe("audit A: \"Any option is enough\" (Dulan 2026-12-28)", () => {
-  it("couple, Tea hills + Adventure, 5 nights, January: exact, though Best match has the open line for the Ella train tickets", () => {
-    const a: Answers = { who: "couple", ages: [35, 33], tiles: ["tea", "adv"], nights: 5, month: 0, start: null };
+  // the example moved with the landing-day rule (Dulan 2026-12-29, "Nothing before afternoon"): Tea hills + Adventure, 5 nights now
+  // has an open item in every option, so its status is "provisional"; Tea hills + History, 7 nights shows the same approved rule
+  it("couple, Tea hills + History, 7 nights, January: exact, though Best match has the open line for the Ella train tickets", () => {
+    const a: Answers = { who: "couple", ages: [35, 33], tiles: ["tea", "hist"], nights: 7, month: 0, start: null };
     const r = planTrips(a, k);
     const [best, ...rest] = r.options;
     // Best match plans the Ella train, whose tickets are still to confirm: an open item
-    expect(best.itinerary.totalNights).toBe(5);
+    expect(best.itinerary.totalNights).toBe(7);
     expect(best.itinerary.provisional.some((x) => /^train: /.test(x)), JSON.stringify(best.itinerary.provisional)).toBe(true);
     // another option at the asked nights has no open item, so the result stays "exact" (the approved rule)
-    expect(rest.some((o) => o.itinerary.totalNights === 5 && o.itinerary.provisional.length === 0)).toBe(true);
+    expect(rest.some((o) => o.itinerary.totalNights === 7 && o.itinerary.provisional.length === 0)).toBe(true);
     expect(r.status).toBe("exact");
   });
 

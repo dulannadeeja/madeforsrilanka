@@ -24,6 +24,7 @@
    33
   ],
   "month": 0,
+  "start": null,
   "nights": 14,
   "mustDo": [],
   "needs": [],
@@ -31,11 +32,17 @@
   "exclude": [],
   "firstTile": "hist",
   "chips": [],
-  "earlyFlight": true
+  "earlyFlight": true,
+  "tiles": [
+   "hist",
+   "wild",
+   "beach"
+  ],
+  "pace": "balanced"
  },
  "known": [],
  "itinerary": {
-  "id": "1973fef07f2b",
+  "id": "8f049e5e65fe",
   "source": {
    "kind": "built",
    "skeleton": "island-classic"
@@ -97,12 +104,6 @@
     "driveMin": 0,
     "items": [
      {
-      "thing": "colombo-national-museum",
-      "slot": "morning",
-      "minutes": 90,
-      "kind": "included"
-     },
-     {
       "thing": "gangaramaya-temple",
       "slot": "afternoon",
       "minutes": 90,
@@ -116,6 +117,12 @@
     "from": "airport",
     "driveMin": 190,
     "items": [
+     {
+      "thing": "colombo-national-museum",
+      "slot": "morning",
+      "minutes": 90,
+      "kind": "included"
+     },
      {
       "thing": "galle",
       "slot": "afternoon",
@@ -307,8 +314,8 @@
   "provisional": [],
   "substitutions": [],
   "unresolved": [],
-  "rulesVersion": "2.12.0",
-  "dataVersion": "4762248d68ce",
-  "algoVersion": "2.6.0"
+  "rulesVersion": "2.27.0",
+  "dataVersion": "fd0e34e250c6",
+  "algoVersion": "2.25.0"
  }
 }

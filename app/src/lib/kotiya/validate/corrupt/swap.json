@@ -24,6 +24,7 @@
    33
   ],
   "month": 0,
+  "start": null,
   "nights": 8,
   "mustDo": [
    "minneriya"
@@ -33,17 +34,21 @@
   "exclude": [],
   "firstTile": "wild",
   "chips": [],
-  "earlyFlight": false
+  "earlyFlight": false,
+  "tiles": [
+   "wild"
+  ],
+  "pace": "balanced"
  },
  "known": [],
  "itinerary": {
-  "id": "83f1e6f7c189",
+  "id": "6a4cb9e7f727",
   "source": {
    "kind": "built",
    "skeleton": "into-the-wild"
   },
   "name": "Into the Wild",
-  "plainLine": "Safaris, elephants and rainforest, with a short rest in the old cities or hills.",
+  "plainLine": "8 nights in the safari parks, Kitulgala and the old cities.",
   "start": null,
   "month": 0,
   "totalNights": 8,
@@ -85,14 +90,7 @@
     "stop": "airport",
     "from": "airport",
     "driveMin": 0,
-    "items": [
-     {
-      "thing": "anawilundawa-birdwatching",
-      "slot": "sunrise",
-      "minutes": 180,
-      "kind": "included"
-     }
-    ]
+    "items": []
    },
    {
     "n": 2,
@@ -185,8 +183,8 @@
    }
   ],
   "unresolved": [],
-  "rulesVersion": "2.12.0",
-  "dataVersion": "4762248d68ce",
-  "algoVersion": "2.6.0"
+  "rulesVersion": "2.27.0",
+  "dataVersion": "fd0e34e250c6",
+  "algoVersion": "2.25.0"
  }
 }

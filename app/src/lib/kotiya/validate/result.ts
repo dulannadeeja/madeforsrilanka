@@ -4,13 +4,16 @@
 // The single-trip rules take "another option has it" and "needs more nights" as given (corrupt/cases.ts LIMITS): one trip cannot
 // prove them. Here the other shown options are known, so these records are tested.
 import type { Itinerary } from "../types";
-import type { Knowledge } from "../knowledge/types";
+import { plannable, type Knowledge, type KThing } from "../knowledge/types";
+import { dayCost } from "./count";
 import { hasFirstTileStop, type Guest } from "./rules";
 import { validate, type Violation } from "./validate";
 
 /** What the result checker reads of a shown option (structural: no import of the planner's types). `longer`: the option adds nights
  * for asked stops (WP1-14). */
-export type ShownOption = { itinerary: Itinerary; longer?: unknown };
+export type ShownOption = { itinerary: Itinerary; longer?: unknown; reasons?: readonly Line[] };
+/** A guest line: its key under Kotiya2.reason in messages/en.json and its params (structural, as the result carries it). */
+export type Line = { key: string; params: Record<string, string | number> };
 /**
  * What the search found, carried in the result (audit C, 2026-12-28): flags the checker reads; it never runs the search again.
  * `cut`: the work budget or the time limit stopped a part of the search; `alone`: asked stops tried alone at the asked nights in a
@@ -21,7 +24,12 @@ export type ShownOption = { itinerary: Itinerary; longer?: unknown };
  */
 export type SearchEvidence = { cut: boolean; alone: string[]; fits: string[]; firstFits: boolean; firstChecked: boolean; nights: number | null };
 /** What the result says of its own search (PlanResult's fields): why it was cut, and whether it ran to the end. */
-export type SearchRun = { truncation: readonly string[]; searchComplete: boolean };
+export type SearchRun = {
+  truncation: readonly string[]; searchComplete: boolean;
+  // the whole result, once its status and lines are made (gate review I2, M1): the final check inside the planner runs before them,
+  // so these rules read them only when they are given (the planner checks them again at the end)
+  status?: string; asked?: number | null; closest?: Line | null; conflicts?: readonly Line[];
+};
 
 export type ResultRule = {
   id: string;
@@ -39,6 +47,44 @@ const records = (o: ShownOption, kind: string, reason: string) => o.itinerary.un
 const DECIDED_G = "decisions.md 2026-12-28 (audit G: a final check over every shipped option; builder, to confirm with Dulan)";
 const DECIDED_C = "decisions.md 2026-12-28 (audit C: Dulan, \"Search longer\", \"Up to 5 seconds\"; reviewer M3)";
 const DECIDED_C_REVIEW = `${DECIDED_C}; the evidence cross-checked (audit C review I2; builder, to confirm with Dulan)`;
+const DECIDED_GATE = "gate review 2026-12-29 (AI review, not human)";
+/** The things planned in the days ("free" is not a thing). */
+const plannedOf = (it: Itinerary) => new Set(it.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing)));
+/** The name the guest sees: the thing's name, else its id. */
+const nameOf = (k: Knowledge, id: string) => k.things[id]?.name ?? id;
+/** Every stop the thing is listed at is one the guest asked to skip (the checker's own reading). */
+const skipped = (t: KThing, g: Guest) => {
+  const at = [t.stop, t.driveStop, ...Object.keys(t.drives)].filter((x): x is string => !!x);
+  return at.length > 0 && at.every((x) => (g.exclude ?? []).includes(x));
+};
+/** The line a must-do Best match does not plan must carry, from the trip's own records (gate review I2, M5): its key and params. */
+function mustLine(it: Itinerary, k: Knowledge, g: Guest, m: string): Line | null {
+  const ids = plannedOf(it);
+  if (ids.has(m)) return null;
+  const thing = nameOf(k, m);
+  const swap = (it.substitutions ?? []).find((x) => x.kind === "mustDo" && x.ref === m && ids.has(x.replacedBy));
+  if (swap) return { key: swap.reason === "closed" ? "mustDoSwapped" : "mustDoSwappedGroup", params: { thing, other: nameOf(k, swap.replacedBy) } };
+  const t = k.things[m];
+  if (!t || !plannable(t)) return { key: "mustDoNotOffered", params: { thing } };
+  const u = it.unresolved.find((x) => x.kind === "mustDo" && x.ref === m);
+  if (!u) return { key: "mustDoMissing", params: { thing } };
+  if (u.via != null || u.reason === "closed") return { key: "mustDoClosed", params: { thing } };
+  if (u.reason === "age" || u.reason === "kids") return { key: "mustDoKids", params: { thing } };
+  if (u.reason === "tooHard") return { key: "mustDoTooHard", params: { thing } };
+  if (u.reason === "alreadyIn" && u.other) return { key: "mustDoAlreadyIn", params: { thing, other: nameOf(k, u.other) } };
+  if (u.reason === "notOffered") return { key: "mustDoNotOffered", params: { thing } };
+  return { key: u.reason === "noFit" && skipped(t, g) ? "mustDoExcluded" : "mustDoMissing", params: { thing } };
+}
+const sameLine = (a: Line, b: Line) => a.key === b.key && Object.keys(a.params).length === Object.keys(b.params).length
+  && Object.entries(a.params).every(([x, v]) => b.params[x] === v);
+/** The option keeps every must-do and chip with nothing open (the checker's own reading of "everything you asked for"). */
+const whole = (o: ShownOption, k: Knowledge, g: Guest) => {
+  const it = o.itinerary, ids = plannedOf(it);
+  return (g.mustDo ?? []).every((m) => ids.has(m) || (it.substitutions ?? []).some((x) => x.kind === "mustDo" && x.ref === m && ids.has(x.replacedBy)))
+    && (g.chips ?? []).every((c) => [...ids].some((id) => k.things[id]?.chip != null && `chip-${k.things[id].chip}` === c))
+    && !it.unresolved.some((u) => u.kind === "mustDo" || u.kind === "chip") && !it.provisional.length;
+};
+
 /** The checker's own reading: a stop the guest can stay at (a stay stop we know, not closed in the trip's month). */
 const stayable = (s: string, k: Knowledge, g: Guest) => !!k.stops[s]?.roles.includes("stay") && !(g.month != null && k.stops[s].months[g.month]?.closed);
 
@@ -115,6 +161,45 @@ export const RESULT: ResultRule[] = [
       return out;
     },
   },
+  // Guest lines and status against the trip (gate review 2026-12-29, I2, I3, M1)
+  {
+    id: "paceHours", kind: "hard", ref: "S10", decided: `${DECIDED_GATE}, I3; WP1-12 (reason lines match the plan)`,
+    says: "An option that says \"At most N hours of driving on any day\" drives no more than N hours on any day, counted as the checker counts a day's driving: the road between stops and the driving to each thing and back.",
+    check: (os, i, k) => (os[i].reasons ?? []).filter((r) => r.key === "pace").flatMap((r) => os[i].itinerary.days
+      .filter((d) => dayCost(d, k).drive > Number(r.params.hours) * 60).map((d) => `day ${d.n}: ${dayCost(d, k).drive} min, says ${r.params.hours} h`)),
+  },
+  {
+    id: "mustDoLine", kind: "hard", ref: "S09", decided: `${DECIDED_GATE}, I2, M5 (the wording: builder, to confirm with Dulan)`,
+    says: "Every must-do Best match does not plan itself has its guest line with the true cause: done as its stand-in (\"… so we planned … instead\"), closed on the dates, not for the children's ages, too hard for the walking asked, at a place the guest asked to skip, already in the trip as another visit, no longer offered; \"does not fit this trip\" only for a true \"does not fit\". No must-do has a line with another cause.",
+    check: (os, i, k, g, _ev, run) => {
+      if (i !== 0 || run.conflicts == null) return [];
+      const lines = run.conflicts.filter((c) => c.key.startsWith("mustDo"));
+      return (g.mustDo ?? []).filter((m) => {
+        const want = mustLine(os[0].itinerary, k, g, m);
+        const mine = lines.filter((c) => c.params.thing === nameOf(k, m));
+        return want ? !(mine.length === 1 && sameLine(mine[0], want)) : mine.length > 0;
+      });
+    },
+  },
+  {
+    id: "bestNights", kind: "hard", ref: "S08", decided: `${DECIDED_GATE}, M1`,
+    says: "Best match is at the asked nights, or the result is not \"exact\" and says the closest nights that work (closestNights).",
+    check: (os, i, _k, _g, _ev, run) => i !== 0 || run.status == null || run.asked == null || os[0].itinerary.totalNights === run.asked
+      || (run.status !== "exact" && run.closest != null) ? [] : [`${os[0].itinerary.totalNights} nights, asked ${run.asked}, status ${run.status}`],
+  },
+  {
+    id: "exactWhole", kind: "hard", ref: "S08", decided: `${DECIDED_GATE}, M1; decisions.md 2026-12-28 (Dulan, "Any option is enough")`,
+    says: "\"Exact\" only when some shown option at the asked nights keeps every must-do and chip with nothing left open, and Best match misses no asked stop, first choice or picked feeling.",
+    check: (os, i, k, g, _ev, run) => {
+      if (i !== 0 || run.status !== "exact") return [];
+      const at = run.asked ?? os[0].itinerary.totalNights;
+      const out: string[] = [];
+      if (!os.some((o) => o.itinerary.totalNights === at && whole(o, k, g))) out.push("no whole option at the asked nights");
+      const open = os[0].itinerary.unresolved.filter((u) => u.kind === "include" || u.kind === "firstTile" || u.kind === "tile");
+      if (open.length) out.push(`Best match misses ${open.map((u) => `${u.kind} ${u.ref}`).join(", ")}`);
+      return out;
+    },
+  },
 ];
 
 /** One break of the result: the option's place in the list, and the rule (a hard rule of rules.ts or a result rule). */
@@ -130,4 +215,9 @@ export function validateResult(os: ShownOption[], k: Knowledge, g: Guest, ev: Se
     ...validate(o.itinerary, k, { ...g, nights: o.itinerary.totalNights }).map((v) => ({ ...v, option: i })),
     ...RESULT.flatMap((r) => r.check(os, i, k, g, ev, run).map((at) => ({ rule: r.id, at, option: i }))),
   ]);
+}
+
+/** The result rules alone (no hard rules again), for the whole result once its status and lines are made (gate review I2, M1). */
+export function resultLines(os: ShownOption[], k: Knowledge, g: Guest, ev: SearchEvidence, run: SearchRun): ResultViolation[] {
+  return os.flatMap((_, i) => RESULT.flatMap((r) => r.check(os, i, k, g, ev, run).map((at) => ({ rule: r.id, at, option: i }))));
 }

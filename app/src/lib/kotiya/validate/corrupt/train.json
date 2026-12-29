@@ -23,6 +23,7 @@
    30
   ],
   "month": 0,
+  "start": null,
   "nights": 8,
   "mustDo": [],
   "needs": [],
@@ -30,11 +31,15 @@
   "exclude": [],
   "firstTile": "tea",
   "chips": [],
-  "earlyFlight": false
+  "earlyFlight": false,
+  "tiles": [
+   "tea"
+  ],
+  "pace": "balanced"
  },
  "known": [],
  "itinerary": {
-  "id": "168db85df119",
+  "id": "0b6d5a00c2ef",
   "source": {
    "kind": "built",
    "skeleton": "a-little-island-magic"
@@ -84,9 +89,9 @@
     "driveMin": 0,
     "items": [
      {
-      "thing": "anawilundawa-birdwatching",
-      "slot": "sunrise",
-      "minutes": 180,
+      "thing": "coast-train-colombo-galle",
+      "slot": "afternoon",
+      "minutes": 150,
       "kind": "included"
      }
     ]
@@ -205,12 +210,6 @@
       "slot": "morning",
       "minutes": 120,
       "kind": "included"
-     },
-     {
-      "thing": "coast-train-colombo-galle",
-      "slot": "afternoon",
-      "minutes": 150,
-      "kind": "included"
      }
     ]
    },
@@ -223,13 +222,13 @@
    }
   ],
   "provisional": [
-   "train: tickets to confirm",
-   "coast-train-colombo-galle: tickets to confirm"
+   "coast-train-colombo-galle: tickets to confirm",
+   "train: tickets to confirm"
   ],
   "substitutions": [],
   "unresolved": [],
-  "rulesVersion": "2.12.0",
-  "dataVersion": "4762248d68ce",
-  "algoVersion": "2.6.0"
+  "rulesVersion": "2.27.0",
+  "dataVersion": "fd0e34e250c6",
+  "algoVersion": "2.25.0"
  }
 }

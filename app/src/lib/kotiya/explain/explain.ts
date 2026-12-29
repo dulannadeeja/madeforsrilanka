@@ -6,6 +6,7 @@ import { FEELINGS, type Profile } from "../profile/profile";
 import type { Role } from "../rank/pick";
 import type { Score } from "../rank/score";
 import { nearBase, suitable } from "../schedule/days";
+import { loadData, thingLoad, type KLoadData } from "../schedule/load";
 import type { Itinerary } from "../types";
 import type { SearchEvidence } from "../validate/result";
 
@@ -65,6 +66,10 @@ const planned = (it: Itinerary) => it.days.flatMap((d) => d.items.filter((i) => 
 /** The chip's name as the guest saw it ("Surf"), else the bare id. */
 export const chipName = (chip: string, k: Knowledge) => k.tags[`chip-${chip}`]?.name ?? chip;
 
+/** The day-load data of the Knowledge, made once per Knowledge. */
+const loads = new WeakMap<Knowledge, KLoadData>();
+const dataOf = (k: Knowledge) => { let d = loads.get(k); if (!d) { d = loadData(k); loads.set(k, d); } return d; };
+
 /**
  * Exactly 2 reasons (S10-16): (1) the strongest tile: the tile with the most weight × days that hold a thing whose main tag is the
  * tile (WP1-12, tourism panel F-18: a side tag made "Tea hills on 6 days" of a trip with 2 days in the hills); (2) the season of
@@ -80,8 +85,11 @@ export function reasons(it: Itinerary, s: Score, p: Profile, k: Knowledge): Reas
     const v = (p.weights[t] ?? 0) * days;
     if (days > 0 && (!tile || v > tile.v)) tile = { t, days, v };
   }
-  // the trip's own longest drive, rounded up, so the words are true for every day (final review M4: not the pace cap)
-  const longest = it.days.reduce((a, d) => Math.max(a, d.driveMin), 0);
+  // the trip's own longest drive, rounded up, so the words are true for every day (final review M4: not the pace cap): the road
+  // between stops and the driving to each thing and back (the side trips), as the checker counts a day's driving (gate review I3)
+  const data = dataOf(k);
+  const drive = (d: Itinerary["days"][number]) => d.driveMin + d.items.reduce((a, i) => a + (i.kind === "free" ? 0 : thingLoad(i.thing, d.stop, data, d.from && d.from !== d.stop ? d.from : undefined).drive), 0);
+  const longest = it.days.reduce((a, d) => Math.max(a, drive(d)), 0);
   const pace: Reason = { key: "pace", params: { hours: Math.max(1, Math.ceil(longest / 60)) } };
   const month = it.month ?? p.month;
   const sk = it.source.kind === "built" ? k.skeletons[it.source.skeleton] : undefined;

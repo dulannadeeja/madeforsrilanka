@@ -1,7 +1,7 @@
 // planTrips: the Kotiya 2.0 planner (plan 2026-12-17 phase 3, task 9; research §13 result shape; S01-06/07, S03-05, S07-15,
 // S08-19, S10-16, S10-21). answers -> profile -> routes -> built, checked and repaired trips -> score -> 3 roles -> reasons.
 // Pure and deterministic: no random, no time budget. `trace.ms` is the only clock value and never changes a decision.
-import { plannable, type Knowledge } from "./knowledge/types";
+import { plannable, type Knowledge, type KThing } from "./knowledge/types";
 import { MONTHS, chipName, reasons, type Diagnostic, type PlanOption, type PlanResult, type Reason, type Truncation } from "./explain/explain";
 import { guestOf, toProfile, type Answers, type Profile } from "./profile/profile";
 import { pickThree } from "./rank/pick";
@@ -12,7 +12,7 @@ import { SOFT } from "./rules/soft";
 import { DRIVE_LIMIT } from "@/lib/trips/day-load";
 import type { Itinerary, MissReason, Unresolved } from "./types";
 import { FIRST_TILE_STOPS, firstTileKey, hasFirstTileStop, stopKey } from "./validate/rules";
-import { validateResult, type SearchEvidence, type SearchRun } from "./validate/result";
+import { resultLines, validateResult, type SearchEvidence, type SearchRun } from "./validate/result";
 import { validate } from "./validate/validate";
 import { ALGO_VERSION, RULES_VERSION, dataVersion } from "./version";
 import { metered, type Meter } from "./work";
@@ -118,6 +118,22 @@ const routeText = (r: Route) => `${r.skeleton}|${r.direction}|${r.bases.map((b) 
 const mustKept = (it: Itinerary, m: string) => {
   const ids = planned(it);
   return ids.includes(m) || it.substitutions.some((s) => s.ref === m && ids.includes(s.replacedBy));
+};
+/** The guest line of a must-do Best match leaves out, by its typed record (gate review I2, M5; wording: builder, to confirm with
+ * Dulan): "does not fit" only for a true noFit; a stand-in that was tried for a closed must-do (`via`) says the must-do is closed. */
+function mustKey(u: Unresolved | undefined, t: KThing | undefined, exclude: readonly string[]): string {
+  if (!u) return "mustDoMissing";
+  if (u.via != null || u.reason === "closed") return "mustDoClosed";
+  if (u.reason === "age" || u.reason === "kids") return "mustDoKids";
+  if (u.reason === "tooHard") return "mustDoTooHard";
+  if (u.reason === "alreadyIn" && u.other) return "mustDoAlreadyIn";
+  if (u.reason === "notOffered") return "mustDoNotOffered";
+  return u.reason === "noFit" && t && onlyAt(t, exclude) ? "mustDoExcluded" : "mustDoMissing";
+}
+/** Every stop the thing is listed at is one the guest asked us to skip. */
+const onlyAt = (t: KThing, exclude: readonly string[]) => {
+  const at = [t.stop, t.driveStop, ...Object.keys(t.drives)].filter((x): x is string => !!x);
+  return at.length > 0 && at.every((x) => exclude.includes(x));
 };
 /** A ticked chip ("chip-surf") is kept when one of its things is in the days. */
 const chipKept = (it: Itinerary, c: string, k: Knowledge) => planned(it).some((id) => `chip-${k.things[id]?.chip}` === c);
@@ -793,11 +809,20 @@ function plan(a: Answers, k: Knowledge, opts: PlanOptions, meter: Meter): PlanRe
   const conflicts: Reason[] = [];
   if (best) {
     for (const m of p.mustDo) {
-      if (mustKept(best.it, m)) continue;
-      // a thing we do not plan is "no longer offered", not "does not fit" (final review M2)
-      const offered = !!k.things[m] && plannable(k.things[m]);
       // the guest sees its name; a thing we do not know has only its id (Dulan 2026-12-19, answer 4)
-      conflicts.push({ key: offered ? "mustDoMissing" : "mustDoNotOffered", params: { thing: k.things[m]?.name ?? m } });
+      const thing = k.things[m]?.name ?? m;
+      if (planned(best.it).includes(m)) continue;
+      // done as its stand-in: the guest is told, with the true cause (gate review I2; wording: builder, to confirm with Dulan)
+      const swap = best.it.substitutions.find((x) => x.kind === "mustDo" && x.ref === m && planned(best.it).includes(x.replacedBy));
+      if (swap) {
+        conflicts.push({ key: swap.reason === "closed" ? "mustDoSwapped" : "mustDoSwappedGroup", params: { thing, other: k.things[swap.replacedBy]?.name ?? swap.replacedBy } });
+        continue;
+      }
+      // a thing we do not plan is "no longer offered", not "does not fit" (final review M2); else the line names the typed reason
+      const offered = !!k.things[m] && plannable(k.things[m]);
+      const u = best.it.unresolved.find((x) => x.kind === "mustDo" && x.ref === m);
+      const key = !offered ? "mustDoNotOffered" : mustKey(u, k.things[m], p.exclude);
+      conflicts.push(u?.reason === "alreadyIn" && u.other ? { key, params: { thing, other: k.things[u.other]?.name ?? u.other } } : { key, params: { thing } });
     }
     for (const c of p.chips) {
       if (!chipKept(best.it, c, k)) {
@@ -841,12 +866,19 @@ function plan(a: Answers, k: Knowledge, opts: PlanOptions, meter: Meter): PlanRe
     if (p.month == null) conflicts.push({ key: "provisionalMonth", params: {} });
   }
   const whole = options.map((o) => byId.get(o.itinerary.id)!).filter((c) => c.it.totalNights === target && keepsAll(c, k));
-  const status: PlanResult["status"] = !options.length ? "needs-assistance"
+  let status: PlanResult["status"] = !options.length ? "needs-assistance"
     // a picked tile Best match does not serve costs "exact" (WP1-12, F-17; builder, to confirm with Dulan)
     : (best != null && missingAt(best).length > 0) || (best != null && (noFirst(best) || tileMisses(best).length > 0)) ? "alternatives"
     : whole.some((c) => !c.it.provisional.length) ? "exact"
     : whole.length ? "provisional"
     : "alternatives";
+
+  // the guest lines and the status, checked against the trips as they ship (gate review I2, M1): a result whose lines or status do
+  // not hold ships no option ("needs-assistance"), as when Best match fails the final check
+  const lineFaults = options.length ? resultLines(options, k, guestOf({ ...p, nights: options[0].itinerary.totalNights }), evidence,
+    { truncation: [...acc.truncation], searchComplete: acc.truncation.size === 0, status, asked: a.nights, closest, conflicts }) : [];
+  for (const v of lineFaults) acc.diagnostics.push({ stage: "validate", at: `result option ${v.option}`, detail: `${v.rule} at ${v.at}` });
+  if (lineFaults.length) { options = []; status = "needs-assistance"; conflicts.length = 0; }
 
   return {
     status, options, asked: a.nights, nights: best?.it.totalNights ?? a.nights ?? 0, closest, conflicts,

@@ -9,6 +9,7 @@ import { loadKnowledge, type Db } from "./knowledge/load";
 import type { Knowledge } from "./knowledge/types";
 import { guestOf, toProfile, type Answers } from "./profile/profile";
 import { validate } from "./validate/validate";
+import { dayCost } from "./validate/count";
 import { CHIPS_SHOWN, chipsFor, reasons, type Reason } from "./explain/explain";
 import { planTrips, type PlanResult } from "./plan";
 import { scoreItinerary } from "./rank/score";
@@ -326,7 +327,8 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     kk.things["kalpitiya-dolphins"].openInstead = [];
     const a: Answers = { ...couple, nights: 10, month: 0, mustDo: ["kalpitiya-dolphins", "no-such-thing"] };
     const res = planTrips(a, kk);
-    expect(res.conflicts).toContainEqual({ key: "mustDoMissing", params: { thing: kk.things["kalpitiya-dolphins"].name } });
+    // closed in the trip's month, with no stand-in: the line names the true cause (gate review I2)
+    expect(res.conflicts).toContainEqual({ key: "mustDoClosed", params: { thing: kk.things["kalpitiya-dolphins"].name } });
     // a must-do we do not know has no name: its id is all we have
     expect(res.conflicts).toContainEqual({ key: "mustDoNotOffered", params: { thing: "no-such-thing" } });
     res.conflicts.forEach(expectReason);
@@ -512,11 +514,12 @@ describe("reasons (S10-16)", () => {
     const b = buildItinerary(r, p, k)!;
     const rs = reasons(b.itinerary, scoreItinerary(b.itinerary, r, p, k), p, k);
     const pace = rs.find((x) => x.key === "pace")!;
-    const longest = Math.max(...b.itinerary.days.map((d) => d.driveMin));
+    // the road between stops and the side trips to the things, as the checker counts a day's driving (gate review I3)
+    const longest = Math.max(...b.itinerary.days.map((d) => dayCost(d, k).drive));
     expect(pace.params.hours).toBe(Math.max(1, Math.ceil(longest / 60)));
     expect(TEXT.pace).toContain("on any day");
     // a trip with short days only says so, whatever the cap
-    const short = { ...b.itinerary, days: b.itinerary.days.map((d) => ({ ...d, driveMin: Math.min(d.driveMin, 50) })) };
+    const short = { ...b.itinerary, days: b.itinerary.days.map((d) => ({ ...d, driveMin: Math.min(d.driveMin, 50), items: [] })) };
     expect(reasons(short, scoreItinerary(short, r, p, k), { ...p, driveCap: 300 }, k).find((x) => x.key === "pace")!.params.hours).toBe(1);
   });
 

@@ -137,3 +137,21 @@ Rules 2.26.0, algorithm 2.24.0. Corruption cases in `app/src/lib/kotiya/validate
 | Reasons that need the search to prove | DEFERRED | Still taken from the search or proved only as a necessary condition on the one trip: (1) `noTripFits` for an asked stop or the first tile when only one option is shown (the result check tests it against the search's evidence, not the search itself); (2) the stand-in "no open day fits" and every `noFit` (must-do, chip, tile) are proved on the trip as it is filled, not against other fillings, orders or routes, nor for things on the road between stops; (3) `needsNights` and `otherOption` are tested against the shown options only; (4) `notWithOthers` and `notChecked` read the search evidence; (5) `stopNights` `longStay` (known limit). These need evidence records from the search itself | **WP2-05** |
 
 Measured against `9380440` (all fields compared): 766 grid, must-do grid (639), sweep (300; 33 input refusals, the same on both), the reviewer's bd and bd2 probes (568) and the new chip grid (280): 0 trips changed, 0 nights changes, 0 checker failures, 0 gate drops, 0 honest results refused. The only change: 4 chip lines on trips that cross from September into October say "no open place on the trip's days" instead of "no open place in September". Slowest answer 4.55 s (base 4.53 s; the sweep's family Galle + Bentota + Mirissa case).
+
+## 9. Whole-branch gate review of `fd055b0` (2026-12-29; an AI review, not a human one)
+
+Rules 2.28.0, algorithm 2.26.0. Each fix has a test that fails on `fd055b0` (`app/src/lib/kotiya/regression/gate-review.test.ts`: 6 of 6 fail there) or a corruption case.
+
+| ID | Finding | Status | What was done / evidence |
+| --- | --- | --- | --- |
+| I1 | A must-do "does not fit" record with a `via` that is not a stand-in was taken (the `via` guard came after the noFit line) | CONFIRMED, **FIXED** | `validate/rules.ts` `missTrue`: a record with `via` holds only when `via` is a stand-in of a must-do closed on the trip, whatever the reason. Case `family-sigiriya-nofit-via-planned` (203 → 205 cases with the landing-day case) |
+| I2 | A must-do done as its stand-in had no guest line; every left-out must-do said "does not fit" whatever the cause | CONFIRMED, **FIXED** (wording to confirm with Dulan) | `plan.ts`: lines from the substitutions and the typed reason: `mustDoSwapped`, `mustDoSwappedGroup`, `mustDoClosed`, `mustDoKids`, `mustDoTooHard`, `mustDoExcluded` (M5), `mustDoAlreadyIn`; `mustDoMissing` only for a true noFit. Result rule `mustDoLine` refuses a missing or wrong line. `08-owner-confirm.md` row 30 |
+| I3 | "At most N hours of driving on any day" counted only the road between stops | CONFIRMED, **FIXED** | `explain/explain.ts`: each day = the road + the drive to each thing and back (`thingLoad`), as the checker's `dayCost`. Result rule `paceHours`. On the grids 1 pace line changed |
+| I4 | Registers: R03.09 and R10.16 overclaimed; 4 test names stale or paraphrased | CONFIRMED, **FIXED** | R03.09, R10.16 → Partial; R08.20, R06.08, R07.08, R08.02 names exact. 207: Verified 64, Partial 68 |
+| M1 | The result check never tested Best match's nights or the status against the records | CONFIRMED, **FIXED** | Result rules `bestNights`, `exactWhole`, checked again in `planTrips` once the status and lines are made (a failure ships no option, "needs-assistance"; 0 on every grid) |
+| M2 | `tooHardFor`: "Easy walking" alone did not make Hard too hard | CONFIRMED, **FIXED** | Hard is too hard with any walking need, as `noHardClimbs` reads it |
+| M3 | The landing day could start at sunrise | **DECIDED by Dulan 2026-12-29 ("Nothing before afternoon")**, **FIXED** | Scheduler and repair (`schedule/timeline.ts` `firstSlotOn`); the checker refuses it on its own (hard rule `landingAfternoon`, case `n14-landing-museum-morning`). Side effects measured below |
+| M4 | The 5 s guest limit lives with the caller | Documented | HANDOVER: the first guest caller passes `timeoutMs: 5000` (Dulan, "Up to 5 seconds") |
+| M5 | A must-do at a place the guest asked to skip said "does not fit" | CONFIRMED, **FIXED** with I2 | `mustDoExcluded` |
+| M6 | Stale texts | **FIXED** | `onceATrip` decided by Dulan ("No second safari"); `08-owner-confirm.md` row 29 reworded, row 13 count |
+| M7 | — | No change | Already listed for WP2 |

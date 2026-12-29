@@ -7,7 +7,7 @@ import { TRAIN_STATION } from "@/lib/trips/days";
 import { legOf } from "../knowledge/load";
 import { closedIn, kidsOk, plannable, type Knowledge, type KThing } from "../knowledge/types";
 import { monthOfDay } from "../dates";
-import { arrivalHour, assignSlots, SLOTS, type TimeItem } from "./timeline";
+import { arrivalHour, assignSlots, firstSlotOn, SLOTS, type TimeItem } from "./timeline";
 import { listedNear } from "./slot-day";
 import { FEELINGS, type Profile } from "../profile/profile";
 import { nearThings, type Route } from "../routing/routes";
@@ -149,7 +149,7 @@ function timeOf(d: Day, k: Knowledge, extra?: Placed): { items: TimeItem[]; arri
     arrive: arrivalHour(d.move, road, onRoad),
   };
 }
-const slotsOf = (d: Day, k: Knowledge, extra?: Placed) => { const t = timeOf(d, k, extra); return assignSlots(t.items, t.arrive); };
+const slotsOf = (d: Day, k: Knowledge, extra?: Placed) => { const t = timeOf(d, k, extra); return assignSlots(t.items, t.arrive, firstSlotOn(d.n)); };
 
 /**
  * Stays and days for a route with its nights (one number per base, as splitNights gives them). Must-dos first (S03-05), then the

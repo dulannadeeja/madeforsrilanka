@@ -25,6 +25,7 @@
    33
   ],
   "month": 0,
+  "start": null,
   "nights": 3,
   "mustDo": [
    "sigiriya",
@@ -35,11 +36,15 @@
   "exclude": [],
   "firstTile": "beach",
   "chips": [],
-  "earlyFlight": false
+  "earlyFlight": false,
+  "tiles": [
+   "beach"
+  ],
+  "pace": "balanced"
  },
  "known": [],
  "itinerary": {
-  "id": "c2c22c03844d",
+  "id": "240983ab247d",
   "source": {
    "kind": "built",
    "skeleton": "coastal-living"
@@ -65,12 +70,6 @@
     "driveMin": 170,
     "items": [
      {
-      "thing": "hikkaduwa-snorkel",
-      "slot": "midday",
-      "minutes": 120,
-      "kind": "included"
-     },
-     {
       "thing": "snorkel",
       "slot": "afternoon",
       "minutes": 180,
@@ -85,8 +84,14 @@
     "driveMin": 0,
     "items": [
      {
-      "thing": "south-diving",
+      "thing": "hikkaduwa-snorkel",
       "slot": "morning",
+      "minutes": 120,
+      "kind": "included"
+     },
+     {
+      "thing": "south-diving",
+      "slot": "midday",
       "minutes": 180,
       "kind": "included"
      }
@@ -124,8 +129,8 @@
     "reason": "noFit"
    }
   ],
-  "rulesVersion": "2.12.0",
-  "dataVersion": "4762248d68ce",
-  "algoVersion": "2.6.0"
+  "rulesVersion": "2.27.0",
+  "dataVersion": "fd0e34e250c6",
+  "algoVersion": "2.25.0"
  }
 }

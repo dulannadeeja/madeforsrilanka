@@ -29,6 +29,7 @@
    4
   ],
   "month": 0,
+  "start": null,
   "nights": 10,
   "mustDo": [
    "sigiriya",
@@ -39,7 +40,11 @@
   "exclude": [],
   "firstTile": "beach",
   "chips": [],
-  "earlyFlight": false
+  "earlyFlight": false,
+  "tiles": [
+   "beach"
+  ],
+  "pace": "relaxed"
  },
  "known": [],
  "itinerary": {
@@ -208,8 +213,8 @@
   "provisional": [],
   "substitutions": [],
   "unresolved": [],
-  "rulesVersion": "2.12.0",
-  "dataVersion": "4762248d68ce",
-  "algoVersion": "2.6.0"
+  "rulesVersion": "2.27.0",
+  "dataVersion": "fd0e34e250c6",
+  "algoVersion": "2.25.0"
  }
 }

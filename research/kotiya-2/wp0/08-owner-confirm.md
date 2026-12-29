@@ -20,7 +20,7 @@ Words: **must-do** = a thing the guest said they must do. **Stand-in** = an open
 | 10 | 2026-12-27, WP1-07 | The checker counts days and roads with its own code and checks the shape of the trip. | A trip with a missing day is refused. | Yes |
 | 11 | 2026-12-27, WP1-08 | On the train day, the drive is only the road to the station (Kandy to Ella: 190 min, was 330); the pace counts driving only. | A Kandy to Ella train day shows 3 h 10 by road, then the train. | Yes |
 | 12 | 2026-12-27, WP1-09 | If no trip in season passes the checker, Kotiya tries the next group of routes (with an extra hotel, then out of season) at the asked nights. | A guest gets a checked trip at their nights instead of other nights. | Yes |
-| 13 | 2026-12-27, WP1-10 | 172 broken trips are refused by the checker in tests; a thing marked as free time is refused. | Not seen by guests; protects every trip. | Yes |
+| 13 | 2026-12-27, WP1-10 | 205 broken trips are refused by the checker in tests; a thing marked as free time is refused. | Not seen by guests; protects every trip. | Yes |
 | 14 | 2026-12-27, WP1-11 | The beach limit (6 nights) is in Kotiya 2.0's own rule list. | 7 nights at one beach is never planned. | Yes |
 | 15 | 2026-12-27, WP1-12 | A picked feeling is "served" only with a stop of its kind and a planned activity for it; otherwise the trip says why. | A Tea hills guest gets a night in the hills and a tea activity, or an honest line. | Yes |
 | 16 | 2026-12-27, WP1-13 | Short trips (up to 6 nights) go to the areas of the guest's feelings (a stop within a 2-hour side trip); a stopover must be on the way (90 min detour at most). | History, 5 nights, January: a night in the old cities. | Yes |
@@ -36,7 +36,9 @@ Words: **must-do** = a thing the guest said they must do. **Stand-in** = an open
 | 26 | 2026-12-28, audit D minor 2 | Must-dos are counted before the first choice when Kotiya orders trips (`mustFirst`). See question C. | History first, must-do Wilpattu: Best match keeps Wilpattu. | Yes (it follows "Must-do wins") |
 | 27 | 2026-12-28, audit D minor 3 | "Nothing near" for a feeling reads open or closed per day at that stop. | A thing open on the last days of the stay counts as near. | Yes |
 | 28 | 2026-12-28, audit E | Two fixed-time things on the road never share a time slot. | Not seen today (no such day); protects later data. | Yes |
-| 29 | 2026-12-29, WP1-10 gaps | The checker refuses the same activity twice, a start date in another month, and chip reasons that the data does not prove. | A trip with the Udawalawe safari on two days is refused ("No second safari"). | Yes |
+| 29 | 2026-12-29, WP1-10 gaps | The checker refuses a start date in another month, and chip reasons that the data does not prove. (The same activity twice is decided: Dulan 2026-12-29, "No second safari".) | A trip dated 3 March in a January plan is refused. | Yes |
+| 30 | 2026-12-29, gate review I2 | The guest lines for a must-do Kotiya could not plan as asked: "{thing} is closed on your dates, so we planned {other} instead"; "… is not right for your group, so we planned {other} instead"; "{thing} is closed on your dates"; "… is not open to children of your group's ages"; "… is harder than the walking you asked for"; "… is at a place you asked us to skip"; "… is part of the same visit as {other}, which is already in your trip". "… does not fit this trip; ask our crew" only when it truly does not fit. | Must-do Yala in September: "Spot a leopard at sunrise is closed on your dates, so we planned Elephant safari at Udawalawe instead". | Yes, or give your own words |
+| 31 | 2026-12-29, gate review I2, I3, M1 | The guest lines and the status are checked as the result ships; if one is untrue, no option is shown and the guest is asked to talk to our crew. | Not seen on the test grids (0 answers). | Yes |
 
 ## 2. Open owner questions
 

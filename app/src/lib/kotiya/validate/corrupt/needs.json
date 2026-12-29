@@ -36,6 +36,7 @@
    62
   ],
   "month": 6,
+  "start": "2027-07-25",
   "nights": 9,
   "mustDo": [
    "sigiriya"
@@ -54,11 +55,15 @@
   "chips": [
    "chip-surf"
   ],
-  "earlyFlight": false
+  "earlyFlight": false,
+  "tiles": [
+   "hist"
+  ],
+  "pace": "balanced"
  },
  "known": [],
  "itinerary": {
-  "id": "1367f4889e83",
+  "id": "fe6ad674b2e0",
   "source": {
    "kind": "built",
    "skeleton": "a-little-island-magic"
@@ -107,12 +112,6 @@
     "from": "airport",
     "driveMin": 0,
     "items": [
-     {
-      "thing": "colombo-national-museum",
-      "slot": "morning",
-      "minutes": 90,
-      "kind": "included"
-     },
      {
       "thing": "gangaramaya-temple",
       "slot": "afternoon",
@@ -237,8 +236,8 @@
     "reason": "noPlaceOnRoute"
    }
   ],
-  "rulesVersion": "2.12.0",
-  "dataVersion": "4762248d68ce",
-  "algoVersion": "2.6.0"
+  "rulesVersion": "2.27.0",
+  "dataVersion": "fd0e34e250c6",
+  "algoVersion": "2.25.0"
  }
 }

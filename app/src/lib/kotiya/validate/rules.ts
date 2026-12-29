@@ -75,7 +75,9 @@ const noOpenDayFits = (t: KThing, it: Itinerary, k: Knowledge, g: Guest, standIn
   return !fitsSomeDay(without, t.id, k, g, true, true);
 };
 const youngestOf = (g: Guest) => (g.ages.length ? Math.min(...g.ages) : Infinity);
-const tooHardFor = (t: KThing, g: Guest) => { const n = g.needs ?? []; return (n.includes("noclimb") && t.effort === "Hard") || (n.includes("easy") && t.effort === "Moderate"); };
+// Hard is too hard with any walking need, as noHardClimbs reads it ("easy" without "noclimb" too); Moderate only with "easy"
+// (gate review M2)
+const tooHardFor = (t: KThing, g: Guest) => { const n = g.needs ?? []; return (n.length > 0 && t.effort === "Hard") || (n.includes("easy") && t.effort === "Moderate"); };
 /** A reason about the guest or the month, true for this thing. */
 function reasonTrue(r: MissReason | Substitution["reason"], t: KThing, it: Itinerary, g: Guest): boolean {
   if (r === "closed") return shutOnTrip(t, it);
@@ -149,10 +151,11 @@ function missTrue(u: Unresolved, it: Itinerary, k: Knowledge, g: Guest): boolean
   if (u.reason === "notOffered") return !t || !plannable(t);
   if (!t || !plannable(t)) return false;
   if (u.reason === "closed") return shutOnTrip(t, it);
+  // every reason is about the thing that was tried: the must-do, or its open alternative (`via`) when it is closed; a `via` that is
+  // not a stand-in of the must-do, or with the must-do open on the trip, makes the record false (gate review I1: checked first)
+  if (u.via != null && !(standIns(u.ref, k).has(u.via) && shutOnTrip(t, it))) return false;
   // audit B: the must-do (or its stand-in, `via`) fits on no day of the trip within the hard limits (the scheduler's last try)
   if (u.reason === "noFit") return u.via == null ? !fitsSomeDay(it, u.ref, k, g, true, true) : !fitsSomeDay(it, u.via, k, g, true);
-  // the other reasons are about the thing that was tried: the must-do, or its open alternative (`via`) when it is closed
-  if (u.via != null && !(standIns(u.ref, k).has(u.via) && shutOnTrip(t, it))) return false;
   const x = k.things[u.via ?? u.ref];
   if (!x) return false;
   // a treatment the guest named as a must-do needs no Ayurveda tile (Dulan 2026-12-19, WP0 question 4; WP1-16): only a stand-in can
@@ -237,6 +240,8 @@ const DECIDED_SHAPE = "decisions.md 2026-12-27 (WP1-07, audit A10, R12.04, Q12.2
 /** The day's time line (decisions.md 2026-12-06, as day-order.ts): slots from 6, 9, 12, 15 and 18 o'clock; 180 minutes each, the
  * evening 240 (one outing up to 300); the drive leaves at 8 am. The checker's own copy of these facts (WP1-04). */
 const T_SLOTS = ["sunrise", "morning", "midday", "afternoon", "evening"], T_START = [6, 9, 12, 15, 18], T_MINUTES = [180, 180, 180, 180, 240], T_LEAVE = 8;
+/** The landing day plans nothing before the afternoon slot (Dulan 2026-12-29, "Nothing before afternoon"); the checker's own copy. */
+const T_LANDING = 3;
 
 const thingsOf = (it: Itinerary) => it.days.flatMap((d) => d.items.map((i) => ({ id: i.thing, day: d.n, stop: d.stop })));
 
@@ -345,7 +350,8 @@ function dayTakes(it: Itinerary, d: ItineraryDay, t: KThing, k: Knowledge, caps:
     for (const i of items) if (must.has(i.thing) && listedAny(k.things[i.thing], d.stop)) here.add(i.thing);
   }
   // the time line: every slot choice of the day's things (a day holds a few, so at most a few thousand tries)
-  const options = day.items.map((i) => { const x = k.things[i.thing]; return x ? slotsFor(x) : []; });
+  // the landing day takes nothing before the afternoon (Dulan 2026-12-29, "Nothing before afternoon")
+  const options = day.items.map((i) => { const x = k.things[i.thing]; return x ? slotsFor(x).filter((s) => d.n !== 1 || s >= T_LANDING) : []; });
   if (options.some((o) => !o.length) || options.reduce((a, o) => a * o.length, 1) > 4096) return false;
   const pick = new Array<number>(options.length).fill(0);
   for (;;) {
@@ -415,7 +421,7 @@ export const HARD: HardRule[] = [
     check: (it) => it.days.filter((d) => { const ids = d.items.filter((i) => i.kind !== "free").map((i) => i.thing); return new Set(ids).size !== ids.length; }).map((d) => `day ${d.n}`),
   },
   {
-    id: "onceATrip", kind: "hard", ref: "—", decided: DECIDED_SHAPE + "; WP1-10 gaps, 2026-12-29 (builder, to confirm with Dulan)",
+    id: "onceATrip", kind: "hard", ref: "—", decided: DECIDED_SHAPE + "; WP1-10 gaps, 2026-12-29; Dulan 2026-12-29 (\"No second safari\")",
     says: "No thing is planned on two days of one trip (free time is not a thing).",
     check: (it) => {
       const seen = new Map<string, number>(), twice = new Set<string>();
@@ -507,6 +513,11 @@ export const HARD: HardRule[] = [
     id: "timeline", kind: "hard", ref: "H04", decided: "decisions.md 2026-12-19 (WP0 approved; WP1-04, audit A02, R03.06, Q08.2); slots and the 8 am start: decisions.md 2026-12-06 (day-order.ts); fixed times on the road: audit E, 2026-12-28",
     says: "Each day's things fit its time line: a fixed time is kept (its slot or its other slot) and has that slot alone, a slot never holds more than its minutes, nothing at the night's stop starts before the guest arrives (8 am + the road), and a fixed-time thing on the road starts before then and has its slot alone among the fixed times on the road (audit E, 2026-12-28) (a thing twice on one day: oneEachDay).",
     check: (it, k) => it.days.filter((d) => !timelineOk(d, k)).map((d) => `day ${d.n}`),
+  },
+  {
+    id: "landingAfternoon", kind: "hard", ref: "—", decided: "decisions.md 2026-12-29 (Dulan, \"Nothing before afternoon\"; gate review M3)",
+    says: "On the landing day (day 1) no thing is planned before the afternoon slot (3 pm): no sunrise, morning or midday thing, at the stop or on the road.",
+    check: (it) => it.days.filter((d) => d.n === 1).flatMap((d) => d.items.filter((i) => i.kind !== "free" && T_SLOTS.indexOf(i.slot) < T_LANDING).map((i) => `day 1 ${i.thing}`)),
   },
   {
     id: "openInMonth", kind: "hard", ref: "H07", decided: "S06-07",

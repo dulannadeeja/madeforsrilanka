@@ -10,6 +10,11 @@ export const SLOT_START = [6, 9, 12, 15, 18];
 export const SLOT_MINUTES = [180, 180, 180, 180, 240];
 /** The hour the drive leaves on a day the guest moves. */
 export const LEAVE = 8;
+/** On the landing day (day 1) nothing is planned before the afternoon slot: sunrise and morning things go on another day (Dulan
+ * 2026-12-29, "Nothing before afternoon"). The first slot index allowed on day 1. */
+export const LANDING_FROM = 3;
+/** The first slot a thing may take on day `n`. */
+export const firstSlotOn = (n: number) => (n === 1 ? LANDING_FROM : 0);
 /** One long evening outing may take the whole evening up to this many minutes. */
 const EVENING_LONG = 300;
 const EVENING = 4;
@@ -53,21 +58,27 @@ export function allowedSlots(slot: string | null, alt: string | null, fixed: boo
  * a fixed-time one needs a slot that starts before the arrival hour. The first combination that fits wins, so the result is
  * deterministic. Fixed times on the road get slots of their own too, none shared and none overlapping (audit E).
  */
-export function assignSlots(items: TimeItem[], arrive: number): Record<string, string> | null {
+export function assignSlots(items: TimeItem[], arrive: number, from = 0): Record<string, string> | null {
   const byId = (a: TimeItem, b: TimeItem) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   const out: Record<string, string> = {};
   // on the road (before arriving): other things keep their slot as a label. A fixed time must start before the guest arrives (a
   // turtle watch at the start stop in the evening cannot be on the day the guest drives on), and two fixed times on the road never
   // share a slot or overlap: the journey does one thing at a time (audit E, 2026-12-28). Every combination is tried, in order, so
   // the first that fits wins and the result stays deterministic.
-  for (const x of items.filter((i) => !i.dest && !i.fixed)) out[x.id] = SLOTS[slotIndex(x.slot)];
+  // `from`: no slot before it (the landing day: nothing before the afternoon); a thing on the road whose wish is earlier takes its
+  // first allowed slot from there, else the day does not take it
+  for (const x of items.filter((i) => !i.dest && !i.fixed)) {
+    const s = slotIndex(x.slot) >= from ? slotIndex(x.slot) : allowedSlots(x.slot, x.alt, false).find((j) => j >= from);
+    if (s == null) return null;
+    out[x.id] = SLOTS[s];
+  }
   const roadFixed = items.filter((i) => !i.dest && i.fixed).sort(byId);
   const road = SLOT_MINUTES.map(() => false);
   const onRoad = (i: number): Record<string, string> | null => {
     if (i === roadFixed.length) return {};
     const x = roadFixed[i];
     for (const s of allowedSlots(x.slot, x.alt, true)) {
-      if (SLOT_START[s] >= arrive) continue;
+      if (s < from || SLOT_START[s] >= arrive) continue;
       const span = Math.min(spanOf(s, x.minutes), SLOTS.length - s);
       if (road.slice(s, s + span).some(Boolean)) continue;
       for (let j = s; j < s + span; j++) road[j] = true;
@@ -86,7 +97,7 @@ export function assignSlots(items: TimeItem[], arrive: number): Record<string, s
   const alone = SLOT_MINUTES.map(() => false);
 
   const room = (x: TimeItem, s: number) => {
-    if (SLOT_START[s] < arrive) return false;
+    if (s < from || SLOT_START[s] < arrive) return false;
     const span = spanOf(s, x.minutes);
     if (s + span > SLOTS.length) return false;
     return span === 1

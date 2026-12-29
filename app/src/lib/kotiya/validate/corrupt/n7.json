@@ -21,6 +21,7 @@
    33
   ],
   "month": 0,
+  "start": null,
   "nights": 7,
   "mustDo": [],
   "needs": [],
@@ -28,11 +29,15 @@
   "exclude": [],
   "firstTile": "hist",
   "chips": [],
-  "earlyFlight": false
+  "earlyFlight": false,
+  "tiles": [
+   "hist"
+  ],
+  "pace": "balanced"
  },
  "known": [],
  "itinerary": {
-  "id": "6364ab2b69a5",
+  "id": "6ba77422febc",
   "source": {
    "kind": "built",
    "skeleton": "a-little-island-magic"
@@ -75,12 +80,6 @@
     "from": "airport",
     "driveMin": 0,
     "items": [
-     {
-      "thing": "colombo-national-museum",
-      "slot": "morning",
-      "minutes": 90,
-      "kind": "included"
-     },
      {
       "thing": "gangaramaya-temple",
       "slot": "afternoon",
@@ -182,8 +181,8 @@
   "provisional": [],
   "substitutions": [],
   "unresolved": [],
-  "rulesVersion": "2.12.0",
-  "dataVersion": "4762248d68ce",
-  "algoVersion": "2.6.0"
+  "rulesVersion": "2.27.0",
+  "dataVersion": "fd0e34e250c6",
+  "algoVersion": "2.25.0"
  }
 }

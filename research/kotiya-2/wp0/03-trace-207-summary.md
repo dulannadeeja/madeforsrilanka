@@ -2,15 +2,15 @@
 
 Evidence date: 2026-12-29. Code: commit 4dfea83, branch feat/kotiya-2-wp1. The old register was made at 71255d1.
 
-Rows were judged at 4dfea83. The supervisor rulings (2026-12-29) and the commits since then are applied in the WP1 gate commit (see "Supervisor rulings" and "Since 4dfea83" below).
+Rows were judged at 4dfea83. The gate review of fd055b0 (2026-12-29, AI review, not human) is applied too (see "Gate review" below). The supervisor rulings (2026-12-29) and the commits since then are applied in the WP1 gate commit (see "Supervisor rulings" and "Since 4dfea83" below).
 
 ## Counts per status (207)
 
 | Status | Old | New |
 | --- | --- | --- |
-| Verified | 60 | 66 |
+| Verified | 60 | 64 |
 | Implemented-untested | 5 | 4 |
-| Partial | 70 | 66 |
+| Partial | 70 | 68 |
 | Missing | 63 | 63 |
 | Incorrect | 1 | 0 |
 | Conflict/clarify | 8 | 8 |
@@ -24,14 +24,14 @@ Priority split is the same: P0 7, P1 33, P2 105, P3 62. Of the 7 P0 rows, 4 are 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 01 Business scope | 2 | 0 | 4 | 0 | 0 | 1 | 7 |
 | 02 Locations | 4 | 1 | 2 | 1 | 0 | 1 | 9 |
-| 03 Things to do | 5 | 0 | 5 | 1 | 0 | 2 | 13 |
+| 03 Things to do | 4 | 0 | 6 | 1 | 0 | 2 | 13 |
 | 04 Hotels and accommodation | 0 | 0 | 0 | 15 | 0 | 0 | 15 |
 | 05 Connections | 4 | 0 | 10 | 2 | 0 | 0 | 16 |
 | 06 Seasonal intelligence | 7 | 0 | 7 | 2 | 0 | 0 | 16 |
 | 07 Stay modules | 9 | 0 | 6 | 2 | 0 | 0 | 17 |
 | 08 Route construction | 13 | 2 | 4 | 0 | 0 | 1 | 20 |
 | 09 Traveller intelligence | 9 | 1 | 7 | 5 | 0 | 0 | 22 |
-| 10 Planning constraints | 8 | 0 | 10 | 3 | 0 | 0 | 21 |
+| 10 Planning constraints | 7 | 0 | 11 | 3 | 0 | 0 | 21 |
 | 11 Commercial rules | 0 | 0 | 1 | 24 | 0 | 2 | 27 |
 | 12 Testing and QA | 5 | 0 | 10 | 8 | 0 | 1 | 24 |
 
@@ -81,8 +81,20 @@ Test titles named in the register were checked against the files. Single test fi
 | b6f1b38 | Docs: Dulan's "No second safari" recorded; a NULL effort read from the database is pinned as easy (T5) | R10.11 (test and evidence) |
 | 1078d19 | A closed must-do is never kept by a stand-in already planned or named as another must-do (scheduler, repair and checker; 0 answers changed) | R03.09, R06.10, R09.12, R10.05 (tests, gap, evidence) |
 | WP1 gate | Test for one schedule across a move day | R07.08 |
+| Gate review fix | Must-do lines name the true cause; driving hours count side trips; landing day afternoon (Dulan) | R03.09, R10.16 (Verified -> Partial), R08.20, R06.08, R07.08, R08.02 (test names) |
 
 The full suite was run at the gate (`10-wp1-evidence.md`).
+
+## Gate review (2026-12-29, AI review, not human), applied
+
+| Row | Change |
+| --- | --- |
+| R03.09 | Verified -> Partial. A must-do done as its stand-in now has a guest line, checked by the result rule `mustDoLine` (`regression/gate-review.test.ts`, I2). The wording is a builder choice still to confirm with Dulan (`08-owner-confirm.md` row 30). |
+| R10.16 | Verified -> Partial. The must-do lines and the driving hours line are now true and checked (I2, I3). The wording is still to confirm (row 30), and full wording is Phase 6. |
+| R08.20 | Test name fixed: "rules version 2.28.0, algorithm 2.26.0, and the registry hash is pinned next to them". |
+| R06.08, R07.08, R08.02 | Test names written in full, as in the files. |
+
+Counts after the review: Verified 64, Implemented-untested 4, Partial 68, Missing 63, Conflict/clarify 8. Of the 7 P0 rows, 4 are Verified (unchanged).
 
 ## Conflicts (spec vs decisions.md)
 

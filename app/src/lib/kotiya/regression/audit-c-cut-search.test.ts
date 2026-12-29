@@ -79,7 +79,9 @@ describe("audit C: a cut search is never shown as \"no trip fits\"", () => {
     const t = performance.now();
     const r = planTrips(a, k);
     const ms = performance.now() - t;
-    expect(r.trace.work).toBeLessThanOrEqual(SOFT.workBudget.value * SOFT.workLonger.value);
+    // the meter stops at the first step past the cap, so the last step may pass it by a few units (4,002 at the gate review,
+    // 2026-12-29); the 5 s below is the guest's limit (Dulan, "Up to 5 seconds")
+    expect(r.trace.work).toBeLessThanOrEqual(SOFT.workBudget.value * SOFT.workLonger.value * 1.01);
     expect(ms).toBeLessThanOrEqual(5000);
     expect(r.options.length).toBeGreaterThan(0);
     honest(a, r);

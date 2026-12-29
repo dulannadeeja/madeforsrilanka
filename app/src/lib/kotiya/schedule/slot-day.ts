@@ -6,7 +6,7 @@ import type { Knowledge, KThing } from "../knowledge/types";
 import { SOFT } from "../rules/soft";
 import type { ItineraryDay } from "../types";
 import { loadData, roadOf, thingLoad, withTravel } from "./load";
-import { arrivalHour, assignSlots, slotIndex, type TimeItem } from "./timeline";
+import { arrivalHour, assignSlots, firstSlotOn, slotIndex, type TimeItem } from "./timeline";
 
 /** The thing is listed at the stop: its own stop, or a side trip from it of at most sideTripMax (the checker reads it the same way). */
 export function listedNear(t: KThing | undefined, stop: string): boolean {
@@ -29,14 +29,14 @@ export function timeOfDay(day: ItineraryDay, k: Knowledge, data = loadData(k)): 
 /** True when the day's things fit its time line. */
 export function fitsTimeline(day: ItineraryDay, k: Knowledge, data = loadData(k)): boolean {
   const t = timeOfDay(day, k, data);
-  return assignSlots(t.items, t.arrive) != null;
+  return assignSlots(t.items, t.arrive, firstSlotOn(day.n)) != null;
 }
 
 /** The day with each thing in its slot of the time line, sorted by slot; its things unchanged when they do not fit. Its drive and
  * train minutes are written as counted (withTravel). */
 export function slotDay(day: ItineraryDay, k: Knowledge, data = loadData(k)): ItineraryDay {
   const t = timeOfDay(day, k, data);
-  const at = assignSlots(t.items, t.arrive);
+  const at = assignSlots(t.items, t.arrive, firstSlotOn(day.n));
   // the drive and train minutes follow the day's things (a dropped train gives the whole road back; WP1-08)
   if (!at) return withTravel(day, k);
   const items = day.items.map((i) => (i.kind === "free" ? i : { ...i, slot: at[i.thing] ?? i.slot }));
