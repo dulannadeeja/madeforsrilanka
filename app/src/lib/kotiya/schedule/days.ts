@@ -290,11 +290,83 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
   const data = loadData(k);
   const near = nearThings(p, k);
   const { stays, days } = frame(r, nights, p, k);
-  // Open or closed per day (audit D; Dulan 2026-12-28, "Plan Yala on open day"): each day by its own date (monthOfDay;
-  // with no start date every day is in the arrival month, so this is the month-level reading as before). A day "could
-  // take" a thing when it is not the free day or the flight home and its night's stop lists it, or, on a move day after
-  // day 1, the stop left lists it (as slot() and the checker's dayTakes read it); with no such day, every such day of
-  // the trip.
+  const open = openDays(r, days, p);
+  const cand: Record<string, Set<string>> = {};
+  for (const b of r.bases) cand[b.stop] ??= new Set(candidates(b.stop, p, k, data, near, open.openAt, open.shut));
+  const { pool, trainWanted } = wantedPool(p, k, days, cand, open);
+  const used: string[] = [];
+  const run: Run = {
+    r,
+    p,
+    k,
+    data,
+    days,
+    cand,
+    open,
+    used,
+    pool,
+    ...placer(r, p, k, data, days, cand, used, trainWanted),
+    provisional: [],
+    substitutions: [],
+    unresolved: [],
+    totalNights: nights.reduce((a, n) => a + n, 0),
+    month: p.month != null ? MONTHS[p.month] : "",
+  };
+  // must-dos first (S03-05), then each ticked chip, then the best thing by value
+  for (const m of p.mustDo) planMustDo(run, m);
+  for (const c of p.chips) planChip(run, c);
+  // A picked tile with nothing planned for it gets no second try beyond the guest's pace (Dulan 2026-12-27, "Keep
+  // Relaxed limits"): every thing for it near the stays is tried here within the pace's day and drive caps and the
+  // relaxed free time, so the trip says so instead (repair's tile records: "noFit" when one is near but none fits,
+  // WP1-12).
+  fillByValue(run);
+  const out = itineraryDays(days, k);
+  for (const d of out)
+    for (const i of d.items)
+      if (k.things[i.thing]?.needsBooking) run.provisional.push(`${i.thing}: tickets to confirm`);
+  return {
+    stays,
+    days: out,
+    extras: extrasOf(run),
+    provisional: [...new Set(run.provisional)],
+    substitutions: run.substitutions,
+    unresolved: run.unresolved,
+  };
+}
+
+/** What the scheduler of one route knows and has planned so far (scheduleDays builds it, its parts fill it). */
+type Run = {
+  r: Route;
+  p: Profile;
+  k: Knowledge;
+  data: LoadData;
+  days: Day[];
+  /** The things each stop's days may take (candidates()). */
+  cand: Record<string, Set<string>>;
+  open: Open;
+  /** The things planned, in order. */
+  used: string[];
+  /** The things still to try. */
+  pool: Set<string>;
+  provisional: string[];
+  substitutions: Substitution[];
+  unresolved: Unresolved[];
+  /** The trip's nights, all stays together. */
+  totalNights: number;
+  /** The arrival month's name ("" with no month). */
+  month: string;
+} & Placer;
+
+type Open = ReturnType<typeof openDays>;
+
+/**
+ * Open or closed per day (audit D; Dulan 2026-12-28, "Plan Yala on open day"): each day by its own date (monthOfDay;
+ * with no start date every day is in the arrival month, so this is the month-level reading as before). A day "could
+ * take" a thing when it is not the free day or the flight home and its night's stop lists it, or, on a move day after
+ * day 1, the stop left lists it (as slot() and the checker's dayTakes read it); with no such day, every such day of the
+ * trip.
+ */
+function openDays(r: Route, days: Day[], p: Profile) {
   const monthAt = (d: Day) => monthOfDay(p.start, p.month, d.n);
   const usable = days.filter((d) => d.stay >= 0 && !d.free);
   const doable = (t: KThing) => {
@@ -316,10 +388,55 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
       t,
       usable.filter((d) => d.stop === b || (d.move && d.stay > 0 && r.bases[d.stay - 1].stop === b)),
     );
-  const cand: Record<string, Set<string>> = {};
-  for (const b of r.bases) cand[b.stop] ??= new Set(candidates(b.stop, p, k, data, near, openAt, shut));
+  /**
+   * Closed on every day it could be done near (a day whose stop has it near, or a move day leaving such a stop; with no
+   * such day, every usable day): a chip's "no open place" (WP1-10 gaps).
+   */
+  const shutNear = (t: KThing) => {
+    const at = usable.filter(
+      (d) => nearBase(t, d.stop) || (d.move && d.stay > 0 && nearBase(t, r.bases[d.stay - 1].stop)),
+    );
+    const ds = at.length ? at : usable;
+    return ds.length > 0 && !openOn(t, ds);
+  };
+  return { monthAt, usable, doable, openOn, shut, openAt, shutNear };
+}
 
-  const used: string[] = [];
+/** The things to try: every stop's candidates, the en-route things the guest would like, and the Ella train. */
+function wantedPool(p: Profile, k: Knowledge, days: Day[], cand: Record<string, Set<string>>, open: Open) {
+  const wanted = (id: string) =>
+    suitable(k.things[id], p, false) &&
+    open.openOn(k.things[id], open.usable) &&
+    (tagSum(k.things[id], p) > 0 || ticked(k.things[id], p) || p.mustDo.includes(id));
+  // the en-route things of this route's legs that suit the guest and that they would like
+  const enRoute = k.legStops
+    .filter((x) =>
+      days.some(
+        (d) => d.move && !d.airport && ((x.a === d.from && x.b === d.stop) || (x.b === d.from && x.a === d.stop)),
+      ),
+    )
+    .map((x) => x.thing)
+    .filter((id) => wanted(id));
+  const trainWanted =
+    [...REPLACES_DRIVE].some((id) => wanted(id)) && days.some((d) => d.move && !d.airport && d.stop === TRAIN_TO);
+  const trains = trainWanted ? [...REPLACES_DRIVE].filter(wanted) : [];
+  const pool = new Set<string>([...Object.values(cand).flatMap((s) => [...s]), ...enRoute, ...trains]);
+  return { pool, trainWanted };
+}
+
+type Placer = ReturnType<typeof placer>;
+
+/** Putting a thing on a day: clash (it or a part of it is planned), slot (the ways it can go on a day), place. */
+function placer(
+  r: Route,
+  p: Profile,
+  k: Knowledge,
+  data: LoadData,
+  days: Day[],
+  cand: Record<string, Set<string>>,
+  used: string[],
+  trainWanted: boolean,
+) {
   const clash = (id: string) => {
     const par = k.things[id]?.parent;
     return used.includes(id) || (par != null && used.includes(par)) || used.some((u) => k.things[u]?.parent === id);
@@ -375,6 +492,7 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     return slotsOf(d, k, x) ? x : null;
   }
 
+  /** On the first day it fits: within the pace caps, or with `hard` within the hard limits. */
   function place(id: string, hard: boolean): boolean {
     for (const d of days) {
       const x = slot(d, id);
@@ -392,160 +510,142 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     }
     return false;
   }
+  return { clash, slot, place };
+}
 
-  const wanted = (id: string) =>
-    suitable(k.things[id], p, false) &&
-    openOn(k.things[id], usable) &&
-    (tagSum(k.things[id], p) > 0 || ticked(k.things[id], p) || p.mustDo.includes(id));
-  // the en-route things of this route's legs that suit the guest and that they would like
-  const enRoute = k.legStops
-    .filter((x) =>
-      days.some(
-        (d) => d.move && !d.airport && ((x.a === d.from && x.b === d.stop) || (x.b === d.from && x.a === d.stop)),
-      ),
-    )
-    .map((x) => x.thing)
-    .filter((id) => wanted(id));
-  const trainWanted =
-    [...REPLACES_DRIVE].some((id) => wanted(id)) && days.some((d) => d.move && !d.airport && d.stop === TRAIN_TO);
-  const trains = trainWanted ? [...REPLACES_DRIVE].filter(wanted) : [];
-  const pool = new Set<string>([...Object.values(cand).flatMap((s) => [...s]), ...enRoute, ...trains]);
-  const provisional: string[] = [];
-  const substitutions: Substitution[] = [];
-  const unresolved: Unresolved[] = [];
-  const total = nights.reduce((a, n) => a + n, 0);
+/**
+ * Why a must-do is not in the trip: the typed reason the checker tests (WP1-05) and its plain words (the real cause
+ * first).
+ */
+function whyNot(run: Run, m: string, id: string | undefined): { u: Unresolved; text: string } {
+  const { p, k } = run;
+  const u = (reason: Unresolved["reason"], text: string, more: Partial<Unresolved> = {}) => ({
+    u: { kind: "mustDo" as const, ref: m, reason, ...(id && id !== m ? { via: id } : {}), ...more },
+    text,
+  });
+  const t = k.things[m];
+  if (!t || !plannable(t)) return u("notOffered", "no longer offered");
+  if (run.open.shut(t) && !id)
+    return u("closed", p.start ? "closed on the trip's days there" : `closed in ${run.month}`);
+  const x = k.things[id ?? m];
+  const youngest = p.ages.length ? Math.min(...p.ages) : Infinity;
+  if (x.minAge != null && youngest < x.minAge) return u("age", `from age ${x.minAge}`);
+  if (!kidsOk(x, p.ages)) return u("kids", "not for young children");
+  if ((p.needs.includes("noclimb") && x.effort === "Hard") || (p.needs.includes("easy") && x.effort === "Moderate"))
+    return u("tooHard", "too hard for the walking you chose");
+  if (x.tags.ayur === "primary" && !p.tiles.includes("ayur") && !p.mustDo.includes(x.id))
+    return u("ayurTileOnly", "an Ayurveda treatment, only with the Ayurveda tile");
+  if (run.clash(x.id)) {
+    const other = run.used.find((u) => u === x.parent || k.things[u]?.parent === x.id) ?? x.parent;
+    return u("alreadyIn", `${other} is already in the trip`, other ? { other } : {});
+  }
+  return u("noFit", `does not fit in ${run.totalNights} nights`);
+}
 
-  const month = p.month != null ? MONTHS[p.month] : "";
-  /**
-   * Why a must-do is not in the trip: the typed reason the checker tests (WP1-05) and its plain words (the real cause
-   * first).
-   */
-  const whyNot = (m: string, id: string | undefined): { u: Unresolved; text: string } => {
-    const u = (reason: Unresolved["reason"], text: string, more: Partial<Unresolved> = {}) => ({
-      u: { kind: "mustDo" as const, ref: m, reason, ...(id && id !== m ? { via: id } : {}), ...more },
-      text,
-    });
-    const t = k.things[m];
-    if (!t || !plannable(t)) return u("notOffered", "no longer offered");
-    if (shut(t) && !id) return u("closed", p.start ? "closed on the trip's days there" : `closed in ${month}`);
-    const x = k.things[id ?? m];
-    const youngest = p.ages.length ? Math.min(...p.ages) : Infinity;
-    if (x.minAge != null && youngest < x.minAge) return u("age", `from age ${x.minAge}`);
-    if (!kidsOk(x, p.ages)) return u("kids", "not for young children");
-    if ((p.needs.includes("noclimb") && x.effort === "Hard") || (p.needs.includes("easy") && x.effort === "Moderate"))
-      return u("tooHard", "too hard for the walking you chose");
-    if (x.tags.ayur === "primary" && !p.tiles.includes("ayur") && !p.mustDo.includes(x.id))
-      return u("ayurTileOnly", "an Ayurveda treatment, only with the Ayurveda tile");
-    if (clash(x.id)) {
-      const other = used.find((u) => u === x.parent || k.things[u]?.parent === x.id) ?? x.parent;
-      return u("alreadyIn", `${other} is already in the trip`, other ? { other } : {});
+/** One must-do (S03-05): as asked or as its open alternative, else a typed record of why not. */
+function planMustDo(run: Run, m: string): void {
+  const { p, k, pool, used } = run;
+  const t: KThing | undefined = k.things[m];
+  // closed on every day it could be done: its open alternative; open on one: the must-do itself, on an open day
+  // (slot() judges each day by its own date), never the alternative (audit D, Dulan 2026-12-28, "Plan Yala on open
+  // day")
+  const closed = !!t && plannable(t) && run.open.shut(t);
+  const alts: string[] = t?.openInstead ?? [];
+  // a stand-in is never a thing already planned, nor another of the guest's must-dos (it is planned for itself): a
+  // closed must-do is not kept by a thing that is in the trip for another reason (Dulan 2026-12-29, "No second
+  // safari")
+  const free = (x: string) => !used.includes(x) && !p.mustDo.includes(x);
+  const id = suitable(t, p, false) && !closed ? m : closed ? alts.find((x) => pool.has(x) && free(x)) : undefined;
+  pool.delete(m);
+  if (id) pool.delete(id);
+  if (id && ((id === m && used.includes(id)) || (!run.clash(id) && (run.place(id, false) || run.place(id, true))))) {
+    // the checker's mustDoKept reads the typed record (WP1-05); the line is for people
+    if (id !== m) {
+      run.substitutions.push({ kind: "mustDo", ref: m, replacedBy: id, reason: "closed", authority: "rule" });
+      run.provisional.push(
+        p.start
+          ? `${m}: closed on the trip's days there, ${id} instead`
+          : `${m}: closed in the trip's month, ${id} instead`,
+      );
     }
-    return u("noFit", `does not fit in ${total} nights`);
-  };
-  // must-dos first (S03-05), as asked or as their open alternative
-  for (const m of p.mustDo) {
-    const t: KThing | undefined = k.things[m];
-    // closed on every day it could be done: its open alternative; open on one: the must-do itself, on an open day
-    // (slot() judges each day by its own date), never the alternative (audit D, Dulan 2026-12-28, "Plan Yala on open
-    // day")
-    const closed = !!t && plannable(t) && shut(t);
-    const alts: string[] = t?.openInstead ?? [];
-    // a stand-in is never a thing already planned, nor another of the guest's must-dos (it is planned for itself): a
-    // closed must-do is not kept by a thing that is in the trip for another reason (Dulan 2026-12-29, "No second
-    // safari")
-    const free = (x: string) => !used.includes(x) && !p.mustDo.includes(x);
-    const id = suitable(t, p, false) && !closed ? m : closed ? alts.find((x) => pool.has(x) && free(x)) : undefined;
-    pool.delete(m);
-    if (id) pool.delete(id);
-    if (id && ((id === m && used.includes(id)) || (!clash(id) && (place(id, false) || place(id, true))))) {
-      // the checker's mustDoKept reads the typed record (WP1-05); the line is for people
-      if (id !== m) {
-        substitutions.push({ kind: "mustDo", ref: m, replacedBy: id, reason: "closed", authority: "rule" });
-        provisional.push(
-          p.start
-            ? `${m}: closed on the trip's days there, ${id} instead`
-            : `${m}: closed in the trip's month, ${id} instead`,
-        );
-      }
-      continue;
-    }
-    // open on some days it could be done but closed on others, and no open day fits it: its open alternative, as when
-    // it is closed on all of them (audit D review, minor 1; Dulan 2026-12-28, the alternative "only when no open day
-    // fits"). The alternative is tried at the stops where the must-do is listed, as candidates() takes one; it joins
-    // those stops' candidates only here, so it never enters the general pool.
-    if (
-      id === m &&
-      t &&
-      doable(t).some((d) => {
-        const mo = monthAt(d);
-        return mo != null && closedIn(t, mo);
-      })
-    ) {
-      const stops = r.bases.map((b) => b.stop).filter((b) => listedAt(t, b));
-      const ok = (x: string, b: string) =>
-        suitable(k.things[x], p, false) &&
-        openAt(k.things[x], b) &&
-        thingLoad(x, b, data).drive <= 2 * SOFT.sideTripMax.value;
-      const alt = alts.find((x) => !clash(x) && free(x) && stops.some((b) => ok(x, b)));
-      if (alt) {
-        const added = stops.filter((b) => ok(alt, b) && !cand[b].has(alt));
-        added.forEach((b) => cand[b].add(alt));
-        const had = pool.delete(alt);
-        if (place(alt, false) || place(alt, true)) {
-          substitutions.push({ kind: "mustDo", ref: m, replacedBy: alt, reason: "noOpenDay", authority: "rule" });
-          provisional.push(`${m}: no open day fits, ${alt} instead`);
-          continue;
-        }
-        added.forEach((b) => cand[b].delete(alt));
-        if (had) pool.add(alt);
-      }
-    }
-    const w = whyNot(m, id);
-    unresolved.push(w.u);
-    provisional.push(`${m}: ${w.text}`);
+    return;
   }
-  // then each ticked chip (Q3): the guest asked for it, so its best thing gets the must-do's second try within the hard
-  // limits when no thing of the chip fits the pace caps; it comes after the must-dos, so it never takes their place
-  // (controller ruling 2026-12-18)
-  /**
-   * Closed on every day it could be done near (a day whose stop has it near, or a move day leaving such a stop; with no
-   * such day, every usable day): a chip's "no open place" (WP1-10 gaps).
-   */
-  const shutNear = (t: KThing) => {
-    const at = usable.filter(
-      (d) => nearBase(t, d.stop) || (d.move && d.stay > 0 && nearBase(t, r.bases[d.stay - 1].stop)),
-    );
-    const ds = at.length ? at : usable;
-    return ds.length > 0 && !openOn(t, ds);
-  };
-  for (const c of p.chips) {
-    if (used.some((u) => ticked(k.things[u], p) && `chip-${k.things[u].chip}` === c)) continue;
-    const ids = [...pool]
-      .filter((id) => `chip-${k.things[id]?.chip}` === c)
-      .sort((a, b) => thingValue(b, p, k, used) - thingValue(a, p, k, used) || cmp(a, b));
-    const got = ids.find((id) => !clash(id) && place(id, false)) ?? ids.find((id) => !clash(id) && place(id, true));
-    if (got) {
-      pool.delete(got);
-      continue;
-    }
-    // nothing of the chip in the trip: say why (controller ruling 2026-12-18), as chipKept asks
-    const atRoute = Object.values(k.things).filter(
-      (t) => `chip-${t.chip}` === c && plannable(t) && r.bases.some((b) => nearBase(t, b.stop)),
-    );
-    const [reason, why]: [Unresolved["reason"], string] = ids.length
-      ? ["noFit", `does not fit in ${total} nights`]
-      : // open or closed per day, as for the must-dos (audit D): no place of the chip is open on a day of a stay it is
-        // near (WP1-10 gaps; with no start date every day is in the arrival month, as before; with no month nothing is
-        // closed)
-        atRoute.length && atRoute.every(shutNear)
-        ? ["noOpenPlace", p.start ? "no open place on the trip's days" : `no open place in ${month}`]
-        : atRoute.length
-          ? ["notForGroup", "not for this group"]
-          : ["noPlaceOnRoute", "no place on this route"];
-    unresolved.push({ kind: "chip", ref: c, reason });
-    provisional.push(`${c}: ${why}`);
+  if (id === m && t && planNoOpenDayStandIn(run, m, t, alts, free)) return;
+  const w = whyNot(run, m, id);
+  run.unresolved.push(w.u);
+  run.provisional.push(`${m}: ${w.text}`);
+}
+
+/**
+ * Open on some days it could be done but closed on others, and no open day fits it: its open alternative, as when it
+ * is closed on all of them (audit D review, minor 1; Dulan 2026-12-28, the alternative "only when no open day fits").
+ * The alternative is tried at the stops where the must-do is listed, as candidates() takes one; it joins those stops'
+ * candidates only here, so it never enters the general pool. True when the alternative was planned.
+ */
+function planNoOpenDayStandIn(run: Run, m: string, t: KThing, alts: string[], free: (x: string) => boolean): boolean {
+  const { p, k, cand, pool } = run;
+  const someShut = run.open.doable(t).some((d) => {
+    const mo = run.open.monthAt(d);
+    return mo != null && closedIn(t, mo);
+  });
+  if (!someShut) return false;
+  const stops = run.r.bases.map((b) => b.stop).filter((b) => listedAt(t, b));
+  const ok = (x: string, b: string) =>
+    suitable(k.things[x], p, false) &&
+    run.open.openAt(k.things[x], b) &&
+    thingLoad(x, b, run.data).drive <= 2 * SOFT.sideTripMax.value;
+  const alt = alts.find((x) => !run.clash(x) && free(x) && stops.some((b) => ok(x, b)));
+  if (!alt) return false;
+  const added = stops.filter((b) => ok(alt, b) && !cand[b].has(alt));
+  added.forEach((b) => cand[b].add(alt));
+  const had = pool.delete(alt);
+  if (run.place(alt, false) || run.place(alt, true)) {
+    run.substitutions.push({ kind: "mustDo", ref: m, replacedBy: alt, reason: "noOpenDay", authority: "rule" });
+    run.provisional.push(`${m}: no open day fits, ${alt} instead`);
+    return true;
   }
-  // then the best thing by value, highest first (ties by id)
+  added.forEach((b) => cand[b].delete(alt));
+  if (had) pool.add(alt);
+  return false;
+}
+
+/**
+ * One ticked chip (Q3): the guest asked for it, so its best thing gets the must-do's second try within the hard limits
+ * when no thing of the chip fits the pace caps; it comes after the must-dos, so it never takes their place (controller
+ * ruling 2026-12-18). Nothing of the chip in the trip: a typed record of why, as chipKept asks.
+ */
+function planChip(run: Run, c: string): void {
+  const { p, k, pool, used } = run;
+  if (used.some((u) => ticked(k.things[u], p) && `chip-${k.things[u].chip}` === c)) return;
+  const ids = [...pool]
+    .filter((id) => `chip-${k.things[id]?.chip}` === c)
+    .sort((a, b) => thingValue(b, p, k, used) - thingValue(a, p, k, used) || cmp(a, b));
+  const got =
+    ids.find((id) => !run.clash(id) && run.place(id, false)) ?? ids.find((id) => !run.clash(id) && run.place(id, true));
+  if (got) {
+    pool.delete(got);
+    return;
+  }
+  const atRoute = Object.values(k.things).filter(
+    (t) => `chip-${t.chip}` === c && plannable(t) && run.r.bases.some((b) => nearBase(t, b.stop)),
+  );
+  const [reason, why]: [Unresolved["reason"], string] = ids.length
+    ? ["noFit", `does not fit in ${run.totalNights} nights`]
+    : // open or closed per day, as for the must-dos (audit D): no place of the chip is open on a day of a stay it is
+      // near (WP1-10 gaps; with no start date every day is in the arrival month, as before; with no month nothing is
+      // closed)
+      atRoute.length && atRoute.every(run.open.shutNear)
+      ? ["noOpenPlace", p.start ? "no open place on the trip's days" : `no open place in ${run.month}`]
+      : atRoute.length
+        ? ["notForGroup", "not for this group"]
+        : ["noPlaceOnRoute", "no place on this route"];
+  run.unresolved.push({ kind: "chip", ref: c, reason });
+  run.provisional.push(`${c}: ${why}`);
+}
+
+/** The rest of the pool, the best thing by value first (ties by id), each on the first day it fits the pace. */
+function fillByValue(run: Run): void {
+  const { p, k, pool, used } = run;
   while (pool.size) {
     let best = "",
       bv = -Infinity;
@@ -558,13 +658,12 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
       }
     }
     pool.delete(best);
-    if (!clash(best)) place(best, false);
+    if (!run.clash(best)) run.place(best, false);
   }
-  // A picked tile with nothing planned for it gets no second try beyond the guest's pace (Dulan 2026-12-27, "Keep
-  // Relaxed limits"): every thing for it near the stays was tried above within the pace's day and drive caps and the
-  // relaxed free time, so the trip says so instead (repair's tile records: "noFit" when one is near but none fits,
-  // WP1-12).
+}
 
+/** The planned days as the itinerary shows them: things in slot order (ties by id), the free day marked. */
+function itineraryDays(days: Day[], k: Knowledge): ItineraryDay[] {
   const item = (id: string, at: Record<string, string> | null): DayItem => {
     const t = k.things[id];
     // the slot of the day's time line (WP1-04); every placement was checked with it, so it is never missing
@@ -579,7 +678,7 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
     const i = (SLOTS as readonly string[]).indexOf(s);
     return i < 0 ? SLOTS.length : i;
   };
-  const out: ItineraryDay[] = days.map((d) => {
+  return days.map((d) => {
     const at = slotsOf(d, k);
     // driveMin = the road actually driven (on the train day the drive to the station) and trainMin = the train, as
     // dayLoad counts them (WP1-08, audit A08: driveMin was the whole road on the train day)
@@ -596,16 +695,19 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
       k,
     );
   });
-  for (const d of out)
-    for (const i of d.items) if (k.things[i.thing]?.needsBooking) provisional.push(`${i.thing}: tickets to confirm`);
+}
 
-  // extras: per base, the next 2 suitable things by value that are not in the days (S03-04), and only those that one
-  // day of the stay can take within the hard limits and the time line (WP1-05, audit A13: 38% fitted no day). Not the
-  // free day (it stays free) and not the flight home.
+/**
+ * Extras: per base, the next 2 suitable things by value that are not in the days (S03-04), and only those that one day
+ * of the stay can take within the hard limits and the time line (WP1-05, audit A13: 38% fitted no day). Not the free
+ * day (it stays free) and not the flight home.
+ */
+function extrasOf(run: Run): Record<string, string[]> {
+  const { p, k, cand, used } = run;
   const fits = (b: string, id: string) =>
-    days.some((d) => {
+    run.days.some((d) => {
       if (d.stop !== b) return false;
-      const x = slot(d, id); // null on the free day and the flight home
+      const x = run.slot(d, id); // null on the free day and the flight home
       if (!x) return false;
       const l = dayLoad(d, x);
       return l.minutes <= DAY_LIMIT && l.driving <= DRIVE_LIMIT;
@@ -613,11 +715,11 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
   const extras: Record<string, string[]> = {};
   for (const b of Object.keys(cand)) {
     extras[b] = [...cand[b]]
-      .filter((id) => !clash(id) && fits(b, id))
+      .filter((id) => !run.clash(id) && fits(b, id))
       .map((id) => ({ id, v: thingValue(id, p, k, used) }))
       .sort((a, c) => c.v - a.v || cmp(a.id, c.id))
       .slice(0, 2)
       .map((x) => x.id);
   }
-  return { stays, days: out, extras, provisional: [...new Set(provisional)], substitutions, unresolved };
+  return extras;
 }
