@@ -102,13 +102,13 @@ describe("gate review 2026-12-29", () => {
     expect(validate(said, k, g).filter((v) => v.rule === "mustDoKept")).toEqual([]);
   }, 120_000);
 
-  it("M3: on the landing day nothing is planned before the afternoon; a sunrise there is refused (Dulan 2026-12-29)", () => {
+  it("M3: on the landing day nothing is planned before 12 noon; a sunrise there is refused (Dulan 2026-12-29, \"From 12 noon\")", () => {
     const grid: Answers[] = [];
     for (const tiles of [["wild"], ["hist"], ["beach"], ["tea", "adv"]]) for (const month of [0, 8]) grid.push({ ...couple, tiles, nights: 8, month });
     for (const a of grid) {
       const r = planTrips(a, k);
       honest(a, r);
-      for (const o of r.options) for (const i of o.itinerary.days[0].items.filter((x) => x.kind !== "free")) expect(["afternoon", "evening"], `${JSON.stringify(a)} ${i.thing}`).toContain(i.slot);
+      for (const o of r.options) for (const i of o.itinerary.days[0].items.filter((x) => x.kind !== "free")) expect(["midday", "afternoon", "evening"], `${JSON.stringify(a)} ${i.thing}`).toContain(i.slot);
     }
     // the review's example: Wildlife, September; a birdwatch at sunrise on day 1 is refused
     const a: Answers = { ...couple, tiles: ["wild"], nights: 8, month: 8 };
@@ -116,4 +116,33 @@ describe("gate review 2026-12-29", () => {
     const forged: Itinerary = { ...it0, days: it0.days.map((d) => (d.n === 1 ? { ...d, items: [{ thing: "anawilundawa-birdwatching", slot: "sunrise", minutes: 180, kind: "included" }] } : d)) };
     expect(validate(forged, k, guestAt(a, it0.totalNights)).map((v) => v.rule)).toContain("landingAfternoon");
   }, 300_000);
+
+  // gate re-review (2026-12-29; an AI review, not a human one); both tests fail on 8695c2f
+  it("re-review: Tea hills + Adventure, 3 nights, January: rafting at noon on the landing day is allowed again (Dulan 2026-12-29, \"From 12 noon\")", () => {
+    const a: Answers = { ...couple, tiles: ["tea", "adv"], nights: 3, month: 0 };
+    const r = planTrips(a, k);
+    honest(a, r);
+    const day1 = r.options.map((o) => o.itinerary.days[0].items.map((i) => `${i.thing}@${i.slot}`));
+    expect(day1.flat(), JSON.stringify(day1)).toContain("rafting@midday");
+    // the rafting trip keeps Adventure; Best match leads with Tea hills (the first choice): its day 1 holds the coast train, and
+    // the only Adventure thing it could hold, sunrise cycling, cannot be on day 1 (this stays with "From 12 noon")
+    const raft = r.options.find((o) => o.itinerary.days[0].items.some((i) => i.thing === "rafting"))!;
+    expect(raft.itinerary.unresolved.filter((u) => u.kind === "tile")).toEqual([]);
+  }, 120_000);
+
+  it("re-review: a must-do open on some days but with no open day that fits says so, not \"closed on your dates\"", () => {
+    const a: Answers = { ...couple, tiles: ["wild"], nights: 5, month: 9, start: "2027-10-28", mustDo: ["yala"] };
+    const r = planTrips(a, k);
+    honest(a, r);
+    expect(r.options[0].itinerary.substitutions.filter((s) => s.ref === "yala").map((s) => s.reason)).toEqual(["noOpenDay"]);
+    const line = { key: "mustDoSwappedNoDay", params: { thing: k.things.yala.name, other: k.things.udawalawe.name } };
+    expect(r.conflicts).toContainEqual(line);
+    expect(r.conflicts.map((c) => c.key)).not.toContain("mustDoSwapped");
+    // the "closed on your dates" line for it is refused by the result check
+    expect(lines(a, r, { conflicts: [{ key: "mustDoSwapped", params: line.params }] })).toEqual(["mustDoLine yala"]);
+    // a forged "closed" swap (Yala is open on some of the days) is refused by the checker
+    const it0 = r.options[0].itinerary;
+    const forged: Itinerary = { ...it0, substitutions: it0.substitutions.map((s) => (s.ref === "yala" ? { ...s, reason: "closed" as const } : s)) };
+    expect(validate(forged, k, guestAt(a, it0.totalNights)).map((v) => `${v.rule} ${v.at}`)).toContain("mustDoKept yala");
+  }, 120_000);
 });

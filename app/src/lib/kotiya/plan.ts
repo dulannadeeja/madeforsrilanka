@@ -119,6 +119,8 @@ const mustKept = (it: Itinerary, m: string) => {
   const ids = planned(it);
   return ids.includes(m) || it.substitutions.some((s) => s.ref === m && ids.includes(s.replacedBy));
 };
+/** The line of a must-do done as its stand-in, by the swap's reason (gate review I2; re-review: "no open day fits" is not "closed"). */
+const swapKey = (r: string) => (r === "closed" ? "mustDoSwapped" : r === "noOpenDay" ? "mustDoSwappedNoDay" : "mustDoSwappedGroup");
 /** The guest line of a must-do Best match leaves out, by its typed record (gate review I2, M5; wording: builder, to confirm with
  * Dulan): "does not fit" only for a true noFit; a stand-in that was tried for a closed must-do (`via`) says the must-do is closed. */
 function mustKey(u: Unresolved | undefined, t: KThing | undefined, exclude: readonly string[]): string {
@@ -815,7 +817,7 @@ function plan(a: Answers, k: Knowledge, opts: PlanOptions, meter: Meter): PlanRe
       // done as its stand-in: the guest is told, with the true cause (gate review I2; wording: builder, to confirm with Dulan)
       const swap = best.it.substitutions.find((x) => x.kind === "mustDo" && x.ref === m && planned(best.it).includes(x.replacedBy));
       if (swap) {
-        conflicts.push({ key: swap.reason === "closed" ? "mustDoSwapped" : "mustDoSwappedGroup", params: { thing, other: k.things[swap.replacedBy]?.name ?? swap.replacedBy } });
+        conflicts.push({ key: swapKey(swap.reason), params: { thing, other: k.things[swap.replacedBy]?.name ?? swap.replacedBy } });
         continue;
       }
       // a thing we do not plan is "no longer offered", not "does not fit" (final review M2); else the line names the typed reason

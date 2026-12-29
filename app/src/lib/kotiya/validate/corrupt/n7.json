@@ -37,7 +37,7 @@
  },
  "known": [],
  "itinerary": {
-  "id": "6ba77422febc",
+  "id": "863d8554701e",
   "source": {
    "kind": "built",
    "skeleton": "a-little-island-magic"
@@ -82,7 +82,7 @@
     "items": [
      {
       "thing": "gangaramaya-temple",
-      "slot": "afternoon",
+      "slot": "midday",
       "minutes": 90,
       "kind": "included"
      }
@@ -181,8 +181,8 @@
   "provisional": [],
   "substitutions": [],
   "unresolved": [],
-  "rulesVersion": "2.27.0",
+  "rulesVersion": "2.29.0",
   "dataVersion": "fd0e34e250c6",
-  "algoVersion": "2.25.0"
+  "algoVersion": "2.27.0"
  }
 }

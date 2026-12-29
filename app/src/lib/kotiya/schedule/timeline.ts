@@ -10,9 +10,9 @@ export const SLOT_START = [6, 9, 12, 15, 18];
 export const SLOT_MINUTES = [180, 180, 180, 180, 240];
 /** The hour the drive leaves on a day the guest moves. */
 export const LEAVE = 8;
-/** On the landing day (day 1) nothing is planned before the afternoon slot: sunrise and morning things go on another day (Dulan
- * 2026-12-29, "Nothing before afternoon"). The first slot index allowed on day 1. */
-export const LANDING_FROM = 3;
+/** On the landing day (day 1) the first thing starts from 12 noon (the midday slot): sunrise and morning things go on another day
+ * (Dulan 2026-12-29, "Nothing before afternoon", refined the same day: "From 12 noon"). The first slot index allowed on day 1. */
+export const LANDING_FROM = 2;
 /** The first slot a thing may take on day `n`. */
 export const firstSlotOn = (n: number) => (n === 1 ? LANDING_FROM : 0);
 /** One long evening outing may take the whole evening up to this many minutes. */

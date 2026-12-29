@@ -49,7 +49,8 @@ export type Itinerary = {
 };
 
 /** Why a must-do is done as another thing: the rule that took it out (repair step 2, or closed at planning). */
-export type SwapReason = "closed" | "age" | "kids" | "tooHard";
+// "noOpenDay": open on some days it could be done, closed on the others, and no open day fits it (gate re-review 2026-12-29)
+export type SwapReason = "closed" | "noOpenDay" | "age" | "kids" | "tooHard";
 export type Substitution = { kind: "mustDo"; ref: string; replacedBy: string; reason: SwapReason; authority: "rule" };
 
 /** What the guest asked for and the trip does not keep. */

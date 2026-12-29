@@ -570,13 +570,12 @@ describe("validate", () => {
     expect(at(trip({ month: null }), guest({ month: null }))).toEqual([]);
   });
 
-  it("landingAfternoon: on the landing day nothing is planned before the afternoon (Dulan 2026-12-29, \"Nothing before afternoon\")", () => {
+  it("landingAfternoon: on the landing day the first thing starts from 12 noon (Dulan 2026-12-29, \"Nothing before afternoon\", then \"From 12 noon\")", () => {
     const k = know();
     const at = (slot: string) => validate(trip({ days: trip().days.map((d) => (d.n === 1 ? { ...d, items: [{ ...item("t-hour"), slot }] } : d)) }), k, guest())
       .filter((v) => v.rule === "landingAfternoon").map((v) => v.at);
-    expect(at("afternoon")).toEqual([]);
-    expect(at("evening")).toEqual([]);
-    for (const s of ["sunrise", "morning", "midday"]) expect(at(s), s).toEqual(["day 1 t-hour"]);
+    for (const s of ["midday", "afternoon", "evening"]) expect(at(s), s).toEqual([]);
+    for (const s of ["sunrise", "morning"]) expect(at(s), s).toEqual(["day 1 t-hour"]);
     // any other day may start at sunrise
     expect(validate(trip({ days: trip().days.map((d) => (d.n === 3 ? { ...d, items: [{ ...item("t-hour"), slot: "sunrise" }] } : d)) }), k, guest())
       .filter((v) => v.rule === "landingAfternoon")).toEqual([]);

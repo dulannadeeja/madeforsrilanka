@@ -39,7 +39,7 @@
  },
  "known": [],
  "itinerary": {
-  "id": "0b6d5a00c2ef",
+  "id": "165ebc168f55",
   "source": {
    "kind": "built",
    "skeleton": "a-little-island-magic"
@@ -90,7 +90,7 @@
     "items": [
      {
       "thing": "coast-train-colombo-galle",
-      "slot": "afternoon",
+      "slot": "midday",
       "minutes": 150,
       "kind": "included"
      }
@@ -227,8 +227,8 @@
   ],
   "substitutions": [],
   "unresolved": [],
-  "rulesVersion": "2.27.0",
+  "rulesVersion": "2.29.0",
   "dataVersion": "fd0e34e250c6",
-  "algoVersion": "2.25.0"
+  "algoVersion": "2.27.0"
  }
 }

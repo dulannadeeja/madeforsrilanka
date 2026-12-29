@@ -1,6 +1,6 @@
 # Kotiya 2.0: WP1 acceptance gate evidence (2026-12-29)
 
-Branch `feat/kotiya-2-wp1` (PR #126, not merged). Gate at `fd055b0` (code of `1078d19` + one test); then the whole-branch gate review of `fd055b0` was fixed in one commit (rules 2.28.0, algorithm 2.26.0; §8). §1 and §5 are the run after that fix.
+Branch `feat/kotiya-2-wp1` (PR #126, not merged). Gate at `fd055b0` (code of `1078d19` + one test); then the whole-branch gate review of `fd055b0` was fixed in one commit (rules 2.28.0, algorithm 2.26.0; §8). Then the gate re-review (AI) and Dulan's "From 12 noon" (rules 2.29.0, algorithm 2.27.0; §9). §1 is the run after that.
 
 **What WP1 is:** the correctness layer. Trips are now honest and checkable: an independent checker, typed records, a final check of every shipped option. It is **not** the finished 17-stage intelligence engine. Most intelligence stages are still Partial or Missing (`04-trace-169-summary.md`) and belong to WP2–WP6.
 
@@ -8,22 +8,22 @@ Branch `feat/kotiya-2-wp1` (PR #126, not merged). Gate at `fd055b0` (code of `10
 
 ## 1. Full test run (batches, each under 3 minutes)
 
-Run in `app/` on 2026-12-29, after the gate review fix (working tree of the fix commit). All passed.
+Run in `app/` on 2026-12-29, after the gate re-review fix (working tree of that commit). All passed.
 
 | Batch | Command | Files | Tests | Time | Result |
 | --- | --- | --- | --- | --- | --- |
 | Lint | `npm run lint` | — | — | 10 s | 0 problems |
-| Types | `npm run typecheck` | — | — | 2 s | 0 errors |
-| Kotiya folders | `npx vitest run src/lib/kotiya/{knowledge,nights,profile,rank,repair,routing,rules,schedule,validate}` | 12 | 446 | 24 s | passed |
-| Kotiya top files | `npx vitest run src/lib/kotiya/{benchmarks,dates,input,plan.property,plan,version}.test.ts` | 6 | 55 | 66 s | passed |
-| Kotiya regression A | `npx vitest run src/lib/kotiya/regression/{a0,a1,audit-}` | 14 | 60 | 66 s | passed |
-| Kotiya regression B | `npx vitest run src/lib/kotiya/regression/{gate-,no-second,r07,t5,wp1-}` | 13 | 131 | 53 s | passed |
-| Rest of `src/lib` A | `npx vitest run src/lib/{b,c,d,e,k,m} --exclude "src/lib/kotiya/**"` | 19 | 141 | 24 s | passed |
-| Rest of `src/lib` B | `npx vitest run src/lib/{o,p,r,s,t,u}` | 43 | 733 | 86 s | passed |
+| Types | `npm run typecheck` | — | — | 5 s | 0 errors |
+| Kotiya folders | `npx vitest run src/lib/kotiya/{knowledge,nights,profile,rank,repair,routing,rules,schedule,validate}` | 12 | 446 | 20 s | passed |
+| Kotiya top files | `npx vitest run src/lib/kotiya/{benchmarks,dates,input,plan.property,plan,version}.test.ts` | 6 | 55 | 65 s | passed |
+| Kotiya regression A | `npx vitest run src/lib/kotiya/regression/{a0,a1,audit-}` | 14 | 60 | 68 s | passed |
+| Kotiya regression B | `npx vitest run src/lib/kotiya/regression/{gate-,no-second,r07,t5,wp1-}` | 13 | 133 | 56 s | passed |
+| Rest of `src/lib` A | `npx vitest run src/lib/{b,c,d,e,k,m} --exclude "src/lib/kotiya/**"` | 19 | 141 | 26 s | passed |
+| Rest of `src/lib` B | `npx vitest run src/lib/{o,p,r,s,t,u}` | 43 | 733 | 90 s | passed |
 | Other folders | `npx vitest run --exclude "src/lib/**"` | 23 | 311 | 27 s | passed |
-| Build | `npm run build` | — | — | 30 s | passed |
+| Build | `npm run build` | — | — | 24 s | passed |
 
-Totals: Kotiya 2.0 engine 692 tests in 45 files (at `fd055b0`: 683 in 44); all tests 1,877 in 130 files (was 1,868 in 129). Note: the filter `src/lib/kotiya` also matches Kotiya 1's `src/lib/kotiya-*.test.ts` files (4 files, 70 tests, including the 9,099-answer freeze guard); here they are counted once, in "Rest of `src/lib` A". Kotiya 1 is unchanged (the freeze guard passes).
+Totals: Kotiya 2.0 engine 694 tests in 45 files (at `fd055b0`: 683 in 44); all tests 1,879 in 130 files (was 1,868 in 129). Note: the filter `src/lib/kotiya` also matches Kotiya 1's `src/lib/kotiya-*.test.ts` files (4 files, 70 tests, including the 9,099-answer freeze guard); here they are counted once, in "Rest of `src/lib` A". Kotiya 1 is unchanged (the freeze guard passes).
 
 ## 2. Audit of `a10e34f`, findings A–I
 
@@ -137,3 +137,21 @@ Findings and fixes: `07-defects.md` §9. One commit, rules 2.28.0, algorithm 2.2
 **Speed:** slowest answer 4.66 s (sweep, family, Galle + Bentota + Mirissa, must-do Yala + Arugam Bay surf; base 4.63 s). 766 grid median 328 ms (base 328 ms), slowest 1.84 s (base 1.67 s; couple, no feelings, 35 nights). Must-do grid slowest 0.77 s, chip grid 0.54 s, pair grid 0.64 s.
 
 **Tests that moved on purpose:** `plan.test.ts` (Kalpitiya dolphins closed, no stand-in: now `mustDoClosed`; the pace hours now count side trips), `regression/audit-a-status.test.ts` (its example moved to Tea hills + History, 7 nights: the old example Tea hills + Adventure, 5 nights, has an open item in every option now), `regression/audit-c-cut-search.test.ts` (the work meter may pass the cap by the last step: 4,002 of 4,000; 1% allowed), the corruption base trips (written again from their answers with `UPDATE_CORRUPT=1`: their day 1 moved).
+
+## 9. Gate re-review of `8695c2f` (2026-12-29; AI review, not human) and "From 12 noon"
+
+The re-review approved `8695c2f` with one owner point. Dulan answered it on 2026-12-29: **"From 12 noon"**: on the landing day the first thing may start at 12 noon (midday allowed; nothing at sunrise or in the morning). It refines "Nothing before afternoon". Reviewer minor: a must-do open on some days but with no open day that fits was swapped with the line "closed on your dates". Now it has its own reason (`noOpenDay`) and line ("{thing} has no open day that fits your trip, so we planned {other} instead"); the checker holds "closed" to closed on every day and "noOpenDay" to its own proof. Rules 2.29.0, algorithm 2.27.0, registry hash `bf4d4b311f43`. 2 new tests in `regression/gate-review.test.ts`, both fail on `8695c2f`. The landing corruption case now moves the day-1 temple to the morning (only `landingAfternoon` catches it).
+
+| Grid | Answers | Changed vs `fd055b0` (3 pm: was) | Changed vs `8695c2f` | Exact → provisional vs `fd055b0` (3 pm: was) | Adventure lost in Best match vs `fd055b0` | Birdwatching chip lost vs `fd055b0` | Result nights changed, checker failures, gate drops, must-dos lost |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 766 grid | 766 | 393 (415) | 70 | 64 (64) | 12 (12) | 0 | 0 |
+| Must-do grid | 639 | 473 (501) | 60 | 26 (25) | 0 | 0 | 0 |
+| Sweep | 300 | 184 (196) | 27 | 9 (9) | 5 (5) | 2 (2) | 0 |
+| Chip grid | 280 | 112 (123) | 22 | 0 | 0 | 8 (8) | 0 |
+
+**What this shows:** 12 noon gives slightly fewer changes, but the same side effects stay. They come from sunrise and morning things, not midday ones:
+- Tea hills + Adventure, 3 nights: the rafting is at noon on day 1 again (it was in the afternoon at `8695c2f`, never lost). Best match still has no Adventure: the only Adventure thing it could hold is sunrise cycling on day 1, and the afternoon-or-noon coast train (Tea hills) now leads it. The rafting trip is the alternative.
+- Beaches + Birdwatching: the only birdwatching that fits is at sunrise on day 1 (Anawilundawa), so the chip is still missing in 8 + 2 answers.
+- Exact → provisional: mostly the coast train's "tickets to confirm" on day 1, unchanged.
+
+**Speed:** slowest 4.90 s (sweep, the known family Galle + Bentota + Mirissa case; 4.66 s at `8695c2f`, on a machine with other work; under the 5 s guest limit). 766 grid median 342 ms, slowest 1.74 s; must-do grid slowest 0.79 s; chip grid 0.55 s.

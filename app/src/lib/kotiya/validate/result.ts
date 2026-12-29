@@ -63,7 +63,7 @@ function mustLine(it: Itinerary, k: Knowledge, g: Guest, m: string): Line | null
   if (ids.has(m)) return null;
   const thing = nameOf(k, m);
   const swap = (it.substitutions ?? []).find((x) => x.kind === "mustDo" && x.ref === m && ids.has(x.replacedBy));
-  if (swap) return { key: swap.reason === "closed" ? "mustDoSwapped" : "mustDoSwappedGroup", params: { thing, other: nameOf(k, swap.replacedBy) } };
+  if (swap) return { key: swap.reason === "closed" ? "mustDoSwapped" : swap.reason === "noOpenDay" ? "mustDoSwappedNoDay" : "mustDoSwappedGroup", params: { thing, other: nameOf(k, swap.replacedBy) } };
   const t = k.things[m];
   if (!t || !plannable(t)) return { key: "mustDoNotOffered", params: { thing } };
   const u = it.unresolved.find((x) => x.kind === "mustDo" && x.ref === m);

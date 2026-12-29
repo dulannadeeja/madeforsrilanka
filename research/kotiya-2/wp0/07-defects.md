@@ -155,3 +155,6 @@ Rules 2.28.0, algorithm 2.26.0. Each fix has a test that fails on `fd055b0` (`ap
 | M5 | A must-do at a place the guest asked to skip said "does not fit" | CONFIRMED, **FIXED** with I2 | `mustDoExcluded` |
 | M6 | Stale texts | **FIXED** | `onceATrip` decided by Dulan ("No second safari"); `08-owner-confirm.md` row 29 reworded, row 13 count |
 | M7 | — | No change | Already listed for WP2 |
+| Re-review (2026-12-29, AI) | The landing day read as 3 pm left midday empty too | **DECIDED by Dulan 2026-12-29 ("From 12 noon")**, **FIXED** | `LANDING_FROM` and the checker's `T_LANDING` = the midday slot (rules 2.29.0, algorithm 2.27.0). Side effects barely change (sunrise and morning things cause them): `10-wp1-evidence.md` §9 |
+| Re-review minor | "Closed on your dates" for a must-do open on some days but with no open day that fits | CONFIRMED, **FIXED** | Swap reason `noOpenDay`, line `mustDoSwappedNoDay`; `swapKept` holds "closed" to closed on every day. `regression/gate-review.test.ts` (fails on `8695c2f`); `audit-d-open-day.test.ts` updated |
+

@@ -230,11 +230,7 @@ export const CASES: Case[] = [
 
   // ---- the time line (timeline)
   // the landing day plans nothing before the afternoon (Dulan 2026-12-29, "Nothing before afternoon"; gate review M3)
-  C("n14-landing-museum-morning", "n14", "landingAfternoon", "the National Museum moved to the landing day's morning", ({ it }) => {
-    const x = day(it, 2).items.find((i) => i.thing === "colombo-national-museum")!;
-    day(it, 2).items = day(it, 2).items.filter((i) => i !== x);
-    day(it, 1).items = [{ ...x, slot: "morning" }, ...day(it, 1).items];
-  }),
+  C("n14-landing-temple-morning", "n14", "landingAfternoon", "the landing day's temple visit moved to the morning", ({ it }) => { slotOf(it, 1, "gangaramaya-temple", "morning"); }),
   C("n14-whales-afternoon", "n14", "timeline", "the whale trip (fixed at sunrise) moved to the afternoon", ({ it }) => { slotOf(it, 3, "whales", "afternoon"); }),
   C("n14-yala-midday", "n14", "timeline", "the Yala safari (sunrise or afternoon) moved to midday", ({ it }) => { slotOf(it, 8, "yala", "midday"); }),
   C("n14-turtles-morning", "n14", "timeline", "the turtle watch (fixed in the evening) moved to the morning", ({ it }) => { slotOf(it, 6, "rekawa-turtle-watch", "morning"); }),

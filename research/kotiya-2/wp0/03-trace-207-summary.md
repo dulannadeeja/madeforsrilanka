@@ -91,7 +91,7 @@ The full suite was run at the gate (`10-wp1-evidence.md`).
 | --- | --- |
 | R03.09 | Verified -> Partial. A must-do done as its stand-in now has a guest line, checked by the result rule `mustDoLine` (`regression/gate-review.test.ts`, I2). The wording is a builder choice still to confirm with Dulan (`08-owner-confirm.md` row 30). |
 | R10.16 | Verified -> Partial. The must-do lines and the driving hours line are now true and checked (I2, I3). The wording is still to confirm (row 30), and full wording is Phase 6. |
-| R08.20 | Test name fixed: "rules version 2.28.0, algorithm 2.26.0, and the registry hash is pinned next to them". |
+| R08.20 | Test name fixed: "rules version 2.29.0, algorithm 2.27.0, and the registry hash is pinned next to them". |
 | R06.08, R07.08, R08.02 | Test names written in full, as in the files. |
 
 Counts after the review: Verified 64, Implemented-untested 4, Partial 68, Missing 63, Conflict/clarify 8. Of the 7 P0 rows, 4 are Verified (unchanged).

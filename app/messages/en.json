@@ -2507,6 +2507,7 @@
       "closestNights": "We could not plan {asked} nights well, so this trip has {nights} nights",
       "mustDoMissing": "{thing} does not fit this trip; ask our crew",
       "mustDoSwapped": "{thing} is closed on your dates, so we planned {other} instead",
+      "mustDoSwappedNoDay": "{thing} has no open day that fits your trip, so we planned {other} instead",
       "mustDoSwappedGroup": "{thing} is not right for your group, so we planned {other} instead",
       "mustDoClosed": "{thing} is closed on your dates",
       "mustDoKids": "{thing} is not open to children of your group's ages",

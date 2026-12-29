@@ -44,7 +44,7 @@
  },
  "known": [],
  "itinerary": {
-  "id": "240983ab247d",
+  "id": "c2c22c03844d",
   "source": {
    "kind": "built",
    "skeleton": "coastal-living"
@@ -70,6 +70,12 @@
     "driveMin": 170,
     "items": [
      {
+      "thing": "hikkaduwa-snorkel",
+      "slot": "midday",
+      "minutes": 120,
+      "kind": "included"
+     },
+     {
       "thing": "snorkel",
       "slot": "afternoon",
       "minutes": 180,
@@ -84,14 +90,8 @@
     "driveMin": 0,
     "items": [
      {
-      "thing": "hikkaduwa-snorkel",
-      "slot": "morning",
-      "minutes": 120,
-      "kind": "included"
-     },
-     {
       "thing": "south-diving",
-      "slot": "midday",
+      "slot": "morning",
       "minutes": 180,
       "kind": "included"
      }
@@ -129,8 +129,8 @@
     "reason": "noFit"
    }
   ],
-  "rulesVersion": "2.27.0",
+  "rulesVersion": "2.29.0",
   "dataVersion": "fd0e34e250c6",
-  "algoVersion": "2.25.0"
+  "algoVersion": "2.27.0"
  }
 }

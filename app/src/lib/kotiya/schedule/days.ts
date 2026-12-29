@@ -297,7 +297,7 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
         added.forEach((b) => cand[b].add(alt));
         const had = pool.delete(alt);
         if (place(alt, false) || place(alt, true)) {
-          substitutions.push({ kind: "mustDo", ref: m, replacedBy: alt, reason: "closed", authority: "rule" });
+          substitutions.push({ kind: "mustDo", ref: m, replacedBy: alt, reason: "noOpenDay", authority: "rule" });
           provisional.push(`${m}: no open day fits, ${alt} instead`);
           continue;
         }

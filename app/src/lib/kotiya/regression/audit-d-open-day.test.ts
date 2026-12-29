@@ -96,7 +96,7 @@ describe("audit D: a must-do closed on arrival is planned on an open day first",
     honest(a, r);
     const it0 = r.options[0].itinerary;
     expect(planned(it0, "yala")).toEqual([]);
-    expect(it0.substitutions.filter((s) => s.ref === "yala").map((s) => [s.replacedBy, s.reason])).toEqual([["udawalawe", "closed"]]);
+    expect(it0.substitutions.filter((s) => s.ref === "yala").map((s) => [s.replacedBy, s.reason])).toEqual([["udawalawe", "noOpenDay"]]);
     expect(planned(it0, "udawalawe").length).toBeGreaterThan(0);
     // some of Yala's days on the trip are open: it is not closed on all of them
     expect(it0.days.some((d) => { const m = monthOfDay(it0.start, it0.month, d.n); return m != null && !closedIn(k.things.yala, m); })).toBe(true);

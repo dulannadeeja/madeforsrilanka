@@ -42,7 +42,7 @@
  },
  "known": [],
  "itinerary": {
-  "id": "8f049e5e65fe",
+  "id": "b88246231db3",
   "source": {
    "kind": "built",
    "skeleton": "island-classic"
@@ -105,7 +105,7 @@
     "items": [
      {
       "thing": "gangaramaya-temple",
-      "slot": "afternoon",
+      "slot": "midday",
       "minutes": 90,
       "kind": "included"
      }
@@ -314,8 +314,8 @@
   "provisional": [],
   "substitutions": [],
   "unresolved": [],
-  "rulesVersion": "2.27.0",
+  "rulesVersion": "2.29.0",
   "dataVersion": "fd0e34e250c6",
-  "algoVersion": "2.25.0"
+  "algoVersion": "2.27.0"
  }
 }
