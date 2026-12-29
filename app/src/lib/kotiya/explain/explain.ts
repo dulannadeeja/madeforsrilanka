@@ -24,7 +24,7 @@ export type PlanOption = { role: Role; itinerary: Itinerary; score: number; reas
 export type PlanTrace = {
   inputHash: string; who: string; tiles: string[]; month: number | null; nights: number | null;
   routesTried: number; built: number; passed: number; ms: number;
-  // route searches run and the work units spent (plan.ts WORK: what the plan really costs, counted), against SOFT.workBudget
+  // route searches run and the work units spent (planner/budget.ts WORK: what the plan really costs, counted), against SOFT.workBudget
   searches: number; work: number;
   // the search went past SOFT.workBudget (a cut search searches longer, up to SOFT.workLonger times it; audit C)
   longer: boolean;

@@ -14,8 +14,8 @@ Dulan stopped the work here and asked for a handover to the next agent. Where th
 
 **Next steps, in order, one builder at a time (Dulan: "go one by one"):**
 1. Phase A is done (see the table). Review the coverage commit if it is not yet reviewed (the commit body says).
-2. Phase B, on a new branch `feat/kotiya-2-quality` from the WP1 head. **No behaviour change**: the golden grid must stay identical.
-   - **4.** Split `plan.ts` (896 lines) into a small coordinator plus policy files (must-do, asked places, show-both, pace). This matches WP2-05.
+2. Phase B, on branch `feat/kotiya-2-quality` (from the WP1 head, pushed; no pull request yet). **No behaviour change**: the golden grid must stay identical.
+   - **4. Done** (2026-12-29): `plan.ts` is a 120-line coordinator; each step is in `app/src/lib/kotiya/planner/` (budget, search, kept, must-do, pace, policy, asked, show-both, longer, options, records, gate, lines, words). Proof: the golden grid, and a scratch compare of the old and new planner on all 7 grids (2,921 answers, whole result with diagnostics and work counts): 0 differ. AI review (not human): approve with fixes, done.
    - **5.** Make the checker fully independent: its own copies of `kidsOk`, `closedIn`, `plannable` and `monthOfDay` (register Q12.1).
    - **6.** Readability: a line-length limit in lint (about 120), clear names, short functions.
    - **7.** Mutation testing (Stryker) on `validate/`, as its own script, not part of `npm run check`.
@@ -74,7 +74,7 @@ Change order: `decisions.md` → `website/DESIGN.md` → `app/`.
 Kotiya 1 (`app/src/lib/match.ts`, `planner.ts`, `kotiya-rules.ts`) is **live and frozen**; its guard is `app/src/lib/kotiya-freeze.test.ts`. Do not change it.
 Kotiya was **unfrozen on 2026-12-16** only for the Kotiya 2.0 rebuild in `app/src/lib/kotiya/`. **No AI in Kotiya** (Dulan 2026-12-15).
 
-**The engine:** answers → `profile/` → `routing/` → `nights/` → `schedule/days.ts` (+ `timeline.ts`, `slot-day.ts`) → `validate/rules.ts` (the independent checker, hard rules) → `repair/repair.ts` → `rank/` → `explain/`. Entry: `planTrips(answers, k)` in `plan.ts`; knowledge: `loadKnowledge(await getDb())`. Versions in `version.ts` (rules 2.29.0, algorithm 2.27.0); the rule registry hash is pinned in `rules/registry.test.ts` (update both when a rule changes).
+**The engine:** answers → `profile/` → `routing/` → `nights/` → `schedule/days.ts` (+ `timeline.ts`, `slot-day.ts`) → `validate/rules.ts` (the independent checker, hard rules) → `repair/repair.ts` → `rank/` → `explain/`. Entry: `planTrips(answers, k)` in `plan.ts` (the coordinator; its steps are in `planner/`); knowledge: `loadKnowledge(await getDb())`. Versions in `version.ts` (rules 2.29.0, algorithm 2.27.0); the rule registry hash is pinned in `rules/registry.test.ts` (update both when a rule changes).
 
 **The plan:** `research/kotiya-2/wp0/` (README = progress table; `05-plan.md` §4 = the WP1–WP7 backlog; `07-defects.md` = the audit faults A01–A16, N1–N3, T1, T7; `evidence/` = tests that reproduce them).
 

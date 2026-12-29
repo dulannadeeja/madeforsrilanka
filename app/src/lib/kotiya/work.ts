@@ -1,4 +1,4 @@
-// The work meter (audit C, the part of audit F needed for "Search longer", 2026-12-28): plan.ts counts the steps that cost time, so
+// The work meter (audit C, the part of audit F needed for "Search longer", 2026-12-28): the planner (planner/budget.ts) counts the steps that cost time, so
 // its work budget follows what the plan really costs, deterministically (counts, never the clock). planTrips starts a meter;
 // scheduleDays and the checker count each call into it. A call outside planTrips counts nothing. Pure and synchronous: one plan
 // runs at a time on a thread, so the meter in use is the plan's own.
