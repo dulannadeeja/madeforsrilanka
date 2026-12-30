@@ -1,5 +1,6 @@
 "use client";
 import { useMoney } from "@/lib/pricing/useMoney";
+import { kotiyaLink } from "@/lib/trips/kotiya-link";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -75,7 +76,7 @@ export function TripView({ t }: { t: TripDetail }) {
         <div className="mt-5 flex flex-wrap items-center gap-3 rounded-[20px] bg-lime p-3 pl-4">
           <span className="grid size-11 place-items-center rounded-full bg-white"><Image src="/img/kotiya-head.svg" alt="" width={36} height={36} /></span>
           <p className="min-w-0 flex-1 basis-[200px]">{tv("kotiya")}</p>
-          <Link href={`/plan?trip=${t.slug}`} className="inline-flex min-h-[46px] items-center gap-1.5 rounded-full px-5 font-medium shadow-[inset_0_0_0_1.5px_var(--color-ink)]">{tv("planKotiya")} <Icon name="chev" size={16} /></Link>
+          <Link href={kotiyaLink(t.mainFeel, P)} className="inline-flex min-h-[46px] items-center gap-1.5 rounded-full px-5 font-medium shadow-[inset_0_0_0_1.5px_var(--color-ink)]">{tv("planKotiya")} <Icon name="chev" size={16} /></Link>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-3 tabular-nums md:grid-cols-4">
           {([[nights, "nights"], [route.placeIds.length, "stops"], [1, "guide"], ["24/7", "help"]] as const).map(([a, k]) => <div key={k} className="rounded-[20px] bg-card p-4"><b className="text-[30px] font-medium">{a}</b><span className="block text-small text-mute">{tv(`stats.${k}`)}</span></div>)}

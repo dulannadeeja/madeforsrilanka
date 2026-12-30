@@ -21,11 +21,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const classic = startTrip(Object.fromEntries(c.trips.map((x) => [x.slug, x])));
   const wire: PlannerWire = {
     soloNight: classic ? Math.round(classic.totalForGroup.one / classic.nights) : 0,
-    tripNights: Object.fromEntries(c.trips.map((x) => [x.slug, x.nights])),
     hotelNight: { Simple: get(c.settings, "hotel.Simple.per_room_night"), Boutique: get(c.settings, "hotel.Boutique.per_room_night"), Luxury: get(c.settings, "hotel.Luxury.per_room_night") },
   };
   // Hide the questions until the saved plan is read only when this browser has one (Dulan, 2026-12-10): without
   // JavaScript, or with nothing saved, the first question shows at once.
   const wait = `try{var v=localStorage.getItem("mfsl-kotiya");if(v&&v.length>2)document.head.insertAdjacentHTML("beforeend","<style>.kwait{visibility:hidden}</style>")}catch(e){}`; // i18n-ignore
-  return <main className="bg-card"><script dangerouslySetInnerHTML={{ __html: wait }} /><Planner wire={wire} preset={{ who: one(sp.who), feel: one(sp.feel), trip: one(sp.trip), want: one(sp.want), mon: one(sp.mon) }} /></main>;
+  return <main className="bg-card"><script dangerouslySetInnerHTML={{ __html: wait }} /><Planner wire={wire} preset={{ who: one(sp.who), feel: one(sp.feel), want: one(sp.want), mon: one(sp.mon), level: one(sp.level) }} /></main>;
 }

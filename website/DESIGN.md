@@ -235,7 +235,7 @@ Icons page (style, 17 icons used now, 16 planned, sizes, rules, copyable SVG): i
 
 ## Showing the path (no step bar)
 - Removed the always-on "Find your vibe · See your trip and price · Book" bar (Dulan, 2026-11-23).
-- Buttons name the next step (updated 2026-12-01: the first button is now "Plan my trip with Kotiya"): Plan my trip in 2 minutes → See my trip and price (quiz) → Make it yours and book → Book with a 30% deposit / Continue to payment → Pay.
+- Buttons name the next step (updated 2026-12-01: the first button is now "Plan my trip with Kotiya"): Plan my trip in 2 minutes → See my trip and price (quiz) → Extend your trip and book (renamed 2026-12-30) → Book with a 30% deposit / Continue to payment → Pay.
 - One line under the hero buttons: "Book only when you love it" (Dulan 2026-11-26: "2 minutes to your plan" is already in the button and "see every price" is already in the line above); How it works (4 steps, with a Plan my trip button) sits right after the big-tour comparison.
 - Progress only inside tasks: quiz progress bar; booking sheets say "Step 1 of 2" and "Step 2 of 2 · Pay".
 
@@ -426,6 +426,8 @@ A ready trip page changes a trip only by adding to it. Fewer nights, shorter tri
 - **Nights:** the − of the "Nights" stepper is off at the trip's own nights; + adds beach nights at the end, as before (2, 4 or 7; first the trip's own beaches, up to 6 nights a hotel, then the next beach: Dulan kept this, 2026-12-30). The "Shorter: …" line and "(N fewer)" are gone.
 - **Add a night here** at each stop (up to 3) and the extras stay as they are. Kotiya 1's "Your extra day: …" line under an added night is gone.
 - **Old links** with Kotiya 1's shorter-trip parts open the trip at its own nights, with everything else kept.
+- **Names (Dulan, 2026-12-30, RQ2):** the trip page panel "Make it yours" is now **"Extend your trip"** (phone button "Extend your trip and book"). The Kotiya box reads "Short on time, or want something different? Kotiya builds a new trip around your days, with what you like about this one." and its button **"Build your own trip with Kotiya"** (switchover S7c).
+- **The Kotiya box's link (S7c, RQ1):** `/plan` with the trip's main feeling (`feel=`), the guest's group (`who=`: children → families, 1 adult → solo, 3 or more → friends; 2 adults send nothing, the planner asks: builder, to confirm with Dulan), the month (`mon=`) and hotel level (`level=`). Never the trip's nights or route: Kotiya 2.0 builds a new trip. Like every link, it only fills answers that are empty.
 
 ## Your trip: a made-to-measure trip (Dulan, 2026-12-30)
 
