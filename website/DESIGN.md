@@ -400,6 +400,14 @@ After "You" and before "How to pay": a text box, 4 lines tall, the same tint sty
 
 Each thing on a trip day gets a small label above its name: 14 px, semibold, upper case, mute: "SUNRISE", "MORNING", "MIDDAY", "AFTERNOON", "EVENING"; in a stay of several nights "DAY 5 · SUNRISE"; before the next drive "NEXT MORNING · SUNRISE". Things are listed by when they happen; extras not yet added come after, by their slot. No clock times. An extra that does not fit joins the long-day box: "**Ella Rock does not fit this day:** you arrive after the drive, too late for it." with the same buttons.
 
+## The planner on Kotiya 2.0 (Dulan, 2026-12-30; switchover S5)
+
+The same questions and look as the Kotiya trip planner page above, with these changes:
+
+- **Children:** after "How many of you?", "How old are the children?": one row per child ("Child 1") with an age picker (Under 1, 1 year … 17 years); Continue once every age is picked.
+- **"Anything you'd love to do?":** up to 8 photo rows from Kotiya 2.0's picks (name, "+price for N" or "Free with your guide", time); a mute line under them once one is ticked: "Kotiya plans your trip around the things you tick, or tells you why one does not fit." While they load: "Kotiya is finding things you'd love…".
+- **The ending:** "Kotiya is planning your trip…" while it plans; then "Here are N trips for you. The first fits best." and one white card per trip: photo 16:7 with "Sample photo", the role in a lime pill (Best fit, Slower pace, Another idea), name, plain line, "10 nights · Kandy, Haputale, Yala, Hikkaduwa" (4 places, then "and N more"), up to 2 of Kotiya's reasons with a tick, the total ("for 4 people, Boutique hotels") and "See this trip" (ink on the first card, outline on the others) to its Your trip page. Under the cards: "Your trip so far" on phones, Good to know (food, pools, step-free, safety links), "Talk to a real person", "Start again". If Kotiya cannot plan: a short line, "Try again" and "Talk to a real person". The dark "Your trip so far" price shows the first card's total.
+
 ## Your trip: a made-to-measure trip (Dulan, 2026-12-30)
 
 The page for a trip Kotiya 2.0 made (`/your-trip/<id>`, the saved plan; not in search, not in the sitemap). **It looks like a ready trip page** (Dulan, 2026-12-30), with the same parts, sizes and colours as "Trip page" above. Where it differs:

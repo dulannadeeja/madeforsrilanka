@@ -8,8 +8,11 @@ const bad = (p: Record<string, unknown>) => ({ ...ok, ...p }) as Answers;
 
 describe("cleanAnswers", () => {
   it("keeps answers that still exist", () => expect(cleanAnswers(ok, today)).toEqual(ok));
-  it("an extra no longer offered (hidden or gone): asks the extras again, keeps the rest", () => {
-    const c = cleanAnswers(bad({ do: ["yala", "old-thing"] }), today);
+  // Kotiya 2.0 (switchover S5, 2026-12-30): a ticked thing is a must do; a hidden or gone one is kept, and Kotiya 2.0
+  // says it could not plan it ("one thing you picked"); only a broken answer is asked again
+  it("S5: a ticked thing no longer offered is kept (Kotiya 2.0 says why); a broken list is asked again, keeps the rest", () => {
+    expect(cleanAnswers(bad({ do: ["yala", "old-thing"] }), today).do).toEqual(["yala", "old-thing"]);
+    const c = cleanAnswers(bad({ do: ["yala", "Not an id"] }), today);
     expect(c.do).toBeUndefined();
     expect({ ...c, do: ok.do }).toEqual(ok);
   });

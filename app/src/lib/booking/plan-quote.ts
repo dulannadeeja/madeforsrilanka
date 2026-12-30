@@ -21,7 +21,7 @@ const ADULT_FROM = 18; // as itinerary.ts and Book
 const isoDate = (s: string) => (/^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) ? s : null);
 
 /** Things-to-do prices with our costs added (cost model on), as the ready trips' quote does. */
-async function withCosts(r: ItineraryRates): Promise<ItineraryRates> {
+export async function withCosts(r: ItineraryRates): Promise<ItineraryRates> {
   if (!costModelOn(r.settings)) return r;
   const c = await getOptionCosts();
   return { ...r, experiences: Object.fromEntries(Object.entries(r.experiences).map(([id, x]) => [id, { ...x, ...(c.onTrip[id]?.[0] ?? c.dayTrip[id]?.[0] ?? {}) }])) };

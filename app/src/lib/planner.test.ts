@@ -168,7 +168,7 @@ describe("Kotiya planner matches the mockup", () => {
       // the mockup showed them Easy things only. The Easy list must still match.
       const answered = a.who === "slow" && a.mob === 0, easy = (x: string) => things[x]?.effort === "Easy";
       const got = { L: r.list.map((x) => x.id).filter((x) => !(easyNow && x === "adams") && (!answered || easy(x))), inc: r.included.map((x) => x.id), good: r.good, ages: childAges(a), steps: steps(a) };
-      const want = { L: g.L?.filter((x) => !GONE.includes(x)), inc: g.inc, good: g.good, ages: g.ages, steps: g.steps?.filter((x) => x !== "hm") }; // no honeymoon question: Honeymooners is a group (Dulan, 2026-12-10)
+      const want = { L: g.L?.filter((x) => !GONE.includes(x)), inc: g.inc, good: g.good, ages: g.ages, steps: g.steps?.filter((x) => x !== "hm").map((x) => (x === "ages" ? "kage" : x)) }; // each child's age since S5 (Dulan, 2026-12-30) // no honeymoon question: Honeymooners is a group (Dulan, 2026-12-10)
       if (JSON.stringify(got) !== JSON.stringify(want)) bad.push(JSON.stringify({ k: g.k, trip: g.trip, want, got }));
     }
     expect(bad.slice(0, 3)).toEqual([]);
@@ -231,10 +231,13 @@ describe("changing one answer", () => {
     expect(applyPick(help, { len: 14 }, trips, M, things).hol).toBeUndefined();
     expect(applyPick(help, { len: "help" }, trips, M, things).hol).toBe(2);
   });
-  it("extras the new trip does not offer are asked again; offered ones stay", () => {
-    const t = chooseTrip(full, trips, M, things), id = thingsFor(full, t, things).list[0].id, picked = { ...full, do: [id] };
-    expect(applyPick(picked, { level: "Luxury" }, trips, M, things).do).toEqual([id]);
-    expect(applyPick({ ...full, do: ["no-such-thing"] }, { mon: 2 }, trips, M, things).do).toBeUndefined();
+  // Kotiya 2.0 (switchover S5, 2026-12-30): the things are listed by the interests, so only new interests ask again
+  it("S5: new interests ask 'Anything you'd love to do?' again; other changes keep the ticks", () => {
+    const picked = { ...full, do: ["yala"] };
+    expect(applyPick(picked, { level: "Luxury" }).do).toEqual(["yala"]);
+    expect(applyPick(picked, { mon: 2 }).do).toEqual(["yala"]);
+    expect(applyPick(picked, { feel: full.feel }).do).toEqual(["yala"]);
+    expect(applyPick(picked, { feel: ["tea"] }).do).toBeUndefined();
   });
   it("Back after changes that ask new questions puts back the plan from before the first change", () => {
     const fam = applyPick(full, { who: "family" }, trips, M, things);
@@ -244,7 +247,7 @@ describe("changing one answer", () => {
     expect(undoAfter(true, u1, fam, longer)).toEqual(full); // a second change keeps the first plan
     const kids = applyPick(longer, { kids: "2,1" }, trips, M, things);
     expect(undoAfter(false, u1, longer, kids)).toEqual(full); // still questions left
-    const done = { ...kids, ages: "5-12" as const };
+    const done = { ...kids, kage: [8] };
     expect(undoAfter(false, u1, kids, done)).toBeNull(); // every answer in: nothing to put back
     expect(undoAfter(true, null, full, applyPick(full, { mon: 3 }, trips, M, things))).toBeNull();
   });

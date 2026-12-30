@@ -1386,7 +1386,8 @@
       "do": "Anything you'd love to do?",
       "level": "Which hotels?",
       "done": "Here's your trip!",
-      "sp": "Anything special?"
+      "sp": "Anything special?",
+      "kage": "How old are the children?"
     },
     "say": {
       "who": "Ayubowan! I'm Kotiya. A few quick taps and I'll build your trip, with every price. No place names needed.",
@@ -1418,7 +1419,8 @@
       "spOne": "{feels} it is. Anything you love most? Tick any, or skip.",
       "spMix": "{feels}, a nice mix. Anything you love most? Tick any, or skip.",
       "spNoted": "Noted.",
-      "soloCost": "Travelling alone: the car, driver-guide and room cost the same for 1 or 2, so solo trips cost about {price} a night with Simple hotels (sample price)."
+      "soloCost": "Travelling alone: the car, driver-guide and room cost the same for 1 or 2, so solo trips cost about {price} a night with Simple hotels (sample price).",
+      "kage": "Each child's age helps me pick what they can do, and the right ticket prices."
     },
     "opt": {
       "kids": "{a, plural, one {# adult} other {# adults}}, {c, plural, one {# child} other {# children}}",
@@ -1639,6 +1641,23 @@
       "great": "{month} is one of its best months",
       "ok": "{month} works for it",
       "honey": "Made for honeymooners"
+    },
+    "k2": {
+      "child": "Child {n}",
+      "pickAge": "Pick age",
+      "age": "{n, plural, =0 {Under 1} one {# year} other {# years}}",
+      "looking": "Kotiya is finding things you'd love…",
+      "noPicks": "Nothing more to pick for these answers. Kotiya plans the best things for you anyway.",
+      "free": "Free with your guide",
+      "mustDo": "Kotiya plans your trip around the things you tick, or tells you why one does not fit.",
+      "planning": "Kotiya is planning your trip…",
+      "tooMany": "Kotiya has planned many trips from here this hour. Please try again a little later, or talk to us.",
+      "failed": "Kotiya could not plan your trip just now. Please try again, or talk to us.",
+      "tryAgain": "Try again",
+      "lead": "{n, plural, one {Here is your trip.} other {Here are # trips for you. The first fits best.}}",
+      "facts": "{n} nights · {places}",
+      "forAll": "for {n, plural, one {# person} other {# people}}, {level} hotels",
+      "see": "See this trip"
     }
   },
   "Things": {
@@ -1698,7 +1717,7 @@
       "addTrip": "Add to a trip",
       "foot": "Best months are a guide. Day trips pick you up from your hotel on the south coast.",
       "change": "Change",
-      "keptHere": "Saved only on this device. We never send it anywhere.",
+      "keptHere": "Saved only on this device. It goes to us only when you ask Kotiya to plan your trip.",
       "forYou": "For you:",
       "forMonth": "For {month}:",
       "tellKotiya": "Tell Kotiya what you like",
@@ -2225,10 +2244,12 @@
       "howLong1": "Your personal details (phone, email, food and health notes): we delete them 2 years after your trip, unless you book again or ask us to keep them.",
       "howLong2": "Plans you asked us to send, if you did not book: we delete them after 12 months.",
       "howLong3": "Money records: we keep them as long as the law requires.",
-      "browser1": "Some things are kept only in your own browser, never sent to us: the things to do you save with the heart, your answers to Kotiya, and a driver-guide you asked for. You can clear them any time in your browser settings.",
+      "browser1": "Some things are kept only in your own browser, never sent to us: the things to do you save with the heart and a driver-guide you asked for. Your answers to Kotiya are kept in your browser too, so you can go on later. You can clear them any time in your browser settings.",
       "browser2": "The website does not use advertising cookies or tracking cookies.",
       "choices1": "You can ask us what we keep about you, ask us to correct it, or ask us to delete it. Write to hello@madeforsrilanka.com.",
-      "choices2": "We send marketing emails only if you say yes in a separate box. You can say no again any time."
+      "choices2": "We send marketing emails only if you say yes in a separate box. You can say no again any time.",
+      "keep5": "When Kotiya plans a trip for you: your answers (who is coming, the children's ages, the month, nights, what you like and what you ticked) and the trips it made. No name, email or phone number. To stop too many plans from one place, we also keep a scrambled code made from your internet address, never the address itself.",
+      "howLong4": "Kotiya's answers and trips: if you do not send or book the plan, we delete them after 30 days. A plan you send or book is kept with that plan or booking."
     },
     "foot": "Version {v}. See also our <terms>booking terms</terms>."
   },
