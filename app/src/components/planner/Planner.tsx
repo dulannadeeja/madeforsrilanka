@@ -1,32 +1,26 @@
 "use client";
-import { AddPrice } from "@/components/ui/AddPrice";
-import { RULES } from "@/lib/kotiya-rules";
 import { useMoney } from "@/lib/pricing/useMoney";
 import Image from "next/image";
 import Link from "next/link";
-import { driveTime } from "@/lib/trips/days";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { MONTH_IDS, useMonths } from "@/i18n/months";
-import { experiencePrice, get, PEAK_NOTE_MONTHS } from "@/lib/pricing";
-import { tripsFor, alsoTrips, chooseTrip, whyTrip, isHoneymoon, chipAdds, hasSpecial, specialMet, specials, classicLoop, SPECIALS, NEEDS, needsOf, type Special, type Need, noClimb, kotiyaAsk, kotiyaNights, nightsNote, canCut, paceOf, swapsFor, tooFast, childAges, TRIP_FEELS, MAX_FEELS, HOLIDAYS, isOff, nextStep, nights, nightsDelta, people, planPrice, planQuery, stepNumber, steps, thingsFor, toFeel, GROUP, AGES, PACES, cleanAnswers, todayOf, applyPick, undoAfter, pickTripAnswers, toggleDo, wantsAyur, startTrip, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
+import { get } from "@/lib/pricing";
+import { SPECIALS, NEEDS, needsOf, todayOf, type Special, type Need, TRIP_FEELS, MAX_FEELS, HOLIDAYS, nextStep, nights, people, planPrice, stepNumber, steps, toFeel, GROUP, PACES, cleanAnswers, applyPick, undoAfter, startTrip, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
+import { fromPlanner } from "@/lib/kotiya/serve/from-planner";
+import type { PickCard } from "@/lib/data/planner-cards";
+import { cardsFor, picksFor, planTrip, type Planned } from "@/app/plan/actions";
 import { readAnswers, useKotiya } from "@/lib/useKotiya";
 import type { PlannerData, PlannerWire } from "@/lib/data/planner";
 import { fullStays } from "@/lib/trips/liking";
-import { daysFor, honeymoonOnly } from "@/lib/match";
-import { hasFlag } from "@/lib/trips/flags";
-import { inSeason } from "@/lib/calendar";
 import { Icon } from "@/components/ui/Icon";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { TalkSheet } from "@/components/site/TalkToUs";
-import { SendPlan } from "@/components/booking/SendPlan";
 import homeData from "@/content/home-data.json";
-import { treatmentOptional } from "@/lib/trips/treatment";
 
 type Opt = [string | number, string, string?];
 type PlanT = ReturnType<typeof useTranslations<"Plan">>;
 const WHO_KEY: Record<string, Answers["who"]> = { friends: "friends", couples: "couple", honeymoon: "honeymoon", families: "family", slow: "slow", solo: "solo" };
-const nw = (x: React.ReactNode) => <span className="whitespace-nowrap">{x}</span>;
 /** "Airport drives: about 2 h 30 on arrival and about 6 h 30 at the end." (Dulan, 2026-12-06) */
 export const airLine = (tp: (k: "good.airArrive" | "good.airDepart" | "good.airOne" | "good.airTwo" | "good.both", v?: Record<string, string>) => string, air: { arrive: number | null; depart: number | null } | undefined, time: (m: number) => string) => {
   const x = [air?.arrive ? tp("good.airArrive", { time: time(air.arrive) }) : "", air?.depart ? tp("good.airDepart", { time: time(air.depart) }) : ""].filter(Boolean);
@@ -37,11 +31,15 @@ const noSub = () => () => {};
 const UNDO_KEY = "mfsl-kotiya-undo";
 const readUndo = (): Answers | null => { try { const v = typeof window === "undefined" ? null : sessionStorage.getItem(UNDO_KEY); return v ? (JSON.parse(v) as Answers) : null; } catch { return null; } };
 const isGroup = (s: Step): s is GroupStep => s in GROUP;
+// The last Kotiya 2.0 plan of this browser (switchover S5): a reload or another hotel level shows its cards without planning again.
+const PLAN_KEY = "mfsl-kotiya-plan";
+const readPlan = (): { key: string; id: string } | null => { try { const v = localStorage.getItem(PLAN_KEY); return v ? (JSON.parse(v) as { key: string; id: string }) : null; } catch { return null; } };
+const keepPlan = (v: { key: string; id: string }) => { try { localStorage.setItem(PLAN_KEY, JSON.stringify(v)); } catch { /* private mode: planned again on a reload */ } };
+type Got = { ask: string } & Planned;
 const KIDS = [[2, 1], [2, 2], [2, 3], [1, 1], [1, 2], [4, 1], [4, 2], [6, 1], [6, 2]] as const;
 /** The answer buttons of the simple steps (value, label). */
 const rowsOf = (tp: PlanT): Partial<Record<Step, Opt[]>> => ({
   kids: KIDS.map(([a, c]) => [`${a},${c}`, tp("opt.kids", { a, c })] as Opt),
-  ages: AGES.map((k) => [k, tp(`opt.ages.${k}`)] as Opt),
   size: [3, 4, 5, 6, 7, 8].map((n) => [n, tp("opt.people", { n })] as Opt),
   ssize: [[2, tp("opt.twoOfUs")], [3, tp("opt.people", { n: 3 })], [4, tp("opt.people", { n: 4 })], [6, tp("opt.fivePlus")]],
   mob: [[0, tp("opt.mob0")], [1, tp("opt.mob1")]],
@@ -49,7 +47,7 @@ const rowsOf = (tp: PlanT): Partial<Record<Step, Opt[]>> => ({
   hol: HOLIDAYS.map((_, i) => [i, tp(`holiday.h${i as 0 | 1 | 2 | 3 | 4}`)] as Opt),
 });
 const feelLabel = (tp: PlanT, f: Feel[]) => f.map((x) => tp(`feel.${x}.name`)).join(" + ");
-const Q_STEPS = ["who", "mon", "kids", "ages", "size", "ssize", "mob", "pace", "len", "hol", "feel", "sp", "do", "level"] as const;
+const Q_STEPS = ["who", "mon", "kids", "kage", "size", "ssize", "mob", "pace", "len", "hol", "feel", "sp", "do", "level"] as const;
 const question = (tp: PlanT, s: Step) => ((Q_STEPS as readonly string[]).includes(s) ? tp(`q.${s as (typeof Q_STEPS)[number]}`) : "");
 
 /** What Kotiya says before each question (the mockup's kSay). */
@@ -57,7 +55,7 @@ function say(tp: PlanT, s: Step, a: Answers, month: (m: number) => string, solo 
   if (s === "who") return [question(tp, s), tp("say.who")];
   if (s === "mob" || s === "pace") { const w = say(tp, "mon", a, month)[1]; return [question(tp, "pace"), `${w ? w + " " : ""}${a.who === "solo" && solo ? solo + " " : ""}${tp("say.pace")}`]; }
   if (s === "mon") return [question(tp, s), a.mob === 1 ? tp("say.mon.easy") : a.who === "honeymoon" ? tp("say.mon.honeymoon") : a.who === "couple" ? tp("say.mon.couple") : a.who === "solo" ? tp("say.mon.solo") : a.who === "family" ? tp("say.mon.family") : a.who === "slow" ? tp("say.mon.slow") : tp("say.mon.friends")];
-  const pre: Partial<Record<Step, string>> = { kids: tp("say.kids"), ages: tp("say.ages"), size: tp("say.size"), ssize: tp("say.ssize"),
+  const pre: Partial<Record<Step, string>> = { kids: tp("say.kids"), kage: tp("say.kage"), size: tp("say.size"), ssize: tp("say.ssize"),
     len: a.mon === "none" ? tp("say.lenNone") : typeof a.mon === "number" ? tp("say.lenMonth", { month: month(a.mon) }) : "", hol: tp("say.hol"),
     feel: a.len === "help" ? tp("say.feelHelp", { n: String(nights(a)) }) : tp("say.feel", { n: String(nights(a)) }),
     sp: a.feel ? tp(a.feel.length > 1 ? "say.spMix" : "say.spOne", { feels: feelLabel(tp, a.feel) }) : "",
@@ -71,7 +69,7 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
   // The page sends each stay's things without feelings and popularity (smaller); they come back from `things` here.
   const data: PlannerData = useMemo(() => ({ ...wire, trips: Object.fromEntries(Object.entries(wire.trips).map(([k, t]) => [k, { ...t, stays: t.stays && fullStays(t.stays, wire.things),
     ...(t.routes ? { routes: t.routes.map((r) => ({ ...r, trip: { ...r.trip, stays: r.trip.stays && fullStays(r.trip.stays as unknown as Parameters<typeof fullStays>[0], wire.things) } })) } : {}) }])) }) as PlannerData, [wire]);
-  const tp = useTranslations("Plan"), tl = useTranslations("Levels"), tk = useTranslations("Trip.Make"), tdr = useTranslations("Drive"), months = useMonths();
+  const tp = useTranslations("Plan"), tl = useTranslations("Levels"), ty = useTranslations("YourTrip"), tr = useTranslations("Kotiya2"), tk = useTranslations("Trip.Make"), months = useMonths();
   const ROWS = rowsOf(tp);
   const formatMoney = useMoney(); // prices in the visitor's currency
   const { answers: raw, save, raw: rawText } = useKotiya();
@@ -86,7 +84,8 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
   // eslint-disable-next-line react-hooks/exhaustive-deps -- rawText stands for the saved answers
   useEffect(() => { if (JSON.stringify(saved) !== JSON.stringify(raw)) save(saved); }, [rawText, today]);
   const [sel, setSel] = useState<Feel[] | null>(null), [dsel, setDsel] = useState<string[] | null>(null), [psel, setPsel] = useState<Pace[] | null>(null), [ssel, setSsel] = useState<(Special | Need)[] | null>(null), [lnum, setLnum] = useState<number | null>(null), [gn, setGn] = useState<number[] | null>(null), [talk, setTalk] = useState(false);
-  const [editing, setEditing] = useState<Step | null>(null), [dropped, setDropped] = useState<Feel | null>(null);
+  const [editing, setEditing] = useState<Step | null>(null), [dropped, setDropped] = useState<Feel | null>(null), [kg, setKg] = useState<(number | null)[] | null>(null);
+  const [picks, setPicks] = useState<{ ask: string; list: PickCard[] } | null>(null), [got, setGot] = useState<Got | null>(null), asked = useRef(""), [again, setAgain] = useState(0);
   // The plan before a change from "Your trip so far" that asks new questions: Back puts it back (Dulan, 2026-12-10).
   const [undo, setUndoState] = useState<Answers | null>(readUndo);
   const setUndo = (u: Answers | null) => { setUndoState(u); try { if (u) sessionStorage.setItem(UNDO_KEY, JSON.stringify(u)); else sessionStorage.removeItem(UNDO_KEY); } catch { /* private mode: kept on this page only */ } };
@@ -120,13 +119,13 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
   const feelPre = [...new Set((preset.feel ?? "").split(",").map(toFeel).filter((f): f is Feel => !!f))].slice(0, MAX_FEELS);
   const curSel = sel ?? a.feel ?? feelPre, curPace = psel ?? a.pace ?? [], curSp = ssel ?? a.sp ?? [];
   // "Help me choose" again asks the holiday length again, the old one marked (Dulan, 2026-12-10).
-  const set = (p: Partial<Answers>) => { moved.current = true; const n = applyPick(a, p, data.trips, data.match, data.things); save(n);
+  const set = (p: Partial<Answers>) => { moved.current = true; const n = applyPick(a, p); save(n);
     setUndo(undoAfter(!!editing, undo, a, n));
-    setEditing(editing && p.len === "help" && a.hol !== undefined ? "hol" : null); setDropped(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
+    setEditing(editing && p.len === "help" && a.hol !== undefined ? "hol" : null); setDropped(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); setKg(null); requestAnimationFrame(() => { if (innerWidth < 900) top.current?.scrollIntoView({ block: "start" }); }); };
   // Change one answer from "Your trip so far" (Dulan, 2026-12-10): tapping a row only opens that question, with the
   // current answer marked; nothing is removed. A new pick changes that answer; answers that depend on it are asked next:
   // a new group's follow-up questions, the holiday length for "Help me choose".
-  const clear = () => { setDropped(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); };
+  const clear = () => { setDropped(null); setSel(null); setDsel(null); setPsel(null); setSsel(null); setLnum(null); setGn(null); setKg(null); };
   const edit = (s: Step) => { moved.current = true; clear(); setEditing(s === "hol" ? "len" : s);
     if (s === "len" && typeof a.len === "number" && !ROWS.len!.some(([v]) => v === a.len)) setLnum(a.len);
     requestAnimationFrame(() => { if (innerWidth < 1024) top.current?.scrollIntoView({ block: "start" }); }); };
@@ -136,27 +135,30 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
     const k: Step = s === "hol" ? "len" : s, n = { ...a }; delete n[k]; delete n.tpick; if (k === "len") delete n.hol; save(n); };
   // Is this the answer the guest had before changing it? (marked with a ring)
   const was = (s: Step, v: unknown) => editing === s && a[s] === v;
-  // A tapped "Also good" trip keeps the extras it also offers, plus its "Anything special?" ones (Dulan, 2026-12-10).
-  const pickTrip = (slug: string) => save(pickTripAnswers(a, slug, data.trips, data.things));
   // "Ask us on WhatsApp" and "Message us" open the "Talk to us" sheet (Dulan, 2026-12-10).
   const talkLink = (x: React.ReactNode) => <button type="button" onClick={() => setTalk(true)} className="inline-flex min-h-[44px] items-center text-ink underline underline-offset-2">{x}</button>;
   const reset = () => { moved.current = true; save({}); clear(); setEditing(null); setUndo(null); };
-  const t = chooseTrip(a, data.trips, data.match, data.things), also = alsoTrips(a, data.trips, data.match, data.things), T = tripsFor(data.trips, a.mon, wantsAyur(a))[t.slug], nd = nightsDelta(a, t), split = kotiyaNights(a, t, data.things), n0 = nights(a);
-  /** Up to 3 place names, then "and N more" (Dulan, 2026-12-11). */
-  const placeList = (ids: string[]) => ids.slice(0, 3).map((p) => data.stayPlaces[p] ?? p).join(", ") + (ids.length > 3 ? " " + tp("andMore", { n: ids.length - 3 }) : "");
-  /** Where the extra nights go (Dulan, 2026-12-11): at the stops the guest likes (named), by the sea, or both. */
-  const howMore = ({ nd: sea, xn }: { nd: number; xn: Record<string, number> }) => {
-    const at = Object.entries(xn).filter(([, k]) => k > 0).sort((x, y) => y[1] - x[1]), st = at.reduce((x, [, k]) => x + k, 0), on = st ? tp("moreAt", { n: st, places: placeList(at.map(([p]) => p)) }) : "";
-    return on && sea > 0 ? tp("extraBoth", { stops: on, sea: tp("extraSea", { n: sea }) }) : on || tp("extraSea", { n: sea });
-  };
-  /** Where the nights come off: the stays cut, by route day (Dulan, 2026-12-11). */
-  const howFewer = ({ cut }: { cut: Record<number, number> }) => {
-    const at = (T.stays ?? []).filter((x) => (cut[x.day] ?? 0) > 0).sort((x, y) => cut[y.day] - cut[x.day]), n = at.reduce((x, st) => x + cut[st.day], 0);
-    return n ? tp("fewerAt", { n, places: placeList([...new Set(at.map((x) => x.place))]) }) : tp("fewerRest", { n: -nd });
-  };
-  const priced = n0 ? planPrice({ ...a, level: a.level ?? "Boutique" }, t, data.settings, data.prices, data.vehicles) : null;
-  const [ad, ch] = people(a), heads = ad + ch;
-  const xp = (id: string) => (data.prices[id] ? experiencePrice(data.prices[id], heads) : 0);
+  // Kotiya 2.0 (switchover S5, Dulan 2026-12-30): "Anything you'd love to do?" lists its picks; after the last answer it
+  // plans on the server and the planner shows its 1-3 trips as cards, each opening its Your trip page.
+  const alsoIds = [...new Set([...(a.do ?? []), ...(preset.want ?? "").split(",").filter(Boolean)])];
+  const pickAsk = nx === "do" ? JSON.stringify([fromPlanner({ ...a, do: [] }), alsoIds]) : "", pickWant = useRef("");
+  pickWant.current = pickAsk; // only the reply for the answers shown now is kept (an older, slower reply is not)
+  useEffect(() => { if (!pickAsk || picks?.ask === pickAsk) return; const got = (list: PickCard[]) => { if (pickWant.current === pickAsk) setPicks({ ask: pickAsk, list }); };
+    picksFor({ ...a, do: [] }, alsoIds).then(got).catch(() => got([]));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- pickAsk stands for the answers the list depends on
+  }, [pickAsk]);
+  const k2 = nx ? null : fromPlanner(a), level = a.level ?? "Boutique", planAsk = k2 ? `${JSON.stringify(k2)}|${level}|${again}` : "";
+  useEffect(() => {
+    if (!planAsk || asked.current === planAsk) return;
+    asked.current = planAsk;
+    const key = JSON.stringify(k2), kept = readPlan(), fresh = () => planTrip(a, level);
+    (kept?.key === key ? cardsFor(kept.id, level).then((r) => ("error" in r ? fresh() : r)) : fresh())
+      .catch((): Planned => ({ error: "notReady" }))
+      .then((r) => { if ("id" in r) keepPlan({ key, id: r.id }); if (asked.current === planAsk) setGot({ ask: planAsk, ...r }); });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- planAsk stands for the answers and the level
+  }, [planAsk]);
+  const plan = got && got.ask === planAsk ? got : null, cards = plan && "cards" in plan ? plan.cards : null;
+  const [ad, ch] = people(a), heads = ad + ch, n0 = nights(a);
   const back = steps(a).filter((s) => a[s] !== undefined).pop();
   // The bar always shows the real progress (full once every answer is in), also while a question is open from the card (Dulan, 2026-12-10).
   const [num, of] = stepNumber(a), left = nextStep(a);
@@ -167,9 +169,10 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
   // Solo prices, said early (Dulan, 2026-12-06): the car, driver-guide and room cost the same for 1 or 2.
   const classic = startTrip(data.trips), soloNight = classic ? Math.round(planPrice({ who: "solo", len: classic.nights, level: "Simple", do: [] }, classic, data.settings, data.prices, data.vehicles).total / classic.nights) : 0;
   const [q, pre] = nx ? say(tp, nx, a, months.long, soloNight ? tp("say.soloCost", { price: formatMoney(soloNight) }) : "") : [tp("q.done"), tp("say.done")];
-  const things = thingsFor(a, t, data.things);
-  const wantPre = preset.want ? preset.want.split(",").filter((id) => things.list.some((x) => x.id === id)) : [];
-  const curDo = dsel ?? a.do ?? [...new Set([...chipAdds(a, t, data.things), ...wantPre])]; // a ticked "Anything special?" thing starts ticked
+  const list = picks && picks.ask === pickAsk ? picks.list : null;
+  const wantPre = preset.want ? preset.want.split(",").filter((id) => list?.some((x) => x.id === id)) : [];
+  // a tick that is no longer planned (hidden or gone) is not counted and goes with the next answer
+  const curDo = (dsel ?? a.do ?? wantPre).filter((id) => !list || list.some((x) => x.id === id));
 
   const rowBtn = (s: Step, v: string | number, label: string, small?: string) => (
     <button key={String(v)} type="button" aria-current={was(s, v) || undefined} onClick={() => set({ [s]: v } as Partial<Answers>)} className={`flex min-h-14 w-full items-center justify-between gap-3 rounded-[16px] bg-card px-4 py-3 text-left hover:bg-tint ${was(s, v) ? "shadow-[inset_0_0_0_2px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_var(--color-line)]"}`}>
@@ -221,20 +224,33 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
       <p aria-live="polite" className="text-mute empty:hidden">{dropped && tp("feelSwap", { feel: tp(`feel.${dropped}.name`) })}</p>
       <Button variant="ink" large disabled={!curSel.length} onClick={() => set({ feel: curSel })} className="disabled:opacity-50">{curSel.length ? tp("continueWith", { feels: feelLabel(tp, curSel) }) : tp("pickOne")} <Icon name="chev" /></Button>
     </div>);
-  else if (nx === "do") { const sum = things.list.filter((x) => curDo.includes(x.id)).reduce((s, x) => s + xp(x.id), 0); body = (
+  else if (nx === "do") { const sum = (list ?? []).filter((x) => curDo.includes(x.id)).reduce((s2, x) => s2 + x.price, 0); body = !list ? <p role="status" className="text-mute">{tp("k2.looking")}</p> : (
     <div className="grid gap-3">
-      {things.included.length > 0 && <p className="flex gap-2"><Icon name="tick" className="mt-0.5 shrink-0" /><span>{tp.rich("already", { b: (x) => <b>{x}</b>, list: things.included.map((x) => x.name).join(", ") })}</span></p>}
-      {!things.list.length && <p>{a.who === "slow" ? tp("slowNothing") : tp("nothing")}</p>}
-      <div className="grid gap-2 sm:grid-cols-2">{things.list.map((x) => { const on = curDo.includes(x.id); return (
+      {!list.length && <p>{tp("k2.noPicks")}</p>}
+      <div className="grid gap-2 sm:grid-cols-2">{list.map((x) => { const on = curDo.includes(x.id); return (
         <button key={x.id} type="button" aria-pressed={on} onClick={() => setDsel(on ? curDo.filter((y) => y !== x.id) : [...curDo, x.id])}
           className={`flex min-h-16 items-center gap-3 rounded-[18px] bg-card p-2 text-left ${on ? "shadow-[inset_0_0_0_2px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_var(--color-line)]"}`}>
           <span className="relative size-16 shrink-0 overflow-hidden rounded-[12px] bg-tint">{x.image && <Image src={`/img/${x.image}.jpg`} alt="" fill sizes="64px" className="object-cover" />}</span>
-          <span className="grid min-w-0 flex-1"><b className="font-semibold leading-snug">{x.name}</b><small className="text-small text-mute tabular-nums">{tp("forGroup", { price: formatMoney(xp(x.id)), n: heads })}{x.timeText ? ` · ${x.timeText}` : ""}</small>
-            {things.good.includes(x.id) && <small className="w-fit rounded-full bg-lime px-2 text-small font-semibold">{tp("kotiyaPick")}</small>}</span>
+          <span className="grid min-w-0 flex-1"><b className="font-semibold leading-snug">{x.name}</b><small className="text-small text-mute tabular-nums">{x.price > 0 ? tp("forGroup", { price: formatMoney(x.price), n: heads }) : tp("k2.free")}{x.timeText ? ` · ${x.timeText}` : ""}</small></span>
           <span className="grid size-9 shrink-0 place-items-center rounded-full bg-tint" aria-hidden>{on ? "✓" : "+"}</span>
         </button>); })}</div>
-      <Button variant="ink" large onClick={() => set({ do: curDo })}>{curDo.length ? tp("addN", { n: curDo.length, price: formatMoney(sum) }) : things.list.length ? tp("skip") : tp("continue")} <Icon name="chev" /></Button>
+      {curDo.length > 0 && <p className="text-mute">{tp("k2.mustDo")}</p>}
+      <Button variant="ink" large onClick={() => set({ do: curDo })}>{curDo.length ? tp("addN", { n: curDo.length, price: formatMoney(sum) }) : list.length ? tp("skip") : tp("continue")} <Icon name="chev" /></Button>
     </div>); }
+  else if (nx === "kage") { // each child's age, 0-17 (Dulan, 2026-12-30)
+    const cur = kg ?? Array.from({ length: ch }, (_, i) => a.kage?.[i] ?? null);
+    body = (
+      <div className="grid gap-3">
+        <div className="grid gap-2 sm:grid-cols-2">{cur.map((v, i) => (
+          <label key={i} className="flex min-h-14 items-center justify-between gap-3 rounded-[16px] bg-card px-4 shadow-[inset_0_0_0_1px_var(--color-line)]">
+            <b className="font-semibold">{tp("k2.child", { n: i + 1 })}</b>
+            <select value={v ?? ""} onChange={(e) => setKg(cur.map((x, j) => (j === i ? (e.target.value === "" ? null : Number(e.target.value)) : x)))} className="min-h-11 rounded-[12px] bg-tint px-3 text-base font-semibold">
+              <option value="">{tp("k2.pickAge")}</option>
+              {Array.from({ length: 18 }, (_, y) => <option key={y} value={y}>{tp("k2.age", { n: y })}</option>)}
+            </select>
+          </label>))}</div>
+        <Button variant="ink" large disabled={cur.some((x) => x === null)} onClick={() => set({ kage: cur as number[] })} className="disabled:opacity-50">{tp("continue")} <Icon name="chev" /></Button>
+      </div>); }
   else if (nx === "level") body = <div className="grid gap-2">{(["Simple", "Boutique", "Luxury"] as const).map((l) =>
     rowBtn("level", l, tl(l), tp("levelLine", { note: tk(`levelNote.${l}`).replace(/\.$/, ""), price: formatMoney(get(data.settings, `hotel.${l}.per_room_night`)) })))}</div>;
   else if (nx === "len" && lnum !== null) body = ( // any number of nights, 3–35 (Dulan, 2026-12-06)
@@ -285,7 +301,7 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
     <button key={s} type="button" disabled={!v} onClick={() => edit(s)}
       className={`flex min-h-[44px] items-center justify-between gap-3 border-b text-left text-[14.5px] ${dark ? "border-white/15 [--focus:white]" : "border-line last:border-b-0"}`}>
       <span className={dark ? "text-white/70" : "text-mute"}>{l} </span><span className="flex items-center gap-1.5"><b className="font-semibold">{v || "–"}</b>{v && <span className="sr-only">{tp("change")}</span>}{!dark && <Icon name="chev" size={16} />}</span></button>));
-  const priceLine = <><span className="text-[14px] text-white/70">{priced ? (a.level ? tp("total") : tp("withBoutique")) : tp("priceLater")}</span><b className="text-[22px] font-medium tabular-nums text-lime">{priced ? formatMoney(priced.total) : "–"}</b></>;
+  const priceLine = <><span className="text-[14px] text-white/70">{cards ? (a.level ? tp("total") : tp("withBoutique")) : tp("priceLater")}</span><b className="text-[22px] font-medium tabular-nums text-lime">{cards ? formatMoney(cards[0].total) : "–"}</b></>;
   // mockup: a dark panel beside the questions on computers; on phones only a dark price bar at the bottom
   const summary = (<>
     <aside aria-label={tp("soFar")} className={`hidden rounded-[24px] bg-[#14140F] p-5 text-white lg:sticky lg:top-24 ${nx ? "lg:block" : "lg:block"}`}>
@@ -296,92 +312,46 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
     {nx && <div className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 rounded-t-[22px] bg-[#14140F] px-4 pb-[calc(14px+env(safe-area-inset-bottom,0px))] pt-3.5 text-white lg:hidden">{priceLine}</div>}
   </>);
 
-  const nn = t.nights + nd, note = n0 ? nightsNote(nn, n0, split.keep, t) : "set", mt = data.match.trips.find((x) => x.slug === T.slug), pace = mt ? paceOf(daysFor(mt, typeof a.mon === "number" ? [a.mon] : null), mt.nights, nn, { stays: T.stays, ask: kotiyaAsk(a, T), east: T.east }) : null, hard = (a.who === "slow" || a.mob === 1) && !noClimb(a) ? t.hard : [];
-  const offIds = [...new Set([...t.included, ...(a.do ?? [])])].filter((id) => data.things[id] && isOff(data.things[id], a.mon));
-  const swaps = swapsFor(offIds, data.things, a.mon).filter((x) => !t.included.includes(x.id) && !(a.do ?? []).includes(x.id));
-  const extraIds = Object.values(split.sug).map((ids) => ids[0]), sug = things.good.filter((id) => !(a.do ?? []).includes(id) && !extraIds.includes(id)).slice(0, 2); // the extra day wins over "I'd add these"
-  const query = planQuery({ ...a, level: a.level ?? "Boutique" }, t, data.things);
-  const result = !nx && priced && (
+  const tk2 = tr, err = plan && "error" in plan ? plan.error : null;
+  const result = !nx && (
     <div className="grid gap-3">
-      <div className="overflow-hidden rounded-[24px] bg-card">
-        {T.image && <div className="relative aspect-[16/7]"><Image src={`/img/${T.image}.jpg`} alt="" fill sizes="(min-width: 1024px) 700px, 100vw" className="object-cover" /><span className="absolute bottom-2 left-2 rounded-full bg-ink/65 px-2.5 py-0.5 text-small text-white">{tp("samplePhoto")}</span></div>}
-        <div className="grid gap-2 p-5">
-          <p className="text-[26px] font-medium tracking-tight">{tp("tripNights", { trip: T.name, n: nn })}</p>
-          {(() => { // Kotiya's reasons (Dulan, 2026-12-14: guests see them too; DESIGN.md "Why this trip")
-            const w = whyTrip(a, data.trips, data.match), honey = isHoneymoon(a) && honeymoonOnly(t);
-            const parts = [...w.tiles.map((f) => `${tp(`feel.${f}.name`)} ✓`), ...(w.month && typeof a.mon === "number" ? [tp(`why.${w.month}`, { month: months.long(a.mon) })] : []), ...(honey ? [tp("why.honey")] : [])];
-            return w.how !== "pick" && w.how !== "start" && parts.length > 0 && <p className="text-mute" data-testid="kotiya-why">{tp("why.lead")} {parts.join(" · ")}</p>;
-          })()}
-          {n0 && t.nights !== n0 && (note === "set" || note === "closest") && <p className="text-mute">{note === "set" ? tp("setTo", { n: n0, how: nd > 0 ? howMore(split) : howFewer(split) }) : tp("closest", { n: nn })}</p>}
-          {n0 && t.nights !== n0 && note === "keep" && split.keep && <p className="text-mute">{tp("keepFor", { thing: data.things[split.keep.thing]?.name ?? split.keep.thing, n: split.keep.nights })}</p>}
-          {n0 && t.nights !== n0 && note === "fixed" && <p className="text-mute">{hasFlag(t, "ayur-shortest") ? tp("ayurShortest", { n: nn }) : tp("fixedMin", { trip: T.name, n: nn })}</p>}
-          {n0 && t.nights !== n0 && note === "fixedMax" && <p className="text-mute">{tp("fixedMax", { trip: T.name, n: nn })}</p>}
-          {n0 && nd > 0 && Object.entries(split.sug).map(([place, ids]) => { const id = ids[0], on = (a.do ?? []).includes(id); return (
-            <div key={place} className="flex flex-wrap items-center gap-x-3 gap-y-1"><p id={`extra-${place}`}>{tp("extraDay", { place: data.stayPlaces[place] ?? place, thing: data.things[id]?.name ?? id })}</p>
-              <button type="button" aria-pressed={on} aria-describedby={`extra-${place}`} onClick={() => save(toggleDo(a, id, true))}
-                className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-left ${on ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>
-                <span aria-hidden>{on ? "✓" : "+"}</span>{on ? tp("extraAdded") : tp("extraAdd")} <AddPrice usd={xp(id)} /></button></div>); })}
-          {n0 && t.treatment && (wantsAyur(a) || !treatmentOptional(t)) && nd < 0 && nn !== n0 && (() => { // why a cure trip can't be shorter, and a shorter cure trip (Dulan, 2026-12-06)
-            const o = Object.values(data.trips).find((x) => x.treatment && x.slug !== t.slug && x.nights - canCut(a, x) <= n0 && n0 <= x.nights + RULES.maxLonger.value);
-            // The Retreat's fixedMin line above already says its shortest length (Dulan, 2026-12-12): only the other cure trip here.
-            if (note === "fixed" && !o) return null;
-            return <p className="text-mute">{note !== "fixed" && <>{tp("cureMin", { n: nn, cure: t.treatment.label })} </>}{o && <>{tp.rich("cureOther", { n: n0, cure: o.treatment!.label, trip: () => <button type="button" onClick={() => pickTrip(o.slug)} className="min-h-[44px] text-ink underline underline-offset-2">{o.name}</button> })}</>}</p>; })()}
-          <p>{T.stops}</p>
-          {also.length > 0 && <p className="text-mute">{tp("alsoGood")}{" "}{also.map((x, i) => <span key={x.slug}>{i > 0 && ", "}<button type="button" onClick={() => pickTrip(x.slug)} className="min-h-[44px] text-ink underline underline-offset-[3px]">{tp("tripNights", { trip: x.name, n: x.nights })}</button></span>)}</p>}
-          {(() => { // "Anything special?" (Dulan, 2026-12-06)
-            const sp = specials(a), nm = (c: Special) => tp(`opt.sp.${c}`), has = sp.filter((c) => specialMet(a, t, c, data.things)), miss = sp.filter((c) => !has.includes(c));
-            const none = miss.filter((c) => !Object.values(data.trips).some((x) => hasSpecial(a, x, c, data.things) || x.chip === c)), ask = miss.filter((c) => !none.includes(c));
-            return <>
-              {has.length > 0 && <p className="text-mute">{tp("spHas", { list: has.map(nm).join(", ") })}</p>}
-              {ask.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("spAsk", { list: ask.map(nm).join(", ") })}</p>}
-              {none.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp.rich("spNone", { list: none.map(nm).join(", "), talk: talkLink })}</p>}
-              {a.sp?.includes("been") && !classicLoop(t) && <p className="text-mute">{tp("spBeen")}</p>}
-            </>; })()}
-          {typeof a.mon === "number" && mt?.season?.ok.includes(a.mon) && ( // the month note in an "OK" month (Dulan, 2026-12-06)
-            <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("monthNote", { month: months.long(a.mon), note: (mt.season.okNote ?? tp("okRain")).replace(/^./, (c) => c.toLowerCase()) })}{(mt.seasonType === "W" || mt.seasonType === "G") && inSeason("east-end-note", a.mon) ? " " + tp("eastEnd", { month: months.long(a.mon) }) : ""}</p>)}
-          {noClimb(a) && t.hardInc.length > 0 && <p className="text-mute">{tp("noClimb")}</p>}
-          {pace && <p className="text-mute">{tp("moves", { n: pace.stops - 1, m: pace.nights })}{tooFast(pace) ? " " + tp("fewerMoves") : ""}</p>}
-          {hard.length > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("oneHard", { list: hard.join(", ") })}</p>}
-          <p className="text-mute">{tp("line", { feels: feelLabel(tp, a.feel ?? []), level: a.level ? tl(a.level) : "", people: tp("opt.people", { n: heads }) })}{ch ? tp("kidsIn", { n: ch }) : ""}{typeof a.mon === "number" ? tp("arriving", { month: months.long(a.mon) }) : ""}{a.who === "honeymoon" ? tp("hmCake") : ""}</p>
-          <div aria-label={tp("soFar")} role="group" className="grid rounded-[16px] bg-tint px-4 py-2 lg:hidden"><h2 className="pt-1.5 text-[17px] font-semibold">{tp("soFar")}</h2>{rowList(false)}</div>
-          <p className="text-[34px] font-medium tabular-nums">{formatMoney(priced.total)} <small className="text-base font-normal text-mute">{tp("totalEach", { price: formatMoney(priced.perPerson) })}</small></p>
-          {typeof a.mon === "number" && PEAK_NOTE_MONTHS.includes(a.mon) && <p className="text-mute">{tk("xmasNote")}</p>}{/* priced at Book (decisions.md 2026-12-11) */}
-          {a.who === "solo" && <p className="text-mute">{tp("soloLine", { night: formatMoney(Math.round(priced.total / nn)), duo: formatMoney(planPrice({ ...a, who: "couple", level: a.level ?? "Boutique" }, t, data.settings, data.prices, data.vehicles).perPerson) })}</p>}
-          {(() => { // "Good to know" (Dulan, 2026-12-06): facts we have; the needs the guest ticked are in bold
-            const nd = needsOf(a), li = (c: Need, text: string) => <li className={nd.includes(c) ? "font-semibold" : ""}>{text}</li>;
-            return <div className="mt-1 grid gap-2 rounded-[16px] bg-tint px-4 py-3.5">
-              <h3 className="text-[17px] font-semibold">{tp("good.title")}</h3>
-              {nd.length > 0 && <p className="text-mute">{tp("good.told", { list: nd.map((c) => tp(`opt.sp.${c}`).toLowerCase()).join(", ") })}</p>}
-              <ul className="grid list-disc gap-1.5 pl-5">
-                {(t.longest || t.airport?.arrive || t.airport?.depart) && <li>{t.longest && <>{tp.rich("good.drive", { from: t.longest.from, to: t.longest.to, time: driveTime(t.longest.minutes, tdr), nw })}{" "}</>}{airLine(tp, t.airport, (m) => driveTime(m, tdr))} {tp("good.stops")}</li>}
-                {li("vegan", tp("good.food"))}
-                {li("pool", tp(`good.pool${a.level ?? "Boutique"}`) + " " + tp("good.poolAsk"))}
-                {li("stepfree", tp("good.stepfree"))}
-                <li>{tp.rich("good.links", { safety: (x) => <Link href="/safety" className="underline underline-offset-2">{x}</Link>, faq: (x) => <Link href="/#basics" className="underline underline-offset-2">{x}</Link> })}</li>
-              </ul></div>; })()}
-          <p className="flex gap-2"><Icon name="tick" className="mt-0.5 shrink-0" />{a.do?.length ? tp("includesPicked") : tp("includes")}</p>
-          {offIds.length > 0 && typeof a.mon === "number" && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("notRunning", { month: months.long(a.mon), list: offIds.map((id) => data.things[id].name).join(", ") })}{swaps.length > 0 && " " + tp("swapNote", { list: swaps.map((x) => x.place && !x.name.includes(x.place) ? `${x.name} (${x.place})` : x.name).join(", ") })}</p>}
-          {(t.swap?.length ?? 0) > 0 && <p className="flex gap-2"><Icon name="close" className="mt-0.5 shrink-0" />{tp("yalaSwap")}</p>}
-          {((a.do?.length ?? 0) > 0 || sug.length > 0) && <div className="grid gap-2 rounded-[18px] bg-tint p-3">
-            <p className="flex items-center gap-2 font-semibold"><Image src="/img/kotiya-head.svg" alt="" width={28} height={28} />{a.do?.length ? tp("youPicked") : tp("wouldAdd")}</p>
-            <div className="flex flex-wrap gap-2">{[...(a.do ?? []), ...sug].map((id) => { const on = (a.do ?? []).includes(id); return (
-              <button key={id} type="button" aria-pressed={on} onClick={() => save(toggleDo(a, id))}
-                className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-left ${on ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>
-                <span aria-hidden>{on ? "✓" : "+"}</span>{data.things[id]?.name} <AddPrice usd={xp(id)} /></button>); })}</div>
-            {/* phones: the total right under the extras, as it changes (Dulan, 2026-12-10) */}
-            <p aria-live="polite" className="font-semibold tabular-nums lg:hidden">{tp("totalNow", { price: formatMoney(priced.total) })}</p>
-            {(a.do?.length ?? 0) > 0 && sug.length > 0 && <p className="text-small text-mute">{tp("ideas")}</p>}
-          </div>}
-          {ch > 0 && <p className="text-small text-mute">{tp("childAges", { ages: childAges(a).join(", ") })}</p>}
-          <div className="mt-1 grid gap-2 sm:grid-cols-2">
-            <ButtonLink href={`/trips/${t.slug}?${query}`} variant="ink" large chevron>{tp("seeFull")}</ButtonLink>
-            <ButtonLink href={`/book?trip=${t.slug}&${query}`} large>{tp("bookDeposit", { n: get(data.settings, "booking.deposit_percent") })}</ButtonLink>
-            <SendPlan path={`/trips/${t.slug}?${query}`} q={`trip=${t.slug}&${query}`} title={t.name} />
-            <Button variant="outline" large onClick={() => setTalk(true)}>{tp("talk")}</Button>
-          </div>
-          <button type="button" onClick={reset} className="mx-auto inline-flex min-h-[44px] items-center underline">{tp("again")}</button>
-        </div>
-      </div>
+      {!plan && <p role="status" aria-live="polite" className="rounded-[24px] bg-card p-5 text-[18px]">{tp("k2.planning")}</p>}
+      {err && <div role="alert" className="grid gap-3 rounded-[24px] bg-card p-5">
+        <p>{err === "tooMany" ? tp("k2.tooMany") : tp("k2.failed")}</p>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <Button variant="ink" large onClick={() => setAgain(again + 1)}>{tp("k2.tryAgain")}</Button>
+          <Button variant="outline" large onClick={() => setTalk(true)}>{tp("talk")}</Button>
+        </div></div>}
+      {cards && <>
+        <p aria-live="polite" className="text-mute">{tp("k2.lead", { n: cards.length })}</p>
+        <ul className="grid gap-3">{cards.map((c, i) => (
+          <li key={c.href} className="overflow-hidden rounded-[24px] bg-card">
+            {c.photo && <div className="relative aspect-[16/7]"><Image src={c.photo} alt="" fill sizes="(min-width: 1024px) 700px, 100vw" className="object-cover" /><span className="absolute bottom-2 left-2 rounded-full bg-ink/65 px-2.5 py-0.5 text-small text-white">{tp("samplePhoto")}</span></div>}
+            <div className="grid gap-2 p-5">
+              <small className="w-fit rounded-full bg-lime px-2.5 py-0.5 text-small font-semibold">{ty("role", { role: c.role })}</small>
+              <h2 className="text-[24px] font-medium leading-tight tracking-tight">{c.name}</h2>
+              <p>{c.plainLine}</p>
+              <p className="text-mute">{tp("k2.facts", { n: c.nights, places: c.places.slice(0, 4).join(", ") + (c.places.length > 4 ? " " + tp("andMore", { n: c.places.length - 4 }) : "") })}</p>
+              {c.reasons.length > 0 && <ul className="grid gap-1">{c.reasons.map((x, j) => <li key={j} className="flex gap-2"><Icon name="tick" className="mt-0.5 shrink-0" /><span>{tk2(`reason.${x.key}` as "reason.tiles", x.params as never)}</span></li>)}</ul>}
+              <p className="text-[28px] font-medium tabular-nums">{formatMoney(c.total)} <small className="text-base font-normal text-mute">{tp("k2.forAll", { n: heads, level: tl(level) })}</small></p>
+              <ButtonLink href={c.href} variant={i === 0 ? "ink" : "outline"} large chevron>{tp("k2.see")}</ButtonLink>
+            </div>
+          </li>))}</ul>
+        <div aria-label={tp("soFar")} role="group" className="grid rounded-[16px] bg-tint px-4 py-2 lg:hidden"><h2 className="pt-1.5 text-[17px] font-semibold">{tp("soFar")}</h2>{rowList(false)}</div>
+        {(() => { // "Good to know" (Dulan, 2026-12-06): the needs the guest ticked are in bold
+          const nd = needsOf(a), li = (c: Need, text: string) => <li className={nd.includes(c) ? "font-semibold" : ""}>{text}</li>;
+          return <div className="grid gap-2 rounded-[16px] bg-tint px-4 py-3.5">
+            <h3 className="text-[17px] font-semibold">{tp("good.title")}</h3>
+            {nd.length > 0 && <p className="text-mute">{tp("good.told", { list: nd.map((c) => tp(`opt.sp.${c}`).toLowerCase()).join(", ") })}</p>}
+            <ul className="grid list-disc gap-1.5 pl-5">
+              {li("vegan", tp("good.food"))}
+              {li("pool", tp(`good.pool${level}`) + " " + tp("good.poolAsk"))}
+              {li("stepfree", tp("good.stepfree"))}
+              <li>{tp.rich("good.links", { safety: (x) => <Link href="/safety" className="underline underline-offset-2">{x}</Link>, faq: (x) => <Link href="/#basics" className="underline underline-offset-2">{x}</Link> })}</li>
+            </ul></div>; })()}
+        <Button variant="outline" large onClick={() => setTalk(true)}>{tp("talk")}</Button>
+      </>}
+      {!nx && <button type="button" onClick={reset} className="mx-auto inline-flex min-h-[44px] items-center underline">{tp("again")}</button>}
     </div>);
 
   return (

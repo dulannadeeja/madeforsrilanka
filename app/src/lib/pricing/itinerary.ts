@@ -76,6 +76,16 @@ function pricedThings(it: Itinerary, r: ItineraryRates, adds: string[] = []) {
 }
 
 /**
+ * What one thing costs this group when Kotiya 2.0 plans it into a trip of its own (as `pricedThings`): its ticket, else
+ * its "On your trip" price, else nothing. The planner's "Anything you'd love to do?" shows it (switchover S5).
+ */
+export function plannedPrice(id: string, r: ItineraryRates, ages: number[]): number {
+  const adults = ages.filter((a) => a >= ADULT_FROM).length, kids = ages.filter((a) => a < ADULT_FROM);
+  if (r.tickets[id]) return ticketCost(r.tickets[id], adults, kids);
+  return r.experiences[id] ? experiencePrice(r.experiences[id], ages.length) : 0;
+}
+
+/**
  * How each planned thing is paid for this group, as `pricedThings` charges it (the "Your trip" page's words): `ticket`
  * (its ticket is in the price), `price` (its "On your trip" price is in the price) or `free` (nothing to pay, also a
  * ticket or price of USD 0 for this group).

@@ -23,6 +23,8 @@ export type Answers = {
   tpick?: string;
   /** "How do you like to travel?" (Dulan, 2026-12-06): tick any. Replaces the walking question; "easy" also sets mob 1. */
   pace?: Pace[];
+  /** Each child's age, 0–17 (Dulan, 2026-12-30: Kotiya 2.0 prices tickets and checks activities by the exact age). */
+  kage?: number[];
   /** "Anything special?" (Dulan, 2026-12-06): tick any, or skip. */
   sp?: (Special | Need)[];
   /** Kotiya's extra-day suggestions the guest added with "Add" (also in `do`; Dulan, 2026-12-11). Kotiya plans the nights without
@@ -55,7 +57,7 @@ export const GROUP = {
   ssize: { a: [2, 8], start: [5] },
 } as const satisfies Record<string, { a: readonly [number, number]; c?: readonly [number, number]; start: readonly number[] }>;
 export type GroupStep = keyof typeof GROUP;
-export type Step = "who" | "kids" | "ages" | "size" | "ssize" | "mob" | "pace" | "mon" | "len" | "hol" | "feel" | "sp" | "do" | "level";
+export type Step = "who" | "kids" | "ages" | "kage" | "size" | "ssize" | "mob" | "pace" | "mon" | "len" | "hol" | "feel" | "sp" | "do" | "level";
 export type PlannerTrip = { slug: string; name: string; nights: number; maxShort: number; stops: string;
   /** The trip's flags (trips.flags) and the "Anything special?" chip it is made for (trips.chip) (Dulan, 2026-12-15). */
   flags?: string[]; chip?: string | null;
@@ -117,13 +119,15 @@ const intIn = (v: unknown, lo: number, hi: number) => typeof v === "number" && N
 export function cleanAnswers(a: Answers, today: { extras: ReadonlySet<string>; trips: ReadonlySet<string> }): Answers {
   const n: Answers = { ...a }, drop = (...k: (keyof Answers)[]) => k.forEach((x) => delete n[x]);
   // A group that no longer exists: ask "Who's coming?" again, with its follow-up questions.
-  if (n.who !== undefined && !WHOS.includes(n.who)) drop("who", "kids", "ages", "size", "ssize");
+  if (n.who !== undefined && !WHOS.includes(n.who)) drop("who", "kids", "ages", "kage", "size", "ssize");
   if (n.mob !== undefined && n.mob !== 0 && n.mob !== 1) drop("mob");
   if (n.kids !== undefined) {
     const [ad, ch] = String(n.kids).split(",").map(Number), k = GROUP.kids;
     if (!intIn(ad, k.a[0], k.a[1]) || !intIn(ch, k.c[0], k.c[1])) drop("kids");
   }
   if (n.ages !== undefined && !(AGES as readonly string[]).includes(n.ages)) drop("ages");
+  // one age 0–17 per child of the group answer (another count: asked again)
+  if (n.kage !== undefined && (!Array.isArray(n.kage) || n.kage.length !== people(n)[1] || n.kage.some((x) => !intIn(x, 0, 17)))) drop("kage");
   if (n.size !== undefined && !intIn(n.size, GROUP.size.a[0], GROUP.size.a[1])) drop("size");
   if (n.ssize !== undefined && !intIn(n.ssize, GROUP.ssize.a[0], GROUP.ssize.a[1])) drop("ssize");
   if (n.mon !== undefined && n.mon !== "none" && !intIn(n.mon, 0, 11)) drop("mon");
@@ -132,7 +136,8 @@ export function cleanAnswers(a: Answers, today: { extras: ReadonlySet<string>; t
   if (n.feel !== undefined && (!Array.isArray(n.feel) || !n.feel.length || n.feel.length > MAX_FEELS || n.feel.some((f) => !ALL_FEELS.has(f)))) drop("feel");
   if (n.pace !== undefined && (!Array.isArray(n.pace) || n.pace.some((x) => !PACES.includes(x)))) drop("pace");
   if (n.sp !== undefined && (!Array.isArray(n.sp) || n.sp.some((x) => !(SPECIALS as string[]).includes(x) && !(NEEDS as string[]).includes(x)))) drop("sp");
-  if (n.do !== undefined && (!Array.isArray(n.do) || n.do.some((id) => !today.extras.has(id)))) drop("do");
+  // Kotiya 2.0's picks (switchover S5): any thing id; Kotiya 2.0 plans a live one or says why it cannot
+  if (n.do !== undefined && (!Array.isArray(n.do) || n.do.length > 20 || n.do.some((id) => typeof id !== "string" || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)))) drop("do");
   if (n.level !== undefined && !LEVELS.includes(n.level)) drop("level");
   if (n.tpick !== undefined && !today.trips.has(n.tpick)) drop("tpick");
   if (n.took !== undefined && !Array.isArray(n.took)) drop("took");
@@ -157,7 +162,7 @@ export const todayOf = (trips: Record<string, PlannerTrip>) => {
 
 export function steps(a: Answers): Step[] {
   const st: Step[] = ["who"];
-  if (a.who === "family") st.push("kids", "ages");
+  if (a.who === "family") st.push("kids", "kage");
   if (a.who === "friends") st.push("size");
   if (a.who === "slow") st.push("ssize");
   st.push("pace", "mon", "len");
@@ -482,17 +487,19 @@ export function planQuery(a: Answers, t: PlannerTrip, things?: Record<string, Pl
  * A new pick changes only that answer (Dulan, 2026-12-10): a new group's follow-up questions and the holiday length
  * ("Help me choose") are asked again, and extras the new trip does not offer are asked again.
  */
-export function applyPick(a: Answers, p: Partial<Answers>, trips: Record<string, PlannerTrip>, m: MatchData, things: Record<string, PlannerThing>): Answers {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- Kotiya 1's tests still pass its data; gone in S5b
+export function applyPick(a: Answers, p: Partial<Answers>, ..._kotiya1: unknown[]): Answers {
   // Ticking extras keeps a trip tapped under "Also good" (review 2026-12-14): the extras were offered for that trip.
   const n: Answers = { ...a, ...(Object.keys(p).every((k) => k === "do" || k === "took") ? {} : { tpick: undefined }), ...p };
   // A taken extra-day suggestion becomes a normal tick once the nights, feelings or extras are answered again (Dulan, 2026-12-11):
   // its stop then keeps its "must still fit" protection on later cuts. Only the Add tap itself (nothing else changed) skips the re-plan.
   if (n.took && (["len", "hol", "feel", "do"] as const).some((k) => k in p)) delete n.took;
-  if ("who" in p && p.who !== a.who) (["kids", "ages", "size", "ssize"] as const).forEach((x) => delete n[x]);
+  if ("who" in p && p.who !== a.who) (["kids", "ages", "kage", "size", "ssize"] as const).forEach((x) => delete n[x]);
+  if ("kids" in p && p.kids !== a.kids) delete n.kage; // another count of children: their ages again
   if ("len" in p && p.len !== "help") delete n.hol;
-  if (!n.do?.length || "do" in p) return tookInDo(n);
-  const ids = new Set(thingsFor(n, chooseTrip(n, trips, m, things), things).list.map((x) => x.id));
-  if (!n.do.every((id) => ids.has(id))) delete n.do;
+  // Kotiya 2.0 (switchover S5): the things to do are listed by the interests, so new interests ask that question again;
+  // other changes keep the ticks (Kotiya 2.0 plans each must do, or says why it cannot)
+  if ("feel" in p && JSON.stringify(p.feel) !== JSON.stringify(a.feel)) delete n.do;
   return tookInDo(n);
 }
 

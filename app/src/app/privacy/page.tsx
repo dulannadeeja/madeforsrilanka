@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("metaTitle"), description: t("metaDescription"), alternates: canonical("/privacy") };
 }
 
-const S = [["who", ["who1", "who2", "who3"]], ["keep", ["keep1", "keep2", "keep3", "keep4"]], ["card", ["card1"]], ["sees", ["sees1", "sees2", "sees3"]], ["howLong", ["howLong1", "howLong2", "howLong3"]], ["browser", ["browser1", "browser2"]], ["choices", ["choices1", "choices2"]]] as const;
+const S = [["who", ["who1", "who2", "who3"]], ["keep", ["keep1", "keep2", "keep3", "keep5", "keep4"]], ["card", ["card1"]], ["sees", ["sees1", "sees2", "sees3"]], ["howLong", ["howLong1", "howLong2", "howLong4", "howLong3"]], ["browser", ["browser1", "browser2"]], ["choices", ["choices1", "choices2"]]] as const;
 
 /**
  * Privacy (decisions.md: privacy, data retention, cookie banner, analytics). Drafted by Claude from the decided rules and what the
@@ -29,7 +29,7 @@ export default async function Page() {
           </section>
         ))}
       </div>
-      <p className="mt-6 text-small text-mute">{t.rich("foot", { v: "2026-12-03", terms: (x) => <Link href="/terms" className="tap underline">{x}</Link> })}</p>
+      <p className="mt-6 text-small text-mute">{t.rich("foot", { v: "2026-12-30", terms: (x) => <Link href="/terms" className="tap underline">{x}</Link> })}</p>
     </div>
   );
 }
