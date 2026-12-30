@@ -30,7 +30,6 @@ const ROLES = ["best", "slower", "alternative"];
 const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const TEXT: Record<string, string> = en.Kotiya2.reason;
 const things = (r: PlanResult["options"][number]) => r.itinerary.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing));
-const noMs = (r: PlanResult) => ({ ...r, trace: { ...r.trace, ms: 0 } });
 
 /** The key is under Kotiya2.reason and every {param} of its text is given. */
 function expectReason(r: Reason) {
@@ -403,7 +402,7 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expect(res.nights).toBe(res.options[0].itinerary.totalNights);
     expect(res.closest).toBeNull();
     expect(["exact", "provisional"]).toContain(res.status);
-    expect(noMs(planTrips(a, k))).toEqual(noMs(res));
+    expect(planTrips(a, k)).toEqual(res);
     expectFast(res, "complex");
   });
 
@@ -457,10 +456,10 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     }
   });
 
-  it("same answers twice: equal PlanResult except trace.ms", () => {
+  it("same answers twice: the same PlanResult, byte for byte (no clock value, WP2-03)", () => {
     const a: Answers = { ...couple, mustDo: ["kalpitiya-dolphins"], nights: 5, month: 0 };
-    expect(noMs(planTrips(couple, k))).toEqual(noMs(planTrips(couple, k)));
-    expect(noMs(planTrips(a, k))).toEqual(noMs(planTrips(a, k)));
+    expect(JSON.stringify(planTrips(couple, k))).toBe(JSON.stringify(planTrips(couple, k)));
+    expect(JSON.stringify(planTrips(a, k))).toBe(JSON.stringify(planTrips(a, k)));
   });
 
   it("trace: the input hash is stable and changes with the answers; no personal data", () => {
@@ -468,7 +467,7 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expect(r.trace.inputHash).toMatch(/^[0-9a-f]{12}$/);
     expect(planTrips({ ...couple }, k).trace.inputHash).toBe(r.trace.inputHash);
     expect(planTrips({ ...couple, nights: 13 }, k).trace.inputHash).not.toBe(r.trace.inputHash);
-    expect(Object.keys(r.trace).sort()).toEqual(["built", "checks", "inputHash", "longer", "month", "ms", "nights", "passed", "routeNights", "routesTried", "schedules", "searchSteps", "searches", "tiles", "who", "work"]);
+    expect(Object.keys(r.trace).sort()).toEqual(["built", "checks", "inputHash", "longer", "month", "nights", "passed", "routeNights", "routesTried", "schedules", "searchSteps", "searches", "tiles", "who", "work"]);
   });
 
   it("no trip at all: needs-assistance, no options, a diagnostic", () => {

@@ -84,8 +84,25 @@ export const proven = (acc: Acc) => acc.cuts === 0 && acc.trims === 0;
  * Dulan).
  */
 export const RESERVE = 0.5;
-/** The budget or the time is used up (a pure check: records nothing). */
-export const over = (acc: Acc) => work(acc) >= limit() || performance.now() > acc.deadline;
+/**
+ * The budget or the time is used up. A passed time limit is always recorded (as `spent` does): a search that skips a
+ * step because of the clock says "timeout", so it never claims to be complete and a replay knows it cannot repeat it
+ * (WP2-03 review). The work budget records nothing here: it is the same on every run.
+ */
+export const over = (acc: Acc) => work(acc) >= limit() || pastDeadline(acc);
+/** The caller's time limit has passed: recorded once as a "timeout" truncation, counted as a cut each time. */
+function pastDeadline(acc: Acc): boolean {
+  if (performance.now() <= acc.deadline) return false;
+  if (!acc.truncation.has("timeout"))
+    acc.diagnostics.push({
+      stage: "routing",
+      at: "time limit",
+      detail: `stopped after ${acc.searches} searches and ${acc.routesTried} routes`,
+    });
+  acc.truncation.add("timeout");
+  acc.cuts++;
+  return true;
+}
 /** Called only where work would be skipped: records why the search stops. */
 export function spent(acc: Acc): boolean {
   if (work(acc) >= limit()) {
@@ -99,18 +116,7 @@ export function spent(acc: Acc): boolean {
     acc.cuts++;
     return true;
   }
-  if (performance.now() > acc.deadline) {
-    if (!acc.truncation.has("timeout"))
-      acc.diagnostics.push({
-        stage: "routing",
-        at: "time limit",
-        detail: `stopped after ${acc.searches} searches and ${acc.routesTried} routes`,
-      });
-    acc.truncation.add("timeout");
-    acc.cuts++;
-    return true;
-  }
-  return false;
+  return pastDeadline(acc);
 }
 /**
  * A search share: stop at `until` work units, and say the search was cut (workBudget), as the later route families do.

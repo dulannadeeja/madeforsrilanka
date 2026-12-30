@@ -6,7 +6,7 @@ import { getDb } from "@/lib/data/db";
 import { loadKnowledge } from "../knowledge/load";
 import type { Knowledge } from "../knowledge/types";
 import type { Answers } from "../profile/profile";
-import { planTrips } from "../plan";
+import { planMs, planTrips } from "../plan";
 import { expectFast, expectWorkBand, TIMING } from "../testing/speed";
 
 let k: Knowledge;
@@ -30,7 +30,7 @@ const CASES: [string, Answers, "standard" | "complex", number, [number, number]]
 describe("audit F: the work of fixed answers stays in its pinned band", () => {
   it.each(CASES)("%s", (_name, a, kind, _measured, [low, high]) => {
     const r = planTrips(a, k);
-    if (TIMING) console.log(`${_name}: ${r.trace.work} units, ${Math.round(r.trace.ms)} ms`);
+    if (TIMING) console.log(`${_name}: ${r.trace.work} units, ${Math.round(planMs(r) ?? NaN)} ms`);
     expectFast(r, kind);
     expectWorkBand(r, low, high);
   });
