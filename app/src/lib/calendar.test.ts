@@ -19,7 +19,7 @@ describe("season calendar", () => {
   });
 
   it("the engine code writes no month range of its own", () => {
-    for (const f of ["src/lib/match.ts", "src/lib/planner.ts", "src/lib/thing-picks.ts", "src/lib/trips/month-words.ts", "src/lib/trips/liking.ts",
+    for (const f of ["src/lib/match.ts", "src/lib/planner.ts", "src/lib/kotiya/serve/thing-rank.ts", "src/components/things/KotiyaPicks.tsx", "src/lib/trips/month-words.ts", "src/lib/trips/liking.ts",
       "src/components/planner/Planner.tsx", "src/components/home/PlanKind.tsx"]) {
       const code = readFileSync(f, "utf8").split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*\*)/.test(l)).join("\n");
       const ranges = (code.match(/\b(mon|m|x)\s*[<>]=?\s*\d+\s*&&|\.includes\(\d+\)|=\s*\[\d+(, \d+)*\];/g) ?? []).filter((x) => !/>=\s*0\s*&&|<=\s*11\s*&&/.test(x)); // 0–11: "is a real month"

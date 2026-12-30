@@ -11,6 +11,7 @@ import { PinMap } from "@/components/ui/PinMap";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { ThingCard, ThingRow, SAVED_KEY } from "./ThingCard";
 import { KotiyaPicks } from "./KotiyaPicks";
+import type { RankThing } from "@/lib/kotiya/serve/thing-rank";
 import { pinsOf } from "@/lib/things-pins";
 import data from "@/content/things-data.json";
 import { FEELS, FEEL_TAGS, type Feel } from "@/lib/planner";
@@ -22,7 +23,7 @@ const Opt = ({ on, onClick, children }: { on: boolean; onClick: () => void; chil
   <button type="button" aria-pressed={on} onClick={onClick} className={`min-h-[44px] rounded-full px-4 font-medium ${on ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>{children}</button>;
 
 /** Things to do (mockup thingsUI, Dulan 2026-11-29): themed rows, then all of them with filters and a map. */
-export function ThingsBrowser({ things, children }: { things: Thing[]; children?: React.ReactNode }) {
+export function ThingsBrowser({ things, rank, children }: { things: Thing[]; rank: RankThing[]; children?: React.ReactNode }) {
   const t = useTranslations("Things.browser"), tt = useTranslations("Things"), tp = useTranslations("Plan");
   // The filter uses the planner's 6 "what calls you" tiles (Dulan, 2026-12-04).
   const feelings: [string, string][] = [["all", t("allFeel")], ...FEELS.map(([k]): [string, string] => [k, tp(`feel.${k}.name`)])];
@@ -38,7 +39,7 @@ export function ThingsBrowser({ things, children }: { things: Thing[]; children?
   useEffect(() => { if (!mine.length) return; document.body.dataset.barall = ""; return () => { delete document.body.dataset.barall; }; }, [mine.length]);
   return (
     <>
-      <KotiyaPicks things={things} />
+      <KotiyaPicks things={things} rank={rank} />
       {children}
       <ThingRow title={t("wild")} list={things.filter((x) => x.feelings.includes("wild"))} onAll={() => seeAll({ feel: "wild" })} />
       <ThingRow title={t("withKids")} list={things.filter((x) => x.kids && x.effort !== "Hard")} onAll={() => seeAll({ kids: true })} />

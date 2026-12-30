@@ -3,6 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { getThings } from "@/lib/data/things";
+import { getDb } from "@/lib/data/db";
+import type { Db } from "@/lib/kotiya/knowledge/load";
+import { loadPublishedKnowledge } from "@/lib/kotiya/knowledge/publish";
+import { rankThings } from "@/lib/kotiya/serve/thing-rank";
 import { ThingsBrowser } from "@/components/things/ThingsBrowser";
 import { pinsOf } from "@/lib/things-pins";
 import { PlaceTiles } from "@/components/things/PlaceTiles";
@@ -23,11 +27,14 @@ const MAP_ON_SCROLL = "0px 0px -25% 0px";
 export default async function Page() {
   const t = await getTranslations("Things");
   const d = await getThings(), X = d.things;
+  // Kotiya 2.0's picks (switchover S7): small copies of the things it plans, so the picks are made in the browser.
+  const k = await loadPublishedKnowledge((await getDb()) as unknown as Db), shown = new Set(X.map((x) => x.id));
+  const rank = k ? rankThings(Object.values(k.things)).filter((x) => shown.has(x.id)) : [];
   return (
     <div className="mx-auto max-w-[1280px] px-4 pb-28 pt-6">
       <h1 className="text-[clamp(36px,4.6vw,60px)] font-medium leading-[1] tracking-[-0.03em]">{t("title")}</h1>
       <p className="mt-2 text-lead text-mute">{t("lead")}</p>
-      <ThingsBrowser things={X}>
+      <ThingsBrowser things={X} rank={rank}>
         {/* Under "Kotiya's picks", so the first cards show first and the map loads when scrolled near (Dulan, 2026-12-05) */}
         <section className="mt-6 grid gap-3 sm:mt-[30px] md:grid-cols-[1fr_1.6fr] md:gap-6">
           <div>
