@@ -34,10 +34,10 @@ describe("Soft Landing", () => {
     expect(v.nights).toBe(t.nights);
   }, 60_000);
 
-  it("works with flying on, added nights and a shorter trip", async () => {
-    const t = await trip("deep-dive"), v = derive(t, planFromQuery(t, "adults=2&land=1&fly=1&nd=-1"));
+  it("works with flying on, added nights and beach nights (S7b: no shorter trips)", async () => {
+    const t = await trip("deep-dive"), v = derive(t, planFromQuery(t, "adults=2&land=1&fly=1&nd=2"));
     expect(v.stay.airport).toBe(2);
-    expect(v.nights).toBe(t.nights);
+    expect(v.nights).toBe(t.nights + 3);
     const x = derive(t, planFromQuery(t, "adults=2&xn=kandy:1")), y = derive(t, planFromQuery(t, "adults=2&xn=kandy:1&land=1"));
     expect(y.nights).toBe(x.nights + 1);
     expect(y.stay.kandy).toBe(x.stay.kandy);

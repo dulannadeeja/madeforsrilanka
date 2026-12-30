@@ -3,12 +3,11 @@ import { RULES } from "@/lib/kotiya-rules";
 import { beforeAll, describe, expect, it } from "vitest";
 import { getPlannerData, type PlannerData } from "@/lib/data/planner";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
-import { canCut, canHold, chooseTrip, fitsFor, kotiyaAsk, kotiyaNights, nightsDelta, nightsNote, people, planPrice, planQuery, type Answers, type Feel, type PlannerTrip } from "@/lib/planner";
-import { experiencePrice, priceTrip } from "@/lib/pricing";
+import { canCut, canHold, chooseTrip, fitsFor, kotiyaAsk, kotiyaNights, nightsDelta, nightsNote, planPrice, planQuery, type Answers, type Feel, type PlannerTrip } from "@/lib/planner";
 import { BEACH, addNights, beachRoom, cutNights, dayPlaces, isDeparture, maxShorter, stayNights, untreated } from "./days";
 import { treatmentOptional } from "./treatment";
 import { beachTailLike, buildStays, byLiking, fitsWith, hasSeaNight, oneNightNewBeach, planHeld, planLonger, seaFirst, planShorter, stayLiking, thingValue, type LikeAsk, type Stay, type StayThing } from "./liking";
-import { derive, planFromQuery, planToQuery, toTripPlan } from "./plan";
+import { derive, planFromQuery, planToQuery } from "./plan";
 import { plannerCost } from "./cost-info";
 import { quote } from "@/lib/booking/quote";
 
@@ -117,22 +116,6 @@ describe("5. a ticked add-on is never suggested", () => {
   });
 });
 
-describe("6. toTripPlan's 7th argument (nights Kotiya cut)", () => {
-  it("reaches shorterBy, together with the guest's own shorter nights", () => {
-    const td = TD["grand-island"], p = planFromQuery(td, "adults=2"), st = stayNights(td.routes[0].days);
-    expect(toTripPlan(td, p, st, td.routes[0].days, false, 0, 2).shorterBy).toBe(2);
-    expect(toTripPlan(td, { ...p, nd: -1 }, st, td.routes[0].days, false, 0, 2).shorterBy).toBe(3);
-    expect(toTripPlan(td, { ...p, nd: 2 }, st, td.routes[0].days, false, 0, 2)).toMatchObject({ shorterBy: 2, beachNights: 2 });
-    expect(toTripPlan(td, p, st).shorterBy).toBe(0); // default 0
-  });
-  it("and the price: a cut night is cheaper by the same as one of the guest's own shorter nights", () => {
-    const td = TD["grand-island"], p = planFromQuery(td, "adults=2"), st = stayNights(td.routes[0].days);
-    const price = (q: typeof p, cd: number) => priceTrip(toTripPlan(td, q, st, td.routes[0].days, false, 0, cd), td.nights, td.settings, td.prices).total;
-    expect(price(p, 1)).toBeLessThan(price(p, 0));
-    expect(price(p, 1)).toBe(price({ ...p, nd: -1 }, 0));
-  });
-});
-
 describe("7. the cost-model price path (cost model on in memory only, sample costs from the test database)", () => {
   /** The trip with the cost model on, its PlannerTrip.cost built as data/planner.ts builds it. */
   const withCost = (slug: string) => {
@@ -153,7 +136,6 @@ describe("7. the cost-model price path (cost model on in memory only, sample cos
   };
   for (const [label, slug, len, feel, want] of [
     ["longer (stop nights only)", "the-classic", 9, ["tea", "hist"], (k: ReturnType<typeof check>["k"]) => sum(k.xn) > 0 && k.nd === 0],
-    ["shorter (cut)", "grand-island", 18, ["wild"], (k: ReturnType<typeof check>["k"]) => sum(k.cut) === 3],
     ["both (stop nights + beach nights at the first beach)", "the-classic", 15, ["beach", "tea"], (k: ReturnType<typeof check>["k"]) => sum(k.xn) > 0 && k.nd > 0],
     ["no tiles, beach only", "the-classic", 10, [], (k: ReturnType<typeof check>["k"]) => k.nd === 3],
   ] as [string, string, number, Feel[], (k: ReturnType<typeof check>["k"]) => boolean][]) {
@@ -202,39 +184,32 @@ describe("8. junk in the plan link", () => {
   it("never throws, and every value read is in range", () => {
     for (const td of Object.values(TD)) for (const j of [...JUNK, ...DEEP(td)]) {
       const p = planFromQuery(td, "adults=2&" + j), rd = td.routes.find((r) => r.variant === p.variant)!.days;
-      for (const [i, n] of Object.entries(p.cut ?? {})) { expect(Number.isInteger(+i) && +i >= 0 && +i < rd.length, `${td.slug} ${j}`).toBe(true); expect(n >= 1 && n <= 13, `${td.slug} ${j}`).toBe(true); }
+      expect(rd.length, `${td.slug} ${j}`).toBeGreaterThan(0);
+      expect(p.nd >= 0 && p.nd <= 14, `${td.slug} ${j}: nd`).toBe(true); // never fewer nights (S7b)
       for (const n of Object.values(p.xn ?? {})) expect(Number.isInteger(n) && n >= 1 && n <= RULES.addedPerStop.value, `${td.slug} ${j}`).toBe(true);
       expect(() => derive(td, p), `${td.slug} ${j}`).not.toThrow();
     }
   });
   it("duplicates: the last one wins, nothing is summed", () => {
-    const td = TD["the-classic"], i = td.routes[0].days.findIndex((d) => /Ella/.test(d.placeText) && !isDeparture(d));
-    expect(planFromQuery(td, `cut=${i}:1,${i}:1,${i}:1`).cut).toEqual({ [i]: 1 });
+    const td = TD["the-classic"];
     expect(planFromQuery(td, "xn=ella:1,ella:3,ella:2").xn).toEqual({ ella: 2 });
   });
-  it("a cut deeper than its stay, or on a one-night stay, is not read", () => {
+  it("S7b: Kotiya 1's cut, sug and kb are never read; the link opens the trip as it is", () => {
     for (const td of Object.values(TD)) td.routes[0].days.forEach((d, i) => {
-      const c = planFromQuery(td, `cut=${i}:${d.dayLabel.includes("–") ? 99 : 1}`).cut;
-      expect(c, `${td.slug} ${i}`).toBeUndefined();
+      const own = planToQuery(planFromQuery(td, "adults=2")).toString();
+      expect(planToQuery(planFromQuery(td, `adults=2&cut=${i}:1&sug=ella:adams&kb=1&nd=-2`)).toString(), `${td.slug} ${i}`).toBe(own);
     });
   });
-  it("a sug the trip does not offer at that place is not read", () => {
-    const td = TD["the-classic"];
-    expect(planFromQuery(td, "sug=ella:no-such-thing").sug).toBeUndefined();
-    expect(planFromQuery(td, "sug=kandy:adams").sug).toBeUndefined(); // Adam's Peak is an Ella add-on, not Kandy's
-    expect(derive(td, planFromQuery(td, "sug=ella:adams")).sug).toEqual({}); // and no extra night at Ella: no suggestion shows
-  });
-  it("the price stays sane: never below the shortest allowed plan, never more nights than the trip can lose", () => {
+  // Switchover S7b (Dulan 2026-12-30): fewer nights only in the planner, so no link makes a ready trip shorter.
+  it("S7b: the price stays sane: no link, junk or an old Kotiya 1 shorter link, gives fewer nights or a lower price than the trip itself", () => {
     for (const td of Object.values(TD)) {
-      const most = Math.min(14, td.nights - floor(td)); // nd reads −14…14; the trip can lose up to nights − floor (A Month in the Sun's week can be cut without Ayurveda, Dulan 2026-12-13)
-      const low = derive(td, planFromQuery(td, `adults=2&nd=-${most}`)); // the shortest plan nd alone gives, asked for exactly
-      expect(low.nights, `${td.slug}: shortest plan`).toBe(td.nights - most);
-      expect(derive(td, planFromQuery(td, "adults=2&nd=-14")).nights, `${td.slug}: nd is clamped to what the trip can lose`).toBe(td.nights - most);
-      for (const j of JUNK) {
+      const own = derive(td, planFromQuery(td, "adults=2"));
+      expect(own.nights, td.slug).toBe(td.nights);
+      for (const j of [...JUNK, ...DEEP(td)]) {
         const d = derive(td, planFromQuery(td, "adults=2&" + j));
         expect(Number.isFinite(d.price.total), `${td.slug} ${j}`).toBe(true);
-        expect(d.nights, `${td.slug} ${j}: nights`).toBeGreaterThanOrEqual(floor(td));
-        expect(d.price.total, `${td.slug} ${j}: price`).toBeGreaterThanOrEqual(low.price.total);
+        expect(d.nights, `${td.slug} ${j}: nights`).toBeGreaterThanOrEqual(own.nights);
+        expect(d.price.total, `${td.slug} ${j}: price`).toBeGreaterThanOrEqual(own.price.total);
         expect(Object.values(d.stay).every((n) => n >= 1), `${td.slug} ${j}: a stop with 0 nights`).toBe(true);
       }
     }
@@ -256,33 +231,6 @@ describe("8. junk in the plan link", () => {
 });
 
 
-describe("8b. an over-deep nd, with and without Kotiya's cut (fix round 2, 2026-12-11)", () => {
-  it("prices exactly as the nights really taken off: the same as a link asking for just those", () => {
-    for (const td of Object.values(TD)) {
-      const i = td.routes[0].days.findIndex((d) => /–/.test(d.dayLabel) && !isDeparture(d) && !/treatment|Ayurveda/i.test(d.title)), m = maxShorter(td.routes[0].days);
-      for (const j of ["nd=-14", `nd=-${m + 1}`, ...(i >= 0 ? [`cut=${i}:1&nd=-${m}`, `cut=${i}:1&nd=-14`, `cut=${i}:1&nd=-14&xn=ella:3`] : [])]) {
-        const p = planFromQuery(td, "adults=2&" + j), d = derive(td, p), nd = d.nights - td.nights + d.cutDone - sum(d.xn);
-        expect(nd, `${td.slug} ${j}`).toBeGreaterThanOrEqual(-m);
-        expect(d.cutDone - nd, `${td.slug} ${j}: never more off than the trip can lose`).toBeLessThanOrEqual(m);
-        const exact = derive(td, { ...p, nd });
-        expect([d.nights, d.price.total], `${td.slug} ${j}`).toEqual([exact.nights, exact.price.total]);
-      }
-    }
-  });
-  it("the link's nd is clamped when read, so the trip page's nights stepper and its hint start from the nights really taken off (final review 6)", () => {
-    for (const td of Object.values(TD)) {
-      const i = td.routes[0].days.findIndex((d) => /–/.test(d.dayLabel) && !isDeparture(d) && !/treatment|Ayurveda/i.test(d.title)), m = maxShorter(td.routes[0].days);
-      for (const j of ["nd=-14", `nd=-${m + 1}`, ...(i >= 0 ? [`cut=${i}:1&nd=-${m}`, `cut=${i}:1&nd=-14`] : [])]) {
-        const p = planFromQuery(td, "adults=2&" + j), d = derive(td, p);
-        const asked = -Number(/nd=(-\d+)/.exec(j)![1]); // a link reads nd from -14 to 14 only
-        expect(Math.abs(p.nd), `${td.slug} ${j}`).toBe(asked > 14 ? 0 : Math.min(asked, d.maxShort)); // as asked, but never deeper than the route allows after the cut
-        expect(d.nights, `${td.slug} ${j}: the hint's number is the nights really taken off`).toBe(td.nights + p.nd - d.cutDone);
-      }
-    }
-    for (const td of Object.values(TD)) { const m = Math.min(14, maxShorter(td.routes[0].days)); if (m) expect(planFromQuery(td, `nd=-${m}`).nd, td.slug).toBe(-m); } // an nd the trip allows is kept
-  });
-});
-
 describe("8c. a tick keeps the trip and says why it is longer (Dulan, 2026-12-11)", () => {
   it("fitsFor's canCut ignores ticks; the plan cuts what the ticks allow and names the tick in the way", () => {
     let lowered = 0;
@@ -297,19 +245,6 @@ describe("8c. a tick keeps the trip and says why it is longer (Dulan, 2026-12-11
       }
     }
     expect(lowered).toBeGreaterThan(0); // a tick that does not fit in fewer nights really blocks a cut somewhere
-  });
-  it("Ella Rock ticked: the-classic 1 night shorter keeps all 7 nights, full-island 5 shorter cuts 4; Ella Rock named; the price is the trip page's", () => {
-    // The-classic can lose only Ella's 2nd night, which Ella Rock needs (canCut 1 → 0 with the tick); full-island 5 → 4.
-    for (const [slug, k, done] of [["the-classic", 1, 0], ["full-island", 5, 4]] as const) {
-      const t = D.trips[slug], a = ask(t, t.nights - k, undefined, { do: ["ella-rock"] });
-      expect(canCut(a, t), slug).toBe(canCut({ ...a, do: [] }, t));
-      expect(canCut(a, t), slug).toBeGreaterThanOrEqual(k);
-      expect(nightsDelta(a, t), slug).toBe(done ? -done : 0);
-      expect(kotiyaNights(a, t).keep, slug).toEqual({ thing: "ella-rock", short: k - done, nights: t.nights - done });
-      expect(kotiyaNights({ ...a, do: [] }, t).keep, slug).toBeUndefined();
-      const d = pageOf(t, a), p = planPrice(a, t, D.settings, D.prices, D.vehicles);
-      expect([d.nights, p.nights, p.total], slug).toEqual([t.nights - done, t.nights - done, d.price.total]);
-    }
   });
 });
 
@@ -416,14 +351,6 @@ const SETS = (t: PlannerTrip): Answers[] => {
 };
 
 describe("12. Kotiya's price = the trip page's price", () => {
-  it("every trip × tiles, ticks, no climbs, a family × nights 0, ±1, ±3, 3 and 35", () => {
-    const bad: string[] = [];
-    for (const t of Object.values(D.trips)) for (const a of SETS(t)) {
-      const d = pageOf(t, a), p = planPrice(a, t, D.settings, D.prices, D.vehicles), want = t.nights + nightsDelta(a, t);
-      if (d.price.total !== p.total || d.nights !== want || p.nights !== want) bad.push(`${t.slug} len=${a.len} ${JSON.stringify({ feel: a.feel, do: a.do, who: a.who })}: page ${d.nights}n ${d.price.total}, Kotiya ${p.nights}n ${p.total}, want ${want}n`);
-    }
-    expect(bad).toEqual([]);
-  });
   it("the nights never overshoot the guest's ask, and the extremes clamp (14 longer, canCut shorter)", () => {
     for (const t of Object.values(D.trips)) {
       const far = ask(t, 35, ["tea"]), kf = kotiyaNights(far, t);
@@ -454,7 +381,7 @@ describe("14. round trip of the link", () => {
       const q1 = planToQuery(planFromQuery(td, q)).toString(), q2 = planToQuery(planFromQuery(td, q1)).toString();
       expect(q2, `${t.slug} ${q}`).toBe(q1);
       const p0 = planFromQuery(td, q), p1 = planFromQuery(td, q1);
-      expect({ cut: p1.cut, xn: p1.xn, sug: p1.sug, nd: p1.nd }, q).toEqual({ cut: p0.cut, xn: p0.xn, sug: p0.sug, nd: p0.nd });
+      expect({ xn: p1.xn, nd: p1.nd }, q).toEqual({ xn: p0.xn, nd: p0.nd });
       expect(derive(td, p1).price.total, q).toBe(derive(td, p0).price.total);
     }
   });
@@ -509,19 +436,6 @@ describe("more edges", () => {
 });
 
 describe("Kotiya's extra day is the trip page's", () => {
-  it("same thing per stop and same price, for small and large groups", () => {
-    let seen = 0;
-    for (const slug of ["grand-island", "the-classic", "full-island", "wildlife-birds"]) for (const feel of [["tea"], ["wild"], ["hist", "adv"]] as Feel[][]) for (const extra of [1, 3]) for (const o of [{}, { who: "family", kids: "8,3" }] as Partial<Answers>[]) {
-      const t = D.trips[slug]; if (!t) continue;
-      const a = ask(t, t.nights + extra, feel, o), k = kotiyaNights(a, t, D.things), d = pageOf(t, a), [ad, ch] = people(a);
-      for (const [place, ids] of Object.entries(k.sug)) {
-        seen++;
-        expect(d.sug[place], `${slug} ${place}`).toBe(ids[0]);
-        expect(experiencePrice(D.prices[ids[0]], ad + ch), `${slug} ${ids[0]}`).toBe(d.addPrice(ids[0]));
-      }
-    }
-    expect(seen).toBeGreaterThan(0);
-  });
   it("a kept thing replaces the closest line", () => {
     expect(nightsNote(7, 6, { thing: "ella-rock", short: 1, nights: 7 })).toBe("keep");
     expect(nightsNote(7, 6)).toBe("closest");
