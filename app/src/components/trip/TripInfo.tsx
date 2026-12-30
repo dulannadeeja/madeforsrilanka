@@ -6,7 +6,7 @@ import { get } from "@/lib/pricing";
 import { driveTime, leg, tripFacts } from "@/lib/trips/days";
 import { Icon } from "@/components/ui/Icon";
 import { useTrip, placeName } from "./context";
-import { homeDrive } from "./DayList";
+import { homeDrive, lastStay } from "./DayList";
 
 const Card = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => <div className={`rounded-[24px] bg-card p-5 ${className}`}>{children}</div>;
 const H3 = ({ children }: { children: React.ReactNode }) => <h3 className="mb-2 flex items-center gap-2 font-semibold">{children}</h3>;
@@ -16,8 +16,9 @@ const UL = ({ items }: { items: React.ReactNode[] }) => <ul className="grid list
 /** "Is this trip right for you?" */
 export function FitBox() {
   const T = useTrip(), { t, rows, plan } = T, ti = useTranslations("Trip.Info"), tdr = useTranslations("Drive"), tp = useTranslations("Plan.good");
-  const f0 = tripFacts(rows, t.legs, t.coords, { home: false }), last = rows[rows.length - 1]?.to ?? "airport",
-    toBeach = T.beachParts.reduce((a, [p], i) => a + (leg(i ? T.beachParts[i - 1][0] : last, p, t.legs, t.coords)?.km ?? 0), 0), // to each beach in turn
+  const f0 = tripFacts(rows, t.legs, t.coords, { home: false }), last = lastStay(T),
+    toExt = T.ext.reduce((a, x, i) => a + (leg(i ? T.ext[i - 1].stop : rows[rows.length - 1]?.to ?? "airport", x.stop, t.legs, t.coords)?.km ?? 0), 0), // to each extension stay in turn (E2)
+    toBeach = toExt + T.beachParts.reduce((a, [p], i) => a + (leg(i ? T.beachParts[i - 1][0] : last, p, t.legs, t.coords)?.km ?? 0), 0), // to each beach in turn
     end = homeDrive({ ...T, plan: { ...plan, fly: false } }), // flying on: the same drive, to the airport hotel the day before
     f = { ...f0, km: f0.km + toBeach + (end?.km ?? 0) + (plan.fly ? 15 : 0), depart: end?.minutes ?? null }, hardT = rows.filter((d) => d.effort === "Hard").map((d) => d.title);
   return (

@@ -31,6 +31,14 @@ describe("the guest's trip, day by day", () => {
     expect(old[old.length - 1].last).toBe(base[base.length - 1].last);
   });
 
+  it("extensions (E2b): each stay after the trip, its own thing listed, before the flight home", async () => {
+    const t = await trip("the-classic"), base = bookedDays(t, planFromQuery(t, "adults=2"), say), more = bookedDays(t, planFromQuery(t, "adults=2&ext=wild:2,coast:4"), say);
+    const wild = more.find((x) => x.title === "Wildlife: 2 nights")!, coast = more.find((x) => x.title === "Coastal Living: 4 nights")!;
+    expect([wild.place, wild.first, wild.last, wild.things]).toEqual([t.places.udawalawe.name, base[base.length - 1].first, base[base.length - 1].first + 1, [t.experiences.udawalawe.name]]);
+    expect([coast.place, coast.first, coast.last]).toEqual([t.places.ahangama.name, wild.last + 1, wild.last + 4]);
+    expect(more[more.length - 1].last).toBe(base[base.length - 1].last + 6);
+  });
+
   it("an extra the guest added shows on its day; one they didn't add does not", async () => {
     const t = await trip("the-classic"), id = t.routes[0].days.flatMap((x) => x.addOns)[0], name = t.experiences[id].name;
     expect(bookedDays(t, planFromQuery(t, `adults=2&adds=${id}`), say).some((x) => x.things.includes(name))).toBe(true);

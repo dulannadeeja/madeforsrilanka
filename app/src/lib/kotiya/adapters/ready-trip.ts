@@ -100,6 +100,17 @@ export function fromReadyTrip(
     stay(r.to, dayLength(r.dayLabel));
     at = r.to;
   }
+  // extensions after the trip (E2): each stay, its own thing on its first full day (the day after the drive there)
+  for (const x of d.ext) {
+    for (let j = 0; j < x.nights; j++) {
+      n++;
+      const from = j === 0 ? at : x.stop;
+      const items = x.thing && j === Math.min(1, x.nights - 1) ? [item(instead(x.thing), "included")] : [];
+      days.push(slotDay({ n, stop: x.stop, from, driveMin: drive(from, x.stop), items }, k, kd));
+    }
+    stay(x.stop, x.nights);
+    at = x.stop;
+  }
   // beach nights the guest added (Kotiya's `nd`): they go at the end, before the way to the airport
   for (const [b, nb] of d.beachParts) {
     for (let j = 0; j < nb; j++) {

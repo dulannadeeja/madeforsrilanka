@@ -42,6 +42,8 @@ export type TripDetail = {
   tickets: Record<string, TicketPrice>; // included activities a guest can remove, with their ticket cost
   lockedTickets?: Record<string, TicketPrice>; // included activities that cannot be removed (the Sigiriya climb); "No hard climbs" takes them off
   costData: CostData; // what the cost model reads (decisions.md 2026-12-04)
+  /** Each stop's own nights rule (places.min_nights, max_nights): extensions stay inside it (E2, 2026-12-30). */
+  stopNights?: Record<string, { min: number; max: number }>;
 };
 
 /** One trip with everything its page needs. Returns a redirect slug for old trips, or null when there is no such trip. */
@@ -62,11 +64,12 @@ export const getTripDetail = cache(async (slug: string): Promise<TripDetail | { 
   const R: TripRoute[] = routes.sort((a, b) => order.indexOf(a.variant) - order.indexOf(b.variant))
     .map((r) => ({ variant: r.variant, label: r.label, placeIds: r.placeIds, days: byVariant(r.variant) }));
 
-  const P: Record<string, PlaceInfo> = {}, coords: Record<string, LatLng | null> = {};
+  const P: Record<string, PlaceInfo> = {}, coords: Record<string, LatLng | null> = {}, SN: NonNullable<TripDetail["stopNights"]> = {};
   for (const p of places) {
     P[p.id] = { id: p.id, name: p.name, area: p.area, what: p.what, howLong: p.howLong, howHard: p.howHard, bestTimeOfDay: p.bestTimeOfDay,
       image: p.images[0] ?? null, isPage: p.isPage, parentId: p.parentId };
     coords[p.id] = p.lat != null && p.lng != null ? [p.lat, p.lng] : null;
+    if (p.minNights != null && p.maxNights != null) SN[p.id] = { min: p.minNights, max: p.maxNights };
   }
   const L: Record<string, Leg> = {};
   for (const l of legs) if (l.km != null && l.minutes != null) L[l.a + "|" + l.b] = { km: l.km, minutes: l.minutes, passBy: l.passBy };
@@ -93,7 +96,7 @@ export const getTripDetail = cache(async (slug: string): Promise<TripDetail | { 
     pickThisIf: trip.pickThisIf, bestMonthsText: trip.bestMonthsText, seasonType: trip.seasonType, mainFeel: trip.mainFeel ?? null, isMostLoved: !!loved?.tripSlugs.includes(slug),
     months: tripMonths(trip.seasonType ? catalog.seasonTypes[trip.seasonType] : null),
     treatment: trip.treatmentLabel ? { label: trip.treatmentLabel, perPersonUsd: trip.treatmentPerPersonUsd ?? 0 } : null, flags: trip.flags ?? [],
-    routes: R, places: P, coords, legs: L, hotels: H, experiences: X, similar, gentle: gentle ? { slug: gentle.slug, name: gentle.name } : null, settings: catalog.settings, prices: catalog.experiences, tickets: catalog.tickets, lockedTickets: catalog.lockedTickets, costData: catalog.costData,
+    routes: R, places: P, coords, legs: L, hotels: H, experiences: X, similar, gentle: gentle ? { slug: gentle.slug, name: gentle.name } : null, settings: catalog.settings, prices: catalog.experiences, tickets: catalog.tickets, lockedTickets: catalog.lockedTickets, costData: catalog.costData, stopNights: SN,
   };
 });
 

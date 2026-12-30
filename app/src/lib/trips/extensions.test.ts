@@ -3,8 +3,9 @@
 import { describe, expect, it } from "vitest";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
 import { listedData } from "@/lib/data/listed-trips.testdata";
-import { derive, firstPlan, planFromQuery } from "./plan";
-import { EXT_KINDS, EXT_NIGHTS, SEA_KINDS, extKinds, fixedParts, keepsFixed } from "./extensions";
+import { derive, firstPlan, planFromQuery, planToQuery } from "./plan";
+import { ticketCost } from "@/lib/pricing";
+import { EXT_KINDS, EXT_NIGHTS, SEA_KINDS, extKinds, extParts, fixedParts, keepsFixed, readExt } from "./extensions";
 
 describe("which extensions a trip may offer (EQ1, EQ3)", () => {
   it("no extension of the trip's own main kind; the others all stay", () => {
@@ -68,4 +69,95 @@ describe("beach nights only on trips that may have a sea extension (EQ1)", () =>
     expect(d.nights).toBe(t.nights + 3);
     expect(derive(t, firstPlan(t)).beach).toBe(0);
   });
+});
+
+describe("extension stays after the trip (E2b)", () => {
+  const trip = async (slug: string) => (await getTripDetail(slug)) as TripDetail;
+  const view = async (slug: string, q: string) => { const t = await trip(slug); return { t, d: derive(t, planFromQuery(t, q)) }; };
+
+  it("wildlife after The Classic: 2 nights at Udawalawe after Galle, priced like 2 added nights plus the safari ticket", async () => {
+    const { t, d } = await view("the-classic", "ext=wild:2");
+    expect(d.ext).toEqual([{ kind: "wild", stop: "udawalawe", nights: 2, thing: "udawalawe", first: t.nights + 1 }]);
+    expect(d.nights).toBe(t.nights + 2);
+    expect(d.stay.udawalawe).toBe(2);
+    const base = derive(t, planFromQuery(t, "")).price.total, two = derive(t, planFromQuery(t, "xn=galle:2")).price.total;
+    const ticket = ticketCost({ ...t.tickets, ...t.lockedTickets }.udawalawe!, 2, []); // a park ticket: locked
+    expect(ticket).toBeGreaterThan(0);
+    // each price line rounds up to USD 5 (money.ts): the same within one rounding step per line
+    expect(Math.abs(d.price.total - (two + ticket))).toBeLessThan(10);
+    expect(d.price.total).toBeGreaterThan(base);
+  });
+
+  it("Coastal Living spreads over Ahangama, Hiriketiya and Tangalle, comes last, and takes the place of beach nights", async () => {
+    const { t, d } = await view("the-classic", "ext=coast:10,wild:3&nd=4");
+    expect(d.ext.map((x) => [x.kind, x.stop, x.nights, x.first])).toEqual([
+      ["wild", "udawalawe", 2, t.nights + 1], ["coast", "ahangama", 4, t.nights + 3], ["coast", "hiriketiya", 4, t.nights + 7], ["coast", "tangalle", 2, t.nights + 11],
+    ]);
+    expect(d.beach).toBe(0);
+    expect(d.seaMax).toBe(0);
+    expect(d.nights).toBe(t.nights + 12); // wildlife 3 → 2: Udawalawe takes 2 nights at most
+  });
+
+  it("the nights stay inside the extension's range and the stop's (EQ4)", async () => {
+    expect((await view("the-classic", "ext=wild:9")).d.ext[0].nights).toBe(2); // Udawalawe takes 1–2 nights
+    expect((await view("the-classic", "ext=wild:1")).d.ext[0].nights).toBe(2); // wildlife is 2 nights at least
+    expect((await view("the-classic", "ext=coast:1")).d.ext.map((x) => x.nights)).toEqual([2]);
+  });
+
+  it("no extension of the trip's own kind; a beach trip can still add wildlife", async () => {
+    const { d } = await view("beach-romance", "ext=coast:4,wild:2");
+    expect(d.ext.map((x) => x.kind)).toEqual(["wild"]);
+    expect((await view("wildlife-whales", "ext=wild:2,hill:2")).d.ext.map((x) => x.kind)).toEqual(["hill"]);
+  });
+
+  it("a stop the trip already sleeps at, a thing shut that month or a drive over 6 hours is not taken; nothing fits: left out", async () => {
+    // The Classic sleeps at Ella; Nuwara Eliya is over 6 hours from Galle
+    expect((await view("the-classic", "ext=hill:3")).d.ext).toEqual([]);
+    // Wildlife Whales sleeps at Udawalawe and Yala: no wildlife stop is left (and its own kind anyway)
+    const t = await trip("the-classic");
+    expect(extParts(t, [{ kind: "wild", nights: 2 }], { udawalawe: 1 }, "galle", 8)).toEqual([]); // Yala shuts in September
+    expect(extParts(t, [{ kind: "wild", nights: 2 }], { udawalawe: 1 }, "galle", 0).map((x) => x.stop)).toEqual(["yala"]);
+  });
+
+  it("at most 2 extensions, the sea one last, each kind once", async () => {
+    const t = await trip("the-classic");
+    const parts = extParts(t, [{ kind: "coast", nights: 3 }, { kind: "wild", nights: 2 }, { kind: "wild", nights: 3 }, { kind: "hill", nights: 2 }], {}, "galle");
+    expect([...new Set(parts.map((x) => x.kind))]).toEqual(["wild", "hill"]);
+  });
+
+  it("the link: read and written; wellness waits for its treatment price (E3); bad parts are dropped", async () => {
+    const t = await trip("the-classic");
+    expect(readExt("wild:2,coast:4,moon:3,hill:x,hill:0,hill:15")).toEqual([{ kind: "wild", nights: 2 }, { kind: "coast", nights: 4 }]);
+    expect(planFromQuery(t, "ext=well:4,wild:2").ext).toEqual([{ kind: "wild", nights: 2 }]);
+    expect(planToQuery(planFromQuery(t, "ext=wild:2,coast:4")).get("ext")).toBe("wild:2,coast:4");
+    expect(planToQuery(planFromQuery(t, "")).has("ext")).toBe(false);
+  });
+
+  it("flying on: the last night moves from the last extension stay to the airport", async () => {
+    const { t, d } = await view("the-classic", "ext=wild:2&fly=1");
+    expect(d.stay.udawalawe).toBe(1);
+    expect(d.stay.airport).toBe((derive(t, planFromQuery(t, "")).stay.airport ?? 0) + 1);
+  });
+
+  it("every listed trip and route with every extension: the fixed parts stay, nights add up, the price only goes up", async () => {
+    const { trips } = await listedData();
+    let joined = 0;
+    for (const slug of Object.keys(trips)) {
+      const t = await trip(slug);
+      for (const r of t.routes) {
+        const base = derive(t, planFromQuery(t, `route=${r.variant}`));
+        for (const q of ["wild:3", "hill:4", "coast:14", "wild:2,coast:6", "hill:2,coast:3"]) {
+          const d = derive(t, planFromQuery(t, `route=${r.variant}&ext=${q}`));
+          expect(keepsFixed(fixedParts(r.days), fixedParts(d.rows)), `${slug}/${r.variant} ${q}`).toBe(true);
+          const n = d.ext.reduce((a, x) => a + x.nights, 0);
+          expect(d.nights, `${slug}/${r.variant} ${q}`).toBe(base.nights + n);
+          expect(new Set(d.ext.map((x) => x.stop)).size).toBe(d.ext.length);
+          for (const x of d.ext) expect(base.stay[x.stop], `${slug} sleeps at ${x.stop} already`).toBeUndefined();
+          if (n) { expect(d.price.total).toBeGreaterThan(base.price.total); joined++; }
+          else expect(d.price.total).toBe(base.price.total);
+        }
+      }
+    }
+    expect(joined).toBeGreaterThan(50);
+  }, 120_000);
 });

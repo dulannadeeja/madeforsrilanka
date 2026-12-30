@@ -2,7 +2,8 @@
  * Extensions after a ready trip (switchover plan §5, E1; decisions.md 2026-12-30, EQ1–EQ7). A ready trip is never
  * shorter and never loses a fixed part; a guest can add up to 2 extensions after it, a sea one last.
  */
-import { dayLength, dayPlaces, isDeparture, type Day } from "./days";
+import { dayLength, dayPlaces, isDeparture, leg, type Day, type LatLng, type Leg } from "./days";
+import { DRIVE_LIMIT } from "./day-load";
 
 /** wild = wildlife, hill = hill country, well = wellness (an Ayurveda stay), coast = Coastal Living, beach = beach nights. */
 export type ExtKind = "wild" | "hill" | "well" | "coast" | "beach";
@@ -58,4 +59,92 @@ export function keepsFixed(fixed: FixedPart[], now: FixedPart[]): boolean {
   // Soft Landing's first night by the airport comes before Day 1 (Dulan 2026-12-15): the fixed parts start after it
   const at = now[0]?.stop === "airport" && fixed[0]?.stop !== "airport" ? now.slice(1) : now;
   return fixed.every((f, i) => at[i]?.stop === f.stop && at[i].nights >= f.nights);
+}
+
+/** An extension the guest picked: its kind and nights (the link's `ext=wild:2,coast:4`). Beach nights stay `nd`. */
+export type ExtPick = { kind: Exclude<ExtKind, "beach">; nights: number };
+/** One stay of an extension: where, how many nights, and the thing it is for (included, its ticket in the price). */
+export type ExtPart = { kind: ExtKind; stop: string; nights: number; thing: string | null };
+
+/**
+ * Where each extension can go, in order of choice (builder's choice, 2026-12-30, to confirm with Dulan): the first that
+ * fits is taken. Coastal Living spreads its nights over its stops in this order (EQ9: Ahangama, Hiriketiya, Tangalle).
+ */
+export const EXT_STOPS: Record<ExtPick["kind"], { stop: string; thing: string | null }[]> = {
+  wild: [{ stop: "udawalawe", thing: "udawalawe" }, { stop: "yala", thing: "yala" }],
+  hill: [{ stop: "ella", thing: "nine-arches" }, { stop: "nuwara", thing: "tea" }],
+  well: [{ stop: "bentota", thing: "ayurveda-at-hotel" }, { stop: "galle", thing: "ayurveda-at-hotel" }],
+  coast: [{ stop: "ahangama", thing: null }, { stop: "hiriketiya", thing: null }, { stop: "tangalle", thing: null }],
+};
+
+/** What extParts reads from the trip page's data. */
+export type ExtData = {
+  mainFeel: string | null;
+  experiences: Record<string, { months: number[] | null; hidden: boolean } | undefined>;
+  legs: Record<string, Leg>;
+  coords: Record<string, LatLng | null>;
+  /** Each stop's own nights rule (places.min_nights, max_nights); a stop without one keeps the extension's nights. */
+  stopNights?: Record<string, { min: number; max: number }>;
+};
+
+/** The link's `ext=wild:2,coast:4` → picks (unknown kinds and bad nights are dropped; tidied by extParts). */
+export function readExt(s: string | null): ExtPick[] {
+  const out: ExtPick[] = [];
+  for (const pair of (s ?? "").split(",")) {
+    const [k, n] = pair.split(":"), nights = Number(n);
+    if (k in EXT_STOPS && Number.isInteger(nights) && nights >= 1 && nights <= 14) out.push({ kind: k as ExtPick["kind"], nights });
+  }
+  return out;
+}
+
+/** The picks as the link writes them (`wild:2,coast:4`). */
+export const extQuery = (picks: ExtPick[]) => picks.map((x) => `${x.kind}:${x.nights}`).join(",");
+
+/**
+ * The extensions' stays after the trip (E2): the kinds this trip offers, each once, at most 2, the sea one last (EQ5).
+ * Each goes to the first stop of its list that the trip has not slept at, whose thing runs in the guest's month and is
+ * not hidden, and that is at most a 6-hour drive from where the guest is (the long-day rule); its nights stay inside
+ * both its own range (EQ4) and the stop's. An extension with no such stop is left out. Kotiya 2.0's checker judges
+ * the joined trip too (E2c).
+ */
+export function extParts(t: ExtData, picks: ExtPick[], own: Record<string, number>, end: string, month?: number): ExtPart[] {
+  const offered = extKinds(t.mainFeel), seen = new Set<string>();
+  const wanted = picks.filter((x) => offered.includes(x.kind) && !seen.has(x.kind) && (seen.add(x.kind), true));
+  const ordered = [...wanted.filter((x) => !SEA_KINDS.includes(x.kind)), ...wanted.filter((x) => SEA_KINDS.includes(x.kind))].slice(0, MAX_EXTENSIONS);
+  const parts: ExtPart[] = [], used = new Set(Object.keys(own));
+  let at = end;
+  const reach = (stop: string) => { const l = leg(at, stop, t.legs, t.coords); return !!l && l.minutes <= DRIVE_LIMIT; };
+  const runs = (id: string | null) => { const x = id ? t.experiences[id] : null; return !id || (!!x && !x.hidden && (month === undefined || !x.months || x.months.includes(month))); };
+  const range = (kind: ExtKind, stop: string) => {
+    const k = EXT_NIGHTS[kind], s = t.stopNights?.[stop];
+    return { min: Math.max(k.min, s?.min ?? 1), max: Math.min(k.max, s?.max ?? k.max) };
+  };
+  for (const pick of ordered) {
+    if (pick.kind === "coast") {
+      const room = EXT_STOPS.coast.filter((c) => !used.has(c.stop));
+      let left = Math.min(Math.max(pick.nights, EXT_NIGHTS.coast.min), EXT_NIGHTS.coast.max);
+      const coast: ExtPart[] = [];
+      for (const c of room) {
+        if (left <= 0) break;
+        if (!reach(c.stop)) break;
+        const r = range("coast", c.stop), n = Math.min(left, r.max);
+        if (n < Math.min(r.min, left)) break;
+        coast.push({ kind: "coast", stop: c.stop, nights: n, thing: null });
+        left -= n;
+        at = c.stop;
+      }
+      // a last coast stop of 1 night takes one from the one before (no 1-night stays, as beachPlan)
+      const L = coast.length;
+      if (L > 1 && coast[L - 1].nights === 1 && coast[L - 2].nights > 2) { coast[L - 2].nights--; coast[L - 1].nights++; }
+      for (const c of coast) { used.add(c.stop); parts.push(c); }
+      continue;
+    }
+    const c = EXT_STOPS[pick.kind].find((s) => !used.has(s.stop) && runs(s.thing) && reach(s.stop) && range(pick.kind, s.stop).min <= range(pick.kind, s.stop).max);
+    if (!c) continue;
+    const r = range(pick.kind, c.stop);
+    parts.push({ kind: pick.kind, stop: c.stop, nights: Math.min(Math.max(pick.nights, r.min), r.max), thing: c.thing });
+    used.add(c.stop);
+    at = c.stop;
+  }
+  return parts;
 }

@@ -44,7 +44,9 @@ describe("S3 a made-to-measure trip costs what the same days cost as a ready tri
       const td = await detail(tr.slug);
       // Ayurveda ticked only on trips with a treatment package: elsewhere the trip page adds Kotiya 1's 3-day add-on,
       // which Kotiya 2.0 does not use (Dulan 2026-12-30: each planned treatment at its own price; next test)
-      for (const p of [firstPlan(td), groupPlan(td, 2, [8, 15], "Boutique"), groupPlan(td, 1, [], "Luxury", { ayx: !!td.treatment })]) {
+      for (const p of [firstPlan(td), groupPlan(td, 2, [8, 15], "Boutique"), groupPlan(td, 1, [], "Luxury", { ayx: !!td.treatment }),
+        // extensions after the trip (E2b): the same stays and tickets on both sides
+        groupPlan(td, 2, [], "Simple", { ext: [{ kind: "wild", nights: 2 }, { kind: "coast", nights: 5 }] })]) {
         const ready = derive(td, p).price;
         const it = fromReadyTrip(td, p, null, K);
         const mine = priceItinerary(it, { ages: ages(p), level: p.level, honeymoon: p.style === "Honeymoon", ayurveda: !!p.ayx }, ratesOf(td));
