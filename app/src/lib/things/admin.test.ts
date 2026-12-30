@@ -4,7 +4,6 @@ import * as t from "@/db/schema";
 import { getDb } from "@/lib/data/db";
 import { getThings } from "@/lib/data/things";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
-import { getPlannerData } from "@/lib/data/planner";
 import { getHireData } from "@/lib/data/fleet";
 import { bookQuote, lkDate, quote, saveQuote } from "@/lib/booking/quote";
 import { saveBooking } from "@/lib/booking/guest";
@@ -130,7 +129,6 @@ describe("things to do: a hidden thing keeps working where it is already used", 
     const link = "trip=the-classic&adults=2&adds=tea", before = (await quote(link))!;
     await whileHidden("tea", async () => {
       expect((await quote(link))!.total).toBe(before.total);
-      expect((await getPlannerData()).trips["the-classic"].adds).not.toContain("tea"); // Kotiya
       expect((await getHireData()).stops.flatMap((s) => s.near)).not.toContain("tea"); // car hire
       const tr = (await getTripDetail("the-classic")) as TripDetail;
       expect(tr.prices.tea).toBeDefined();

@@ -1,7 +1,7 @@
 // The main feeling and "good for" entries of each trip (Dulan, 2026-12-14; rules clean-up step 4), for the seed and for tests built from the mockup.
 import MAIN_FEEL from "./main-feel.json";
 import GOOD_FOR from "./good-for.json";
-import type { GoodFor } from "@/lib/match";
+import type { GoodFor } from "@/lib/data/catalog";
 import type { Feel } from "@/lib/trips/tiles";
 
 /** A trip's main feeling, or null. */

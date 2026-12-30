@@ -5,16 +5,17 @@
 // conflict), and the shape checked by an oracle of its own (research/kotiya-2/wp0/evidence/new-boundaries.test.ts), not the engine's checker; 95 % must pass
 // fully. A second run adds the trip's first included thing (one Kotiya plans) as a must-do: 95 % must keep it. In both, a trip that
 // misses something must say so (honest status): the typed conflict, and never "exact". Before WP1-13 it counted only "an option".
-// The ready trips are read the way Kotiya 1's matcher reads them (`src/lib/match.ts` MatchTrip: main, goodFor, whoFor, season);
-// read only, Kotiya 1 does not change. The 2026-12-18 decision cuts the trips later; this still uses today's 31.
+// The ready trips are read with the fields Kotiya 1's matcher read (main feeling, "good for", "who for", the season, the first
+// route's included things), now from the catalog and the listed trips. The 2026-12-18 decision cuts the trips later; this still
+// uses today's 31.
 // Builder readings (to confirm with Dulan): the group is the trip's first "who for" (a trip picked for Honeymooners and with no
 // main feeling: honeymoon); "first great month" is the first month in the trip's great list as stored (the season's start, e.g.
 // December); a trip with no season gets no month; a trip shorter than 3 nights (Kandy Stopover, 2) is asked at 3, the shortest
 // Kotiya 2.0 plans (research §21: under 3 is refused).
 import { beforeAll, describe, expect, it } from "vitest";
+import { getCatalog, type GoodFor } from "@/lib/data/catalog";
 import { getDb } from "@/lib/data/db";
-import { getPlannerData } from "@/lib/data/planner";
-import type { MatchTrip } from "@/lib/match";
+import { listedData } from "@/lib/data/listed-trips.testdata";
 import type { Who } from "@/lib/planner";
 import { loadKnowledge } from "./knowledge/load";
 import { plannable, type Knowledge } from "./knowledge/types";
@@ -27,17 +28,21 @@ const SHARE = 0.95;
 const GROUP: Record<string, Who> = { couples: "couple", families: "family", friends: "friends", slow: "slow", solo: "solo", honeymoon: "honeymoon" };
 const AGES: Record<Who, number[]> = { couple: [35, 33], honeymoon: [30, 29], friends: [28, 29, 30], solo: [30], slow: [68, 66], family: [40, 38, 10, 7] };
 
-let trips: MatchTrip[], k: Knowledge;
+type ReadyTrip = { slug: string; nights: number; main: string | null; goodFor: GoodFor[]; whoFor: string[]; great: number[]; included: string[] };
+let trips: ReadyTrip[], k: Knowledge;
 beforeAll(async () => {
-  trips = [...(await getPlannerData()).match.trips].sort((a, b) => (a.slug < b.slug ? -1 : 1));
+  const c = await getCatalog(), listed = (await listedData()).trips;
+  trips = c.trips.filter((t) => listed[t.slug]).map((t) => ({ slug: t.slug, nights: t.nights, main: t.mainFeel, goodFor: t.goodFor, whoFor: t.whoFor,
+    great: (t.seasonType ? c.seasonTypes[t.seasonType]?.greatMonths : null) ?? [], included: listed[t.slug].included }))
+    .sort((a, b) => (a.slug < b.slug ? -1 : 1));
   k = await loadKnowledge(await getDb());
 }, 120_000);
 
 /** The answers of a guest who wants this ready trip. */
-function benchmarkAnswers(t: MatchTrip): Answers {
+function benchmarkAnswers(t: ReadyTrip): Answers {
   const honey = !t.main && (t.goodFor ?? []).some((g) => g.for === "honeymoon");
   const who: Who = honey ? "honeymoon" : GROUP[t.whoFor[0]] ?? "couple";
-  return { who, ages: AGES[who], tiles: t.main ? [t.main] : [], nights: Math.max(3, t.nights), month: t.season?.great[0] ?? null, start: null };
+  return { who, ages: AGES[who], tiles: t.main ? [t.main] : [], nights: Math.max(3, t.nights), month: t.great[0] ?? null, start: null };
 }
 
 /** The benchmark's own reading of the first-tile stops (Dulan 2026-12-19, answer 2), from the stop data. */
@@ -129,7 +134,7 @@ describe("benchmarks: today's ready trips (plan 2026-12-17 phase 3 task 10; S08-
 
   it("with a must-do (the trip's first included thing Kotiya plans), every result keeps it or says so", () => {
     const rows = trips.flatMap((t) => {
-      const m = t.days.flatMap((d) => d.included).find((id) => k.things[id] && plannable(k.things[id]));
+      const m = t.included.find((id) => k.things[id] && plannable(k.things[id]));
       if (!m) return [];
       const a = { ...benchmarkAnswers(t), mustDo: [m] };
       return [{ trip: t.slug, m, ...judge(a, planTrips(a, k)) }];

@@ -1,7 +1,7 @@
 /**
  * Trips whose Ayurveda treatments are an option (Dulan, 2026-12-11 and 2026-12-13): the trip shows to every guest; the treatments
  * are on with the Ayurveda tile or the trip page tick (`ayx=1`), off otherwise, and the price follows. Other treatment trips
- * (Heal & Restore, Temples, Tea & Calm) keep their treatments and stay Ayurveda-only (`tripAllowed` in match.ts).
+ * (Heal & Restore, Temples, Tea & Calm) keep their treatments.
  */
 import { hasFlag, type Flagged } from "./flags";
 

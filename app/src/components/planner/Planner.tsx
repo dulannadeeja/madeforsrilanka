@@ -132,7 +132,7 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
   // Back: while looking at a question from "Your trip so far", go back to the trip, nothing changed; otherwise take the last answer back.
   const goBack = (s: Step) => { moved.current = true; clear(); if (editing) { setEditing(null); return; }
     if (undo && nextStep(a)) { save(undo); setUndo(null); return; }
-    const k: Step = s === "hol" ? "len" : s, n = { ...a }; delete n[k]; delete n.tpick; if (k === "len") delete n.hol; save(n); };
+    const k: Step = s === "hol" ? "len" : s, n = { ...a }; delete n[k]; if (k === "len") delete n.hol; save(n); };
   // Is this the answer the guest had before changing it? (marked with a ring)
   const was = (s: Step, v: unknown) => editing === s && a[s] === v;
   // "Ask us on WhatsApp" and "Message us" open the "Talk to us" sheet (Dulan, 2026-12-10).

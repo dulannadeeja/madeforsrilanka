@@ -7,10 +7,7 @@ import * as schema from "@/db/schema";
 import { seed } from "@/db/seed/seed";
 import D from "@/db/seed/mockup-data.json";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
-import { getPlannerData } from "@/lib/data/planner";
-import { getMatchData } from "@/lib/data/match";
-import { rankTrips } from "@/lib/match";
-import { canHold, chooseTrip, tripsFor, type Answers } from "@/lib/planner";
+import { getDb } from "@/lib/data/db";
 import { staysOf } from "@/test/stays-of";
 
 // The answer sweep found no trip past 28 nights in May–Sep; A Month in the Sun gets a May–Sep east-coast route, "hills first" (draft A; Dulan, 2026-12-13, replacing Shape B after the local experts' review).
@@ -37,31 +34,14 @@ describe("A Month in the Sun: a May–Sep east-coast route", () => {
     expect(staysOf(t.routes[1].days).map((x) => x[0]).filter((p) => ["tangalle", "mirissa", "galle", "hikkaduwa", "bentota", "yala"].includes(p))).toEqual([]);
   });
 
-  it("Kotiya uses the east-coast route in May–Sep and the south coast the rest of the year", async () => {
-    const P = await getPlannerData();
-    for (const mon of [4, 5, 6, 7, 8]) expect(tripsFor(P.trips, mon)[SLUG].stays?.map((s) => s.place), String(mon)).toContain("arugam");
-    for (const mon of [9, 10, 11, 0, 1, 2, 3]) expect(tripsFor(P.trips, mon)[SLUG].stays?.map((s) => s.place), String(mon)).toContain("mirissa");
-  }, 60_000);
-
-  it("29–35 nights in May–Sep: Kotiya gives a trip that holds them (was 28 at most)", async () => {
-    const P = await getPlannerData();
-    for (const who of ["couple", "slow", "friends", "solo"] as const) for (const mon of [4, 6, 8]) for (const len of [29, 32, 35]) {
-      const a: Answers = { who, feel: [], mon, len, pace: [], level: "Boutique" };
-      const t = chooseTrip(a, P.trips, P.match, P.things);
-      expect(canHold(a, tripsFor(P.trips, mon)[t.slug], len), `${who} ${mon} ${len}: ${t.slug}`).toBe(true);
-    }
-  }, 120_000);
-
-  it("home and the planner, Ayurveda tile: no A Month in the Sun when most months are May–Sep under 29 nights; it can show otherwise", async () => {
-    const M = await getMatchData(), has = (when: number[], nights?: number) =>
-      rankTrips({ feel: ["ayur", "beach"], who: "couples", when, ...(nights ? { calm: { fewer: false, noClimb: false, nights } } : {}) }, M.trips, M.things).some((r) => r.trip.slug === SLUG);
-    for (const when of [[4], [6], [8], [3, 4, 5], [5, 6, 7, 8, 9]]) {
-      expect(has(when), `home ${when}`).toBe(false); // home has no nights
-      expect(has(when, 28), `28 nights ${when}`).toBe(false);
-      expect(has(when, 29), `29 nights ${when}`).toBe(true);
-    }
-    for (const when of [[0], [9], [11], [2, 3, 4], [2, 3, 4, 5]]) expect(has(when), `home ${when}`).toBe(true); // not mostly summer
-    expect(rankTrips({ feel: ["beach"], who: "couples", when: [6] }, M.trips, M.things).some((r) => r.trip.slug === SLUG), "no Ayurveda tile").toBe(true);
+  it("the east-coast route runs May–Sep and the south coast the rest of the year", async () => {
+    const td = (await getTripDetail(SLUG)) as TripDetail, rows = (await (await getDb()).select().from(schema.tripRoutes)).filter((r) => r.tripSlug === SLUG);
+    const places = (mon: number) => {
+      const v = rows.find((r) => r.months?.includes(mon))!.variant;
+      return staysOf(td.routes.find((r) => r.variant === v)!.days).map((s) => s[0]);
+    };
+    for (const mon of [4, 5, 6, 7, 8]) expect(places(mon), String(mon)).toContain("arugam");
+    for (const mon of [9, 10, 11, 0, 1, 2, 3]) expect(places(mon), String(mon)).toContain("mirissa");
   }, 60_000);
 
   it("migration 0048 gives the live trip exactly the seed's routes, days, season and words, and is safe to run twice", async () => {

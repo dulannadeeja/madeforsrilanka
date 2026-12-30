@@ -16,7 +16,7 @@ export type BaseFixture = {
   answers?: Answers;
   trip?: string;
   guest: Guest;
-  // violations the base already has ("rule at"); only a ready trip of Kotiya 1 may have any (listed in known-violations.json)
+  // violations the base already has ("rule at"); none may have any (Kotiya 1, whose ready-trip cases were listed, was deleted in switchover S8)
   known: string[];
   itinerary: Itinerary;
 };

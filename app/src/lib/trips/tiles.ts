@@ -1,6 +1,6 @@
 /**
  * Kotiya's shared values: the tiles, needs, hotel levels and the trips picked by name. They live here, not in planner.ts,
- * so match.ts, liking.ts and plan.ts can use them without importing planner.ts (which imports them): no import circle.
+ * so plan.ts and others can use them without importing planner.ts (which imports them): no import circle.
  */
 import type { HotelLevel } from "@/lib/pricing";
 

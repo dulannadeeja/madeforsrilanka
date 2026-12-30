@@ -7,10 +7,8 @@ import * as schema from "@/db/schema";
 import { seed } from "@/db/seed/seed";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
 import { getCatalog } from "@/lib/data/catalog";
-import { getMatchData } from "@/lib/data/match";
-import { getPlannerData } from "@/lib/data/planner";
-import { tripAllowed } from "@/lib/match";
-import { planPrice, planQuery, tripsFor, type Answers } from "@/lib/planner";
+import { listedData } from "@/lib/data/listed-trips.testdata";
+import { quote } from "@/lib/booking/quote";
 import { sayEn } from "@/i18n/say";
 import { derive, planFromQuery, planToQuery } from "./plan";
 import { bookedDays } from "./in-trip";
@@ -18,22 +16,14 @@ import { treatmentOptional } from "./treatment";
 import { dayLength } from "./days";
 
 // A Month in the Sun shows to every guest; its Ayurveda treatments are an option (Dulan, 2026-12-11 and 2026-12-13):
-// not ticked unless the guest picks Ayurveda (home tile, Kotiya) or ticks it on the trip page (ayx=1); the price follows.
+// not ticked unless the guest ticks it on the trip page (ayx=1); the price follows.
 const SLUG = "winter-sun";
 const trip = async () => (await getTripDetail(SLUG)) as TripDetail;
-const ask = (feel: Answers["feel"], extra: Partial<Answers> = {}): Answers => ({ who: "couple", feel, nights: 28, ...extra }) as Answers;
 
 describe("A Month in the Sun: Ayurveda is an option", () => {
   it("only A Month in the Sun has an optional treatment", async () => {
-    expect(Object.values((await getPlannerData()).trips).filter((x) => treatmentOptional(x)).map((x) => x.slug)).toEqual([SLUG]);
+    expect(Object.values((await listedData()).trips).filter((x) => treatmentOptional(x)).map((x) => x.slug)).toEqual([SLUG]);
   });
-
-  it("shows to every guest; the other treatment trips stay Ayurveda-only", async () => {
-    const m = await getMatchData(), t = (s: string) => m.trips.find((x) => x.slug === s)!;
-    expect(tripAllowed(t(SLUG), { feel: ["beach"] })).toBe(true);
-    expect(tripAllowed(t(SLUG), { feel: ["ayur"] })).toBe(true);
-    for (const s of ["ayurveda-retreat", "culture-calm"]) expect(tripAllowed(t(s), { feel: ["beach"] }), s).toBe(false);
-  }, 60_000);
 
   // Switchover S7b (Dulan 2026-12-30): fewer nights only in the planner, so an old Kotiya 1 cut on the week is not read.
   it("S7b: the treatment week keeps its 7 nights, with or without Ayurveda; an old link's cut on it is ignored", async () => {
@@ -43,10 +33,6 @@ describe("A Month in the Sun: Ayurveda is an option", () => {
     expect(on.nights).toBe(t.nights);
     expect(dayLength(on.rows.find((r) => r.i === i)!.dayLabel)).toBe(n);
     expect(dayLength(off.rows.find((r) => r.i === i)!.dayLabel)).toBe(n);
-    // Kotiya: without the Ayurveda tile the week counts as a normal stay.
-    const P = await getPlannerData();
-    expect(tripsFor(P.trips, 0)[SLUG].stays!.some((x) => x.treatment)).toBe(false);
-    expect(tripsFor(P.trips, 0, true)[SLUG].stays!.some((x) => x.treatment)).toBe(true);
   }, 60_000);
 
   it("trip page: not ticked by default, the tick adds the treatment price per adult, and the link keeps it", async () => {
@@ -82,16 +68,13 @@ describe("A Month in the Sun: Ayurveda is an option", () => {
     expect(x.totalFor2.Simple).toBe(derive(t, planFromQuery(t, "adults=2&level=Simple")).price.total);
     expect(x.optionalTreatPerAdult).toBe(t.treatment!.perPersonUsd);
     expect(c.trips.filter((y) => y.optionalTreatPerAdult > 0).map((y) => y.slug)).toEqual([SLUG]);
-    expect((await getMatchData()).info[SLUG].treat).toBe(t.treatment!.perPersonUsd);
   }, 60_000);
 
-  it("Kotiya: the price and link have the treatment only with the Ayurveda tile, and match the trip page", async () => {
-    const D = await getPlannerData(), t = D.trips[SLUG], td = await trip();
-    for (const feel of [["beach"], ["ayur", "beach"]] as Answers["feel"][]) {
-      const a = ask(feel), q = planQuery(a, t, D.things), page = derive(td, planFromQuery(td, q.toString()));
-      expect(q.get("ayx"), feel!.join()).toBe(feel!.includes("ayur") ? "1" : null);
-      expect(page.price.lines.some((l) => l.key === "treatment"), feel!.join()).toBe(feel!.includes("ayur"));
-      expect(planPrice(a, t, D.settings, D.prices, D.vehicles).total, feel!.join()).toBe(page.price.total);
+  it("Book has the trip page's price, with and without the treatment tick", async () => {
+    const td = await trip();
+    for (const search of ["adults=2", "adults=2&ayx=1"]) {
+      const q = planToQuery(planFromQuery(td, search)), page = derive(td, planFromQuery(td, q.toString()));
+      expect((await quote(`trip=${SLUG}&${q}`))?.total, search).toBe(page.price.total);
     }
   }, 60_000);
 

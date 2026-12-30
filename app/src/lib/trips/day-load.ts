@@ -61,7 +61,7 @@ export function dayLoad(r: { dayLabel: string; from: string; to: string }, thing
 }
 
 /** Spread things over `nights` days, the road on day 1: biggest first, each to the first day with room, else the least loaded.
- * The one rule for the trip page (dayLoad) and Kotiya (liking.ts fitsWith). */
+ * The one rule for the trip page (dayLoad). */
 export function spreadLoad(road: number, loads: { total: number; drive: number }[], nights: number): DayLoad {
   const days = Array.from({ length: Math.max(1, nights) }, (_, i) => ({ total: i ? 0 : road, drive: i ? 0 : road }));
   for (const a of [...loads].sort((p, q) => q.total - p.total)) {

@@ -7,20 +7,21 @@ import * as schema from "@/db/schema";
 import { seed } from "@/db/seed/seed";
 import D0 from "@/db/seed/mockup-data.json";
 import en from "../../../messages/en.json";
-import { getPlannerData, type PlannerData } from "@/lib/data/planner";
+import { listedData } from "@/lib/data/listed-trips.testdata";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
-import { planPrice, planQuery, tripsFor, type Answers } from "@/lib/planner";
-import { derive, planFromQuery } from "./plan";
+import { quote } from "@/lib/booking/quote";
+import { derive, planFromQuery, planToQuery, toTripPlan } from "./plan";
+import { swapDays, swapIds } from "./swap";
 import { dayNotes, dayTitle, fixNights, thingNameKey } from "./month-words";
 
 // The expert audit of 60 Kotiya plans (Dulan, 2026-12-14, decisions.md): words by month and real nights, Sep–Oct swaps, no climbs, the taster.
-let D: PlannerData;
 const TD: Record<string, TripDetail> = {};
 beforeAll(async () => {
-  D = await getPlannerData();
-  for (const slug of Object.keys(D.trips)) TD[slug] = (await getTripDetail(slug)) as TripDetail;
+  for (const slug of Object.keys((await listedData()).trips)) TD[slug] = (await getTripDetail(slug)) as TripDetail;
 }, 60_000);
 const W = en.Trip.Days as Record<string, string>, w = (k: string) => W[k];
+/** The trip page's link from these choices, as it writes it itself. */
+const link = (td: TripDetail, search: string) => planToQuery(planFromQuery(td, search));
 const day = (o: Partial<Parameters<typeof dayTitle>[0]>) => ({ title: "Three calm beach days", dayLabel: "Day 4–6", included: [], to: "mirissa", ...o });
 
 describe("expert audit fixes (Dulan, 2026-12-14)", () => {
@@ -46,25 +47,25 @@ describe("expert audit fixes (Dulan, 2026-12-14)", () => {
     for (const k of ["whalesSwapTitle", "whalesSwap", "minneriyaEarlyTitle", "minneriyaEarlyName", "roughSea", "rainSwap"]) expect(en.InTrip[k as keyof typeof en.InTrip], k).toBe(W[k]);
   });
 
-  it("Kotiya's link carries the month, and the trip page reads it", () => {
-    const t = D.trips["culture-calm"], a = { who: "couple", mon: 4, len: t.nights, level: "Boutique", pace: [], do: [] } as unknown as Answers;
-    const q = planQuery(a, t, D.things);
-    expect(q.get("mon")).toBe("4");
-    expect(planFromQuery(TD["culture-calm"], q.toString()).mon).toBe(4);
-    expect(planFromQuery(TD["culture-calm"], "mon=12").mon).toBeUndefined();
+  it("the trip page reads the link's month and keeps it", () => {
+    const td = TD["culture-calm"];
+    expect(link(td, "adults=2&mon=4").get("mon")).toBe("4");
+    expect(planFromQuery(td, "adults=2&mon=4").mon).toBe(4);
+    expect(planFromQuery(td, "mon=12").mon).toBeUndefined();
   });
 
-  it("3. Wings & Wild in Sep–Oct: a second Udawalawe safari (its own ticket) and the whale trip as an extra; Kotiya = trip page", () => {
+  it("3. Wings & Wild in Sep–Oct: a second Udawalawe safari (its own ticket) and the whale trip as an extra; trip page = Book", async () => {
+    const td = TD["wildlife-birds"], days = td.routes[0].days;
     for (const mon of [8, 9]) {
-      const t = tripsFor(D.trips, mon)["wildlife-birds"], td = TD["wildlife-birds"];
-      expect(t.swap).toEqual(expect.arrayContaining(["yala", "whales"]));
-      const a = { who: "friends", mon, len: t.nights, level: "Boutique", pace: [], do: [] } as unknown as Answers, q = planQuery(a, t, D.things);
-      const d = derive(td, planFromQuery(td, q.toString()));
+      const swap = swapIds(days, mon);
+      expect(swap).toEqual(expect.arrayContaining(["yala", "whales"]));
+      const q = link(td, `adults=2&style=Couple&mon=${mon}&swap=${swap.join(",")}`), p = planFromQuery(td, q.toString());
+      const d = derive(td, p);
       expect(d.rows.filter((r) => r.included.includes("udawalawe")).length).toBe(2);
       expect(d.rows.some((r) => r.included.includes("yala") || r.included.includes("whales"))).toBe(false);
       expect(d.rows.some((r) => r.swapped?.includes("whales") && r.addOns.includes("whales"))).toBe(true);
-      expect((t.tickets ?? []).filter((k) => k.id === "udawalawe").length).toBe(2);
-      expect(d.price.total).toBe(planPrice(a, t, D.settings, D.prices, D.vehicles).total);
+      expect((toTripPlan(td, p, d.stay, swapDays(days, p.swap)).tickets ?? []).filter((k) => k.id === "udawalawe").length).toBe(2);
+      expect((await quote(`trip=wildlife-birds&${q}`))?.total).toBe(d.price.total);
       // Review fix: "Remove" on Udawalawe takes off both safaris, and says so.
       // Udawalawe is a locked park (no Remove), so the test gives it a test-only ticket.
       expect(td.tickets?.udawalawe).toBeUndefined();
@@ -73,20 +74,20 @@ describe("expert audit fixes (Dulan, 2026-12-14)", () => {
       expect(one).toBeGreaterThan(0);
       expect(derive(tdx, planFromQuery(tdx, q.toString())).dropPrice("udawalawe")).toBe(2 * one);
     }
-    expect(tripsFor(D.trips, 10)["wildlife-birds"].swap).toBeUndefined();
+    expect(swapIds(days, 10)).toEqual([]);
   });
 
-  it("6. no hard climbs: Mulkirigala and every Hard thing come off, also on an Easy day, and no Hard extras; Kotiya = trip page", () => {
-    const td = TD["culture-calm"], t = D.trips["culture-calm"];
+  it("6. no hard climbs: Mulkirigala and every Hard thing come off, also on an Easy day, and no Hard extras; trip page = Book", async () => {
+    const td = TD["culture-calm"];
     expect(td.experiences.mulkirigala.effort).toBe("Hard");
-    const a = { who: "slow", mon: 1, len: t.nights, level: "Boutique", pace: ["noclimb"], do: [] } as unknown as Answers, q = planQuery(a, t, D.things);
+    const q = link(td, "adults=2&style=Couple&mon=1&nc=1");
     expect(q.get("nc")).toBe("1");
     const d = derive(td, planFromQuery(td, q.toString())), full = derive(td, planFromQuery(td, q.toString().replace("nc=1", "")));
     const hard = (id: string) => td.experiences[id]?.effort === "Hard";
     expect(d.rows.flatMap((r) => [...r.included, ...r.addOns]).filter(hard)).toEqual([]);
     expect(full.rows.flatMap((r) => r.included)).toContain("mulkirigala");
     expect(d.price.total).toBeLessThanOrEqual(full.price.total);
-    expect(d.price.total).toBe(planPrice(a, t, D.settings, D.prices, D.vehicles).total);
+    expect((await quote(`trip=culture-calm&${q}`))?.total).toBe(d.price.total);
   });
 
   it("7, 8. the taster and Rapids' season; no extra on Ride the Waves' landing day", () => {
