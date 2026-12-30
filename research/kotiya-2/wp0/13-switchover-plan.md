@@ -53,5 +53,5 @@ Known costs:
 | --- | --- | --- |
 | SQ1 | A or B (§2)? | A. **Answered 2026-12-30: A** |
 | SQ2 | The price of a made-to-measure trip: the same rates as a ready trip (hotel per night by level and stop, driver-guide and car per day, tickets)? | Yes, the same rates. **Answered 2026-12-30: the same rates** |
-| SQ3 | The ready trip pages keep their own + / − nights and shorter or longer trips (today Kotiya 1's rules): keep them as trip-page rules, or take them out so guests change a trip only in the planner? | Keep them, renamed as trip-page rules |
+| SQ3 | The ready trip pages keep their own + / − nights and shorter or longer trips (today Kotiya 1's rules): keep them as trip-page rules, or take them out so guests change a trip only in the planner? | Keep them, renamed as trip-page rules. **Answered 2026-12-30: only add nights at the trip's own stops and add extra things to do; shorter trips, fewer nights and new stops only in the planner** |
 | SQ4 | "Kotiya's picks" on Things to do: keep the same picks without the Kotiya name, or remove them? | Keep, renamed "Popular now" |
