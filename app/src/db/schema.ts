@@ -6,7 +6,7 @@
  */
 import { relations, sql } from "drizzle-orm";
 import {
-  boolean, check, date, doublePrecision, integer, jsonb, pgEnum, pgTable, primaryKey, serial, smallint, text, timestamp, uniqueIndex,
+  boolean, check, date, doublePrecision, index, integer, jsonb, pgEnum, pgTable, primaryKey, serial, smallint, text, timestamp, uniqueIndex,
 } from "drizzle-orm/pg-core";
 
 export const effortEnum = pgEnum("effort", ["Easy", "Moderate", "Hard"]);
@@ -629,3 +629,25 @@ export const knowledgePublishes = pgTable("knowledge_publishes", {
   by: text("by").notNull(), // who published (a role or a first name; no contact details)
   at: timestamp("at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/**
+ * Every Kotiya 2.0 answer (switchover S2; Dulan 2026-12-29: every answer saved, unsent and unbooked ones deleted after
+ * 30 days). No names, emails or phone numbers: the guest's answers, the result as JSON text (exactly as planned) and
+ * the versions it was planned with. `id` is random and goes in the "Your trip" link. `kept_at` is set when the plan is
+ * sent or booked: then it is never deleted.
+ */
+export const kotiyaAnswers = pgTable("kotiya_answers", {
+  id: text("id").primaryKey(),
+  knowledgeVersion: text("knowledge_version").notNull().references(() => knowledgeSnapshots.version),
+  rulesVersion: text("rules_version").notNull(),
+  algoVersion: text("algo_version").notNull(),
+  answers: jsonb("answers").notNull(),
+  result: text("result"), // null while the plan is being made (the row holds its place in the hourly limit)
+  ipHash: text("ip_hash"), // to limit planning from one place; not the address itself
+  keptAt: timestamp("kept_at", { withTimezone: true }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  check("kotiya_answers_id_check", sql`${t.id} ~ '^[a-z0-9]{12}$'`),
+  index("kotiya_answers_place_idx").on(t.ipHash, t.createdAt),
+  index("kotiya_answers_created_idx").on(t.createdAt),
+]);

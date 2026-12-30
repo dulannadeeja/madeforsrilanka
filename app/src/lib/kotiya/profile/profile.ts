@@ -48,7 +48,7 @@ export type Profile = {
 
 /** The 8 feeling tags (tiles). */
 export const FEELINGS = ["wild", "beach", "hist", "tea", "adv", "loc", "ayur", "coastal"] as const;
-const MIN_NIGHTS = 3,
+export const MIN_NIGHTS = 3,
   MAX_NIGHTS = 35;
 const WEIGHTS = [SOFT.tile1.value, SOFT.tile2.value, SOFT.tile3.value];
 const uniq = <T>(a: readonly T[]) => [...new Set(a)].sort();
