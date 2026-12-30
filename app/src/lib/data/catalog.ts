@@ -10,6 +10,7 @@ import { beachDays, hardDays, isEast, type Day } from "@/lib/trips/days";
 import { tripCost, tripTickets } from "@/lib/trips/cost-info";
 import { getCostData } from "./cost";
 import { treatmentFor, treatmentOptional } from "@/lib/trips/treatment";
+import type { ItineraryRates, ReadyTreatment } from "@/lib/pricing/itinerary";
 import { ROUTE_ORDER } from "@/lib/trips/tiles";
 
 export type TripSummary = {
@@ -89,5 +90,17 @@ export const getCatalog = cache(async () => {
   const redirects = Object.fromEntries(trips.filter((x) => x.redirectTo).map((x) => [x.slug, x.redirectTo!]));
   const seasonTypes: Record<string, SeasonType> = Object.fromEntries(seasons.map((s) => [s.code, s]));
   const monthNotes: Record<number, string> = Object.fromEntries(notes.map((n) => [n.month, n.note]));
-  return { trips: listed, groups, seasonTypes, monthNotes, settings, experiences, tickets, lockedTickets, costData, costs, tripTickets: tripTicketsOf, redirects };
+  // each ready trip's treatment package, for a Kotiya 2.0 trip that is a ready trip (lib/pricing/itinerary.ts, switchover S3)
+  const treatments: Record<string, ReadyTreatment> = Object.fromEntries(trips.filter((x) => x.treatmentLabel).map((x) =>
+    [x.slug, { treatment: { label: x.treatmentLabel!, perPersonUsd: x.treatmentPerPersonUsd ?? 0 }, optional: treatmentOptional(x) }]));
+  // each ready trip's own included things on every route, priced as on its trip page (lib/pricing/itinerary.ts)
+  const readyIncluded: Record<string, string[]> = {};
+  for (const d of dayRows) readyIncluded[d.tripSlug] = [...new Set([...(readyIncluded[d.tripSlug] ?? []), ...d.included])];
+  return { trips: listed, groups, seasonTypes, monthNotes, settings, experiences, tickets, lockedTickets, costData, costs, tripTickets: tripTicketsOf, redirects, treatments, readyIncluded };
 });
+
+/** Every rate a Kotiya 2.0 trip is priced with: the same as the ready trips (switchover S3; Dulan 2026-12-30, "Same rates"). */
+export async function getItineraryRates(): Promise<ItineraryRates> {
+  const c = await getCatalog();
+  return { settings: c.settings, experiences: c.experiences, tickets: { ...c.tickets, ...c.lockedTickets }, cost: c.costData, treatments: c.treatments, readyIncluded: c.readyIncluded };
+}
