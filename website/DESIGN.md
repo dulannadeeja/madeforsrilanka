@@ -399,3 +399,16 @@ After "You" and before "How to pay": a text box, 4 lines tall, the same tint sty
 ## Time slots in a day (2026-12-06)
 
 Each thing on a trip day gets a small label above its name: 14 px, semibold, upper case, mute: "SUNRISE", "MORNING", "MIDDAY", "AFTERNOON", "EVENING"; in a stay of several nights "DAY 5 · SUNRISE"; before the next drive "NEXT MORNING · SUNRISE". Things are listed by when they happen; extras not yet added come after, by their slot. No clock times. An extra that does not fit joins the long-day box: "**Ella Rock does not fit this day:** you arrive after the drive, too late for it." with the same buttons.
+
+## Your trip: a made-to-measure trip (Dulan, 2026-12-30)
+
+The page for a trip Kotiya 2.0 made (`/your-trip/<id>`, the saved plan; not in search, not in the sitemap). **It looks like a ready trip page** (Dulan, 2026-12-30), with the same parts, sizes and colours as "Trip page" above. Where it differs:
+
+- **Top:** the trip's name and plain line from Kotiya 2.0, then a mute line "Made for you by Kotiya · from your answers" with an underlined "Change my answers" (opens the planner with the answers kept). No route buttons (a made-to-measure trip has one route).
+- **Photos:** the gallery takes the photos of the stops in the trip's order, then of its main things to do (5 at most, the "1/5" counter as on ready trips).
+- **Other trips Kotiya made:** when the plan has more than one option, a row of small tabs under the key facts ("Best fit", "Shorter", "Longer", or the option's name), 44 px, the open one ink; a tap opens that option on the same page (`?o=1`). Nothing else changes.
+- **Days:** the folding days as on a ready trip (Day 1 open, then "See N more days"), from Kotiya 2.0's own days: the night line, the drive ("About 3 h 30 by car"; the train day says the train), and each planned thing with its time slot label, its name and its price word: "Ticket included" for a thing whose ticket is in the price, "Included · USD 90" for a thing priced at its "On your trip" price, nothing for free time ("Free time by the pool / beach / in town" in mute). No "Remove" button.
+- **Notes from Kotiya:** a must-do done as another thing, or an asked place or thing that did not fit, shows as a tint box at the top of the days: "**Yala is closed in September**, so you see Udawalawe instead." (from the plan's substitutions and unresolved items; words from messages, never typed in).
+- **Where you stay, price, Book:** as on a ready trip: hotel levels for the whole trip or "I'll book my own", rooms, the price panel with the lines, "Book this trip" and "Send me this plan"; on phones the sticky price bar. The group is the one Kotiya planned for and is shown, not changed here ("2 adults, 1 child (8)"); to change it, "Change my answers".
+- **Make it yours (S4c):** "+ Add a night in Ella" on each stay's night line (as "Add a night" above) and "Add to this trip" on extras near the day's stop, priced at their "On your trip" price (Dulan, 2026-12-30). Nothing else: a shorter trip or other stops go through the planner (Dulan, 2026-12-30).
+- **Not shown:** similar trips, the trip's season pills. Good to know, the guide box and "Talk to a real person" stay.
