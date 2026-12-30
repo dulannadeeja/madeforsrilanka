@@ -2,6 +2,7 @@
 import { costModelOn, withMargin, experiencePrice, ticketCost, get, hotelAdjustment, peakNights, priceTrip, rooms as roomCount, heads as headCount, type HotelLevel, type TripPlan } from "@/lib/pricing";
 import { RULES } from "@/lib/kotiya-rules";
 import { tripCost, tripTickets } from "./cost-info";
+import { EXT_NIGHTS, extKinds } from "@/lib/trips/extensions";
 import { addNights, canLand, landFirst, beachPlan, beachRoom, dayPlaces, isDeparture, isEast, stayNights, stopNumbers, untreated, type Day } from "@/lib/trips/days";
 import { dayLoad, longer, type DayLoad, type LoadData } from "@/lib/trips/day-load";
 import { orderDay, type Clash, type Placed } from "@/lib/trips/day-order";
@@ -151,8 +152,9 @@ export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   const P = dayPlaces(days), N = stopNumbers(route.placeIds, days);
   const rows: Row[] = (dep ? days.slice(0, -1) : days).map((d, i) => ({ ...d, from: P[i][0], to: P[i][1], stop: N[i], i, }));
   const east = isEast(t.seasonType, p.variant);
-  /** The most beach nights the guest can add: 6 a beach, at most 14 (Dulan, 2026-12-14). A hand-made link can't ask for more (review 2026-12-14). */
-  const seaMax = Math.min(14, beachRoom(stayNights(days), east));
+  /** The most beach nights the guest can add: 6 a beach, at most 14 (Dulan, 2026-12-14). A hand-made link can't ask for more (review 2026-12-14).
+   * A beach trip offers none: no extension of a trip's own kind (EQ1, EQ3, Dulan 2026-12-30). */
+  const seaMax = extKinds(t.mainFeel).includes("beach") ? Math.min(EXT_NIGHTS.beach.max, beachRoom(stayNights(days), east)) : 0;
   if (p.nd > seaMax) p = { ...p, nd: seaMax };
   const beach = Math.max(0, p.nd);
   const stay = stayNights(days, { beachNights: beach, east, flyOn: p.fly });

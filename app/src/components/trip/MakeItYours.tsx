@@ -18,6 +18,7 @@ import { LEVELS, planToQuery, type Style } from "./usePlan";
 import { AddTripButton } from "@/components/basket/BasketButtons";
 import { lineText, vehicleText } from "@/lib/trips/lines";
 import { treatmentOptional } from "@/lib/trips/treatment";
+import { extKinds } from "@/lib/trips/extensions";
 
 export function PriceLines() {
   const formatMoney = useMoney(); // prices in the visitor's currency
@@ -81,7 +82,7 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
           <ChipGroup label={tk("level")} value={P.level} onChange={(v) => set({ level: v, hs: {} })} options={LEVELS.map((v) => ({ value: v, label: tl(v) }))} />
           <Note>{tk(`levelNote.${P.level}`)}</Note></>}
       </Fld>
-      <Fld>
+      {extKinds(t.mainFeel).includes("beach") && <Fld>{/* a beach trip offers no beach nights (EQ1, Dulan 2026-12-30) */}
         <Stepper label={tk("nights")} unit={tk("nightUnit")} hint={T.beach > 0 ? tk("bySea", { n: T.beach }) : undefined} value={nights} min={nights - T.beach} max={nights - P.nd + seaMax} onChange={(v) => setNd(v - (nights - P.nd))} />
         {/* At most 6 nights in one beach (Dulan, 2026-12-14): only the choices the beaches can still take */}
         <Check checked={P.nd > 0} disabled={P.nd <= 0 && seaMax < 2} onChange={(v) => setNd(v ? Math.min(2, seaMax) : 0)}>{tk("beach", { price: formatMoney(beachExtra) })}</Check>
@@ -90,7 +91,7 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
           {[2, 4, 7].filter((n) => n <= seaMax).map((n) => <button key={n} type="button" aria-pressed={P.nd === n} onClick={() => setNd(n)} className={`min-h-[44px] rounded-full px-4 ${P.nd === n ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>{tr("nights", { n })}</button>)}
         </div>
         <Note>{east ? tk("east") : tk("south")}</Note>
-      </Fld>
+      </Fld>}
       <Fld>
         <Check checked={P.mob} onChange={(v) => set({ mob: v })}>{tk("easy")}</Check>
         {P.mob && <Note>{tk("easyNote")}</Note>}
