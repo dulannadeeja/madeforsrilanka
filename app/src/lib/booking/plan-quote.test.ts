@@ -30,7 +30,7 @@ describe("S4a a saved Kotiya 2.0 plan at Book", () => {
     expect(Q.lines.map((l) => l.amount)).toEqual(want.lines.map((l) => l.amount));
     expect([Q.kind, Q.tripSlug, Q.kotiyaPlan, Q.people, Q.childSeat]).toEqual(["trip", null, id, 4, true]);
     expect(Q.query).toBe(`plan=${id}&o=0&level=Boutique`);
-    expect(Q.backHref).toBe(`/your-trip/${id}?o=0`);
+    expect(Q.backHref).toBe(`/your-trip/${id}?o=0&level=Boutique`);
     expect(Q.dueNow).toBeGreaterThan(0);
   }, 60_000);
 

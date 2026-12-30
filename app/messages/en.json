@@ -2540,5 +2540,38 @@
       "keepsFirstChoice": "This trip has more for {tile}, your first choice, but it has no room for {things}",
       "firstTileOtherTrip": "{tile} was your first choice; it does not fit in this trip with {things}, so another option keeps it"
     }
+  },
+  "YourTrip": {
+    "metaTitle": "Your trip",
+    "notFoundTitle": "This plan is no longer here",
+    "notFound": "Plans that were not sent or booked are kept for 30 days. Ask Kotiya again: it takes a minute.",
+    "planAgain": "Plan my trip with Kotiya",
+    "madeBy": "Made for you by Kotiya · from your answers",
+    "change": "Change my answers",
+    "options": "Other trips Kotiya made",
+    "role": "{role, select, best {Best fit} slower {Slower pace} other {Another idea}}",
+    "facts": "{nights} nights · {stops, plural, one {# stop} other {# stops}}",
+    "days": "Day by day",
+    "day": "Day {n}",
+    "dayStop": "{place}",
+    "night": "{n, plural, =0 {Flight home} one {Night in {place}} other {# nights in {place}}}",
+    "drive": "About {time} by car",
+    "train": "About {time} by car and train",
+    "notes": "Notes from Kotiya",
+    "ticket": "Ticket included",
+    "price": "Included in the price",
+    "free": "Free with your guide",
+    "extra": "Added for you",
+    "stay": "Where you stay",
+    "level": "Hotels",
+    "own": "I'll book my own",
+    "rooms": "Rooms",
+    "price_title": "Your price",
+    "total": "Total",
+    "deposit": "Pay {money} now to book",
+    "group": "For {group}. To change it, change your answers.",
+    "book": "Book this trip",
+    "seePrice": "See the price",
+    "oneThing": "one thing you picked"
   }
 }

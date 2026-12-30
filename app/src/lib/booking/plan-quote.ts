@@ -63,7 +63,7 @@ export async function planQuote(q: URLSearchParams, minDate: string): Promise<Qu
       own ? P("Quote.ownHotels") : P("Quote.hotels", { level: P(`Levels.${level}`), rooms: price.rooms }), vehicleText(price.heads),
       ...(a.who === "honeymoon" ? [P("Quote.honeymoon")] : [])],
     dateLabel: P("Quote.arrive"), minDate, date: arrival, tripSlug: null, kotiyaPlan: id,
-    query, own, ownStays, people: price.heads, childSeat: kids.some((x) => x <= 7), backHref: `/your-trip/${id}?o=${o}`,
+    query, own, ownStays, people: price.heads, childSeat: kids.some((x) => x <= 7), backHref: `/your-trip/${id}?${query.replace(/^plan=[^&]*&/, "").replace(/&pk=\d+$/, "")}`,
     cost: known && price.lines.length ? price.lines.reduce((s, l) => s + l.cost!, 0) : null,
     costLines: known && price.lines.length ? price.lines.map((l, i) => ({ label: lines[i].label, cost: l.cost! })) : null,
   };
