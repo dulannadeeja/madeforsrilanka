@@ -5,13 +5,14 @@ import * as t from "@/db/schema";
 import { getDb } from "./db";
 import { costModelOn, optionSelling, priceTrip, settingsFromRows, type HotelLevel, type ExperiencePrice, type TicketPrice, type TripCost } from "@/lib/pricing";
 import type { SeasonType } from "@/lib/seasons";
-import type { GoodFor } from "@/lib/match";
 import { beachDays, hardDays, isEast, type Day } from "@/lib/trips/days";
 import { tripCost, tripTickets } from "@/lib/trips/cost-info";
 import { getCostData } from "./cost";
 import { treatmentFor, treatmentOptional } from "@/lib/trips/treatment";
 import type { ItineraryRates, ReadyTreatment } from "@/lib/pricing/itinerary";
 import { ROUTE_ORDER } from "@/lib/trips/tiles";
+/** One "good for" entry of a trip (`seed/good-for.json`; Dulan, 2026-12-14): the group or first tile (`for`), its rank, nights (min–max), months, and home's Best fit (`home`). Moved from Kotiya 1's match.ts (switchover S8). */
+export type GoodFor = { for: string; rank: number; min?: number; max?: number; months?: number[]; noMonth?: boolean; anyNights?: boolean; home?: boolean };
 
 export type TripSummary = {
   slug: string; name: string; plainName: string | null; plainLine: string | null; nights: number; image: string | null; pickThisIf: string | null;

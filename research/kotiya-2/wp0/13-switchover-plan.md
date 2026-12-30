@@ -41,7 +41,7 @@ One branch and one pull request each; golden grid and `npm run check` at every s
 | S6 | Home cards from Kotiya 2.0 (no nights: it plans per route). **Built 2026-12-30** (`feat/kotiya-2-s6-home`): a season = its first month, groups as their price (Dulan); `lib/match.ts` and its tests go in S8 | `lib/match.ts`, `lib/data/match.ts`, the freeze test, `src/sweep/` |
 | S7 | Things to do picks chosen by Kotiya 2.0 from its own data (SQ4): the guest's interests, month and group, live things only. **Built 2026-12-30** (`feat/kotiya-2-s7-things`): Kotiya 2.0's rule, filled to 5 (Dulan); `lib/thing-picks.ts` deleted | `lib/thing-picks.ts`, `KotiyaPicks` on Kotiya 1 |
 | S7b | Ready trip pages: only add nights at the trip's own stops and extra things to do (SQ3); the code moves out of Kotiya 1. **Built 2026-12-30** (`feat/kotiya-2-s7b-trip`): no fewer nights; `cut`, `sug`, `kb` no longer read; beach nights at the end kept (Dulan) | `planShorter`, `planLonger`, `cut`, `sug`, `nd` (old links still open, without them) |
-| S8 | Clean-up: Kotiya 2.0 keeps its own `Who` and day count; `RULES` keeps only what the trip page uses, renamed as trip-page rules; old saved answers (`mfsl-kotiya`) and old `/plan?…` links still open the planner | `lib/kotiya-rules.ts` (planner numbers), the last Kotiya 1 tests |
+| S8 | Clean-up: Kotiya 2.0 keeps its own `Who` and day count; `RULES` keeps only what the trip page uses, renamed as trip-page rules; old saved answers (`mfsl-kotiya`) and old `/plan?…` links still open the planner | `lib/kotiya-rules.ts` (planner numbers), the last Kotiya 1 tests. **Built 2026-12-30** (see the S8 row in §5) |
 
 Known costs:
 - Guests may get a less good trip until WP3 (no quality comparison yet; Dulan accepted this).
@@ -64,7 +64,7 @@ Source: `research/kotiya-2/ready-trips-and-kotiya-chatgpt-2026-12-30.md` (advice
 | Step | What | Waits on |
 | --- | --- | --- |
 | S7c | Trip page: "Make it yours" is renamed "Extend your trip" and the Kotiya box "Build your own trip with Kotiya" (RQ2). Kotiya box: "Short on time, or want something different?" opens the planner with this trip's feelings, the guest's group, hotel level and month, but **not** its nights; Kotiya 2.0 builds a new trip and is not held to this route. **Built 2026-12-30** (`feat/kotiya-2-s7c-trip-link`) | — |
-| S8 | As above: delete Kotiya 1 | — |
+| S8 | As above: delete Kotiya 1. **Built 2026-12-30** (`feat/kotiya-2-s8-delete`): Kotiya 1 code, tests, page text and the weekly sweep deleted; `RULES` keeps `addedPerStop` and `beachStay` | — |
 | E1 | Mark each ready trip's fixed parts in the data (stops, order, own nights, fixed things) and that extensions join only after the trip (RQ4) | RQ3, RQ4 |
 | E2 | Extensions as small modules from Kotiya 2.0's knowledge (all four at once, RQ3: wildlife, hill country, wellness, Coastal Living; Coastal Living as an extension before its own page, RQ5); each joined trip checked by Kotiya 2.0's checker (roads, season, nights at a stop, pace); only extensions that pass are shown, with the reason | E1, RQ3 |
 | E3 | Price: the extension's nights, car days and tickets at the ready trip rates (SQ2), shown as "Trip" + "Extension" = total | E2; money review |

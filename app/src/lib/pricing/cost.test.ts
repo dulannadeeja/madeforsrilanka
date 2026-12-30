@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import { COST_SETTINGS, VEHICLE_COSTS } from "@/db/price-keys";
 import { activityKm, tripCost, tripKm, type CostData } from "@/lib/trips/cost-info";
 import type { Day } from "@/lib/trips/days";
-import { planPrice, type PlannerTrip } from "@/lib/planner";
 import { costModelOn, driverStayRate, hireDayRate, optionSelling, paidKm, priceHire, priceTrip, transportCost, tripVehicle, withMargin, type TripCost } from "./index";
 import { coords, experiences, legs, settings, vehicles } from "./test-context";
 
@@ -104,14 +103,7 @@ describe("cost model: km of a trip", () => {
   });
 });
 
-describe("cost model: planner, things to do and car hire", () => {
-  it("the planner adds the beach and extras' km", () => {
-    const t: PlannerTrip = { slug: "x", name: "X", nights: 7, maxShort: 0, stops: "", included: [], adds: [], hard: [], hardInc: [], treatment: null,
-      cost: { km: 1000, tickets: [], addKm: { walk: 20 }, beach: { last: "kandy", east: false, legs: {} } } };
-    const p = planPrice({ who: "couple", level: "Simple", do: ["walk"] } as never, t, on, {}, VEHICLE_COSTS);
-    expect(p).toEqual(priceTrip({ adults: 2, level: "Simple", addOnIds: ["walk"], cost: { km: 1020, tickets: [], vehicles: VEHICLE_COSTS }, beachNights: 0, shorterBy: 0,
-      childAges: [], honeymoon: false, ayurvedaAddon: false, treatment: null }, 7, on, {}));
-  });
+describe("cost model: things to do and car hire", () => {
   it("a thing to do sells at cost + the things margin once a cost is entered", () => {
     const o = { priceFor2Usd: 90, extraPersonUsd: 30, costFor2Usd: 80, costExtraPersonUsd: 20 };
     expect(optionSelling(o, on)).toMatchObject({ priceFor2Usd: 92, extraPersonUsd: 23 });

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { getPlannerData } from "@/lib/data/planner";
-import { getMatchData } from "@/lib/data/match";
-import { chipThings, SPECIALS, type Special } from "@/lib/planner";
+import { chipThings, listedData as getPlannerData } from "@/lib/data/listed-trips.testdata";
+import { getCatalog } from "@/lib/data/catalog";
+import { SPECIALS, type Special } from "@/lib/planner";
 import TRIP_FLAGS from "@/db/seed/trip-flags.json";
 import MOCKUP from "@/db/seed/mockup-data.json";
 import THING_CHIPS from "@/db/seed/thing-chips.json";
@@ -13,7 +13,7 @@ import STOPS from "@/db/seed/stops.json";
 // chip_rank and open_instead (seed/trip-flags.json, seed/thing-chips.json, migration 0055) and the stops in places, stop_words and experiences.day_swap_* (migration 0056).
 describe("lists in data", () => {
   it("the trips carry the same lists the code had (2026-12-15)", async () => {
-    const D = await getPlannerData(), M = await getMatchData();
+    const D = await getPlannerData(), C = await getCatalog();
     const flagged = (f: string) => Object.values(D.trips).filter((t) => t.flags?.includes(f)).map((t) => t.slug).sort();
     expect(flagged("honeymoon-only")).toEqual(["honeymoon", "summer-honeymoon"]);
     expect(flagged("honeymoon-trip")).toEqual(["beach-romance", "honeymoon", "summer-honeymoon"]);
@@ -28,8 +28,8 @@ describe("lists in data", () => {
     expect(flagged("ayur-shortest")).toEqual(["slow-coast-healing"]);
     expect(Object.fromEntries(Object.values(D.trips).filter((t) => t.chip).map((t) => [t.chip, t.slug])))
       .toEqual({ surf: "surf-chill", birds: "wildlife-birds", train: "tea-hills-trains", ramayana: "ramayana-trail" });
-    // home reads the same flags
-    expect(M.trips.filter((t) => t.flags?.includes("family-named")).map((t) => t.slug).sort()).toEqual(flagged("family-named"));
+    // the catalog (home, trip lists) reads the same flags
+    expect(C.trips.filter((t) => t.flags?.includes("family-named")).map((t) => t.slug).sort()).toEqual(flagged("family-named"));
   }, 120_000);
 
   it("the things carry the same chips and swaps the code had (2026-12-15)", async () => {
@@ -68,7 +68,7 @@ describe("lists in data", () => {
 
   it("the engine code names no trip: a new trip needs no code change", async () => {
     const D = await getPlannerData(), slugs = Object.keys(D.trips).filter((s) => s !== "honeymoon"); // "honeymoon" is also the group's id
-    for (const f of ["src/lib/match.ts", "src/lib/planner.ts", "src/lib/trips/liking.ts", "src/lib/kotiya-rules.ts", "src/components/planner/Planner.tsx"]) {
+    for (const f of ["src/lib/planner.ts", "src/lib/kotiya-rules.ts", "src/components/planner/Planner.tsx"]) {
       const code = readFileSync(f, "utf8").split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*\*)/.test(l)).join("\n");
       expect(slugs.filter((s) => code.includes(`"${s}"`)), f).toEqual([]);
     }

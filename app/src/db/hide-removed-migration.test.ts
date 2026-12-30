@@ -7,7 +7,7 @@ import { migrate } from "drizzle-orm/pglite/migrator";
 import * as t from "./schema";
 import { seed } from "./seed/seed";
 import { getThings } from "@/lib/data/things";
-import { getPlannerData } from "@/lib/data/planner";
+import { getCatalog } from "@/lib/data/catalog";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
 import { quote } from "@/lib/booking/quote";
 
@@ -43,8 +43,12 @@ it("the removed products are not listed, not offered as new add-ons, and a saved
     expect(things.things.find((x) => x.id === id), `${id} listed`).toBeUndefined();
     expect(things.names[id], `${id} name kept`).toBeTruthy();
   }
-  const D = await getPlannerData();
-  for (const [slug, tr] of Object.entries(D.trips)) for (const id of REMOVED) expect(tr.adds, `${slug} offers ${id}`).not.toContain(id);
+  const C = await getCatalog();
+  for (const { slug } of C.trips) {
+    const tr = (await getTripDetail(slug)) as TripDetail, adds = tr.routes.flatMap((r) => r.days.flatMap((d) => d.addOns));
+    // the trip page offers an extra only when it is live (`experiences[id].hidden`)
+    for (const id of REMOVED) if (adds.includes(id)) expect(tr.experiences[id]?.hidden, `${slug} offers ${id}`).toBe(true);
+  }
 
   // A saved plan that already adds the Kandy dance show still shows and prices it.
   const trip = (await getTripDetail("the-classic")) as TripDetail;

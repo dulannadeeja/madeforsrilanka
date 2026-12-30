@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getPlannerData } from "@/lib/data/planner";
+import { getCatalog } from "@/lib/data/catalog";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
 import { derive, planFromQuery } from "./plan";
 import { dayLoad, type LoadData } from "./day-load";
@@ -8,8 +8,8 @@ import { dayLoad, type LoadData } from "./day-load";
 // The one exception, the move to the extra beach nights, is not a trip day, so it is not here.
 describe("long drives only on an airport day (Dulan, 2026-12-14)", () => {
   it("no planned day of any trip or route is too long, except the landing day and the drive to the airport", async () => {
-    const P = await getPlannerData(), bad: string[] = [];
-    for (const slug of Object.keys(P.trips)) {
+    const C = await getCatalog(), bad: string[] = [];
+    for (const { slug } of C.trips) {
       const t = (await getTripDetail(slug)) as TripDetail;
       const ld: LoadData = { legs: t.legs, coords: t.coords, things: t.experiences, points: t.costData?.acts };
       for (const r of t.routes) {
