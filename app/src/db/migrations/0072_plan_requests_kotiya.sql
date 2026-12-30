@@ -1,0 +1,1 @@
+ALTER TABLE "plan_requests" ALTER COLUMN "trip_slug" DROP NOT NULL;

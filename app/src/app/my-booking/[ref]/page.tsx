@@ -55,7 +55,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           <div className="flex justify-between gap-3 py-2 font-semibold"><dt>{tm("total")}</dt><dd className="tabular-nums">{formatMoney(b.totalUsd)}</dd></div></dl>
         {b.driverGuideWish && <p className="text-small text-mute">{tg("wish", { wish: b.driverGuideWish })}</p>}
         {reqs.map((q) => <p key={q.id} className="mt-2 whitespace-pre-line rounded-[14px] bg-tint p-3">{tg("yourRequest", { text: q.text })}</p>)}
-        {b.kind === "trip" && b.arrivalDate && b.status !== "cancelled" && <Link href={`/my-booking/${b.ref}/trip?t=${encodeURIComponent(sp.t!)}`}
+        {b.kind === "trip" && b.tripSlug && b.arrivalDate && b.status !== "cancelled" && <Link href={`/my-booking/${b.ref}/trip?t=${encodeURIComponent(sp.t!)}`}
           className="mt-3 inline-flex min-h-[54px] items-center gap-2 rounded-full bg-ink px-6 text-[17px] font-medium text-white">{tm("dayByDay")} <Icon name="chev" size={16} /></Link>}
       </section>
       {due && due.method === "payhere" && <section className="grid gap-2 rounded-[24px] bg-card p-5">
