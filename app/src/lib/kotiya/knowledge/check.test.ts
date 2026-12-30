@@ -62,9 +62,9 @@ describe("checkKnowledge", () => {
     }
   });
 
-  it("stayHasNoPlace: the 2 things that happen where the guest stays have no place; one with a point or stop fails", () => {
+  it("stayHasNoPlace: the 3 things that happen where the guest stays have no place; one with a point or stop fails", () => {
     const stays = Object.values(K.things).filter((x) => x.placeKind === "stay").map((x) => x.id).sort();
-    expect(stays).toEqual(["vesak-lantern-festival", "yoga-class-lanka"]);
+    expect(stays).toEqual(["ayurveda-at-hotel", "vesak-lantern-festival", "yoga-class-lanka"]);
     for (const extra of [{ lat: 7.29, lng: 80.64 }, { driveStop: "kandy" }]) {
       const k = copy();
       Object.assign(k.things["yoga-class-lanka"], extra);

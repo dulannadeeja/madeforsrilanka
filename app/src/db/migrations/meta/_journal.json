@@ -512,6 +512,13 @@
       "when": 1798596202447,
       "tag": "0072_plan_requests_kotiya",
       "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1798634895573,
+      "tag": "0073_extensions_stops_treatment",
+      "breakpoints": true
     }
   ]
 }

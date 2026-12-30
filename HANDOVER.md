@@ -1,8 +1,13 @@
-# Handover: MadeForSriLanka (2026-12-29)
+# Handover: MadeForSriLanka (2026-12-30)
 
 For the next Claude session (or person). Read this first, then `AGENTS.md`, then `app/AGENTS.md`.
 
-## 0. Stop point (2026-12-29, read first)
+## 0. Stop point (2026-12-30, read first)
+
+- **Open PRs:** the stacked chain #126 and #128–#141 (switchover S1–S8; merge in order, Dulan merges). Vercel fails on every PR because Neon is over its quota (Dulan's job).
+- **Extensions** (`feat/kotiya-2-e-extensions`, on top of S8): EQ1–EQ9 answered (decisions.md 2026-12-30). E1 built (`lib/trips/extensions.ts`). **E2a built**: Ahangama and Hiriketiya are trip-page stops, and the sample "Ayurveda treatment at your hotel" (seed + migration 0073). **Next: E2b**, the extension days in `derive` (`ext=` link, priced like added nights), then the per-month choice checked by Kotiya 2.0, then E3 (price split, money review) and E4 (buttons and words).
+
+### Earlier stop point (2026-12-29)
 
 Dulan stopped the work here and asked for a handover to the next agent. Where things are:
 

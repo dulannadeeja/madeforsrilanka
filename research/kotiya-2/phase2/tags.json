@@ -602,6 +602,12 @@
    "tea": "primary",
    "easy": "secondary",
    "noclimb": "secondary"
+  },
+  "ayurveda-at-hotel": {
+   "ayur": "primary",
+   "tea": "secondary",
+   "easy": "secondary",
+   "noclimb": "secondary"
   }
  }
 }

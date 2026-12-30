@@ -45,9 +45,9 @@ describe("lists in data", () => {
   it("the stops from the database carry the same lists the code had (2026-12-15)", async () => {
     await getPlannerData(); // loads the database, and the stops with it (getDb)
     const sorted = (x: readonly string[]) => [...x].sort();
-    expect(sorted(BEACH)).toEqual(["arugam", "bentota", "galle", "hikkaduwa", "mirissa", "tangalle", "trinco"]);
+    expect(sorted(BEACH)).toEqual(["ahangama", "arugam", "bentota", "galle", "hikkaduwa", "hiriketiya", "mirissa", "tangalle", "trinco"]); // + Ahangama and Hiriketiya (Dulan 2026-12-30, EQ9; no extra beach nights)
     expect({ south: [...BEACH_ORDER.south], east: [...BEACH_ORDER.east] }).toEqual({ south: ["mirissa", "galle", "hikkaduwa"], east: ["trinco", "arugam"] });
-    expect(sorted(SW_BEACH)).toEqual(["bentota", "galle", "hikkaduwa", "mirissa", "tangalle"]);
+    expect(sorted(SW_BEACH)).toEqual(["ahangama", "bentota", "galle", "hikkaduwa", "hiriketiya", "mirissa", "tangalle"]);
     expect(sorted(EAST_STOPS)).toEqual(["arugam", "trinco"]);
     expect(sorted(HILL_STOPS)).toEqual(["ella", "nuwara"]);
     expect(PLACE_WORDS.map((w) => w.join(":"))).toEqual(STOPS.words.map((w) => w.join(":"))); // in order: the first match wins

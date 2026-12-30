@@ -120,10 +120,16 @@ export async function seed(db: Db) {
       rows.push({ id, name: v[0], lat: v[1], lng: v[2] });
     }
     // Stops: kind, coast and extra-night order on the place, the day words in order (Dulan, 2026-12-15: stops in the database)
-    for (const [id, s] of Object.entries(STOPS.stops as Record<string, { kind: string; coast?: string; extraNights?: number }>)) {
-      const r = rows.find((x) => x.id === id);
-      if (!r) throw new Error(`stops.json: stop ${id} is not a place`);
-      Object.assign(r, { stopKind: s.kind, coast: s.coast ?? null, extraNights: s.extraNights ?? null });
+    // Ahangama and Hiriketiya (Kotiya 2.0 launch stops, trip-page stops since Dulan 2026-12-30, EQ9; migration 0073) get their stop
+    // kind after the Kotiya 2.0 loop below, as on the live database, where 0061 made them places before 0073 made them stops.
+    const LATE_STOPS = ["ahangama", "hiriketiya"];
+    const stopKinds = Object.entries(STOPS.stops as Record<string, { kind: string; coast?: string; extraNights?: number }>);
+    const setStopKind = ([, s]: (typeof stopKinds)[number], r: (typeof rows)[number]) => Object.assign(r, { stopKind: s.kind, coast: s.coast ?? null, extraNights: s.extraNights ?? null });
+    for (const e of stopKinds) {
+      if (LATE_STOPS.includes(e[0])) continue;
+      const r = rows.find((x) => x.id === e[0]);
+      if (!r) throw new Error(`stops.json: stop ${e[0]} is not a place`);
+      setStopKind(e, r);
     }
     // Kotiya 2.0 launch stops (kotiya2/stops.json): the 7 new ones become places; all 24 get nights, roles, max_strict and cluster. The migration 0061 does the same.
     for (const [id, s] of Object.entries(K2STOPS)) {
@@ -135,6 +141,11 @@ export async function seed(db: Db) {
         // Ahangama's old town point (80.37) becomes the approved draft point (5.973, 80.364), as migration 0065.
         if (id === "ahangama") Object.assign(r, { lat: s.lat, lng: s.lng });
       } else rows.push({ id, name: s.name, lat: s.lat, lng: s.lng, coast: s.coast, regionId: s.region, status: "live", ...k2 });
+    }
+    for (const e of stopKinds.filter(([id]) => LATE_STOPS.includes(id))) {
+      const r = rows.find((x) => x.id === e[0]);
+      if (!r) throw new Error(`stops.json: stop ${e[0]} is not a place`);
+      setStopKind(e, r);
     }
     // Kotiya 2.0 regions: each stop gets its region and the stay role (regions.json)
     const regionRows = Object.entries(REGIONS.regions as Record<string, { name: string; kind: string; stops: string[] }>);

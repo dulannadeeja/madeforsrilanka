@@ -10,7 +10,8 @@ import STOPS from "./seed/stops.json";
 import REGIONS from "./seed/regions.json";
 import K2STOPS from "./seed/kotiya2/stops.json";
 
-const OLD17 = Object.keys(STOPS.stops);
+const LATE = ["ahangama", "hiriketiya"]; // trip-page stops since 0073 (Dulan 2026-12-30, EQ9), not Phase 1 stops
+const OLD17 = Object.keys(STOPS.stops).filter((x) => !LATE.includes(x));
 const NEW7 = ["ahangama", "hiriketiya", "pasikudah", "kalpitiya", "haputale", "kitulgala", "wilpattu"];
 // the region names 0060 itself writes: INSERT INTO "regions" (...) VALUES ('id','Name','kind'),...
 const NAMES60 = (): Record<string, string> => {
@@ -103,8 +104,8 @@ it("0061 loads the approved knowledge: the seed and the migration give the same 
   const n = async (tbl: string, where = "true") => Number((await pg.query<{ n: string }>(`SELECT count(*) AS n FROM ${tbl} WHERE ${where}`)).rows[0].n);
 
   expect(await n("places", "stay_kind IS NOT NULL")).toBe(24);
-  expect(await n("places", "stop_kind IS NOT NULL")).toBe(17); // Kotiya 1 still sees only its 17 stops
-  expect(await n("places", `stop_kind IS NOT NULL AND id IN (${NEW7.map((x) => `'${x}'`).join(",")})`)).toBe(0);
+  expect(await n("places", "stop_kind IS NOT NULL")).toBe(19); // the trip page's 17 stops + Ahangama and Hiriketiya (0073)
+  expect(await n("places", `stop_kind IS NOT NULL AND id IN (${NEW7.filter((x) => !LATE.includes(x)).map((x) => `'${x}'`).join(",")})`)).toBe(0);
   expect(await n("places", "stay_kind IS NOT NULL AND (region_id IS NULL OR min_nights IS NULL OR ideal_nights IS NULL OR max_nights IS NULL OR cardinality(roles) = 0)")).toBe(0);
   expect(await n("location_months")).toBe(288);
   expect(await n("regions")).toBe(8);
@@ -131,6 +132,8 @@ it("0061 loads the approved knowledge: the seed and the migration give the same 
   const replay62 = async () => { for (const s of m62) await pg.exec(s); };
   const m67 = sqlOf(/^0067_.*\.sql$/);
   const replay67 = async () => { for (const s of m67) await pg.exec(s); };
+  const m73 = sqlOf(/^0073_.*\.sql$/);
+  const replay73 = async () => { for (const s of m73) await pg.exec(s); };
 
   // Replay on the seeded database: nothing changes, twice.
   await replay(); expect(await snap()).toBe(seeded);
@@ -156,7 +159,7 @@ it("0061 loads the approved knowledge: the seed and the migration give the same 
     DELETE FROM hotels WHERE place_id IN (${NEW});
     DELETE FROM experiences WHERE id = 'polhena-snorkel';
     DELETE FROM places WHERE id IN ('hiriketiya','pasikudah','kalpitiya','wilpattu');
-    UPDATE places SET stay_kind = NULL, coast = NULL, region_id = NULL, cluster_id = NULL, roles = '{}', min_nights = NULL, ideal_nights = NULL, max_nights = NULL, max_strict = false WHERE id IN ('ahangama','haputale','kitulgala'); -- already towns for the own-hotel check
+    UPDATE places SET stay_kind = NULL, coast = NULL, region_id = NULL, cluster_id = NULL, roles = '{}', min_nights = NULL, ideal_nights = NULL, max_nights = NULL, max_strict = false, stop_kind = NULL WHERE id IN ('ahangama','haputale','kitulgala'); -- already towns for the own-hotel check
     DELETE FROM regions WHERE id = 'north-west';
     UPDATE regions SET name = 'Rainforest' WHERE id = 'rainforest';
     UPDATE places SET stay_kind = NULL, cluster_id = NULL, roles = ARRAY['stay'], min_nights = NULL, ideal_nights = NULL, max_nights = NULL, max_strict = false WHERE id IN (${OLD});`);
@@ -164,6 +167,7 @@ it("0061 loads the approved knowledge: the seed and the migration give the same 
   await replay(); await replay();
   await replay62(); await replay62(); // 0061 puts back the old limits; 0062 widens them
   await replay67(); await replay67(); // 0061 puts back the old order of Summer on the Other Shore; 0067 the new one
+  await replay73(); await replay73(); // 0073: Ahangama and Hiriketiya become trip-page stops, the hotel treatment's tags (Dulan 2026-12-30)
   expect(await snap()).toBe(seeded);
 }, 120_000);
 

@@ -11,7 +11,7 @@ import { BEACH, setStops, stopData, type StopData } from "./stops";
 
 // Stops in the database (Dulan, 2026-12-15): places.stop_kind, coast, extra_nights; stop_words; experiences.day_swap_to, day_swap_months.
 describe("stops in the database", () => {
-  it("migration 0056 fills the live rows with what the seed gives a new database", async () => {
+  it("migrations 0056 and 0073 fill the live rows with what the seed gives a new database", async () => {
     const pg = new PGlite(), db = drizzle(pg, { schema });
     await migrate(db, { migrationsFolder: "src/db/migrations" });
     await seed(db);
@@ -24,8 +24,9 @@ describe("stops in the database", () => {
     // the live database before 0056: no stop columns, no words, no swaps; then 0056's fill
     await pg.exec(`UPDATE places SET stop_kind = NULL, coast = NULL, extra_nights = NULL; DELETE FROM stop_words; UPDATE experiences SET day_swap_to = NULL, day_swap_months = NULL;`);
     expect(Object.keys((await readStops(db)).stops)).toEqual([]);
-    for (let i = 0; i < 2; i++) // safe to run twice
-      for (const s of readFileSync("src/db/migrations/0056_stops_in_db.sql", "utf8").split("--> statement-breakpoint")) if (s.trim() && !/CREATE TABLE|ALTER TABLE/.test(s)) await pg.exec(s);
+    for (const f of ["0056_stops_in_db.sql", "0073_extensions_stops_treatment.sql"]) // 0073: Ahangama and Hiriketiya (Dulan 2026-12-30)
+      for (let i = 0; i < 2; i++) // each safe to run twice
+        for (const s of readFileSync(`src/db/migrations/${f}`, "utf8").split("--> statement-breakpoint")) if (s.trim() && !/CREATE TABLE|ALTER TABLE/.test(s)) await pg.exec(s);
     expect(await readStops(db)).toEqual(fromSeed);
     // a live database without one of the stops: the migration stops with an error, never plans with fewer stops
     await pg.exec(`UPDATE places SET stop_kind = NULL; DELETE FROM stop_words; UPDATE experiences SET day_swap_to = NULL, day_swap_months = NULL; UPDATE places SET id = id || '-old' WHERE id = 'tangalle';`);
