@@ -609,3 +609,23 @@ export const ruleVersions = pgTable("rule_versions", {
   by: text("by").notNull(),
   at: timestamp("at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/**
+ * Kotiya 2.0's published knowledge (WP2-01; Dulan 2026-12-29, "Only on Publish"): one row per knowledge version,
+ * never changed or deleted (trigger in migration 0070). `data` is the knowledge as JSON text, kept as text (not jsonb)
+ * so its key order, and so the planner's order of work, stays exactly as published. `version` is its content hash.
+ */
+export const knowledgeSnapshots = pgTable("knowledge_snapshots", {
+  version: text("version").primaryKey(),
+  data: text("data").notNull(),
+  format: smallint("format").notNull(), // the shape of the knowledge (KNOWLEDGE_FORMAT in lib/kotiya/knowledge/publish.ts)
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [check("knowledge_snapshots_version_check", sql`${t.version} ~ '^[0-9a-f]{12}$'`)]);
+
+/** Every publish, newest last: the knowledge Kotiya 2.0 plans from is the version of the last row. Never changed. */
+export const knowledgePublishes = pgTable("knowledge_publishes", {
+  id: serial("id").primaryKey(),
+  version: text("version").notNull().references(() => knowledgeSnapshots.version),
+  by: text("by").notNull(), // who published (a role or a first name; no contact details)
+  at: timestamp("at", { withTimezone: true }).notNull().defaultNow(),
+});
