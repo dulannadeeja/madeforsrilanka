@@ -35,7 +35,7 @@ One branch and one pull request each; golden grid and `npm run check` at every s
 | --- | --- | --- |
 | S1 | WP2 ticket 1, published knowledge (built) | — |
 | S2 | Kotiya 2.0 on the server: one server action plans from the published knowledge, with a 5-second limit; every answer saved for 30 days (WP2 ticket 3, Dulan 2026-12-29) with an id. **Built 2026-12-30:** `POST /api/kotiya/plan`, `lib/kotiya/serve/serve.ts`, table `kotiya_answers` (migration 0071); no page calls it yet (S4/S5) | — |
-| S3 | Price an itinerary on the server (money rules get their tests and a money review): the same `price_settings` and hotel levels as ready trips | — |
+| S3 | Price an itinerary on the server (money rules get their tests and a money review): the same `price_settings` and hotel levels as ready trips. **Built 2026-12-30:** `lib/pricing/itinerary.ts` (`priceItinerary`, rates `getItineraryRates`); every ready trip priced both ways gives the same lines; Ayurveda: each planned treatment (Dulan 2026-12-30) | — |
 | S4 | The "Your trip" page `/your-trip/<id>`: days, stays, map, price; Book and "Send me this plan" from the saved plan (the price is checked again on the server, never taken from the browser) | — |
 | S5 | `/plan` shows Kotiya 2.0's options (the same questions, the answers Kotiya 2.0 takes) | `lib/planner.ts` planning parts, `lib/data/planner.ts`, `liking.ts` planner parts, their tests |
 | S6 | Home cards from Kotiya 2.0 (no nights: it plans per route) | `lib/match.ts`, `lib/data/match.ts`, the freeze test, `src/sweep/` |
