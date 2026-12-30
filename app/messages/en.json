@@ -2572,6 +2572,13 @@
     "group": "For {group}. To change it, change your answers.",
     "book": "Book this trip",
     "seePrice": "See the price",
-    "oneThing": "one thing you picked"
+    "oneThing": "one thing you picked",
+    "nightAdded": "{n} nights in {place} ({added} added)",
+    "addNight": "+ Add a night in {place} · <money></money>",
+    "removeNight": "Remove the added night",
+    "addThing": "+ Add {thing} · <money></money>",
+    "addThingFree": "+ Add {thing} · free with your guide",
+    "takeOut": "Take out",
+    "addedByYou": "Added by you"
   }
 }

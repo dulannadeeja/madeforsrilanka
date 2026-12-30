@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { getYourTrip } from "@/lib/data/your-trip";
-import { quote } from "@/lib/booking/quote";
+import { getYourTrip, offerDays } from "@/lib/data/your-trip";
+import { lkDate } from "@/lib/booking/quote";
+import { quoteFrom } from "@/lib/booking/plan-quote";
 import { getRender } from "@/i18n/say-server";
 import { driveTime } from "@/lib/trips/days";
 import { SLOTS } from "@/lib/trips/day-order";
@@ -13,6 +14,7 @@ import { Money } from "@/components/ui/Money";
 import { SendPlan } from "@/components/booking/SendPlan";
 import { BarOn } from "@/components/ui/BarOn";
 import { rooms } from "@/lib/pricing/trip";
+import { changesQuery, MAX_ADDED, nightStays, type PlanChanges } from "@/lib/booking/plan-changes";
 
 export const dynamic = "force-dynamic"; // a saved plan: always read fresh, never cached for others
 
@@ -28,7 +30,8 @@ const LEVELS = ["Simple", "Boutique", "Luxury"] as const;
 /** "Your trip" (switchover S4b; DESIGN.md "Your trip"): a trip Kotiya 2.0 made, like a ready trip page. */
 export default async function YourTripPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<SP> }) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);
-  const o = Number(one(sp.o) || "0"), Y = await getYourTrip(id, o);
+  const spq = new URLSearchParams(Object.entries(sp).flatMap(([k, v]) => (v === undefined ? [] : [[k, one(v)]])));
+  const o = Number(one(sp.o) || "0"), Y = await getYourTrip(id, o, spq);
   const [t, tk, tl, tdr, td, r] = await Promise.all([getTranslations("YourTrip"), getTranslations("Kotiya2"), getTranslations("Levels"), getTranslations("Drive"), getTranslations("Trip.Days"), getRender()]);
   if (!Y) return (
     <div className="mx-auto max-w-[640px] px-4 py-16 text-center">
@@ -38,18 +41,32 @@ export default async function YourTripPage({ params, searchParams }: { params: P
     </div>);
   // the guest's choices stay in the address, so the page, Book and "Send me this plan" price the same plan
   const choice = { level: one(sp.level), rooms: one(sp.rooms), own: one(sp.own) };
-  const link = (c: Partial<typeof choice> & { o?: number }) => {
+  const link = (c: Partial<typeof choice> & { o?: number; ch?: PlanChanges }) => {
     const u = new URLSearchParams({ o: String(c.o ?? o) }), m = { ...choice, ...c };
     if (m.level) u.set("level", m.level);
     if (m.rooms) u.set("rooms", m.rooms);
     if (m.own === "1") u.set("own", "1");
+    // another option is another trip: its own changes start empty
+    for (const [k, v] of Object.entries(changesQuery(c.ch ?? (c.o === undefined || c.o === o ? Y.changes : { xn: {}, adds: [] })))) u.set(k, v);
     return `/your-trip/${id}?${u}`;
   };
-  const Q = await quote(new URLSearchParams({ plan: id, ...Object.fromEntries(new URL(link({}), "http://x").searchParams) }).toString());
+  const href = (ch: PlanChanges) => link({ ch }), priceQ = (h: string) => new URLSearchParams({ plan: id, ...Object.fromEntries(new URL(h, "http://x").searchParams) }).toString();
+  const minDate = lkDate(14), qOf = (h: string) => quoteFrom(Y.ctx, new URLSearchParams(priceQ(h)), minDate);
+  const Q = qOf(link({}));
+  // "Make it yours" (S4c): each button shows what it adds, priced by the same quote as Book
+  const C = Y.changes, moreNight = (i: number): PlanChanges => ({ ...C, xn: { ...C.xn, [i]: (C.xn[i] ?? 0) + 1 } });
+  const lessNight = (i: number): PlanChanges => { const xn = { ...C.xn }; if (xn[i] > 1) xn[i]--; else delete xn[i]; return { ...C, xn }; };
+  const withAdd = (id2: string): PlanChanges => ({ ...C, adds: [...C.adds, id2] }), without = (id2: string): PlanChanges => ({ ...C, adds: C.adds.filter((x) => x !== id2) });
+  const nightIdx = nightStays(Y.base).filter((i) => (C.xn[i] ?? 0) < MAX_ADDED);
+  // an extra is offered only where Kotiya's checks find a day for it, without pushing out one already added
+  const offerDay = offerDays(Y.ctx, C, (x) => !!Y.thingName(x));
+  const offers = [...offerDay.keys()];
+  const delta = Object.fromEntries([...nightIdx.map((i) => ["n" + i, moreNight(i)] as const), ...offers.map((x) => ["a" + x, withAdd(x)] as const)]
+    .map(([k, ch]) => [k, (qOf(href(ch))?.total ?? 0) - (Q?.total ?? 0)] as const));
   const { it } = Y, people = Y.saved.answers.ages.length;
   // which stay each day starts (Day 1 starts the first stay; the last day flies home)
-  const stayOf: (typeof it.stays[number] | null)[] = [];
-  for (const s of it.stays) { stayOf.push(s); for (let i = 1; i < s.nights; i++) stayOf.push(null); }
+  const stayOf: number[] = []; // the stay index a day starts, else -1
+  it.stays.forEach((s, k) => { stayOf.push(k); for (let i = 1; i < s.nights; i++) stayOf.push(-1); });
   const notes = Y.notes;
   const own = choice.own === "1", level = LEVELS.find((l) => l === choice.level) ?? "Simple";
   // rooms as the price counts them: from half the adults (rounded up) to one each; the lit one is the priced one
@@ -76,17 +93,26 @@ export default async function YourTripPage({ params, searchParams }: { params: P
           </div>}
           <div className="mt-2">
             {it.days.map((d, i) => {
-              const s = stayOf[i], last = i === it.days.length - 1;
+              const k = stayOf[i] ?? -1, s = k >= 0 ? it.stays[k] : null, last = i === it.days.length - 1, more = C.xn[k] ?? 0;
               const move = d.from && d.driveMin ? (d.trainMin ? t("train", { time: driveTime(d.driveMin + d.trainMin, tdr) }) : t("drive", { time: driveTime(d.driveMin, tdr) })) : "";
               return <FoldingDay key={d.n} number={d.n} label={t("day", { n: d.n }) + " · " + Y.placeName(d.stop)} subtitle={move || undefined} open={i === 0}>
-                {d.items.filter((x) => x.kind !== "free").map((x, j) => <p key={j} className="grid gap-0.5">
+                {d.items.filter((x) => x.kind !== "free").map((x, j) => { const mine = C.adds.includes(x.thing); return <p key={j} className="grid gap-0.5">
                   {SLOTS.includes(x.slot as never) && <small className="text-small font-semibold uppercase text-mute">{td("slot", { slot: x.slot })}</small>}
                   <span>{Y.thingName(x.thing)}</span>
-                  <small className="text-small text-mute">{t(Y.words.get(x.thing) ?? "free")}{x.kind === "extra" ? " · " + t("extra") : ""}</small>
-                </p>)}
+                  <small className="text-small text-mute">{t(Y.words.get(x.thing) ?? "free")}{mine ? " · " + t("addedByYou") : x.kind === "extra" ? " · " + t("extra") : ""}</small>
+                  {mine && <Link href={href(without(x.thing))} scroll={false} className="tap inline-flex min-h-[44px] items-center font-medium underline">{t("takeOut")}</Link>}
+                </p>; })}
+                {offers.filter((x) => offerDay.get(x) === d.n).map((x) => <Link key={x} href={href(withAdd(x))} scroll={false}
+                  className="inline-flex min-h-[44px] w-fit items-center rounded-full px-4 text-[15px] font-medium shadow-[inset_0_0_0_1.5px_var(--color-ink)]">
+                  {delta["a" + x] > 0 ? t.rich("addThing", { thing: Y.thingName(x), money: () => <Money usd={delta["a" + x]} /> }) : t("addThingFree", { thing: Y.thingName(x) })}</Link>)}
                 {/* free time, or a day with nothing planned (not the drive to the airport or the flight home) */}
                 {!d.items.some((x) => x.kind !== "free") && !last && d.stop !== "airport" && <p className="text-mute">{td("freeTime", { place: Y.placeName(d.stop) })}</p>}
-                {(s || last) && <p className="text-small text-mute">{t("night", { n: last ? 0 : s!.nights, place: Y.placeName(s?.stop ?? d.stop) })}</p>}
+                {(s || last) && <p className="text-small text-mute">{more && s ? t("nightAdded", { n: s.nights, place: Y.placeName(s.stop), added: more }) : t("night", { n: last ? 0 : s!.nights, place: Y.placeName(s?.stop ?? d.stop) })}</p>}
+                {s && !last && nightStays(Y.base).includes(k) && <div className="flex flex-wrap gap-2">
+                  {more < MAX_ADDED && <Link href={href(moreNight(k))} scroll={false} className="inline-flex min-h-[44px] items-center rounded-full px-4 text-[15px] font-medium shadow-[inset_0_0_0_1.5px_var(--color-ink)]">
+                    {t.rich("addNight", { place: Y.placeName(s.stop), money: () => <Money usd={delta["n" + k] ?? 0} /> })}</Link>}
+                  {more > 0 && <Link href={href(lessNight(k))} scroll={false} className="tap inline-flex min-h-[44px] items-center font-medium underline">{t("removeNight")}</Link>}
+                </div>}
               </FoldingDay>;
             })}
           </div>

@@ -23,6 +23,8 @@ export type ItineraryGuest = {
   /** Ayurveda is a tile (or ticked): a ready trip's optional treatment is priced, as on its trip page (ayx). */
   ayurveda?: boolean;
   arrival?: string | null;
+  /** Extras the guest added ("Make it yours", S4c): their "On your trip" price (Dulan 2026-12-30), never a ticket. */
+  adds?: string[];
 };
 
 /** A ready trip's treatment package (trips.treatment_*), and whether it is an option (treatment-optional). */
@@ -56,12 +58,14 @@ function plannedThings(it: Itinerary) {
  * trip keeps its trip page's way for its own things: its own included things are their tickets (some are free there)
  * and the extras the guest added are their "On your trip" prices.
  */
-function pricedThings(it: Itinerary, r: ItineraryRates) {
-  const src = it.source, ready = src.kind === "ready";
+function pricedThings(it: Itinerary, r: ItineraryRates, adds: string[] = []) {
+  const src = it.source, ready = src.kind === "ready", mine = new Set(adds);
   const own = new Set(src.kind === "ready" ? (r.readyIncluded[src.trip] ?? []) : []);
   const tickets: TicketPrice[] = [], addOnIds: string[] = [];
   for (const [id, kind] of plannedThings(it)) {
-    if (ready && kind === "extra") addOnIds.push(id);
+    if (mine.has(id)) {
+      if (r.experiences[id]) addOnIds.push(id);
+    } else if (ready && kind === "extra") addOnIds.push(id);
     else if (ready && own.has(id)) {
       if (r.tickets[id]) tickets.push(r.tickets[id]);
     }
@@ -76,8 +80,8 @@ function pricedThings(it: Itinerary, r: ItineraryRates) {
  * (its ticket is in the price), `price` (its "On your trip" price is in the price) or `free` (nothing to pay, also a
  * ticket or price of USD 0 for this group).
  */
-export function thingWords(it: Itinerary, r: ItineraryRates, ages: number[]): Map<string, "ticket" | "price" | "free"> {
-  const { tickets, addOnIds } = pricedThings(it, r), out = new Map<string, "ticket" | "price" | "free">();
+export function thingWords(it: Itinerary, r: ItineraryRates, ages: number[], adds: string[] = []): Map<string, "ticket" | "price" | "free"> {
+  const { tickets, addOnIds } = pricedThings(it, r, adds), out = new Map<string, "ticket" | "price" | "free">();
   const adults = ages.filter((a) => a >= ADULT_FROM).length, kids = ages.filter((a) => a < ADULT_FROM);
   const ticketed = new Set(tickets.filter((k) => ticketCost(k, adults, kids) > 0).map((k) => k.id));
   const added = new Set(addOnIds.filter((id) => experiencePrice(r.experiences[id], ages.length) > 0));
@@ -100,7 +104,7 @@ export function itineraryKm(it: Itinerary, data: CostData): number {
 export function itineraryPlan(it: Itinerary, g: ItineraryGuest, r: ItineraryRates): TripPlan {
   const adults = g.ages.filter((a) => a >= ADULT_FROM).length;
   if (!adults) throw new RangeError("A trip needs at least one adult (18 or older)");
-  const { tickets, addOnIds } = pricedThings(it, r);
+  const { tickets, addOnIds } = pricedThings(it, r, g.adds);
   const peak = peakNights(g.arrival ?? it.start, it.totalNights);
   // A ready trip keeps its treatment package (its rates); a built trip prices a treatment as the thing it plans.
   const rt = it.source.kind === "ready" ? r.treatments[it.source.trip] : undefined;

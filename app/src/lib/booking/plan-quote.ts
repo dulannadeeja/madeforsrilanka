@@ -10,6 +10,8 @@ import type { Db } from "@/lib/kotiya/knowledge/load";
 import { getSavedPlan } from "@/lib/kotiya/serve/serve";
 import { costModelOn, depositUsd, driverStayRate, type HotelLevel } from "@/lib/pricing";
 import { priceItinerary, type ItineraryRates } from "@/lib/pricing/itinerary";
+import { changesQuery, readChanges, withChanges } from "./plan-changes";
+import { planChecks } from "./plan-fit";
 import { lineText, vehicleText } from "@/lib/trips/lines";
 import { P } from "@/i18n/phrase";
 import type { Quote } from "./quote";
@@ -25,20 +27,37 @@ async function withCosts(r: ItineraryRates): Promise<ItineraryRates> {
   return { ...r, experiences: Object.fromEntries(Object.entries(r.experiences).map(([id, x]) => [id, { ...x, ...(c.onTrip[id]?.[0] ?? c.dayTrip[id]?.[0] ?? {}) }])) };
 }
 
+/** A saved plan's option with everything its prices need, loaded once (a page prices many variants of it). */
+export type PlanContext = Awaited<ReturnType<typeof planContext>>;
+export async function planContext(id: string, o: number) {
+  if (!/^[a-z0-9]{12}$/.test(id) || !Number.isInteger(o) || o < 0) return null;
+  const db = (await getDb()) as unknown as Db, saved = await getSavedPlan(db, id), opt = saved?.result.options[o];
+  if (!saved || !opt) return null;
+  const [checks, rates] = await Promise.all([planChecks(db, saved.answers), getItineraryRates().then(withCosts)]);
+  /** The trip with the link's changes ("Make it yours", S4c): only what this trip allows and Kotiya's checks accept. */
+  const changed = (q: URLSearchParams) => {
+    const c = readChanges(q, opt.itinerary, opt.extras), nights = withChanges(opt.itinerary, { xn: c.xn, adds: [] }, opt.extras).it;
+    const ch = checks.forTrip(nights);
+    return withChanges(opt.itinerary, { xn: c.xn, adds: c.adds }, opt.extras, ch?.fits, ch?.slot);
+  };
+  return { id, o, saved, opt, rates, changed, live: checks.live };
+}
+
 export async function planQuote(q: URLSearchParams, minDate: string): Promise<Quote | null> {
-  const id = q.get("plan") ?? "", o = Number(q.get("o") ?? "0");
-  if (!Number.isInteger(o) || o < 0) return null;
-  const saved = await getSavedPlan((await getDb()) as unknown as Db, id);
-  const it = saved?.result.options[o]?.itinerary;
-  if (!saved || !it) return null;
+  const ctx = await planContext(q.get("plan") ?? "", Number(q.get("o") ?? "0"));
+  return ctx && quoteFrom(ctx, q, minDate);
+}
+
+/** The quote of one variant of a loaded plan: no database reads. */
+export function quoteFrom(ctx: NonNullable<PlanContext>, q: URLSearchParams, minDate: string): Quote | null {
+  const { id, o, saved, rates } = ctx, { it, changes } = ctx.changed(q);
   const a = saved.answers, ages = a.ages;
   const level = LEVELS.find((l) => l === q.get("level")) ?? "Simple";
   const own = q.get("own") === "1";
   const roomsAsked = Number(q.get("rooms"));
   const rooms = Number.isInteger(roomsAsked) && roomsAsked >= 1 && roomsAsked <= ages.length ? roomsAsked : undefined;
   const arrival = isoDate(q.get("from") ?? "");
-  const rates = await withCosts(await getItineraryRates());
-  const guest = { ages, level, rooms, honeymoon: a.who === "honeymoon", ownHotels: own, ayurveda: a.tiles.includes("ayur"), arrival };
+  const guest = { ages, level, rooms, honeymoon: a.who === "honeymoon", ownHotels: own, ayurveda: a.tiles.includes("ayur"), arrival, adds: changes.adds };
   let price;
   try {
     price = priceItinerary(it, guest, rates);
@@ -55,7 +74,7 @@ export async function planQuote(q: URLSearchParams, minDate: string): Promise<Qu
   for (const s of it.stays) perStop.set(s.stop, (perStop.get(s.stop) ?? 0) + s.nights);
   const ownStays: [string, number][] = own ? [...perStop] : [];
   // the exact choices, written the same way every time, so a held price applies only to this same plan (hold.ts)
-  const query = new URLSearchParams({ plan: id, o: String(o), level, ...(rooms ? { rooms: String(rooms) } : {}), ...(own ? { own: "1" } : {}), ...(pk ? { pk: String(pk) } : {}) }).toString();
+  const query = new URLSearchParams({ plan: id, o: String(o), level, ...(rooms ? { rooms: String(rooms) } : {}), ...(own ? { own: "1" } : {}), ...changesQuery(changes), ...(pk ? { pk: String(pk) } : {}) }).toString();
   const known = price.lines.every((l) => l.cost != null);
   return {
     kind: "trip", title: P("Quote.tripTitle", { name: it.name, n: price.nights }), lines, total: price.total, dueNow: depositUsd(price.total, rates.settings), payInFull: false,
