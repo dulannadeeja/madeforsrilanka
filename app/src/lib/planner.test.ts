@@ -285,7 +285,7 @@ describe("one engine with home", () => {
     }
     expect(wrong).toEqual([]);
     expect(n).toBe(ENGINE_SETS);
-  });
+  }, 120_000); // every feeling set × group × month: 30–33 s on GitHub's machines, past the 30 s default
   it("home shows Ayurveda trips only with the Ayurveda tile, honeymoon-only trips only to Honeymooners, like the planner", () => {
     expect(M.trips.filter((t: MatchTrip) => !tripAllowed(t, {})).map((t: MatchTrip) => t.slug)).toEqual(expect.arrayContaining(["honeymoon", "summer-honeymoon", "ayurveda-retreat"]));
     for (const fs of feels) for (const [, home] of GROUPS) for (const s of Object.values(SEASONS))
