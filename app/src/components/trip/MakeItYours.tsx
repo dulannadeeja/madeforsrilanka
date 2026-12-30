@@ -22,7 +22,7 @@ import { extKinds } from "@/lib/trips/extensions";
 
 export function PriceLines() {
   const formatMoney = useMoney(); // prices in the visitor's currency
-  const { price, heads, plan, t } = useTrip(), tk = useTranslations("Trip.Make"), r = useRender(formatMoney);
+  const { price, heads, plan, t, split } = useTrip(), tk = useTranslations("Trip.Make"), r = useRender(formatMoney);
   const o = { heads, up: plan.up, level: plan.level, changed: Object.keys(plan.hs).length, kids: plan.kids.length, stayRate: driverStayRate(t.settings) };
   return (
     <div>
@@ -31,6 +31,11 @@ export function PriceLines() {
           <div key={l.key} className="flex items-start justify-between gap-3 border-b border-line py-3"><dt><span className="block">{a}</span><small className="text-small text-mute">{b}</small></dt><dd className="shrink-0 tabular-nums">{formatMoney(l.amount)}</dd></div>
         ); })}
       </dl>
+      {/* "Trip" + "Extensions" = total (E3) */}
+      {split && <dl className="mt-3 grid gap-1 tabular-nums">
+        <div className="flex justify-between"><dt>{tk("splitTrip")}</dt><dd>{formatMoney(split.trip)}</dd></div>
+        <div className="flex justify-between"><dt>{tk("splitExt")}</dt><dd>+ {formatMoney(split.ext)}</dd></div>
+      </dl>}
       <div className="mt-3 flex items-center justify-between rounded-[16px] bg-lime px-4 py-3 text-[22px] font-medium"><span>{tk("total")}</span><span className="tabular-nums" data-total>{formatMoney(price.total)}</span></div>
       <p className="mt-2 text-small text-mute">{tk("aboutPP", { price: formatMoney(price.perPerson) })}</p>
       {/* Christmas–New Year hotel nights are priced at Book, from the arrival date (decisions.md 2026-12-11) */}

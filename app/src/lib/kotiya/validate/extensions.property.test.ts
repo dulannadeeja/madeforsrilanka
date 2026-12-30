@@ -29,15 +29,17 @@ describe("every trip with each extension, in every month, through the checker (E
       const td = (await getTripDetail(slug)) as TripDetail;
       for (const r of td.routes) for (let m = 0; m < 12; m++) {
         const g = (nights: number) => guestOf({ ...toProfile({ who: "couple", ages: [30, 30], tiles: [], nights: null, month: m, start: null }), nights });
-        const p0 = { ...firstPlan(td), variant: r.variant, mon: m }, base = fromReadyTrip(td, p0, m, K);
-        const was = new Set(validate(base, K, g(base.totalNights)).map((v) => v.rule));
-        for (const ext of SETS) {
-          const p = { ...p0, ext };
+        const p0 = { ...firstPlan(td), variant: r.variant, mon: m };
+        // the trip alone, and with the same beach nights, is what an extension is compared with
+        const was = [0, 3].map((nd) => { const b = fromReadyTrip(td, { ...p0, nd }, m, K); return new Set(validate(b, K, g(b.totalNights)).map((v) => v.rule)); });
+        // with beach nights too (money review: the beach after an extension stay)
+        for (const [ext, nd] of SETS.flatMap((e) => [[e, 0], [e, 3]] as const)) {
+          const p = { ...p0, ext, nd };
           if (!derive(td, p).ext.length) continue;
           const it = fromReadyTrip(td, p, m, K);
-          const now = validate(it, K, g(it.totalNights)).filter((v) => !was.has(v.rule));
+          const now = validate(it, K, g(it.totalNights)).filter((v) => !was[nd ? 1 : 0].has(v.rule));
           joined++;
-          if (now.length) bad.push(`${slug}/${r.variant} month ${m} ${ext.map((x) => x.kind).join("+")}: ${now.map((v) => `${v.rule} ${v.at}`).join(", ")}`);
+          if (now.length) bad.push(`${slug}/${r.variant} month ${m} ${ext.map((x) => x.kind).join("+")} nd ${nd}: ${now.map((v) => `${v.rule} ${v.at}`).join(", ")}`);
         }
       }
     }

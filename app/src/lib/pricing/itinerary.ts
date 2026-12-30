@@ -72,6 +72,12 @@ function pricedThings(it: Itinerary, r: ItineraryRates, adds: string[] = []) {
     else if (r.tickets[id]) tickets.push(r.tickets[id]);
     else if (r.experiences[id]) addOnIds.push(id);
   }
+  // a ready trip's daily extension thing (the wellness treatment, E3): planned once, paid for each of its days
+  for (const [id, n] of Object.entries(src.kind === "ready" ? (src.paidDays ?? {}) : {}))
+    for (let i = 1; i < n; i++) {
+      if (r.tickets[id]) tickets.push(r.tickets[id]);
+      else if (r.experiences[id]) addOnIds.push(id);
+    }
   return { tickets, addOnIds };
 }
 

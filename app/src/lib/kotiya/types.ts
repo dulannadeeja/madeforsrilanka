@@ -29,7 +29,13 @@ export type ItineraryDay = {
 
 export type Itinerary = {
   id: string;
-  source: { kind: "ready"; trip: string; variant: string } | { kind: "built"; skeleton: string };
+  /**
+   * `paidDays`: a ready trip's extension thing done every day (the wellness treatment, E3; Dulan 2026-12-30, one a
+   * night): planned on one day (onceATrip) and paid for this many days.
+   */
+  source:
+    | { kind: "ready"; trip: string; variant: string; paidDays?: Record<string, number> }
+    | { kind: "built"; skeleton: string };
   name: string;
   plainLine: string;
   // start = arrival date when known (S06-05, S06-06)

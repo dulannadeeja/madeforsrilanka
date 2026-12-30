@@ -1072,6 +1072,8 @@
       "moreThis": "More about this"
     },
     "Make": {
+      "splitTrip": "Trip",
+      "splitExt": "Extensions",
       "levelNote": {
         "Simple": "Clean 3-star hotels, a pool where possible.",
         "Boutique": "Small hotels with character, most with a pool.",

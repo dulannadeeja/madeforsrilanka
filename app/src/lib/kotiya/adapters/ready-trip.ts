@@ -100,12 +100,16 @@ export function fromReadyTrip(
     stay(r.to, dayLength(r.dayLabel));
     at = r.to;
   }
-  // extensions after the trip (E2): each stay, its own thing on its first full day (the day after the drive there)
+  // extensions after the trip (E2): each stay, its own thing on its first full day (the day after the drive there); the
+  // wellness treatment is one a night from the arrival afternoon (E3): planned once (onceATrip), paid for each night
+  const paidDays: Record<string, number> = {};
   for (const x of d.ext) {
+    if (x.kind === "well" && x.thing) paidDays[x.thing] = x.nights;
+    const on = x.kind === "well" ? 0 : Math.min(1, x.nights - 1);
     for (let j = 0; j < x.nights; j++) {
       n++;
       const from = j === 0 ? at : x.stop;
-      const items = x.thing && j === Math.min(1, x.nights - 1) ? [item(instead(x.thing), "included")] : [];
+      const items = x.thing && j === on ? [item(instead(x.thing), "included")] : [];
       days.push(slotDay({ n, stop: x.stop, from, driveMin: drive(from, x.stop), items }, k, kd));
     }
     stay(x.stop, x.nights);
@@ -125,7 +129,7 @@ export function fromReadyTrip(
   days.push({ n: n + 1, stop: "airport", from: at, driveMin: drive(at, "airport"), items: [] });
 
   const it: Omit<Itinerary, "id"> = {
-    source: { kind: "ready", trip: t.slug, variant: p.variant },
+    source: { kind: "ready", trip: t.slug, variant: p.variant, ...(Object.keys(paidDays).length ? { paidDays } : {}) },
     name: t.name,
     plainLine: t.plainLine ?? "",
     start: null,

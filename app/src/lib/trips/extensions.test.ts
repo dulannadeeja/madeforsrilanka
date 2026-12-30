@@ -4,7 +4,9 @@ import { describe, expect, it } from "vitest";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
 import { listedData } from "@/lib/data/listed-trips.testdata";
 import { derive, firstPlan, planFromQuery, planToQuery } from "./plan";
-import { ticketCost } from "@/lib/pricing";
+import { experiencePrice, ticketCost } from "@/lib/pricing";
+import { activityKm, tripCost, tripKm } from "./cost-info";
+import { leg } from "./days";
 import { EXT_KINDS, EXT_NIGHTS, SEA_KINDS, extKinds, extParts, fixedParts, keepsFixed, readExt } from "./extensions";
 
 describe("which extensions a trip may offer (EQ1, EQ3)", () => {
@@ -134,10 +136,10 @@ describe("extension stays after the trip (E2b)", () => {
     expect([...new Set(parts.map((x) => x.kind))]).toEqual(["wild", "hill"]);
   });
 
-  it("the link: read and written; wellness waits for its treatment price (E3); bad parts are dropped", async () => {
+  it("the link: read and written; bad parts are dropped", async () => {
     const t = await trip("the-classic");
     expect(readExt("wild:2,coast:4,moon:3,hill:x,hill:0,hill:15")).toEqual([{ kind: "wild", nights: 2 }, { kind: "coast", nights: 4 }]);
-    expect(planFromQuery(t, "ext=well:4,wild:2").ext).toEqual([{ kind: "wild", nights: 2 }]);
+    expect(planFromQuery(t, "ext=well:4,wild:2").ext).toEqual([{ kind: "well", nights: 4 }, { kind: "wild", nights: 2 }]);
     expect(planToQuery(planFromQuery(t, "ext=wild:2,coast:4")).get("ext")).toBe("wild:2,coast:4");
     expect(planToQuery(planFromQuery(t, "")).has("ext")).toBe(false);
   });
@@ -169,4 +171,64 @@ describe("extension stays after the trip (E2b)", () => {
     }
     expect(joined).toBeGreaterThan(50);
   }, 120_000);
+});
+
+describe("extension prices (E3)", () => {
+  const trip = async (slug: string) => (await getTripDetail(slug)) as TripDetail;
+
+  it("wellness: one hotel treatment a night (Dulan 2026-12-30), at its sample 'On your trip' price", async () => {
+    const t = await trip("the-classic"), d = derive(t, planFromQuery(t, "ext=well:4"));
+    expect(d.ext.map((x) => [x.kind, x.stop, x.nights, x.thing])).toEqual([["well", "bentota", 4, "ayurveda-at-hotel"]]);
+    const adds = d.price.lines.find((l) => l.key === "addOns")!;
+    expect(adds.names).toEqual(["Ayurveda treatment at your hotel × 4"]);
+    expect(adds.amount).toBe(4 * experiencePrice(t.prices["ayurveda-at-hotel"], 2)); // USD 90 for 2, sample
+    expect(experiencePrice(t.prices["ayurveda-at-hotel"], 2)).toBe(90);
+  });
+
+  it("Trip + Extensions = total, for every listed trip with each extension; no extension, no split", async () => {
+    const { trips } = await listedData();
+    for (const slug of Object.keys(trips)) {
+      const t = await trip(slug);
+      for (const q of ["wild:3", "hill:2,coast:3", "well:5", "wild:2,coast:6"]) {
+        const d = derive(t, planFromQuery(t, `ext=${q}&adults=3&ages=9`));
+        if (!d.ext.length) { expect(d.split).toBeNull(); continue; }
+        const alone = derive(t, planFromQuery(t, "adults=3&ages=9"));
+        expect(d.split!.trip, `${slug} ${q}`).toBe(alone.price.total);
+        expect(d.split!.trip + d.split!.ext).toBe(d.price.total);
+        expect(d.split!.ext).toBeGreaterThan(0);
+      }
+      expect(derive(t, planFromQuery(t, "")).split).toBeNull();
+    }
+  }, 120_000);
+
+  it("the cost model's km: to each extension stay and its thing, then home from the last one", async () => {
+    const t = await trip("the-classic"), days = t.routes[0].days, d = derive(t, planFromQuery(t, "ext=wild:2"));
+    const km = (a: string, b: string) => leg(a, b, t.legs, t.coords)!.km;
+    const more = tripKm(days, { data: t.costData, ext: d.ext }) - tripKm(days, { data: t.costData });
+    expect(more).toBe(km("galle", "udawalawe") + activityKm("udawalawe", t.costData.acts.udawalawe, t.coords) + km("udawalawe", "airport") - km("galle", "airport"));
+    expect(more).toBeGreaterThan(0);
+    // the safari's ticket is in the cost too
+    expect(tripCost(days, { data: t.costData, ext: d.ext }).tickets.length).toBe(tripCost(days, { data: t.costData }).tickets.length + 1);
+  });
+});
+
+describe("money review fixes (E3)", () => {
+  const trip = async (slug: string) => (await getTripDetail(slug)) as TripDetail;
+  it("an extra the guest added is not the extension's thing again (no second safari ticket)", async () => {
+    // The Classic sleeps at Yala, so with Udawalawe added as an extra there is no wildlife stay left
+    const t = await trip("the-classic"), d = derive(t, planFromQuery(t, "adds=udawalawe&ext=wild:2"));
+    expect(d.ext).toEqual([]);
+    expect(derive(t, planFromQuery(t, "ext=wild:2")).ext.map((x) => x.stop)).toEqual(["udawalawe"]);
+  });
+  it("no beach nights after an extension when the beach is over 6 hours from its stay", async () => {
+    const t = await trip("full-island"), d = derive(t, planFromQuery(t, "route=s&ext=wild:2&nd=1"));
+    expect(d.ext.length).toBe(1);
+    expect(d.beach).toBe(0);
+    expect(d.tidied.nd).toBe(0);
+  });
+  it("derive gives the tidied extensions and beach nights, which Book saves", async () => {
+    const t = await trip("the-classic");
+    expect(derive(t, planFromQuery(t, "ext=wild:9")).tidied).toEqual({ ext: [{ kind: "wild", nights: 2 }], nd: 0 });
+    expect(derive(t, planFromQuery(t, "ext=coast:4&nd=3")).tidied).toEqual({ ext: [{ kind: "coast", nights: 4 }], nd: 0 });
+  });
 });

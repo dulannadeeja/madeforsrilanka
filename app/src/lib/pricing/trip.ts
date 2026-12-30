@@ -86,7 +86,7 @@ export function priceTrip(p: TripPlan, baseNights: number, s: PriceSettings, exp
   if (p.treatment) lines.push({ key: "treatment", amount: p.treatment.perPersonUsd * p.adults, label: p.treatment.label });
   if (p.honeymoon) lines.push({ key: "honeymoon", amount: get(s, "extra.honeymoon_surprise") });
   const adds = (p.addOnIds ?? []).map((id) => experiences[id]).filter(Boolean);
-  if (adds.length) lines.push({ key: "addOns", amount: adds.reduce((a, x) => a + experiencePrice(x, h), 0), names: adds.map((x) => x.name) });
+  if (adds.length) lines.push({ key: "addOns", amount: adds.reduce((a, x) => a + experiencePrice(x, h), 0), names: counted(adds.map((x) => x.name)) });
   const rounded = roundIntoLine(lines.map((l) => ({ label: l.key, amount: l.amount })), 0);
   const out = lines.map((l, i) => ({ ...l, amount: rounded.lines[i].amount }));
   return { lines: out, total: rounded.total, perPerson: Math.round(rounded.total / h), nights, heads: h, rooms: r };
@@ -117,7 +117,7 @@ function priceTripFromCost(p: TripPlan, baseNights: number, s: PriceSettings, ex
   if (p.treatment) lines.push({ key: "treatment", amount: p.treatment.perPersonUsd * p.adults, cost: p.treatment.perPersonUsd * p.adults, label: p.treatment.label });
   if (p.honeymoon) lines.push(line("honeymoon", get(s, "cost.extra.honeymoon_surprise"), "extras"));
   const adds = (p.addOnIds ?? []).map((id) => experiences[id]).filter(Boolean), addCosts = adds.map((x) => experienceCost(x, h));
-  if (adds.length) lines.push({ key: "addOns", amount: adds.reduce((a, x) => a + experiencePrice(x, h), 0), names: adds.map((x) => x.name),
+  if (adds.length) lines.push({ key: "addOns", amount: adds.reduce((a, x) => a + experiencePrice(x, h), 0), names: counted(adds.map((x) => x.name)),
     cost: addCosts.every((x) => x != null) ? addCosts.reduce((a: number, x) => a + x!, 0) : null });
   const rounded = roundIntoLine(lines.map((l) => ({ label: l.key, amount: l.amount })), 0);
   const out = lines.map((l, i) => ({ ...l, amount: rounded.lines[i].amount }));
@@ -125,3 +125,10 @@ function priceTripFromCost(p: TripPlan, baseNights: number, s: PriceSettings, ex
 }
 
 export const depositUsd = (total: number, s: PriceSettings) => Math.ceil((total * get(s, "booking.deposit_percent")) / 100 / 5) * 5;
+
+/** Names once each, with "× n" for a thing paid for on n days (the wellness extension's daily treatment, E3). */
+function counted(names: string[]) {
+  const n = new Map<string, number>();
+  for (const x of names) n.set(x, (n.get(x) ?? 0) + 1);
+  return [...n].map(([x, k]) => (k > 1 ? `${x} × ${k}` : x)); // i18n-ignore
+}
