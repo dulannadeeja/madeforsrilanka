@@ -1,7 +1,8 @@
 // The planner's answers (/plan, lib/planner.ts) as the answers Kotiya 2.0 takes (switchover S5, Dulan 2026-12-30).
 import { cleanAnswers, nights, people, SPECIALS, steps, type Answers as PlannerAnswers } from "@/lib/planner";
 import type { Answers } from "../profile/profile";
-import { closedIn, kidsOk, plannable, type Knowledge, type KThing } from "../knowledge/types";
+import type { Knowledge } from "../knowledge/types";
+import { pickRanked, rankThings } from "./thing-rank";
 
 /** An adult's age for Kotiya 2.0: it only reads that an adult is 18 or older (children's ages are asked one by one). */
 export const ADULT_AGE = 30;
@@ -43,10 +44,6 @@ export function fromPlanner(raw: PlannerAnswers): Answers | null {
   };
 }
 
-/** Walking needs as noHardClimbs reads them: Hard is out with any need, Moderate with "easy". */
-const tooHard = (t: KThing, needs: string[]) =>
-  (needs.length > 0 && t.effort === "Hard") || (needs.includes("easy") && t.effort === "Moderate");
-
 /** How many things "Anything you'd love to do?" lists (as Kotiya 1's list, at most 8). */
 export const PICKS = 8;
 
@@ -56,12 +53,5 @@ export const PICKS = 8;
  * month, fine for the youngest child and for the walking needs. No interest matches: none are listed.
  */
 export function thingPicks(k: Knowledge, a: Answers, n = PICKS): string[] {
-  const needs = a.needs ?? [];
-  const rank = (t: KThing) => a.tiles.findIndex((tile) => t.tags[tile] === "primary");
-  return Object.values(k.things)
-    .filter((t) => plannable(t) && t.placeKind !== "stay" && rank(t) >= 0 && kidsOk(t, a.ages) && !tooHard(t, needs))
-    .filter((t) => a.month == null || !closedIn(t, a.month))
-    .sort((x, y) => rank(x) - rank(y) || y.popularity - x.popularity || x.id.localeCompare(y.id))
-    .slice(0, n)
-    .map((t) => t.id);
+  return pickRanked(rankThings(Object.values(k.things)), a, n);
 }
