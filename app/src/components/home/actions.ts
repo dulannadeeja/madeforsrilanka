@@ -6,6 +6,7 @@ import { getDb } from "@/lib/data/db";
 import { homeAnswers, homeCards, optionSig, readPick, type HomeCard, type HomePick } from "@/lib/data/home-cards";
 import type { Db } from "@/lib/kotiya/knowledge/load";
 import { planAndSave, placeOf } from "@/lib/kotiya/serve/serve";
+import { HOME_PILLS as SEASONS } from "@/lib/calendar";
 
 /** New (not yet kept) home plans one place may ask for in an hour; the same picks again cost nothing. */
 const HOME_PER_HOUR = 120;
@@ -31,11 +32,12 @@ export async function homePicks(raw: unknown): Promise<HomeCard[] | null> {
   return homeCards(p, () => mayPlan(place));
 }
 
-/** The planner with the home picks kept (group and feelings, as "Plan my trip with Kotiya"). */
+/** The planner with the home picks kept (group, feelings and the season's first month, as "Plan my trip with Kotiya"). */
 function toPlanner(p: HomePick | null): never {
   const q = new URLSearchParams();
   if (p?.who) q.set("who", p.who);
   if (p?.feel.length) q.set("feel", p.feel.join(","));
+  if (p?.when) q.set("mon", String(SEASONS[p.when][0]));
   redirect(q.size ? `/plan?${q}` : "/plan");
 }
 

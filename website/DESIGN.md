@@ -415,6 +415,7 @@ The same questions and look as the Kotiya trip planner page above, with these ch
 - **What they are:** Kotiya 2.0's trips for the picks (1–3; the role pill says "Best fit", "Slower pace" or "Another idea"), Best fit first (in the middle on computers). A season pill is planned as its first month; the group is planned as on its price (Slow and easy: 2 adults).
 - **A ticket:** a stop photo with "Sample photo", the role pill, the name and "N nights", the plain line (mute, 15 px), 2 reasons with lime ticks, "from USD … for 2" (Simple hotels). No "Only in" or season note lines: Kotiya 2.0 plans for the month.
 - **A tap** saves the plan and opens its "Your trip" page with Simple hotels; the price there is the same.
+- **"Plan my trip with Kotiya"** opens the planner with the group, the feelings and the season's first month filled in.
 - While Kotiya plans new picks (under a second), the last tickets stay, dimmed and not tappable; no loading text. A tapped ticket is not tappable again while its trip opens.
 - **No trips** (nothing published, or too many plans from one place in an hour): a mute line "Kotiya could not plan trips for these picks just now. The planner asks a few more questions and plans your trip." and the "Plan my trip with Kotiya" button.
 

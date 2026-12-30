@@ -9,7 +9,8 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { cx } from "@/components/ui/cx";
 import { MAX_FEELS, TRIP_FEELS, type Feel } from "@/lib/planner";
-import { SEASONS, type Season } from "@/lib/match";
+import { HOME_PILLS as SEASONS } from "@/lib/calendar";
+type Season = keyof typeof SEASONS;
 import type { HomeCard } from "@/lib/data/home-cards";
 import { homePicks, openHomeTrip } from "./actions";
 import type { Pose } from "./kotiya-svg";
@@ -162,7 +163,8 @@ export function PlanKind({ who }: { who: Who[] }) {
     if (row && c) row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
-  const q = [k && `who=${k}`, fs.length && `feel=${fs.join(",")}`].filter(Boolean).join("&");
+  // The season goes as its first month, as the cards were planned (Dulan 2026-12-30).
+  const q = [k && `who=${k}`, fs.length && `feel=${fs.join(",")}`, season && `mon=${SEASONS[season][0]}`].filter(Boolean).join("&");
   const group = k ? GROUP_PRICE[k] : undefined;
   const q3 = (num: number, label: string, hint: string) => (
     <h3 className="mb-2.5 flex flex-wrap items-baseline gap-x-2 text-[19px] font-medium tracking-[-0.015em] lap:mb-1.5 lap:gap-x-3 lap:text-[28px] lap:tracking-[-0.02em]">

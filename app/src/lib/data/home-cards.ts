@@ -11,7 +11,8 @@ import { planTrips, type PlanOption, type Reason } from "@/lib/kotiya/plan";
 import type { Answers } from "@/lib/kotiya/profile/profile";
 import { ADULT_AGE } from "@/lib/kotiya/serve/from-planner";
 import { PLAN_MS } from "@/lib/kotiya/serve/serve";
-import { SEASONS, type Season } from "@/lib/match";
+import { HOME_PILLS as SEASONS } from "@/lib/calendar";
+type Season = keyof typeof SEASONS;
 import { MAX_FEELS, TRIP_FEELS, type Feel, type Who } from "@/lib/planner";
 import { priceItinerary } from "@/lib/pricing/itinerary";
 
