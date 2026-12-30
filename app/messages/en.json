@@ -1114,6 +1114,17 @@
       "east": "On the east coast, dry from June to September.",
       "south": "In the south, near Mirissa or Galle.",
       "beachFull": "The beaches on this trip are full: at most 6 nights in one hotel.",
+      "ext": {
+        "title": "Add a stay after your trip",
+        "upTo": "Up to 2 stays. A stay by the sea always comes last.",
+        "name": "{kind, select, wild {Wildlife} hill {Hill country} well {Wellness} other {Coastal Living}}",
+        "line": "{kind, select, wild {Nights near the park at {place}, one safari included} hill {Nights in the hills at {place}, one visit included} well {Nights by the sea at {place}, one Ayurveda treatment each night} other {Quiet beach nights, starting at {place}}}",
+        "month": "Not in {month}",
+        "far": "Too far from where this trip ends",
+        "full": "Up to 2 stays",
+        "group": "Nights: {kind, select, wild {Wildlife} hill {Hill country} well {Wellness} other {Coastal Living}}",
+        "coastBeach": "Coastal Living takes the place of beach nights."
+      },
       "easy": "Easy walking only: no climbs or long stairs",
       "easyNote": "Hard days now show an easier choice. Tell us about any other needs when you book.",
       "land": "Long flight? Start with a rest night near the airport (+{price})",

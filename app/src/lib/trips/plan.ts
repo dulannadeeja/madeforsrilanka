@@ -2,7 +2,7 @@
 import { costModelOn, withMargin, experiencePrice, ticketCost, get, hotelAdjustment, peakNights, priceTrip, rooms as roomCount, heads as headCount, type HotelLevel, type TicketPrice, type TripPlan } from "@/lib/pricing";
 import { RULES } from "@/lib/kotiya-rules";
 import { tripCost, tripTickets } from "./cost-info";
-import { EXT_NIGHTS, extKinds, extParts, extQuery, readExt, type ExtPart, type ExtPick } from "@/lib/trips/extensions";
+import { EXT_NIGHTS, MAX_EXTENSIONS, extKinds, extParts, extQuery, readExt, type ExtPart, type ExtPick } from "@/lib/trips/extensions";
 import { addNights, canLand, landFirst, beachPlan, beachRoom, dayPlaces, isDeparture, isEast, leg, stayNights, stopNumbers, untreated, type Day } from "@/lib/trips/days";
 import { DRIVE_LIMIT, dayLoad, longer, type DayLoad, type LoadData } from "@/lib/trips/day-load";
 import { orderDay, type Clash, type Placed } from "@/lib/trips/day-order";
@@ -261,3 +261,42 @@ export function extThings(t: Pick<TripDetail, "tickets" | "lockedTickets" | "pri
   }
   return { tickets, added };
 }
+
+/** One extension the trip page offers (E4): whether it fits, where, its night choices, its price, or why not. */
+export type ExtOffer = {
+  kind: ExtPick["kind"]; picked: boolean; ok: boolean; full: boolean; stop: string | null; nights: number;
+  choices: number[]; price: number | null; reason: "month" | "far" | null;
+};
+
+/**
+ * The extensions "Extend your trip" shows (E4): each kind the trip offers (not its own, not beach nights), tried with
+ * derive so the stop, the nights and the price are exactly what the guest would get. `now` = derive(t, p).
+ */
+export function extOffers(t: TripDetail, p: Plan, now: ReturnType<typeof derive>): ExtOffer[] {
+  const picks = now.tidied.ext ?? [];
+  return EXT_ORDER.filter((k) => extKinds(t.mainFeel).includes(k)).map((kind) => {
+    const picked = picks.some((x) => x.kind === kind), full = !picked && picks.length >= MAX_EXTENSIONS;
+    // 2 stays picked: the others are greyed out, with no price (a third would not be taken)
+    if (full) return { kind, picked, ok: false, full, stop: null, nights: 0, choices: [], price: null, reason: null };
+    const min = EXT_NIGHTS[kind].min, tryP = { ...p, ext: picked ? picks : [...picks, { kind, nights: min }] };
+    const d = picked ? now : derive(t, tryP), mine = d.ext.filter((x) => x.kind === kind);
+    const ok = mine.length > 0;
+    const reason = ok || full ? null : derive(t, { ...tryP, mon: undefined }).ext.some((x) => x.kind === kind) ? "month" : "far";
+    const stop = mine[0]?.stop ?? null;
+    // the nights this kind can take here: its range inside the stop's own; Coastal Living up to what its stops take
+    let choices: number[] = [];
+    if (ok && kind === "coast") {
+      const most = derive(t, { ...tryP, ext: [...picks.filter((x) => x.kind !== kind), { kind, nights: EXT_NIGHTS.coast.max }] }).ext
+        .filter((x) => x.kind === kind).reduce((a, x) => a + x.nights, 0);
+      choices = COAST_CHOICES.filter((n) => n <= most);
+    } else if (ok && stop) {
+      const s = t.stopNights?.[stop], lo = Math.max(min, s?.min ?? 1), hi = Math.min(EXT_NIGHTS[kind].max, s?.max ?? EXT_NIGHTS[kind].max);
+      for (let n = lo; n <= hi; n++) choices.push(n);
+    }
+    return { kind, picked, ok, full, stop, nights: mine.reduce((a, x) => a + x.nights, 0), choices,
+      price: ok && !picked ? d.price.total - now.price.total : null, reason };
+  });
+}
+/** The order "Add a stay after your trip" lists them in (DESIGN.md E4), and Coastal Living's night choices. */
+const EXT_ORDER: ExtPick["kind"][] = ["wild", "hill", "well", "coast"];
+const COAST_CHOICES = [2, 4, 7, 10, 14];
