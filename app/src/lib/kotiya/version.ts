@@ -132,7 +132,8 @@ import type { Itinerary } from "./types";
 //   byte for byte, so a saved plan can be replayed (WP2-03)
 // 2.29.0: every change to a candidate trip is an operation with a revision and a reason (`ops`, `revision`, ops.ts;
 //   WP2-05, audit H); trips and answers are the same
-export const ALGO_VERSION = "2.29.0";
+// 2.29.1: a record the final check points again at "no trip fits" gets that reason's words (WP2-05 part 2 review)
+export const ALGO_VERSION = "2.29.1";
 // Rules versions, one entry each (oldest first; a long entry goes on over indented lines):
 // 2.2.0: airportDays checks only the arrival and departure days (2026-12-18)
 // 2.3.0: stopNights checks each airport stay on its own, chipKept reads chip-x tags (2026-12-18)
@@ -212,7 +213,9 @@ export const ALGO_VERSION = "2.29.0";
 //   2026-12-29)
 // 2.29.0: landingAfternoon allows midday (Dulan 2026-12-29, "From 12 noon"); swapKept: "closed" only when closed on
 //   every day it could be done, "noOpenDay" when no open day fits (gate re-review)
-export const RULES_VERSION = "2.29.0";
+// 2.30.0: result rule lineRecord: each guest line of a trip has the record that says it, in its words, and each record
+//   the guest is told about has its line (WP2-05 part 2, audit M2)
+export const RULES_VERSION = "2.30.0";
 
 // JSON with object keys sorted recursively; array order is kept.
 function stableStringify(value: unknown): string {

@@ -96,7 +96,12 @@ function repoint(o: PlanOption, os: PlanOption[], k: Knowledge, ev: SearchEviden
         ? u.kind === "include"
           ? "we did not get to check a night here; ask our crew"
           : FIRST_NOT_CHECKED
-        : "does not fit in this trip with your other answers",
+        : reasonOf(u) === "noTripFits"
+          ? // the words of the records step for the same reason (WP2-05 part 2 review: the line says its record)
+            u.kind === "include"
+            ? "no trip with a night here fits your answers"
+            : "no trip with a night at a stop for it fits the answers"
+          : "does not fit in this trip with your other answers",
     ]),
   );
   const it = logged(

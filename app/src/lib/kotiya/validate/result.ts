@@ -9,6 +9,7 @@ import { offered } from "./facts";
 import { dayCost } from "./count";
 import { hasFirstTileStop, type Guest } from "./rules";
 import { validate, type Violation } from "./validate";
+import { lineProblems } from "./lines";
 
 /**
  * What the result checker reads of a shown option (structural: no import of the planner's types). `longer`: the option
@@ -136,6 +137,14 @@ const stayable = (s: string, k: Knowledge, g: Guest) =>
   !!k.stops[s]?.roles.includes("stay") && !(g.month != null && k.stops[s].months[g.month]?.closed);
 
 export const RESULT: ResultRule[] = [
+  {
+    id: "lineRecord",
+    kind: "hard",
+    ref: "H11",
+    decided: "WP2-05 part 2 (audit M2: a line-to-record check; builder, to confirm with Dulan)",
+    says: "Each line the guest reads about a trip has the record that says it, in its words (or the trip's data proves it: tickets to confirm, month unknown), and each record the guest must be told about has its line.",
+    check: (os, i, k) => lineProblems(os[i].itinerary, k),
+  },
   {
     id: "needsNightsLonger",
     kind: "hard",
