@@ -5,14 +5,11 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { MONTH_IDS, useMonths } from "@/i18n/months";
-import { get } from "@/lib/pricing";
-import { SPECIALS, NEEDS, needsOf, todayOf, type Special, type Need, TRIP_FEELS, MAX_FEELS, HOLIDAYS, nextStep, nights, people, planPrice, stepNumber, steps, toFeel, GROUP, PACES, cleanAnswers, applyPick, undoAfter, startTrip, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
+import { SPECIALS, NEEDS, needsOf, type Special, type Need, TRIP_FEELS, MAX_FEELS, HOLIDAYS, nextStep, nights, people, stepNumber, steps, toFeel, GROUP, PACES, cleanAnswers, applyPick, undoAfter, type GroupStep, type Answers, type Pace, type Feel, type Step } from "@/lib/planner";
 import { fromPlanner } from "@/lib/kotiya/serve/from-planner";
 import type { PickCard } from "@/lib/data/planner-cards";
 import { cardsFor, picksFor, planTrip, type Planned } from "@/app/plan/actions";
 import { readAnswers, useKotiya } from "@/lib/useKotiya";
-import type { PlannerData, PlannerWire } from "@/lib/data/planner";
-import { fullStays } from "@/lib/trips/liking";
 import { Icon } from "@/components/ui/Icon";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { TalkSheet } from "@/components/site/TalkToUs";
@@ -65,10 +62,11 @@ function say(tp: PlanT, s: Step, a: Answers, month: (m: number) => string, solo 
 }
 
 /** Kotiya, the trip planner (website/kotiya-plan.md; mockup #plan): one question at a time, then one ready trip with every price. No sign-up. */
+/** From the server (plan/page.tsx): Simple solo cost a night (sample prices), each ready trip's nights, each hotel level's room night. */
+export type PlannerWire = { soloNight: number; tripNights: Record<string, number>; hotelNight: Record<"Simple" | "Boutique" | "Luxury", number> };
 export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: string; feel?: string; trip?: string; want?: string; mon?: string } }) {
   // The page sends each stay's things without feelings and popularity (smaller); they come back from `things` here.
-  const data: PlannerData = useMemo(() => ({ ...wire, trips: Object.fromEntries(Object.entries(wire.trips).map(([k, t]) => [k, { ...t, stays: t.stays && fullStays(t.stays, wire.things),
-    ...(t.routes ? { routes: t.routes.map((r) => ({ ...r, trip: { ...r.trip, stays: r.trip.stays && fullStays(r.trip.stays as unknown as Parameters<typeof fullStays>[0], wire.things) } })) } : {}) }])) }) as PlannerData, [wire]);
+  // The few numbers the questions need, from the server (plan/page.tsx): the solo cost line, a trip page's nights, hotel prices.
   const tp = useTranslations("Plan"), tl = useTranslations("Levels"), ty = useTranslations("YourTrip"), tr = useTranslations("Kotiya2"), tk = useTranslations("Trip.Make"), months = useMonths();
   const ROWS = rowsOf(tp);
   const formatMoney = useMoney(); // prices in the visitor's currency
@@ -77,12 +75,11 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
   // The class hides only when plan/page.tsx found a saved plan (`.kwait`).
   const ready = useSyncExternalStore(noSub, () => true, () => false);
   // An answer that no longer exists today is dropped, so Kotiya asks that question again (Dulan, 2026-12-09).
-  const today = useMemo(() => todayOf(data.trips), [data.trips]);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- rawText stands for the saved answers
-  const saved = useMemo(() => cleanAnswers(raw, today), [rawText, today]);
+  const saved = useMemo(() => cleanAnswers(raw), [rawText]);
   // Keep the cleaned answers once they are read from this browser.
   // eslint-disable-next-line react-hooks/exhaustive-deps -- rawText stands for the saved answers
-  useEffect(() => { if (JSON.stringify(saved) !== JSON.stringify(raw)) save(saved); }, [rawText, today]);
+  useEffect(() => { if (JSON.stringify(saved) !== JSON.stringify(raw)) save(saved); }, [rawText]);
   const [sel, setSel] = useState<Feel[] | null>(null), [dsel, setDsel] = useState<string[] | null>(null), [psel, setPsel] = useState<Pace[] | null>(null), [ssel, setSsel] = useState<(Special | Need)[] | null>(null), [lnum, setLnum] = useState<number | null>(null), [gn, setGn] = useState<number[] | null>(null), [talk, setTalk] = useState(false);
   const [editing, setEditing] = useState<Step | null>(null), [dropped, setDropped] = useState<Feel | null>(null), [kg, setKg] = useState<(number | null)[] | null>(null);
   const [picks, setPicks] = useState<{ ask: string; list: PickCard[] } | null>(null), [got, setGot] = useState<Got | null>(null), asked = useRef(""), [again, setAgain] = useState(0);
@@ -100,10 +97,10 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
     if (done.current) return; done.current = true;
     // Read this browser's saved plan now: on a page load the first render still shows no answers, and a link
     // only fills answers that are empty; it never replaces a saved plan (Dulan, 2026-12-10).
-    const a: Answers = cleanAnswers(readAnswers(), today), who = preset.who && WHO_KEY[preset.who];
+    const a: Answers = cleanAnswers(readAnswers()), who = preset.who && WHO_KEY[preset.who];
     let changed = false;
     if (who && a.who === undefined) { a.who = who; changed = true; }
-    if (preset.trip && a.len === undefined && data.trips[preset.trip]) { a.len = data.trips[preset.trip].nights; changed = true; }
+    if (preset.trip && a.len === undefined && wire.tripNights[preset.trip]) { a.len = wire.tripNights[preset.trip]; changed = true; }
     // Home "When?" (Dulan, 2026-12-05): the season chip's first month; the guest can change it here.
     const mon = Number(preset.mon);
     if (preset.mon && Number.isInteger(mon) && mon >= 0 && mon <= 11 && a.mon === undefined) { a.mon = mon; changed = true; }
@@ -167,7 +164,7 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
   const missing = steps(a).filter((s) => a[s] === undefined).length;
   const stepLabel = missing === 1 ? tp("lastQ") : left && steps(a).indexOf(left) !== num - 1 ? tp("nLeft", { n: missing }) : tp("stepOf", { num, of });
   // Solo prices, said early (Dulan, 2026-12-06): the car, driver-guide and room cost the same for 1 or 2.
-  const classic = startTrip(data.trips), soloNight = classic ? Math.round(planPrice({ who: "solo", len: classic.nights, level: "Simple", do: [] }, classic, data.settings, data.prices, data.vehicles).total / classic.nights) : 0;
+  const soloNight = wire.soloNight;
   const [q, pre] = nx ? say(tp, nx, a, months.long, soloNight ? tp("say.soloCost", { price: formatMoney(soloNight) }) : "") : [tp("q.done"), tp("say.done")];
   const list = picks && picks.ask === pickAsk ? picks.list : null;
   const wantPre = preset.want ? preset.want.split(",").filter((id) => list?.some((x) => x.id === id)) : [];
@@ -252,7 +249,7 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
         <Button variant="ink" large disabled={cur.some((x) => x === null)} onClick={() => set({ kage: cur as number[] })} className="disabled:opacity-50">{tp("continue")} <Icon name="chev" /></Button>
       </div>); }
   else if (nx === "level") body = <div className="grid gap-2">{(["Simple", "Boutique", "Luxury"] as const).map((l) =>
-    rowBtn("level", l, tl(l), tp("levelLine", { note: tk(`levelNote.${l}`).replace(/\.$/, ""), price: formatMoney(get(data.settings, `hotel.${l}.per_room_night`)) })))}</div>;
+    rowBtn("level", l, tl(l), tp("levelLine", { note: tk(`levelNote.${l}`).replace(/\.$/, ""), price: formatMoney(wire.hotelNight[l]) })))}</div>;
   else if (nx === "len" && lnum !== null) body = ( // any number of nights, 3–35 (Dulan, 2026-12-06)
     <div className="grid gap-4">
       <div role="group" aria-label={tp("q.len")} className="flex items-center justify-center gap-6">

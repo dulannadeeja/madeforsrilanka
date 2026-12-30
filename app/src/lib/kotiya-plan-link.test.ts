@@ -54,7 +54,7 @@ describe("the plan Kotiya sends to the trip page", () => {
     const all = (t: PlannerTrip): PlannerTrip[] => [t, ...(t.routes ?? []).map((r) => r.trip), ...(t.swapped ? [t.swapped.trip] : [])];
     for (const t of Object.values(P.trips)) for (const x of all(t)) for (const id of x.adds) expect(today.extras.has(id), `${t.slug}: ${id}`).toBe(true);
     const id = Object.values(P.trips).flatMap((t) => (t.routes ?? []).flatMap((r) => r.trip.adds)).find((x) => !Object.values(P.trips).some((t) => t.adds.includes(x)));
-    if (id) expect(cleanAnswers({ who: "couple", do: [id] } as Answers, today).do).toEqual([id]);
+    if (id) expect(cleanAnswers({ who: "couple", do: [id] } as Answers).do).toEqual([id]);
   }, 120_000);
 
   it("ticking an extra keeps the trip tapped under \"Also good\"; another answer forgets it", async () => {

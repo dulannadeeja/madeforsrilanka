@@ -33,10 +33,10 @@ describe("S5 the planner on Kotiya 2.0", () => {
 
   it("S5: saved answers keep each child's age only for the group's count of children; Kotiya 2.0 thing ids are kept", () => {
     const today = { extras: new Set<string>(), trips: new Set<string>() };
-    expect(cleanAnswers({ ...family, do: ["yala"] }, today)).toMatchObject({ kage: [15, 6], do: ["yala"] });
-    expect(cleanAnswers({ ...family, kage: [15] }, today)).not.toHaveProperty("kage");
-    expect(cleanAnswers({ ...family, kage: [15, 18] }, today)).not.toHaveProperty("kage");
-    expect(cleanAnswers({ ...family, do: ["Bad id"] }, today)).not.toHaveProperty("do");
+    expect(cleanAnswers({ ...family, do: ["yala"] })).toMatchObject({ kage: [15, 6], do: ["yala"] });
+    expect(cleanAnswers({ ...family, kage: [15] })).not.toHaveProperty("kage");
+    expect(cleanAnswers({ ...family, kage: [15, 18] })).not.toHaveProperty("kage");
+    expect(cleanAnswers({ ...family, do: ["Bad id"] })).not.toHaveProperty("do");
   });
 
   it("S5: 'Anything you'd love to do?' lists live things for the interests, open that month, fine for the youngest and the walking needs", () => {
