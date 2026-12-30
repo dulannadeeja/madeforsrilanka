@@ -26,7 +26,7 @@ export async function sendPlan(_: PlanState, f: FormData): Promise<PlanState> {
   const email = String(f.get("email") ?? "").trim().toLowerCase().slice(0, 200);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: say("planEmail") };
   const Q = await quote(String(f.get("q") ?? "").slice(0, 2000));
-  if (!Q || Q.kind !== "trip" || !Q.tripSlug) return { error: say("planNotFound") };
+  if (!Q || Q.kind !== "trip" || (!Q.tripSlug && !Q.kotiyaPlan)) return { error: say("planNotFound") };
   const h = await headers(), ip = (h.get("x-forwarded-for") ?? "").split(",")[0].trim();
   const ipHash = ip ? createHash("sha256").update(`mfsl-plan:${ip}`).digest("hex").slice(0, 32) : null;
   const db = await getDb(), day = new Date(Date.now() - 864e5), hour = new Date(Date.now() - 36e5);

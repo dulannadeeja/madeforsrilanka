@@ -22,7 +22,7 @@ export function BookForm({ q, holdCode, total, dateLabel, minDate, date, dueNow:
   const router = useRouter();
   // A round trip's price depends on the arrival date (Christmas–New Year hotel nights, decisions.md 2026-12-11): show it again for the date picked.
   const pickDate = (v: string) => {
-    if (!q.includes("trip=") || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+    if (!(q.includes("trip=") || q.includes("plan=")) || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return; // a Kotiya 2.0 plan too
     const u = new URLSearchParams(window.location.search);
     u.set("from", v);
     router.replace(`?${u}`, { scroll: false });

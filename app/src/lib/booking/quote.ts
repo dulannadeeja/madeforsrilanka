@@ -1,9 +1,12 @@
 import "server-only";
+import { keepPlan } from "@/lib/kotiya/serve/serve";
+import type { Db as KDb } from "@/lib/kotiya/knowledge/load";
 import { randomBytes } from "node:crypto";
 import { and, asc, eq } from "drizzle-orm";
 import * as t from "@/db/schema";
 import { getDb } from "@/lib/data/db";
 import { applyHold, holdUntil, type Held, type HoldNotice } from "./hold";
+import { planQuote } from "./plan-quote";
 import { costModelOn, optionSelling, depositUsd, driverStayRate, experienceCost, experiencePrice, get, priceHire, vehicleFor, type ExperiencePrice, type HirePlan, type LegTable } from "@/lib/pricing";
 import { getOptionCosts } from "@/lib/data/cost";
 import { getTripDetail } from "@/lib/data/trip";
@@ -19,6 +22,8 @@ export type QuoteLine = { label: Text; sub: Text; amount: number };
 export type Quote = {
   kind: "trip" | "day_trip" | "car_hire"; title: Text; summary: Text[]; lines: QuoteLine[]; total: number; dueNow: number; payInFull: boolean;
   dateLabel: Text; minDate: string; date: string | null; tripSlug: string | null;
+  /** A Kotiya 2.0 trip: the saved plan's id (kotiya_answers), kept for good once the plan is sent or booked. */
+  kotiyaPlan?: string | null;
   /** the exact choices, as a link query: stored with the booking and used to price it again */
   query: string; own: boolean; ownStays: [string, number][]; people: number; childSeat: boolean; backHref: string;
   /** What it costs us (step 7.7): each line's cost and their sum. Null when a cost is not known (the cost model is off). Never shown to guests. */
@@ -51,6 +56,7 @@ const isoDate = (s: string) => (/^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(D
 export async function quote(search: string, o: { hidden?: boolean } = {}): Promise<Quote | null> {
   const q = new URLSearchParams(search);
   if (q.get("trip")) return tripQuote(q);
+  if (q.get("plan")) return planQuote(q, lkDate(14));
   if (q.get("do")) return dayTripQuote(q, !!o.hidden);
   if (q.get("hire")) return hireQuote(q);
   return null;
@@ -167,6 +173,8 @@ export async function bookQuote(search: string): Promise<(Quote & { hold: HoldNo
 /** Save a quote's price for `days` days (a sent plan; later, crew quotes). Returns its code for the Book link. */
 export async function saveQuote(Q: Quote, source: "plan_email" | "crew", days: number, planRequestId: number | null = null) {
   const db = await getDb(), code = randomBytes(12).toString("base64url"), expiresAt = holdUntil(new Date(), days);
+  // a sent Kotiya 2.0 plan is kept for good (Dulan 2026-12-29), before its price is held
+  if (Q.kotiyaPlan && !(await keepPlan(db as unknown as KDb, Q.kotiyaPlan))) throw new Error("The saved plan is no longer there");
   await db.insert(t.quotes).values({ code, source, kind: Q.kind, tripSlug: Q.tripSlug, query: Q.query, lines: Q.lines, total: Q.total, dueNow: Q.dueNow, planRequestId, expiresAt });
   return { code, expiresAt };
 }

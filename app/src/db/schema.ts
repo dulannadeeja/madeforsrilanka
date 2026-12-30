@@ -424,7 +424,7 @@ export const payments = pgTable("payments", {
 export const planRequests = pgTable("plan_requests", {
   id: serial("id").primaryKey(),
   email: text("email").notNull(),
-  tripSlug: text("trip_slug").notNull(),
+  tripSlug: text("trip_slug"), // null for a Kotiya 2.0 plan: its query names the saved plan (plan=<id>)
   query: text("query").notNull(), // the exact plan, as a link query
   followUp: boolean("follow_up").notNull().default(false), // "a real person may message me" (off by default)
   ipHash: text("ip_hash"), // to limit sending from one place; not the address itself

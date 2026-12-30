@@ -1,4 +1,6 @@
 import "server-only";
+import { keepPlan } from "@/lib/kotiya/serve/serve";
+import type { Db as KDb } from "@/lib/kotiya/knowledge/load";
 import { randomBytes } from "node:crypto";
 import { eq } from "drizzle-orm";
 import * as t from "@/db/schema";
@@ -35,6 +37,8 @@ export type NewBooking = {
   lines: QuoteLine[]; total: number; dueNow: number; own: boolean; ownStays: [string, number][];
   /** Our cost at booking time (step 7.7), or null when not known. */
   cost: number | null; costLines: { label: unknown; cost: number }[] | null;
+  /** A Kotiya 2.0 trip: its saved plan, kept for good in the same step as the booking (switchover S4a). */
+  kotiyaPlan?: string | null;
 };
 
 /** Save the guest, one booking and its one payment due, in one go. Returns the booking code and the secret for its link. */
@@ -42,6 +46,8 @@ export async function saveBooking(g: Guest, x: NewBooking): Promise<{ ref: strin
   const db = await getDb(), token = randomBytes(18).toString("base64url");
   let ref = "";
   await db.transaction(async (tx) => {
+    // a booked plan is never deleted (Dulan 2026-12-29); a plan that is gone cannot be booked
+    if (x.kotiyaPlan && !(await keepPlan(tx as unknown as KDb, x.kotiyaPlan))) throw new Error("The saved plan is no longer there");
     const [row] = await tx.insert(t.guests).values({ name: g.name, email: g.email, whatsapp: g.wa, country: g.country || null }).returning({ id: t.guests.id });
     for (let i = 0; i < 5 && !ref; i++) {
       const r = newRef(x.kind), [exists] = await tx.select({ id: t.bookings.id }).from(t.bookings).where(eq(t.bookings.ref, r));

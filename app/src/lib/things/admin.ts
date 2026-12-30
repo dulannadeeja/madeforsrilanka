@@ -36,7 +36,7 @@ function bookingIds(plan: unknown): string[] {
   return [...ids];
 }
 
-/** What still uses a thing: "trip:<slug>", "place:<id>", "booking:<ref>", "quote:<code>". Empty = nothing uses it. */
+/** What still uses a thing: "trip:<slug>", "place:<id>", "booking:<ref>", "quote:<code>", "plan:<id>". Empty = nothing uses it. */
 export async function thingUsedBy(db: Db, id: string): Promise<string[]> {
   const used: string[] = [];
   const days = await db.selectDistinct({ slug: t.tripDays.tripSlug }).from(t.tripDays)
@@ -47,6 +47,10 @@ export async function thingUsedBy(db: Db, id: string): Promise<string[]> {
   // Bookings and held prices keep the plan as a link: read them and parse each one (a few hundred rows at most).
   for (const b of await db.select({ ref: t.bookings.ref, plan: t.bookings.plan }).from(t.bookings)) if (bookingIds(b.plan).includes(id)) used.push("booking:" + b.ref);
   for (const q of await db.select({ code: t.quotes.code, query: t.quotes.query }).from(t.quotes)) if (thingIdsInQuery(q.query).includes(id)) used.push("quote:" + q.code);
+  // A sent or booked Kotiya 2.0 plan keeps its trip as JSON (kotiya_answers.result): a thing it plans is in use (switchover S4a)
+  const kept = await db.select({ id: t.kotiyaAnswers.id }).from(t.kotiyaAnswers)
+    .where(sql`${t.kotiyaAnswers.keptAt} is not null and ${t.kotiyaAnswers.result} like ${'%"thing":' + JSON.stringify(id) + "%"}`);
+  kept.forEach((k) => used.push("plan:" + k.id));
   return used;
 }
 
