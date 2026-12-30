@@ -16,6 +16,7 @@ import { loadData, roadOf, thingLoad, withTravel } from "../schedule/load";
 import { validate, type Violation } from "../validate/validate";
 import type { DayItem, Itinerary, ItineraryDay, Substitution, Unresolved } from "../types";
 import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
+import { logged, made } from "../ops";
 
 export type Built = { itinerary: Itinerary; extras: Record<string, string[]> };
 
@@ -299,7 +300,7 @@ function assemble(r: Route, nights: number[], p: Profile, k: Knowledge): Built {
   const missFirst = !!tile && !!FIRST_TILE_STOPS[tile] && !hasFirstTileStop(s.stays, k, tile);
   const noFirst = missFirst ? [`${firstTileKey(tile)}: no trip with a night at a stop for it fits the answers`] : [];
   const firstMiss: Unresolved[] = missFirst ? [{ kind: "firstTile", ref: tile, reason: "noTripFits" }] : [];
-  const it = seal(
+  const raw = seal(
     {
       source: { kind: "built", skeleton: r.skeleton },
       ...naming(r, total, k, s.days),
@@ -315,9 +316,13 @@ function assemble(r: Route, nights: number[], p: Profile, k: Knowledge): Built {
       rulesVersion: RULES_VERSION,
       dataVersion: k.version,
       algoVersion: ALGO_VERSION,
+      revision: 0,
+      ops: [],
     },
     k,
   );
+  // operation 0 is the trip as made, with its name and tile records (WP2-05): repair logs every change after it
+  const it = made(refresh(raw, r, p, k), "build", `build ${r.skeleton} ${nights.join("+")}`);
   return { itinerary: it, extras: s.extras };
 }
 
@@ -356,7 +361,7 @@ function fix(b0: Built, r0: Route, p: Profile, k: Knowledge): Built | null {
     r = r0;
   for (let round = 0; round <= MAX_ROUNDS; round++) {
     // the tile records and the name follow the days as they are now (a repair round may have dropped a thing; WP1-12)
-    b = { ...b, itinerary: refresh(b.itinerary, r, p, k) };
+    b = { ...b, itinerary: logged(b.itinerary, refresh(b.itinerary, r, p, k), "refresh") };
     const v = validate(b.itinerary, k, g);
     if (!v.length)
       return { itinerary: seal(b.itinerary, k), extras: round ? fitExtras(b, b0.itinerary, k, g) : b.extras };
@@ -369,8 +374,13 @@ function fix(b0: Built, r0: Route, p: Profile, k: Knowledge): Built | null {
     else if (step === NIGHTS) next = rebuild(lowerNights(r, b.itinerary, at, k), p, k);
     else next = rebuild(withAirport(r, b.itinerary, at), p, k);
     if (!next) return null;
+    const before = b.itinerary;
     b = next.b;
     if (next.r) r = next.r;
+    // one operation per round: the step's change with its name and tile records as they now are (WP2-05)
+    const why = `repair ${step === DAY ? "day" : step === THING ? "thing" : step === NIGHTS ? "nights" : "airport"}`;
+    const rules = at.map((x) => `${x.rule} ${x.at}`);
+    b = { ...b, itinerary: logged(before, refresh(b.itinerary, r, p, k), why, rules) };
   }
   return null;
 }

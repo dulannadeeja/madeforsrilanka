@@ -28,6 +28,8 @@ const base: Omit<Itinerary, "id"> = {
   rulesVersion: "2.0.0",
   dataVersion: "abc",
   algoVersion: "2.0.0",
+  revision: 0,
+  ops: [],
 };
 
 describe("dataVersion", () => {
@@ -45,7 +47,7 @@ describe("dataVersion", () => {
 describe("itineraryId", () => {
   it("is the same when only the name differs", () => {
     expect(itineraryId(base)).toBe(
-      itineraryId({ ...base, name: "Another name", plainLine: "Other line." }),
+      itineraryId({ ...base, name: "Another name", plainLine: "Other line." } as Omit<Itinerary, "id">),
     );
   });
   it("changes when the stays change", () => {

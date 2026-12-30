@@ -1,5 +1,6 @@
 // The Itinerary contract: one format for ready and built trips, saved as a
 // snapshot (spec §4; S07-17, S10-17).
+import type { Op } from "./ops";
 
 export type DayItem = {
   thing: string;
@@ -53,6 +54,10 @@ export type Itinerary = {
   rulesVersion: string;
   dataVersion: string;
   algoVersion: string;
+  /** The number of changes since the trip was made (WP2-05, audit H): `id` and `revision` name one exact state. */
+  revision: number;
+  /** Every change, in order (ops.ts): replaying them gives this trip. */
+  ops: Op[];
 };
 
 /** Why a must-do is done as another thing: the rule that took it out (repair step 2, or closed at planning). */

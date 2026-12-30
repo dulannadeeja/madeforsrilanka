@@ -9,7 +9,8 @@ import { describe, expect, it } from "vitest";
 import { getDb } from "@/lib/data/db";
 import { loadKnowledge } from "../knowledge/load";
 import { loadPublishedKnowledge } from "../knowledge/publish";
-import { planTrips } from "../plan";
+import { planTrips, type PlanResult } from "../plan";
+import { contentOf, replayOps } from "../ops";
 import type { Answers } from "../profile/profile";
 import { diffFields, digest, sortKeys, stable } from "./digest";
 import { GRIDS } from "./grids";
@@ -30,15 +31,26 @@ export function goldenShard(n: number) {
       const file = new URL(`./766.${n}.json`, import.meta.url);
       const answers = GRIDS["766"](k).filter((_, i) => i % SHARDS === n);
       const replayed: string[] = [];
+      // WP2-05: each option's operations replay to the option as shipped, revisions in order, each with its step
+      const unlogged: string[] = [];
+      const logOk = (r: PlanResult) =>
+        r.options.every(
+          (o) =>
+            o.itinerary.revision === o.itinerary.ops.length - 1 &&
+            o.itinerary.ops.every((op) => op.why !== "") &&
+            stable(replayOps(o.itinerary.ops)) === stable(contentOf(o.itinerary)),
+        );
       const now = (a: Answers) => {
         const r = planTrips(a, k);
         if (JSON.stringify(planTrips(a, pub!)) !== JSON.stringify(r)) replayed.push(stable(a));
+        if (!logOk(r)) unlogged.push(stable(a));
         return sortKeys(digest(a, r, k));
       };
       if (process.env.UPDATE_GOLDEN === "1") {
         const rows = answers.map((a) => JSON.stringify([sortKeys(a), now(a)]));
         writeFileSync(file, `[\n${rows.join(",\n")}\n]\n`);
         expect(replayed, "answers whose replay from the published copy is not byte for byte the same").toEqual([]);
+        expect(unlogged, "answers with an option whose operations do not replay to it").toEqual([]);
         return;
       }
       const saved = JSON.parse(readFileSync(file, "utf8")) as Saved;
@@ -53,6 +65,7 @@ export function goldenShard(n: number) {
       // every changed answer is listed, so the commit body can name each one
       expect(changed, head).toEqual([]);
       expect(replayed, "answers whose replay from the published copy is not byte for byte the same").toEqual([]);
+      expect(unlogged, "answers with an option whose operations do not replay to it").toEqual([]);
     }, 600_000);
   });
 }

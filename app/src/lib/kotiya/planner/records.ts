@@ -3,6 +3,7 @@
 import type { PlanOption } from "../explain/explain";
 import type { Knowledge } from "../knowledge/types";
 import type { MissReason, Unresolved } from "../types";
+import { logged } from "../ops";
 import { FIRST_TILE_STOPS, firstTileKey, hasFirstTileStop, stopKey } from "../validate/rules";
 import { budgetCut, type Acc, type Cand } from "./budget";
 import type { Asked } from "./asked";
@@ -59,15 +60,21 @@ function firstTileOtherOption(
     if (!o.itinerary.unresolved.some((u) => u.kind === "firstTile" && u.ref === tile && u.reason === "noTripFits"))
       return o;
     const c = byId.get(o.itinerary.id)!;
-    const it = {
-      ...c.it,
-      provisional: c.it.provisional.map((x) =>
-        x.startsWith(`${fk}:`) ? `${fk}: does not fit in this trip with your other answers; another option has it` : x,
-      ),
-      unresolved: c.it.unresolved.map((u): Unresolved =>
-        u.kind === "firstTile" && u.ref === tile ? { ...u, reason: "otherOption" } : u,
-      ),
-    };
+    const it = logged(
+      c.it,
+      {
+        ...c.it,
+        provisional: c.it.provisional.map((x) =>
+          x.startsWith(`${fk}:`)
+            ? `${fk}: does not fit in this trip with your other answers; another option has it`
+            : x,
+        ),
+        unresolved: c.it.unresolved.map((u): Unresolved =>
+          u.kind === "firstTile" && u.ref === tile ? { ...u, reason: "otherOption" } : u,
+        ),
+      },
+      "records firstTile otherOption",
+    );
     byId.set(it.id, { ...c, it });
     return { ...o, itinerary: it };
   });
@@ -87,13 +94,17 @@ function firstTileProven(
     if (!o.itinerary.unresolved.some((u) => u.kind === "firstTile" && u.ref === tile && u.reason === "noTripFits"))
       return o;
     const c = byId.get(o.itinerary.id)!;
-    const it = {
-      ...c.it,
-      provisional: c.it.provisional.map((x) => (x.startsWith(`${fk}:`) ? `${fk}: ${line}` : x)),
-      unresolved: c.it.unresolved.map((u): Unresolved =>
-        u.kind === "firstTile" && u.ref === tile && u.reason === "noTripFits" ? { ...u, reason: why } : u,
-      ),
-    };
+    const it = logged(
+      c.it,
+      {
+        ...c.it,
+        provisional: c.it.provisional.map((x) => (x.startsWith(`${fk}:`) ? `${fk}: ${line}` : x)),
+        unresolved: c.it.unresolved.map((u): Unresolved =>
+          u.kind === "firstTile" && u.ref === tile && u.reason === "noTripFits" ? { ...u, reason: why } : u,
+        ),
+      },
+      `records firstTile ${why}`,
+    );
     byId.set(it.id, { ...c, it });
     return { ...o, itinerary: it };
   });
@@ -137,11 +148,15 @@ function stopRecords(
       noTripFits: "no trip with a night here fits your answers",
       notChecked: "we did not get to check a night here; ask our crew",
     };
-    const it = {
-      ...c.it,
-      provisional: [...c.it.provisional, ...miss.map((s) => `${stopKey(s)}: ${LINE[why(s)]}`)],
-      unresolved: [...c.it.unresolved, ...miss.map((s): Unresolved => ({ kind: "include", ref: s, reason: why(s) }))],
-    };
+    const it = logged(
+      c.it,
+      {
+        ...c.it,
+        provisional: [...c.it.provisional, ...miss.map((s) => `${stopKey(s)}: ${LINE[why(s)]}`)],
+        unresolved: [...c.it.unresolved, ...miss.map((s): Unresolved => ({ kind: "include", ref: s, reason: why(s) }))],
+      },
+      "records include",
+    );
     byId.set(it.id, { ...c, it });
     return { ...o, itinerary: it };
   });

@@ -9,6 +9,7 @@ import type { Itinerary, ItineraryDay, ItineraryStay, DayItem } from "../types";
 import type { Knowledge } from "../knowledge/types";
 import { legOf } from "../knowledge/load";
 import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
+import { made } from "../ops";
 import { slotDay } from "../schedule/slot-day";
 import { loadData } from "../schedule/load";
 
@@ -128,21 +129,30 @@ export function fromReadyTrip(
   // the last day is always the drive to the airport (the page's "flight home" row; homeDrive in DayList.tsx)
   days.push({ n: n + 1, stop: "airport", from: at, driveMin: drive(at, "airport"), items: [] });
 
-  const it: Omit<Itinerary, "id"> = {
-    source: { kind: "ready", trip: t.slug, variant: p.variant, ...(Object.keys(paidDays).length ? { paidDays } : {}) },
-    name: t.name,
-    plainLine: t.plainLine ?? "",
-    start: null,
-    month,
-    totalNights: d.nights,
-    stays,
-    days,
-    provisional: [],
-    substitutions: [],
-    unresolved: [],
-    rulesVersion: RULES_VERSION,
-    dataVersion: k.version,
-    algoVersion: ALGO_VERSION,
-  };
+  const it = made(
+    {
+      source: {
+        kind: "ready",
+        trip: t.slug,
+        variant: p.variant,
+        ...(Object.keys(paidDays).length ? { paidDays } : {}),
+      },
+      name: t.name,
+      plainLine: t.plainLine ?? "",
+      start: null,
+      month,
+      totalNights: d.nights,
+      stays,
+      days,
+      provisional: [],
+      substitutions: [],
+      unresolved: [],
+      rulesVersion: RULES_VERSION,
+      dataVersion: k.version,
+      algoVersion: ALGO_VERSION,
+    },
+    "ready",
+    `ready ${t.slug} ${p.variant}`,
+  );
   return { id: itineraryId(it), ...it };
 }
