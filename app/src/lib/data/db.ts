@@ -53,5 +53,9 @@ async function open(): Promise<AnyDb> {
   const db = drizzle(new PGlite(), { schema });
   await migrate(db, { migrationsFolder: `${process.cwd()}/src/db/migrations` });
   await seed(db);
+  // the samples are the published knowledge here, so Kotiya 2.0 plans on local and test sites (the live site publishes
+  // with npm run kotiya:publish)
+  const { publishKnowledge } = await import("@/lib/kotiya/knowledge/publish");
+  await publishKnowledge(db as never, "samples");
   return db as unknown as AnyDb;
 }

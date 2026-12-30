@@ -498,6 +498,13 @@
       "when": 1798571425261,
       "tag": "0070_kotiya2_published_knowledge",
       "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1798594097030,
+      "tag": "0071_kotiya2_answers",
+      "breakpoints": true
     }
   ]
 }
