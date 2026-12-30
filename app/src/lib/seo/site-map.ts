@@ -8,7 +8,7 @@ import type { MetadataRoute } from "next";
 export const FIXED_PAGES = ["/", "/trips", "/things-to-do", "/places", "/car-hire", "/plan", "/crew", "/safety", "/terms", "/privacy"] as const;
 
 /** Never crawled: guest pages, the API and the components page. */
-export const PRIVATE_PATHS = ["/api/", "/book", "/basket", "/pay/", "/my-booking", "/components"] as const;
+export const PRIVATE_PATHS = ["/api/", "/book", "/basket", "/pay/", "/my-booking", "/components", "/your-trip/"] as const;
 
 export type SitemapData = { trips: string[]; things: string[]; areas: string[]; places: string[] };
 

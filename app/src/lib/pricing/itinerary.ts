@@ -8,7 +8,7 @@ import { peakNights } from "./peak";
 import { costModelOn } from "./cost";
 import type { PriceSettings } from "./settings";
 import { priceTrip, type HotelLevel, type TripPlan, type TripPrice } from "./trip";
-import type { ExperiencePrice, TicketPrice } from "./experiences";
+import { experiencePrice, ticketCost, type ExperiencePrice, type TicketPrice } from "./experiences";
 
 /**
  * The guest's group and choices. `ages`: everyone's age (as Kotiya 2.0 asks); 0-17 is a child, as on Book (each ticket
@@ -69,6 +69,20 @@ function pricedThings(it: Itinerary, r: ItineraryRates) {
     else if (r.experiences[id]) addOnIds.push(id);
   }
   return { tickets, addOnIds };
+}
+
+/**
+ * How each planned thing is paid for this group, as `pricedThings` charges it (the "Your trip" page's words): `ticket`
+ * (its ticket is in the price), `price` (its "On your trip" price is in the price) or `free` (nothing to pay, also a
+ * ticket or price of USD 0 for this group).
+ */
+export function thingWords(it: Itinerary, r: ItineraryRates, ages: number[]): Map<string, "ticket" | "price" | "free"> {
+  const { tickets, addOnIds } = pricedThings(it, r), out = new Map<string, "ticket" | "price" | "free">();
+  const adults = ages.filter((a) => a >= ADULT_FROM).length, kids = ages.filter((a) => a < ADULT_FROM);
+  const ticketed = new Set(tickets.filter((k) => ticketCost(k, adults, kids) > 0).map((k) => k.id));
+  const added = new Set(addOnIds.filter((id) => experiencePrice(r.experiences[id], ages.length) > 0));
+  for (const [id] of plannedThings(it)) out.set(id, ticketed.has(id) ? "ticket" : added.has(id) ? "price" : "free");
+  return out;
 }
 
 /** Road km between stops (with the drive to the airport) + each planned visit's km from its stop and back, as tripKm. */
