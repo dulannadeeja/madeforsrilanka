@@ -408,6 +408,17 @@ The same questions and look as the Kotiya trip planner page above, with these ch
 - **"Anything you'd love to do?":** up to 8 photo rows from Kotiya 2.0's picks (name, "+price for N" or "Free with your guide", time); a mute line under them once one is ticked: "Kotiya plans your trip around the things you tick, or tells you why one does not fit." While they load: "Kotiya is finding things you'd love…".
 - **The ending:** "Kotiya is planning your trip…" while it plans; then "Here are N trips for you. The first fits best." and one white card per trip: photo 16:7 with "Sample photo", the role in a lime pill (Best fit, Slower pace, Another idea), name, plain line, "10 nights · Kandy, Haputale, Yala, Hikkaduwa" (4 places, then "and N more"), up to 2 of Kotiya's reasons with a tick, the total ("for 4 people, Boutique hotels") and "See this trip" (ink on the first card, outline on the others) to its Your trip page. Under the cards: "Your trip so far" on phones, Good to know (food, pools, step-free, safety links), "Talk to a real person", "Start again". If Kotiya cannot plan: a short line, "Try again" and "Talk to a real person". The dark "Your trip so far" price shows the first card's total.
 
+## Home cards on Kotiya 2.0 (Dulan, 2026-12-30; switchover S6)
+
+"Plan your kind of trip" keeps its questions, Kotiya and its look. Only the trip tickets change:
+
+- **What they are:** Kotiya 2.0's trips for the picks (1–3; the role pill says "Best fit", "Slower pace" or "Another idea"), Best fit first (in the middle on computers). A season pill is planned as its first month; the group is planned as on its price (Slow and easy: 2 adults).
+- **A ticket:** a stop photo with "Sample photo", the role pill, the name and "N nights", the plain line (mute, 15 px), 2 reasons with lime ticks, "from USD … for 2" (Simple hotels). No "Only in" or season note lines: Kotiya 2.0 plans for the month.
+- **A tap** saves the plan and opens its "Your trip" page with Simple hotels; the price there is the same.
+- **"Plan my trip with Kotiya"** opens the planner with the group, the feelings and the season's first month filled in.
+- While Kotiya plans new picks (under a second), the last tickets stay, dimmed and not tappable; no loading text. A tapped ticket is not tappable again while its trip opens.
+- **No trips** (nothing published, or too many plans from one place in an hour): a mute line "Kotiya could not plan trips for these picks just now. The planner asks a few more questions and plans your trip." and the "Plan my trip with Kotiya" button.
+
 ## Your trip: a made-to-measure trip (Dulan, 2026-12-30)
 
 The page for a trip Kotiya 2.0 made (`/your-trip/<id>`, the saved plan; not in search, not in the sitemap). **It looks like a ready trip page** (Dulan, 2026-12-30), with the same parts, sizes and colours as "Trip page" above. Where it differs:

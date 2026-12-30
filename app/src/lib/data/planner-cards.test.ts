@@ -32,7 +32,6 @@ describe("S5 the planner on Kotiya 2.0", () => {
   });
 
   it("S5: saved answers keep each child's age only for the group's count of children; Kotiya 2.0 thing ids are kept", () => {
-    const today = { extras: new Set<string>(), trips: new Set<string>() };
     expect(cleanAnswers({ ...family, do: ["yala"] })).toMatchObject({ kage: [15, 6], do: ["yala"] });
     expect(cleanAnswers({ ...family, kage: [15] })).not.toHaveProperty("kage");
     expect(cleanAnswers({ ...family, kage: [15, 18] })).not.toHaveProperty("kage");

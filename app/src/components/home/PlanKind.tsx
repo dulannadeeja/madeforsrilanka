@@ -1,20 +1,22 @@
 "use client";
-import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { useMessages, useTranslations } from "next-intl";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useFormStatus } from "react-dom";
+import { useTranslations } from "next-intl";
 import { useMonths } from "@/i18n/months";
 import { useMoney } from "@/lib/pricing/useMoney";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { cx } from "@/components/ui/cx";
 import { MAX_FEELS, TRIP_FEELS, type Feel } from "@/lib/planner";
-import { matchTrips, SEASONS, type MatchResult, type MatchThing, type MatchTrip, type Season, type Why } from "@/lib/match";
+import { HOME_PILLS as SEASONS } from "@/lib/calendar";
+type Season = keyof typeof SEASONS;
+import type { HomeCard } from "@/lib/data/home-cards";
+import { homePicks, openHomeTrip } from "./actions";
 import type { Pose } from "./kotiya-svg";
 import { KotiyaFigure, NO_CUE, TalkLine, type Cue, type Reaction } from "./KotiyaFigure";
 
 type Who = { key: string; title: string; sub: string; say: string };
-export type MatchData = { trips: MatchTrip[]; things: Record<string, MatchThing>; info: Record<string, { name: string; nights: number; totalFor2: number; totalFor1: number; totalForFamily: number; image: string | null; treat: number }> };
 type When = Season | "none";
 
 // Kotiya's pose for the last pick (DESIGN.md "Kotiya's stage", Dulan 2026-12-06). Props only from DESIGN.md section 5, 5 at most.
@@ -37,7 +39,6 @@ const POSE: Record<string, Pose> = {
   unsure: { eyes: "look", mouth: "flat", prop: "think", tilt: -8 },
 };
 const TILES = TRIP_FEELS.map(([key]) => key);
-const SIDE: Record<string, number> = { shorter: 0, also: 1, longer: 2 };
 // The 2-column layout follows the width, not the device (Dulan, 2026-12-09): 900 px and up, touch or mouse; the same query as the `lap` variant in globals.css.
 const LAP = "(min-width:900px)";
 const useLaptop = () => useSyncExternalStore(
@@ -45,19 +46,19 @@ const useLaptop = () => useSyncExternalStore(
   () => matchMedia(LAP).matches, () => false);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-// The price shown is for the group picked (Dulan, 2026-12-07): Solo and Slow and easy for 1, Families 2 adults + 1 child (sample age 8), else 2.
+// The price shown is for the group picked (Dulan, 2026-12-30, switchover S6): Solo for 1, Families 2 adults + 1 child (sample age 8), else 2.
 const GROUP_REACTION: Record<string, Reaction> = { couples: "couples", honeymoon: "couples", friends: "friends", families: "families", slow: "slow", solo: "solo" };
-const GROUP_PRICE: Record<string, "one" | "family"> = { solo: "one", slow: "one", families: "family" };
+const GROUP_PRICE: Record<string, "one" | "family"> = { solo: "one", families: "family" };
 
 /**
  * "Plan your kind of trip", Kotiya leads (Dulan, 2026-12-07; mockup kindUI; DESIGN.md "Kotiya leads").
  * Kotiya's card (pose and line follow the last pick) sticks to the top while you pick, and the site header hides then;
- * the 3 questions (1–2 "what calls you" photos; group rows and season optional); then Kotiya's picks: 3 trips from the
- * trip match engine (lib/match.ts) as tickets, priced for the group picked. Phones swipe them, computers show Best fit in the middle.
+ * the 3 questions (1–2 "what calls you" photos; group rows and season optional); then Kotiya's picks: Kotiya 2.0's options
+ * (switchover S6, lib/data/home-cards.ts) as tickets, priced for the group picked; a tap saves the plan and opens Your trip. Phones swipe them, computers show Best fit in the middle.
  * Laptops (Dulan, 2026-12-09): see the `lap` blocks. While the section is on screen, the "Talk to us" pill drops its Kotiya head (body[data-kzone]). Kotiya's lines (PlanKind.say) are DRAFT.
  */
-export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
-  const t = useTranslations("PlanKind"), explain = useMessages().PlanKind.explain, months = useMonths(), tp = useTranslations("Plan"), formatMoney = useMoney(); // prices in the visitor's currency
+export function PlanKind({ who }: { who: Who[] }) {
+  const t = useTranslations("PlanKind"), months = useMonths(), tp = useTranslations("Plan"), tr = useTranslations("Kotiya2"), ty = useTranslations("YourTrip"), formatMoney = useMoney(); // prices in the visitor's currency
   const [k, setK] = useState<string | null>(null), [fs, setFs] = useState<Feel[]>([]), [when, setWhen] = useState<When | null>(null);
   const [last, setLast] = useState<"tile" | "who" | "when" | null>(null), [hops, setHops] = useState(0), [dot, setDot] = useState(0);
   // Kotiya explains a trip card once the picks are on screen (Dulan, 2026-12-07): the card in the middle on phones; on computers the Best fit, then the card pointed at.
@@ -66,7 +67,19 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
   // Lively Kotiya (Dulan, 2026-12-09): a cue per pick (where it was tapped, and a reaction); one hello when the section first shows; one sparkle on the picks tick.
   const [cue, setCue] = useState<Cue>(NO_CUE), [spark, setSpark] = useState(false), cueN = useRef(0), sparked = useRef(false);
   const w = who.find((x) => x.key === k), season = when && when !== "none" ? when : null;
-  const results = useMemo(() => (fs.length || k || season ? matchTrips({ feel: fs, who: k, when: season }, data.trips, data.things) : []), [fs, k, season, data]);
+  // Kotiya 2.0 plans on the server (switchover S6); a reply shows only while its picks are the picks shown now.
+  const ask = fs.length || k || season ? JSON.stringify({ feel: fs, who: k, when: season }) : "";
+  const [got, setGot] = useState<{ ask: string; cards: HomeCard[] } | null>(null);
+  useEffect(() => {
+    if (!ask) return;
+    let live = true; // a reply for older picks is dropped
+    // New cards start at the first one (review 2026-12-30): the dots and Kotiya's line follow.
+    const show = (cards: HomeCard[]) => { if (!live) return; setGot({ ask, cards }); setDot(0); setPoint(null); picks.current?.scrollTo({ left: 0 }); };
+    const id = setTimeout(() => homePicks(JSON.parse(ask)).then((c) => show(c ?? []), () => show([])), 150);
+    return () => { live = false; clearTimeout(id); };
+  }, [ask]);
+  // While Kotiya plans new picks, the last cards stay, dimmed and not tappable, so the page does not jump (review 2026-12-30).
+  const results = ask && got ? got.cards : [], stale = !!got && got.ask !== ask, none = !!ask && got?.ask === ask && !got.cards.length;
   const name = (f: Feel) => tp(`feel.${f}.name`);
 
   // After a pick is cleared, Kotiya answers the pick still standing.
@@ -102,13 +115,12 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
   let label = results.length && !n ? t("ready") : t("stepOf", { n: n || 3, q: t(`step${n || 3}` as "step1") });
   // Laptops show all 3 questions at once, so the label does not repeat the question (Dulan, 2026-12-09).
   const lapLabel = results.length && !n ? t("ready") : t("stepShort", { n: n || 3 });
-  const best = results.find((r) => r.role === "best") ?? results[0];
-  const sides = results.filter((r) => r !== best).sort((a, b) => SIDE[a.role] - SIDE[b.role]);
-  const shown = best ? [best, ...sides] : [], at = point ?? dot, card0 = seePicks && !lap ? shown[at] : undefined; // laptops: Kotiya does not explain each card
-  if (card0 && data.info[card0.slug]) {
-    const line = (explain as Record<string, Partial<Record<string, string>>>)[card0.slug]?.[card0.role];
-    say = line ?? t("explainFallback", { name: data.info[card0.slug].name, nights: data.info[card0.slug].nights });
-    label = t("tripOf", { i: at + 1, n: shown.length, role: t(`role.${card0.role}`) });
+  // Kotiya 2.0's first option is its best; the others follow in its order.
+  const best = results[0], sides = results.slice(1);
+  const shown = results, at = point ?? dot, card0 = seePicks && !lap ? shown[at] : undefined; // laptops: Kotiya does not explain each card
+  if (card0) {
+    say = t("explainFallback", { name: card0.name, nights: card0.nights });
+    label = t("tripOf", { i: at + 1, n: shown.length, role: ty("role", { role: card0.role }) });
   }
 
   // Phones and tablets: the header slides away for the whole section, from its top to its end (Dulan, 2026-12-09), so it never covers Kotiya.
@@ -151,8 +163,8 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
     if (row && c) row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
-  const why = (y: Why) => t("why", { day: y.day, what: "coast" in y ? t("coast", { nights: y.coast, place: y.place }) : "treat" in y ? t("treat") : y.add ? t("addOn", { name: y.name }) : y.name });
-  const q = [k && `who=${k}`, fs.length && `feel=${fs.join(",")}`].filter(Boolean).join("&");
+  // The season goes as its first month, as the cards were planned (Dulan 2026-12-30).
+  const q = [k && `who=${k}`, fs.length && `feel=${fs.join(",")}`, season && `mon=${SEASONS[season][0]}`].filter(Boolean).join("&");
   const group = k ? GROUP_PRICE[k] : undefined;
   const q3 = (num: number, label: string, hint: string) => (
     <h3 className="mb-2.5 flex flex-wrap items-baseline gap-x-2 text-[19px] font-medium tracking-[-0.015em] lap:mb-1.5 lap:gap-x-3 lap:text-[28px] lap:tracking-[-0.02em]">
@@ -164,35 +176,36 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
   // eslint-disable-next-line @next/next/no-img-element
   const pic = (x: string) => <img src={`/img/kotiya-${x}.svg`} alt="" className="block size-full object-contain" />;
 
-  const card = (r: MatchResult, pos: "best" | 0 | 1, i: number) => {
-    const info = data.info[r.slug], big = pos === "best";
-    if (!info) return null;
-    // With the Ayurveda tile an optional treatment is ticked (Dulan, 2026-12-13): its price per adult, and the trip page opens ticked.
-    const ayx = fs.includes("ayur") && info.treat > 0;
-    const total = (group === "one" ? info.totalFor1 : group === "family" ? info.totalForFamily : info.totalFor2) + (ayx ? info.treat * (group === "one" ? 1 : 2) : 0);
+  const card = (r: HomeCard, pos: "best" | 0 | 1, i: number) => {
+    const big = pos === "best";
+    // A tap plans the same picks again (the same result), saves it and opens Your trip (switchover S6).
     return (
-      <Link key={r.slug} href={`/trips/${r.slug}${ayx ? "?ayx=1" : ""}`} style={{ animationDelay: `${i * 80}ms` }} onMouseEnter={() => setPoint(i)} onFocus={() => setPoint(i)}
-        className={cx("kt-fade relative flex shrink-0 basis-[82%] snap-center flex-col rounded-[22px] bg-card sm:basis-[48%] min-[860px]:basis-auto min-[860px]:row-start-1",
-          big ? "shadow-[inset_0_0_0_2px_var(--color-forest)] min-[860px]:col-start-2 min-[860px]:mb-3.5" : "shadow-[inset_0_0_0_1px_var(--color-line)] hover:shadow-[inset_0_0_0_1.5px_var(--color-ink)]",
-          pos === 0 && "min-[860px]:col-start-1", pos === 1 && "min-[860px]:col-start-3")}>
-        <span className={cx("relative block h-[170px] overflow-hidden rounded-t-[22px] bg-page", big && "min-[860px]:h-[240px]")}>
-          {info.image && <Image src={`/img/${info.image}.jpg`} alt="" fill sizes="(min-width: 860px) 36vw, 82vw" className="object-cover" />}
-          <span className={cx("absolute left-3 top-3 rounded-full px-3 py-0.5 text-[14px] font-semibold shadow-[inset_0_0_0_1px_var(--color-ink)]", big ? "bg-lime" : "bg-card")}>{t(`role.${r.role}`)}</span>
+      <form key={i} action={openHomeTrip} style={{ animationDelay: `${i * 80}ms` }}
+        className={cx("kt-fade relative flex shrink-0 basis-[82%] snap-center sm:basis-[48%] min-[860px]:basis-auto min-[860px]:row-start-1",
+          big && "min-[860px]:col-start-2 min-[860px]:mb-3.5", pos === 0 && "min-[860px]:col-start-1", pos === 1 && "min-[860px]:col-start-3")}>
+        <input type="hidden" name="pick" value={got?.ask ?? ""} /><input type="hidden" name="o" value={i} /><input type="hidden" name="sig" value={r.sig} />
+        <CardButton stale={stale} onPoint={() => setPoint(i)}
+          className={cx("flex w-full flex-col rounded-[22px] bg-card text-left transition-opacity disabled:opacity-60",
+            big ? "shadow-[inset_0_0_0_2px_var(--color-forest)]" : "shadow-[inset_0_0_0_1px_var(--color-line)] hover:shadow-[inset_0_0_0_1.5px_var(--color-ink)]")}>
+        <span className={cx("relative block h-[170px] w-full overflow-hidden rounded-t-[22px] bg-page", big && "min-[860px]:h-[240px]")}>
+          {r.photo && <Image src={r.photo} alt="" fill sizes="(min-width: 860px) 36vw, 82vw" className="object-cover" />}
+          <span className={cx("absolute left-3 top-3 rounded-full px-3 py-0.5 text-[14px] font-semibold shadow-[inset_0_0_0_1px_var(--color-ink)]", big ? "bg-lime" : "bg-card")}>{ty("role", { role: r.role })}</span>
+          {r.photo && <span className="absolute bottom-2 right-3 rounded-full bg-card/85 px-2 text-[14px] text-mute">{tp("samplePhoto")}</span>}
         </span>
-        <span aria-hidden className="relative block border-t-2 border-dashed border-line before:absolute before:-left-2 before:-top-[9px] before:size-4 before:rounded-full before:bg-page after:absolute after:-right-2 after:-top-[9px] after:size-4 after:rounded-full after:bg-page" />
-        <span className="flex flex-1 flex-col gap-2.5 px-[18px] pb-4 pt-3.5">
-          <b className={cx("text-[20px] font-semibold leading-tight tracking-[-0.015em]", big && "min-[860px]:text-[26px]")}>{info.name}
-            <small className="mt-0.5 block text-[14px] font-normal tracking-normal text-mute">{t("nights", { nights: info.nights })}</small></b>
-          {r.why.map((y) => (
-            <span key={y.day + ("coast" in y ? "c" : "treat" in y ? "t" : y.thing)} className="flex items-start gap-2 text-[15px] leading-snug">
-              <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-lime"><Icon name="tick" size={12} /></span>{why(y)}
+        <span aria-hidden className="relative block w-full border-t-2 border-dashed border-line before:absolute before:-left-2 before:-top-[9px] before:size-4 before:rounded-full before:bg-page after:absolute after:-right-2 after:-top-[9px] after:size-4 after:rounded-full after:bg-page" />
+        <span className="flex w-full flex-1 flex-col gap-2.5 px-[18px] pb-4 pt-3.5">
+          <b className={cx("text-[20px] font-semibold leading-tight tracking-[-0.015em]", big && "min-[860px]:text-[26px]")}>{r.name}
+            <small className="mt-0.5 block text-[14px] font-normal tracking-normal text-mute">{t("nights", { nights: r.nights })}</small></b>
+          <span className="text-[15px] leading-snug text-mute">{r.plainLine}</span>
+          {r.reasons.map((y, j) => (
+            <span key={j} className="flex items-start gap-2 text-[15px] leading-snug">
+              <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-lime"><Icon name="tick" size={12} /></span>{tr(`reason.${y.key}` as "reason.tiles", y.params as never)}
             </span>))}
-          {r.only && <small className="text-[14px] font-medium text-clay">{t("onlyIn", { months: r.only.map((m) => months.long(m)).join("–") })}</small>}
-          {r.note && <small className="text-[14px] font-medium text-clay">{r.note}</small>}
           <span className="mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-0.5 pt-2.5 text-[14px] text-mute">{t("fromLabel")}
-            <strong className="whitespace-nowrap text-[22px] font-semibold tracking-[-0.02em] text-ink tabular-nums">{formatMoney(total)}</strong>{t("forGroup", { group: group ?? "two" })}</span>
+            <strong className="whitespace-nowrap text-[22px] font-semibold tracking-[-0.02em] text-ink tabular-nums">{formatMoney(r.total)}</strong>{t("forGroup", { group: group ?? "two" })}</span>
         </span>
-      </Link>);
+        </CardButton>
+      </form>);
   };
 
   // No card behind Kotiya (Dulan, 2026-12-07): she and her white bubble sit on the stone page; a full-width stone strip (the same stone as the section, so unseen at rest) stays behind them, so nothing shows through while the card sticks.
@@ -278,11 +291,23 @@ export function PlanKind({ who, data }: { who: Who[]; data: MatchData }) {
         {results.length > 1 && (
           <div role="group" aria-label={t("picksTitle")} className="flex justify-center gap-1 min-[860px]:hidden">
             {results.map((r, i) => (
-              <button key={r.slug} type="button" aria-label={t("dot", { i: i + 1, n: results.length })} aria-current={i === dot} onClick={() => goDot(i)}
+              <button key={i} type="button" aria-label={t("dot", { i: i + 1, n: results.length })} aria-current={i === dot} onClick={() => goDot(i)}
                 className="grid size-11 place-items-center after:size-2.5 after:rounded-full after:bg-sand aria-[current=true]:after:bg-ink" />))}
           </div>)}
         <div className="mt-1 flex justify-center lap:mt-6"><span className="w-full max-w-[440px]"><ButtonLink href={`/plan${q ? `?${q}` : ""}`} full chevron>{t("continue")}</ButtonLink></span></div>
       </div>}
+      {none && <div role="status" className="grid justify-items-center gap-3 text-center"><p className="max-w-[48ch] text-[16px] text-mute">{t("noCards")}</p>
+        <span className="w-full max-w-[440px]"><ButtonLink href={`/plan${q ? `?${q}` : ""}`} full chevron>{t("continue")}</ButtonLink></span></div>}
     </div>
+  );
+}
+
+/** A ticket's tap area: not tappable while Kotiya plans new picks or this tap is being planned (one plan per tap, review 2026-12-30). */
+function CardButton({ stale, onPoint, className, children }: { stale: boolean; onPoint: () => void; className: string; children: ReactNode }) {
+  const { pending } = useFormStatus();
+  return (
+    <button type="submit" disabled={stale || pending} aria-busy={pending} onMouseEnter={onPoint} onFocus={onPoint} className={className}>
+      {children}
+    </button>
   );
 }

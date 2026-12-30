@@ -718,7 +718,8 @@
     "dot": "Trip {i} of {n}",
     "forGroup": "{group, select, one {for 1} family {for 2 adults + 1 child} other {for 2}}",
     "continue": "Plan my trip with Kotiya",
-    "seePicks": "See Kotiya's picks ↓"
+    "seePicks": "See Kotiya's picks ↓",
+    "noCards": "Kotiya could not plan trips for these picks just now. The planner asks a few more questions and plans your trip."
   },
   "Raptor": {
     "chapters": {
