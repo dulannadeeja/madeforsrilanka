@@ -32,6 +32,9 @@ export type KThing = {
   stop: string | null;
   minutes: number | null;
   timeText: string | null;
+  // the label is the whole day trip from the pickup town, road included: no road is added (experiences.road_included; interim for
+  // 4 day trips until Dulan gives their time at the place, WP1-15 review)
+  roadIncluded?: boolean;
   // months it runs, 0-11; null = all year
   months: number[] | null;
   effort: "Easy" | "Moderate" | "Hard" | null;
@@ -61,6 +64,8 @@ export type KThing = {
   // time slot of a day (sunrise, morning, midday, afternoon, evening); null = none
   slot: string | null;
   slotFixed: boolean;
+  // another slot that works (experiences.slot_alt, seed/slots.json; e.g. a safari's afternoon drive); a fixed time may be either
+  slotAlt: string | null;
   // good with kids
   kids: boolean;
   // the "Anything special?" chip it answers; null = none
@@ -71,6 +76,9 @@ export type KThing = {
   // feeling words (experiences.feelings), for the romantic check
   feelings: string[];
 };
+
+/** True when the thing does not run in month m (0–11). Kotiya 2 month rows win (rafting is open all year, Dulan 2026-12-17); Kotiya 1 months are the fallback. */
+export const closedIn = (t: KThing, m: number): boolean => (Object.keys(t.monthScores).length ? !!t.monthScores[m]?.closed : t.months != null && !t.months.includes(m));
 
 /** Only these are planned: live, facts checked, and offered as paid or discovery. A missing fact is never a pass. */
 export function plannable(t: KThing): boolean {
@@ -119,5 +127,8 @@ export type Knowledge = {
   skeletons: Record<string, KSkeleton>;
   tags: Record<string, KTag>;
   legStops: KLegStop[];
+  // Hotels a stay may name, by id, with their stop (WP1-07, checker rule knownHotel). Not loaded yet: Kotiya 2.0 chooses no hotel
+  // (every stay's hotel is null) until the commercial work (WP4) gives hotels ids; until then a named hotel fails.
+  hotels?: Record<string, { stop: string }>;
   version: string;
 };

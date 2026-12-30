@@ -1,0 +1,136 @@
+{
+ "id": "nofit",
+ "what": "couple, beach, 3 nights, must-dos Sigiriya + Yala that do not fit (typed records)",
+ "made": "planner",
+ "answers": {
+  "who": "couple",
+  "ages": [
+   35,
+   33
+  ],
+  "start": null,
+  "tiles": [
+   "beach"
+  ],
+  "nights": 3,
+  "month": 0,
+  "mustDo": [
+   "sigiriya",
+   "yala"
+  ]
+ },
+ "guest": {
+  "ages": [
+   35,
+   33
+  ],
+  "month": 0,
+  "start": null,
+  "nights": 3,
+  "mustDo": [
+   "sigiriya",
+   "yala"
+  ],
+  "needs": [],
+  "include": [],
+  "exclude": [],
+  "firstTile": "beach",
+  "chips": [],
+  "earlyFlight": false,
+  "tiles": [
+   "beach"
+  ],
+  "pace": "balanced"
+ },
+ "known": [],
+ "itinerary": {
+  "id": "c2c22c03844d",
+  "source": {
+   "kind": "built",
+   "skeleton": "coastal-living"
+  },
+  "name": "Island Days, Your Way",
+  "plainLine": "3 nights on the south coast.",
+  "start": null,
+  "month": 0,
+  "totalNights": 3,
+  "stays": [
+   {
+    "stop": "hikkaduwa",
+    "nights": 3,
+    "transport": "driver",
+    "hotel": null
+   }
+  ],
+  "days": [
+   {
+    "n": 1,
+    "stop": "hikkaduwa",
+    "from": "airport",
+    "driveMin": 170,
+    "items": [
+     {
+      "thing": "hikkaduwa-snorkel",
+      "slot": "midday",
+      "minutes": 120,
+      "kind": "included"
+     },
+     {
+      "thing": "snorkel",
+      "slot": "afternoon",
+      "minutes": 180,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "stop": "hikkaduwa",
+    "from": "hikkaduwa",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "south-diving",
+      "slot": "morning",
+      "minutes": 180,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "stop": "hikkaduwa",
+    "from": "hikkaduwa",
+    "driveMin": 0,
+    "items": []
+   },
+   {
+    "n": 4,
+    "stop": "airport",
+    "from": "hikkaduwa",
+    "driveMin": 170,
+    "items": []
+   }
+  ],
+  "provisional": [
+   "sigiriya: does not fit in 3 nights",
+   "yala: does not fit in 3 nights"
+  ],
+  "substitutions": [],
+  "unresolved": [
+   {
+    "kind": "mustDo",
+    "ref": "sigiriya",
+    "reason": "noFit"
+   },
+   {
+    "kind": "mustDo",
+    "ref": "yala",
+    "reason": "noFit"
+   }
+  ],
+  "rulesVersion": "2.29.0",
+  "dataVersion": "fd0e34e250c6",
+  "algoVersion": "2.27.0"
+ }
+}

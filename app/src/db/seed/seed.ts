@@ -34,6 +34,9 @@ import OLDPH from "./old-thing-photos.json"; // example photos for the first 18,
 import TICKETS from "./ticket-prices.json"; // sample ticket prices of included activities (Dulan, 2026-12-04)
 import SLOTS from "./slots.json"; // time slot of each thing to do (decisions.md 2026-12-06)
 import ROADS from "./roads.json"; // where each road time came from, and side trips from the nearest stop (OpenStreetMap, decisions.md 2026-12-06)
+
+/** Day trips whose time label is the whole day from the pickup town (migration 0068; interim, WP1-15 review). */
+export const ROAD_INCLUDED = ["ratnapura-gem-mining", "mannar-baobab-adams-bridge", "knuckles-trek", "falls"];
 const XLL: Record<string, number[]> = xll;
 const XSEA: Record<string, number[]> = xsea.months, XWHY: Record<string, string> = xsea.why;
 
@@ -70,6 +73,9 @@ export async function seed(db: Db) {
     await tx.update(t.experiences).set({ needsBooking: true }).where(inArray(t.experiences.id, ["train", "coast-train-colombo-galle"]));
     // The Ella train, Nanu Oya to Ella, takes about 3.5 hours (Dulan 2026-12-19, answer 5; migration 0066). Kotiya 2.0 reads minutes; today's site keeps its "7 h" label.
     await tx.update(t.experiences).set({ minutes: 210 }).where(eq(t.experiences.id, "train"));
+    // 4 day trips whose label is the whole day from the pickup town, road included (migration 0068; WP1-15 review, interim until Dulan
+    // gives their time at the place, Dulan 2026-12-28 "I will give the times"). Kotiya 2.0 adds no road for them.
+    await tx.update(t.experiences).set({ roadIncluded: true }).where(inArray(t.experiences.id, ROAD_INCLUDED));
     await tx.update(t.experiences).set({ offer: "editorial" }).where(inArray(t.experiences.id, ["spice-garden-matale", "lotus-tower", "kandy-dance-show"]));
     // Ticket costs of included activities (seed/ticket-prices.json): the first 18, and since 2026-12-12 the thing each trip is named for (migration 0038).
     for (const [id, k] of Object.entries(TICKETS)) if (Array.isArray(k) && typeof k[0] === "number")

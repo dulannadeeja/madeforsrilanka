@@ -12,6 +12,8 @@
 
 # testing
 /coverage
+# vitest blob reports (coverage in batches)
+/.vitest
 
 # next.js
 /.next/

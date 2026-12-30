@@ -1,0 +1,5553 @@
+{
+ "adams": {
+  "months": [
+   {
+    "month": 0,
+    "score": 90,
+    "closed": false,
+    "note": "Dry season. Clear morning views."
+   },
+   {
+    "month": 1,
+    "score": 95,
+    "closed": false,
+    "note": "Dry season. Clear morning views."
+   },
+   {
+    "month": 2,
+    "score": 95,
+    "closed": false,
+    "note": "Dry season. Clear morning views."
+   },
+   {
+    "month": 3,
+    "score": 85,
+    "closed": false,
+    "note": "Dry season. Clear morning views."
+   },
+   {
+    "month": 4,
+    "score": 70,
+    "closed": false,
+    "note": "Some rain. Go early."
+   },
+   {
+    "month": 5,
+    "score": 50,
+    "closed": false,
+    "note": "Wet and misty. Views often hidden."
+   },
+   {
+    "month": 6,
+    "score": 50,
+    "closed": false,
+    "note": "Wet and misty. Views often hidden."
+   },
+   {
+    "month": 7,
+    "score": 55,
+    "closed": false,
+    "note": "Wet and misty. Views often hidden."
+   },
+   {
+    "month": 8,
+    "score": 60,
+    "closed": false,
+    "note": "Some rain. Go early."
+   },
+   {
+    "month": 9,
+    "score": 55,
+    "closed": false,
+    "note": "Wet and misty. Views often hidden."
+   },
+   {
+    "month": 10,
+    "score": 50,
+    "closed": false,
+    "note": "Wet and misty. Views often hidden."
+   },
+   {
+    "month": 11,
+    "score": 80,
+    "closed": false,
+    "note": "Dry season. Clear morning views."
+   }
+  ],
+  "sources": [
+   "https://jetwinghotels.com/islandinsider/a-guide-to-the-best-time-to-visit-ella-sri-lanka/",
+   "https://pickyourtrail.com/tourism/sri-lanka/best-time-to-visit-ella"
+  ],
+  "confidence": "medium",
+  "summary": "Best Jan to Apr (dry); wetter and misty May to Nov. Open all year."
+ },
+ "anawilundawa-birdwatching": {
+  "months": [
+   {
+    "month": 0,
+    "score": 85,
+    "closed": false,
+    "note": "Migrant bird season. Many birds."
+   },
+   {
+    "month": 1,
+    "score": 85,
+    "closed": false,
+    "note": "Migrant bird season. Many birds."
+   },
+   {
+    "month": 2,
+    "score": 85,
+    "closed": false,
+    "note": "Migrant bird season. Many birds."
+   },
+   {
+    "month": 3,
+    "score": 80,
+    "closed": false,
+    "note": "Migrant bird season. Many birds."
+   },
+   {
+    "month": 4,
+    "score": 60,
+    "closed": false,
+    "note": "Early or late migrants. Fair."
+   },
+   {
+    "month": 5,
+    "score": 55,
+    "closed": false,
+    "note": "Fewer migrants, wetter. Resident birds only."
+   },
+   {
+    "month": 6,
+    "score": 55,
+    "closed": false,
+    "note": "Fewer migrants, wetter. Resident birds only."
+   },
+   {
+    "month": 7,
+    "score": 55,
+    "closed": false,
+    "note": "Fewer migrants, wetter. Resident birds only."
+   },
+   {
+    "month": 8,
+    "score": 65,
+    "closed": false,
+    "note": "Early or late migrants. Fair."
+   },
+   {
+    "month": 9,
+    "score": 80,
+    "closed": false,
+    "note": "Migrant bird season. Many birds."
+   },
+   {
+    "month": 10,
+    "score": 85,
+    "closed": false,
+    "note": "Migrant bird season. Many birds."
+   },
+   {
+    "month": 11,
+    "score": 90,
+    "closed": false,
+    "note": "Migrant bird season. Many birds."
+   }
+  ],
+  "sources": [
+   "https://www.srilankatailormade.com/jetwing-hotspots/anawilundawa-bird-sanctuary/",
+   "https://www.srilankatailormade.com/news_jetwing/anawilundawa-migratory-bird-season/"
+  ],
+  "confidence": "medium",
+  "summary": "Open all year; migrant peak Oct to Apr. Best Dec to Mar for weather."
+ },
+ "anuradhapura": {
+  "months": [
+   {
+    "month": 0,
+    "score": 85,
+    "closed": false,
+    "note": "Dry and comfortable for walking."
+   },
+   {
+    "month": 1,
+    "score": 90,
+    "closed": false,
+    "note": "Dry and comfortable for walking."
+   },
+   {
+    "month": 2,
+    "score": 90,
+    "closed": false,
+    "note": "Dry and comfortable for walking."
+   },
+   {
+    "month": 3,
+    "score": 75,
+    "closed": false,
+    "note": "Hot or showery, still fine."
+   },
+   {
+    "month": 4,
+    "score": 65,
+    "closed": false,
+    "note": "Hot or showery, still fine."
+   },
+   {
+    "month": 5,
+    "score": 75,
+    "closed": false,
+    "note": "Hot or showery, still fine."
+   },
+   {
+    "month": 6,
+    "score": 80,
+    "closed": false,
+    "note": "Dry and comfortable for walking."
+   },
+   {
+    "month": 7,
+    "score": 75,
+    "closed": false,
+    "note": "Hot or showery, still fine."
+   },
+   {
+    "month": 8,
+    "score": 75,
+    "closed": false,
+    "note": "Hot or showery, still fine."
+   },
+   {
+    "month": 9,
+    "score": 60,
+    "closed": false,
+    "note": "Hot or showery, still fine."
+   },
+   {
+    "month": 10,
+    "score": 60,
+    "closed": false,
+    "note": "Hot or showery, still fine."
+   },
+   {
+    "month": 11,
+    "score": 70,
+    "closed": false,
+    "note": "Hot or showery, still fine."
+   }
+  ],
+  "sources": [
+   "https://www.weather2travel.com/holidayweather/sri-lanka/anuradhapura.php",
+   "https://www.tripbase.com/destinations/anuradhapura-sri-lanka/when-to-visit/"
+  ],
+  "confidence": "medium",
+  "summary": "Open all year. Best Jan to Mar and May to Sep; Oct to Dec rainy; Mar to Apr very hot. Poson Poya in June is busy."
+ },
+ "aukana": {
+  "months": [
+   {
+    "month": 0,
+    "score": 85,
+    "closed": false,
+    "note": "Estimate (no source). Dry, easy visit."
+   },
+   {
+    "month": 1,
+    "score": 90,
+    "closed": false,
+    "note": "Estimate (no source). Dry, easy visit."
+   },
+   {
+    "month": 2,
+    "score": 90,
+    "closed": false,
+    "note": "Estimate (no source). Dry, easy visit."
+   },
+   {
+    "month": 3,
+    "score": 75,
+    "closed": false,
+    "note": "Estimate (no source). Hot or showery, still fine."
+   },
+   {
+    "month": 4,
+    "score": 70,
+    "closed": false,
+    "note": "Estimate (no source). Hot or showery, still fine."
+   },
+   {
+    "month": 5,
+    "score": 80,
+    "closed": false,
+    "note": "Estimate (no source). Dry, easy visit."
+   },
+   {
+    "month": 6,
+    "score": 80,
+    "closed": false,
+    "note": "Estimate (no source). Dry, easy visit."
+   },
+   {
+    "month": 7,
+    "score": 80,
+    "closed": false,
+    "note": "Estimate (no source). Dry, easy visit."
+   },
+   {
+    "month": 8,
+    "score": 80,
+    "closed": false,
+    "note": "Estimate (no source). Dry, easy visit."
+   },
+   {
+    "month": 9,
+    "score": 65,
+    "closed": false,
+    "note": "Estimate (no source). Oct to Dec rain can make it wet."
+   },
+   {
+    "month": 10,
+    "score": 65,
+    "closed": false,
+    "note": "Estimate (no source). Oct to Dec rain can make it wet."
+   },
+   {
+    "month": 11,
+    "score": 75,
+    "closed": false,
+    "note": "Estimate (no source). Oct to Dec rain can make it wet."
+   }
+  ],
+  "sources": "",
+  "confidence": "low",
+  "summary": "Estimate from dry-zone climate; no specific source. Open all year."
+ },
+ "ayurveda": {
+  "months": [
+   {
+    "month": 0,
+    "score": 90,
+    "closed": false,
+    "note": "Indoor treatment. Works all year (no source; estimate)."
+   },
+   {
+    "month": 1,
+    "score": 90,
+    "closed": false,
+    "note": "Indoor treatment. Works all year (no source; estimate)."
+   },
+   {
+    "month": 2,
+    "score": 90,
+    "closed": false,
+    "note": "Indoor treatment. Works all year (no source; estimate)."
+   },
+   {
+    "month": 3,
+    "score": 90,
+    "closed": false,
+    "note": "Indoor treatment. Works all year (no source; estimate)."
+   },
+   {
+    "month": 4,
+    "score": 90,
+    "closed": false,
+    "note": "Indoor treatment. Works all year (no source; estimate)."
+   },
+   {
+    "month": 5,
+    "score": 90,
+    "closed": false,
+    "note": "Indoor treatment. Works all year (no source; estimate)."
+   },
+   {
+    "month": 6,
+    "score": 90,
+    "closed": false,
+    "note": "Indoor treatment. Works all year (no source; estimate)."
+   },
+   {
+    "month": 7,
+    "score": 90,
+    "closed": false,
+    "note": "Indoor treatment. Works all year (no source; estimate)."
+   },
+   {
+    "month": 8,
+    "score": 90,
+    "closed": false,
+    "note": "Indoor treatment. Works all year (no source; estimate)."
+   },
+   {
+    "month": 9,
+    "score": 90,
+    "closed": false,
+    "note": "Indoor treatment. Works all year (no source; estimate)."
+   },
+   {
+    "month": 10,
+    "score": 90,
+    "closed": false,
+    "note": "Indoor treatment. Works all year (no source; estimate)."
+   },
+   {
+    "month": 11,
+    "score": 90,
+    "closed": false,
+    "note": "Indoor treatment. Works all year (no source; estimate)."
+   }
+  ],
+  "sources": [],
+  "confidence": "low",
+  "summary": "Estimate: indoor, all-year; no source needed for scale."
+ },
+ "bentota-watersports": {
+  "months": [
+   {
+    "month": 0,
+    "score": 90,
+    "closed": false,
+    "note": "Calm sea, river is sheltered. Best season."
+   },
+   {
+    "month": 1,
+    "score": 92,
+    "closed": false,
+    "note": "Calm sea, river is sheltered. Best season."
+   },
+   {
+    "month": 2,
+    "score": 92,
+    "closed": false,
+    "note": "Calm sea, river is sheltered. Best season."
+   },
+   {
+    "month": 3,
+    "score": 90,
+    "closed": false,
+    "note": "Calm sea, river is sheltered. Best season."
+   },
+   {
+    "month": 4,
+    "score": 70,
+    "closed": false,
+    "note": "Showery, can run if calm."
+   },
+   {
+    "month": 5,
+    "score": 45,
+    "closed": false,
+    "note": "South-west monsoon. Rough, operators may not run."
+   },
+   {
+    "month": 6,
+    "score": 40,
+    "closed": false,
+    "note": "South-west monsoon. Rough, operators may not run."
+   },
+   {
+    "month": 7,
+    "score": 40,
+    "closed": false,
+    "note": "South-west monsoon. Rough, operators may not run."
+   },
+   {
+    "month": 8,
+    "score": 45,
+    "closed": false,
+    "note": "South-west monsoon. Rough, operators may not run."
+   },
+   {
+    "month": 9,
+    "score": 60,
+    "closed": false,
+    "note": "Showery, can run if calm."
+   },
+   {
+    "month": 10,
+    "score": 70,
+    "closed": false,
+    "note": "Showery, can run if calm."
+   },
+   {
+    "month": 11,
+    "score": 88,
+    "closed": false,
+    "note": "Calm sea, river is sheltered. Best season."
+   }
+  ],
+  "sources": [
+   "https://jetwinghotels.com/islandinsider/a-complete-guide-to-watersports-in-bentota-sri-lanka/",
+   "https://lakpura.com/pages/water-sports"
+  ],
+  "confidence": "medium",
+  "summary": "Best Nov to Apr. May to Sep rough; sources say no fixed closure, check operator."
+ },
+ "bundala": {
+  "months": [
+   {
+    "month": 0,
+    "score": 90,
+    "closed": false,
+    "note": "Migrant bird season. Flamingos on lagoons."
+   },
+   {
+    "month": 1,
+    "score": 90,
+    "closed": false,
+    "note": "Migrant bird season. Flamingos on lagoons."
+   },
+   {
+    "month": 2,
+    "score": 90,
+    "closed": false,
+    "note": "Migrant bird season. Flamingos on lagoons."
+   },
+   {
+    "month": 3,
+    "score": 70,
+    "closed": false,
+    "note": "Few migrants, fair."
+   },
+   {
+    "month": 4,
+    "score": 55,
+    "closed": false,
+    "note": "Hot, few migrants. Residents only."
+   },
+   {
+    "month": 5,
+    "score": 70,
+    "closed": false,
+    "note": "Few migrants, fair."
+   },
+   {
+    "month": 6,
+    "score": 70,
+    "closed": false,
+    "note": "Few migrants, fair."
+   },
+   {
+    "month": 7,
+    "score": 70,
+    "closed": false,
+    "note": "Few migrants, fair."
+   },
+   {
+    "month": 8,
+    "score": 75,
+    "closed": false,
+    "note": "Few migrants, fair."
+   },
+   {
+    "month": 9,
+    "score": 85,
+    "closed": false,
+    "note": "Migrant bird season. Flamingos on lagoons."
+   },
+   {
+    "month": 10,
+    "score": 85,
+    "closed": false,
+    "note": "Migrant bird season. Flamingos on lagoons."
+   },
+   {
+    "month": 11,
+    "score": 90,
+    "closed": false,
+    "note": "Migrant bird season. Flamingos on lagoons."
+   }
+  ],
+  "sources": [
+   "https://www.jetwinghotels.com/islandinsider/why-every-wildlife-enthusiast-must-visit-bundala-national-park/",
+   "https://www.lakpura.com/pages/flamingo-watching"
+  ],
+  "confidence": "medium",
+  "summary": "Open all year. Flamingos and migrants about Oct to Mar."
+ },
+ "coast-train-colombo-galle": {
+  "months": [
+   {
+    "month": 0,
+    "score": 90,
+    "closed": false,
+    "note": "Estimate (no source). Calm sea, clear views."
+   },
+   {
+    "month": 1,
+    "score": 92,
+    "closed": false,
+    "note": "Estimate (no source). Calm sea, clear views."
+   },
+   {
+    "month": 2,
+    "score": 92,
+    "closed": false,
+    "note": "Estimate (no source). Calm sea, clear views."
+   },
+   {
+    "month": 3,
+    "score": 85,
+    "closed": false,
+    "note": "Estimate (no source). Calm sea, clear views."
+   },
+   {
+    "month": 4,
+    "score": 60,
+    "closed": false,
+    "note": "Estimate (no source). Monsoon rain and rough sea. Train still runs."
+   },
+   {
+    "month": 5,
+    "score": 50,
+    "closed": false,
+    "note": "Estimate (no source). Monsoon rain and rough sea. Train still runs."
+   },
+   {
+    "month": 6,
+    "score": 50,
+    "closed": false,
+    "note": "Estimate (no source). Monsoon rain and rough sea. Train still runs."
+   },
+   {
+    "month": 7,
+    "score": 55,
+    "closed": false,
+    "note": "Estimate (no source). Monsoon rain and rough sea. Train still runs."
+   },
+   {
+    "month": 8,
+    "score": 60,
+    "closed": false,
+    "note": "Estimate (no source). Monsoon rain and rough sea. Train still runs."
+   },
+   {
+    "month": 9,
+    "score": 60,
+    "closed": false,
+    "note": "Estimate (no source). Monsoon rain and rough sea. Train still runs."
+   },
+   {
+    "month": 10,
+    "score": 65,
+    "closed": false,
+    "note": "Estimate (no source). Monsoon rain and rough sea. Train still runs."
+   },
+   {
+    "month": 11,
+    "score": 85,
+    "closed": false,
+    "note": "Estimate (no source). Calm sea, clear views."
+   }
+  ],
+  "sources": [],
+  "confidence": "low",
+  "summary": "Estimate: train runs all year; views best Dec to Apr. No source."
+ },
+ "coconut-tree-hill": {
+  "months": [
+   {
+    "month": 0,
+    "score": 92,
+    "closed": false,
+    "note": "Dry season. Clear sunrise."
+   },
+   {
+    "month": 1,
+    "score": 92,
+    "closed": false,
+    "note": "Dry season. Clear sunrise."
+   },
+   {
+    "month": 2,
+    "score": 92,
+    "closed": false,
+    "note": "Dry season. Clear sunrise."
+   },
+   {
+    "month": 3,
+    "score": 88,
+    "closed": false,
+    "note": "Dry season. Clear sunrise."
+   },
+   {
+    "month": 4,
+    "score": 50,
+    "closed": false,
+    "note": "Monsoon cloud and rain. Poor sunrise."
+   },
+   {
+    "month": 5,
+    "score": 40,
+    "closed": false,
+    "note": "Monsoon cloud and rain. Poor sunrise."
+   },
+   {
+    "month": 6,
+    "score": 40,
+    "closed": false,
+    "note": "Monsoon cloud and rain. Poor sunrise."
+   },
+   {
+    "month": 7,
+    "score": 40,
+    "closed": false,
+    "note": "Monsoon cloud and rain. Poor sunrise."
+   },
+   {
+    "month": 8,
+    "score": 50,
+    "closed": false,
+    "note": "Monsoon cloud and rain. Poor sunrise."
+   },
+   {
+    "month": 9,
+    "score": 50,
+    "closed": false,
+    "note": "Monsoon cloud and rain. Poor sunrise."
+   },
+   {
+    "month": 10,
+    "score": 60,
+    "closed": false,
+    "note": "Showery, some clear mornings."
+   },
+   {
+    "month": 11,
+    "score": 85,
+    "closed": false,
+    "note": "Dry season. Clear sunrise."
+   }
+  ],
+  "sources": [
+   "https://thirdeyetraveller.com/coconut-tree-hill-mirissa-sri-lanka/",
+   "https://tripxl.com/blog/coconut-tree-hill/"
+  ],
+  "confidence": "medium",
+  "summary": "Open all year; best Dec to Apr, sunrise recommended."
+ },
+ "colombo-cooking-class": {
+  "months": [
+   {
+    "month": 0,
+    "score": 92,
+    "closed": false,
+    "note": "Estimate (no source). Dry, pleasant."
+   },
+   {
+    "month": 1,
+    "score": 92,
+    "closed": false,
+    "note": "Estimate (no source). Dry, pleasant."
+   },
+   {
+    "month": 2,
+    "score": 92,
+    "closed": false,
+    "note": "Estimate (no source). Dry, pleasant."
+   },
+   {
+    "month": 3,
+    "score": 88,
+    "closed": false,
+    "note": "Estimate (no source). Dry, pleasant."
+   },
+   {
+    "month": 4,
+    "score": 78,
+    "closed": false,
+    "note": "Estimate (no source). Rainy month; fine indoors."
+   },
+   {
+    "month": 5,
+    "score": 72,
+    "closed": false,
+    "note": "Estimate (no source). Rainy month; fine indoors."
+   },
+   {
+    "month": 6,
+    "score": 75,
+    "closed": false,
+    "note": "Estimate (no source). Rainy month; fine indoors."
+   },
+   {
+    "month": 7,
+    "score": 78,
+    "closed": false,
+    "note": "Estimate (no source). Rainy month; fine indoors."
+   },
+   {
+    "month": 8,
+    "score": 80,
+    "closed": false,
+    "note": "Estimate (no source). Rainy month; fine indoors."
+   },
+   {
+    "month": 9,
+    "score": 75,
+    "closed": false,
+    "note": "Estimate (no source). Rainy month; fine indoors."
+   },
+   {
+    "month": 10,
+    "score": 72,
+    "closed": false,
+    "note": "Estimate (no source). Rainy month; fine indoors."
+   },
+   {
+    "month": 11,
+    "score": 90,
+    "closed": false,
+    "note": "Estimate (no source). Dry, pleasant."
+   }
+  ],
+  "sources": [],
+  "confidence": "low",
+  "summary": "Estimate from Colombo climate; no source. Runs all year; wettest May-Jun and Oct-Nov."
+ },
+ "colombo-national-museum": {
+  "months": [
+   {
+    "month": 0,
+    "score": 92,
+    "closed": false,
+    "note": "Estimate (no source). Dry, pleasant."
+   },
+   {
+    "month": 1,
+    "score": 92,
+    "closed": false,
+    "note": "Estimate (no source). Dry, pleasant."
+   },
+   {
+    "month": 2,
+    "score": 92,
+    "closed": false,
+    "note": "Estimate (no source). Dry, pleasant."
+   },
+   {
+    "month": 3,
+    "score": 88,
+    "closed": false,
+    "note": "Estimate (no source). Dry, pleasant."
+   },
+   {
+    "month": 4,
+    "score": 78,
+    "closed": false,
+    "note": "Estimate (no source). Rainy month; fine indoors."
+   },
+   {
+    "month": 5,
+    "score": 72,
+    "closed": false,
+    "note": "Estimate (no source). Rainy month; fine indoors."
+   },
+   {
+    "month": 6,
+    "score": 75,
+    "closed": false,
+    "note": "Estimate (no source). Rainy month; fine indoors."
+   },
+   {
+    "month": 7,
+    "score": 78,
+    "closed": false,
+    "note": "Estimate (no source). Rainy month; fine indoors."
+   },
+   {
+    "month": 8,
+    "score": 80,
+    "closed": false,
+    "note": "Estimate (no source). Rainy month; fine indoors."
+   },
+   {
+    "month": 9,
+    "score": 75,
+    "closed": false,
+    "note": "Estimate (no source). Rainy month; fine indoors."
+   },
+   {
+    "month": 10,
+    "score": 72,
+    "closed": false,
+    "note": "Estimate (no source). Rainy month; fine indoors."
+   },
+   {
+    "month": 11,
+    "score": 90,
+    "closed": false,
+    "note": "Estimate (no source). Dry, pleasant."
+   }
+  ],
+  "sources": [],
+  "confidence": "low",
+  "summary": "Estimate from Colombo climate; no source. Runs all year; wettest May-Jun and Oct-Nov."
+ },
+ "colombo-street-food-tour": {
+  "months": [
+   {
+    "month": 0,
+    "score": 90,
+    "closed": false,
+    "note": "Estimate (no source). Dry, pleasant."
+   },
+   {
+    "month": 1,
+    "score": 90,
+    "closed": false,
+    "note": "Estimate (no source). Dry, pleasant."
+   },
+   {
+    "month": 2,
+    "score": 90,
+    "closed": false,
+    "note": "Estimate (no source). Dry, pleasant."
+   },
+   {
+    "month": 3,
+    "score": 80,
+    "closed": false,
+    "note": "Estimate (no source). Heavy rain likely (May-Jun, Oct-Nov)."
+   },
+   {
+    "month": 4,
+    "score": 65,
+    "closed": false,
+    "note": "Estimate (no source). Heavy rain likely (May-Jun, Oct-Nov)."
+   },
+   {
+    "month": 5,
+    "score": 55,
+    "closed": false,
+    "note": "Estimate (no source). Heavy rain likely (May-Jun, Oct-Nov)."
+   },
+   {
+    "month": 6,
+    "score": 60,
+    "closed": false,
+    "note": "Estimate (no source). Heavy rain likely (May-Jun, Oct-Nov)."
+   },
+   {
+    "month": 7,
+    "score": 60,
+    "closed": false,
+    "note": "Estimate (no source). Heavy rain likely (May-Jun, Oct-Nov)."
+   },
+   {
+    "month": 8,
+    "score": 65,
+    "closed": false,
+    "note": "Estimate (no source). Heavy rain likely (May-Jun, Oct-Nov)."
+   },
+   {
+    "month": 9,
+    "score": 60,
+    "closed": false,
+    "note": "Estimate (no source). Heavy rain likely (May-Jun, Oct-Nov)."
+   },
+   {
+    "month": 10,
+    "score": 55,
+    "closed": false,
+    "note": "Estimate (no source). Heavy rain likely (May-Jun, Oct-Nov)."
+   },
+   {
+    "month": 11,
+    "score": 85,
+    "closed": false,
+    "note": "Estimate (no source). Dry, pleasant."
+   }
+  ],
+  "sources": [],
+  "confidence": "low",
+  "summary": "Estimate from Colombo climate; no source. Runs all year; wettest May-Jun and Oct-Nov."
+ },
+ "colombo-tuk-tuk-tour": {
+  "months": [
+   {
+    "month": 0,
+    "score": 90,
+    "closed": false,
+    "note": "Estimate (no source). Dry, pleasant."
+   },
+   {
+    "month": 1,
+    "score": 90,
+    "closed": false,
+    "note": "Estimate (no source). Dry, pleasant."
+   },
+   {
+    "month": 2,
+    "score": 90,
+    "closed": false,
+    "note": "Estimate (no source). Dry, pleasant."
+   },
+   {
+    "month": 3,
+    "score": 80,
+    "closed": false,
+    "note": "Estimate (no source). Heavy rain likely (May-Jun, Oct-Nov)."
+   },
+   {
+    "month": 4,
+    "score": 65,
+    "closed": false,
+    "note": "Estimate (no source). Heavy rain likely (May-Jun, Oct-Nov)."
+   },
+   {
+    "month": 5,
+    "score": 55,
+    "closed": false,
+    "note": "Estimate (no source). Heavy rain likely (May-Jun, Oct-Nov)."
+   },
+   {
+    "month": 6,
+    "score": 60,
+    "closed": false,
+    "note": "Estimate (no source). Heavy rain likely (May-Jun, Oct-Nov)."
+   },
+   {
+    "month": 7,
+    "score": 60,
+    "closed": false,
+    "note": "Estimate (no source). Heavy rain likely (May-Jun, Oct-Nov)."
+   },
+   {
+    "month": 8,
+    "score": 65,
+    "closed": false,
+    "note": "Estimate (no source). Heavy rain likely (May-Jun, Oct-Nov)."
+   },
+   {
+    "month": 9,
+    "score": 60,
+    "closed": false,
+    "note": "Estimate (no source). Heavy rain likely (May-Jun, Oct-Nov)."
+   },
+   {
+    "month": 10,
+    "score": 55,
+    "closed": false,
+    "note": "Estimate (no source). Heavy rain likely (May-Jun, Oct-Nov)."
+   },
+   {
+    "month": 11,
+    "score": 85,
+    "closed": false,
+    "note": "Estimate (no source). Dry, pleasant."
+   }
+  ],
+  "sources": [],
+  "confidence": "low",
+  "summary": "Estimate from Colombo climate; no source. Runs all year; wettest May-Jun and Oct-Nov."
+ },
+ "cycling-colombo-countryside": {
+  "months": [
+   {
+    "month": 0,
+    "score": 90,
+    "closed": false,
+    "note": "Estimate (no source). Dry, good cycling."
+   },
+   {
+    "month": 1,
+    "score": 92,
+    "closed": false,
+    "note": "Estimate (no source). Dry, good cycling."
+   },
+   {
+    "month": 2,
+    "score": 92,
+    "closed": false,
+    "note": "Estimate (no source). Dry, good cycling."
+   },
+   {
+    "month": 3,
+    "score": 75,
+    "closed": false,
+    "note": "Estimate (no source). Wet roads and heavy showers."
+   },
+   {
+    "month": 4,
+    "score": 55,
+    "closed": false,
+    "note": "Estimate (no source). Wet roads and heavy showers."
+   },
+   {
+    "month": 5,
+    "score": 50,
+    "closed": false,
+    "note": "Estimate (no source). Wet roads and heavy showers."
+   },
+   {
+    "month": 6,
+    "score": 60,
+    "closed": false,
+    "note": "Estimate (no source). Wet roads and heavy showers."
+   },
+   {
+    "month": 7,
+    "score": 60,
+    "closed": false,
+    "note": "Estimate (no source). Wet roads and heavy showers."
+   },
+   {
+    "month": 8,
+    "score": 65,
+    "closed": false,
+    "note": "Estimate (no source). Wet roads and heavy showers."
+   },
+   {
+    "month": 9,
+    "score": 55,
+    "closed": false,
+    "note": "Estimate (no source). Wet roads and heavy showers."
+   },
+   {
+    "month": 10,
+    "score": 50,
+    "closed": false,
+    "note": "Estimate (no source). Wet roads and heavy showers."
+   },
+   {
+    "month": 11,
+    "score": 80,
+    "closed": false,
+    "note": "Estimate (no source). Dry, good cycling."
+   }
+  ],
+  "sources": [],
+  "confidence": "low",
+  "summary": "Estimate from climate; no source. Best Dec to Mar."
+ },
+ "dambulla": {
+  "months": [
+   {
+    "month": 0,
+    "score": 90,
+    "closed": false,
+    "note": "Estimate (no source). Cave temple, mostly sheltered. Dry, easy."
+   },
+   {
+    "month": 1,
+    "score": 90,
+    "closed": false,
+    "note": "Estimate (no source). Cave temple, mostly sheltered. Dry, easy."
+   },
+   {
+    "month": 2,
+    "score": 90,
+    "closed": false,
+    "note": "Estimate (no source). Cave temple, mostly sheltered. Dry, easy."
+   },
+   {
+    "month": 3,
+    "score": 85,
+    "closed": false,
+    "note": "Estimate (no source). Cave temple, mostly sheltered. Dry, easy."
+   },
+   {
+    "month": 4,
+    "score": 75,
+    "closed": false,
+    "note": "Estimate (no source). Cave temple, mostly sheltered. Wet steps in Oct to Nov."
+   },
+   {
+    "month": 5,
+    "score": 80,
+    "closed": false,
+    "note": "Estimate (no source). Cave temple, mostly sheltered. Dry, easy."
+   },
+   {
+    "month": 6,
+    "score": 80,
+    "closed": false,
+    "note": "Estimate (no source). Cave temple, mostly sheltered. Dry, easy."
+   },
+   {
+    "month": 7,
+    "score": 80,
+    "closed": false,
+    "note": "Estimate (no source). Cave temple, mostly sheltered. Dry, easy."
+   },
+   {
+    "month": 8,
+    "score": 80,
+    "closed": false,
+    "note": "Estimate (no source). Cave temple, mostly sheltered. Dry, easy."
+   },
+   {
+    "month": 9,
+    "score": 70,
+    "closed": false,
+    "note": "Estimate (no source). Cave temple, mostly sheltered. Wet steps in Oct to Nov."
+   },
+   {
+    "month": 10,
+    "score": 70,
+    "closed": false,
+    "note": "Estimate (no source). Cave temple, mostly sheltered. Wet steps in Oct to Nov."
+   },
+   {
+    "month": 11,
+    "score": 85,
+    "closed": false,
+    "note": "Estimate (no source). Cave temple, mostly sheltered. Dry, easy."
+   }
+  ],
+  "sources": [],
+  "confidence": "low",
+  "summary": "Estimate: temple open all year, only slight rain dips. No source."
+ },
+ "elephant-rock-muhudu": {
+  "months": [
+   {
+    "month": 0,
+    "score": 45,
+    "closed": false,
+    "note": "North-east monsoon. Rain, cloud and muddy."
+   },
+   {
+    "month": 1,
+    "score": 45,
+    "closed": false,
+    "note": "North-east monsoon. Rain, cloud and muddy."
+   },
+   {
+    "month": 2,
+    "score": 55,
+    "closed": false,
+    "note": "North-east monsoon. Rain, cloud and muddy."
+   },
+   {
+    "month": 3,
+    "score": 70,
+    "closed": false,
+    "note": "Mixed weather."
+   },
+   {
+    "month": 4,
+    "score": 85,
+    "closed": false,
+    "note": "Dry east-coast season. Clear sunrise."
+   },
+   {
+    "month": 5,
+    "score": 92,
+    "closed": false,
+    "note": "Dry east-coast season. Clear sunrise."
+   },
+   {
+    "month": 6,
+    "score": 92,
+    "closed": false,
+    "note": "Dry east-coast season. Clear sunrise."
+   },
+   {
+    "month": 7,
+    "score": 92,
+    "closed": false,
+    "note": "Dry east-coast season. Clear sunrise."
+   },
+   {
+    "month": 8,
+    "score": 90,
+    "closed": false,
+    "note": "Dry east-coast season. Clear sunrise."
+   },
+   {
+    "month": 9,
+    "score": 70,
+    "closed": false,
+    "note": "Mixed weather."
+   },
+   {
+    "month": 10,
+    "score": 45,
+    "closed": false,
+    "note": "North-east monsoon. Rain, cloud and muddy."
+   },
+   {
+    "month": 11,
+    "score": 40,
+    "closed": false,
+    "note": "North-east monsoon. Rain, cloud and muddy."
+   }
+  ],
+  "sources": [
+   "https://www.lonelyplanet.com/articles/best-time-to-visit-sri-lanka",
+   "https://saltinourhair.com/sri-lanka/arugam-bay-guide"
+  ],
+  "confidence": "medium",
+  "summary": "Best May to Sep; wet Oct to Feb. Open all year."
+ },
+ "elephant-transit-home": {
+  "months": [
+   {
+    "month": 0,
+    "score": 85,
+    "closed": false,
+    "note": "Open daily. Feedings run."
+   },
+   {
+    "month": 1,
+    "score": 85,
+    "closed": false,
+    "note": "Open daily. Feedings run."
+   },
+   {
+    "month": 2,
+    "score": 85,
+    "closed": false,
+    "note": "Open daily. Feedings run."
+   },
+   {
+    "month": 3,
+    "score": 85,
+    "closed": false,
+    "note": "Open daily. Feedings run."
+   },
+   {
+    "month": 4,
+    "score": 80,
+    "closed": false,
+    "note": "Open daily. Feedings run."
+   },
+   {
+    "month": 5,
+    "score": 80,
+    "closed": false,
+    "note": "Open daily. Feedings run."
+   },
+   {
+    "month": 6,
+    "score": 80,
+    "closed": false,
+    "note": "Open daily. Feedings run."
+   },
+   {
+    "month": 7,
+    "score": 80,
+    "closed": false,
+    "note": "Open daily. Feedings run."
+   },
+   {
+    "month": 8,
+    "score": 80,
+    "closed": false,
+    "note": "Open daily. Feedings run."
+   },
+   {
+    "month": 9,
+    "score": 80,
+    "closed": false,
+    "note": "Open daily. Feedings run."
+   },
+   {
+    "month": 10,
+    "score": 75,
+    "closed": false,
+    "note": "Open daily; may be showery."
+   },
+   {
+    "month": 11,
+    "score": 80,
+    "closed": false,
+    "note": "Open daily. Feedings run."
+   }
+  ],
+  "sources": [
+   "https://www.lakpura.com/pages/elephant-transit-home",
+   "https://www.audleytravel.com/us/sri-lanka/things-to-do/visit-to-the-elephant-transit-home"
+  ],
+  "confidence": "medium",
+  "summary": "Open every day all year; feeding times differ by source, confirm on site."
+ },
+ "ella-cooking": {
+  "months": [
+   {
+    "month": 0,
+    "score": 85,
+    "closed": false,
+    "note": "Indoor class, runs all year. Heavy rain months only make the drive wetter (general knowledge, no source)."
+   },
+   {
+    "month": 1,
+    "score": 85,
+    "closed": false,
+    "note": "Indoor class, runs all year. Heavy rain months only make the drive wetter (general knowledge, no source)."
+   },
+   {
+    "month": 2,
+    "score": 85,
+    "closed": false,
+    "note": "Indoor class, runs all year. Heavy rain months only make the drive wetter (general knowledge, no source)."
+   },
+   {
+    "month": 3,
+    "score": 75,
+    "closed": false,
+    "note": "Indoor class, runs all year. Heavy rain months only make the drive wetter (general knowledge, no source)."
+   },
+   {
+    "month": 4,
+    "score": 75,
+    "closed": false,
+    "note": "Indoor class, runs all year. Heavy rain months only make the drive wetter (general knowledge, no source)."
+   },
+   {
+    "month": 5,
+    "score": 85,
+    "closed": false,
+    "note": "Indoor class, runs all year. Heavy rain months only make the drive wetter (general knowledge, no source)."
+   },
+   {
+    "month": 6,
+    "score": 85,
+    "closed": false,
+    "note": "Indoor class, runs all year. Heavy rain months only make the drive wetter (general knowledge, no source)."
+   },
+   {
+    "month": 7,
+    "score": 85,
+    "closed": false,
+    "note": "Indoor class, runs all year. Heavy rain months only make the drive wetter (general knowledge, no source)."
+   },
+   {
+    "month": 8,
+    "score": 85,
+    "closed": false,
+    "note": "Indoor class, runs all year. Heavy rain months only make the drive wetter (general knowledge, no source)."
+   },
+   {
+    "month": 9,
+    "score": 75,
+    "closed": false,
+    "note": "Indoor class, runs all year. Heavy rain months only make the drive wetter (general knowledge, no source)."
+   },
+   {
+    "month": 10,
+    "score": 75,
+    "closed": false,
+    "note": "Indoor class, runs all year. Heavy rain months only make the drive wetter (general knowledge, no source)."
+   },
+   {
+    "month": 11,
+    "score": 85,
+    "closed": false,
+    "note": "Indoor class, runs all year. Heavy rain months only make the drive wetter (general knowledge, no source)."
+   }
+  ],
+  "sources": [
+   "https://www.jetwinghotels.com/islandinsider/a-guide-to-the-best-time-to-visit-ella-sri-lanka/"
+  ],
+  "confidence": "low",
+  "summary": "Indoor class, flat good score; estimate from climate."
+ },
+ "ella-jeep": {
+  "months": [
+   {
+    "month": 0,
+    "score": 92,
+    "closed": false,
+    "note": "Dry hill season. Clear views."
+   },
+   {
+    "month": 1,
+    "score": 92,
+    "closed": false,
+    "note": "Dry hill season. Clear views."
+   },
+   {
+    "month": 2,
+    "score": 90,
+    "closed": false,
+    "note": "Dry, clear views."
+   },
+   {
+    "month": 3,
+    "score": 78,
+    "closed": false,
+    "note": "Inter-monsoon showers start."
+   },
+   {
+    "month": 4,
+    "score": 65,
+    "closed": false,
+    "note": "Hill rain Apr-May. Muddy tracks."
+   },
+   {
+    "month": 5,
+    "score": 70,
+    "closed": false,
+    "note": "SW monsoon showers, mist."
+   },
+   {
+    "month": 6,
+    "score": 72,
+    "closed": false,
+    "note": "Showers and mist, some clear days."
+   },
+   {
+    "month": 7,
+    "score": 72,
+    "closed": false,
+    "note": "Showers and mist, some clear days."
+   },
+   {
+    "month": 8,
+    "score": 72,
+    "closed": false,
+    "note": "Mixed. Showers likely."
+   },
+   {
+    "month": 9,
+    "score": 50,
+    "closed": false,
+    "note": "Heavy hill rain starts. Muddy, foggy."
+   },
+   {
+    "month": 10,
+    "score": 48,
+    "closed": false,
+    "note": "Wettest hill months. Muddy tracks, low views."
+   },
+   {
+    "month": 11,
+    "score": 70,
+    "closed": false,
+    "note": "Rain easing. Views improve."
+   }
+  ],
+  "sources": [
+   "https://www.jetwinghotels.com/islandinsider/a-guide-to-the-best-time-to-visit-ella-sri-lanka/",
+   "https://www.traveldojo.com/ella-rock"
+  ],
+  "confidence": "medium",
+  "summary": "Best Dec-Mar; Oct-Nov wettest."
+ },
+ "ella-rock": {
+  "months": [
+   {
+    "month": 0,
+    "score": 95,
+    "closed": false,
+    "note": "Driest. Clear sunrise views."
+   },
+   {
+    "month": 1,
+    "score": 95,
+    "closed": false,
+    "note": "Driest. Clear sunrise views."
+   },
+   {
+    "month": 2,
+    "score": 92,
+    "closed": false,
+    "note": "Dry, clear."
+   },
+   {
+    "month": 3,
+    "score": 75,
+    "closed": false,
+    "note": "Showers start. Trail can be slippery."
+   },
+   {
+    "month": 4,
+    "score": 60,
+    "closed": false,
+    "note": "Rain. Slippery trail, cloud on top."
+   },
+   {
+    "month": 5,
+    "score": 62,
+    "closed": false,
+    "note": "Monsoon rain, slippery."
+   },
+   {
+    "month": 6,
+    "score": 62,
+    "closed": false,
+    "note": "Rain and mist, slippery."
+   },
+   {
+    "month": 7,
+    "score": 62,
+    "closed": false,
+    "note": "Rain and mist, slippery."
+   },
+   {
+    "month": 8,
+    "score": 65,
+    "closed": false,
+    "note": "Mixed weather."
+   },
+   {
+    "month": 9,
+    "score": 45,
+    "closed": false,
+    "note": "Heavy rain. Very slippery, no view."
+   },
+   {
+    "month": 10,
+    "score": 42,
+    "closed": false,
+    "note": "Wettest. Very slippery, no view."
+   },
+   {
+    "month": 11,
+    "score": 72,
+    "closed": false,
+    "note": "Rain easing. Fair."
+   }
+  ],
+  "sources": [
+   "https://www.traveldojo.com/ella-rock",
+   "https://www.jetwinghotels.com/islandinsider/a-guide-to-the-best-time-to-visit-ella-sri-lanka/"
+  ],
+  "confidence": "medium",
+  "summary": "Best Dec-Mar; slippery and cloudy in monsoon months."
+ },
+ "ella-zipline": {
+  "months": [
+   {
+    "month": 0,
+    "score": 90,
+    "closed": false,
+    "note": "Dry, clear days."
+   },
+   {
+    "month": 1,
+    "score": 90,
+    "closed": false,
+    "note": "Dry, clear days."
+   },
+   {
+    "month": 2,
+    "score": 90,
+    "closed": false,
+    "note": "Dry, clear days."
+   },
+   {
+    "month": 3,
+    "score": 68,
+    "closed": false,
+    "note": "Hill showers."
+   },
+   {
+    "month": 4,
+    "score": 68,
+    "closed": false,
+    "note": "Hill showers."
+   },
+   {
+    "month": 5,
+    "score": 70,
+    "closed": false,
+    "note": "Showers and wind, rain can pause rides."
+   },
+   {
+    "month": 6,
+    "score": 70,
+    "closed": false,
+    "note": "Showers and wind."
+   },
+   {
+    "month": 7,
+    "score": 70,
+    "closed": false,
+    "note": "Showers and wind."
+   },
+   {
+    "month": 8,
+    "score": 70,
+    "closed": false,
+    "note": "Mixed."
+   },
+   {
+    "month": 9,
+    "score": 55,
+    "closed": false,
+    "note": "Heavy rain, rides may pause."
+   },
+   {
+    "month": 10,
+    "score": 55,
+    "closed": false,
+    "note": "Heavy rain, rides may pause."
+   },
+   {
+    "month": 11,
+    "score": 80,
+    "closed": false,
+    "note": "Rain easing."
+   }
+  ],
+  "sources": [
+   "https://www.jetwinghotels.com/islandinsider/a-guide-to-the-best-time-to-visit-ella-sri-lanka/"
+  ],
+  "confidence": "low",
+  "summary": "Estimate from hill climate; no operator season data found."
+ },
+ "gal-oya-boat-safari": {
+  "months": [
+   {
+    "month": 0,
+    "score": 65,
+    "closed": false,
+    "note": "Wet-season water is high. Fewer elephants at shore."
+   },
+   {
+    "month": 1,
+    "score": 60,
+    "closed": false,
+    "note": "Drying. Fair."
+   },
+   {
+    "month": 2,
+    "score": 85,
+    "closed": false,
+    "note": "Dry season starts. Good."
+   },
+   {
+    "month": 3,
+    "score": 90,
+    "closed": false,
+    "note": "Good. Elephants come to the lake edge."
+   },
+   {
+    "month": 4,
+    "score": 90,
+    "closed": false,
+    "note": "Good. Elephants cross between islands."
+   },
+   {
+    "month": 5,
+    "score": 92,
+    "closed": false,
+    "note": "Best. Low water, many crossings."
+   },
+   {
+    "month": 6,
+    "score": 90,
+    "closed": false,
+    "note": "Best window."
+   },
+   {
+    "month": 7,
+    "score": 75,
+    "closed": false,
+    "note": "Fair. Dry."
+   },
+   {
+    "month": 8,
+    "score": 65,
+    "closed": false,
+    "note": "Hot and dry, fair."
+   },
+   {
+    "month": 9,
+    "score": 50,
+    "closed": false,
+    "note": "NE monsoon starts. Rain."
+   },
+   {
+    "month": 10,
+    "score": 50,
+    "closed": false,
+    "note": "Wet. Boat access may be limited."
+   },
+   {
+    "month": 11,
+    "score": 55,
+    "closed": false,
+    "note": "Wet. Boat access may be limited."
+   }
+  ],
+  "sources": [
+   "https://lakpura.com/gal-oya-national-park",
+   "https://www.holidify.com/places/gal-oya-national-park/best-time-to-visit.html",
+   "https://www.naturalhighsafaris.com/luxury-travel-in-sri-lanka/gal-oya-national-park/"
+  ],
+  "confidence": "medium",
+  "summary": "Best Mar-Jul; sources conflict on wet-season swimming; not closed."
+ },
+ "galle": {
+  "months": [
+   {
+    "month": 0,
+    "score": 95,
+    "closed": false,
+    "note": "Dry season. Clear sunsets."
+   },
+   {
+    "month": 1,
+    "score": 95,
+    "closed": false,
+    "note": "Dry season. Clear sunsets."
+   },
+   {
+    "month": 2,
+    "score": 92,
+    "closed": false,
+    "note": "Dry, warm."
+   },
+   {
+    "month": 3,
+    "score": 85,
+    "closed": false,
+    "note": "Hot, some showers."
+   },
+   {
+    "month": 4,
+    "score": 60,
+    "closed": false,
+    "note": "SW monsoon starts. Heavy rain."
+   },
+   {
+    "month": 5,
+    "score": 50,
+    "closed": false,
+    "note": "SW monsoon. Rain, rough sea."
+   },
+   {
+    "month": 6,
+    "score": 50,
+    "closed": false,
+    "note": "SW monsoon. Rain, rough sea."
+   },
+   {
+    "month": 7,
+    "score": 55,
+    "closed": false,
+    "note": "SW monsoon. Rain, rough sea."
+   },
+   {
+    "month": 8,
+    "score": 60,
+    "closed": false,
+    "note": "Showery."
+   },
+   {
+    "month": 9,
+    "score": 60,
+    "closed": false,
+    "note": "Inter-monsoon rain."
+   },
+   {
+    "month": 10,
+    "score": 70,
+    "closed": false,
+    "note": "Showery."
+   },
+   {
+    "month": 11,
+    "score": 90,
+    "closed": false,
+    "note": "Dry season returns."
+   }
+  ],
+  "sources": [
+   "https://www.roughguides.com/destinations/asia/sri-lanka/when-to-go/"
+  ],
+  "confidence": "medium",
+  "summary": "Dec-Apr dry, May-Sep monsoon; outdoor walk so rain matters."
+ },
+ "gangaramaya-temple": {
+  "months": [
+   {
+    "month": 0,
+    "score": 88,
+    "closed": false,
+    "note": "Indoor temple, open all year. Navam Perahera in Feb is extra busy but a plus (general knowledge, no source)."
+   },
+   {
+    "month": 1,
+    "score": 88,
+    "closed": false,
+    "note": "Indoor temple, open all year. Navam Perahera in Feb is extra busy but a plus (general knowledge, no source)."
+   },
+   {
+    "month": 2,
+    "score": 88,
+    "closed": false,
+    "note": "Indoor temple, open all year. Navam Perahera in Feb is extra busy but a plus (general knowledge, no source)."
+   },
+   {
+    "month": 3,
+    "score": 88,
+    "closed": false,
+    "note": "Indoor temple, open all year. Navam Perahera in Feb is extra busy but a plus (general knowledge, no source)."
+   },
+   {
+    "month": 4,
+    "score": 80,
+    "closed": false,
+    "note": "Indoor temple, open all year. Navam Perahera in Feb is extra busy but a plus (general knowledge, no source)."
+   },
+   {
+    "month": 5,
+    "score": 80,
+    "closed": false,
+    "note": "Indoor temple, open all year. Navam Perahera in Feb is extra busy but a plus (general knowledge, no source)."
+   },
+   {
+    "month": 6,
+    "score": 88,
+    "closed": false,
+    "note": "Indoor temple, open all year. Navam Perahera in Feb is extra busy but a plus (general knowledge, no source)."
+   },
+   {
+    "month": 7,
+    "score": 88,
+    "closed": false,
+    "note": "Indoor temple, open all year. Navam Perahera in Feb is extra busy but a plus (general knowledge, no source)."
+   },
+   {
+    "month": 8,
+    "score": 88,
+    "closed": false,
+    "note": "Indoor temple, open all year. Navam Perahera in Feb is extra busy but a plus (general knowledge, no source)."
+   },
+   {
+    "month": 9,
+    "score": 80,
+    "closed": false,
+    "note": "Indoor temple, open all year. Navam Perahera in Feb is extra busy but a plus (general knowledge, no source)."
+   },
+   {
+    "month": 10,
+    "score": 80,
+    "closed": false,
+    "note": "Indoor temple, open all year. Navam Perahera in Feb is extra busy but a plus (general knowledge, no source)."
+   },
+   {
+    "month": 11,
+    "score": 88,
+    "closed": false,
+    "note": "Indoor temple, open all year. Navam Perahera in Feb is extra busy but a plus (general knowledge, no source)."
+   }
+  ],
+  "sources": [
+   "https://www.roughguides.com/destinations/asia/sri-lanka/when-to-go/"
+  ],
+  "confidence": "low",
+  "summary": "Temple, all-year flat score; estimate."
+ },
+ "gregory-lake": {
+  "months": [
+   {
+    "month": 0,
+    "score": 90,
+    "closed": false,
+    "note": "Cool and dry. Best."
+   },
+   {
+    "month": 1,
+    "score": 92,
+    "closed": false,
+    "note": "Cool and dry. Best."
+   },
+   {
+    "month": 2,
+    "score": 92,
+    "closed": false,
+    "note": "Mild, dry."
+   },
+   {
+    "month": 3,
+    "score": 80,
+    "closed": false,
+    "note": "April season: busy, showers."
+   },
+   {
+    "month": 4,
+    "score": 60,
+    "closed": false,
+    "note": "Rain and cloud."
+   },
+   {
+    "month": 5,
+    "score": 62,
+    "closed": false,
+    "note": "Rain, cold wind."
+   },
+   {
+    "month": 6,
+    "score": 65,
+    "closed": false,
+    "note": "Cool, showers."
+   },
+   {
+    "month": 7,
+    "score": 65,
+    "closed": false,
+    "note": "Cool, showers."
+   },
+   {
+    "month": 8,
+    "score": 68,
+    "closed": false,
+    "note": "Mixed."
+   },
+   {
+    "month": 9,
+    "score": 50,
+    "closed": false,
+    "note": "Heavy rain."
+   },
+   {
+    "month": 10,
+    "score": 48,
+    "closed": false,
+    "note": "Wettest months."
+   },
+   {
+    "month": 11,
+    "score": 70,
+    "closed": false,
+    "note": "Rain easing."
+   }
+  ],
+  "sources": [
+   "https://www.roughguides.com/destinations/asia/sri-lanka/when-to-go/"
+  ],
+  "confidence": "medium",
+  "summary": "Best Jan-Mar; Oct-Nov wettest."
+ },
+ "hurulu": {
+  "months": [
+   {
+    "month": 0,
+    "score": 78,
+    "closed": false,
+    "note": "Dry season. Elephants around Hurulu."
+   },
+   {
+    "month": 1,
+    "score": 78,
+    "closed": false,
+    "note": "Dry season. Elephants around Hurulu."
+   },
+   {
+    "month": 2,
+    "score": 72,
+    "closed": false,
+    "note": "Drying out."
+   },
+   {
+    "month": 3,
+    "score": 60,
+    "closed": false,
+    "note": "Intermonsoon rain."
+   },
+   {
+    "month": 4,
+    "score": 62,
+    "closed": false,
+    "note": "Fair."
+   },
+   {
+    "month": 5,
+    "score": 65,
+    "closed": false,
+    "note": "Dry, fair."
+   },
+   {
+    "month": 6,
+    "score": 82,
+    "closed": false,
+    "note": "Dry season. Herds gather nearby."
+   },
+   {
+    "month": 7,
+    "score": 92,
+    "closed": false,
+    "note": "Peak dry. Many elephants."
+   },
+   {
+    "month": 8,
+    "score": 92,
+    "closed": false,
+    "note": "Peak dry. Many elephants."
+   },
+   {
+    "month": 9,
+    "score": 75,
+    "closed": false,
+    "note": "Rain starts, fewer herds."
+   },
+   {
+    "month": 10,
+    "score": 60,
+    "closed": false,
+    "note": "Wet, elephants scattered."
+   },
+   {
+    "month": 11,
+    "score": 70,
+    "closed": false,
+    "note": "Rain easing."
+   }
+  ],
+  "sources": [
+   "https://lakpura.com/de/pages/hurulu-eco-park",
+   "https://www.lakpura.com/pages/elephant-gathering"
+  ],
+  "confidence": "medium",
+  "summary": "Best Jul-Sep (some sources say Dec-Mar also); not closed."
+ },
+ "jaffna-city-temples": {
+  "months": [
+   {
+    "month": 0,
+    "score": 92,
+    "closed": false,
+    "note": "Best. Dry, Thai Pongal festival."
+   },
+   {
+    "month": 1,
+    "score": 92,
+    "closed": false,
+    "note": "Best. Dry."
+   },
+   {
+    "month": 2,
+    "score": 88,
+    "closed": false,
+    "note": "Dry and warm."
+   },
+   {
+    "month": 3,
+    "score": 75,
+    "closed": false,
+    "note": "Getting hot."
+   },
+   {
+    "month": 4,
+    "score": 65,
+    "closed": false,
+    "note": "Very hot."
+   },
+   {
+    "month": 5,
+    "score": 68,
+    "closed": false,
+    "note": "Hot and windy."
+   },
+   {
+    "month": 6,
+    "score": 70,
+    "closed": false,
+    "note": "Hot, quieter."
+   },
+   {
+    "month": 7,
+    "score": 70,
+    "closed": false,
+    "note": "Hot, quieter. Nallur festival Jul-Aug."
+   },
+   {
+    "month": 8,
+    "score": 68,
+    "closed": false,
+    "note": "Hot."
+   },
+   {
+    "month": 9,
+    "score": 55,
+    "closed": false,
+    "note": "NE monsoon starts."
+   },
+   {
+    "month": 10,
+    "score": 45,
+    "closed": false,
+    "note": "Maha monsoon rain, wettest."
+   },
+   {
+    "month": 11,
+    "score": 50,
+    "closed": false,
+    "note": "Heavy rain early month."
+   }
+  ],
+  "sources": [
+   "https://www.tripbase.com/destinations/jaffna-sri-lanka/when-to-visit/",
+   "https://www.holidify.com/places/jaffna/best-time-to-visit.html"
+  ],
+  "confidence": "medium",
+  "summary": "Best Jan-Mar; Oct-Dec monsoon (Nallur festival is Jul-Aug, general knowledge)."
+ },
+ "jaffna-food": {
+  "months": [
+   {
+    "month": 0,
+    "score": 90,
+    "closed": false,
+    "note": "Indoor eating, runs all year. Rain or heat only matters for travel (partly general knowledge)."
+   },
+   {
+    "month": 1,
+    "score": 90,
+    "closed": false,
+    "note": "Indoor eating, runs all year. Rain or heat only matters for travel (partly general knowledge)."
+   },
+   {
+    "month": 2,
+    "score": 90,
+    "closed": false,
+    "note": "Indoor eating, runs all year. Rain or heat only matters for travel (partly general knowledge)."
+   },
+   {
+    "month": 3,
+    "score": 85,
+    "closed": false,
+    "note": "Indoor eating, runs all year. Rain or heat only matters for travel (partly general knowledge)."
+   },
+   {
+    "month": 4,
+    "score": 75,
+    "closed": false,
+    "note": "Indoor eating, runs all year. Rain or heat only matters for travel (partly general knowledge)."
+   },
+   {
+    "month": 5,
+    "score": 75,
+    "closed": false,
+    "note": "Indoor eating, runs all year. Rain or heat only matters for travel (partly general knowledge)."
+   },
+   {
+    "month": 6,
+    "score": 85,
+    "closed": false,
+    "note": "Indoor eating, runs all year. Rain or heat only matters for travel (partly general knowledge)."
+   },
+   {
+    "month": 7,
+    "score": 85,
+    "closed": false,
+    "note": "Indoor eating, runs all year. Rain or heat only matters for travel (partly general knowledge)."
+   },
+   {
+    "month": 8,
+    "score": 85,
+    "closed": false,
+    "note": "Indoor eating, runs all year. Rain or heat only matters for travel (partly general knowledge)."
+   },
+   {
+    "month": 9,
+    "score": 85,
+    "closed": false,
+    "note": "Indoor eating, runs all year. Rain or heat only matters for travel (partly general knowledge)."
+   },
+   {
+    "month": 10,
+    "score": 70,
+    "closed": false,
+    "note": "Indoor eating, runs all year. Rain or heat only matters for travel (partly general knowledge)."
+   },
+   {
+    "month": 11,
+    "score": 70,
+    "closed": false,
+    "note": "Indoor eating, runs all year. Rain or heat only matters for travel (partly general knowledge)."
+   }
+  ],
+  "sources": [
+   "https://www.tripbase.com/destinations/jaffna-sri-lanka/when-to-visit/"
+  ],
+  "confidence": "low",
+  "summary": "Food, flat good score; estimate."
+ },
+ "kanniya-hot-springs": {
+  "months": [
+   {
+    "month": 0,
+    "score": 70,
+    "closed": false,
+    "note": "NE monsoon tail. Showers."
+   },
+   {
+    "month": 1,
+    "score": 75,
+    "closed": false,
+    "note": "Drying."
+   },
+   {
+    "month": 2,
+    "score": 85,
+    "closed": false,
+    "note": "Dry, hot."
+   },
+   {
+    "month": 3,
+    "score": 90,
+    "closed": false,
+    "note": "Dry, hot."
+   },
+   {
+    "month": 4,
+    "score": 88,
+    "closed": false,
+    "note": "Dry, hot."
+   },
+   {
+    "month": 5,
+    "score": 88,
+    "closed": false,
+    "note": "Dry, hot."
+   },
+   {
+    "month": 6,
+    "score": 88,
+    "closed": false,
+    "note": "Dry, hot."
+   },
+   {
+    "month": 7,
+    "score": 88,
+    "closed": false,
+    "note": "Dry, hot."
+   },
+   {
+    "month": 8,
+    "score": 85,
+    "closed": false,
+    "note": "Dry."
+   },
+   {
+    "month": 9,
+    "score": 70,
+    "closed": false,
+    "note": "Rain starts."
+   },
+   {
+    "month": 10,
+    "score": 50,
+    "closed": false,
+    "note": "NE monsoon. Heavy rain."
+   },
+   {
+    "month": 11,
+    "score": 52,
+    "closed": false,
+    "note": "NE monsoon. Rain."
+   }
+  ],
+  "sources": [
+   "https://www.tripbase.com/destinations/trincomalee-sri-lanka/when-to-visit/",
+   "https://www.climatestotravel.com/climate/sri-lanka/trincomalee"
+  ],
+  "confidence": "low",
+  "summary": "Short outdoor stop; score from Trincomalee climate; estimate."
+ },
+ "kataragama": {
+  "months": [
+   {
+    "month": 0,
+    "score": 85,
+    "closed": false,
+    "note": "Evening puja runs daily all year. July-Aug Esala festival is very crowded, busy (general knowledge, no source)."
+   },
+   {
+    "month": 1,
+    "score": 85,
+    "closed": false,
+    "note": "Evening puja runs daily all year. July-Aug Esala festival is very crowded, busy (general knowledge, no source)."
+   },
+   {
+    "month": 2,
+    "score": 85,
+    "closed": false,
+    "note": "Evening puja runs daily all year. July-Aug Esala festival is very crowded, busy (general knowledge, no source)."
+   },
+   {
+    "month": 3,
+    "score": 85,
+    "closed": false,
+    "note": "Evening puja runs daily all year. July-Aug Esala festival is very crowded, busy (general knowledge, no source)."
+   },
+   {
+    "month": 4,
+    "score": 85,
+    "closed": false,
+    "note": "Evening puja runs daily all year. July-Aug Esala festival is very crowded, busy (general knowledge, no source)."
+   },
+   {
+    "month": 5,
+    "score": 85,
+    "closed": false,
+    "note": "Evening puja runs daily all year. July-Aug Esala festival is very crowded, busy (general knowledge, no source)."
+   },
+   {
+    "month": 6,
+    "score": 80,
+    "closed": false,
+    "note": "Evening puja runs daily all year. July-Aug Esala festival is very crowded, busy (general knowledge, no source)."
+   },
+   {
+    "month": 7,
+    "score": 80,
+    "closed": false,
+    "note": "Evening puja runs daily all year. July-Aug Esala festival is very crowded, busy (general knowledge, no source)."
+   },
+   {
+    "month": 8,
+    "score": 85,
+    "closed": false,
+    "note": "Evening puja runs daily all year. July-Aug Esala festival is very crowded, busy (general knowledge, no source)."
+   },
+   {
+    "month": 9,
+    "score": 75,
+    "closed": false,
+    "note": "Evening puja runs daily all year. July-Aug Esala festival is very crowded, busy (general knowledge, no source)."
+   },
+   {
+    "month": 10,
+    "score": 75,
+    "closed": false,
+    "note": "Evening puja runs daily all year. July-Aug Esala festival is very crowded, busy (general knowledge, no source)."
+   },
+   {
+    "month": 11,
+    "score": 85,
+    "closed": false,
+    "note": "Evening puja runs daily all year. July-Aug Esala festival is very crowded, busy (general knowledge, no source)."
+   }
+  ],
+  "sources": [
+   "https://www.roughguides.com/destinations/asia/sri-lanka/when-to-go/"
+  ],
+  "confidence": "low",
+  "summary": "Daily puja, flat good score; estimate."
+ },
+ "kitulgala-canyoning": {
+  "months": [
+   {
+    "month": 0,
+    "score": 82,
+    "closed": false,
+    "note": "Drier, good water level."
+   },
+   {
+    "month": 1,
+    "score": 82,
+    "closed": false,
+    "note": "Drier, good water level."
+   },
+   {
+    "month": 2,
+    "score": 85,
+    "closed": false,
+    "note": "Good."
+   },
+   {
+    "month": 3,
+    "score": 78,
+    "closed": false,
+    "note": "Afternoon showers."
+   },
+   {
+    "month": 4,
+    "score": 62,
+    "closed": false,
+    "note": "Heavy rain. High water can stop trips."
+   },
+   {
+    "month": 5,
+    "score": 55,
+    "closed": false,
+    "note": "SW monsoon. High water can stop trips."
+   },
+   {
+    "month": 6,
+    "score": 55,
+    "closed": false,
+    "note": "SW monsoon. High water can stop trips."
+   },
+   {
+    "month": 7,
+    "score": 58,
+    "closed": false,
+    "note": "SW monsoon, high water."
+   },
+   {
+    "month": 8,
+    "score": 62,
+    "closed": false,
+    "note": "Showery."
+   },
+   {
+    "month": 9,
+    "score": 65,
+    "closed": false,
+    "note": "Afternoon showers."
+   },
+   {
+    "month": 10,
+    "score": 60,
+    "closed": false,
+    "note": "Showers, flash floods possible."
+   },
+   {
+    "month": 11,
+    "score": 75,
+    "closed": false,
+    "note": "Drier."
+   }
+  ],
+  "sources": [
+   "https://cctsrilanka.com/?p=2280"
+  ],
+  "confidence": "low",
+  "summary": "Operator says all year; monsoon months estimate. Kitulgala is wet SW zone."
+ },
+ "knuckles-trek": {
+  "months": [
+   {
+    "month": 0,
+    "score": 60,
+    "closed": false,
+    "note": "Rain, leeches, slippery."
+   },
+   {
+    "month": 1,
+    "score": 62,
+    "closed": false,
+    "note": "Drier but misty."
+   },
+   {
+    "month": 2,
+    "score": 75,
+    "closed": false,
+    "note": "Fair."
+   },
+   {
+    "month": 3,
+    "score": 82,
+    "closed": false,
+    "note": "Good weather."
+   },
+   {
+    "month": 4,
+    "score": 65,
+    "closed": false,
+    "note": "Wet intermonsoon."
+   },
+   {
+    "month": 5,
+    "score": 85,
+    "closed": false,
+    "note": "Driest window."
+   },
+   {
+    "month": 6,
+    "score": 88,
+    "closed": false,
+    "note": "Driest window."
+   },
+   {
+    "month": 7,
+    "score": 85,
+    "closed": false,
+    "note": "Driest window."
+   },
+   {
+    "month": 8,
+    "score": 60,
+    "closed": false,
+    "note": "Rain returning."
+   },
+   {
+    "month": 9,
+    "score": 42,
+    "closed": false,
+    "note": "Avoid. Wettest, leeches."
+   },
+   {
+    "month": 10,
+    "score": 38,
+    "closed": false,
+    "note": "Avoid. Wettest, leeches."
+   },
+   {
+    "month": 11,
+    "score": 50,
+    "closed": false,
+    "note": "Rain, leeches."
+   }
+  ],
+  "sources": [
+   "https://www.traveldojo.com/knuckles-mountain-range",
+   "https://www.srilankainstyle.com/experience/trek-in-the-knuckles-mountain-range",
+   "https://rove.me/to/sri-lanka/knuckles-range"
+  ],
+  "confidence": "medium",
+  "summary": "Best Jun-Aug; avoid Sep-Nov."
+ },
+ "koggala-kayak": {
+  "months": [
+   {
+    "month": 0,
+    "score": 92,
+    "closed": false,
+    "note": "Dry, calm lake."
+   },
+   {
+    "month": 1,
+    "score": 92,
+    "closed": false,
+    "note": "Dry, calm lake."
+   },
+   {
+    "month": 2,
+    "score": 88,
+    "closed": false,
+    "note": "Dry."
+   },
+   {
+    "month": 3,
+    "score": 78,
+    "closed": false,
+    "note": "Hot, some showers."
+   },
+   {
+    "month": 4,
+    "score": 60,
+    "closed": false,
+    "note": "SW monsoon starts. Rain."
+   },
+   {
+    "month": 5,
+    "score": 52,
+    "closed": false,
+    "note": "SW monsoon rain."
+   },
+   {
+    "month": 6,
+    "score": 52,
+    "closed": false,
+    "note": "SW monsoon rain."
+   },
+   {
+    "month": 7,
+    "score": 55,
+    "closed": false,
+    "note": "SW monsoon rain."
+   },
+   {
+    "month": 8,
+    "score": 60,
+    "closed": false,
+    "note": "Showery."
+   },
+   {
+    "month": 9,
+    "score": 62,
+    "closed": false,
+    "note": "Inter-monsoon showers."
+   },
+   {
+    "month": 10,
+    "score": 70,
+    "closed": false,
+    "note": "Showery."
+   },
+   {
+    "month": 11,
+    "score": 88,
+    "closed": false,
+    "note": "Dry returns."
+   }
+  ],
+  "sources": [
+   "https://www.roughguides.com/destinations/asia/sri-lanka/when-to-go/"
+  ],
+  "confidence": "low",
+  "summary": "South-coast climate used; no lake-specific source."
+ },
+ "koneswaram-temple": {
+  "months": [
+   {
+    "month": 0,
+    "score": 70,
+    "closed": false,
+    "note": "NE monsoon tail. Showers."
+   },
+   {
+    "month": 1,
+    "score": 78,
+    "closed": false,
+    "note": "Drying."
+   },
+   {
+    "month": 2,
+    "score": 85,
+    "closed": false,
+    "note": "Dry, hot."
+   },
+   {
+    "month": 3,
+    "score": 88,
+    "closed": false,
+    "note": "Dry, hot. Peak heat."
+   },
+   {
+    "month": 4,
+    "score": 88,
+    "closed": false,
+    "note": "Dry, hot."
+   },
+   {
+    "month": 5,
+    "score": 88,
+    "closed": false,
+    "note": "Dry, hot."
+   },
+   {
+    "month": 6,
+    "score": 88,
+    "closed": false,
+    "note": "Dry."
+   },
+   {
+    "month": 7,
+    "score": 88,
+    "closed": false,
+    "note": "Dry."
+   },
+   {
+    "month": 8,
+    "score": 82,
+    "closed": false,
+    "note": "Dry."
+   },
+   {
+    "month": 9,
+    "score": 70,
+    "closed": false,
+    "note": "Rain starts."
+   },
+   {
+    "month": 10,
+    "score": 55,
+    "closed": false,
+    "note": "NE monsoon rain."
+   },
+   {
+    "month": 11,
+    "score": 58,
+    "closed": false,
+    "note": "NE monsoon rain."
+   }
+  ],
+  "sources": [
+   "https://www.tripbase.com/destinations/trincomalee-sri-lanka/when-to-visit/",
+   "https://www.climatestotravel.com/climate/sri-lanka/trincomalee"
+  ],
+  "confidence": "medium",
+  "summary": "East coast dry Mar-Sep; rain Oct-Jan."
+ },
+ "kumana-safari": {
+  "months": [
+   {
+    "month": 0,
+    "score": 50,
+    "closed": false,
+    "note": "Drying out. Fewer birds; tracks can be wet after rain."
+   },
+   {
+    "month": 1,
+    "score": 60,
+    "closed": false,
+    "note": "Drying out. Fewer birds; tracks can be wet after rain."
+   },
+   {
+    "month": 2,
+    "score": 70,
+    "closed": false,
+    "note": "Drying out. Fewer birds; tracks can be wet after rain."
+   },
+   {
+    "month": 3,
+    "score": 85,
+    "closed": false,
+    "note": "Dry season. Nesting waterbirds at Kumana Villu, best birding."
+   },
+   {
+    "month": 4,
+    "score": 90,
+    "closed": false,
+    "note": "Dry season. Nesting waterbirds at Kumana Villu, best birding."
+   },
+   {
+    "month": 5,
+    "score": 95,
+    "closed": false,
+    "note": "Dry season. Nesting waterbirds at Kumana Villu, best birding."
+   },
+   {
+    "month": 6,
+    "score": 95,
+    "closed": false,
+    "note": "Dry season. Nesting waterbirds at Kumana Villu, best birding."
+   },
+   {
+    "month": 7,
+    "score": 90,
+    "closed": false,
+    "note": "Dry season. Nesting waterbirds at Kumana Villu, best birding."
+   },
+   {
+    "month": 8,
+    "score": 80,
+    "closed": false,
+    "note": "Dry season. Nesting waterbirds at Kumana Villu, best birding."
+   },
+   {
+    "month": 9,
+    "score": 60,
+    "closed": false,
+    "note": "North-east rains. Tracks muddy. One source says park shuts Nov-Jan, not confirmed."
+   },
+   {
+    "month": 10,
+    "score": 45,
+    "closed": false,
+    "note": "North-east rains. Tracks muddy. One source says park shuts Nov-Jan, not confirmed."
+   },
+   {
+    "month": 11,
+    "score": 45,
+    "closed": false,
+    "note": "North-east rains. Tracks muddy. One source says park shuts Nov-Jan, not confirmed."
+   }
+  ],
+  "sources": [
+   "https://www.holidify.com/places/kumana-national-park/best-time-to-visit.html",
+   "https://www.divergenttravelers.com/kumana-national-park-sri-lanka/",
+   "https://www.reddottours.com/sri-lanka-activities/kumana-national-park"
+  ],
+  "confidence": "medium",
+  "summary": "Best Apr-Sep for nesting birds. Nov-Jan wet; a possible closure was not confirmed, so not marked closed."
+ },
+ "lahugala-elephants": {
+  "months": [
+   {
+    "month": 0,
+    "score": 55,
+    "closed": false,
+    "note": "Less dry. Elephants spread out."
+   },
+   {
+    "month": 1,
+    "score": 60,
+    "closed": false,
+    "note": "Less dry. Elephants spread out."
+   },
+   {
+    "month": 2,
+    "score": 65,
+    "closed": false,
+    "note": "Less dry. Elephants spread out."
+   },
+   {
+    "month": 3,
+    "score": 70,
+    "closed": false,
+    "note": "Less dry. Elephants spread out."
+   },
+   {
+    "month": 4,
+    "score": 80,
+    "closed": false,
+    "note": "Dry season. Elephants gather at Lahugala tank."
+   },
+   {
+    "month": 5,
+    "score": 88,
+    "closed": false,
+    "note": "Dry season. Elephants gather at Lahugala tank."
+   },
+   {
+    "month": 6,
+    "score": 92,
+    "closed": false,
+    "note": "Dry season. Elephants gather at Lahugala tank."
+   },
+   {
+    "month": 7,
+    "score": 92,
+    "closed": false,
+    "note": "Dry season. Elephants gather at Lahugala tank."
+   },
+   {
+    "month": 8,
+    "score": 85,
+    "closed": false,
+    "note": "Dry season. Elephants gather at Lahugala tank."
+   },
+   {
+    "month": 9,
+    "score": 60,
+    "closed": false,
+    "note": "North-east rains. Elephants spread out; roads muddy."
+   },
+   {
+    "month": 10,
+    "score": 50,
+    "closed": false,
+    "note": "North-east rains. Elephants spread out; roads muddy."
+   },
+   {
+    "month": 11,
+    "score": 50,
+    "closed": false,
+    "note": "North-east rains. Elephants spread out; roads muddy."
+   }
+  ],
+  "sources": [
+   "https://ceylonexpeditions.com/lahugala-national-park-sri-lanka",
+   "https://www.timeout.com/sri-lanka/things-to-do/lahugala-kitulana-national-park",
+   "https://www.jetwingeco.com/parks-nature-reserve/lahugala-kithulana-national-park/"
+  ],
+  "confidence": "medium",
+  "summary": "Best Jul-Aug when elephants gather at the tank. Roadside sightings possible all year."
+ },
+ "lipton-seat": {
+  "months": [
+   {
+    "month": 0,
+    "score": 92,
+    "closed": false,
+    "note": "Dry and clear mornings."
+   },
+   {
+    "month": 1,
+    "score": 92,
+    "closed": false,
+    "note": "Dry and clear mornings."
+   },
+   {
+    "month": 2,
+    "score": 88,
+    "closed": false,
+    "note": "Dry and clear mornings."
+   },
+   {
+    "month": 3,
+    "score": 65,
+    "closed": false,
+    "note": "Inter-monsoon. Mist and cloud common."
+   },
+   {
+    "month": 4,
+    "score": 50,
+    "closed": false,
+    "note": "Inter-monsoon. Mist and cloud common."
+   },
+   {
+    "month": 5,
+    "score": 70,
+    "closed": false,
+    "note": "South-west monsoon. Cloud builds."
+   },
+   {
+    "month": 6,
+    "score": 78,
+    "closed": false,
+    "note": "Lakpura lists Jul-Sep as clear mornings."
+   },
+   {
+    "month": 7,
+    "score": 80,
+    "closed": false,
+    "note": "Lakpura lists Jul-Sep as clear mornings."
+   },
+   {
+    "month": 8,
+    "score": 78,
+    "closed": false,
+    "note": "Lakpura lists Jul-Sep as clear mornings."
+   },
+   {
+    "month": 9,
+    "score": 50,
+    "closed": false,
+    "note": "Heavy rain and mist. Poor sunrise views."
+   },
+   {
+    "month": 10,
+    "score": 50,
+    "closed": false,
+    "note": "Heavy rain and mist. Poor sunrise views."
+   },
+   {
+    "month": 11,
+    "score": 85,
+    "closed": false,
+    "note": "Dry season starts. Clear mornings."
+   }
+  ],
+  "sources": [
+   "https://lakpura.com/it/pages/liptons-seat",
+   "https://traveltriangle.com/blog/liptons-seat-sri-lanka",
+   "https://www.tripoto.com/sri-lanka/places-to-visit/haputale"
+  ],
+  "confidence": "medium",
+  "summary": "Best Dec-Mar and Jul-Sep; go before 10 am. Sources differ on exact months."
+ },
+ "lunuganga": {
+  "months": [
+   {
+    "month": 0,
+    "score": 85,
+    "closed": false,
+    "note": "Garden tours run daily. Good weather."
+   },
+   {
+    "month": 1,
+    "score": 85,
+    "closed": false,
+    "note": "Garden tours run daily. Good weather."
+   },
+   {
+    "month": 2,
+    "score": 85,
+    "closed": false,
+    "note": "Garden tours run daily. Good weather."
+   },
+   {
+    "month": 3,
+    "score": 80,
+    "closed": false,
+    "note": "Garden tours run daily. Good weather."
+   },
+   {
+    "month": 4,
+    "score": 70,
+    "closed": false,
+    "note": "Garden tours run; heavy rain can interrupt a walk."
+   },
+   {
+    "month": 5,
+    "score": 70,
+    "closed": false,
+    "note": "Garden tours run; heavy rain can interrupt a walk."
+   },
+   {
+    "month": 6,
+    "score": 80,
+    "closed": false,
+    "note": "Garden tours run; showers possible."
+   },
+   {
+    "month": 7,
+    "score": 80,
+    "closed": false,
+    "note": "Garden tours run; showers possible."
+   },
+   {
+    "month": 8,
+    "score": 80,
+    "closed": false,
+    "note": "Garden tours run; showers possible."
+   },
+   {
+    "month": 9,
+    "score": 70,
+    "closed": false,
+    "note": "Inter-monsoon rain; take an umbrella."
+   },
+   {
+    "month": 10,
+    "score": 70,
+    "closed": false,
+    "note": "Inter-monsoon rain; take an umbrella."
+   },
+   {
+    "month": 11,
+    "score": 85,
+    "closed": false,
+    "note": "Garden tours run daily."
+   }
+  ],
+  "sources": [
+   "https://geoffreybawa.com/lunuganga",
+   "https://geoffreybawa.com/tours"
+  ],
+  "confidence": "low",
+  "summary": "Tours run daily at 11:00, 14:00, 15:00; no seasonal closure found. Month dips are an estimate from climate only."
+ },
+ "madu-river": {
+  "months": [
+   {
+    "month": 0,
+    "score": 90,
+    "closed": false,
+    "note": "Dry, calm; best birds and photos."
+   },
+   {
+    "month": 1,
+    "score": 90,
+    "closed": false,
+    "note": "Dry, calm; best birds and photos."
+   },
+   {
+    "month": 2,
+    "score": 90,
+    "closed": false,
+    "note": "Dry, calm; best birds and photos."
+   },
+   {
+    "month": 3,
+    "score": 80,
+    "closed": false,
+    "note": "Dry, calm; best birds and photos."
+   },
+   {
+    "month": 4,
+    "score": 60,
+    "closed": false,
+    "note": "South-west monsoon. Boats keep running; showers likely."
+   },
+   {
+    "month": 5,
+    "score": 60,
+    "closed": false,
+    "note": "South-west monsoon. Boats keep running; showers likely."
+   },
+   {
+    "month": 6,
+    "score": 65,
+    "closed": false,
+    "note": "South-west monsoon. Boats keep running; showers likely."
+   },
+   {
+    "month": 7,
+    "score": 65,
+    "closed": false,
+    "note": "South-west monsoon. Boats keep running; showers likely."
+   },
+   {
+    "month": 8,
+    "score": 65,
+    "closed": false,
+    "note": "South-west monsoon. Boats keep running; showers likely."
+   },
+   {
+    "month": 9,
+    "score": 65,
+    "closed": false,
+    "note": "South-west monsoon. Boats keep running; showers likely."
+   },
+   {
+    "month": 10,
+    "score": 70,
+    "closed": false,
+    "note": "Inter-monsoon. Some rain."
+   },
+   {
+    "month": 11,
+    "score": 88,
+    "closed": false,
+    "note": "Dry and calm season begins."
+   }
+  ],
+  "sources": [
+   "https://lakpura.com/pages/madu-river",
+   "https://www.lakpura.com/pages/madu-river-safari",
+   "https://lakpura.com/products/madu-river-boat-safari"
+  ],
+  "confidence": "medium",
+  "summary": "Best Dec-Apr, early morning. Boats keep running in the monsoon."
+ },
+ "mannar-baobab-adams-bridge": {
+  "months": [
+   {
+    "month": 0,
+    "score": 85,
+    "closed": false,
+    "note": "Dry, calm sea. Best viewing."
+   },
+   {
+    "month": 1,
+    "score": 90,
+    "closed": false,
+    "note": "Dry, calm sea. Best viewing."
+   },
+   {
+    "month": 2,
+    "score": 90,
+    "closed": false,
+    "note": "Dry, calm sea. Best viewing."
+   },
+   {
+    "month": 3,
+    "score": 85,
+    "closed": false,
+    "note": "Dry, calm sea. Best viewing."
+   },
+   {
+    "month": 4,
+    "score": 70,
+    "closed": false,
+    "note": "Hot and very windy; rougher sea."
+   },
+   {
+    "month": 5,
+    "score": 65,
+    "closed": false,
+    "note": "Hot and very windy; rougher sea."
+   },
+   {
+    "month": 6,
+    "score": 65,
+    "closed": false,
+    "note": "Hot and very windy; rougher sea."
+   },
+   {
+    "month": 7,
+    "score": 65,
+    "closed": false,
+    "note": "Hot and very windy; rougher sea."
+   },
+   {
+    "month": 8,
+    "score": 70,
+    "closed": false,
+    "note": "Hot and very windy; rougher sea."
+   },
+   {
+    "month": 9,
+    "score": 60,
+    "closed": false,
+    "note": "North-east monsoon rain. Roads can flood."
+   },
+   {
+    "month": 10,
+    "score": 65,
+    "closed": false,
+    "note": "North-east monsoon rain. Roads can flood."
+   },
+   {
+    "month": 11,
+    "score": 75,
+    "closed": false,
+    "note": "Drying out, mostly calm."
+   }
+  ],
+  "sources": [
+   "https://trawell.in/tamilnadu/rameshwaram/ram-setu-adams-bridge",
+   "https://traveltriangle.com/blog/mannar-island/",
+   "https://www.traveldojo.com/adams-bridge"
+  ],
+  "confidence": "low",
+  "summary": "Sources say Oct-Mar or Nov-Apr but conflict on Mannar months. Estimate; mostly dry zone."
+ },
+ "mihintale": {
+  "months": [
+   {
+    "month": 0,
+    "score": 80,
+    "closed": false,
+    "note": "Dry zone. Fine for the climb."
+   },
+   {
+    "month": 1,
+    "score": 88,
+    "closed": false,
+    "note": "Dry and sunny. Start early for heat."
+   },
+   {
+    "month": 2,
+    "score": 90,
+    "closed": false,
+    "note": "Dry and sunny. Start early for heat."
+   },
+   {
+    "month": 3,
+    "score": 82,
+    "closed": false,
+    "note": "Dry and sunny. Start early for heat."
+   },
+   {
+    "month": 4,
+    "score": 85,
+    "closed": false,
+    "note": "Dry and sunny. Start early for heat."
+   },
+   {
+    "month": 5,
+    "score": 75,
+    "closed": false,
+    "note": "Poson full moon: huge crowds, roads jammed."
+   },
+   {
+    "month": 6,
+    "score": 88,
+    "closed": false,
+    "note": "Dry and good."
+   },
+   {
+    "month": 7,
+    "score": 88,
+    "closed": false,
+    "note": "Dry and good."
+   },
+   {
+    "month": 8,
+    "score": 88,
+    "closed": false,
+    "note": "Dry and good."
+   },
+   {
+    "month": 9,
+    "score": 55,
+    "closed": false,
+    "note": "Inter-monsoon rain; steps slippery."
+   },
+   {
+    "month": 10,
+    "score": 55,
+    "closed": false,
+    "note": "Inter-monsoon rain; steps slippery."
+   },
+   {
+    "month": 11,
+    "score": 65,
+    "closed": false,
+    "note": "North-east rains possible."
+   }
+  ],
+  "sources": [
+   "https://timeout.com/sri-lanka/things-to-do/poson-and-mihintale",
+   "https://www.traveldojo.com/mihintale",
+   "https://championtraveler.com/dates/best-time-to-visit-anuradhapura-lk/"
+  ],
+  "confidence": "medium",
+  "summary": "Open all year. Avoid Poson (June full moon) crowds; Oct-Nov wet."
+ },
+ "mulkirigala": {
+  "months": [
+   {
+    "month": 0,
+    "score": 90,
+    "closed": false,
+    "note": "Dry season. Steps dry."
+   },
+   {
+    "month": 1,
+    "score": 90,
+    "closed": false,
+    "note": "Dry season. Steps dry."
+   },
+   {
+    "month": 2,
+    "score": 88,
+    "closed": false,
+    "note": "Dry season. Steps dry."
+   },
+   {
+    "month": 3,
+    "score": 70,
+    "closed": false,
+    "note": "Inter-monsoon showers."
+   },
+   {
+    "month": 4,
+    "score": 55,
+    "closed": false,
+    "note": "Monsoon. Steps slippery."
+   },
+   {
+    "month": 5,
+    "score": 55,
+    "closed": false,
+    "note": "Monsoon. Steps slippery."
+   },
+   {
+    "month": 6,
+    "score": 60,
+    "closed": false,
+    "note": "Monsoon. Steps slippery."
+   },
+   {
+    "month": 7,
+    "score": 65,
+    "closed": false,
+    "note": "Monsoon. Steps slippery."
+   },
+   {
+    "month": 8,
+    "score": 65,
+    "closed": false,
+    "note": "Monsoon. Steps slippery."
+   },
+   {
+    "month": 9,
+    "score": 55,
+    "closed": false,
+    "note": "Monsoon. Steps slippery."
+   },
+   {
+    "month": 10,
+    "score": 70,
+    "closed": false,
+    "note": "Rains easing."
+   },
+   {
+    "month": 11,
+    "score": 85,
+    "closed": false,
+    "note": "Dry season. Good."
+   }
+  ],
+  "sources": [
+   "https://lakpura.com/pages/mulkirigala-raja-maha-vihara",
+   "https://www.lonelyplanet.com/sri-lanka/tangalla-around/attractions/mulkirigala-rock-temples/a/poi-sig/1194697/357442",
+   "https://traveltriangle.com/blog/mulgirigala-raja-maha-vihara/"
+  ],
+  "confidence": "medium",
+  "summary": "Open all year; best Nov-Apr. Steps slippery in monsoon. Go early."
+ },
+ "namal-uyana": {
+  "months": [
+   {
+    "month": 0,
+    "score": 88,
+    "closed": false,
+    "note": "Dry season; good hike."
+   },
+   {
+    "month": 1,
+    "score": 90,
+    "closed": false,
+    "note": "Dry season; good hike."
+   },
+   {
+    "month": 2,
+    "score": 90,
+    "closed": false,
+    "note": "Dry season; good hike."
+   },
+   {
+    "month": 3,
+    "score": 75,
+    "closed": false,
+    "note": "Hot, some showers."
+   },
+   {
+    "month": 4,
+    "score": 65,
+    "closed": false,
+    "note": "Mixed. Fairly dry but hot."
+   },
+   {
+    "month": 5,
+    "score": 75,
+    "closed": false,
+    "note": "Mixed. Fairly dry but hot."
+   },
+   {
+    "month": 6,
+    "score": 75,
+    "closed": false,
+    "note": "Mixed. Fairly dry but hot."
+   },
+   {
+    "month": 7,
+    "score": 75,
+    "closed": false,
+    "note": "Mixed. Fairly dry but hot."
+   },
+   {
+    "month": 8,
+    "score": 70,
+    "closed": false,
+    "note": "Mixed. Fairly dry but hot."
+   },
+   {
+    "month": 9,
+    "score": 50,
+    "closed": false,
+    "note": "Inter-monsoon rain; rocks slippery."
+   },
+   {
+    "month": 10,
+    "score": 50,
+    "closed": false,
+    "note": "Inter-monsoon rain; rocks slippery."
+   },
+   {
+    "month": 11,
+    "score": 75,
+    "closed": false,
+    "note": "Dry season begins."
+   }
+  ],
+  "sources": [
+   "https://lakpura.com/namal-uyana",
+   "https://trekgo.in/blog/places-to-visit-dambulla-sri-lanka",
+   "https://airial.travel/attractions/sri-lanka/jathika-namal-uyana-pink-quartz-mountain-QOpJP0Sx"
+  ],
+  "confidence": "medium",
+  "summary": "Lakpura gives Dec-Apr as best. Go early morning. Other months are my climate estimate."
+ },
+ "negombo-lagoon-catamaran": {
+  "months": [
+   {
+    "month": 0,
+    "score": 92,
+    "closed": false,
+    "note": "Dry season. Calm lagoon, best sunrises."
+   },
+   {
+    "month": 1,
+    "score": 92,
+    "closed": false,
+    "note": "Dry season. Calm lagoon, best sunrises."
+   },
+   {
+    "month": 2,
+    "score": 90,
+    "closed": false,
+    "note": "Dry season. Calm lagoon, best sunrises."
+   },
+   {
+    "month": 3,
+    "score": 80,
+    "closed": false,
+    "note": "Dry season. Calm lagoon, best sunrises."
+   },
+   {
+    "month": 4,
+    "score": 55,
+    "closed": false,
+    "note": "South-west monsoon. Rain and wind."
+   },
+   {
+    "month": 5,
+    "score": 55,
+    "closed": false,
+    "note": "South-west monsoon. Rain and wind."
+   },
+   {
+    "month": 6,
+    "score": 70,
+    "closed": false,
+    "note": "Secondary good window; fewer showers."
+   },
+   {
+    "month": 7,
+    "score": 72,
+    "closed": false,
+    "note": "Secondary good window; fewer showers."
+   },
+   {
+    "month": 8,
+    "score": 70,
+    "closed": false,
+    "note": "Secondary good window; fewer showers."
+   },
+   {
+    "month": 9,
+    "score": 60,
+    "closed": false,
+    "note": "Inter-monsoon showers."
+   },
+   {
+    "month": 10,
+    "score": 70,
+    "closed": false,
+    "note": "Inter-monsoon showers."
+   },
+   {
+    "month": 11,
+    "score": 90,
+    "closed": false,
+    "note": "Dry season. Calm."
+   }
+  ],
+  "sources": [
+   "https://www.weather2travel.com/sri-lanka/negombo",
+   "https://www.tui.co.uk/holidays/weather/indian-ocean/sri-lanka/sri-lanka/negombo.html",
+   "https://www.lakpura.com/pages/catamaran-safari"
+  ],
+  "confidence": "medium",
+  "summary": "Best Dec-Apr; Jul-Sep OK. Lagoon is sheltered, so runs all year."
+ },
+ "nine-arches": {
+  "months": [
+   {
+    "month": 0,
+    "score": 88,
+    "closed": false,
+    "note": "Drier months. Clear light."
+   },
+   {
+    "month": 1,
+    "score": 90,
+    "closed": false,
+    "note": "Drier months. Clear light."
+   },
+   {
+    "month": 2,
+    "score": 85,
+    "closed": false,
+    "note": "Drier months. Clear light."
+   },
+   {
+    "month": 3,
+    "score": 65,
+    "closed": false,
+    "note": "Wetter; mist and showers."
+   },
+   {
+    "month": 4,
+    "score": 62,
+    "closed": false,
+    "note": "Wetter; mist and showers."
+   },
+   {
+    "month": 5,
+    "score": 80,
+    "closed": false,
+    "note": "Drier spell in Ella."
+   },
+   {
+    "month": 6,
+    "score": 85,
+    "closed": false,
+    "note": "Drier spell in Ella."
+   },
+   {
+    "month": 7,
+    "score": 85,
+    "closed": false,
+    "note": "Drier spell in Ella."
+   },
+   {
+    "month": 8,
+    "score": 80,
+    "closed": false,
+    "note": "Drier spell in Ella."
+   },
+   {
+    "month": 9,
+    "score": 50,
+    "closed": false,
+    "note": "Heavy rain and mist. Poor views."
+   },
+   {
+    "month": 10,
+    "score": 50,
+    "closed": false,
+    "note": "Heavy rain and mist. Poor views."
+   },
+   {
+    "month": 11,
+    "score": 70,
+    "closed": false,
+    "note": "Mixed; showers start."
+   }
+  ],
+  "sources": [
+   "https://www.jetwinghotels.com/islandinsider/?p=5058",
+   "https://www.saltinourhair.com/sri-lanka/nine-arch-bridge-ella",
+   "https://lakpura.com/pages/nine-arch-bridge"
+  ],
+  "confidence": "medium",
+  "summary": "Best Jan-Mar and Jun-Sep. Train times change; go in the morning."
+ },
+ "peradeniya-gardens": {
+  "months": [
+   {
+    "month": 0,
+    "score": 85,
+    "closed": false,
+    "note": "Driest months. Paths dry."
+   },
+   {
+    "month": 1,
+    "score": 90,
+    "closed": false,
+    "note": "Driest months. Paths dry."
+   },
+   {
+    "month": 2,
+    "score": 88,
+    "closed": false,
+    "note": "Driest months. Paths dry."
+   },
+   {
+    "month": 3,
+    "score": 70,
+    "closed": false,
+    "note": "Afternoon rain; gardens still fine."
+   },
+   {
+    "month": 4,
+    "score": 62,
+    "closed": false,
+    "note": "Afternoon rain; gardens still fine."
+   },
+   {
+    "month": 5,
+    "score": 65,
+    "closed": false,
+    "note": "Showers. Gardens green."
+   },
+   {
+    "month": 6,
+    "score": 78,
+    "closed": false,
+    "note": "Drier spell; comfortable."
+   },
+   {
+    "month": 7,
+    "score": 80,
+    "closed": false,
+    "note": "Drier spell; comfortable."
+   },
+   {
+    "month": 8,
+    "score": 78,
+    "closed": false,
+    "note": "Drier spell; comfortable."
+   },
+   {
+    "month": 9,
+    "score": 60,
+    "closed": false,
+    "note": "Heavy rain; paths muddy."
+   },
+   {
+    "month": 10,
+    "score": 60,
+    "closed": false,
+    "note": "Heavy rain; paths muddy."
+   },
+   {
+    "month": 11,
+    "score": 75,
+    "closed": false,
+    "note": "Mostly dry."
+   }
+  ],
+  "sources": [
+   "https://lakpura.com/pages/peradeniya-royal-botanical-garden",
+   "https://www.holidify.com/places/kandy/-botanical-garden-sightseeing-10700.html",
+   "https://pickyourtrail.com/attractions/sri-lanka/royal-botanical-gardens-peradeniya"
+  ],
+  "confidence": "medium",
+  "summary": "Open all year; driest Jan-Apr and Jul-Sep. Orchid houses are covered."
+ },
+ "pidurangala": {
+  "months": [
+   {
+    "month": 0,
+    "score": 90,
+    "closed": false,
+    "note": "Dry and clear. Best sunrise."
+   },
+   {
+    "month": 1,
+    "score": 92,
+    "closed": false,
+    "note": "Dry and clear. Best sunrise."
+   },
+   {
+    "month": 2,
+    "score": 92,
+    "closed": false,
+    "note": "Dry and clear. Best sunrise."
+   },
+   {
+    "month": 3,
+    "score": 78,
+    "closed": false,
+    "note": "Hot; some cloud."
+   },
+   {
+    "month": 4,
+    "score": 65,
+    "closed": false,
+    "note": "Mixed weather; cloud can hide sunrise."
+   },
+   {
+    "month": 5,
+    "score": 70,
+    "closed": false,
+    "note": "Mixed weather; cloud can hide sunrise."
+   },
+   {
+    "month": 6,
+    "score": 72,
+    "closed": false,
+    "note": "Mixed weather; cloud can hide sunrise."
+   },
+   {
+    "month": 7,
+    "score": 75,
+    "closed": false,
+    "note": "Mixed weather; cloud can hide sunrise."
+   },
+   {
+    "month": 8,
+    "score": 72,
+    "closed": false,
+    "note": "Mixed weather; cloud can hide sunrise."
+   },
+   {
+    "month": 9,
+    "score": 50,
+    "closed": false,
+    "note": "Heavy rain; boulders slippery and unsafe."
+   },
+   {
+    "month": 10,
+    "score": 50,
+    "closed": false,
+    "note": "Heavy rain; boulders slippery and unsafe."
+   },
+   {
+    "month": 11,
+    "score": 80,
+    "closed": false,
+    "note": "Dry season begins."
+   }
+  ],
+  "sources": [
+   "https://www.lakpura.com/pages/pidurangala",
+   "https://www.besttime2travel.com/sigiriya",
+   "https://www.saltinourhair.com/sri-lanka/pidurangala-rock-sigiriya"
+  ],
+  "confidence": "medium",
+  "summary": "Best Dec-Apr. Avoid in rain; rock is slippery. Sources disagree on May-Sep."
+ },
+ "pinnawala": {
+  "months": [
+   {
+    "month": 0,
+    "score": 85,
+    "closed": false,
+    "note": "Drier. River baths run as usual."
+   },
+   {
+    "month": 1,
+    "score": 88,
+    "closed": false,
+    "note": "Drier. River baths run as usual."
+   },
+   {
+    "month": 2,
+    "score": 85,
+    "closed": false,
+    "note": "Drier. River baths run as usual."
+   },
+   {
+    "month": 3,
+    "score": 75,
+    "closed": false,
+    "note": "Drier. River baths run as usual."
+   },
+   {
+    "month": 4,
+    "score": 65,
+    "closed": false,
+    "note": "Showers possible; baths mostly run."
+   },
+   {
+    "month": 5,
+    "score": 70,
+    "closed": false,
+    "note": "Showers possible; baths mostly run."
+   },
+   {
+    "month": 6,
+    "score": 72,
+    "closed": false,
+    "note": "Showers possible; baths mostly run."
+   },
+   {
+    "month": 7,
+    "score": 72,
+    "closed": false,
+    "note": "Showers possible; baths mostly run."
+   },
+   {
+    "month": 8,
+    "score": 70,
+    "closed": false,
+    "note": "Showers possible; baths mostly run."
+   },
+   {
+    "month": 9,
+    "score": 55,
+    "closed": false,
+    "note": "Heavy rain. River baths may be stopped."
+   },
+   {
+    "month": 10,
+    "score": 55,
+    "closed": false,
+    "note": "Heavy rain. River baths may be stopped."
+   },
+   {
+    "month": 11,
+    "score": 75,
+    "closed": false,
+    "note": "Drier, fine."
+   }
+  ],
+  "sources": [
+   "https://www.lonelyplanet.com/points-of-interest/pinnawala-elephant-orphanage/1194464",
+   "https://trawell.in/sri-lanka/kandy/pinnawala-elephant-orphanage",
+   "https://pickyourtrail.com/attractions/sri-lanka/pinnawala-elephant-orphanage"
+  ],
+  "confidence": "medium",
+  "summary": "Open all year. River baths may be suspended in heavy rain (Oct-Nov). Baths 10:00 and 14:00."
+ },
+ "polonnaruwa": {
+  "months": [
+   {
+    "month": 0,
+    "score": 80,
+    "closed": false,
+    "note": "Dry and cooler; good for cycling."
+   },
+   {
+    "month": 1,
+    "score": 85,
+    "closed": false,
+    "note": "Dry and cooler; good for cycling."
+   },
+   {
+    "month": 2,
+    "score": 80,
+    "closed": false,
+    "note": "Getting hot. Cycle early."
+   },
+   {
+    "month": 3,
+    "score": 70,
+    "closed": false,
+    "note": "Getting hot. Cycle early."
+   },
+   {
+    "month": 4,
+    "score": 70,
+    "closed": false,
+    "note": "Getting hot. Cycle early."
+   },
+   {
+    "month": 5,
+    "score": 88,
+    "closed": false,
+    "note": "Dry season. Best for cycling."
+   },
+   {
+    "month": 6,
+    "score": 90,
+    "closed": false,
+    "note": "Dry season. Best for cycling."
+   },
+   {
+    "month": 7,
+    "score": 90,
+    "closed": false,
+    "note": "Dry season. Best for cycling."
+   },
+   {
+    "month": 8,
+    "score": 88,
+    "closed": false,
+    "note": "Dry season. Best for cycling."
+   },
+   {
+    "month": 9,
+    "score": 55,
+    "closed": false,
+    "note": "Inter-monsoon rain; wet paths."
+   },
+   {
+    "month": 10,
+    "score": 50,
+    "closed": false,
+    "note": "Inter-monsoon rain; wet paths."
+   },
+   {
+    "month": 11,
+    "score": 60,
+    "closed": false,
+    "note": "North-east monsoon rain."
+   }
+  ],
+  "sources": [
+   "https://www.weather2travel.com/sri-lanka/polonnaruwa",
+   "https://www.tripbase.com/destinations/polonnaruwa-sri-lanka/when-to-visit/",
+   "https://www.wanderlog.com/geoInMonth/995/8/polonnaruwa-in-august"
+  ],
+  "confidence": "medium",
+  "summary": "Best Jun-Sep and Jan-Feb. Start early because of heat. Oct-Dec wetter."
+ },
+ "ratnapura-gem-mining": {
+  "months": [
+   {
+    "month": 0,
+    "score": 85,
+    "closed": false,
+    "note": "Drier. Mines can be worked and gravel washed."
+   },
+   {
+    "month": 1,
+    "score": 88,
+    "closed": false,
+    "note": "Drier. Mines can be worked and gravel washed."
+   },
+   {
+    "month": 2,
+    "score": 90,
+    "closed": false,
+    "note": "Drier. Mines can be worked and gravel washed."
+   },
+   {
+    "month": 3,
+    "score": 85,
+    "closed": false,
+    "note": "Drier. Mines can be worked and gravel washed."
+   },
+   {
+    "month": 4,
+    "score": 50,
+    "closed": false,
+    "note": "Heavy monsoon rain; pits flood, mining slows."
+   },
+   {
+    "month": 5,
+    "score": 45,
+    "closed": false,
+    "note": "Heavy monsoon rain; pits flood, mining slows."
+   },
+   {
+    "month": 6,
+    "score": 50,
+    "closed": false,
+    "note": "Heavy monsoon rain; pits flood, mining slows."
+   },
+   {
+    "month": 7,
+    "score": 55,
+    "closed": false,
+    "note": "Still wet. Gem festival in August."
+   },
+   {
+    "month": 8,
+    "score": 55,
+    "closed": false,
+    "note": "Still wet. Gem festival in August."
+   },
+   {
+    "month": 9,
+    "score": 45,
+    "closed": false,
+    "note": "Inter-monsoon rain; pits flood."
+   },
+   {
+    "month": 10,
+    "score": 50,
+    "closed": false,
+    "note": "Inter-monsoon rain; pits flood."
+   },
+   {
+    "month": 11,
+    "score": 78,
+    "closed": false,
+    "note": "Drier; good for mine visits."
+   }
+  ],
+  "sources": [
+   "https://lakpura.com/pages/gem-tours",
+   "https://www.traveldojo.com/ratnapura",
+   "https://www.holidify.com/places/ratnapura/best-time-to-visit.html"
+  ],
+  "confidence": "medium",
+  "summary": "Best Dec-Apr. Mining slows May-Sep. Gem markets trade all year."
+ },
+ "ravana-falls": {
+  "months": [
+   {
+    "month": 0,
+    "score": 85,
+    "closed": false,
+    "note": "Moderate flow; easier walking."
+   },
+   {
+    "month": 1,
+    "score": 85,
+    "closed": false,
+    "note": "Moderate flow; easier walking."
+   },
+   {
+    "month": 2,
+    "score": 80,
+    "closed": false,
+    "note": "Moderate flow; easier walking."
+   },
+   {
+    "month": 3,
+    "score": 75,
+    "closed": false,
+    "note": "Moderate flow; easier walking."
+   },
+   {
+    "month": 4,
+    "score": 65,
+    "closed": false,
+    "note": "South-west monsoon. Misty, slippery rocks."
+   },
+   {
+    "month": 5,
+    "score": 60,
+    "closed": false,
+    "note": "South-west monsoon. Misty, slippery rocks."
+   },
+   {
+    "month": 6,
+    "score": 60,
+    "closed": false,
+    "note": "South-west monsoon. Misty, slippery rocks."
+   },
+   {
+    "month": 7,
+    "score": 60,
+    "closed": false,
+    "note": "South-west monsoon. Misty, slippery rocks."
+   },
+   {
+    "month": 8,
+    "score": 65,
+    "closed": false,
+    "note": "South-west monsoon. Misty, slippery rocks."
+   },
+   {
+    "month": 9,
+    "score": 78,
+    "closed": false,
+    "note": "Fullest flow, but rocks slippery."
+   },
+   {
+    "month": 10,
+    "score": 80,
+    "closed": false,
+    "note": "Fullest flow, but rocks slippery."
+   },
+   {
+    "month": 11,
+    "score": 88,
+    "closed": false,
+    "note": "Fullest flow, but rocks slippery."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ravana_Ella",
+   "https://www.veenaworld.com/blog/ravana-falls-in-sri-lanka",
+   "https://www.trawell.in/sri-lanka/ella/ravana-waterfall"
+  ],
+  "confidence": "medium",
+  "summary": "Fullest Oct-Dec; easier Jan-Apr. Falls shrink in dry spells. Short stop, so rain matters little."
+ },
+ "ritigala": {
+  "months": [
+   {
+    "month": 0,
+    "score": 80,
+    "closed": false,
+    "note": "Dry, mist on summit. Good walking."
+   },
+   {
+    "month": 1,
+    "score": 85,
+    "closed": false,
+    "note": "Dry, mist on summit. Good walking."
+   },
+   {
+    "month": 2,
+    "score": 85,
+    "closed": false,
+    "note": "Dry, mist on summit. Good walking."
+   },
+   {
+    "month": 3,
+    "score": 70,
+    "closed": false,
+    "note": "Fair. Some showers, wet stones."
+   },
+   {
+    "month": 4,
+    "score": 65,
+    "closed": false,
+    "note": "Fair. Some showers, wet stones."
+   },
+   {
+    "month": 5,
+    "score": 75,
+    "closed": false,
+    "note": "Fair. Some showers, wet stones."
+   },
+   {
+    "month": 6,
+    "score": 80,
+    "closed": false,
+    "note": "Dry, mist on summit. Good walking."
+   },
+   {
+    "month": 7,
+    "score": 80,
+    "closed": false,
+    "note": "Dry, mist on summit. Good walking."
+   },
+   {
+    "month": 8,
+    "score": 75,
+    "closed": false,
+    "note": "Fair. Some showers, wet stones."
+   },
+   {
+    "month": 9,
+    "score": 55,
+    "closed": false,
+    "note": "Wet months. Slippery paths, elephants near."
+   },
+   {
+    "month": 10,
+    "score": 50,
+    "closed": false,
+    "note": "Wet months. Slippery paths, elephants near."
+   },
+   {
+    "month": 11,
+    "score": 60,
+    "closed": false,
+    "note": "Fair. Some showers, wet stones."
+   }
+  ],
+  "sources": [
+   "https://www.lakpura.com/pages/ritigala-mountain",
+   "https://travel.com/regions/asia/sri-lanka/ritigala-mountain-range-sri-lanka-best-things-to-do-top-picks/"
+  ],
+  "confidence": "medium",
+  "summary": "Sources disagree on best months; no official closed months found. Dry months best, Oct-Nov wettest."
+ },
+ "secret-beach": {
+  "months": [
+   {
+    "month": 0,
+    "score": 90,
+    "closed": false,
+    "note": "Calm sea, clear sunsets."
+   },
+   {
+    "month": 1,
+    "score": 92,
+    "closed": false,
+    "note": "Calm sea, clear sunsets."
+   },
+   {
+    "month": 2,
+    "score": 90,
+    "closed": false,
+    "note": "Calm sea, clear sunsets."
+   },
+   {
+    "month": 3,
+    "score": 80,
+    "closed": false,
+    "note": "Calm sea, clear sunsets."
+   },
+   {
+    "month": 4,
+    "score": 55,
+    "closed": false,
+    "note": "South-west monsoon. Rough sea, cloudy sunsets."
+   },
+   {
+    "month": 5,
+    "score": 45,
+    "closed": false,
+    "note": "South-west monsoon. Rough sea, cloudy sunsets."
+   },
+   {
+    "month": 6,
+    "score": 45,
+    "closed": false,
+    "note": "South-west monsoon. Rough sea, cloudy sunsets."
+   },
+   {
+    "month": 7,
+    "score": 45,
+    "closed": false,
+    "note": "South-west monsoon. Rough sea, cloudy sunsets."
+   },
+   {
+    "month": 8,
+    "score": 50,
+    "closed": false,
+    "note": "South-west monsoon. Rough sea, cloudy sunsets."
+   },
+   {
+    "month": 9,
+    "score": 55,
+    "closed": false,
+    "note": "South-west monsoon. Rough sea, cloudy sunsets."
+   },
+   {
+    "month": 10,
+    "score": 70,
+    "closed": false,
+    "note": "Fair sea. Some cloud and showers."
+   },
+   {
+    "month": 11,
+    "score": 88,
+    "closed": false,
+    "note": "Calm sea, clear sunsets."
+   }
+  ],
+  "sources": [
+   "https://www.holidify.com/places/mirissa/best-time-to-visit.html",
+   "https://srilankatravelpages.com/?p=35287"
+  ],
+  "confidence": "medium",
+  "summary": "Best Dec-Mar; rough sea May-Sep."
+ },
+ "seetha-amman": {
+  "months": [
+   {
+    "month": 0,
+    "score": 85,
+    "closed": false,
+    "note": "Cool dry hills. Easy visit."
+   },
+   {
+    "month": 1,
+    "score": 88,
+    "closed": false,
+    "note": "Cool dry hills. Easy visit."
+   },
+   {
+    "month": 2,
+    "score": 88,
+    "closed": false,
+    "note": "Cool dry hills. Easy visit."
+   },
+   {
+    "month": 3,
+    "score": 75,
+    "closed": false,
+    "note": "Indoor temple, short walk. Some showers."
+   },
+   {
+    "month": 4,
+    "score": 70,
+    "closed": false,
+    "note": "Indoor temple, short walk. Some showers."
+   },
+   {
+    "month": 5,
+    "score": 70,
+    "closed": false,
+    "note": "Indoor temple, short walk. Some showers."
+   },
+   {
+    "month": 6,
+    "score": 70,
+    "closed": false,
+    "note": "Indoor temple, short walk. Some showers."
+   },
+   {
+    "month": 7,
+    "score": 70,
+    "closed": false,
+    "note": "Indoor temple, short walk. Some showers."
+   },
+   {
+    "month": 8,
+    "score": 70,
+    "closed": false,
+    "note": "Indoor temple, short walk. Some showers."
+   },
+   {
+    "month": 9,
+    "score": 65,
+    "closed": false,
+    "note": "Indoor temple, short walk. Some showers."
+   },
+   {
+    "month": 10,
+    "score": 60,
+    "closed": false,
+    "note": "Indoor temple, short walk. Some showers."
+   },
+   {
+    "month": 11,
+    "score": 70,
+    "closed": false,
+    "note": "Indoor temple, short walk. Some showers."
+   }
+  ],
+  "sources": [],
+  "confidence": "low",
+  "summary": "Indoor temple stop; no source found, estimate from hill-country climate (rain Oct-Nov). Estimate."
+ },
+ "sigiriya": {
+  "months": [
+   {
+    "month": 0,
+    "score": 92,
+    "closed": false,
+    "note": "Dry and clear. Best climbing."
+   },
+   {
+    "month": 1,
+    "score": 95,
+    "closed": false,
+    "note": "Dry and clear. Best climbing."
+   },
+   {
+    "month": 2,
+    "score": 92,
+    "closed": false,
+    "note": "Dry and clear. Best climbing."
+   },
+   {
+    "month": 3,
+    "score": 85,
+    "closed": false,
+    "note": "Dry and clear. Best climbing."
+   },
+   {
+    "month": 4,
+    "score": 70,
+    "closed": false,
+    "note": "Fair. Hot or some showers."
+   },
+   {
+    "month": 5,
+    "score": 72,
+    "closed": false,
+    "note": "Fair. Hot or some showers."
+   },
+   {
+    "month": 6,
+    "score": 72,
+    "closed": false,
+    "note": "Fair. Hot or some showers."
+   },
+   {
+    "month": 7,
+    "score": 72,
+    "closed": false,
+    "note": "Fair. Hot or some showers."
+   },
+   {
+    "month": 8,
+    "score": 72,
+    "closed": false,
+    "note": "Fair. Hot or some showers."
+   },
+   {
+    "month": 9,
+    "score": 58,
+    "closed": false,
+    "note": "Wet months. Slippery steps."
+   },
+   {
+    "month": 10,
+    "score": 52,
+    "closed": false,
+    "note": "Wet months. Slippery steps."
+   },
+   {
+    "month": 11,
+    "score": 78,
+    "closed": false,
+    "note": "Fair. Hot or some showers."
+   }
+  ],
+  "sources": [
+   "https://traveltriangle.com/sri-lanka-tourism/sigiriya/best-time-to-visit",
+   "https://www.holidify.com/places/sigiriya/best-time-to-visit.html"
+  ],
+  "confidence": "high",
+  "summary": "Best Dec-Apr, start early. Open all year; Oct-Nov wettest."
+ },
+ "sinharaja": {
+  "months": [
+   {
+    "month": 0,
+    "score": 88,
+    "closed": false,
+    "note": "Driest time. Better trails."
+   },
+   {
+    "month": 1,
+    "score": 90,
+    "closed": false,
+    "note": "Driest time. Better trails."
+   },
+   {
+    "month": 2,
+    "score": 88,
+    "closed": false,
+    "note": "Driest time. Better trails."
+   },
+   {
+    "month": 3,
+    "score": 70,
+    "closed": false,
+    "note": "Fair. Showers likely, leeches."
+   },
+   {
+    "month": 4,
+    "score": 48,
+    "closed": false,
+    "note": "Monsoon rain. Muddy trails, leeches."
+   },
+   {
+    "month": 5,
+    "score": 45,
+    "closed": false,
+    "note": "Monsoon rain. Muddy trails, leeches."
+   },
+   {
+    "month": 6,
+    "score": 45,
+    "closed": false,
+    "note": "Monsoon rain. Muddy trails, leeches."
+   },
+   {
+    "month": 7,
+    "score": 70,
+    "closed": false,
+    "note": "Fair. Showers likely, leeches."
+   },
+   {
+    "month": 8,
+    "score": 72,
+    "closed": false,
+    "note": "Fair. Showers likely, leeches."
+   },
+   {
+    "month": 9,
+    "score": 50,
+    "closed": false,
+    "note": "Monsoon rain. Muddy trails, leeches."
+   },
+   {
+    "month": 10,
+    "score": 45,
+    "closed": false,
+    "note": "Monsoon rain. Muddy trails, leeches."
+   },
+   {
+    "month": 11,
+    "score": 55,
+    "closed": false,
+    "note": "Monsoon rain. Muddy trails, leeches."
+   }
+  ],
+  "sources": [
+   "https://www.holidify.com/places/sinharaja-forest-reserve/best-time-to-visit.html",
+   "https://www.besttime2travel.com/sinharaja",
+   "https://lakpura.com/pages/sinharaja"
+  ],
+  "confidence": "medium",
+  "summary": "Best Jan-Mar and Aug-Sep. No dry season; rain gear all year."
+ },
+ "stilt-fishermen": {
+  "months": [
+   {
+    "month": 0,
+    "score": 88,
+    "closed": false,
+    "note": "Calm sea. Fishermen out."
+   },
+   {
+    "month": 1,
+    "score": 90,
+    "closed": false,
+    "note": "Calm sea. Fishermen out."
+   },
+   {
+    "month": 2,
+    "score": 88,
+    "closed": false,
+    "note": "Calm sea. Fishermen out."
+   },
+   {
+    "month": 3,
+    "score": 80,
+    "closed": false,
+    "note": "Calm sea. Fishermen out."
+   },
+   {
+    "month": 4,
+    "score": 55,
+    "closed": false,
+    "note": "Rough sea. Fishermen often not out."
+   },
+   {
+    "month": 5,
+    "score": 45,
+    "closed": false,
+    "note": "Rough sea. Fishermen often not out."
+   },
+   {
+    "month": 6,
+    "score": 45,
+    "closed": false,
+    "note": "Rough sea. Fishermen often not out."
+   },
+   {
+    "month": 7,
+    "score": 48,
+    "closed": false,
+    "note": "Rough sea. Fishermen often not out."
+   },
+   {
+    "month": 8,
+    "score": 55,
+    "closed": false,
+    "note": "Rough sea. Fishermen often not out."
+   },
+   {
+    "month": 9,
+    "score": 60,
+    "closed": false,
+    "note": "Fair. Fishing depends on sea and fish."
+   },
+   {
+    "month": 10,
+    "score": 70,
+    "closed": false,
+    "note": "Fair. Fishing depends on sea and fish."
+   },
+   {
+    "month": 11,
+    "score": 85,
+    "closed": false,
+    "note": "Calm sea. Fishermen out."
+   }
+  ],
+  "sources": [
+   "https://www.holidify.com/places/mirissa/best-time-to-visit.html",
+   "https://srilankatravelpages.com/?p=35287"
+  ],
+  "confidence": "low",
+  "summary": "Calm-sea months best (Dec-Apr). Fishing pattern not confirmed by source; estimate from sea conditions."
+ },
+ "tea": {
+  "months": [
+   {
+    "month": 0,
+    "score": 85,
+    "closed": false,
+    "note": "Dry and clear hills."
+   },
+   {
+    "month": 1,
+    "score": 90,
+    "closed": false,
+    "note": "Dry and clear hills."
+   },
+   {
+    "month": 2,
+    "score": 90,
+    "closed": false,
+    "note": "Dry and clear hills."
+   },
+   {
+    "month": 3,
+    "score": 85,
+    "closed": false,
+    "note": "Dry and clear hills."
+   },
+   {
+    "month": 4,
+    "score": 75,
+    "closed": false,
+    "note": "Indoor factory. Fine with some rain."
+   },
+   {
+    "month": 5,
+    "score": 70,
+    "closed": false,
+    "note": "Indoor factory. Fine with some rain."
+   },
+   {
+    "month": 6,
+    "score": 68,
+    "closed": false,
+    "note": "Indoor factory. Fine with some rain."
+   },
+   {
+    "month": 7,
+    "score": 68,
+    "closed": false,
+    "note": "Indoor factory. Fine with some rain."
+   },
+   {
+    "month": 8,
+    "score": 70,
+    "closed": false,
+    "note": "Indoor factory. Fine with some rain."
+   },
+   {
+    "month": 9,
+    "score": 62,
+    "closed": false,
+    "note": "Indoor factory. Fine with some rain."
+   },
+   {
+    "month": 10,
+    "score": 58,
+    "closed": false,
+    "note": "Rainy hills, but factory is indoors."
+   },
+   {
+    "month": 11,
+    "score": 70,
+    "closed": false,
+    "note": "Indoor factory. Fine with some rain."
+   }
+  ],
+  "sources": [
+   "https://www.roughguides.com/sri-lanka/guide-to-tea-plantation/",
+   "https://www.holidify.com/places/nuwara-eliya/best-time-to-visit.html"
+  ],
+  "confidence": "medium",
+  "summary": "Indoor visit; best Feb-Apr, rainiest Oct-Dec. Mid-April busy (New Year)."
+ },
+ "tea-plucking": {
+  "months": [
+   {
+    "month": 0,
+    "score": 85,
+    "closed": false,
+    "note": "Dry and clear. Pleasant in the fields."
+   },
+   {
+    "month": 1,
+    "score": 92,
+    "closed": false,
+    "note": "Dry and clear. Pleasant in the fields."
+   },
+   {
+    "month": 2,
+    "score": 92,
+    "closed": false,
+    "note": "Dry and clear. Pleasant in the fields."
+   },
+   {
+    "month": 3,
+    "score": 85,
+    "closed": false,
+    "note": "Dry and clear. Pleasant in the fields."
+   },
+   {
+    "month": 4,
+    "score": 65,
+    "closed": false,
+    "note": "Fair. Wet leaves, slippery paths."
+   },
+   {
+    "month": 5,
+    "score": 55,
+    "closed": false,
+    "note": "Rainy. Fieldwork is wet and muddy."
+   },
+   {
+    "month": 6,
+    "score": 52,
+    "closed": false,
+    "note": "Rainy. Fieldwork is wet and muddy."
+   },
+   {
+    "month": 7,
+    "score": 52,
+    "closed": false,
+    "note": "Rainy. Fieldwork is wet and muddy."
+   },
+   {
+    "month": 8,
+    "score": 58,
+    "closed": false,
+    "note": "Rainy. Fieldwork is wet and muddy."
+   },
+   {
+    "month": 9,
+    "score": 48,
+    "closed": false,
+    "note": "Rainy. Fieldwork is wet and muddy."
+   },
+   {
+    "month": 10,
+    "score": 45,
+    "closed": false,
+    "note": "Rainy. Fieldwork is wet and muddy."
+   },
+   {
+    "month": 11,
+    "score": 60,
+    "closed": false,
+    "note": "Fair. Wet leaves, slippery paths."
+   }
+  ],
+  "sources": [
+   "https://www.roughguides.com/sri-lanka/guide-to-tea-plantation/",
+   "https://www.holidify.com/places/nuwara-eliya/best-time-to-visit.html"
+  ],
+  "confidence": "medium",
+  "summary": "Outdoor; best Feb-Apr, poor Oct-Dec."
+ },
+ "thalpe-yoga": {
+  "months": [
+   {
+    "month": 0,
+    "score": 90,
+    "closed": false,
+    "note": "Calm sea and sun. Great."
+   },
+   {
+    "month": 1,
+    "score": 92,
+    "closed": false,
+    "note": "Calm sea and sun. Great."
+   },
+   {
+    "month": 2,
+    "score": 90,
+    "closed": false,
+    "note": "Calm sea and sun. Great."
+   },
+   {
+    "month": 3,
+    "score": 80,
+    "closed": false,
+    "note": "Calm sea and sun. Great."
+   },
+   {
+    "month": 4,
+    "score": 65,
+    "closed": false,
+    "note": "Fair. Sessions run, some rain."
+   },
+   {
+    "month": 5,
+    "score": 60,
+    "closed": false,
+    "note": "Fair. Sessions run, some rain."
+   },
+   {
+    "month": 6,
+    "score": 60,
+    "closed": false,
+    "note": "Fair. Sessions run, some rain."
+   },
+   {
+    "month": 7,
+    "score": 60,
+    "closed": false,
+    "note": "Fair. Sessions run, some rain."
+   },
+   {
+    "month": 8,
+    "score": 65,
+    "closed": false,
+    "note": "Fair. Sessions run, some rain."
+   },
+   {
+    "month": 9,
+    "score": 65,
+    "closed": false,
+    "note": "Fair. Sessions run, some rain."
+   },
+   {
+    "month": 10,
+    "score": 72,
+    "closed": false,
+    "note": "Fair. Sessions run, some rain."
+   },
+   {
+    "month": 11,
+    "score": 88,
+    "closed": false,
+    "note": "Calm sea and sun. Great."
+   }
+  ],
+  "sources": [
+   "https://www.holidify.com/places/mirissa/best-time-to-visit.html",
+   "https://srilankatravelpages.com/?p=35287"
+  ],
+  "confidence": "low",
+  "summary": "Mostly indoor yoga and massage, beach views best Dec-Apr; no direct source, estimate."
+ },
+ "tooth": {
+  "months": [
+   {
+    "month": 0,
+    "score": 85,
+    "closed": false,
+    "note": "Open daily. Fine weather."
+   },
+   {
+    "month": 1,
+    "score": 85,
+    "closed": false,
+    "note": "Open daily. Fine weather."
+   },
+   {
+    "month": 2,
+    "score": 85,
+    "closed": false,
+    "note": "Open daily. Fine weather."
+   },
+   {
+    "month": 3,
+    "score": 82,
+    "closed": false,
+    "note": "Open daily. Fine weather."
+   },
+   {
+    "month": 4,
+    "score": 75,
+    "closed": false,
+    "note": "Open daily. Indoor, some rain."
+   },
+   {
+    "month": 5,
+    "score": 75,
+    "closed": false,
+    "note": "Open daily. Indoor, some rain."
+   },
+   {
+    "month": 6,
+    "score": 85,
+    "closed": false,
+    "note": "Open daily. Fine weather."
+   },
+   {
+    "month": 7,
+    "score": 88,
+    "closed": false,
+    "note": "Open daily. Fine weather."
+   },
+   {
+    "month": 8,
+    "score": 78,
+    "closed": false,
+    "note": "Open daily. Indoor, some rain."
+   },
+   {
+    "month": 9,
+    "score": 70,
+    "closed": false,
+    "note": "Open daily. Indoor, some rain."
+   },
+   {
+    "month": 10,
+    "score": 70,
+    "closed": false,
+    "note": "Open daily. Indoor, some rain."
+   },
+   {
+    "month": 11,
+    "score": 80,
+    "closed": false,
+    "note": "Open daily. Fine weather."
+   }
+  ],
+  "sources": [],
+  "confidence": "low",
+  "summary": "Indoor temple, open all year. Esala Perahera (Jul-Aug) adds colour but crowds. No source checked; estimate."
+ },
+ "train": {
+  "months": [
+   {
+    "month": 0,
+    "score": 88,
+    "closed": false,
+    "note": "Clear views of tea hills."
+   },
+   {
+    "month": 1,
+    "score": 92,
+    "closed": false,
+    "note": "Clear views of tea hills."
+   },
+   {
+    "month": 2,
+    "score": 92,
+    "closed": false,
+    "note": "Clear views of tea hills."
+   },
+   {
+    "month": 3,
+    "score": 88,
+    "closed": false,
+    "note": "Clear views of tea hills."
+   },
+   {
+    "month": 4,
+    "score": 72,
+    "closed": false,
+    "note": "Fair. Some mist and showers."
+   },
+   {
+    "month": 5,
+    "score": 68,
+    "closed": false,
+    "note": "Fair. Some mist and showers."
+   },
+   {
+    "month": 6,
+    "score": 70,
+    "closed": false,
+    "note": "Fair. Some mist and showers."
+   },
+   {
+    "month": 7,
+    "score": 72,
+    "closed": false,
+    "note": "Fair. Some mist and showers."
+   },
+   {
+    "month": 8,
+    "score": 72,
+    "closed": false,
+    "note": "Fair. Some mist and showers."
+   },
+   {
+    "month": 9,
+    "score": 58,
+    "closed": false,
+    "note": "Rain and mist hide views."
+   },
+   {
+    "month": 10,
+    "score": 52,
+    "closed": false,
+    "note": "Rain and mist hide views."
+   },
+   {
+    "month": 11,
+    "score": 72,
+    "closed": false,
+    "note": "Fair. Some mist and showers."
+   }
+  ],
+  "sources": [
+   "https://www.roughguides.com/sri-lanka/best-train-rides/",
+   "https://jetwinghotels.com/islandinsider/a-guide-to-the-best-time-to-visit-ella-sri-lanka/"
+  ],
+  "confidence": "medium",
+  "summary": "Best Dec-Apr; Feb-Apr driest in Nuwara Eliya. Runs all year."
+ },
+ "udawalawe": {
+  "months": [
+   {
+    "month": 0,
+    "score": 88,
+    "closed": false,
+    "note": "Dry season. Elephants near water."
+   },
+   {
+    "month": 1,
+    "score": 88,
+    "closed": false,
+    "note": "Dry season. Elephants near water."
+   },
+   {
+    "month": 2,
+    "score": 85,
+    "closed": false,
+    "note": "Dry season. Elephants near water."
+   },
+   {
+    "month": 3,
+    "score": 70,
+    "closed": false,
+    "note": "Fair. Open, some rain."
+   },
+   {
+    "month": 4,
+    "score": 72,
+    "closed": false,
+    "note": "Fair. Open, some rain."
+   },
+   {
+    "month": 5,
+    "score": 88,
+    "closed": false,
+    "note": "Dry season. Elephants near water."
+   },
+   {
+    "month": 6,
+    "score": 92,
+    "closed": false,
+    "note": "Dry season. Elephants near water."
+   },
+   {
+    "month": 7,
+    "score": 92,
+    "closed": false,
+    "note": "Dry season. Elephants near water."
+   },
+   {
+    "month": 8,
+    "score": 90,
+    "closed": false,
+    "note": "Dry season. Elephants near water."
+   },
+   {
+    "month": 9,
+    "score": 60,
+    "closed": false,
+    "note": "Fair. Open, some rain."
+   },
+   {
+    "month": 10,
+    "score": 55,
+    "closed": false,
+    "note": "Wetter months. Open, animals spread out."
+   },
+   {
+    "month": 11,
+    "score": 75,
+    "closed": false,
+    "note": "Fair. Open, some rain."
+   }
+  ],
+  "sources": [
+   "https://www.roughguides.com/sri-lanka/best-safari/",
+   "https://www.audleytravel.com/sri-lanka/places-to-go/uda-walawe-national-park",
+   "https://www.reddottours.com/travel-insights/the-best-national-parks-in-sri-lanka-and-when-to-go"
+  ],
+  "confidence": "medium",
+  "summary": "Open all year. Good May-Sep and Dec-Mar; Oct-Nov wettest."
+ },
+ "udawattakele": {
+  "months": [
+   {
+    "month": 0,
+    "score": 85,
+    "closed": false,
+    "note": "Dry. Pleasant forest walk."
+   },
+   {
+    "month": 1,
+    "score": 88,
+    "closed": false,
+    "note": "Dry. Pleasant forest walk."
+   },
+   {
+    "month": 2,
+    "score": 88,
+    "closed": false,
+    "note": "Dry. Pleasant forest walk."
+   },
+   {
+    "month": 3,
+    "score": 78,
+    "closed": false,
+    "note": "Fair. Showers, damp paths."
+   },
+   {
+    "month": 4,
+    "score": 60,
+    "closed": false,
+    "note": "Fair. Showers, damp paths."
+   },
+   {
+    "month": 5,
+    "score": 55,
+    "closed": false,
+    "note": "Wet months. Muddy paths, leeches."
+   },
+   {
+    "month": 6,
+    "score": 55,
+    "closed": false,
+    "note": "Wet months. Muddy paths, leeches."
+   },
+   {
+    "month": 7,
+    "score": 60,
+    "closed": false,
+    "note": "Fair. Showers, damp paths."
+   },
+   {
+    "month": 8,
+    "score": 62,
+    "closed": false,
+    "note": "Fair. Showers, damp paths."
+   },
+   {
+    "month": 9,
+    "score": 50,
+    "closed": false,
+    "note": "Wet months. Muddy paths, leeches."
+   },
+   {
+    "month": 10,
+    "score": 48,
+    "closed": false,
+    "note": "Wet months. Muddy paths, leeches."
+   },
+   {
+    "month": 11,
+    "score": 65,
+    "closed": false,
+    "note": "Fair. Showers, damp paths."
+   }
+  ],
+  "sources": [
+   "https://www.holidify.com/places/nuwara-eliya/best-time-to-visit.html"
+  ],
+  "confidence": "low",
+  "summary": "Forest walk by Kandy; no direct source, estimate from hill-country rain (Oct-Nov, May). Estimate."
+ },
+ "unawatuna-nights": {
+  "months": [
+   {
+    "month": 0,
+    "score": 90,
+    "closed": false,
+    "note": "Dry, calm nights. Busy beach."
+   },
+   {
+    "month": 1,
+    "score": 90,
+    "closed": false,
+    "note": "Dry, calm nights. Busy beach."
+   },
+   {
+    "month": 2,
+    "score": 88,
+    "closed": false,
+    "note": "Dry, calm nights. Busy beach."
+   },
+   {
+    "month": 3,
+    "score": 75,
+    "closed": false,
+    "note": "Fair. Some showers, quieter."
+   },
+   {
+    "month": 4,
+    "score": 50,
+    "closed": false,
+    "note": "Monsoon. Rough sea, many places quiet."
+   },
+   {
+    "month": 5,
+    "score": 42,
+    "closed": false,
+    "note": "Monsoon. Rough sea, many places quiet."
+   },
+   {
+    "month": 6,
+    "score": 42,
+    "closed": false,
+    "note": "Monsoon. Rough sea, many places quiet."
+   },
+   {
+    "month": 7,
+    "score": 42,
+    "closed": false,
+    "note": "Monsoon. Rough sea, many places quiet."
+   },
+   {
+    "month": 8,
+    "score": 48,
+    "closed": false,
+    "note": "Monsoon. Rough sea, many places quiet."
+   },
+   {
+    "month": 9,
+    "score": 55,
+    "closed": false,
+    "note": "Monsoon. Rough sea, many places quiet."
+   },
+   {
+    "month": 10,
+    "score": 70,
+    "closed": false,
+    "note": "Fair. Some showers, quieter."
+   },
+   {
+    "month": 11,
+    "score": 92,
+    "closed": false,
+    "note": "Dry, calm nights. Busy beach."
+   }
+  ],
+  "sources": [
+   "https://www.holidify.com/places/mirissa/best-time-to-visit.html",
+   "https://srilankatravelpages.com/?p=35287"
+  ],
+  "confidence": "medium",
+  "summary": "Best Dec-Mar; quiet in monsoon May-Sep."
+ },
+ "village": {
+  "months": [
+   {
+    "month": 0,
+    "score": 85,
+    "closed": false,
+    "note": "Dry and pleasant."
+   },
+   {
+    "month": 1,
+    "score": 88,
+    "closed": false,
+    "note": "Dry and pleasant."
+   },
+   {
+    "month": 2,
+    "score": 85,
+    "closed": false,
+    "note": "Dry and pleasant."
+   },
+   {
+    "month": 3,
+    "score": 78,
+    "closed": false,
+    "note": "Fair. Some showers."
+   },
+   {
+    "month": 4,
+    "score": 65,
+    "closed": false,
+    "note": "Fair. Some showers."
+   },
+   {
+    "month": 5,
+    "score": 70,
+    "closed": false,
+    "note": "Fair. Some showers."
+   },
+   {
+    "month": 6,
+    "score": 70,
+    "closed": false,
+    "note": "Fair. Some showers."
+   },
+   {
+    "month": 7,
+    "score": 70,
+    "closed": false,
+    "note": "Fair. Some showers."
+   },
+   {
+    "month": 8,
+    "score": 70,
+    "closed": false,
+    "note": "Fair. Some showers."
+   },
+   {
+    "month": 9,
+    "score": 55,
+    "closed": false,
+    "note": "Wet months. Muddy tracks."
+   },
+   {
+    "month": 10,
+    "score": 50,
+    "closed": false,
+    "note": "Wet months. Muddy tracks."
+   },
+   {
+    "month": 11,
+    "score": 70,
+    "closed": false,
+    "note": "Fair. Some showers."
+   }
+  ],
+  "sources": [
+   "https://traveltriangle.com/sri-lanka-tourism/sigiriya/best-time-to-visit",
+   "https://www.holidify.com/places/sigiriya/best-time-to-visit.html"
+  ],
+  "confidence": "low",
+  "summary": "Village ride near Sigiriya; no direct source, estimate from dry-zone climate (wettest Oct-Nov). Estimate."
+ },
+ "wasgamuwa": {
+  "months": [
+   {
+    "month": 0,
+    "score": 80,
+    "closed": false,
+    "note": "Dry. Elephants easier to see."
+   },
+   {
+    "month": 1,
+    "score": 85,
+    "closed": false,
+    "note": "Dry. Elephants easier to see."
+   },
+   {
+    "month": 2,
+    "score": 85,
+    "closed": false,
+    "note": "Dry. Elephants easier to see."
+   },
+   {
+    "month": 3,
+    "score": 78,
+    "closed": false,
+    "note": "Fair. Open, some rain."
+   },
+   {
+    "month": 4,
+    "score": 70,
+    "closed": false,
+    "note": "Fair. Open, some rain."
+   },
+   {
+    "month": 5,
+    "score": 85,
+    "closed": false,
+    "note": "Dry. Elephants easier to see."
+   },
+   {
+    "month": 6,
+    "score": 88,
+    "closed": false,
+    "note": "Dry. Elephants easier to see."
+   },
+   {
+    "month": 7,
+    "score": 88,
+    "closed": false,
+    "note": "Dry. Elephants easier to see."
+   },
+   {
+    "month": 8,
+    "score": 40,
+    "closed": false,
+    "note": "Possibly closed or very wet. Check before booking."
+   },
+   {
+    "month": 9,
+    "score": 38,
+    "closed": false,
+    "note": "Possibly closed or very wet. Check before booking."
+   },
+   {
+    "month": 10,
+    "score": 58,
+    "closed": false,
+    "note": "Possibly closed or very wet. Check before booking."
+   },
+   {
+    "month": 11,
+    "score": 72,
+    "closed": false,
+    "note": "Fair. Open, some rain."
+   }
+  ],
+  "sources": [
+   "https://www.timeout.com/sri-lanka/travel/wasgamuwa-national-park",
+   "https://www.holidify.com/places/wasgamuwa-national-park/best-time-to-visit.html",
+   "https://www.pressreader.com/uk/bbc-wildlife-magazine/20180829/283145724568787"
+  ],
+  "confidence": "low",
+  "summary": "Only one old source (BBC Wildlife 2018) says closed 1 Sep-15 Oct; not confirmed, so NOT marked closed (low score). Check with Dept of Wildlife."
+ },
+ "yoga-class-lanka": {
+  "months": [
+   {
+    "month": 0,
+    "score": 85,
+    "closed": false,
+    "note": "Indoor class. Fine all year."
+   },
+   {
+    "month": 1,
+    "score": 85,
+    "closed": false,
+    "note": "Indoor class. Fine all year."
+   },
+   {
+    "month": 2,
+    "score": 85,
+    "closed": false,
+    "note": "Indoor class. Fine all year."
+   },
+   {
+    "month": 3,
+    "score": 85,
+    "closed": false,
+    "note": "Indoor class. Fine all year."
+   },
+   {
+    "month": 4,
+    "score": 82,
+    "closed": false,
+    "note": "Indoor class. Fine all year."
+   },
+   {
+    "month": 5,
+    "score": 82,
+    "closed": false,
+    "note": "Indoor class. Fine all year."
+   },
+   {
+    "month": 6,
+    "score": 82,
+    "closed": false,
+    "note": "Indoor class. Fine all year."
+   },
+   {
+    "month": 7,
+    "score": 82,
+    "closed": false,
+    "note": "Indoor class. Fine all year."
+   },
+   {
+    "month": 8,
+    "score": 82,
+    "closed": false,
+    "note": "Indoor class. Fine all year."
+   },
+   {
+    "month": 9,
+    "score": 80,
+    "closed": false,
+    "note": "Indoor class. Fine all year."
+   },
+   {
+    "month": 10,
+    "score": 80,
+    "closed": false,
+    "note": "Indoor class. Fine all year."
+   },
+   {
+    "month": 11,
+    "score": 85,
+    "closed": false,
+    "note": "Indoor class. Fine all year."
+   }
+  ],
+  "sources": [],
+  "confidence": "low",
+  "summary": "Indoor class, all year; no source needed. Estimate, flat score."
+ }
+}

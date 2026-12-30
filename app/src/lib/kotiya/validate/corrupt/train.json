@@ -1,0 +1,234 @@
+{
+ "id": "train",
+ "what": "friends, tea, 8 nights, January: Kandy -> Ella with the train",
+ "made": "planner",
+ "answers": {
+  "who": "friends",
+  "ages": [
+   28,
+   29,
+   30
+  ],
+  "tiles": [
+   "tea"
+  ],
+  "nights": 8,
+  "month": 0,
+  "start": null
+ },
+ "guest": {
+  "ages": [
+   28,
+   29,
+   30
+  ],
+  "month": 0,
+  "start": null,
+  "nights": 8,
+  "mustDo": [],
+  "needs": [],
+  "include": [],
+  "exclude": [],
+  "firstTile": "tea",
+  "chips": [],
+  "earlyFlight": false,
+  "tiles": [
+   "tea"
+  ],
+  "pace": "balanced"
+ },
+ "known": [],
+ "itinerary": {
+  "id": "165ebc168f55",
+  "source": {
+   "kind": "built",
+   "skeleton": "a-little-island-magic"
+  },
+  "name": "Island Days, Your Way",
+  "plainLine": "8 nights in the old cities, the hills and on the south coast.",
+  "start": null,
+  "month": 0,
+  "totalNights": 8,
+  "stays": [
+   {
+    "stop": "airport",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "kandy",
+    "nights": 2,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "ella",
+    "nights": 2,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "ahangama",
+    "nights": 2,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "airport",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   }
+  ],
+  "days": [
+   {
+    "n": 1,
+    "stop": "airport",
+    "from": "airport",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "coast-train-colombo-galle",
+      "slot": "midday",
+      "minutes": 150,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "stop": "kandy",
+    "from": "airport",
+    "driveMin": 210,
+    "items": [
+     {
+      "thing": "peradeniya-gardens",
+      "slot": "afternoon",
+      "minutes": 120,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "stop": "kandy",
+    "from": "kandy",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "udawattakele",
+      "slot": "sunrise",
+      "minutes": 120,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "stop": "ella",
+    "from": "kandy",
+    "driveMin": 190,
+    "items": [
+     {
+      "thing": "train",
+      "slot": "morning",
+      "minutes": 210,
+      "kind": "included"
+     },
+     {
+      "thing": "ravana-falls",
+      "slot": "afternoon",
+      "minutes": 30,
+      "kind": "included"
+     }
+    ],
+    "trainMin": 210
+   },
+   {
+    "n": 5,
+    "stop": "ella",
+    "from": "ella",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "adams",
+      "slot": "sunrise",
+      "minutes": 120,
+      "kind": "included"
+     },
+     {
+      "thing": "nine-arches",
+      "slot": "morning",
+      "minutes": 90,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "stop": "ahangama",
+    "from": "ella",
+    "driveMin": 230,
+    "items": [
+     {
+      "thing": "lipton-seat",
+      "slot": "sunrise",
+      "minutes": 180,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "stop": "ahangama",
+    "from": "ahangama",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "koggala-kayak",
+      "slot": "morning",
+      "minutes": 120,
+      "kind": "included"
+     },
+     {
+      "thing": "madu-river",
+      "slot": "afternoon",
+      "minutes": 120,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "stop": "airport",
+    "from": "ahangama",
+    "driveMin": 190,
+    "items": [
+     {
+      "thing": "thalpe-yoga",
+      "slot": "morning",
+      "minutes": 120,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "stop": "airport",
+    "from": "airport",
+    "driveMin": 0,
+    "items": []
+   }
+  ],
+  "provisional": [
+   "coast-train-colombo-galle: tickets to confirm",
+   "train: tickets to confirm"
+  ],
+  "substitutions": [],
+  "unresolved": [],
+  "rulesVersion": "2.29.0",
+  "dataVersion": "fd0e34e250c6",
+  "algoVersion": "2.27.0"
+ }
+}

@@ -1,5 +1,6 @@
 // The soft numbers of the Kotiya 2.0 planner (plan 2026-12-17 phase 3, task 2). A soft rule never fails a trip; it moves a score
-// or sets a search size. `decided` is a requirement id, a dated decisions.md line, or "builder; to confirm with Dulan".
+// or sets a search size. A few numbers here are also limits that a hard rule of the checker reads (sideTripMax, airportDrive,
+// beachStay); they live here so the registry hash covers them (WP1-11). `decided` is a requirement id, a dated decisions.md line, or "builder; to confirm with Dulan".
 // `ref` is the id in the research catalogue (research/kotiya-2/master-discussion-2026-12-18.md §17), or "—".
 export type SoftRule = { id: string; says: string; decided: string; ref: string; value: number; min: number; max: number };
 
@@ -35,7 +36,13 @@ export const SOFT: Record<string, SoftRule> = Object.fromEntries([
   rule("otherTrips", 0.5, 0, 1, "Weight of the other trips when Kotiya compares routes.", "Dulan 2026-12-05", "S02"),
   rule("candidateLimit", 300, 10, 2000, "The search keeps this many candidate trips and then stops.", "S08-09", "—"),
   rule("beamWidth", 40, 1, 500, "Partial routes kept per route type at each step of the search.", "research §16; builder, to confirm with Dulan", "—"),
+  rule("workBudget", 2000, 1, 10000, "The work of a normal plan, in units of about 1 ms (plan.ts WORK counts the route searches, the routes built, their nights and tiles, the scheduler's tries and the nights checked: what the plan really costs, never the clock). A plan within it takes about 2 s at most.", "WP1-06 (R08.19, R12.17, Q11.8, audit A05); audit C: units weighed on 1,712 answers, 2026-12-28 (builder, to confirm with Dulan); Dulan 2026-12-28: normal guests under 2 s", "—"),
+  rule("workLonger", 2, 1, 5, "A search the work budget would cut goes on, up to this many times the budget; then Kotiya returns the best checked trips found and says honestly what it did not get to check.", "Dulan 2026-12-28, \"Search longer\", \"Up to 5 seconds\"; 2 × 2000 units, about 4 s measured alone (builder, to confirm with Dulan)", "—"),
   rule("nightSplits", 3, 1, 10, "Best night splits kept for each route.", "research §16; builder, to confirm with Dulan", "—"),
+  rule("stopoverDetour", 90, 0, 240, "A 1-night stop counts as a stopover (it breaks a long drive) only when going through it is at most this many minutes longer than driving straight from the stop before to the stop after.", "builder; to confirm with Dulan (WP1-13 review 5: 90, not 60, because airport > Kandy > Nuwara Eliya is 70 min longer than straight, a real stopover; airport > Wilpattu > Sigiriya is 170 min longer, a detour)", "—"),
+  rule("askedStopFactor", 2, 1, 5, "When a stop the guest asked for does not fit the asked nights, Best match keeps the nights without it, and the Alternative is the trip with every asked stop at the fewest extra nights, at most this many times the asked nights (2: 3 nights asked, at most 6).", "Dulan 2026-12-19 (\"Offer a longer option\"); the number 2: Dulan 2026-12-28 (\"Up to 2 × nights\") (WP1-14, defect N2)", "—"),
+  rule("shortTripMax", 6, 3, 14, "Short trips (no route type, one or two stops): up to this many nights; a guest with tiles stays in the regions of the tiles, a guest with none 3-4 nights near the airport.", "Dulan 2026-12-27 (asked about 3-6 night trips: \"Always, few stops\"; replaces the 2026-12-17 Q2 \"3-4 nights near the airport\" for guests with tiles; WP1-13)", "—"),
+  rule("beachStay", 6, 1, 14, "Most nights at one beach stop: the route search plans no more, and the checker (hard rule beachStay) refuses more.", "decisions.md 2026-12-11 (the same decision as Kotiya 1's RULES.beachStay); a Kotiya 2.0 registry value since WP1-11 (Q01.5)", "C02"),
   rule("airportDrive", 180, 60, 360, "Most driving, in minutes, on the arrival day and on the departure day.", "Dulan 2026-12-18", "H14"),
   rule("legStopsMax", 2, 0, 5, "Most en-route stops on one road leg.", "debate 2026-12-18; builder, to confirm with Dulan", "S04"),
   rule("relaxedFreeMinutes", 60, 0, 240, "Free time a day on Relaxed, in minutes.", "debate 2026-12-18; builder, to confirm with Dulan", "S05"),

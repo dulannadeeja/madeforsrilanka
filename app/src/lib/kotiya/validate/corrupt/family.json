@@ -1,0 +1,220 @@
+{
+ "id": "family",
+ "what": "family with children of 6 and 4, beach, 10 nights, January, must-dos whales + Sigiriya (a free day)",
+ "made": "planner",
+ "answers": {
+  "who": "family",
+  "ages": [
+   40,
+   38,
+   6,
+   4
+  ],
+  "tiles": [
+   "beach"
+  ],
+  "nights": 10,
+  "month": 0,
+  "start": null,
+  "mustDo": [
+   "whales",
+   "sigiriya"
+  ]
+ },
+ "guest": {
+  "ages": [
+   40,
+   38,
+   6,
+   4
+  ],
+  "month": 0,
+  "start": null,
+  "nights": 10,
+  "mustDo": [
+   "sigiriya",
+   "whales"
+  ],
+  "needs": [],
+  "include": [],
+  "exclude": [],
+  "firstTile": "beach",
+  "chips": [],
+  "earlyFlight": false,
+  "tiles": [
+   "beach"
+  ],
+  "pace": "relaxed"
+ },
+ "known": [],
+ "itinerary": {
+  "id": "e21bf1f7ce9a",
+  "source": {
+   "kind": "built",
+   "skeleton": "slow-hearts-warm-sea"
+  },
+  "name": "Slow Hearts, Warm Sea",
+  "plainLine": "Quiet tea hills, then a warm beach for two.",
+  "start": null,
+  "month": 0,
+  "totalNights": 10,
+  "stays": [
+   {
+    "stop": "airport",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "nuwara",
+    "nights": 2,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "sigiriya",
+    "nights": 2,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "mirissa",
+    "nights": 3,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "hikkaduwa",
+    "nights": 2,
+    "transport": "driver",
+    "hotel": null
+   }
+  ],
+  "days": [
+   {
+    "n": 1,
+    "stop": "airport",
+    "from": "airport",
+    "driveMin": 0,
+    "items": []
+   },
+   {
+    "n": 2,
+    "stop": "nuwara",
+    "from": "airport",
+    "driveMin": 330,
+    "items": []
+   },
+   {
+    "n": 3,
+    "stop": "nuwara",
+    "from": "nuwara",
+    "driveMin": 0,
+    "items": []
+   },
+   {
+    "n": 4,
+    "stop": "sigiriya",
+    "from": "nuwara",
+    "driveMin": 340,
+    "items": []
+   },
+   {
+    "n": 5,
+    "stop": "sigiriya",
+    "from": "sigiriya",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "sigiriya",
+      "slot": "morning",
+      "minutes": 240,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "stop": "mirissa",
+    "from": "sigiriya",
+    "driveMin": 360,
+    "items": []
+   },
+   {
+    "n": 7,
+    "stop": "mirissa",
+    "from": "mirissa",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "whales",
+      "slot": "sunrise",
+      "minutes": 300,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "stop": "mirissa",
+    "from": "mirissa",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "free",
+      "slot": "any",
+      "minutes": 0,
+      "kind": "free"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "stop": "hikkaduwa",
+    "from": "mirissa",
+    "driveMin": 80,
+    "items": [
+     {
+      "thing": "coconut-tree-hill",
+      "slot": "sunrise",
+      "minutes": 60,
+      "kind": "included"
+     },
+     {
+      "thing": "snorkel",
+      "slot": "midday",
+      "minutes": 180,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "stop": "hikkaduwa",
+    "from": "hikkaduwa",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "hikkaduwa-snorkel",
+      "slot": "morning",
+      "minutes": 120,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "stop": "airport",
+    "from": "hikkaduwa",
+    "driveMin": 170,
+    "items": []
+   }
+  ],
+  "provisional": [],
+  "substitutions": [],
+  "unresolved": [],
+  "rulesVersion": "2.29.0",
+  "dataVersion": "fd0e34e250c6",
+  "algoVersion": "2.27.0"
+ }
+}

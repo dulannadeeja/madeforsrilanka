@@ -1,0 +1,321 @@
+{
+ "id": "n14",
+ "what": "couple, history + wildlife + beach, 14 nights, January, early flight",
+ "made": "planner",
+ "answers": {
+  "who": "couple",
+  "ages": [
+   35,
+   33
+  ],
+  "start": null,
+  "tiles": [
+   "hist",
+   "wild",
+   "beach"
+  ],
+  "nights": 14,
+  "month": 0,
+  "earlyFlight": true
+ },
+ "guest": {
+  "ages": [
+   35,
+   33
+  ],
+  "month": 0,
+  "start": null,
+  "nights": 14,
+  "mustDo": [],
+  "needs": [],
+  "include": [],
+  "exclude": [],
+  "firstTile": "hist",
+  "chips": [],
+  "earlyFlight": true,
+  "tiles": [
+   "hist",
+   "wild",
+   "beach"
+  ],
+  "pace": "balanced"
+ },
+ "known": [],
+ "itinerary": {
+  "id": "b88246231db3",
+  "source": {
+   "kind": "built",
+   "skeleton": "island-classic"
+  },
+  "name": "The Island Classic",
+  "plainLine": "Old cities, tea hills and the south coast beaches in 10 to 14 nights.",
+  "start": null,
+  "month": 0,
+  "totalNights": 14,
+  "stays": [
+   {
+    "stop": "airport",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "ahangama",
+    "nights": 3,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "hiriketiya",
+    "nights": 2,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "yala",
+    "nights": 2,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "nuwara",
+    "nights": 2,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "sigiriya",
+    "nights": 3,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "airport",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   }
+  ],
+  "days": [
+   {
+    "n": 1,
+    "stop": "airport",
+    "from": "airport",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "gangaramaya-temple",
+      "slot": "midday",
+      "minutes": 90,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "stop": "ahangama",
+    "from": "airport",
+    "driveMin": 190,
+    "items": [
+     {
+      "thing": "colombo-national-museum",
+      "slot": "morning",
+      "minutes": 90,
+      "kind": "included"
+     },
+     {
+      "thing": "galle",
+      "slot": "afternoon",
+      "minutes": 180,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "stop": "ahangama",
+    "from": "ahangama",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "whales",
+      "slot": "sunrise",
+      "minutes": 300,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "stop": "ahangama",
+    "from": "ahangama",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "mulkirigala",
+      "slot": "morning",
+      "minutes": 120,
+      "kind": "included"
+     },
+     {
+      "thing": "weligama-surf",
+      "slot": "afternoon",
+      "minutes": 120,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "stop": "hiriketiya",
+    "from": "ahangama",
+    "driveMin": 70,
+    "items": [
+     {
+      "thing": "unawatuna-jungle-beach",
+      "slot": "midday",
+      "minutes": 240,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "stop": "hiriketiya",
+    "from": "hiriketiya",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "hiriketiya",
+      "slot": "morning",
+      "minutes": 180,
+      "kind": "included"
+     },
+     {
+      "thing": "rekawa-turtle-watch",
+      "slot": "evening",
+      "minutes": 180,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "stop": "yala",
+    "from": "hiriketiya",
+    "driveMin": 160,
+    "items": [
+     {
+      "thing": "kataragama",
+      "slot": "evening",
+      "minutes": 120,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "stop": "yala",
+    "from": "yala",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "yala",
+      "slot": "sunrise",
+      "minutes": 720,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "stop": "nuwara",
+    "from": "yala",
+    "driveMin": 340,
+    "items": []
+   },
+   {
+    "n": 10,
+    "stop": "nuwara",
+    "from": "nuwara",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "seetha-amman",
+      "slot": "morning",
+      "minutes": 60,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "stop": "sigiriya",
+    "from": "nuwara",
+    "driveMin": 340,
+    "items": []
+   },
+   {
+    "n": 12,
+    "stop": "sigiriya",
+    "from": "sigiriya",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "dambulla",
+      "slot": "morning",
+      "minutes": 120,
+      "kind": "included"
+     },
+     {
+      "thing": "sigiriya",
+      "slot": "afternoon",
+      "minutes": 240,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 13,
+    "stop": "sigiriya",
+    "from": "sigiriya",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "aukana",
+      "slot": "sunrise",
+      "minutes": 60,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "stop": "airport",
+    "from": "sigiriya",
+    "driveMin": 230,
+    "items": [
+     {
+      "thing": "pidurangala",
+      "slot": "sunrise",
+      "minutes": 120,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 15,
+    "stop": "airport",
+    "from": "airport",
+    "driveMin": 0,
+    "items": []
+   }
+  ],
+  "provisional": [],
+  "substitutions": [],
+  "unresolved": [],
+  "rulesVersion": "2.29.0",
+  "dataVersion": "fd0e34e250c6",
+  "algoVersion": "2.27.0"
+ }
+}

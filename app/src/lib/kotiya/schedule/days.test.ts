@@ -4,14 +4,15 @@ import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 import * as t from "@/db/schema";
 import { seed } from "@/db/seed/seed";
-import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, thingLoad } from "@/lib/trips/day-load";
+import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE } from "@/lib/trips/day-load";
 import { legOf, loadKnowledge, type Db } from "../knowledge/load";
 import { kidsOk, plannable, type Knowledge, type KThing } from "../knowledge/types";
 import { guestOf, toProfile, type Answers, type Profile } from "../profile/profile";
 import { SOFT } from "../rules/soft";
 import { candidateRoutes, nearThings, type Route } from "../routing/routes";
 import { splitNights } from "../nights/split";
-import { loadData, roadOf as checkerRoad } from "../validate/rules";
+import { loadData, thingLoad } from "../schedule/load";
+import { roadMinutes } from "../validate/count";
 import { validate } from "../validate/validate";
 import type { Itinerary, ItineraryDay } from "../types";
 import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
@@ -82,7 +83,7 @@ const PROFILES: Partial<Answers>[] = [
 function itinerary(s: Schedule, r: Route, p: Profile): Itinerary {
   const it: Omit<Itinerary, "id"> = {
     source: { kind: "built", skeleton: r.skeleton }, name: "test", plainLine: "", start: null, month: p.month,
-    totalNights: s.stays.reduce((a, x) => a + x.nights, 0), stays: s.stays, days: s.days, provisional: s.provisional,
+    totalNights: s.stays.reduce((a, x) => a + x.nights, 0), stays: s.stays, days: s.days, provisional: s.provisional, substitutions: s.substitutions, unresolved: s.unresolved,
     rulesVersion: RULES_VERSION, dataVersion: k.version, algoVersion: ALGO_VERSION,
   };
   return { id: itineraryId(it), ...it };
@@ -205,6 +206,9 @@ describe("scheduleDays (Kotiya 2.0 day scheduler, plan 2026-12-17 phase 3 task 6
     const m = scheduleDays(route(["polonnaruwa"]), [2], prof({ tiles: ["wild"], month: 0, mustDo: ["minneriya"] }), k);
     expect(thingsIn(m)).toContain("hurulu");
     expect(m.provisional).toContain("minneriya: closed in the trip's month, hurulu instead");
+    // the typed record the checker reads (WP1-05)
+    expect(m.substitutions).toEqual([{ kind: "mustDo", ref: "minneriya", replacedBy: "hurulu", reason: "closed", authority: "rule" }]);
+    expect(m.unresolved.filter((u) => u.ref === "minneriya")).toEqual([]);
   });
 
   it("free time: Relaxed and Balanced 4-night stays end with a free full day, Active does not; Balanced 3 nights does not", () => {
@@ -280,7 +284,7 @@ describe("scheduleDays (Kotiya 2.0 day scheduler, plan 2026-12-17 phase 3 task 6
   it("a fixture legStops row appears on its move day, and never on an airport day", () => {
     const kk: Knowledge = structuredClone(k);
     // a fixture temple at Matale, on the Sigiriya - Kandy road and listed at no stop
-    kk.things["zz-matale"] = { ...structuredClone(k.things.tooth), id: "zz-matale", stop: null, driveStop: null, driveMinutes: null, drives: {}, lat: 7.47, lng: 80.62, iconic: false };
+    kk.things["zz-matale"] = { ...structuredClone(k.things.tooth), id: "zz-matale", stop: null, driveStop: null, driveMinutes: null, drives: {}, lat: 7.47, lng: 80.62, iconic: false, slot: "morning", slotFixed: false, slotAlt: null }; // a roadside visit: no fixed time (the Tooth ritual's evening is fixed)
     kk.legStops.push({ a: "kandy", b: "sigiriya", thing: "zz-matale", band: "short", extra: 40 });
     kk.legStops.push({ a: "airport", b: "hikkaduwa", thing: "aukana", band: "short", extra: 30 });
     const p = prof({ tiles: ["hist"] });
@@ -329,7 +333,7 @@ describe("scheduleDays (Kotiya 2.0 day scheduler, plan 2026-12-17 phase 3 task 6
     expect(day).toBeDefined();
     const l = loadOf(day!, k);
     // the checker's road of the day: the drive to the station near Nuwara Eliya (Kandy -> Nuwara Eliya)
-    expect(checkerRoad(day!, k) + l.total).toBeGreaterThan(p.dayCap); // over the Relaxed day: it used the second try
+    expect((roadMinutes(day!, k) ?? 0) + l.total).toBeGreaterThan(p.dayCap); // over the Relaxed day: it used the second try
     expect(l.total).toBeLessThanOrEqual(DAY_LIMIT);
     expect(l.drive).toBeLessThanOrEqual(DRIVE_LIMIT);
     expect(thingsIn(s)).toContain("tooth");

@@ -1,0 +1,188 @@
+{
+ "id": "n7",
+ "what": "couple, history, 7 nights, January",
+ "made": "planner",
+ "answers": {
+  "who": "couple",
+  "ages": [
+   35,
+   33
+  ],
+  "start": null,
+  "tiles": [
+   "hist"
+  ],
+  "nights": 7,
+  "month": 0
+ },
+ "guest": {
+  "ages": [
+   35,
+   33
+  ],
+  "month": 0,
+  "start": null,
+  "nights": 7,
+  "mustDo": [],
+  "needs": [],
+  "include": [],
+  "exclude": [],
+  "firstTile": "hist",
+  "chips": [],
+  "earlyFlight": false,
+  "tiles": [
+   "hist"
+  ],
+  "pace": "balanced"
+ },
+ "known": [],
+ "itinerary": {
+  "id": "863d8554701e",
+  "source": {
+   "kind": "built",
+   "skeleton": "a-little-island-magic"
+  },
+  "name": "A Little Island Magic",
+  "plainLine": "A short trip of 5 to 7 nights: old cities and the tea hills.",
+  "start": null,
+  "month": 0,
+  "totalNights": 7,
+  "stays": [
+   {
+    "stop": "airport",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "sigiriya",
+    "nights": 3,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "nuwara",
+    "nights": 2,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "airport",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   }
+  ],
+  "days": [
+   {
+    "n": 1,
+    "stop": "airport",
+    "from": "airport",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "gangaramaya-temple",
+      "slot": "midday",
+      "minutes": 90,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "stop": "sigiriya",
+    "from": "airport",
+    "driveMin": 230,
+    "items": [
+     {
+      "thing": "sigiriya",
+      "slot": "midday",
+      "minutes": 240,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "stop": "sigiriya",
+    "from": "sigiriya",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "aukana",
+      "slot": "sunrise",
+      "minutes": 60,
+      "kind": "included"
+     },
+     {
+      "thing": "dambulla",
+      "slot": "midday",
+      "minutes": 120,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "stop": "sigiriya",
+    "from": "sigiriya",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "pidurangala",
+      "slot": "sunrise",
+      "minutes": 120,
+      "kind": "included"
+     },
+     {
+      "thing": "ritigala",
+      "slot": "morning",
+      "minutes": 150,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "stop": "nuwara",
+    "from": "sigiriya",
+    "driveMin": 340,
+    "items": []
+   },
+   {
+    "n": 6,
+    "stop": "nuwara",
+    "from": "nuwara",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "seetha-amman",
+      "slot": "morning",
+      "minutes": 60,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "stop": "airport",
+    "from": "nuwara",
+    "driveMin": 330,
+    "items": []
+   },
+   {
+    "n": 8,
+    "stop": "airport",
+    "from": "airport",
+    "driveMin": 0,
+    "items": []
+   }
+  ],
+  "provisional": [],
+  "substitutions": [],
+  "unresolved": [],
+  "rulesVersion": "2.29.0",
+  "dataVersion": "fd0e34e250c6",
+  "algoVersion": "2.27.0"
+ }
+}

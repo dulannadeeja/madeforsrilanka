@@ -77,7 +77,7 @@ it("thing month scores come from experience_months and change the version", asyn
 const thingOf = (over: Partial<KThing>): KThing => ({
   id: "x", name: "X", live: true, stop: null, minutes: null, timeText: null, months: null, effort: null, minAge: null, driveStop: null, driveMinutes: null, lat: null, lng: null,
   monthScores: {}, tags: {}, offer: "paid", facts: "checked", parent: null, needsBooking: false, pillar: null, drives: {}, popularity: 0, iconic: false, slot: null,
-  slotFixed: false, kids: false, chip: null, openInstead: [], dayTrip: false, feelings: [], ...over,
+  slotFixed: false, slotAlt: null, kids: false, chip: null, openInstead: [], dayTrip: false, feelings: [], ...over,
 });
 
 it("stops and things carry their display names (Dulan 2026-12-19, answer 4)", async () => {

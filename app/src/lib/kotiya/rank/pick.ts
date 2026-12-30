@@ -8,7 +8,10 @@ export type Role = "best" | "slower" | "alternative";
 export type Candidate = { it: Itinerary; route: Route; score: Score };
 
 const hotels = (c: Candidate) => c.route.bases.filter((b) => b.stop !== "airport").length;
-const driveMinutes = (it: Itinerary) => it.days.reduce((a, d) => a + d.driveMin, 0);
+/** The minutes the guests travel: the road actually driven + the Ella train on its day (WP1-08, audit A08: the train day counted
+ * the whole road, though the car drives only to the station). The train is travel time, so a trip with it is not calmer than one
+ * that drives (builder; to confirm with Dulan). */
+const travelMinutes = (it: Itinerary) => it.days.reduce((a, d) => a + d.driveMin + (d.trainMin ?? 0), 0);
 
 /** Up to 3 trips, in role order. A role with no candidate is left out. Ties break by itinerary id (S08-12). */
 export function pickThree(c: Candidate[]): { role: Role; it: Itinerary; score: Score }[] {
@@ -16,8 +19,8 @@ export function pickThree(c: Candidate[]): { role: Role; it: Itinerary; score: S
   if (!sorted.length) return [];
   const [best, ...rest] = sorted;
   const out: { role: Role; it: Itinerary; score: Score }[] = [{ role: "best", it: best.it, score: best.score }];
-  // Slower pace: the best one with fewer bases than Best match and no more drive minutes.
-  const slower = rest.find((x) => hotels(x) < hotels(best) && driveMinutes(x.it) <= driveMinutes(best.it));
+  // Slower pace: the best one with fewer bases than Best match and no more travel minutes (road + train).
+  const slower = rest.find((x) => hotels(x) < hotels(best) && travelMinutes(x.it) <= travelMinutes(best.it));
   if (slower) out.push({ role: "slower", it: slower.it, score: slower.score });
   // Alternative: at least otherTrips x the best total, and another skeleton first (final review I1); only when none scores that
   // well, a trip of the same skeleton with at least half of its bases different.

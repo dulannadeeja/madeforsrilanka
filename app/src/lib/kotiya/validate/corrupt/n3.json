@@ -1,0 +1,134 @@
+{
+ "id": "n3",
+ "what": "couple, history, 3 nights, January",
+ "made": "planner",
+ "answers": {
+  "who": "couple",
+  "ages": [
+   35,
+   33
+  ],
+  "start": null,
+  "tiles": [
+   "hist"
+  ],
+  "nights": 3,
+  "month": 0
+ },
+ "guest": {
+  "ages": [
+   35,
+   33
+  ],
+  "month": 0,
+  "start": null,
+  "nights": 3,
+  "mustDo": [],
+  "needs": [],
+  "include": [],
+  "exclude": [],
+  "firstTile": "hist",
+  "chips": [],
+  "earlyFlight": false,
+  "tiles": [
+   "hist"
+  ],
+  "pace": "balanced"
+ },
+ "known": [],
+ "itinerary": {
+  "id": "11aa5a3b6358",
+  "source": {
+   "kind": "built",
+   "skeleton": "short:culture"
+  },
+  "name": "A Short Escape",
+  "plainLine": "3 nights in the old cities.",
+  "start": null,
+  "month": 0,
+  "totalNights": 3,
+  "stays": [
+   {
+    "stop": "airport",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "sigiriya",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "airport",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   }
+  ],
+  "days": [
+   {
+    "n": 1,
+    "stop": "airport",
+    "from": "airport",
+    "driveMin": 0,
+    "items": [
+     {
+      "thing": "gangaramaya-temple",
+      "slot": "midday",
+      "minutes": 90,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "stop": "sigiriya",
+    "from": "airport",
+    "driveMin": 230,
+    "items": [
+     {
+      "thing": "sigiriya",
+      "slot": "midday",
+      "minutes": 240,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "stop": "airport",
+    "from": "sigiriya",
+    "driveMin": 230,
+    "items": [
+     {
+      "thing": "pidurangala",
+      "slot": "sunrise",
+      "minutes": 120,
+      "kind": "included"
+     },
+     {
+      "thing": "dambulla",
+      "slot": "morning",
+      "minutes": 120,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "stop": "airport",
+    "from": "airport",
+    "driveMin": 0,
+    "items": []
+   }
+  ],
+  "provisional": [],
+  "substitutions": [],
+  "unresolved": [],
+  "rulesVersion": "2.29.0",
+  "dataVersion": "fd0e34e250c6",
+  "algoVersion": "2.27.0"
+ }
+}

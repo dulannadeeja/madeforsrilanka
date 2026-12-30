@@ -9,11 +9,13 @@ import { loadKnowledge, type Db } from "./knowledge/load";
 import type { Knowledge } from "./knowledge/types";
 import { guestOf, toProfile, type Answers } from "./profile/profile";
 import { validate } from "./validate/validate";
+import { dayCost } from "./validate/count";
+import { expectFast } from "./testing/speed";
 import { CHIPS_SHOWN, chipsFor, reasons, type Reason } from "./explain/explain";
 import { planTrips, type PlanResult } from "./plan";
 import { scoreItinerary } from "./rank/score";
 import { candidateRoutes } from "./routing/routes";
-import { buildItinerary } from "./repair/repair";
+import { OTHER_NAME, actsPlanned, buildItinerary, falseClaims } from "./repair/repair";
 
 let k: Knowledge;
 beforeAll(async () => {
@@ -51,22 +53,24 @@ function expectChecked(a: Answers, res: PlanResult) {
 }
 
 describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
-  it("14 nights, February, couple, beach + hist: 2 or 3 checked options in role order, status exact", () => {
+  it("14 nights, February, couple, beach + hist: 2 or 3 checked options in role order; Best match has no night in the old cities, so the status is alternatives (WP1-12, F-17)", () => {
     const res = planTrips(couple, k);
     expect(res.options.length).toBeGreaterThanOrEqual(2);
     expect(res.options.length).toBeLessThanOrEqual(3);
     expect(res.options[0].role).toBe("best");
     expectChecked(couple, res);
     for (const o of res.options) expect(o.itinerary.totalNights).toBe(14);
-    expect(res.status).toBe("exact");
-    expect(res).toMatchObject({ asked: 14, nights: 14, closest: null, conflicts: [] });
+    // the second tile (Temples and kings) has no stay in Best match: said, and not "exact" (WP1-12, tourism panel F-17)
+    expect(res.options[0].itinerary.unresolved).toContainEqual({ kind: "tile", ref: "hist", reason: "noStop" });
+    expect(res.status).toBe("alternatives");
+    expect(res).toMatchObject({ asked: 14, nights: 14, closest: null, conflicts: [{ key: "tileNoStop", params: { tile: "Temples and kings" } }] });
     expect(res.versions.data).toBe(k.version);
     expect(res.trace).toMatchObject({ who: "couple", tiles: ["beach", "hist"], month: 1, nights: 14 });
     expect(res.trace.passed).toBeGreaterThan(0);
     expect(res.trace.passed).toBeLessThanOrEqual(res.trace.built);
     expect(res.trace.built).toBeLessThanOrEqual(res.trace.routesTried);
-    // a standard request: at most 2 s (S12-16)
-    expect(res.trace.ms).toBeLessThan(2000);
+    // a standard request: within the work budget (about 2 s, S12-16; seconds only with KOTIYA_TIMING=1)
+    expectFast(res, "standard");
   });
 
   it("firstTileLead: hist then beach, January, 10 nights: Best match stays in the ancient cities or Kandy (final review I1)", () => {
@@ -115,7 +119,7 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
         expect(o.itinerary.stays.some((s) => k.stops[s.stop]?.region === "culture"), `${m} ${o.role}`).toBe(true);
         expect(things(o), `${m} ${o.role}`).toContain(m);
       }
-      expect(res.trace.ms).toBeLessThan(5000); // a must-do: complex request
+      expectFast(res, "complex", m); // a must-do: complex request
     }
   });
 
@@ -132,8 +136,9 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
       expect(res.conflicts.map((c) => c.key), why).not.toContain("firstTileMissing");
       const best = res.options[0];
       expect(best.itinerary.stays.some((s) => k.stops[s.stop]?.roles.includes("safari-base")), why).toBe(true);
-      expect(best.reasons.some((r) => r.key === "season" || r.key === "seasonPoor"), why).toBe(true);
-      expect(res.trace.ms, why).toBeLessThan(2000);
+      // the route type may be out of season in June: then the season reason says so (WP1-12, defect N9)
+      expect(best.reasons.some((r) => r.key === "season" || r.key === "seasonPoor" || r.key === "seasonRoute"), why).toBe(true);
+      expectFast(res, "standard", why);
     }
   });
 
@@ -143,7 +148,7 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expectChecked(a, res);
     expect(res.conflicts.map((c) => c.key)).not.toContain("firstTileMissing");
     expect(res.options[0].itinerary.stays.some((s) => k.stops[s.stop]?.region === "hills")).toBe(true);
-    expect(res.trace.ms).toBeLessThan(2000);
+    expectFast(res, "standard");
   });
 
   it("firstTileStop: when no trip has a stop for the first tile, the trips say why, the guest is told, status alternatives (Dulan 2026-12-19, answer 2)", () => {
@@ -220,13 +225,15 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
         const fits = !!sk && inRange && (!/one or two/.test(sk.plainLine) || hotels <= 2);
         if (fits && it.plainLine === sk!.plainLine) { expect(it.name, why).toBe(sk!.name); continue; }
         // a line that fits the nights and hotels is left out only when the trip has no stay in one of its optional regions (answer 3)
-        if (fits) expect(sk!.stages.some((g) => !g.required && !it.stays.some((x) => k.stops[x.stop]?.region === g.region)), why).toBe(true);
+        // (answer 3), or when it promises something to do that nothing planned does (WP1-12 review, F-19)
+        const stayed = new Set(it.stays.map((x) => k.stops[x.stop]?.region).filter((x): x is string => !!x));
+        if (fits) expect(sk!.stages.some((g) => !g.required && !stayed.has(g.region)) || falseClaims(sk!.plainLine, stayed, actsPlanned(it.days, k)).length > 0, why).toBe(true);
         generated++;
         // plain words (Dulan 2026-12-19, answer 3: "8 nights in the hills and the south coast.")
-        expect(it.plainLine, why).toMatch(new RegExp(`^${it.totalNights} nights (in|on) the [a-z]`));
+        expect(it.plainLine, why).toMatch(new RegExp(`^${it.totalNights} nights (in|on) (the [a-z]|[A-Z])`));
         expect(it.plainLine, why).not.toMatch(/Wildlife|Rainforest|Triangle|Country|and rivers/);
         if (sk && !inRange) expect(it.name, why).not.toBe(sk.name);
-        if (sk && inRange) expect(it.name, why).toBe(sk.name);
+        if (sk && inRange) expect(it.name, why).toBe(falseClaims(sk.name, stayed, actsPlanned(it.days, k)).length ? OTHER_NAME : sk.name);
       }
     }
     expect(generated).toBeGreaterThan(0);
@@ -251,10 +258,14 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     const lines = planTrips(a, k).options.map((o) => o.itinerary.plainLine);
     expect(lines.length).toBeGreaterThan(0);
     for (const l of lines) {
-      expect(l).toMatch(/^5 nights in the [a-z]/);
+      // a region whose word promises something to do is named by its stops when nothing there does it ("in Kitulgala"; WP1-12 review)
+      expect(l).toMatch(/^5 nights in (the [a-z]|[A-Z][a-z])/);
       expect(l).not.toMatch(/the Wildlife|and rivers and|Rainforest/);
     }
-    expect(lines).toContain("5 nights in the rainforest and the safari parks.");
+    // the regions in trip order, joined by "and" (since WP1-13 a 5-night Wildlife-first trip is a short trip in the areas of the
+    // interest: Wilpattu in the north-west and the old cities; Dulan 2026-12-27, "Always, few stops")
+    expect(lines.some((l) => /^5 nights in (the [a-z -]+|[A-Z][a-z]+) and (the [a-z -]+|[A-Z][a-z]+)\.$/.test(l)), lines.join(" | ")).toBe(true);
+    expect(lines.every((l) => !/ and the [a-z-]+ and /.test(l))).toBe(true);
   });
 
   it("include: a stop both asked for and excluded is refused (final review I4)", () => {
@@ -294,7 +305,7 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expect(res.conflicts).toContainEqual({ key: "includeMissing", params: { stop: "Hikkaduwa" } });
     res.conflicts.forEach(expectReason);
     expect(res.status).toBe("alternatives");
-    expect(res.trace.ms).toBeLessThan(5000);
+    expectFast(res, "complex");
   }, 120_000);
 
   it("a must-do we no longer offer: no route needs its stop, the trip says so, the guest is told it is not offered (final review M2)", () => {
@@ -317,15 +328,20 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     kk.things["kalpitiya-dolphins"].openInstead = [];
     const a: Answers = { ...couple, nights: 10, month: 0, mustDo: ["kalpitiya-dolphins", "no-such-thing"] };
     const res = planTrips(a, kk);
-    expect(res.conflicts).toContainEqual({ key: "mustDoMissing", params: { thing: kk.things["kalpitiya-dolphins"].name } });
+    // closed in the trip's month, with no stand-in: the line names the true cause (gate review I2)
+    expect(res.conflicts).toContainEqual({ key: "mustDoClosed", params: { thing: kk.things["kalpitiya-dolphins"].name } });
     // a must-do we do not know has no name: its id is all we have
     expect(res.conflicts).toContainEqual({ key: "mustDoNotOffered", params: { thing: "no-such-thing" } });
     res.conflicts.forEach(expectReason);
   });
 
-  it("searchComplete is false when the route search hit candidateLimit, true when it did not", () => {
-    expect(planTrips(couple, k).searchComplete).toBe(false); // 14 nights: 300 routes found, the list was cut
-    expect(planTrips({ ...couple, nights: 3 }, k).searchComplete).toBe(true);
+  it("searchComplete is false when the route search hit candidateLimit, and the truncation says why (WP1-06)", () => {
+    const cut = planTrips(couple, k); // 14 nights: 300 routes found, the list was cut
+    expect(cut.searchComplete).toBe(false);
+    expect(cut.truncation).toContain("candidateLimit");
+    const small = planTrips({ ...couple, nights: 3 }, k);
+    expect(small.truncation).not.toContain("candidateLimit");
+    expect(small.searchComplete).toBe(small.truncation.length === 0);
   });
 
   it("edge nights: 3, 4, 22 and 35 nights each give that exact night count or a closest reason", () => {
@@ -339,8 +355,8 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
         // the nights always add up
         expect(o.itinerary.stays.reduce((s, x) => s + x.nights, 0)).toBe(o.itinerary.totalNights);
       }
-      // complex request (21+ nights): at most 5 s
-      expect(res.trace.ms).toBeLessThan(nights >= 21 ? 5000 : 2000);
+      // complex request (21+ nights): within the cap (about 5 s); else within the budget (about 2 s)
+      expectFast(res, nights >= 21 ? "complex" : "standard", `${nights} nights`);
     }
   });
 
@@ -352,8 +368,11 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     const missing = res.conflicts.some((c) => c.key === "mustDoMissing" && c.params.thing === k.things["kalpitiya-dolphins"].name);
     for (const o of res.options) expect(things(o).includes("kalpitiya-dolphins") || missing).toBe(true);
     if (missing) expect(res.status).toBe("alternatives");
+    // kept: exact or provisional, unless a picked tile is not served, which says so (WP1-12); since WP1-13 the 5 nights keep the
+    // must-do with a beach stop and Kalpitiya, so "Temples and kings" says it has no stop (before: the must-do was left out)
+    else if (res.conflicts.length && res.conflicts.every((c) => c.key.startsWith("tile"))) expect(res.status).toBe("alternatives");
     else expect(["exact", "provisional"]).toContain(res.status);
-    expect(res.trace.ms).toBeLessThan(5000);
+    expectFast(res, "complex");
   });
 
   it("a must-do that fits stays in every option and the status is not alternatives", () => {
@@ -385,11 +404,12 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expect(res.closest).toBeNull();
     expect(["exact", "provisional"]).toContain(res.status);
     expect(noMs(planTrips(a, k))).toEqual(noMs(res));
-    expect(res.trace.ms).toBeLessThan(5000);
+    expectFast(res, "complex");
   });
 
   it("month null: provisional holds 'month: unknown' and the status is provisional", () => {
-    const a = { ...couple, month: null };
+    // one tile, so no unserved second tile makes the status "alternatives" (WP1-12)
+    const a = { ...couple, tiles: ["beach"], month: null };
     const res = planTrips(a, k);
     expect(res.options.length).toBeGreaterThan(0);
     expectChecked(a, res);
@@ -448,7 +468,7 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expect(r.trace.inputHash).toMatch(/^[0-9a-f]{12}$/);
     expect(planTrips({ ...couple }, k).trace.inputHash).toBe(r.trace.inputHash);
     expect(planTrips({ ...couple, nights: 13 }, k).trace.inputHash).not.toBe(r.trace.inputHash);
-    expect(Object.keys(r.trace).sort()).toEqual(["built", "inputHash", "month", "ms", "nights", "passed", "routesTried", "tiles", "who"]);
+    expect(Object.keys(r.trace).sort()).toEqual(["built", "checks", "inputHash", "longer", "month", "ms", "nights", "passed", "routeNights", "routesTried", "schedules", "searchSteps", "searches", "tiles", "who", "work"]);
   });
 
   it("no trip at all: needs-assistance, no options, a diagnostic", () => {
@@ -495,11 +515,12 @@ describe("reasons (S10-16)", () => {
     const b = buildItinerary(r, p, k)!;
     const rs = reasons(b.itinerary, scoreItinerary(b.itinerary, r, p, k), p, k);
     const pace = rs.find((x) => x.key === "pace")!;
-    const longest = Math.max(...b.itinerary.days.map((d) => d.driveMin));
+    // the road between stops and the side trips to the things, as the checker counts a day's driving (gate review I3)
+    const longest = Math.max(...b.itinerary.days.map((d) => dayCost(d, k).drive));
     expect(pace.params.hours).toBe(Math.max(1, Math.ceil(longest / 60)));
     expect(TEXT.pace).toContain("on any day");
     // a trip with short days only says so, whatever the cap
-    const short = { ...b.itinerary, days: b.itinerary.days.map((d) => ({ ...d, driveMin: Math.min(d.driveMin, 50) })) };
+    const short = { ...b.itinerary, days: b.itinerary.days.map((d) => ({ ...d, driveMin: Math.min(d.driveMin, 50), items: [] })) };
     expect(reasons(short, scoreItinerary(short, r, p, k), { ...p, driveCap: 300 }, k).find((x) => x.key === "pace")!.params.hours).toBe(1);
   });
 

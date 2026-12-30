@@ -23,6 +23,8 @@ const base: Omit<Itinerary, "id"> = {
     },
   ],
   provisional: [],
+  substitutions: [],
+  unresolved: [],
   rulesVersion: "2.0.0",
   dataVersion: "abc",
   algoVersion: "2.0.0",

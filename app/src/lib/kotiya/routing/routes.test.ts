@@ -8,9 +8,9 @@ import { DRIVE_LIMIT } from "@/lib/trips/day-load";
 import { loadKnowledge, legOf, type Db } from "../knowledge/load";
 import type { Knowledge } from "../knowledge/types";
 import { toProfile, type Answers } from "../profile/profile";
-import { RULES } from "@/lib/kotiya-rules";
 import { SOFT } from "../rules/soft";
-import { candidateRoutes, searchRoutes, type Route } from "./routes";
+import { TIMING } from "../testing/speed";
+import { candidateRoutes, searchRoutes, type Route, type SearchStats } from "./routes";
 
 let k: Knowledge;
 beforeAll(async () => {
@@ -30,6 +30,8 @@ const timed = <T>(f: () => T): T => {
   return out;
 };
 let slowest = 0;
+/** The most partial routes one of the cases below makes (measured at 737a933, + about 15%). */
+const MADE_CEILING = 2900; // 2,531 (March, 10 nights)
 
 /** Every move, with the arrival and departure roads, has an allowed leg of at most DRIVE_LIMIT. */
 const movesOk = (r: Route, kk: Knowledge) => {
@@ -193,19 +195,29 @@ describe("candidateRoutes (Kotiya 2.0 routing, plan 2026-12-17 phase 3 task 4)",
     }
   });
 
-  it("is fast: slowest call under 2 s", () => {
-    expect(slowest, `slowest candidateRoutes call ${slowest.toFixed(0)} ms`).toBeLessThan(2000);
+  it("is fast: the search's work (partial routes made) stays under its pinned ceiling; seconds only with KOTIYA_TIMING=1", () => {
+    // work units, not the clock (Phase A, 2026-12-29): the partial routes a search makes are what planTrips' work budget counts
+    let most = 0, at = "";
+    const cases: [string, Answers][] = [["base", answers], ["no Kandy", { ...answers, exclude: ["kandy"] }], ["Kalpitiya", { ...answers, include: ["kalpitiya"] }],
+      ["early flight", { ...answers, earlyFlight: true }], ...Array.from({ length: 12 }, (_, m): [string, Answers] => [`month ${m}, 10 nights`, { ...answers, month: m, nights: 10 }])];
+    for (const [name, a] of cases) {
+      const st: SearchStats = { found: 0 };
+      candidateRoutes(toProfile(a), k, st);
+      if ((st.made ?? 0) > most) { most = st.made ?? 0; at = name; }
+    }
+    expect(most, `most partial routes made: ${most} (${at})`).toBeLessThanOrEqual(MADE_CEILING);
+    if (TIMING) expect(slowest, `slowest candidateRoutes call ${slowest.toFixed(0)} ms`).toBeLessThan(2000);
   });
 });
 
 describe("beach nights (final review M5)", () => {
-  it("a beach base's max nights follow RULES.beachStay (the checker's number), not a copy", () => {
-    const was = RULES.beachStay.value;
+  it("a beach base's max nights follow SOFT.beachStay (the checker's number, in the registry), not a copy", () => {
+    const was = SOFT.beachStay.value;
     const kk: Knowledge = structuredClone(k);
     for (const s of Object.values(kk.stops)) if (s.kind === "beach") s.maxNights = 10;
     try {
       for (const v of [was, 4]) {
-        (RULES.beachStay as { value: number }).value = v;
+        SOFT.beachStay.value = v;
         const routes = candidateRoutes(prof({ tiles: ["beach"], nights: 12 }), kk);
         expect(routes.length).toBeGreaterThan(0);
         const beach = routes.flatMap((r) => r.bases).filter((b) => kk.stops[b.stop].kind === "beach");
@@ -214,7 +226,7 @@ describe("beach nights (final review M5)", () => {
         expect(Math.max(...beach.map((b) => b.maxN))).toBe(v);
       }
     } finally {
-      (RULES.beachStay as { value: number }).value = was;
+      SOFT.beachStay.value = was;
     }
   });
 });

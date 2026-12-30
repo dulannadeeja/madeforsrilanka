@@ -155,6 +155,9 @@ export const experiences = pgTable("experiences", {
   parentId: text("parent_id"), // a variant's main thing
   needsBooking: boolean("needs_booking").notNull().default(false),
   pillar: text("pillar"), // editorial only (scenic, living, forgotten, wild, contemporary); the planner never uses it
+  // Its time label is the whole day trip from the pickup town, road included (Kotiya 2.0 adds no road for it). Interim for 4 day
+  // trips until Dulan gives their time at the place (WP1-15 review; Dulan 2026-12-28, "I will give the times"); then minutes gets it.
+  roadIncluded: boolean("road_included").notNull().default(false),
 }, (t) => [
   check("experiences_status_check", sql`${t.status} in ('live', 'hidden')`),
   check("experiences_id_check", sql`${t.id} ~ '^[a-z0-9]+(-[a-z0-9]+)*$'`),

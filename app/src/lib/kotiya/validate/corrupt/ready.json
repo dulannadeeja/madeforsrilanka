@@ -1,0 +1,169 @@
+{
+ "id": "ready",
+ "what": "ready trip The Classic, first plan, January",
+ "made": "ready",
+ "trip": "the-classic",
+ "guest": {
+  "ages": [
+   35,
+   33
+  ],
+  "month": 0,
+  "nights": 7,
+  "mustDo": []
+ },
+ "known": [
+  "airportDays day 8"
+ ],
+ "itinerary": {
+  "id": "ba27b3470d00",
+  "source": {
+   "kind": "ready",
+   "trip": "the-classic",
+   "variant": "main"
+  },
+  "name": "First Love",
+  "plainLine": "Sigiriya, Kandy, the Ella train, Yala, Galle",
+  "start": null,
+  "month": 0,
+  "totalNights": 7,
+  "stays": [
+   {
+    "stop": "airport",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "sigiriya",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "kandy",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "ella",
+    "nights": 2,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "yala",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   },
+   {
+    "stop": "galle",
+    "nights": 1,
+    "transport": "driver",
+    "hotel": null
+   }
+  ],
+  "days": [
+   {
+    "n": 1,
+    "stop": "airport",
+    "from": "airport",
+    "driveMin": 0,
+    "items": []
+   },
+   {
+    "n": 2,
+    "stop": "sigiriya",
+    "from": "airport",
+    "driveMin": 230,
+    "items": [
+     {
+      "thing": "sigiriya",
+      "slot": "midday",
+      "minutes": 0,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "stop": "kandy",
+    "from": "sigiriya",
+    "driveMin": 150,
+    "items": [
+     {
+      "thing": "tooth",
+      "slot": "evening",
+      "minutes": 0,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "stop": "ella",
+    "from": "kandy",
+    "driveMin": 190,
+    "items": [
+     {
+      "thing": "train",
+      "slot": "morning",
+      "minutes": 210,
+      "kind": "included"
+     }
+    ],
+    "trainMin": 210
+   },
+   {
+    "n": 5,
+    "stop": "ella",
+    "from": "ella",
+    "driveMin": 0,
+    "items": []
+   },
+   {
+    "n": 6,
+    "stop": "yala",
+    "from": "ella",
+    "driveMin": 170,
+    "items": [
+     {
+      "thing": "yala",
+      "slot": "afternoon",
+      "minutes": 0,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "stop": "galle",
+    "from": "yala",
+    "driveMin": 200,
+    "items": [
+     {
+      "thing": "galle",
+      "slot": "afternoon",
+      "minutes": 0,
+      "kind": "included"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "stop": "airport",
+    "from": "galle",
+    "driveMin": 200,
+    "items": []
+   }
+  ],
+  "provisional": [],
+  "substitutions": [],
+  "unresolved": [],
+  "rulesVersion": "2.29.0",
+  "dataVersion": "fd0e34e250c6",
+  "algoVersion": "2.27.0"
+ }
+}

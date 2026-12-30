@@ -1,6 +1,5 @@
 // Routing for the Kotiya 2.0 planner (plan 2026-12-17 phase 3, task 4; S08-02…09): route skeletons -> ordered bases (hotels),
 // found by a bounded beam search (research §16). Pure and deterministic: no clock, no random, no time budget.
-import { RULES } from "@/lib/kotiya-rules";
 import { DRIVE_LIMIT } from "@/lib/trips/day-load";
 import { plannable, type KLeg, type KThing, type Knowledge } from "../knowledge/types";
 import type { Profile } from "../profile/profile";
@@ -17,11 +16,17 @@ export type Route = {
 };
 
 const AIRPORT = "airport";
-/** Short trips (3-4 nights) stay in one or two of these regions near the airport (Dulan 2026-12-17 Q2, S08-08). */
+/**
+ * Short trips with no tiles (or "surprise me"): 3-4 nights in one or two of these regions near the airport (Dulan 2026-12-17 Q2,
+ * S08-08). A guest with tiles: see `interestRegions` (Dulan 2026-12-27, "Always, few stops").
+ */
 const SHORT_REGIONS = ["culture", "south-coast", "hills"];
+const SHORT_MAX = 4;
 
 // two: the stage may take a second base; cluster: for the region's two clusters (else only when the nights need it)
-type Stage = { region: string; min: number; max: number; two: boolean; cluster: boolean };
+type Stage = { region: string; min: number; max: number; two: boolean; cluster: boolean;
+  /** a short stage of a guest with tiles: only the stops in the area of a tile (Dulan 2026-12-27) */
+  interest?: boolean };
 type Variant = { skeleton: string; direction: string; stages: Stage[]; inSeason: boolean; needs: boolean };
 type Partial = { v: Variant; i: number; bases: Base[]; stageNights: { min: number; max: number }[]; score: number; airportNight: boolean; seen: Set<string>;
   /** per stage: the max nights the route would lose without a second base taken only for the nights (Q2), else 0 */
@@ -29,10 +34,28 @@ type Partial = { v: Variant; i: number; bases: Base[]; stageNights: { min: numbe
 type Ctx = {
   p: Profile; nights: number; k: Knowledge; legs: Map<string, KLeg>; near: Record<string, Near[]>;
   cand: Record<string, string[]>; reqs: string[][]; shortest: Map<string, number>;
+  /** short routes (no route type, one or two stops): up to `max` nights, in these regions; `stops`: only these (a guest with tiles) */
+  short: { max: number; regions: string[]; stops?: Set<string> };
 };
 export type SearchOptions = { beamWidth: number; limit: number };
-/** Filled by the search when given: `found` = distinct routes before the cut to `limit` (found > limit: the list was cut). */
-export type SearchStats = { found: number };
+/**
+ * Filled by the search when given: `found` = distinct routes before the cut to `limit` (found > limit: the list was cut);
+ * `beamPruned` = partial routes the beam dropped (> 0: a route the full search finds may be missing; WP1-06, audit A07).
+ */
+export type SearchStats = { found: number; beamPruned?: number;
+  /** partial routes the search made (its work, counted by planTrips' work budget; audit C) */
+  made?: number;
+  /** the index in ROUTE_FAMILIES of the family that gave the routes; -1 when no family from `from` on gave a route (WP1-09) */
+  family?: number };
+
+/**
+ * The route families, in the order the search tries them (S06-08; controller ruling 2026-12-18): in season, in season stretched,
+ * out of season, out of season stretched. The search returns the routes of the first family, from `from` on, that gives any route;
+ * planTrips asks for the next family when none of them passes the checker (WP1-09, audit A09).
+ */
+export const ROUTE_FAMILIES: readonly { season: boolean; stretch: boolean }[] = [
+  { season: true, stretch: false }, { season: true, stretch: true }, { season: false, stretch: false }, { season: false, stretch: true },
+];
 
 /**
  * Up to `candidateLimit` routes for the profile, best `preScore` first (ties by `skeleton|direction|stops`).
@@ -40,12 +63,15 @@ export type SearchStats = { found: number };
  * `need` (optional): one of these stops must be a base, as an asked stop must (planTrips' search for a first-tile stop after a cut
  * list; review I-1 of Dulan's answer 2).
  */
-export function candidateRoutes(p: Profile, k: Knowledge, stats?: SearchStats, need?: string[]): Route[] {
-  return searchRoutes(p, k, { beamWidth: SOFT.beamWidth.value, limit: SOFT.candidateLimit.value }, stats, need);
+export function candidateRoutes(p: Profile, k: Knowledge, stats?: SearchStats, need?: string[], from = 0): Route[] {
+  return searchRoutes(p, k, { beamWidth: SOFT.beamWidth.value, limit: SOFT.candidateLimit.value }, stats, need, from);
 }
 
-/** The search itself; tests run it with `beamWidth: Infinity` as the full search. */
-export function searchRoutes(p: Profile, k: Knowledge, o: SearchOptions, stats?: SearchStats, need?: string[]): Route[] {
+/**
+ * The search itself; tests run it with `beamWidth: Infinity` as the full search. `from`: the first family of ROUTE_FAMILIES to try
+ * (0 = all; the families before it gave routes that did not pass the checker; WP1-09).
+ */
+export function searchRoutes(p: Profile, k: Knowledge, o: SearchOptions, stats?: SearchStats, need?: string[], from = 0): Route[] {
   if (p.nights == null) throw new RangeError("candidateRoutes needs the trip's nights; set them first");
   const c = context(p, p.nights, k);
   if (need) c.reqs.push(need);
@@ -53,11 +79,13 @@ export function searchRoutes(p: Profile, k: Knowledge, o: SearchOptions, stats?:
   // bases (Q2) only when no route fits the nights without it: trips no route type covers, or a needed stop only a shorter
   // route type has (controller ruling 2026-12-18).
   let out: Route[] = [];
-  for (const season of [true, false]) {
-    for (const stretch of [false, true]) {
-      if (!out.length) out = beam(c, variants(c, stretch).filter((v) => v.inSeason === season), o);
-    }
+  let family = -1;
+  for (let f = from; f < ROUTE_FAMILIES.length && !out.length; f++) {
+    const { season, stretch } = ROUTE_FAMILIES[f];
+    out = beam(c, variants(c, stretch).filter((v) => v.inSeason === season), o, stats);
+    if (out.length) family = f;
   }
+  if (stats) stats.family = family;
   const text = (r: Route) => `${r.skeleton}|${r.direction}|${r.bases.map((b) => b.stop).join(",")}`;
   const seen = new Set<string>();
   const all = out
@@ -93,6 +121,33 @@ export function nearThings(p: Profile, k: Knowledge): Record<string, Near[]> {
   return near;
 }
 
+/**
+ * The areas of the guest's interests (Dulan 2026-12-27: "I think we can offer better trips for short time travelers by limited
+ * stops to interested areas"; "Always, few stops"): the stay stops (open in the month, not excluded) with a thing near them
+ * (at the stop or a side trip of at most sideTripMax) whose main tag is a picked tile, open in the month; for Beaches also the
+ * beach stops. `regions`: their regions, first tile first, most such things first. Read from the data, no list of our own.
+ */
+export function interestAreas(p: Profile, k: Knowledge, cand: Record<string, string[]>): { regions: string[]; stops: Set<string> } {
+  const max = SOFT.sideTripMax.value;
+  const regions: string[] = [];
+  const stops = new Set<string>();
+  for (const tile of p.surprise ? [] : p.tiles) {
+    const count = new Map<string, number>();
+    for (const [region, ids] of Object.entries(cand)) {
+      for (const s of ids) {
+        let n = tile === "beach" && k.stops[s].kind === "beach" ? 1 : 0;
+        for (const t of Object.values(k.things)) {
+          if (t.tags[tile] !== "primary" || !plannable(t) || (p.month != null && closedThing(t, p.month))) continue;
+          if (t.stop === s || (t.driveStop === s && (t.driveMinutes ?? Infinity) <= max) || (t.drives[s] ?? Infinity) <= max) n++;
+        }
+        if (n) { stops.add(s); count.set(region, (count.get(region) ?? 0) + n); }
+      }
+    }
+    for (const [r] of [...count].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))) if (!regions.includes(r)) regions.push(r);
+  }
+  return { regions, stops };
+}
+
 const closedThing = (t: KThing, m: number) => (Object.keys(t.monthScores).length ? !!t.monthScores[m]?.closed : t.months != null && !t.months.includes(m));
 
 function context(p: Profile, nights: number, k: Knowledge): Ctx {
@@ -112,14 +167,20 @@ function context(p: Profile, nights: number, k: Knowledge): Ctx {
     // a must-do we do not plan (unknown, hidden, unchecked) needs no stop: the scheduler says "no longer offered" (final review M2)
     ...p.mustDo.filter((id) => k.things[id] && plannable(k.things[id])).map((id) => { const t = k.things[id]; return [...new Set([t.stop, t.driveStop, ...Object.keys(t.drives)].filter((s): s is string => !!s))]; }),
   ];
-  return { p, nights, k, legs, near, cand, reqs, shortest: new Map() };
+  // short trips: a guest with tiles gets one or two stops in the regions of the tiles, up to SOFT.shortTripMax nights (Dulan
+  // 2026-12-27, "Always, few stops"); with no tile, 3-4 nights near the airport as before (Q2)
+  const areas = interestAreas(p, k, cand);
+  // the regions of the stops the guest asked for come after (an asked stop, a must-do's stop: they may be outside the areas)
+  for (const r of reqs.flat().map((s) => k.stops[s]?.region)) if (areas.regions.length && r && cand[r] && !areas.regions.includes(r)) areas.regions.push(r);
+  const short = areas.regions.length ? { max: SOFT.shortTripMax.value, ...areas } : { max: SHORT_MAX, regions: SHORT_REGIONS };
+  return { p, nights, k, legs, near, cand, reqs, shortest: new Map(), short };
 }
 
 const minN = (c: Ctx, s: string) => Math.max(1, c.k.stops[s].minNights ?? 1);
 const maxN = (c: Ctx, s: string) => {
   const st = c.k.stops[s];
-  // at most RULES.beachStay nights at one beach, the checker's own number (decisions.md 2026-12-11; final review M5)
-  return Math.min(st.maxNights ?? minN(c, s), st.kind === "beach" ? RULES.beachStay.value : Infinity);
+  // at most SOFT.beachStay nights at one beach, the checker's own number, in the rule registry (decisions.md 2026-12-11; final review M5; WP1-11)
+  return Math.min(st.maxNights ?? minN(c, s), st.kind === "beach" ? SOFT.beachStay.value : Infinity);
 };
 /** A move between bases (or to and from the airport) needs an allowed leg of at most DRIVE_LIMIT (S05-03, S05-14). */
 const drive = (c: Ctx, a: string, b: string): number | null => {
@@ -153,28 +214,32 @@ function variants(c: Ctx, stretch: boolean): Variant[] {
       }
     }
   }
-  if (nights <= 4) {
-    const one = (region: string): Stage => ({ region, min: 1, max: nights, two: false, cluster: false });
-    for (const a of SHORT_REGIONS) {
+  if (nights <= c.short.max) {
+    const one = (region: string): Stage => ({ region, min: 1, max: nights, two: false, cluster: false, interest: !!c.short.stops });
+    for (const a of c.short.regions) {
       out.push({ skeleton: `short:${a}`, direction: "linear", stages: [one(a)], inSeason: true, needs: false });
-      for (const b of SHORT_REGIONS) if (a !== b) out.push({ skeleton: `short:${a}+${b}`, direction: "linear", stages: [one(a), one(b)], inSeason: true, needs: false });
+      for (const b of c.short.regions) if (a !== b) out.push({ skeleton: `short:${a}+${b}`, direction: "linear", stages: [one(a), one(b)], inSeason: true, needs: false });
     }
   }
   return out;
 }
 
-function beam(c: Ctx, vs: Variant[], o: SearchOptions): Route[] {
+function beam(c: Ctx, vs: Variant[], o: SearchOptions, stats?: SearchStats): Route[] {
   const done: Route[] = [];
   let open: Partial[] = vs.map((v) => ({ v, i: 0, bases: [], stageNights: [], score: 0, airportNight: false, seen: new Set<string>(), spare: [] }));
   while (open.length) {
     const next: Partial[] = [];
     for (const q of open) {
       for (const ch of expand(c, q)) {
+        if (stats) stats.made = (stats.made ?? 0) + 1;
         if (ch.i < ch.v.stages.length) next.push(ch);
         else { const r = finish(c, ch); if (r) done.push(r); }
       }
     }
     open = select(next, o.beamWidth);
+    // summed over every season and stretch pass, also those that gave no route (a dropped partial there might have): it may
+    // over-report, never under-report
+    if (stats) stats.beamPruned = (stats.beamPruned ?? 0) + next.length - open.length;
   }
   return done;
 }
@@ -202,7 +267,8 @@ function select(ps: Partial[], width: number): Partial[] {
 function expand(c: Ctx, q: Partial): Partial[] {
   const g = q.v.stages[q.i];
   const used = new Set(q.bases.map((b) => b.stop));
-  const free = (c.cand[g.region] ?? []).filter((s) => !used.has(s));
+  // a short stage of a guest with tiles: a stop in the area of a tile, or one the guest asked for (an asked stop, a must-do's stop)
+  const free = (c.cand[g.region] ?? []).filter((s) => !used.has(s) && (!g.interest || !!c.short.stops?.has(s) || c.reqs.some((r) => r.includes(s))));
   const options: string[][] = free.map((s) => [s]);
   if (g.two) {
     const cl = (s: string) => c.k.stops[s].cluster;

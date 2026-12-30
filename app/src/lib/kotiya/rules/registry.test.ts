@@ -3,7 +3,7 @@ import { ALGO_VERSION, REGISTRY, RULES_VERSION, registryHash } from "./registry"
 import { BASES_PREFERRED, SOFT } from "./soft";
 
 // Pin: change a rule (text, source, kind or value) and this fails until RULES_VERSION and the pin change together (S08-20, S10-15).
-const PINNED = { version: "2.6.1", hash: "242361f05a96" };
+const PINNED = { version: "2.29.0", hash: "bf4d4b311f43" };
 const REF = /^(—|[HCS]\d\d(, [HCS]\d\d)*)$/;
 
 describe("registry", () => {
@@ -11,16 +11,22 @@ describe("registry", () => {
     for (const r of Object.values(SOFT)) { expect(r.id in SOFT && SOFT[r.id] === r).toBe(true); expect(r.min, r.id).toBeLessThanOrEqual(r.value); expect(r.value, r.id).toBeLessThanOrEqual(r.max); }
   });
   it("every rule has a decided, a says and a ref from the research catalogue", () => {
-    for (const r of [...REGISTRY.hard, ...Object.values(REGISTRY.soft)]) {
+    for (const r of [...REGISTRY.hard, ...REGISTRY.result, ...Object.values(REGISTRY.soft)]) {
       expect(r.decided.trim(), r.id).not.toBe(""); expect(r.says.trim(), r.id).not.toBe(""); expect(r.ref, r.id).toMatch(REF);
     }
   });
   it("the soft ids and values of the plan", () => {
-    expect(Object.keys(SOFT)).toHaveLength(41);
+    expect(Object.keys(SOFT)).toHaveLength(47);
     expect([SOFT.tile1.value, SOFT.tile2.value, SOFT.tile3.value]).toEqual([1, 0.6, 0.4]);
     expect([SOFT.paceDriveRelaxed.value, SOFT.paceDriveBalanced.value, SOFT.paceDriveActive.value]).toEqual([180, 240, 300]);
     expect(SOFT.airportDrive.value).toBe(180);
+    expect(SOFT.beachStay.value).toBe(6);
+    expect(SOFT.shortTripMax.value).toBe(6);
+    expect(SOFT.stopoverDetour.value).toBe(90);
+    expect(SOFT.askedStopFactor.value).toBe(2);
     expect(SOFT.candidateLimit.value).toBe(300);
+    expect(SOFT.workBudget.value).toBe(2000);
+    expect(SOFT.workLonger.value).toBe(2);
     expect(SOFT.wInterest.value + SOFT.wSeason.value + SOFT.wEfficiency.value + SOFT.wStay.value + SOFT.wDiversity.value + SOFT.wPace.value + SOFT.wCommercial.value).toBeCloseTo(1, 10);
   });
   it("preferred hotels per trip length (Dulan 2026-12-18)", () => {
@@ -29,9 +35,9 @@ describe("registry", () => {
       { maxNights: 21, min: 5, max: 7 }, { maxNights: 28, min: 6, max: 8 }, { maxNights: 35, min: 7, max: 10 },
     ]);
   });
-  it("rules version 2.6.1, algorithm 2.1.5, and the registry hash is pinned next to them", () => {
+  it("rules version 2.29.0, algorithm 2.27.0, and the registry hash is pinned next to them", () => {
     expect(RULES_VERSION).toBe(PINNED.version);
-    expect(ALGO_VERSION).toBe("2.1.5");
+    expect(ALGO_VERSION).toBe("2.27.0");
     expect(registryHash()).toMatch(/^[0-9a-f]{12}$/);
     expect(registryHash()).toBe(PINNED.hash);
   });
