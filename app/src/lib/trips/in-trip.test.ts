@@ -23,9 +23,12 @@ describe("the guest's trip, day by day", () => {
     expect(more[more.length - 1].last).toBe(base[base.length - 1].last + 2);
   });
 
-  it("a shorter trip has fewer days", async () => {
-    const t = await trip("the-classic"), base = bookedDays(t, planFromQuery(t, "adults=2"), say), less = bookedDays(t, planFromQuery(t, "adults=2&nd=-1"), say);
-    expect(less[less.length - 1].last).toBe(base[base.length - 1].last - 1);
+  // S7b (Dulan 2026-12-30): a ready trip is never shorter; beach nights at the end make it longer.
+  it("beach nights at the end add days; an old shorter link does not take any off", async () => {
+    const t = await trip("the-classic"), base = bookedDays(t, planFromQuery(t, "adults=2"), say), more = bookedDays(t, planFromQuery(t, "adults=2&nd=2"), say);
+    expect(more[more.length - 1].last).toBe(base[base.length - 1].last + 2);
+    const old = bookedDays(t, planFromQuery(t, "adults=2&nd=-1"), say);
+    expect(old[old.length - 1].last).toBe(base[base.length - 1].last);
   });
 
   it("an extra the guest added shows on its day; one they didn't add does not", async () => {

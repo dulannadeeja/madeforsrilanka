@@ -48,11 +48,11 @@ function Check({ checked, onChange, disabled, children }: { checked: boolean; on
 /** "Make it yours": who's coming, hotels, nights, extras, the price and the buttons. */
 export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
   const formatMoney = useMoney(); // prices in the visitor's currency
-  const T = useTrip(), { plan: P, set, t, price, heads, rooms, nights, maxShort, seaMax, changes, beachExtra, east } = T;
+  const T = useTrip(), { plan: P, set, t, price, heads, rooms, nights, seaMax, beachExtra, east } = T; // T.beach: the beach nights that fit (P.nd can be more after a route change)
   const [talk, setTalk] = useState(false), r = useRender(formatMoney);
   const tr = useTranslations("Trip"), tk = useTranslations("Trip.Make"), tl = useTranslations("Levels");
   const setStyle = (s: Style) => set(s === "Solo" ? { style: s, adults: 1, kids: [], rooms: null } : s === "Couple" || s === "Honeymoon" ? { style: s, adults: Math.max(2, P.adults) } : { style: s });
-  const setNd = (nd: number) => set({ nd: Math.max(-maxShort, Math.min(seaMax, nd)) });
+  const setNd = (nd: number) => set({ nd: Math.max(0, Math.min(seaMax, nd)) }); // never fewer than the trip's own nights (S7b)
   const ayu = get(t.settings, "extra.ayurveda_per_person_day") * 3 * P.adults;
   return (
     <div>
@@ -82,8 +82,7 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
           <Note>{tk(`levelNote.${P.level}`)}</Note></>}
       </Fld>
       <Fld>
-        <Stepper label={tk("nights")} unit={tk("nightUnit")} hint={P.nd < 0 ? tk("fewer", { n: -P.nd }) : P.nd > 0 ? tk("bySea", { n: P.nd }) : undefined} value={nights} min={nights - P.nd - maxShort} max={nights - P.nd + seaMax} onChange={(v) => setNd(v - (nights - P.nd))} />
-        {changes.length > 0 && <Note>{tk("shorter", { list: changes.map((c) => tk("change", { place: c.place, from: c.from, to: c.to })).join(", ") })}</Note>}
+        <Stepper label={tk("nights")} unit={tk("nightUnit")} hint={T.beach > 0 ? tk("bySea", { n: T.beach }) : undefined} value={nights} min={nights - T.beach} max={nights - P.nd + seaMax} onChange={(v) => setNd(v - (nights - P.nd))} />
         {/* At most 6 nights in one beach (Dulan, 2026-12-14): only the choices the beaches can still take */}
         <Check checked={P.nd > 0} disabled={P.nd <= 0 && seaMax < 2} onChange={(v) => setNd(v ? Math.min(2, seaMax) : 0)}>{tk("beach", { price: formatMoney(beachExtra) })}</Check>
         {seaMax < 2 && P.nd <= 0 && <Note>{tk("beachFull")}</Note>}

@@ -35,16 +35,14 @@ describe("A Month in the Sun: Ayurveda is an option", () => {
     for (const s of ["ayurveda-retreat", "culture-calm"]) expect(tripAllowed(t(s), { feel: ["beach"] }), s).toBe(false);
   }, 60_000);
 
-  it("without Ayurveda the treatment week can be shortened; ticking Ayurveda gives it back all 7 nights (Dulan, 2026-12-13)", async () => {
+  // Switchover S7b (Dulan 2026-12-30): fewer nights only in the planner, so an old Kotiya 1 cut on the week is not read.
+  it("S7b: the treatment week keeps its 7 nights, with or without Ayurveda; an old link's cut on it is ignored", async () => {
     const t = await trip(), i = t.routes[0].days.findIndex((d) => /Ayurveda|treatment/i.test(d.title)), n = 7;
-    // Kotiya's cut on the treatment week is read without Ayurveda, and ignored with it.
-    expect(planFromQuery(t, `adults=2&cut=${i}:2`).cut).toEqual({ [i]: 2 });
-    expect(planFromQuery(t, `adults=2&ayx=1&cut=${i}:2`).cut).toBeUndefined();
     const off = derive(t, planFromQuery(t, `adults=2&cut=${i}:2`)), on = derive(t, planFromQuery(t, `adults=2&ayx=1&cut=${i}:2`));
-    expect(off.nights).toBe(t.nights - 2);
-    expect(on.nights).toBe(t.nights); // the week keeps its 7 nights again: the trip is longer
+    expect(off.nights).toBe(t.nights);
+    expect(on.nights).toBe(t.nights);
     expect(dayLength(on.rows.find((r) => r.i === i)!.dayLabel)).toBe(n);
-    expect(dayLength(off.rows.find((r) => r.i === i)!.dayLabel)).toBe(n - 2);
+    expect(dayLength(off.rows.find((r) => r.i === i)!.dayLabel)).toBe(n);
     // Kotiya: without the Ayurveda tile the week counts as a normal stay.
     const P = await getPlannerData();
     expect(tripsFor(P.trips, 0)[SLUG].stays!.some((x) => x.treatment)).toBe(false);

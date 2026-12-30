@@ -419,6 +419,14 @@ The same questions and look as the Kotiya trip planner page above, with these ch
 - While Kotiya plans new picks (under a second), the last tickets stay, dimmed and not tappable; no loading text. A tapped ticket is not tappable again while its trip opens.
 - **No trips** (nothing published, or too many plans from one place in an hour): a mute line "Kotiya could not plan trips for these picks just now. The planner asks a few more questions and plans your trip." and the "Plan my trip with Kotiya" button.
 
+## Ready trip pages without shorter trips (Dulan, 2026-12-30; switchover S7b)
+
+A ready trip page changes a trip only by adding to it. Fewer nights, shorter trips and other stops are made in the planner.
+
+- **Nights:** the − of the "Nights" stepper is off at the trip's own nights; + adds beach nights at the end, as before (2, 4 or 7; first the trip's own beaches, up to 6 nights a hotel, then the next beach: Dulan kept this, 2026-12-30). The "Shorter: …" line and "(N fewer)" are gone.
+- **Add a night here** at each stop (up to 3) and the extras stay as they are. Kotiya 1's "Your extra day: …" line under an added night is gone.
+- **Old links** with Kotiya 1's shorter-trip parts open the trip at its own nights, with everything else kept.
+
 ## Your trip: a made-to-measure trip (Dulan, 2026-12-30)
 
 The page for a trip Kotiya 2.0 made (`/your-trip/<id>`, the saved plan; not in search, not in the sitemap). **It looks like a ready trip page** (Dulan, 2026-12-30), with the same parts, sizes and colours as "Trip page" above. Where it differs:

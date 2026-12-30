@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { getPlannerData, plannerWire } from "@/lib/data/planner";
 import { getTripDetail, type TripDetail } from "@/lib/data/trip";
-import { kotiyaAsk, kotiyaNights, nightsDelta, paceOf, planPrice, planQuery, type Answers, type PlannerTrip } from "@/lib/planner";
+import { kotiyaAsk, kotiyaNights, paceOf, planQuery, type Answers, type PlannerTrip } from "@/lib/planner";
 import { sayEn } from "@/i18n/say";
-import { BEACH, beachPlan, cutNights, dayLength, isTreatment, maxShorter, shorten, type Day } from "./days";
+import { BEACH, beachPlan, shorten, type Day } from "./days";
 import expert from "./expert-nights.test-data.json";
 import { fullStays, planShorter } from "./liking";
-import { derive, planFromQuery, planToQuery } from "./plan";
+import { derive, planFromQuery } from "./plan";
 import { bookedDays } from "./in-trip";
 
 // Kotiya's nights (Dulan, 2026-12-11): extra nights at the stops the guest likes most (liking.ts), the rest by the sea, at most 6 nights in one
@@ -38,12 +38,6 @@ describe("a shorter trip", () => {
     expect(shorten(D3, 1, { keepBeach: true }).changes.map((c) => c.place)).toEqual(["Ella"]);
     expect(shorten(D3, 2, { keepBeach: true }).changes.map((c) => [c.place, c.to])).toEqual([["Ella", 1], ["Mirissa", 1]]); // nothing else left to cut
   });
-  it("an old link's kb flag is still read", () => {
-    const t = { routes: [], places: {}, prices: {}, tickets: {}, treatment: null } as unknown as TripDetail;
-    expect(planFromQuery(t, "kb=1").kb).toBe(true);
-    expect(planToQuery({ ...planFromQuery(t, "kb=1") }).get("kb")).toBe("1");
-    expect(planFromQuery(t, "").kb).toBeUndefined();
-  });
 });
 
 describe("on the real trips", () => {
@@ -72,86 +66,11 @@ describe("on the real trips", () => {
 
 });
 
-describe("Kotiya's cut nights on the real trips", () => {
-  const byHand = (t: TripDetail, i: number, n: number): TripDetail => { // the same cut written into the trip itself
-    const route = t.routes[0], days = cutNights(route.days, { [i]: n }).days;
-    return { ...t, nights: t.nights - n, routes: [{ ...route, days }, ...t.routes.slice(1)] } as TripDetail;
-  };
-  it("the-classic: nights, stay and price equal the same cut done by hand", async () => {
-    const t = (await getTripDetail("the-classic")) as TripDetail;
-    const i = t.routes[0].days.findIndex((d) => dayLength(d.dayLabel) >= 2 && !isTreatment(d));
-    const d = derive(t, planFromQuery(t, `adults=2&cut=${i}:1`)), h = derive(byHand(t, i, 1), planFromQuery(t, "adults=2"));
-    expect(d.cutDone).toBe(1);
-    expect(d.nights).toBe(t.nights - 1);
-    expect(d.nights).toBe(h.nights);
-    expect(d.stay).toEqual(h.stay);
-    expect(d.price.total).toBe(h.price.total);
-    expect(d.changes).toHaveLength(1);
-    expect(d.maxShort).toBe(maxShorter(cutNights(t.routes[0].days, { [i]: 1 }).days));
-  }, 60_000);
-
-  it("the guest's - cuts one more through shorten, the + adds beach nights; Kotiya's cut stays", async () => {
-    const t = (await getTripDetail("grand-island")) as TripDetail; // has stays of several nights: something is left to cut after Kotiya's cut
-    const i = t.routes[0].days.findIndex((d) => dayLength(d.dayLabel) >= 2 && !isTreatment(d));
-    expect(maxShorter(t.routes[0].days)).toBeGreaterThanOrEqual(3);
-    expect(i).toBeGreaterThanOrEqual(0);
-    const base = derive(t, planFromQuery(t, `adults=2&cut=${i}:1`)), less = derive(t, planFromQuery(t, `adults=2&cut=${i}:1&nd=-1`)), more = derive(t, planFromQuery(t, `adults=2&cut=${i}:1&nd=2`));
-    expect(less.nights).toBe(base.nights - 1);
-    expect(less.changes.length).toBeGreaterThanOrEqual(2);
-    expect(less.changes[0]).toEqual(base.changes[0]);
-    expect(less.maxShort).toBe(base.maxShort);
-    expect(more.nights).toBe(base.nights + 2);
-    expect(more.beach).toBe(2);
-    expect(more.price.total).toBeGreaterThan(base.price.total);
-    expect(less.price.total).toBeLessThan(base.price.total);
-    expect(more.changes).toEqual(base.changes);
-  }, 60_000);
-
-  it("a place slept at twice is cut at the named day, not the place", async () => {
-    const real = (await getTripDetail("the-classic")) as TripDetail;
-    const d = (dayLabel: string, placeText: string): Day => ({ dayLabel, placeText, title: placeText, effort: "Easy", included: [], addOns: [] });
-    const days = [d("Day 1", "Airport to Kandy"), d("Day 2–3", "Kandy"), d("Day 4–5", "Ella"), d("Day 6–8", "Kandy"), d("Day 9", "Kandy to the airport")];
-    const t = { ...real, nights: 8, routes: [{ variant: "main", label: null, placeIds: ["kandy", "ella"], days }] } as TripDetail;
-    const late = derive(t, planFromQuery(t, "adults=2&cut=3:1")), early = derive(t, planFromQuery(t, "adults=2&cut=1:1"));
-    expect(late.rows.map((r) => r.dayLabel)).toEqual(["Day 1", "Day 2–3", "Day 4–5", "Day 6–7"]);
-    expect(early.rows.map((r) => r.dayLabel)).toEqual(["Day 1", "Day 2", "Day 3–4", "Day 5–7"]);
-    expect(late.changes).toEqual([{ place: "Kandy", from: 3, to: 2 }]);
-    expect(late.nights).toBe(7);
-  }, 60_000);
-
-  it("suggestions stay only while their extra night is there and the thing is not added", async () => {
-    const t = (await getTripDetail("the-classic")) as TripDetail;
-    expect(derive(t, planFromQuery(t, "adults=2&xn=ella:1&sug=ella:adams")).sug).toEqual({ ella: "adams" });
-    expect(derive(t, planFromQuery(t, "adults=2&sug=ella:adams")).sug).toEqual({});
-    expect(derive(t, planFromQuery(t, "adults=2&xn=ella:1&sug=ella:adams&adds=adams")).sug).toEqual({});
-  }, 60_000);
-});
 
 // Kotiya plans with liking (Dulan, 2026-12-11): the link carries the exact plan, so the trip page's price is Kotiya's price.
 describe("Kotiya's nights by what the guest likes", () => {
   const ask = (t: PlannerTrip, change: number, feel: Answers["feel"], o: Partial<Answers> = {}) => ({ who: "couple", mon: 1, len: t.nights + change, feel, level: "Boutique", pace: [], do: [], ...o }) as Answers;
   const total = (r: Record<string | number, number>) => Object.values(r).reduce((x, k) => x + k, 0);
-  it("Kotiya's price is the trip page's price for the same link", async () => {
-    const D = await getPlannerData(), t = D.trips["the-classic"], td = (await getTripDetail("the-classic")) as TripDetail;
-    for (const [feel, change] of [[["tea"], 3], [["wild"], -1], [["beach"], 3], [[], 2]] as [Answers["feel"], number][]) {
-      const a = ask(t, change, feel?.length ? feel : undefined), q = planQuery(a, t, D.things), d = derive(td, planFromQuery(td, q.toString()));
-      expect(q.get("kb"), `${feel} ${change}`).toBeNull();
-      expect(d.nights, `${feel} ${change}`).toBe(t.nights + change);
-      expect(d.price.total, `${feel} ${change}`).toBe(planPrice(a, t, D.settings, D.prices, D.vehicles).total);
-    }
-  }, 120_000);
-  it("on every trip, longer and shorter: the trip page has Kotiya's nights and price", async () => {
-    const D = await getPlannerData();
-    for (const t of Object.values(D.trips)) {
-      const td = (await getTripDetail(t.slug)) as TripDetail;
-      for (const [feel, change] of [[["tea", "hist"], 2], [["wild"], -1]] as [Answers["feel"], number][]) {
-        // The trip page prices a honeymoon trip as a honeymoon, as Kotiya does for Honeymooners (the only group it offers them to).
-        const a = ask(t, change, feel, /honeymoon/.test(t.slug) ? { who: "honeymoon" } : {}), want = t.nights + nightsDelta(a, t), d = derive(td, planFromQuery(td, planQuery(a, t, D.things).toString()));
-        expect(d.nights, `${t.slug} ${change}`).toBe(want);
-        expect(d.price.total, `${t.slug} ${change}`).toBe(planPrice(a, t, D.settings, D.prices, D.vehicles).total);
-      }
-    }
-  }, 240_000);
   it("Tea hills +2 on The Classic: nights only at stops with tea things; suggestions are add-ons there", async () => {
     const D = await getPlannerData(), t = D.trips["the-classic"], k = kotiyaNights(ask(t, 2, ["tea"]), t, D.things);
     const teaAt = new Set(t.stays!.filter((s) => s.things.some((x) => x.feelings.includes("calm"))).map((s) => s.place));
@@ -186,14 +105,6 @@ describe("Kotiya's nights by what the guest likes", () => {
   it("the pace check counts the same stops from the stays as from the days", async () => {
     const D = await getPlannerData();
     for (const m of D.match.trips) if (D.trips[m.slug]) expect(paceOf(m.days, m.nights, m.nights, { stays: D.trips[m.slug].stays, ask: { feel: [], ticks: [] } }), m.slug).toEqual(paceOf(m.days, m.nights, m.nights));
-  }, 60_000);
-  it("a shorter trip writes cut by route day; the trip page takes off exactly those nights", async () => {
-    const D = await getPlannerData(), t = D.trips["the-classic"], td = (await getTripDetail("the-classic")) as TripDetail;
-    const a = ask(t, -1, ["wild"]), k = kotiyaNights(a, t), q = planQuery(a, t, D.things);
-    expect(total(k.cut)).toBe(1);
-    expect(q.get("cut")).toBe(Object.entries(k.cut).map(([i, n]) => `${i}:${n}`).join(","));
-    expect(q.get("nd")).toBeNull();
-    expect(derive(td, planFromQuery(td, q.toString())).cutDone).toBe(1);
   }, 60_000);
 });
 

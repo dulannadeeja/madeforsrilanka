@@ -7,7 +7,7 @@ import { RULES } from "@/lib/kotiya-rules";
 export type Day = { dayLabel: string; placeText: string; title: string; effort: "Easy" | "Moderate" | "Hard"; included: string[]; addOns: string[]; note?: string | null;
   /** Things swapped out of this day for the guest's month (Yala in Sep–Oct, swap.ts; Dulan 2026-12-13). */
   swapped?: string[];
-  /** An optional treatment day the guest has not ticked (A Month in the Sun): a beach stay like any other, so it can be shortened (Dulan, 2026-12-13). */
+  /** An optional treatment day the guest has not ticked (A Month in the Sun): a beach stay like any other (Dulan, 2026-12-13). */
   treatOff?: boolean };
 export type Leg = { km: number; minutes: number; passBy?: string | null };
 export type LatLng = [number, number];
