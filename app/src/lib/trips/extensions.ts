@@ -103,18 +103,25 @@ export const extQuery = (picks: ExtPick[]) => picks.map((x) => `${x.kind}:${x.ni
 /**
  * The extensions' stays after the trip (E2): the kinds this trip offers, each once, at most 2, the sea one last (EQ5).
  * Each goes to the first stop of its list that the trip has not slept at, whose thing runs in the guest's month and is
- * not hidden, and that is at most a 6-hour drive from where the guest is (the long-day rule); its nights stay inside
+ * not hidden and not in the trip already, that is at most a 6-hour drive from where the guest is (the long-day rule), and,
+ * for the last stay, at most 6 hours from the airport (checked with Kotiya 2.0's checker, E2c); its nights stay inside
  * both its own range (EQ4) and the stop's. An extension with no such stop is left out. Kotiya 2.0's checker judges
  * the joined trip too (E2c).
  */
-export function extParts(t: ExtData, picks: ExtPick[], own: Record<string, number>, end: string, month?: number): ExtPart[] {
+export function extParts(t: ExtData, picks: ExtPick[], own: Record<string, number>, end: string, month?: number, have: string[] = []): ExtPart[] {
   const offered = extKinds(t.mainFeel), seen = new Set<string>();
   const wanted = picks.filter((x) => offered.includes(x.kind) && !seen.has(x.kind) && (seen.add(x.kind), true));
   const ordered = [...wanted.filter((x) => !SEA_KINDS.includes(x.kind)), ...wanted.filter((x) => SEA_KINDS.includes(x.kind))].slice(0, MAX_EXTENSIONS);
   const parts: ExtPart[] = [], used = new Set(Object.keys(own));
   let at = end;
   const reach = (stop: string) => { const l = leg(at, stop, t.legs, t.coords); return !!l && l.minutes <= DRIVE_LIMIT; };
-  const runs = (id: string | null) => { const x = id ? t.experiences[id] : null; return !id || (!!x && !x.hidden && (month === undefined || !x.months || x.months.includes(month))); };
+  // its thing runs in the month, is not hidden, and is not already in the trip (Kotiya's once-a-trip rule: no second tea factory)
+  const runs = (id: string | null) => {
+    const x = id ? t.experiences[id] : null;
+    return !id || (!!x && !x.hidden && !have.includes(id) && (month === undefined || !x.months || x.months.includes(month)));
+  };
+  // the way home: the last stay is at most a 6-hour drive from the airport (E2c: Ella is 7 hours, too far for the last day)
+  const home = (stop: string) => { const l = leg(stop, "airport", t.legs, t.coords); return !!l && l.minutes <= DRIVE_LIMIT; };
   const range = (kind: ExtKind, stop: string) => {
     const k = EXT_NIGHTS[kind], s = t.stopNights?.[stop];
     return { min: Math.max(k.min, s?.min ?? 1), max: Math.min(k.max, s?.max ?? k.max) };
@@ -139,12 +146,19 @@ export function extParts(t: ExtData, picks: ExtPick[], own: Record<string, numbe
       for (const c of coast) { used.add(c.stop); parts.push(c); }
       continue;
     }
-    const c = EXT_STOPS[pick.kind].find((s) => !used.has(s.stop) && runs(s.thing) && reach(s.stop) && range(pick.kind, s.stop).min <= range(pick.kind, s.stop).max);
+    const last = pick === ordered[ordered.length - 1];
+    const c = EXT_STOPS[pick.kind].find((s) => !used.has(s.stop) && runs(s.thing) && reach(s.stop) && (!last || home(s.stop))
+      && range(pick.kind, s.stop).min <= range(pick.kind, s.stop).max);
     if (!c) continue;
     const r = range(pick.kind, c.stop);
     parts.push({ kind: pick.kind, stop: c.stop, nights: Math.min(Math.max(pick.nights, r.min), r.max), thing: c.thing });
     used.add(c.stop);
     at = c.stop;
+  }
+  // a coast extension that could not be placed leaves a land one last: it must reach the airport too
+  while (parts.length && !home(parts[parts.length - 1].stop)) {
+    const k = parts[parts.length - 1].kind;
+    while (parts.length && parts[parts.length - 1].kind === k) parts.pop();
   }
   return parts;
 }

@@ -107,7 +107,7 @@ describe("extension stays after the trip (E2b)", () => {
   it("no extension of the trip's own kind; a beach trip can still add wildlife", async () => {
     const { d } = await view("beach-romance", "ext=coast:4,wild:2");
     expect(d.ext.map((x) => x.kind)).toEqual(["wild"]);
-    expect((await view("wildlife-whales", "ext=wild:2,hill:2")).d.ext.map((x) => x.kind)).toEqual(["hill"]);
+    expect((await view("wildlife-whales", "ext=wild:2,coast:4")).d.ext.map((x) => x.kind)).toEqual(["coast"]);
   });
 
   it("a stop the trip already sleeps at, a thing shut that month or a drive over 6 hours is not taken; nothing fits: left out", async () => {
@@ -117,6 +117,15 @@ describe("extension stays after the trip (E2b)", () => {
     const t = await trip("the-classic");
     expect(extParts(t, [{ kind: "wild", nights: 2 }], { udawalawe: 1 }, "galle", 8)).toEqual([]); // Yala shuts in September
     expect(extParts(t, [{ kind: "wild", nights: 2 }], { udawalawe: 1 }, "galle", 0).map((x) => x.stop)).toEqual(["yala"]);
+  });
+
+  // E2c: found by Kotiya 2.0's checker (onceATrip, dayLimit) on every trip and month
+  it("a thing the trip already has is not taken again; the last stay is at most 6 hours from the airport", async () => {
+    const t = await trip("the-classic");
+    expect(extParts(t, [{ kind: "wild", nights: 2 }], {}, "galle", 0, ["udawalawe"]).map((x) => x.stop)).toEqual(["yala"]);
+    // Ella is 7 hours from the airport: fine before a Coastal Living stay, not as the last stay
+    expect(extParts(t, [{ kind: "hill", nights: 2 }], {}, "mirissa", 0)).toEqual([]);
+    expect(extParts(t, [{ kind: "hill", nights: 2 }, { kind: "coast", nights: 4 }], {}, "mirissa", 0).map((x) => x.stop)).toEqual(["ella", "ahangama"]);
   });
 
   it("at most 2 extensions, the sea one last, each kind once", async () => {

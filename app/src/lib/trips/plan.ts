@@ -161,7 +161,7 @@ export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   const east = isEast(t.seasonType, p.variant);
   // Extensions (E2): after the trip's last stay, before any beach nights; tidied to what fits (extParts), so the link,
   // the nights and the price agree. A Coastal Living extension is the trip's one sea extension: no beach nights then (EQ5).
-  const ext = p.ext?.length ? extParts(t, p.ext, stayNights(days), rows[rows.length - 1]?.to ?? "airport", p.mon) : [];
+  const ext = p.ext?.length ? extParts(t, p.ext, stayNights(days), rows[rows.length - 1]?.to ?? "airport", p.mon, days.flatMap((d) => d.included)) : [];
   if (p.ext?.length) {
     const kinds = [...new Set(ext.map((x) => x.kind))] as ExtPick["kind"][];
     const picks = kinds.map((kind) => ({ kind, nights: ext.filter((x) => x.kind === kind).reduce((a, x) => a + x.nights, 0) }));
