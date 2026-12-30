@@ -1,4 +1,5 @@
 "use client";
+import { LEVELS } from "@/lib/trips/tiles";
 import { useMoney } from "@/lib/pricing/useMoney";
 import Image from "next/image";
 import Link from "next/link";
@@ -63,8 +64,8 @@ function say(tp: PlanT, s: Step, a: Answers, month: (m: number) => string, solo 
 
 /** Kotiya, the trip planner (website/kotiya-plan.md; mockup #plan): one question at a time, then one ready trip with every price. No sign-up. */
 /** From the server (plan/page.tsx): Simple solo cost a night (sample prices), each ready trip's nights, each hotel level's room night. */
-export type PlannerWire = { soloNight: number; tripNights: Record<string, number>; hotelNight: Record<"Simple" | "Boutique" | "Luxury", number> };
-export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: string; feel?: string; trip?: string; want?: string; mon?: string } }) {
+export type PlannerWire = { soloNight: number; hotelNight: Record<"Simple" | "Boutique" | "Luxury", number> };
+export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: string; feel?: string; want?: string; mon?: string; level?: string } }) {
   // The page sends each stay's things without feelings and popularity (smaller); they come back from `things` here.
   // The few numbers the questions need, from the server (plan/page.tsx): the solo cost line, a trip page's nights, hotel prices.
   const tp = useTranslations("Plan"), tl = useTranslations("Levels"), ty = useTranslations("YourTrip"), tr = useTranslations("Kotiya2"), tk = useTranslations("Trip.Make"), months = useMonths();
@@ -100,7 +101,9 @@ export function Planner({ wire, preset }: { wire: PlannerWire; preset: { who?: s
     const a: Answers = cleanAnswers(readAnswers()), who = preset.who && WHO_KEY[preset.who];
     let changed = false;
     if (who && a.who === undefined) { a.who = who; changed = true; }
-    if (preset.trip && a.len === undefined && wire.tripNights[preset.trip]) { a.len = wire.tripNights[preset.trip]; changed = true; }
+    // A ready trip's "Build your own trip" link (switchover S7c, Dulan 2026-12-30): its hotel level; never its nights
+    const level = LEVELS.find((l) => l === preset.level);
+    if (level && a.level === undefined) { a.level = level; changed = true; }
     // Home "When?" (Dulan, 2026-12-05): the season chip's first month; the guest can change it here.
     const mon = Number(preset.mon);
     if (preset.mon && Number.isInteger(mon) && mon >= 0 && mon <= 11 && a.mon === undefined) { a.mon = mon; changed = true; }

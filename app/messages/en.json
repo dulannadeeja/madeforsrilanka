@@ -997,7 +997,7 @@
     "hotels": "Hotels",
     "seeDetails": "See details",
     "routeMap": "Route map of {name}",
-    "makeItYours": "Make it yours",
+    "makeItYours": "Extend your trip",
     "safety": "Safety and what if: our rules",
     "whatsapp": "Ask us on WhatsApp",
     "nights": "{n, plural, one {# night} other {# nights}}",
@@ -1015,8 +1015,8 @@
       "bestMonths": "Best months: {months}",
       "route": "Route",
       "highlights": "Highlights",
-      "kotiya": "Tell Kotiya who's coming and when, and get this trip set up for you.",
-      "planKotiya": "Plan with Kotiya",
+      "kotiya": "Short on time, or want something different? Kotiya builds a new trip around your days, with what you like about this one.",
+      "planKotiya": "Build your own trip with Kotiya",
       "stats": {
         "nights": "nights",
         "stops": "stops on the map",
@@ -1036,7 +1036,7 @@
       "adultsKids": "{adults, plural, one {# adult} other {# adults}}, {kids, plural, one {# child} other {# children}}",
       "people": "{n, plural, one {# person} other {# people}}",
       "ownHotels": "your own hotels",
-      "bookLong": "Make it yours and book",
+      "bookLong": "Extend your trip and book",
       "book": "Book"
     },
     "Info": {

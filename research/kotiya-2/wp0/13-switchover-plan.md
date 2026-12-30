@@ -63,10 +63,10 @@ Source: `research/kotiya-2/ready-trips-and-kotiya-chatgpt-2026-12-30.md` (advice
 
 | Step | What | Waits on |
 | --- | --- | --- |
-| S7c | Trip page Kotiya box: "Short on time, or want something different?" opens the planner with this trip's feelings, the guest's group, hotel level and month, but **not** its nights; Kotiya 2.0 builds a new trip and is not held to this route | RQ1 |
+| S7c | Trip page: "Make it yours" is renamed "Extend your trip" and the Kotiya box "Build your own trip with Kotiya" (RQ2). Kotiya box: "Short on time, or want something different?" opens the planner with this trip's feelings, the guest's group, hotel level and month, but **not** its nights; Kotiya 2.0 builds a new trip and is not held to this route. **Built 2026-12-30** (`feat/kotiya-2-s7c-trip-link`) | — |
 | S8 | As above: delete Kotiya 1 | — |
-| E1 | Mark each ready trip's fixed parts in the data (stops, order, own nights, fixed things) and where an extension may join (before, after, at a stop) | RQ3, RQ4 |
-| E2 | Extensions as small modules from Kotiya 2.0's knowledge (wildlife, hill country, wellness, Coastal Living); each joined trip checked by Kotiya 2.0's checker (roads, season, nights at a stop, pace); only extensions that pass are shown, with the reason | E1, RQ3 |
+| E1 | Mark each ready trip's fixed parts in the data (stops, order, own nights, fixed things) and that extensions join only after the trip (RQ4) | RQ3, RQ4 |
+| E2 | Extensions as small modules from Kotiya 2.0's knowledge (all four at once, RQ3: wildlife, hill country, wellness, Coastal Living; Coastal Living as an extension before its own page, RQ5); each joined trip checked by Kotiya 2.0's checker (roads, season, nights at a stop, pace); only extensions that pass are shown, with the reason | E1, RQ3 |
 | E3 | Price: the extension's nights, car days and tickets at the ready trip rates (SQ2), shown as "Trip" + "Extension" = total | E2; money review |
 | E4 | Trip page buttons and wording for extensions | RQ2, E2 |
 
@@ -76,8 +76,8 @@ Questions for Dulan, one at a time:
 
 | # | Question | Recommended |
 | --- | --- | --- |
-| RQ1 | The trip page's Kotiya box: change it to "Short on time, or want something different?" and carry the trip's feelings, not its nights (S7c)? | Yes, small, before S8 |
-| RQ2 | The buttons: rename "Make it yours" to "Extend your trip" and the Kotiya box to "Build your own trip with Kotiya"? | Yes, but only when E2 is built |
-| RQ3 | Which extensions first? | Wildlife (2–3 nights) and hill country (2–3 nights), next to today's beach nights |
-| RQ4 | Where may an extension go? | Before or after the trip only, at first; inside the trip later |
-| RQ5 | Coastal Living: keep the 2026-12-18 order (its own page first), and later offer it as an extension too? | Yes |
+| RQ1 | The trip page's Kotiya box: change it to "Short on time, or want something different?" and carry the trip's feelings, not its nights (S7c)? | Yes, small, before S8. **Answered 2026-12-30: yes, before S8** |
+| RQ2 | The buttons: rename "Make it yours" to "Extend your trip" and the Kotiya box to "Build your own trip with Kotiya"? | Yes, but only when E2 is built. **Answered 2026-12-30: change them now** (with S7c) |
+| RQ3 | Which extensions first? | Wildlife (2–3 nights) and hill country (2–3 nights), next to today's beach nights. **Answered 2026-12-30: all four at once** (wildlife, hill country, wellness, Coastal Living) |
+| RQ4 | Where may an extension go? | Before or after the trip only, at first; inside the trip later. **Answered 2026-12-30: after only** |
+| RQ5 | Coastal Living: keep the 2026-12-18 order (its own page first), and later offer it as an extension too? | Yes. **Answered 2026-12-30: extension first, its own page later** (changes the 2026-12-18 order) |
