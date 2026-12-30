@@ -162,22 +162,31 @@ function Tail({ label, title, line }: { label: string; title: string; line: stri
 }
 
 /** The drive on the last day: to the airport, or a short one to the airport hotel when flying on. */
-export function homeDrive({ rows, beachParts, plan, t }: Pick<ReturnType<typeof useTrip>, "rows" | "beachParts" | "plan" | "t">) {
-  const last = beachParts[beachParts.length - 1]?.[0] ?? rows[rows.length - 1]?.to ?? "airport";
+export function homeDrive({ rows, ext, beachParts, plan, t }: Pick<ReturnType<typeof useTrip>, "rows" | "ext" | "beachParts" | "plan" | "t">) {
+  const last = beachParts[beachParts.length - 1]?.[0] ?? lastStay({ rows, ext });
   return plan.fly ? { km: 15, minutes: 20 } : leg(last, "airport", t.legs, t.coords);
 }
 
+/** Where the guest sleeps before any beach nights: the last extension stay, else the trip's last stop (E2). */
+export const lastStay = ({ rows, ext }: Pick<ReturnType<typeof useTrip>, "rows" | "ext">) => ext[ext.length - 1]?.stop ?? rows[rows.length - 1]?.to ?? "airport";
+
 /** Days 1–3 open to read; "See N more days" shows the rest. Beach nights, the airport night and the flight home come last. */
 export function DayList() {
-  const T = useTrip(), { rows, nights, beach, beachParts, east, plan, departure, t } = T;
+  const T = useTrip(), { rows, ext, nights, beach, beachParts, east, plan, departure, t } = T;
   const [all, setAll] = useState(false), td = useTranslations("Trip.Days"), tdr = useTranslations("Drive");
   const show = 3, more = rows.length > show && !all;
   const shown = rows.slice(0, show).reduce((a, r) => a + (dayLength(r.dayLabel) || 1), 0), left = nights + 1 - shown;
-  const last = rows[rows.length - 1]?.to ?? "airport", onward = plan.fly, home = homeDrive(T);
+  const last = lastStay(T), onward = plan.fly, home = homeDrive(T);
   return (
     <div className="rounded-[24px] bg-card px-5 py-1">
       {(more ? rows.slice(0, show) : rows).map((r) => <DayRow key={r.i + r.dayLabel} r={r} />)}
       {!more && <>
+        {/* Extensions after the trip (E2): each stay, before any beach nights */}
+        {ext.map((x, i) => {
+          const range = `${x.first}${x.nights > 1 ? "–" + (x.first + x.nights - 1) : ""}`, from = placeName(t, i ? ext[i - 1].stop : rows[rows.length - 1]?.to ?? "airport");
+          return <Tail key={x.stop} label={td("extLabel", { range })} title={td("extTitle", { kind: x.kind, place: placeName(t, x.stop), n: x.nights })}
+            line={td("withBreakfast", { text: x.thing && t.experiences[x.thing] ? td("extWith", { from, thing: t.experiences[x.thing].name }) : td("extFrom", { from }) })} />;
+        })}
         {/* Extra beach nights: at most 6 in one beach hotel, then a second beach (Dulan, 2026-12-11) */}
         {beachParts.map(([place, n], i) => {
           const first = nights - beach + 1 + beachParts.slice(0, i).reduce((a, x) => a + x[1], 0), range = `${first}${n > 1 ? "–" + (first + n - 1) : ""}`;

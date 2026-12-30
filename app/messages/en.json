@@ -1007,6 +1007,10 @@
       "easier": "<b>Easier choice for you:</b> {alt}.",
       "easierDefault": "a gentle morning nearby, chosen with your driver-guide",
       "easy": "Easy",
+      "extLabel": "Day {range} · Added after your trip",
+      "extTitle": "{kind, select, wild {Wildlife} hill {Hill country} well {Wellness} other {Coastal Living}} in {place}: {n, plural, one {# night} other {# nights}}",
+      "extFrom": "Drive from {from}",
+      "extWith": "Drive from {from} · {thing} included",
       "beachLabel": "Day {range} · Beach at the end",
       "beachTitle": "{n} extra nights by the sea",
       "beachLabel2": "Day {range} · A second beach",
@@ -1068,6 +1072,8 @@
       "moreThis": "More about this"
     },
     "Make": {
+      "splitTrip": "Trip",
+      "splitExt": "Extensions",
       "levelNote": {
         "Simple": "Clean 3-star hotels, a pool where possible.",
         "Boutique": "Small hotels with character, most with a pool.",
@@ -1108,6 +1114,17 @@
       "east": "On the east coast, dry from June to September.",
       "south": "In the south, near Mirissa or Galle.",
       "beachFull": "The beaches on this trip are full: at most 6 nights in one hotel.",
+      "ext": {
+        "title": "Add a stay after your trip",
+        "upTo": "Up to 2 stays. A stay by the sea always comes last.",
+        "name": "{kind, select, wild {Wildlife} hill {Hill country} well {Wellness} other {Coastal Living}}",
+        "line": "{kind, select, wild {Nights near the park at {place}, one safari included} hill {Nights in the hills at {place}, one visit included} well {Nights by the sea at {place}, one Ayurveda treatment each night} other {Quiet beach nights, starting at {place}}}",
+        "month": "Not in {month}",
+        "far": "Too far from where this trip ends",
+        "full": "Up to 2 stays",
+        "group": "Nights: {kind, select, wild {Wildlife} hill {Hill country} well {Wellness} other {Coastal Living}}",
+        "coastBeach": "Coastal Living takes the place of beach nights."
+      },
       "easy": "Easy walking only: no climbs or long stairs",
       "easyNote": "Hard days now show an easier choice. Tell us about any other needs when you book.",
       "land": "Long flight? Start with a rest night near the airport (+{price})",
@@ -2136,6 +2153,7 @@
     "needVegan": "Vegan or vegetarian food",
     "needPool": "Need a pool: we check each hotel",
     "addedNights": "Added nights: {list}",
+    "ext": "Added after the trip (nights): {list}",
     "longDay": "Long day: {day}, about {hours} h (from the guest's changes)",
     "clash": "Does not fit its day: {name} ({day}); we will suggest a change"
   },
@@ -2205,6 +2223,7 @@
     "eastCoast": "The east coast",
     "southCoast": "The south coast",
     "seaNights": "{n, plural, one {# extra night} other {# extra nights}} by the sea",
+    "extNights": "{kind, select, wild {Wildlife} hill {Hill country} well {Wellness} other {Coastal Living}}: {n, plural, one {# night} other {# nights}}",
     "airport": "The airport",
     "flyOn": "Short drive to the airport for your onward flight",
     "flyHome": "Drive to the airport for your flight",

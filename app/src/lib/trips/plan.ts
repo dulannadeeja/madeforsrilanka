@@ -1,9 +1,10 @@
 /** A trip plan (the guest's choices) → days, stays and the price. Used by the trip page in the browser and by booking on the server. */
-import { costModelOn, withMargin, experiencePrice, ticketCost, get, hotelAdjustment, peakNights, priceTrip, rooms as roomCount, heads as headCount, type HotelLevel, type TripPlan } from "@/lib/pricing";
+import { costModelOn, withMargin, experiencePrice, ticketCost, get, hotelAdjustment, peakNights, priceTrip, rooms as roomCount, heads as headCount, type HotelLevel, type TicketPrice, type TripPlan } from "@/lib/pricing";
 import { RULES } from "@/lib/kotiya-rules";
 import { tripCost, tripTickets } from "./cost-info";
-import { addNights, canLand, landFirst, beachPlan, beachRoom, dayPlaces, isDeparture, isEast, stayNights, stopNumbers, untreated, type Day } from "@/lib/trips/days";
-import { dayLoad, longer, type DayLoad, type LoadData } from "@/lib/trips/day-load";
+import { EXT_NIGHTS, MAX_EXTENSIONS, extKinds, extParts, extQuery, readExt, type ExtPart, type ExtPick } from "@/lib/trips/extensions";
+import { addNights, canLand, landFirst, beachPlan, beachRoom, dayPlaces, isDeparture, isEast, leg, stayNights, stopNumbers, untreated, type Day } from "@/lib/trips/days";
+import { DRIVE_LIMIT, dayLoad, longer, type DayLoad, type LoadData } from "@/lib/trips/day-load";
 import { orderDay, type Clash, type Placed } from "@/lib/trips/day-order";
 import type { TripDetail } from "@/lib/data/trip";
 import { LEVELS, NEEDS, type Need } from "./tiles";
@@ -23,6 +24,7 @@ export type Plan = {
   swap?: string[]; // things swapped for the guest's month, from Kotiya's link (`swap=yala`: Udawalawe instead, Sep–Oct; swap.ts, Dulan 2026-12-13)
   mon?: number; // the guest's month (0–11) from Kotiya's link: day words by month (month-words.ts; Dulan, 2026-12-14)
   land?: boolean; // Soft Landing (Dulan, 2026-12-15): a first night in Negombo, by the airport, before Day 1; +1 night, priced like an added night
+  ext?: ExtPick[]; // extensions after the trip (`ext=wild:2,coast:4`; E2, Dulan 2026-12-30, EQ1–EQ9): where they go is extParts' choice
   needs?: Need[]; // told in the planner (Dulan, 2026-12-06): step-free room, vegan food, a pool. No price change; the crew asks each hotel
 };
 
@@ -63,6 +65,8 @@ export function planFromQuery(t: TripDetail, search: string): Plan {
   if (q.get("up") === "1") p.up = true;
   const variant = q.get("route"); if (variant && t.routes.some((r) => r.variant === variant)) p.variant = variant;
   if (q.get("land") === "1" && canLand(t.routes.find((r) => r.variant === p.variant)?.days ?? [])) p.land = true; // not where Day 1 already sleeps by the airport
+  // Extensions (E2b; the wellness one since its daily treatment is priced, E3)
+  const ext = readExt(q.get("ext")); if (ext.length) p.ext = ext;
   const style = q.get("style"); if (style && ["Couple", "Family", "Honeymoon", "Friends", "Solo"].includes(style)) p.style = style as Style;
   // Swapped things (Yala in Sep–Oct, Dulan 2026-12-13): only ones the chosen route includes and that can swap.
   const sw = swapIds(t.routes.find((r) => r.variant === p.variant)?.days ?? []).filter((id) => (q.get("swap") ?? "").split(",").includes(id)); if (sw.length) p.swap = sw;
@@ -95,14 +99,17 @@ export function planToQuery(p: Plan) {
   if (p.variant !== "main") q.set("route", p.variant);
   if (p.adds.length) q.set("adds", p.adds.join(","));
   if (p.drop.length) q.set("drop", p.drop.join(","));
+  if (p.ext?.length) q.set("ext", extQuery(p.ext));
   if (p.swap?.length) q.set("swap", p.swap.join(","));
   const hs = Object.entries(p.hs).map(([k, v]) => `${k}:${v}`).join(","); if (hs) q.set("hs", hs);
   const xn = Object.entries(p.xn ?? {}).filter(([, n]) => n > 0).map(([k, n]) => `${k}:${n}`).join(","); if (xn) q.set("xn", xn);
   return q;
 }
 
-/** Nights the guest added: at stops, and the Soft Landing night by the airport (Dulan, 2026-12-15). */
-export const addedNights = (p: Pick<Plan, "xn" | "land">) => Object.values(p.xn ?? {}).reduce((a, n) => a + n, 0) + (p.land ? 1 : 0);
+/** Nights the guest added: at stops, the Soft Landing night by the airport (Dulan, 2026-12-15) and the extensions' nights
+ * (E2, priced like added nights). derive tidies `ext` first, so every count after it agrees. */
+export const addedNights = (p: Pick<Plan, "xn" | "land" | "ext">) =>
+  Object.values(p.xn ?? {}).reduce((a, n) => a + n, 0) + (p.land ? 1 : 0) + (p.ext ?? []).reduce((a, x) => a + x.nights, 0);
 
 /** The things a day holds as the plan has it: included ones not removed, and extras the guest added (each on the first day that offers it). */
 function thingsByDay(days: Day[], o: { drop?: string[]; adds?: string[] }) {
@@ -110,16 +117,17 @@ function thingsByDay(days: Day[], o: { drop?: string[]; adds?: string[] }) {
   return days.map((d) => [...d.included.filter((id) => !o.drop?.includes(id)), ...d.addOns.filter((id) => o.adds?.includes(id) && !seen.has(id) && (seen.add(id), true))]);
 }
 
-export function toTripPlan(t: TripDetail, p: Plan, stay: Record<string, number>, days?: Day[], east = false, peak = 0): TripPlan {
+export function toTripPlan(t: TripDetail, p: Plan, stay: Record<string, number>, days?: Day[], east = false, peak = 0, ext: ExtPart[] = []): TripPlan {
   const base: TripPlan = { adults: p.adults, childAges: p.kids, rooms: p.rooms ?? undefined, level: p.level };
-  const r = roomCount(base);
+  const r = roomCount(base), things = extThings(t, ext);
   return { ...base, beachNights: Math.max(0, p.nd), stopNights: addedNights(p), upgrade4x4: p.up, honeymoon: p.style === "Honeymoon",
-    ayurvedaAddon: p.ayx && !t.treatment, treatment: treatmentFor(t, t.treatment, p.ayx), ownHotels: p.own, addOnIds: p.adds,
+    ayurvedaAddon: p.ayx && !t.treatment, treatment: treatmentFor(t, t.treatment, p.ayx), ownHotels: p.own, addOnIds: [...p.adds, ...things.added],
     removed: p.drop.map((id) => t.tickets?.[id] ?? t.lockedTickets?.[id]).filter((k) => k !== undefined),
     // Tickets: each included activity kept, at our cost (decisions.md 2026-12-11); Christmas–New Year nights, known only at Book (peak.ts)
-    tickets: tripTickets(days ?? [], { ...t.tickets, ...t.lockedTickets }, p.drop), ...(peak ? { peakNights: peak } : {}), hotelAdjustmentUsd: p.own ? 0 : hotelAdjustment(stay, p.hs, p.level, r, t.settings),
+    // an extension's own thing (a safari, the Nine Arches) is included: its ticket too (E2), else its "On your trip" price
+    tickets: [...tripTickets(days ?? [], { ...t.tickets, ...t.lockedTickets }, p.drop), ...things.tickets], ...(peak ? { peakNights: peak } : {}), hotelAdjustmentUsd: p.own ? 0 : hotelAdjustment(stay, p.hs, p.level, r, t.settings),
     // Cost model (decisions.md 2026-12-04): this plan's km and kept tickets
-    ...(costModelOn(t.settings) && days ? { cost: tripCost(days, { data: t.costData, adds: p.adds, drop: p.drop, beachNights: Math.max(0, p.nd), east, stay, perStop: p.own ? {} : p.hs }) } : {}) };
+    ...(costModelOn(t.settings) && days ? { cost: tripCost(days, { data: t.costData, adds: p.adds, drop: p.drop, beachNights: Math.max(0, p.nd), east, stay, perStop: p.own ? {} : p.hs, ext }) } : {}) };
 }
 
 /** The route days for this plan: an optional treatment the guest has not ticked is a beach stay like any other (Dulan, 2026-12-13); its nights stay (S7b). */
@@ -151,16 +159,36 @@ export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   const P = dayPlaces(days), N = stopNumbers(route.placeIds, days);
   const rows: Row[] = (dep ? days.slice(0, -1) : days).map((d, i) => ({ ...d, from: P[i][0], to: P[i][1], stop: N[i], i, }));
   const east = isEast(t.seasonType, p.variant);
-  /** The most beach nights the guest can add: 6 a beach, at most 14 (Dulan, 2026-12-14). A hand-made link can't ask for more (review 2026-12-14). */
-  const seaMax = Math.min(14, beachRoom(stayNights(days), east));
-  if (p.nd > seaMax) p = { ...p, nd: seaMax };
+  // Extensions (E2): after the trip's last stay, before any beach nights; tidied to what fits (extParts), so the link,
+  // the nights and the price agree. A Coastal Living extension is the trip's one sea extension: no beach nights then (EQ5).
+  const ext = p.ext?.length ? extParts(t, p.ext, stayNights(days), rows[rows.length - 1]?.to ?? "airport", p.mon, [...days.flatMap((d) => d.included), ...p.adds]) : []; // an extra the guest added is not taken again (money review)
+  if (p.ext?.length) {
+    const kinds = [...new Set(ext.map((x) => x.kind))] as ExtPick["kind"][];
+    const picks = kinds.map((kind) => ({ kind, nights: ext.filter((x) => x.kind === kind).reduce((a, x) => a + x.nights, 0) }));
+    p = { ...p, ext: picks.length ? picks : undefined };
+  }
+  const coastExt = ext.some((x) => x.kind === "coast");
+  /** The most beach nights the guest can add: 6 a beach, at most 14 (Dulan, 2026-12-14). A hand-made link can't ask for more (review 2026-12-14).
+   * A beach trip offers none: no extension of a trip's own kind (EQ1, EQ3, Dulan 2026-12-30). */
+  const seaMax = extKinds(t.mainFeel).includes("beach") && !coastExt ? Math.min(EXT_NIGHTS.beach.max, beachRoom(stayNights(days), east)) : 0;
+  // beach nights after a land extension: only when the first beach is at most a 6-hour drive from its stay (money review:
+  // Udawalawe to Trincomalee is over 8 hours)
+  const toBeach = ext.length && p.nd > 0 ? leg(ext[ext.length - 1].stop, beachPlan(stayNights(days), p.nd, east)[0]?.[0] ?? "airport", t.legs, t.coords) : null;
+  const seaOk = !toBeach || toBeach.minutes <= DRIVE_LIMIT;
+  if (p.nd > seaMax || !seaOk) p = { ...p, nd: seaOk ? seaMax : 0 };
   const beach = Math.max(0, p.nd);
-  const stay = stayNights(days, { beachNights: beach, east, flyOn: p.fly });
+  const stay = ext.length ? withExt(stayNights(days, { beachNights: beach, east }), ext, beach > 0 ? beachPlan(stayNights(days), beach, east) : [], p.fly)
+    : stayNights(days, { beachNights: beach, east, flyOn: p.fly });
   /** Extra beach nights by place, in order (at most 6 in one beach hotel, Dulan 2026-12-11). */
   const beachParts = beach > 0 ? beachPlan(stayNights(days), beach, east) : [];
   const pp = hardIds.length ? { ...p, drop: [...p.drop, ...hardIds] } : p; // for the price only
-  const tp = toTripPlan(t, pp, stay, days, east, peakNights(arrival, t.nights + p.nd + addedNights(p)));
+  const tp = toTripPlan(t, pp, stay, days, east, peakNights(arrival, t.nights + p.nd + addedNights(p)), ext);
   const price = priceTrip(tp, t.nights, t.settings, t.prices);
+  // "Trip" + "Extensions" = total (SQ2, E3): the extensions are what the same plan costs more with them, so the two
+  // always add up to the total, rounding included
+  const tripOnly = ext.length ? priceTrip(toTripPlan(t, { ...pp, ext: undefined }, stayNights(days, { beachNights: beach, east, flyOn: p.fly }), days, east,
+    peakNights(arrival, t.nights + p.nd + addedNights({ ...p, ext: undefined }))), t.nights, t.settings, t.prices).total : price.total;
+  const split = ext.length ? { trip: tripOnly, ext: price.total - tripOnly } : null;
   const h = headCount(tp), r = roomCount(tp);
   const nights = t.nights + p.nd + addedNights(p);
   // Day length (decisions.md 2026-12-06): each day as the guest has it, against the same day as we planned it.
@@ -177,7 +205,7 @@ export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
     return orderDay(r, nowT[i].filter((id) => !added.includes(id)), added, ld as Parameters<typeof orderDay>[3]);
   });
   /** Per-person price for a whole-trip hotel level (hotels changed one by one are left out). */
-  const levelPrice = (level: HotelLevel) => priceTrip(toTripPlan(t, { ...pp, level, hs: {} }, stay, days, east, 0), t.nights, t.settings, t.prices).perPerson;
+  const levelPrice = (level: HotelLevel) => priceTrip(toTripPlan(t, { ...pp, level, hs: {} }, stay, days, east, 0, ext), t.nights, t.settings, t.prices).perPerson;
   const full = p.land ? landFirst(addNights(route.days, p.xn ?? {})) : addNights(route.days, p.xn ?? {}); // the beach price is for the full-length trip, with any added nights
   const beachExtra = priceTrip(toTripPlan(t, { ...p, nd: 2 }, stayNights(full, { beachNights: 2, east, flyOn: p.fly }), full, east, 0), t.nights, t.settings, t.prices).total
     - priceTrip(toTripPlan(t, { ...p, nd: 0 }, stayNights(full, { east, flyOn: p.fly }), full, east, 0), t.nights, t.settings, t.prices).total;
@@ -196,6 +224,79 @@ export function derive(t: TripDetail, p: Plan, arrival: string | null = null) {
   const nightPrice = (place: string) => np.get(place) ?? np.set(place, derive(t, { ...p, xn: { ...xn, [place]: (xn[place] ?? 0) + 1 } }).price.total - price.total).get(place)!;
   /** What the Soft Landing night adds to the total (Dulan, 2026-12-15), worked out the same way as an added night. */
   const landPrice = () => (p.land ? price.total - derive(t, { ...p, land: false }).price.total : derive(t, { ...p, land: true }).price.total - price.total);
-  return { land: !!p.land, landOk, landPrice, seaMax, route, rows, departure: dep ? days[days.length - 1] : null, east, beach, beachParts, stay, price, heads: h, rooms: r, nights,
+  /** The extensions' stays, each with its first day number: after the trip's own nights, before any beach nights. */
+  let firstExt = nights - beach - ext.reduce((a, x) => a + x.nights, 0) + 1;
+  const extDays: (ExtPart & { first: number })[] = ext.map((x) => { const r = { ...x, first: firstExt }; firstExt += x.nights; return r; });
+  // the extensions and beach nights as tidied here: Book saves these, so a saved link prices the same later (money review)
+  const tidied = { ext: p.ext, nd: p.nd };
+  return { ext: extDays, tidied, split, land: !!p.land, landOk, landPrice, seaMax, route, rows, departure: dep ? days[days.length - 1] : null, east, beach, beachParts, stay, price, heads: h, rooms: r, nights,
     levelPrice, beachExtra, addPrice, dropPrice, drop: p.drop, rate, dep, xn, long, nightPrice, order };
 }
+
+/** The stays with the extensions added; flying on, the last night moves from the last stay (a beach, else the last extension) to the airport. */
+function withExt(stay: Record<string, number>, ext: ExtPart[], beachParts: [string, number][], fly: boolean) {
+  const m = { ...stay };
+  for (const x of ext) m[x.stop] = (m[x.stop] ?? 0) + x.nights;
+  if (fly) {
+    const last = beachParts.length ? beachParts[beachParts.length - 1][0] : ext[ext.length - 1].stop;
+    m[last]--; if (!m[last]) delete m[last];
+    m.airport = (m.airport ?? 0) + 1;
+  }
+  return m;
+}
+
+/**
+ * What the extensions' own things cost (E3): each its ticket, else its "On your trip" price (an extra), once a stay; the
+ * wellness treatment once a night (Dulan 2026-12-30, "One per night"). Kotiya 2.0's copy prices them the same way.
+ */
+export function extThings(t: Pick<TripDetail, "tickets" | "lockedTickets" | "prices">, ext: ExtPart[]) {
+  const tickets: TicketPrice[] = [], added: string[] = [];
+  for (const x of ext) {
+    if (!x.thing) continue;
+    const k = t.tickets?.[x.thing] ?? t.lockedTickets?.[x.thing];
+    for (let i = 0; i < (x.kind === "well" ? x.nights : 1); i++) {
+      if (k) tickets.push(k);
+      else if (t.prices[x.thing]) added.push(x.thing);
+    }
+  }
+  return { tickets, added };
+}
+
+/** One extension the trip page offers (E4): whether it fits, where, its night choices, its price, or why not. */
+export type ExtOffer = {
+  kind: ExtPick["kind"]; picked: boolean; ok: boolean; full: boolean; stop: string | null; nights: number;
+  choices: number[]; price: number | null; reason: "month" | "far" | null;
+};
+
+/**
+ * The extensions "Extend your trip" shows (E4): each kind the trip offers (not its own, not beach nights), tried with
+ * derive so the stop, the nights and the price are exactly what the guest would get. `now` = derive(t, p).
+ */
+export function extOffers(t: TripDetail, p: Plan, now: ReturnType<typeof derive>): ExtOffer[] {
+  const picks = now.tidied.ext ?? [];
+  return EXT_ORDER.filter((k) => extKinds(t.mainFeel).includes(k)).map((kind) => {
+    const picked = picks.some((x) => x.kind === kind), full = !picked && picks.length >= MAX_EXTENSIONS;
+    // 2 stays picked: the others are greyed out, with no price (a third would not be taken)
+    if (full) return { kind, picked, ok: false, full, stop: null, nights: 0, choices: [], price: null, reason: null };
+    const min = EXT_NIGHTS[kind].min, tryP = { ...p, ext: picked ? picks : [...picks, { kind, nights: min }] };
+    const d = picked ? now : derive(t, tryP), mine = d.ext.filter((x) => x.kind === kind);
+    const ok = mine.length > 0;
+    const reason = ok || full ? null : derive(t, { ...tryP, mon: undefined }).ext.some((x) => x.kind === kind) ? "month" : "far";
+    const stop = mine[0]?.stop ?? null;
+    // the nights this kind can take here: its range inside the stop's own; Coastal Living up to what its stops take
+    let choices: number[] = [];
+    if (ok && kind === "coast") {
+      const most = derive(t, { ...tryP, ext: [...picks.filter((x) => x.kind !== kind), { kind, nights: EXT_NIGHTS.coast.max }] }).ext
+        .filter((x) => x.kind === kind).reduce((a, x) => a + x.nights, 0);
+      choices = COAST_CHOICES.filter((n) => n <= most);
+    } else if (ok && stop) {
+      const s = t.stopNights?.[stop], lo = Math.max(min, s?.min ?? 1), hi = Math.min(EXT_NIGHTS[kind].max, s?.max ?? EXT_NIGHTS[kind].max);
+      for (let n = lo; n <= hi; n++) choices.push(n);
+    }
+    return { kind, picked, ok, full, stop, nights: mine.reduce((a, x) => a + x.nights, 0), choices,
+      price: ok && !picked ? d.price.total - now.price.total : null, reason };
+  });
+}
+/** The order "Add a stay after your trip" lists them in (DESIGN.md E4), and Coastal Living's night choices. */
+const EXT_ORDER: ExtPick["kind"][] = ["wild", "hill", "well", "coast"];
+const COAST_CHOICES = [2, 4, 7, 10, 14];

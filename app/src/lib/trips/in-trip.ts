@@ -25,6 +25,12 @@ export function bookedDays(t: TripDetail, plan: Plan, say: SayInTrip): TripDayLi
     const things = [...r.included.filter((id) => !v.drop.includes(id)), ...r.addOns.filter((id) => plan.adds.includes(id))].map(exp);
     L.push({ first: s[0], last: s[1], label: r.dayLabel, place: name(r.to), title: dayTitle(r, plan.mon, say as (k: string) => string), effort: r.effort, things, note: r.note ?? null });
   }
+  // Extensions after the trip (E2), one line per stay, before any beach nights; their own thing is included.
+  for (const x of v.ext) {
+    const last = x.first + x.nights - 1;
+    L.push({ first: x.first, last, label: x.nights > 1 ? say("days", { first: x.first, last }) : say("day", { n: x.first }), place: name(x.stop),
+      title: say("extNights", { kind: x.kind, n: x.nights }), effort: "Easy", things: x.thing ? [exp(x.thing)] : [], note: null });
+  }
   // Extra beach nights, one line per beach (at most 6 nights in one, Dulan 2026-12-11).
   let first = v.nights - v.beach + 1;
   for (const [place, n] of v.beachParts) {

@@ -53,6 +53,7 @@ describe("No Elpitiya (migration 0044)", () => {
       INSERT INTO road_legs (a, b, km, minutes) VALUES ('elpitiya','galle',40,60), ('airport','elpitiya',128,180);
       UPDATE trips SET lead = 'Four days of Ayurveda treatments near our home', start_stops = ARRAY['Our village'] WHERE slug = 'ayurveda-beach';
       UPDATE areas SET line = 'Whales, fort walls, jungle rivers and our home village.' WHERE slug = 'south-coast';
+      UPDATE places SET stop_kind = NULL, coast = NULL WHERE id IN ('ahangama','hiriketiya'); DELETE FROM stop_words WHERE position >= 21; -- 0073's stops (2026-12-30) are not there yet
       UPDATE driver_guides SET home_area = 'Elpitiya', line = 'Knows every waterfall in the south.' WHERE first_name = 'Sample name A';`);
     expect(await snap()).not.toBe(before);
     for (let i = 0; i < 2; i++) await run(pg);
@@ -70,6 +71,7 @@ describe("No Elpitiya (migration 0044)", () => {
     for (const s of readFileSync("src/db/migrations/0060_kotiya2_knowledge.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0060: regions and stay roles for the stops this test rebuilt (Kotiya 2.0)
     for (const s of readFileSync("src/db/migrations/0061_kotiya2_data.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0061: nights, roles and clusters of the stops this test rebuilt (Kotiya 2.0)
     for (const s of readFileSync("src/db/migrations/0062_kotiya2_stop_nights.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0062: the widened stop limits (Dulan, 2026-12-17)
+    for (const s of readFileSync("src/db/migrations/0073_extensions_stops_treatment.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0073: the extension stops and the hotel treatment (Dulan, 2026-12-30)
     expect(await snap()).toBe(before);
     // Nothing names Elpitiya any more, not even the 4 hidden things (their place is "South coast").
     // Every table, so no text is missed.

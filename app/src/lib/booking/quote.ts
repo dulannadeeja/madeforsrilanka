@@ -69,6 +69,8 @@ async function tripQuote(q: URLSearchParams): Promise<Quote | null> {
   const arrival = isoDate(one(q, "from")), plan = planFromQuery(t, q.toString()), s = t.settings;
   const v = derive(costModelOn(s) ? { ...t, prices: await withCosts(t.prices) } : t, plan, arrival);
   const pk = v.price.lines.find((l) => l.key === "hotels")?.peakNights ?? 0;
+  // with extensions, the link as derive tidied it (money review): a saved booking prices the same later
+  const saved = v.ext.length || plan.ext?.length ? { ...plan, ...v.tidied } : plan;
   const o = { heads: v.heads, up: plan.up, level: plan.level, changed: Object.keys(plan.hs).length, kids: plan.kids.length, stayRate: driverStayRate(s) };
   const lines = v.price.lines.map((l) => { const [label, sub] = lineText(l, o); return { label, sub, amount: l.amount }; });
   const kids = plan.kids.length;
@@ -80,12 +82,14 @@ async function tripQuote(q: URLSearchParams): Promise<Quote | null> {
       ...(plan.lang === "German" ? [P("Quote.german")] : []), ...(plan.style === "Honeymoon" ? [P("Quote.honeymoon")] : []), ...(plan.needs ?? []).map((c) => P(({ stepfree: "Quote.needStepfree", vegan: "Quote.needVegan", pool: "Quote.needPool" } as const)[c])),
       // Added nights and long days, for the guest and our crew (decisions.md 2026-12-06)
       ...(Object.keys(v.xn).length ? [P("Quote.addedNights", { list: Object.entries(v.xn).map(([k, n]) => `${t.places[k]?.name ?? k} ${n}`).join(", ") })] : []),
+      // Extensions after the trip (E2b): where the guest sleeps, for the guest and our crew
+      ...(v.ext.length ? [P("Quote.ext", { list: v.ext.map((x) => `${t.places[x.stop]?.name ?? x.stop} ${x.nights}`).join(", ") })] : []),
       ...Object.entries(v.long).map(([i, l]) => P("Quote.longDay", { day: v.rows[+i].dayLabel, hours: Math.round(l.minutes / 30) / 2 })),
       ...v.order.flatMap((o, i) => o.clashes.map((c) => P("Quote.clash", { name: t.experiences[c.id]?.name ?? c.id, day: v.rows[i].dayLabel })))],
     dateLabel: P("Quote.arrive"), minDate: lkDate(14), date: isoDate(one(q, "from")), tripSlug: t.slug,
     // A plan with Christmas nights is another plan, so a price held without them doesn't apply (hold.ts compares the query).
-    query: `trip=${t.slug}&${planToQuery(plan)}${pk ? `&pk=${pk}` : ""}`, own: plan.own, ownStays: plan.own ? Object.entries(v.stay) : [], people: v.heads,
-    childSeat: plan.kids.some((a) => a <= 7), backHref: `/trips/${t.slug}?${planToQuery(plan)}`,
+    query: `trip=${t.slug}&${planToQuery(saved)}${pk ? `&pk=${pk}` : ""}`, own: plan.own, ownStays: plan.own ? Object.entries(v.stay) : [], people: v.heads,
+    childSeat: plan.kids.some((a) => a <= 7), backHref: `/trips/${t.slug}?${planToQuery(saved)}`,
     ...costOf(v.price.lines, lines.map((l) => l.label)),
   };
 }

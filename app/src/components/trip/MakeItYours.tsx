@@ -3,7 +3,7 @@ import { NEEDS } from "@/lib/planner";
 import { useMoney } from "@/lib/pricing/useMoney";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRender } from "@/i18n/useRender";
 import { depositUsd, driverStayRate, get, PEAK_NOTE_MONTHS } from "@/lib/pricing";
@@ -18,10 +18,13 @@ import { LEVELS, planToQuery, type Style } from "./usePlan";
 import { AddTripButton } from "@/components/basket/BasketButtons";
 import { lineText, vehicleText } from "@/lib/trips/lines";
 import { treatmentOptional } from "@/lib/trips/treatment";
+import { extOffers } from "@/lib/trips/plan";
+import { useMonths } from "@/i18n/months";
+import { extKinds } from "@/lib/trips/extensions";
 
 export function PriceLines() {
   const formatMoney = useMoney(); // prices in the visitor's currency
-  const { price, heads, plan, t } = useTrip(), tk = useTranslations("Trip.Make"), r = useRender(formatMoney);
+  const { price, heads, plan, t, split } = useTrip(), tk = useTranslations("Trip.Make"), r = useRender(formatMoney);
   const o = { heads, up: plan.up, level: plan.level, changed: Object.keys(plan.hs).length, kids: plan.kids.length, stayRate: driverStayRate(t.settings) };
   return (
     <div>
@@ -30,6 +33,11 @@ export function PriceLines() {
           <div key={l.key} className="flex items-start justify-between gap-3 border-b border-line py-3"><dt><span className="block">{a}</span><small className="text-small text-mute">{b}</small></dt><dd className="shrink-0 tabular-nums">{formatMoney(l.amount)}</dd></div>
         ); })}
       </dl>
+      {/* "Trip" + "Extensions" = total (E3) */}
+      {split && <dl className="mt-3 grid gap-1 tabular-nums">
+        <div className="flex justify-between"><dt>{tk("splitTrip")}</dt><dd>{formatMoney(split.trip)}</dd></div>
+        <div className="flex justify-between"><dt>{tk("splitExt")}</dt><dd>+ {formatMoney(split.ext)}</dd></div>
+      </dl>}
       <div className="mt-3 flex items-center justify-between rounded-[16px] bg-lime px-4 py-3 text-[22px] font-medium"><span>{tk("total")}</span><span className="tabular-nums" data-total>{formatMoney(price.total)}</span></div>
       <p className="mt-2 text-small text-mute">{tk("aboutPP", { price: formatMoney(price.perPerson) })}</p>
       {/* Christmas–New Year hotel nights are priced at Book, from the arrival date (decisions.md 2026-12-11) */}
@@ -81,16 +89,20 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
           <ChipGroup label={tk("level")} value={P.level} onChange={(v) => set({ level: v, hs: {} })} options={LEVELS.map((v) => ({ value: v, label: tl(v) }))} />
           <Note>{tk(`levelNote.${P.level}`)}</Note></>}
       </Fld>
-      <Fld>
+      {extKinds(t.mainFeel).includes("beach") && <Fld>{/* a beach trip offers no beach nights (EQ1, Dulan 2026-12-30) */}
         <Stepper label={tk("nights")} unit={tk("nightUnit")} hint={T.beach > 0 ? tk("bySea", { n: T.beach }) : undefined} value={nights} min={nights - T.beach} max={nights - P.nd + seaMax} onChange={(v) => setNd(v - (nights - P.nd))} />
         {/* At most 6 nights in one beach (Dulan, 2026-12-14): only the choices the beaches can still take */}
+        {/* Coastal Living takes the place of beach nights (EQ5): then only that note */}
+        {T.ext.some((x) => x.kind === "coast") ? <Note>{tk("ext.coastBeach")}</Note> : <>
         <Check checked={P.nd > 0} disabled={P.nd <= 0 && seaMax < 2} onChange={(v) => setNd(v ? Math.min(2, seaMax) : 0)}>{tk("beach", { price: formatMoney(beachExtra) })}</Check>
         {seaMax < 2 && P.nd <= 0 && <Note>{tk("beachFull")}</Note>}
         <div role="group" aria-label={tk("beachGroup")} className="flex flex-wrap gap-2">
           {[2, 4, 7].filter((n) => n <= seaMax).map((n) => <button key={n} type="button" aria-pressed={P.nd === n} onClick={() => setNd(n)} className={`min-h-[44px] rounded-full px-4 ${P.nd === n ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>{tr("nights", { n })}</button>)}
         </div>
         <Note>{east ? tk("east") : tk("south")}</Note>
-      </Fld>
+        </>}
+      </Fld>}
+      <ExtStays />
       <Fld>
         <Check checked={P.mob} onChange={(v) => set({ mob: v })}>{tk("easy")}</Check>
         {P.mob && <Note>{tk("easyNote")}</Note>}
@@ -138,5 +150,36 @@ export function MakeItYours({ inSheet }: { inSheet?: boolean }) {
       <p className="mt-3 flex items-center justify-center gap-1 text-small"><Icon name="tick" size={16} /><Link href="/safety" className="inline-flex min-h-[44px] items-center underline">{tr("safety")}</Link></p>
       <TalkSheet open={talk} onClose={() => setTalk(false)} />
     </div>
+  );
+}
+
+/** "Add a stay after your trip" (extensions E4, DESIGN.md): a tick box a kind, its night buttons, its price or why not. */
+function ExtStays() {
+  const formatMoney = useMoney(), T = useTrip(), { plan: P, set, t } = T, months = useMonths();
+  const tr = useTranslations("Trip"), te = useTranslations("Trip.Make.ext");
+  const offers = useMemo(() => extOffers(t, P, T), [t, P, T]);
+  if (!offers.length) return null;
+  const picks = T.tidied.ext ?? [];
+  const put = (ext: typeof picks) => set({ ext: ext.length ? ext : undefined });
+  return (
+    <Fld>
+      <Lb>{te("title")}</Lb>
+      <Note>{te("upTo")}</Note>
+      {offers.map((o) => (
+        <div key={o.kind} className="grid gap-2">
+          <Check checked={o.picked} disabled={!o.picked && (!o.ok || o.full)}
+            onChange={(v) => put(v ? [...picks, { kind: o.kind, nights: o.choices[0] }] : picks.filter((x) => x.kind !== o.kind))}>
+            <span>{te("name", { kind: o.kind })}{o.price != null && <span className="tabular-nums"> · +{formatMoney(o.price)}</span>}</span>
+          </Check>
+          {o.ok && o.stop && <Note>{te("line", { kind: o.kind, place: t.places[o.stop]?.name ?? o.stop })}</Note>}
+          {!o.ok && !o.full && <Note>{o.reason === "month" && P.mon != null ? te("month", { month: months.long(P.mon) }) : te("far")}</Note>}
+          {o.full && <Note>{te("full")}</Note>}
+          {o.picked && o.choices.length > 1 && <div role="group" aria-label={te("group", { kind: o.kind })} className="flex flex-wrap gap-2">
+            {o.choices.map((n) => <button key={n} type="button" aria-pressed={o.nights === n} onClick={() => put(picks.map((x) => (x.kind === o.kind ? { ...x, nights: n } : x)))}
+              className={`min-h-[44px] rounded-full px-4 ${o.nights === n ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>{tr("nights", { n })}</button>)}
+          </div>}
+        </div>
+      ))}
+    </Fld>
   );
 }

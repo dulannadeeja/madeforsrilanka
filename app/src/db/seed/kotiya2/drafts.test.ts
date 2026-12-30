@@ -182,7 +182,7 @@ const FEEL_IDS = ["wild", "beach", "hist", "tea", "adv", "loc", "ayur", "coastal
 const FEELING_TO_TAG: Record<string, string> = { wild: "wild", beach: "beach", hist: "hist", calm: "tea", adv: "adv", loc: "loc" }; // experiences.feelings uses "calm" for the Tea hills tile; "rom" has no tile
 const COASTAL_PRIMARY = ["coconut-tree-hill", "hiriketiya", "secret-beach", "thalpe-yoga", "unawatuna-nights", "weligama-surf", "arugam-bay-surf", "galle", "stilt-fishermen", "hikkaduwa-snorkel", "coast-train-colombo-galle", "madu-river"]; // coast things moved to Coastal Living as primary
 // Dulan 2026-12-17 gate: owner overrides of the primary feeling (12 coastal + ayurveda). Everything else keeps the first entry of experiences.feelings.
-const OWNER_PRIMARY: Record<string, string> = { ...Object.fromEntries(COASTAL_PRIMARY.map((id) => [id, "coastal"])), ayurveda: "ayur" };
+const OWNER_PRIMARY: Record<string, string> = { ...Object.fromEntries(COASTAL_PRIMARY.map((id) => [id, "coastal"])), ayurveda: "ayur", "ayurveda-at-hotel": "ayur" }; // the hotel treatment: Dulan 2026-12-30, EQ8
 const NO_PRIMARY_EXCEPTIONS: string[] = []; // live things with empty feelings that get no primary: none today
 const CLIMB_WORDS = /climb|steps|stairs|uphill|steep/i;
 

@@ -1,5 +1,5 @@
 {
-  "_note": "Our stops, the town words in day text, and the things that swap in some months (Dulan, 2026-12-15: in the database; places.stop_kind, coast, extra_nights; table stop_words; experiences.day_swap_to, day_swap_months; migration 0056). This file fills a new database (seed) and the tests; the live database is changed by migration. kind: beach, hill or other. coast: east or south-west (beaches only). extraNights: the order a coast's beaches get extra beach nights. words: town names in day text → stop id, first match wins (keep the order). swaps: to = the thing that takes its place that day (null: it becomes an extra of the day); months 0–11.",
+  "_note": "Our stops, the town words in day text, and the things that swap in some months (Dulan, 2026-12-15: in the database; places.stop_kind, coast, extra_nights; table stop_words; experiences.day_swap_to, day_swap_months; migration 0056). This file fills a new database (seed) and the tests; the live database is changed by migration. kind: beach, hill or other. coast: east or south-west (beaches only). extraNights: the order a coast's beaches get extra beach nights. words: town names in day text → stop id, first match wins (keep the order). swaps: to = the thing that takes its place that day (null: it becomes an extra of the day); months 0–11. Ahangama and Hiriketiya: trip-page stops since 2026-12-30 (Dulan, extensions EQ9; migration 0073), for Coastal Living.",
   "stops": {
     "airport": {
       "kind": "other"
@@ -63,6 +63,14 @@
       "kind": "beach",
       "coast": "east",
       "extraNights": 2
+    },
+    "ahangama": {
+      "kind": "beach",
+      "coast": "south-west"
+    },
+    "hiriketiya": {
+      "kind": "beach",
+      "coast": "south-west"
     }
   },
   "words": [
@@ -149,6 +157,14 @@
     [
       "Sinharaja",
       "sinharaja"
+    ],
+    [
+      "Ahangama",
+      "ahangama"
+    ],
+    [
+      "Hiriketiya",
+      "hiriketiya"
     ]
   ],
   "swaps": {
