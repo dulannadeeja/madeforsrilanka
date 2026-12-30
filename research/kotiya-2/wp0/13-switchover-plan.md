@@ -1,4 +1,4 @@
-# Kotiya 2.0 on the site, Kotiya 1 deleted: the switchover plan (draft for Dulan)
+# Kotiya 2.0 on the site, Kotiya 1 deleted: the switchover plan (questions answered by Dulan, 2026-12-30)
 
 Date 2026-12-29. Decision (decisions.md, Dulan 2026-12-29): Kotiya 2.0 goes on the site as soon as possible and Kotiya 1 is deleted completely, with no switch back. Base: branch `feat/kotiya-2-wp2-publish`. Facts from the code [V]; recommendations [R]; questions for Dulan [Q].
 
@@ -39,7 +39,8 @@ One branch and one pull request each; golden grid and `npm run check` at every s
 | S4 | The "Your trip" page `/your-trip/<id>`: days, stays, map, price; Book and "Send me this plan" from the saved plan (the price is checked again on the server, never taken from the browser) | — |
 | S5 | `/plan` shows Kotiya 2.0's options (the same questions, the answers Kotiya 2.0 takes) | `lib/planner.ts` planning parts, `lib/data/planner.ts`, `liking.ts` planner parts, their tests |
 | S6 | Home cards from Kotiya 2.0 (no nights: it plans per route) | `lib/match.ts`, `lib/data/match.ts`, the freeze test, `src/sweep/` |
-| S7 | Things to do picks (Q below) | `lib/thing-picks.ts` or renamed |
+| S7 | Things to do picks chosen by Kotiya 2.0 from its own data (SQ4): the guest's interests, month and group, live things only | `lib/thing-picks.ts`, `KotiyaPicks` on Kotiya 1 |
+| S7b | Ready trip pages: only add nights at the trip's own stops and extra things to do (SQ3); the code moves out of Kotiya 1 | `planShorter`, `planLonger`, `cut`, `sug`, `nd` (old links still open, without them) |
 | S8 | Clean-up: Kotiya 2.0 keeps its own `Who` and day count; `RULES` keeps only what the trip page uses, renamed as trip-page rules; old saved answers (`mfsl-kotiya`) and old `/plan?…` links still open the planner | `lib/kotiya-rules.ts` (planner numbers), the last Kotiya 1 tests |
 
 Known costs:
@@ -54,4 +55,4 @@ Known costs:
 | SQ1 | A or B (§2)? | A. **Answered 2026-12-30: A** |
 | SQ2 | The price of a made-to-measure trip: the same rates as a ready trip (hotel per night by level and stop, driver-guide and car per day, tickets)? | Yes, the same rates. **Answered 2026-12-30: the same rates** |
 | SQ3 | The ready trip pages keep their own + / − nights and shorter or longer trips (today Kotiya 1's rules): keep them as trip-page rules, or take them out so guests change a trip only in the planner? | Keep them, renamed as trip-page rules. **Answered 2026-12-30: only add nights at the trip's own stops and add extra things to do; shorter trips, fewer nights and new stops only in the planner** |
-| SQ4 | "Kotiya's picks" on Things to do: keep the same picks without the Kotiya name, or remove them? | Keep, renamed "Popular now" |
+| SQ4 | "Kotiya's picks" on Things to do: keep the same picks without the Kotiya name, or remove them? | Keep, renamed "Popular now". **Answered 2026-12-30: picks from Kotiya 2.0** (new work, S7) |
