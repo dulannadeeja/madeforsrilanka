@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getCatalog } from "@/lib/data/catalog";
-import { getMatchData } from "@/lib/data/match";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { TripCard } from "@/components/trips/TripCard";
@@ -49,7 +48,6 @@ export default async function Home() {
   const loved = (groups.find((g) => g.isMostLoved)?.tripSlugs ?? []).map((s) => by[s]).filter(Boolean);
   const lead = by["the-classic"];
   const kotiya = <KotiyaButton title={t("kotiya.title")} sub={t("kotiya.sub")} />;
-  const match = await getMatchData();
 
   return (
     <main>
@@ -85,7 +83,7 @@ export default async function Home() {
       </Sec>
 
       {/* 3 Plan your kind of trip (was Who's coming + How do you want to feel) */}
-      <Sec id="vibes">{/* Laptops: title and line left, in line with Kotiya's column (Dulan, 2026-12-09) */}<H2 center className="lap:text-left">{t("kind.title")}</H2><p className="mx-auto mt-2 max-w-[62ch] text-center text-mute lap:mx-0 lap:text-left">{t("kind.sub")}</p><PlanKind who={homeData.who} data={match} /></Sec>
+      <Sec id="vibes">{/* Laptops: title and line left, in line with Kotiya's column (Dulan, 2026-12-09) */}<H2 center className="lap:text-left">{t("kind.title")}</H2><p className="mx-auto mt-2 max-w-[62ch] text-center text-mute lap:mx-0 lap:text-left">{t("kind.sub")}</p><PlanKind who={homeData.who} /></Sec>
 
       {/* 4 Why us */}
       <Sec id="why" white>
