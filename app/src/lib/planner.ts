@@ -116,7 +116,7 @@ const intIn = (v: unknown, lo: number, hi: number) => typeof v === "number" && N
  * asks only that question again; all other answers stay. `extras` = the things to do offered as extras today
  * (hidden ones are not), `trips` = the trips listed today.
  */
-export function cleanAnswers(a: Answers, today: { extras: ReadonlySet<string>; trips: ReadonlySet<string> }): Answers {
+export function cleanAnswers(a: Answers): Answers {
   const n: Answers = { ...a }, drop = (...k: (keyof Answers)[]) => k.forEach((x) => delete n[x]);
   // A group that no longer exists: ask "Who's coming?" again, with its follow-up questions.
   if (n.who !== undefined && !WHOS.includes(n.who)) drop("who", "kids", "ages", "kage", "size", "ssize");
@@ -139,9 +139,9 @@ export function cleanAnswers(a: Answers, today: { extras: ReadonlySet<string>; t
   // Kotiya 2.0's picks (switchover S5): any thing id; Kotiya 2.0 plans a live one or says why it cannot
   if (n.do !== undefined && (!Array.isArray(n.do) || n.do.length > 20 || n.do.some((id) => typeof id !== "string" || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)))) drop("do");
   if (n.level !== undefined && !LEVELS.includes(n.level)) drop("level");
-  if (n.tpick !== undefined && !today.trips.has(n.tpick)) drop("tpick");
-  if (n.took !== undefined && !Array.isArray(n.took)) drop("took");
-  return tookInDo(n);
+  // Kotiya 1's "Also good" trip and taken extra-day suggestions are gone (switchover S5b)
+  drop("tpick", "took");
+  return n;
 }
 /** `took` only keeps things still in `do` (none left: no `took`). */
 export function tookInDo(a: Answers): Answers {

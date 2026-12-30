@@ -3,8 +3,6 @@ import { cleanAnswers, nights, people, SPECIALS, steps, type Answers as PlannerA
 import type { Answers } from "../profile/profile";
 import { closedIn, kidsOk, plannable, type Knowledge, type KThing } from "../knowledge/types";
 
-const NOTHING = { extras: new Set<string>(), trips: new Set<string>() };
-
 /** An adult's age for Kotiya 2.0: it only reads that an adult is 18 or older (children's ages are asked one by one). */
 export const ADULT_AGE = 30;
 
@@ -16,7 +14,7 @@ export const ADULT_AGE = 30;
  */
 export function fromPlanner(raw: PlannerAnswers): Answers | null {
   // only answers the planner can give (group sizes, months, nights…): a made-up group of millions is refused here
-  const a = cleanAnswers(raw, NOTHING);
+  const a = cleanAnswers(raw);
   // every question before "Anything you'd love to do?" answered (a size thrown out above is not answered)
   if (!steps(a).every((s) => s === "do" || s === "level" || a[s] !== undefined)) return null;
   const n = nights(a),

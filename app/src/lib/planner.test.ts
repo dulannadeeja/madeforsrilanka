@@ -336,8 +336,8 @@ describe("Ayurveda tile and Honeymooners", () => {
     const two = matchTrips({ feel: ["hist", "tea"], who: "couples", when: [1] }, M.trips, M.things)[0].slug;
     const changes = (["wild", "beach", "adv", "loc"] as Feel[]).filter((f) => matchTrips({ feel: ["hist", "tea", f], who: "couples", when: [1] }, M.trips, M.things)[0].slug !== two);
     expect(changes.length).toBeGreaterThan(0);
-    expect(cleanAnswers({ feel: ["wild", "beach", "hist"] }, todayOf(trips)).feel).toHaveLength(3);
-    expect(cleanAnswers({ feel: ["wild", "beach", "hist", "tea"] }, todayOf(trips)).feel).toBeUndefined();
+    expect(cleanAnswers({ feel: ["wild", "beach", "hist"] }).feel).toHaveLength(3);
+    expect(cleanAnswers({ feel: ["wild", "beach", "hist", "tea"] }).feel).toBeUndefined();
   });
   it("why it fits names the treatment days for the Ayurveda tile", () => {
     const r = matchTrips({ feel: ["ayur"], who: "couples", when: [1] }, M.trips, M.things)[0];
