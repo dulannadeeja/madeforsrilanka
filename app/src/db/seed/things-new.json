@@ -6221,7 +6221,7 @@
    "peakMonths": null
   },
   {
-   "id": "yoga-class-lanka",
+   "id": "yoga-class-lanka", "placeKind": "stay",
    "name": "Stretch at a quiet yoga class",
    "placeLabel": "Colombo and the west and south coast",
    "region": "west",
@@ -6263,7 +6263,7 @@
    "peakMonths": null
   },
   {
-   "id": "vesak-lantern-festival",
+   "id": "vesak-lantern-festival", "placeKind": "stay",
    "name": "See the lantern lights of Vesak",
    "placeLabel": "Colombo and all towns",
    "region": "west",

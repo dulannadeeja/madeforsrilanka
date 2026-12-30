@@ -1,0 +1,6 @@
+# Prettier formats only the Kotiya 2.0 engine for now (Phase B item 6, 2026-12-29): npm run format, checked by npm run check.
+# Tests, test fixtures, Kotiya 1 and the rest of the site keep their own layout.
+**/*.test.ts
+src/lib/kotiya/golden/**
+src/lib/kotiya/validate/corrupt/**
+src/lib/kotiya/testing/**

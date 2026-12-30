@@ -484,6 +484,13 @@
       "when": 1798449433568,
       "tag": "0068_kotiya2_road_included",
       "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1798569373748,
+      "tag": "0069_kotiya2_place_kind",
+      "breakpoints": true
     }
   ]
 }

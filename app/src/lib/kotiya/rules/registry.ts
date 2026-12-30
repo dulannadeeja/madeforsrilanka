@@ -1,5 +1,6 @@
-// One list of every rule, hard and soft, with its version (plan 2026-12-17 phase 3, task 2). The hash changes when any rule's
-// text, kind, source or value changes, so a change without a new RULES_VERSION fails registry.test.ts (S08-20, S10-15).
+// One list of every rule, hard and soft, with its version (plan 2026-12-17 phase 3, task 2). The hash changes when any
+// rule's text, kind, source or value changes, so a change without a new RULES_VERSION fails registry.test.ts (S08-20,
+// S10-15).
 import { HARD } from "../validate/rules";
 import { RESULT } from "../validate/result";
 import { dataVersion } from "../version";

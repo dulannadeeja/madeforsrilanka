@@ -7,7 +7,7 @@ Fixed answer grids to measure what a change does to Kotiya 2.0's trips. The grid
 | `766` | 766 | 6 groups × 12 feeling sets × 8 months, a Tea / Local life block, 10 edge cases (also the golden test) |
 | `must` | 639 | one or two must-dos, Ayurveda without its tile, a must-do with asked stops |
 | `sweep` | 300 | random answers from a fixed seed: asked stops, must-dos, chips |
-| `bd` | 336 | month boundaries: Wildlife, a closing must-do, arrival on the 25th, 28th, 31st |
+| `bd` | 288 (280 different; 8 repeat) | month boundaries: Wildlife, a closing must-do, arrival on the 25th, 28th, 31st |
 | `bd2` | 288 | month boundaries with History, Tea, Beaches or Local life first |
 | `chips` | 280 | each chip with 3 feelings, 3 months, 2 groups, 2 lengths, and month-crossing starts |
 | `pairs` | 360 | two must-dos where one is the other's stand-in |

@@ -158,7 +158,15 @@ export const experiences = pgTable("experiences", {
   // Its time label is the whole day trip from the pickup town, road included (Kotiya 2.0 adds no road for it). Interim for 4 day
   // trips until Dulan gives their time at the place (WP1-15 review; Dulan 2026-12-28, "I will give the times"); then minutes gets it.
   roadIncluded: boolean("road_included").notNull().default(false),
+  // Where it happens (Dulan, 2026-12-29): "place" = at one place, so it needs a map point; "stay" = where the guest stays
+  // (or all over the island, e.g. a yoga class, Vesak lanterns): no point and no nearest stop, no driving.
+  placeKind: text("place_kind").notNull().default("place"),
 }, (t) => [
+  check("experiences_place_kind_check", sql`${t.placeKind} in ('place', 'stay')`),
+  // a map point has both numbers and is inside Sri Lanka (box 5.85–9.9 N, 79.5–81.95 E; builder, to confirm with Dulan)
+  check("experiences_point_check", sql`(${t.lat} is null) = (${t.lng} is null) and (${t.lat} is null or (${t.lat} between 5.85 and 9.9 and ${t.lng} between 79.5 and 81.95))`),
+  check("experiences_place_point_check", sql`${t.placeKind} <> 'place' or ${t.lat} is not null`),
+  check("experiences_stay_place_check", sql`${t.placeKind} <> 'stay' or (${t.lat} is null and ${t.driveStop} is null)`),
   check("experiences_status_check", sql`${t.status} in ('live', 'hidden')`),
   check("experiences_id_check", sql`${t.id} ~ '^[a-z0-9]+(-[a-z0-9]+)*$'`),
   check("experiences_offer_check", sql`${t.offer} in ('paid', 'discovery', 'specialist', 'editorial', 'withheld')`),

@@ -12,30 +12,43 @@ import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
 import { slotDay } from "../schedule/slot-day";
 import { loadData } from "../schedule/load";
 
-/** Which night of a stay each thing is on, as the trip page spreads them (spreadLoad in day-load.ts): the road is on night 1,
- * the biggest thing first, each to the first night with room, else the least loaded. */
+/**
+ * Which night of a stay each thing is on, as the trip page spreads them (spreadLoad in day-load.ts): the road is on
+ * night 1, the biggest thing first, each to the first night with room, else the least loaded.
+ */
 function spread(ids: string[], len: number, from: string, to: string, t: TripDetail, road: number): number[] {
   const ld: LoadData = { legs: t.legs, coords: t.coords, things: t.experiences, points: t.costData?.acts };
   const nights = Array.from({ length: Math.max(1, len) }, (_, i) => ({ total: i ? 0 : road, drive: i ? 0 : road }));
   const at: number[] = ids.map(() => 0);
-  ids.map((id, i) => ({ i, l: thingLoad(id, to, ld, from) })).sort((p, q) => q.l.total - p.l.total).forEach(({ i, l }) => {
-    let j = nights.findIndex((x) => x.total + l.total <= DAY_LIMIT && x.drive + l.drive <= DRIVE_LIMIT);
-    if (j < 0) j = nights.reduce((m, x, k) => (x.total < nights[m].total ? k : m), 0);
-    nights[j].total += l.total; nights[j].drive += l.drive; at[i] = j;
-  });
+  ids
+    .map((id, i) => ({ i, l: thingLoad(id, to, ld, from) }))
+    .sort((p, q) => q.l.total - p.l.total)
+    .forEach(({ i, l }) => {
+      let j = nights.findIndex((x) => x.total + l.total <= DAY_LIMIT && x.drive + l.drive <= DRIVE_LIMIT);
+      if (j < 0) j = nights.reduce((m, x, k) => (x.total < nights[m].total ? k : m), 0);
+      nights[j].total += l.total;
+      nights[j].drive += l.drive;
+      at[i] = j;
+    });
   return at;
 }
 
 /**
- * `openInstead`: each thing's nearby alternatives (seed/thing-chips.json, planner `openInstead`). A thing that is closed in the
- * guest's month is replaced by the first alternative open then, as the page tells the guest ("Open nearby instead"; planner swapsFor).
- * One with no open alternative stays in the trip, so the checker reports it.
+ * `openInstead`: each thing's nearby alternatives (seed/thing-chips.json, planner `openInstead`). A thing that is
+ * closed in the guest's month is replaced by the first alternative open then, as the page tells the guest ("Open nearby
+ * instead"; planner swapsFor). One with no open alternative stays in the trip, so the checker reports it.
  */
-export function fromReadyTrip(t: TripDetail, p: Plan, month: number | null, k: Knowledge, openInstead: Record<string, string[] | undefined> = {}): Itinerary {
+export function fromReadyTrip(
+  t: TripDetail,
+  p: Plan,
+  month: number | null,
+  k: Knowledge,
+  openInstead: Record<string, string[] | undefined> = {},
+): Itinerary {
   const d = derive(t, p);
   const closed = (id: string) => month != null && k.things[id]?.months != null && !k.things[id].months!.includes(month);
   const open = (id: string) => !!k.things[id] && !closed(id);
-  const instead = (id: string) => (closed(id) ? (openInstead[id] ?? []).find(open) ?? id : id);
+  const instead = (id: string) => (closed(id) ? ((openInstead[id] ?? []).find(open) ?? id) : id);
   const seen = new Set<string>();
   const stays: ItineraryStay[] = [];
   const days: ItineraryDay[] = [];
@@ -46,26 +59,43 @@ export function fromReadyTrip(t: TripDetail, p: Plan, month: number | null, k: K
     if (last && last.stop === stop) last.nights += nights;
     else stays.push({ stop, nights, transport: "driver", hotel: null });
   };
-  const drive = (from: string | null, stop: string) => (from && from !== stop ? (legOf(k, from, stop)?.minutes ?? 0) : 0);
+  const drive = (from: string | null, stop: string) =>
+    from && from !== stop ? (legOf(k, from, stop)?.minutes ?? 0) : 0;
   const info = (id: string) => t.experiences[id];
   const kd = loadData(k);
-  const item = (id: string, kind: DayItem["kind"]): DayItem => ({ thing: id, slot: info(id)?.slot ?? "any", minutes: k.things[id]?.minutes ?? 0, kind });
+  const item = (id: string, kind: DayItem["kind"]): DayItem => ({
+    thing: id,
+    slot: info(id)?.slot ?? "any",
+    minutes: k.things[id]?.minutes ?? 0,
+    kind,
+  });
 
   for (const r of d.rows) {
-    // included things not removed, then extras the guest added (each on the first day that offers it): like thingsByDay in plan.ts
+    // included things not removed, then extras the guest added (each on the first day that offers it): like thingsByDay
+    // in plan.ts
     const inc = r.included.filter((id) => !p.drop.includes(id)).map(instead);
     const adds = r.addOns.filter((id) => p.adds.includes(id) && !seen.has(id) && (seen.add(id), true)).map(instead);
-    const len = Math.max(1, dayLength(r.dayLabel)), moves = r.from !== r.to;
+    const len = Math.max(1, dayLength(r.dayLabel)),
+      moves = r.from !== r.to;
     const all = [...inc.map((id) => item(id, "included")), ...adds.map((id) => item(id, "extra"))];
     // like dayLoad: a day with the Ella train has no road
     const road = moves && !all.some((i) => REPLACES_DRIVE.has(i.thing)) ? drive(r.from, r.to) : 0;
-    const on = spread(all.map((i) => i.thing), len, r.from, r.to, t, road);
+    const on = spread(
+      all.map((i) => i.thing),
+      len,
+      r.from,
+      r.to,
+      t,
+      road,
+    );
     for (let j = 0; j < len; j++) {
       n++;
       const from = j === 0 ? r.from : r.to;
-      // slotDay writes the drive as counted: on the day into Ella with the train, the drive to the station, and the train's
-      // minutes (WP1-08, audit A08; the trip page's tripFacts counts the train day the same way)
-      days.push(slotDay({ n, stop: r.to, from, driveMin: drive(from, r.to), items: all.filter((_, i) => on[i] === j) }, k, kd));
+      // slotDay writes the drive as counted: on the day into Ella with the train, the drive to the station, and the
+      // train's minutes (WP1-08, audit A08; the trip page's tripFacts counts the train day the same way)
+      days.push(
+        slotDay({ n, stop: r.to, from, driveMin: drive(from, r.to), items: all.filter((_, i) => on[i] === j) }, k, kd),
+      );
     }
     stay(r.to, dayLength(r.dayLabel));
     at = r.to;
@@ -85,9 +115,19 @@ export function fromReadyTrip(t: TripDetail, p: Plan, month: number | null, k: K
 
   const it: Omit<Itinerary, "id"> = {
     source: { kind: "ready", trip: t.slug, variant: p.variant },
-    name: t.name, plainLine: t.plainLine ?? "", start: null, month,
-    totalNights: d.nights, stays, days, provisional: [], substitutions: [], unresolved: [],
-    rulesVersion: RULES_VERSION, dataVersion: k.version, algoVersion: ALGO_VERSION,
+    name: t.name,
+    plainLine: t.plainLine ?? "",
+    start: null,
+    month,
+    totalNights: d.nights,
+    stays,
+    days,
+    provisional: [],
+    substitutions: [],
+    unresolved: [],
+    rulesVersion: RULES_VERSION,
+    dataVersion: k.version,
+    algoVersion: ALGO_VERSION,
   };
   return { id: itineraryId(it), ...it };
 }

@@ -46,3 +46,7 @@ sweep-report/
 
 # vite cache made by tests under src
 **/node_modules/
+
+# mutation testing (Stryker)
+/reports
+.stryker-tmp

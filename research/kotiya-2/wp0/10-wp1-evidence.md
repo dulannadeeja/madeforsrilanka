@@ -97,7 +97,7 @@ Times are on the build machine with other work running; a timing test can fail w
 | I: a published, immutable knowledge snapshot each plan names (today one read-only transaction) | WP2-01 |
 | Reasons that need the search to prove (noTripFits with one option, "no open day fits" and noFit against other fillings, needsNights / otherOption against shown options only, notWithOthers / notChecked from the search evidence, stopNights longStay) | WP2-05 |
 | Routes are valued by the arrival month; events have no dates (R06.05) | WP2 / WP3 |
-| The checker still shares kidsOk, closedIn, plannable and monthOfDay with the planner (Q12.1, Partial) | WP2 |
+| The checker shared kidsOk, closedIn, plannable and monthOfDay with the planner; since Phase B step 5 (2026-12-29) it reads its own facts (`validate/facts.ts`, checked to agree with the planner's). Q12.1 stays Partial: an agreement test cannot catch a rule both read wrong the same way | WP2-05 |
 | Guest-facing lines: the must-do lines, the driving hours, Best match's nights and "exact" are now checked (gate review); the other lines (tiles, season, chips) are not yet checked against the records | WP2-05 / WP6 |
 
 ## 7. Registers (at the gate)
