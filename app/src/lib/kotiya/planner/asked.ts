@@ -57,6 +57,14 @@ export function askedStops(
   st.askedRan = (!cands.length || mustLostAll) && p.include.length > 0 && !over(acc);
   if (!st.askedRan) return st;
   note(all);
+  // the first search, with every asked stop, as a record (proved only when no search so far was cut or trimmed)
+  acc.tries.push({
+    of: "asked",
+    keep: [...p.include].sort(),
+    nights: p.nights,
+    cut: !proven(acc),
+    stays: staysOf(p, all),
+  });
   // one asked stop was already tried alone, with every asked stop (proved only when no search so far was cut or
   // trimmed)
   if (p.include.length === 1) {
@@ -84,6 +92,8 @@ function askedState(p: Profile, k: Knowledge, acc: Acc, cands: Cand[], closest: 
   function tryAlone(keep: string[]): Cand[] {
     const before = acc.cuts + acc.trims;
     const got = note(find(keep));
+    const cut = acc.cuts + acc.trims !== before;
+    acc.tries.push({ of: "asked", keep: [...keep].sort(), nights: p.nights, cut, stays: staysOf(p, got) });
     if (keep.length === 1) {
       st.aloneRan.add(keep[0]);
       if (acc.cuts + acc.trims === before) st.triedAlone.add(keep[0]);
@@ -111,6 +121,9 @@ function askedState(p: Profile, k: Knowledge, acc: Acc, cands: Cand[], closest: 
   };
   return { st, find, note };
 }
+
+/** The asked stops the trips stay at, sorted (a search's record). */
+const staysOf = (p: Profile, got: Cand[]) => p.include.filter((s) => got.some((c) => stays(c, s))).sort();
 
 /** Tries each set of asked stops once (the set of every asked stop counts as tried). */
 function keeper(st: Asked, include: string[]): (keep: string[]) => void {

@@ -1,5 +1,6 @@
 // The planner's work budget and what one plan counts (audit C; WP1-06). Split out of plan.ts (Phase B, 2026-12-29; no
 // change).
+import type { SearchTry } from "../validate/result";
 import type { Diagnostic, Truncation } from "../explain/explain";
 import type { Profile } from "../profile/profile";
 import type { Score } from "../rank/score";
@@ -29,6 +30,8 @@ export type Acc = {
   // "no trip fits" only when proven); `firstTrimmed`: a search for a trip with a first-tile stop was trimmed or cut
   trims: number;
   firstTrimmed: boolean;
+  // every search for asked stops or a first-tile stop, as a record (WP2-05 part 3, audit B)
+  tries: SearchTry[];
   truncation: Set<Truncation>;
   // performance.now() after which the search stops (planTrips' optional timeoutMs); Infinity = no time limit
   deadline: number;
@@ -46,6 +49,7 @@ export const newAcc = (meter: Meter, deadline: number): Acc => ({
   cuts: 0,
   trims: 0,
   firstTrimmed: false,
+  tries: [],
   diagnostics: [],
   truncation: new Set(),
   deadline,

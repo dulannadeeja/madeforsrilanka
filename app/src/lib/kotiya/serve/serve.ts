@@ -153,10 +153,10 @@ const stillThere = (now: Date) =>
   );
 
 /**
- * The result as the guest's browser gets it: without the search's own records (trace, diagnostics, evidence) and each
- * trip's change log (`ops` empty; `revision` stays).
+ * The result as the guest's browser gets it: without the search's own records (trace, diagnostics, evidence, tries)
+ * and each trip's change log (`ops` empty; `revision` stays).
  */
-export function forGuest(r: PlanResult): Omit<PlanResult, "trace" | "diagnostics" | "evidence"> {
+export function forGuest(r: PlanResult): Omit<PlanResult, "trace" | "diagnostics" | "evidence" | "tries"> {
   // each trip's change log (WP2-05) stays on the server too
   const guest: Partial<PlanResult> = {
     ...r,
@@ -165,7 +165,8 @@ export function forGuest(r: PlanResult): Omit<PlanResult, "trace" | "diagnostics
   delete guest.trace;
   delete guest.diagnostics;
   delete guest.evidence;
-  return guest as Omit<PlanResult, "trace" | "diagnostics" | "evidence">;
+  delete guest.tries;
+  return guest as Omit<PlanResult, "trace" | "diagnostics" | "evidence" | "tries">;
 }
 
 /** `text` is the result exactly as it was saved, for a byte-for-byte replay (WP2-03, `replay.ts`). */
