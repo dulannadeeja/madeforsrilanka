@@ -79,7 +79,9 @@ describe("audit B: the checker proves \"does not fit\" from the trip's own days"
     const beach = planTrips(couple({ tiles: ["beach"] }), k).options[0];
     expect(beach.itinerary.stays.some((s) => s.stop === "kandy")).toBe(false);
     const a = couple({ tiles: ["beach"], include: ["kandy"] });
-    const one = (reason: Unresolved["reason"]): PlanResult["options"] => [{ ...beach, itinerary: { ...beach.itinerary, unresolved: [...beach.itinerary.unresolved, { kind: "include", ref: "kandy", reason }] } }];
+    // the record and its guest line (lineRecord, WP2-05 part 2)
+    const LINE: Partial<Record<Unresolved["reason"], string>> = { otherOption: "does not fit in this trip with your other answers; another option has it", needsNights: "needs more nights than asked; the longer trip has it", noTripFits: "no trip with a night here fits your answers" };
+    const one = (reason: Unresolved["reason"]): PlanResult["options"] => [{ ...beach, itinerary: { ...beach.itinerary, unresolved: [...beach.itinerary.unresolved, { kind: "include", ref: "kandy", reason }], provisional: [...beach.itinerary.provisional, `stop kandy: ${LINE[reason]}`] } }];
     const g = guestAt(a, beach.itinerary.totalNights);
     const none = { cut: false, alone: [], fits: [], firstFits: false, firstChecked: true, nights: null };
     const done = { truncation: [], searchComplete: true };
