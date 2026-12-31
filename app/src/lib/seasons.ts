@@ -20,6 +20,12 @@ export function fit(s: SeasonType | undefined, month: number): { fit: Fit; note:
 export const tripMonths = (s: SeasonType | undefined | null): number[] | null =>
   !s || s.greatMonths.length >= 12 ? null : s.greatMonths.length ? [...s.greatMonths] : [...s.okMonths];
 
+/** The months a trip is sold in: its great and OK months (not the poor ones); null = all year. For the "Only Jul–Oct" warnings and the Christmas note. */
+export const tripSoldMonths = (s: SeasonType | undefined | null): number[] | null => {
+  const m = s ? [...s.greatMonths, ...s.okMonths].sort((a, b) => a - b) : [];
+  return !s || m.length >= 12 ? null : m;
+};
+
 /**
  * An extra that does not run in all of the trip's months (decisions.md 2026-12-06): its months, for an "Only Jul–Oct" warning,
  * so a guest never pays for something that cannot happen in their month. null when it runs in every month of the trip.

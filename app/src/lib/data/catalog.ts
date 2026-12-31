@@ -41,9 +41,9 @@ export type TripSummary = {
 /** Everything the trip lists need, read once per request. */
 export const getCatalog = cache(async () => {
   const db = await getDb();
-  const [trips, groups, seasons, notes, settingsRows, exps, opts, dayRows, costData, routeRows, stopMonthRows, thingMonthRows, eventRows] = await Promise.all([
+  const [trips, groups, notes, settingsRows, exps, opts, dayRows, costData, routeRows, stopMonthRows, thingMonthRows, eventRows] = await Promise.all([
     db.select().from(t.trips), db.select().from(t.tripGroups).orderBy(asc(t.tripGroups.position)),
-    db.select().from(t.seasonTypes), db.select().from(t.monthNotes), db.select().from(t.priceSettings),
+    db.select().from(t.monthNotes), db.select().from(t.priceSettings),
     db.select().from(t.experiences), db.select().from(t.experienceOptions),
     db.select().from(t.tripDays).orderBy(asc(t.tripDays.position)),
     getCostData(),
@@ -66,11 +66,9 @@ export const getCatalog = cache(async () => {
     const mine = dayRows.filter((d) => d.tripSlug === slug), v = ROUTE_ORDER.find((x) => mine.some((d) => d.variant === x));
     return v ? mine.filter((d) => d.variant === v) : [];
   };
-  // Each trip's month fit, keyed by trip slug: the calculated months, with the words of its season type (okNote, badNote)
-  const seasonTypes: Record<string, SeasonType> = Object.fromEntries(trips.map((tr) => {
-    const s = seasons.find((x) => x.code === tr.seasonType);
-    return [tr.slug, { code: tr.slug, ...tripSeasons[tr.slug], okNote: s?.okNote ?? null, badNote: s?.badNote ?? null }];
-  }));
+  // Each trip's month fit, keyed by trip slug: the calculated months. The season types' own notes were written for the old
+  // hand-set months, so the usual words are shown (Fit.okNote, Fit.badNote; null) until new notes are written (code review 2026-12-31).
+  const seasonTypes: Record<string, SeasonType> = Object.fromEntries(trips.map((tr) => [tr.slug, { code: tr.slug, ...tripSeasons[tr.slug], okNote: null, badNote: null }]));
   const settings = settingsFromRows(settingsRows);
   const experiences: Record<string, ExperiencePrice> = {};
   for (const x of exps) {

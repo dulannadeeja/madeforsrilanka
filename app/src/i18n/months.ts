@@ -11,8 +11,8 @@ export function useMonths() {
 }
 
 /**
- * A trip's "Best months" as words (calculated months, Dulan 2026-12-31): "Dec–Mar", "All year" (null), "" (none, or a
- * trip kept in this browser before the months were calculated: undefined).
+ * A trip's "Best months" as words (calculated months, Dulan 2026-12-31): "Dec–Mar", "All year" (null), "" (none or not
+ * given: undefined).
  */
 export function useBestMonths() {
   const months = useMonths(), t = useTranslations("Fit");

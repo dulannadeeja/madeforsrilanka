@@ -4,7 +4,7 @@ import { asc, eq } from "drizzle-orm";
 import * as t from "@/db/schema";
 import { getDb } from "./db";
 import { getCatalog, type TripSummary } from "./catalog";
-import { tripMonths } from "@/lib/seasons";
+import { tripMonths, tripSoldMonths } from "@/lib/seasons";
 import type { CostData } from "@/lib/trips/cost-info";
 import type { Day, Leg, LatLng } from "@/lib/trips/days";
 import type { ExperiencePrice, HotelLevel, PriceSettings, TicketPrice } from "@/lib/pricing";
@@ -94,7 +94,7 @@ export const getTripDetail = cache(async (slug: string): Promise<TripDetail | { 
   return {
     slug, name: trip.name, plainName: trip.plainName, plainLine: trip.plainLine, nights: trip.nights, image: trip.image, lead: trip.lead, bestFor: trip.bestFor,
     pickThisIf: trip.pickThisIf, bestMonths: tripMonths(catalog.seasonTypes[slug]), seasonType: trip.seasonType, mainFeel: trip.mainFeel ?? null, isMostLoved: !!loved?.tripSlugs.includes(slug),
-    months: tripMonths(catalog.seasonTypes[slug]),
+    months: tripSoldMonths(catalog.seasonTypes[slug]), // great + OK months: the "Only …" warnings and the Christmas note (code review 2026-12-31)
     treatment: trip.treatmentLabel ? { label: trip.treatmentLabel, perPersonUsd: trip.treatmentPerPersonUsd ?? 0 } : null, flags: trip.flags ?? [],
     routes: R, places: P, coords, legs: L, hotels: H, experiences: X, similar, gentle: gentle ? { slug: gentle.slug, name: gentle.name } : null, settings: catalog.settings, prices: catalog.experiences, tickets: catalog.tickets, lockedTickets: catalog.lockedTickets, costData: catalog.costData, stopNights: SN,
   };

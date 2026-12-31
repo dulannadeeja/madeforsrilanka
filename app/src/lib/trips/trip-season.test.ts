@@ -4,7 +4,8 @@ import { getDb } from "@/lib/data/db";
 import * as t from "@/db/schema";
 import SEASON_MAIN from "@/db/seed/season-main.json";
 import { GREAT_FROM, OK_FROM, mainCap, routeScore, stopNights, tripSeason, type SeasonData } from "./trip-season";
-import { tripMonths } from "@/lib/seasons";
+import { tripMonths, tripSoldMonths } from "@/lib/seasons";
+import { getTripDetail, type TripDetail } from "@/lib/data/trip";
 
 // A ready trip's months are calculated from the stop month scores (Dulan, 2026-12-31, WP3 Q3): the average of each night's
 // stop score, never better than the route's main stop, thing or event; 70+ great, 50–69 OK, under 50 poor.
@@ -54,6 +55,10 @@ describe("the calculated months (Dulan, 2026-12-31)", () => {
     expect(tripMonths(st([0, 1], [2]))).toEqual([0, 1]);
     expect(tripMonths(st([], [11]))).toEqual([11]);
     expect(tripMonths(st(Array.from({ length: 12 }, (_, m) => m), []))).toBeNull();
+    // the months a trip is sold in (great + OK): the "Only …" warnings and the Christmas note (code review 2026-12-31)
+    expect(tripSoldMonths(st([1, 2], [11, 0]))).toEqual([0, 1, 2, 11]);
+    expect(tripSoldMonths(st([0, 1, 2, 3, 4, 5], [6, 7, 8, 9, 10, 11]))).toBeNull();
+    expect(tripSoldMonths(null)).toBeNull();
   });
 });
 
@@ -66,6 +71,13 @@ describe("the ready trips' calculated months (data; research/kotiya-2/wp0/16-wp3
     expect(months("summer-island")).toEqual([[6, 7], [2, 3, 4, 5, 8]]); // capped by Trincomalee
     expect(months("kandy-perahera")).toEqual([[6, 7], []]); // capped by the Perahera
     expect(months("culture-temples")).toEqual([[0, 1, 2, 6, 7], [3, 4, 5, 8, 11]]);
+  });
+
+  it("shows the usual words, not the old hand-set notes, and keeps the Christmas note where December is OK (code review 2026-12-31)", async () => {
+    const { seasonTypes } = await getCatalog();
+    for (const [slug, s] of Object.entries(seasonTypes)) expect([s.okNote, s.badNote], slug).toEqual([null, null]);
+    const whales = (await getTripDetail("wildlife-whales")) as TripDetail;
+    expect(whales.months).toEqual(expect.arrayContaining([11, 0])); // OK in December and January: the Christmas note still shows
   });
 
   it("lists a main stop, thing or event only for a route that exists, and every one is known", async () => {
