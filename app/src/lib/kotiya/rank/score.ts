@@ -7,6 +7,7 @@ import type { Profile } from "../profile/profile";
 import { nearThings, routeMinutes, type Route } from "../routing/routes";
 import { BASES_PREFERRED, SOFT } from "../rules/soft";
 import type { Itinerary } from "../types";
+import type { Reader } from "./objectives";
 
 export type Score = {
   total: number;
@@ -27,6 +28,24 @@ const MOST_VISITED = ["sigiriya", "kandy", "ella", "galle"];
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const mean = (a: number[]) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0);
 const strength = (s: "primary" | "secondary"): number => (s === "primary" ? 1 : 0.5);
+
+/**
+ * The signals each part and multiplier reads (WP2-06, rank/objectives.ts): a reader that reads a signal it neither owns
+ * nor is listed for fails objectives.test.ts. Change this with the code below.
+ */
+export const READS: Record<Reader, string[]> = {
+  interest: ["tileShare", "tileDays"],
+  season: ["monthScore"],
+  efficiency: ["detourMinutes", "hotelCount"],
+  stay: ["nightsPerHotel"],
+  diversity: ["tagVariety"],
+  pace: ["driveOverCap"],
+  commercial: ["price"],
+  firstTileLead: ["tileShare"],
+  romance: ["romanceDays"],
+  beenBefore: ["mostVisited"],
+  outOfSeason: ["routeInSeason"],
+};
 
 export function scoreItinerary(it: Itinerary, r: Route, p: Profile, k: Knowledge): Score {
   const tileShare = shares(it, p, k);

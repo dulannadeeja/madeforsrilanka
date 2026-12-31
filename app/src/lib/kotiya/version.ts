@@ -217,7 +217,9 @@ export const ALGO_VERSION = "2.29.1";
 //   the guest is told about has its line (WP2-05 part 2, audit M2)
 // 2.31.0: result rule evidenceTries: the search's evidence (alone, fits, firstChecked) is what its records show
 //   (PlanResult.tries; WP2-05 part 3, audit B)
-export const RULES_VERSION = "2.31.0";
+// 2.32.0: the objective registry (rank/objectives.ts): each score signal has one owner; the first tile's share is read
+//   again by firstTileLead on purpose (WP2-06; Dulan 2026-12-31, "Keep today's answers")
+export const RULES_VERSION = "2.32.0";
 
 // JSON with object keys sorted recursively; array order is kept.
 function stableStringify(value: unknown): string {
