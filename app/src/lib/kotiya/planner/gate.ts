@@ -3,6 +3,7 @@ import type { PlanOption } from "../explain/explain";
 import type { Knowledge } from "../knowledge/types";
 import { guestOf, type Profile } from "../profile/profile";
 import type { MissReason, Unresolved } from "../types";
+import { logged } from "../ops";
 import { firstTileKey, hasFirstTileStop, stopKey } from "../validate/rules";
 import { validateResult, type SearchEvidence, type SearchRun } from "../validate/result";
 import type { Acc } from "./budget";
@@ -98,13 +99,17 @@ function repoint(o: PlanOption, os: PlanOption[], k: Knowledge, ev: SearchEviden
         : "does not fit in this trip with your other answers",
     ]),
   );
-  const it = {
-    ...o.itinerary,
-    unresolved: o.itinerary.unresolved.map((u): Unresolved => (gone(u) ? { ...u, reason: reasonOf(u) } : u)),
-    provisional: o.itinerary.provisional.map((x) => {
-      const key = x.slice(0, x.indexOf(":"));
-      return lines.has(key) ? `${key}: ${lines.get(key)}` : x;
-    }),
-  };
+  const it = logged(
+    o.itinerary,
+    {
+      ...o.itinerary,
+      unresolved: o.itinerary.unresolved.map((u): Unresolved => (gone(u) ? { ...u, reason: reasonOf(u) } : u)),
+      provisional: o.itinerary.provisional.map((x) => {
+        const key = x.slice(0, x.indexOf(":"));
+        return lines.has(key) ? `${key}: ${lines.get(key)}` : x;
+      }),
+    },
+    "gate repoint",
+  );
   return { ...o, itinerary: it };
 }

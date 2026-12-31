@@ -16,6 +16,7 @@ import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
 import { LEOPARD_PARKS, SAFARI_THINGS, actsPlanned, buildItinerary, falseClaims, regionLine, repair } from "./repair";
 import { plannable } from "../knowledge/types";
 import { scheduleDays } from "../schedule/days";
+import { made as opsMade, replayOps, contentOf, type OpKind } from "../ops";
 
 // A test can make splitNights return its own splits (the later-split test); otherwise the real one runs.
 const splits = vi.hoisted(() => ({ override: null as number[][] | null }));
@@ -48,11 +49,22 @@ function route(stops: string[]): Route {
   };
 }
 
-/** The same itinerary with new days, its id counted again. */
+/** The same itinerary with new days, its id counted again; a test trip starts its own change log (operation 0). */
 function withDays(it: Itinerary, days: ItineraryDay[], o: Partial<Itinerary> = {}): Itinerary {
   const rest: Omit<Itinerary, "id"> & { id?: string } = { ...it, days, ...o };
   delete rest.id;
-  return { id: itineraryId(rest), ...rest };
+  return { id: itineraryId(rest), ...opsMade(rest, "build", "test") };
+}
+/**
+ * WP2-05: repair logged each round as one operation with its step and the rules that asked for it, and the operations
+ * replay to the repaired trip.
+ */
+function expectLogged(fixed: Itinerary, why: string, rule: string, kinds: OpKind[]) {
+  expect(fixed.revision).toBe(fixed.ops.length - 1);
+  expect(replayOps(fixed.ops)).toEqual(contentOf(fixed));
+  const op = fixed.ops.find((x) => x.why === why && x.rules.some((y) => y.startsWith(`${rule} `)));
+  expect(op, `an operation "${why}" for ${rule}: ${JSON.stringify(fixed.ops.map((x) => [x.kind, x.why, x.rules]))}`).toBeDefined();
+  expect(kinds).toContain(op!.kind);
 }
 /** The route scheduled with these nights, in the Itinerary shape, without any repair. */
 function made(r: Route, nights: number[], p: Profile): Itinerary {
@@ -60,9 +72,9 @@ function made(r: Route, nights: number[], p: Profile): Itinerary {
   const it: Omit<Itinerary, "id"> = {
     source: { kind: "built", skeleton: r.skeleton }, name: "x", plainLine: "", start: null, month: p.month,
     totalNights: nights.reduce((a, n) => a + n, 0), stays: s.stays, days: s.days, provisional: s.provisional, substitutions: s.substitutions, unresolved: s.unresolved,
-    rulesVersion: RULES_VERSION, dataVersion: k.version, algoVersion: ALGO_VERSION,
+    rulesVersion: RULES_VERSION, dataVersion: k.version, algoVersion: ALGO_VERSION, revision: 0, ops: [],
   };
-  return { id: itineraryId(it), ...it };
+  return { id: itineraryId(it), ...opsMade(it, "build", "test") };
 }
 const nightsOf = (it: Itinerary, stop: string) => it.stays.filter((s) => s.stop === stop).reduce((a, s) => a + s.nights, 0);
 const thingsOf = (it: Itinerary) => it.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing));
@@ -231,6 +243,7 @@ describe("repair (S10-07, S10-08, S10-09)", () => {
     const { id, ...rest } = fixed!;
     expect(id).toBe(itineraryId(rest));
     expect([fixed!.rulesVersion, fixed!.dataVersion, fixed!.algoVersion]).toEqual([RULES_VERSION, k.version, ALGO_VERSION]);
+    expectLogged(fixed!, "repair day", "dayLimit", ["move", "cut", "slot"]);
   });
 
   it("a closed thing gets its open alternative: Minneriya in January -> Hurulu", () => {
@@ -252,6 +265,7 @@ describe("repair (S10-07, S10-08, S10-09)", () => {
     expect(validate(fixed!, k, guestOf(p))).toEqual([]);
     expect(fixed!.days[day.n - 1].items.map((i) => i.thing)).toEqual([alt]);
     expect(thingsOf(fixed!)).not.toContain("minneriya");
+    expectLogged(fixed!, "repair thing", "openInMonth", ["swap"]);
   });
 
   it("step 2 for a must-do: the swap is a typed substitution the checker tests (WP1-05, audit A04)", () => {
@@ -268,6 +282,8 @@ describe("repair (S10-07, S10-08, S10-09)", () => {
     expect(validate(fixed, k, guestOf(pm))).toEqual([]);
     // without the record the same days fail: the line alone does not keep the must-do
     expect(validate({ ...fixed, substitutions: [] }, k, guestOf(pm)).map((v) => v.rule)).toEqual(["mustDoKept"]);
+    expectLogged(fixed, "repair thing", "openInMonth", ["swap"]);
+    expect(fixed.ops.find((x) => x.kind === "swap")!.things).toEqual(["hurulu", "minneriya"]);
   });
 
   it("a far alternative (over sideTripMax one way) is never swapped in: the thing is dropped, or null for a must-do", () => {
@@ -349,6 +365,7 @@ describe("repair (S10-07, S10-08, S10-09)", () => {
     expect(validate(fixed!, k, guestOf(p))).toEqual([]);
     expect(nightsOf(fixed!, "sigiriya")).toBeLessThanOrEqual(3);
     expect(fixed!.totalNights).toBe(8);
+    expectLogged(fixed!, "repair nights", "stopNights", ["restay"]);
   });
 
   it("step 3 beachStay: 7 nights at Mirissa are split again to at most 6 (then step 4 adds the airport nights)", () => {
@@ -362,6 +379,8 @@ describe("repair (S10-07, S10-08, S10-09)", () => {
     expect(validate(fixed!, k, guestOf(p))).toEqual([]);
     expect(nightsOf(fixed!, "mirissa")).toBeLessThanOrEqual(6);
     expect(fixed!.totalNights).toBe(9);
+    expectLogged(fixed!, "repair nights", "beachStay", ["restay"]);
+    expectLogged(fixed!, "repair airport", "airportDays", ["restay"]);
   });
 
   it("a later night split wins when the first fails even after repair", () => {
@@ -413,7 +432,7 @@ describe("repair (S10-07, S10-08, S10-09)", () => {
       stays: [{ stop: "mirissa", nights: 6, transport: "driver", hotel: null }],
       days: [...Array.from({ length: 6 }, (_, i) => ({ n: i + 1, stop: "mirissa", from: i ? "mirissa" : "airport", driveMin: i ? 0 : legOf(k, "airport", "mirissa")!.minutes, items: [] })),
         { n: 7, stop: "airport", from: "mirissa", driveMin: legOf(k, "airport", "mirissa")!.minutes, items: [] }],
-      provisional: [], substitutions: [], unresolved: [], rulesVersion: RULES_VERSION, dataVersion: k.version, algoVersion: ALGO_VERSION,
+      provisional: [], substitutions: [], unresolved: [], rulesVersion: RULES_VERSION, dataVersion: k.version, algoVersion: ALGO_VERSION, revision: 0, ops: [],
     };
     const bad = { id: itineraryId(it0), ...it0 };
     expect(validate(bad, k, guestOf(p)).map((v) => v.rule)).toContain("airportDays");

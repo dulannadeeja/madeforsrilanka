@@ -84,7 +84,7 @@ function itinerary(s: Schedule, r: Route, p: Profile): Itinerary {
   const it: Omit<Itinerary, "id"> = {
     source: { kind: "built", skeleton: r.skeleton }, name: "test", plainLine: "", start: null, month: p.month,
     totalNights: s.stays.reduce((a, x) => a + x.nights, 0), stays: s.stays, days: s.days, provisional: s.provisional, substitutions: s.substitutions, unresolved: s.unresolved,
-    rulesVersion: RULES_VERSION, dataVersion: k.version, algoVersion: ALGO_VERSION,
+    rulesVersion: RULES_VERSION, dataVersion: k.version, algoVersion: ALGO_VERSION, revision: 0, ops: [],
   };
   return { id: itineraryId(it), ...it };
 }

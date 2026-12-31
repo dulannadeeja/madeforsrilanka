@@ -130,7 +130,9 @@ import type { Itinerary } from "./types";
 //   days but with no open day that fits is swapped with its own reason, noOpenDay, and its own line (gate re-review)
 // 2.28.0: the trace has no clock value (`ms` moved to planMs): the same answers and knowledge give the same result
 //   byte for byte, so a saved plan can be replayed (WP2-03)
-export const ALGO_VERSION = "2.28.0";
+// 2.29.0: every change to a candidate trip is an operation with a revision and a reason (`ops`, `revision`, ops.ts;
+//   WP2-05, audit H); trips and answers are the same
+export const ALGO_VERSION = "2.29.0";
 // Rules versions, one entry each (oldest first; a long entry goes on over indented lines):
 // 2.2.0: airportDays checks only the arrival and departure days (2026-12-18)
 // 2.3.0: stopNights checks each airport stay on its own, chipKept reads chip-x tags (2026-12-18)
@@ -236,6 +238,6 @@ export function dataVersion(k: unknown): string {
 }
 
 // Same trip content gives the same id; names and text do not count.
-export function itineraryId(it: Omit<Itinerary, "id">): string {
+export function itineraryId(it: Pick<Itinerary, "stays" | "days" | "month" | "start">): string {
   return hash12({ stays: it.stays, days: it.days, month: it.month, start: it.start });
 }

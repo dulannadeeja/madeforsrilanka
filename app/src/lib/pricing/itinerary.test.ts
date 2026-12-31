@@ -88,7 +88,7 @@ describe("S3 the price rules of a Kotiya 2.0 trip", () => {
       day(3, "sigiriya", null, []),
       day(4, "airport", "sigiriya", []),
     ],
-    provisional: [], substitutions: [], unresolved: [], rulesVersion: "", dataVersion: "", algoVersion: "",
+    provisional: [], substitutions: [], unresolved: [], rulesVersion: "", dataVersion: "", algoVersion: "", revision: 0, ops: [],
   });
   let r: ItineraryRates;
   beforeAll(async () => {

@@ -47,7 +47,7 @@ const trip = (over: Partial<Itinerary> = {}): Itinerary => ({
   stays: [{ stop: "kandy", nights: 3, transport: "driver", hotel: null }, { stop: "ella", nights: 4, transport: "driver", hotel: null }],
   // t-short once (on day 2): no thing is planned on two days of one trip (onceATrip, WP1-10 gaps)
   days: [day(1, "kandy", "airport", []), day(2, "kandy", null), day(3, "kandy", null, []), day(4, "ella", "kandy", []), day(5, "ella", null, []), day(6, "ella", null, []), day(7, "ella", null, []), day(8, "airport", "ella", [])],
-  provisional: [], substitutions: [], unresolved: [], rulesVersion: "r", dataVersion: "d", algoVersion: "a", ...over,
+  provisional: [], substitutions: [], unresolved: [], rulesVersion: "r", dataVersion: "d", algoVersion: "a", revision: 0, ops: [], ...over,
 });
 const guest = (over: Partial<Guest> = {}): Guest => ({ ages: [35, 33], month: 0, nights: 7, mustDo: [], ...over });
 /** The hand-built trips write each day's drive and train minutes as the checker counts them (driveMinTrue and trainMinTrue have

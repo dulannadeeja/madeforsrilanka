@@ -152,9 +152,16 @@ const stillThere = (now: Date) =>
     or(isNotNull(t.kotiyaAnswers.keptAt), gte(t.kotiyaAnswers.createdAt, oldest(now))),
   );
 
-/** The result as the guest's browser gets it: without the search's own records (trace, diagnostics, evidence). */
+/**
+ * The result as the guest's browser gets it: without the search's own records (trace, diagnostics, evidence) and each
+ * trip's change log (`ops` empty; `revision` stays).
+ */
 export function forGuest(r: PlanResult): Omit<PlanResult, "trace" | "diagnostics" | "evidence"> {
-  const guest: Partial<PlanResult> = { ...r };
+  // each trip's change log (WP2-05) stays on the server too
+  const guest: Partial<PlanResult> = {
+    ...r,
+    options: r.options.map((o) => ({ ...o, itinerary: { ...o.itinerary, ops: [] } })),
+  };
   delete guest.trace;
   delete guest.diagnostics;
   delete guest.evidence;
