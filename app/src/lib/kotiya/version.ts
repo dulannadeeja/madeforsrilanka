@@ -215,7 +215,9 @@ export const ALGO_VERSION = "2.29.1";
 //   every day it could be done, "noOpenDay" when no open day fits (gate re-review)
 // 2.30.0: result rule lineRecord: each guest line of a trip has the record that says it, in its words, and each record
 //   the guest is told about has its line (WP2-05 part 2, audit M2)
-export const RULES_VERSION = "2.30.0";
+// 2.31.0: result rule evidenceTries: the search's evidence (alone, fits, firstChecked) is what its records show
+//   (PlanResult.tries; WP2-05 part 3, audit B)
+export const RULES_VERSION = "2.31.0";
 
 // JSON with object keys sorted recursively; array order is kept.
 function stableStringify(value: unknown): string {

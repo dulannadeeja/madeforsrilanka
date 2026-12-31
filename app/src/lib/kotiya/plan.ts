@@ -106,6 +106,7 @@ function plan(a: Answers, k: Knowledge, opts: PlanOptions, meter: Meter): PlanRe
   options = finalGate(options, k, p, acc, evidence, {
     truncation: [...acc.truncation],
     searchComplete: acc.truncation.size === 0,
+    tries: acc.tries,
   });
   // the options as they ship (a record said again after a drop: reviewer M1); the lines below read only shown options
   for (const o of options) byId.set(o.itinerary.id, { ...byId.get(o.itinerary.id)!, it: o.itinerary });
@@ -134,6 +135,7 @@ function plan(a: Answers, k: Knowledge, opts: PlanOptions, meter: Meter): PlanRe
     conflicts,
     searchComplete: acc.truncation.size === 0,
     evidence,
+    tries: acc.tries,
     truncation: [...acc.truncation].sort(),
     versions: { algo: ALGO_VERSION, rules: RULES_VERSION, data: k.version },
     trace: traceOf(a, p, acc, meter),
@@ -172,6 +174,11 @@ function searchEvidence(
   tile: Policy["tile"],
   firstFits: boolean,
 ): SearchEvidence {
+  // the asked stops of the options as the final check gets them, as a record (WP2-05 part 3 review)
+  const shown = p.include.filter((s) =>
+    options.some((o) => o.itinerary.stays.some((x) => x.stop === s && x.nights > 0)),
+  );
+  acc.tries.push({ of: "shown", keep: [], nights: null, cut: false, stays: shown.sort() });
   return {
     cut: budgetCut(acc),
     firstChecked: !acc.firstTrimmed,
@@ -242,6 +249,7 @@ function linesHold(x: {
     ? resultLines(options, k, guestOf({ ...p, nights: options[0].itinerary.totalNights }), x.evidence, {
         truncation: [...acc.truncation],
         searchComplete: acc.truncation.size === 0,
+        tries: acc.tries,
         status: x.status,
         asked: x.asked,
         closest: x.closest,

@@ -37,10 +37,27 @@ export type SearchEvidence = {
   firstChecked: boolean;
   nights: number | null;
 };
+/**
+ * One search the planner ran, kept as a record (WP2-05 part 3, audit B): `of` "asked" is a search for the trips with
+ * only `keep` of the asked stops (every asked stop for the first search), at `nights` (null: any nights); "firstTile"
+ * is the search again with a first-tile stop needed; "shown" is the options as the final check got them (their asked
+ * stops in `stays`), so an option it drops later does not change what the evidence rests on. `cut`: the work budget,
+ * the time limit or the search's width cut or trimmed it, so it proves nothing; `stays`: the asked stops the trips it
+ * found stay at.
+ */
+export type SearchTry = {
+  of: "asked" | "firstTile" | "shown";
+  keep: string[];
+  nights: number | null;
+  cut: boolean;
+  stays: string[];
+};
 /** What the result says of its own search (PlanResult's fields): why it was cut, and whether it ran to the end. */
 export type SearchRun = {
   truncation: readonly string[];
   searchComplete: boolean;
+  // the searches it ran, as records (WP2-05 part 3): the evidence's flags must be what they show
+  tries?: readonly SearchTry[];
   // the whole result, once its status and lines are made (gate review I2, M1): the final check inside the planner runs
   // before them, so these rules read them only when they are given (the planner checks them again at the end)
   status?: string;
@@ -132,11 +149,42 @@ const whole = (o: ShownOption, k: Knowledge, g: Guest) => {
   );
 };
 
+/** Where the evidence's flags differ from what the search's records show (WP2-05 part 3). */
+function triesProblems(ev: SearchEvidence, tries: readonly SearchTry[]): string[] {
+  // the asked stops a found trip stays at; the options shown before the final check count too for `fits` (record
+  // "shown"), not for `alone` (a stop the search found no trip with when tried alone, though a shown trip has it, stays
+  // "tried alone"); the options in hand are not read: the final check may have dropped one since (AI review)
+  const found = new Set(tries.filter((t) => t.of === "asked").flatMap((t) => t.stays));
+  const fits = new Set([...found, ...tries.filter((t) => t.of === "shown").flatMap((t) => t.stays)]);
+  const alone = new Set(
+    tries
+      .filter((t) => t.of === "asked" && t.keep.length === 1 && !t.cut && t.nights === ev.nights)
+      .map((t) => t.keep[0])
+      .filter((s) => !found.has(s)),
+  );
+  const same = (a: readonly string[], b: Set<string>) => [...a].sort().join(",") === [...b].sort().join(",");
+  const out: string[] = [];
+  if (!same(ev.alone, alone))
+    out.push(`alone [${ev.alone.join(",")}], the records show [${[...alone].sort().join(",")}]`);
+  if (!same(ev.fits, fits)) out.push(`fits [${ev.fits.join(",")}], the records show [${[...fits].sort().join(",")}]`);
+  const checked = !tries.some((t) => t.of === "firstTile" && t.cut);
+  if (ev.firstChecked !== checked) out.push(`firstChecked ${ev.firstChecked}, the records show ${checked}`);
+  return out;
+}
+
 /** The checker's own reading: a stop the guest can stay at (a stay stop we know, not closed in the trip's month). */
 const stayable = (s: string, k: Knowledge, g: Guest) =>
   !!k.stops[s]?.roles.includes("stay") && !(g.month != null && k.stops[s].months[g.month]?.closed);
 
 export const RESULT: ResultRule[] = [
+  {
+    id: "evidenceTries",
+    kind: "hard",
+    ref: "H11",
+    decided: "WP2-05 part 3 (audit B: the search's evidence kept as records; builder, to confirm with Dulan)",
+    says: "The search's evidence is what its records show: an asked stop said to be tried alone has a search for it alone at the asked nights that was not cut and found no trip with it; the stops said to fit are the ones a found or shown trip stays at; the first-tile search is said to be checked only when none of its searches was cut.",
+    check: (_os, i, _k, _g, ev, run) => (i === 0 && run.tries ? triesProblems(ev, run.tries) : []),
+  },
   {
     id: "lineRecord",
     kind: "hard",

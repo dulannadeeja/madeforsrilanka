@@ -106,6 +106,7 @@ function run(t: Try, routeP: Profile, label: string): Cand[] {
     const before = acc.cuts + acc.trims;
     out.push(...families(t, routeP, `${label}, first-tile stop needed`, t.firstStops));
     if (acc.cuts + acc.trims !== before) acc.firstTrimmed = true;
+    acc.tries.push({ of: "firstTile", keep: [], nights: n, cut: acc.cuts + acc.trims !== before, stays: [] });
   }
   return out;
 }

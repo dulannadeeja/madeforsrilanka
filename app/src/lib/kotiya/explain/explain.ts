@@ -8,7 +8,7 @@ import type { Score } from "../rank/score";
 import { nearBase, suitable } from "../schedule/days";
 import { loadData, thingLoad, type KLoadData } from "../schedule/load";
 import type { Itinerary } from "../types";
-import type { SearchEvidence } from "../validate/result";
+import type { SearchEvidence, SearchTry } from "../validate/result";
 
 /** A guest text: `key` under `Kotiya2.reason` in messages/en.json, with its params. */
 export type Reason = { key: string; params: Record<string, string | number> };
@@ -79,6 +79,8 @@ export type PlanResult = {
   searchComplete: boolean;
   // what the search proved, for the result check (audit C): read, never searched again
   evidence: SearchEvidence;
+  // the searches the evidence rests on, as records (WP2-05 part 3); the result check tests the evidence against them
+  tries: SearchTry[];
   truncation: Truncation[];
   versions: { algo: string; rules: string; data: string };
   trace: PlanTrace;
