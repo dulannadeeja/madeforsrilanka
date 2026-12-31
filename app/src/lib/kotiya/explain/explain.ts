@@ -35,7 +35,10 @@ export type PlanOption = {
   longer?: Reason;
   keeps?: Reason;
 };
-/** The fields the marketing team's events need (debate 2026-12-18). No personal data; `ms` is the only clock value. */
+/**
+ * * The fields the marketing team's events need (debate 2026-12-18). No personal data, no clock value: the same answers
+ * and knowledge give the same trace, byte for byte (WP2-03 replay); the time a plan took is `planMs` (plan.ts).
+ */
 export type PlanTrace = {
   inputHash: string;
   who: string;
@@ -45,7 +48,6 @@ export type PlanTrace = {
   routesTried: number;
   built: number;
   passed: number;
-  ms: number;
   // route searches run and the work units spent (planner/budget.ts WORK: what the plan really costs, counted), against
   // SOFT.workBudget
   searches: number;

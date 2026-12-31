@@ -1,11 +1,11 @@
 // planTrips: the Kotiya 2.0 planner (plan 2026-12-17 phase 3, task 9; research §13 result shape; S01-06/07, S03-05,
 // S07-15, S08-19, S10-16, S10-21). answers -> profile -> routes -> built, checked and repaired trips -> score -> 3
-// roles -> reasons. Pure and deterministic: no random, no time budget. `trace.ms` is the only clock value and never
-// changes a decision. This file is the coordinator: each step is in planner/ (Phase B, 2026-12-29; the split changed no
-// answer, the golden grid is the proof): budget (work and cuts), search (routes and nights), kept (what a trip keeps),
-// pace and policy (the order of trips), must-do (must-dos first), asked (the asked-stop search), show-both (the
-// first-choice trip), longer (the longer trip), options (the 3 options), records (records that point at other options),
-// gate (the final check), lines (Best match's lines and the status).
+// roles -> reasons. Pure and deterministic: no random and no clock value in the result (WP2-03). Only an optional time
+// limit reads the clock, and a plan it stops says "timeout". This file is the coordinator: each step is in planner/
+// (Phase B, 2026-12-29; the split changed no answer, the golden grid is the proof): budget (work and cuts), search
+// (routes and nights), kept (what a trip keeps), pace and policy (the order of trips), must-do (must-dos first), asked
+// (the asked-stop search), show-both (the first-choice trip), longer (the longer trip), options (the 3 options),
+// records (records that point at other options), gate (the final check), lines (Best match's lines and the status).
 import { reasons, type PlanOption, type PlanResult } from "./explain/explain";
 import type { Knowledge } from "./knowledge/types";
 import { guestOf, toProfile, type Answers, type Profile } from "./profile/profile";
@@ -39,8 +39,17 @@ export type PlanOptions = { timeoutMs?: number };
 
 export function planTrips(a: Answers, k: Knowledge, opts: PlanOptions = {}): PlanResult {
   const meter: Meter = { schedules: 0, checks: 0 };
-  return metered(meter, () => plan(a, k, opts, meter));
+  const t0 = performance.now();
+  const r = metered(meter, () => plan(a, k, opts, meter));
+  took.set(r, performance.now() - t0);
+  return r;
 }
+
+// The time each plan took, kept beside the result and never in it, so a replay gives the same result byte for byte
+// (WP2-03). Only the speed checks read it.
+const took = new WeakMap<PlanResult, number>();
+/** How many milliseconds `planTrips` took to make this result (undefined for a result it did not make). */
+export const planMs = (r: PlanResult): number | undefined => took.get(r);
 
 function plan(a: Answers, k: Knowledge, opts: PlanOptions, meter: Meter): PlanResult {
   const t0 = performance.now();
@@ -127,7 +136,7 @@ function plan(a: Answers, k: Knowledge, opts: PlanOptions, meter: Meter): PlanRe
     evidence,
     truncation: [...acc.truncation].sort(),
     versions: { algo: ALGO_VERSION, rules: RULES_VERSION, data: k.version },
-    trace: traceOf(a, p, acc, meter, t0),
+    trace: traceOf(a, p, acc, meter),
     diagnostics: acc.diagnostics,
   };
 }
@@ -180,8 +189,8 @@ function searchEvidence(
   };
 }
 
-/** What the search did, for people and the speed tests; `ms` is the only clock value and never changes a decision. */
-function traceOf(a: Answers, p: Profile, acc: Acc, meter: Meter, t0: number): PlanResult["trace"] {
+/** What the search did, for people and the speed tests; no clock value (WP2-03). */
+function traceOf(a: Answers, p: Profile, acc: Acc, meter: Meter): PlanResult["trace"] {
   return {
     inputHash: dataVersion(a),
     who: p.who,
@@ -191,7 +200,6 @@ function traceOf(a: Answers, p: Profile, acc: Acc, meter: Meter, t0: number): Pl
     routesTried: acc.routesTried,
     built: acc.built,
     passed: acc.passed,
-    ms: performance.now() - t0,
     searches: acc.searches,
     work: work(acc),
     longer: work(acc) > SOFT.workBudget.value,

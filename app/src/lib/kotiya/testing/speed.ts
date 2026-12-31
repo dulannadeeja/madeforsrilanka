@@ -4,7 +4,7 @@
 // Known limit (AI review 2026-12-29): work units count steps, not their cost, so code that makes each step slower (no extra steps)
 // passes these checks. Seconds are checked by the manual GitHub job "kotiya timing" (.github/workflows/kotiya-timing.yml).
 import { expect } from "vitest";
-import type { PlanResult } from "../plan";
+import { planMs, type PlanResult } from "../plan";
 import { SOFT } from "../rules/soft";
 
 /** Seconds are checked only with KOTIYA_TIMING=1. */
@@ -22,7 +22,7 @@ export const CAP_WORK = () => SOFT.workBudget.value * SOFT.workLonger.value + ST
  */
 export function expectFast(res: PlanResult, kind: "standard" | "complex", why = "") {
   expect(res.trace.work, `${kind} work ${res.trace.work} units ${why}`).toBeLessThanOrEqual(kind === "standard" ? STANDARD_WORK() : CAP_WORK());
-  if (TIMING) expect(res.trace.ms, `${kind} ${Math.round(res.trace.ms)} ms ${why}`).toBeLessThan(kind === "standard" ? 2000 : 5000);
+  if (TIMING) expect(planMs(res), `${kind} ${Math.round(planMs(res) ?? NaN)} ms ${why}`).toBeLessThan(kind === "standard" ? 2000 : 5000);
 }
 
 /**

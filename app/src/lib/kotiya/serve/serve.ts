@@ -161,7 +161,15 @@ export function forGuest(r: PlanResult): Omit<PlanResult, "trace" | "diagnostics
   return guest as Omit<PlanResult, "trace" | "diagnostics" | "evidence">;
 }
 
-export type SavedPlan = { id: string; answers: Answers; result: PlanResult; knowledgeVersion: string; kept: boolean };
+/** `text` is the result exactly as it was saved, for a byte-for-byte replay (WP2-03, `replay.ts`). */
+export type SavedPlan = {
+  id: string;
+  answers: Answers;
+  result: PlanResult;
+  text: string;
+  knowledgeVersion: string;
+  kept: boolean;
+};
 
 /** A saved answer and its result, exactly as planned; null when there is no such answer (or it was deleted). */
 export async function getSavedPlan(db: Db, id: string, now = new Date()): Promise<SavedPlan | null> {
@@ -175,6 +183,7 @@ export async function getSavedPlan(db: Db, id: string, now = new Date()): Promis
     id,
     answers: row.answers as Answers,
     result: JSON.parse(row.result) as PlanResult,
+    text: row.result,
     knowledgeVersion: row.knowledgeVersion,
     kept: row.keptAt != null,
   };

@@ -124,7 +124,6 @@ describe(`planTrips property (plan 2026-12-17 phase 3 task 10; ${RUNS} runs, see
 });
 
 const planned = (r: PlanResult) => r.options.flatMap((o) => o.itinerary.days.flatMap((d) => d.items.filter((i) => i.kind !== "free").map((i) => i.thing)));
-const noMs = (r: PlanResult) => ({ ...r, trace: { ...r.trace, ms: 0 } });
 const couple: Answers = { who: "couple", ages: [35, 33], tiles: ["beach", "hist"], nights: 14, month: 1, start: null };
 
 /** A copy of the knowledge with the thing closed in month m (month rows when it has them, else its months list). */
@@ -159,7 +158,7 @@ describe("planTrips metamorphic tests (plan 2026-12-17 phase 3 task 10; research
       id: "zz-metamorphic-draft", live: true, facts: "draft", offer: "paid", stop, tags: { beach: "primary", hist: "primary" },
       popularity: 100, iconic: true, parent: null, openInstead: [], chip: null,
     };
-    expect(noMs(planTrips(couple, kk))).toEqual(noMs(before));
+    expect(planTrips(couple, kk)).toEqual(before);
   }, 60_000);
 
   it("changing only the pace never breaks a hard rule", () => {

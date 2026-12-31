@@ -128,7 +128,9 @@ import type { Itinerary } from "./types";
 //   M5)
 // 2.27.0: the landing day plans its first thing from 12 noon (Dulan 2026-12-29, "From 12 noon"); a must-do open on some
 //   days but with no open day that fits is swapped with its own reason, noOpenDay, and its own line (gate re-review)
-export const ALGO_VERSION = "2.27.0";
+// 2.28.0: the trace has no clock value (`ms` moved to planMs): the same answers and knowledge give the same result
+//   byte for byte, so a saved plan can be replayed (WP2-03)
+export const ALGO_VERSION = "2.28.0";
 // Rules versions, one entry each (oldest first; a long entry goes on over indented lines):
 // 2.2.0: airportDays checks only the arrival and departure days (2026-12-18)
 // 2.3.0: stopNights checks each airport stay on its own, chipKept reads chip-x tags (2026-12-18)

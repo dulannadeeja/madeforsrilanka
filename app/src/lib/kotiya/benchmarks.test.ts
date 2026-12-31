@@ -20,7 +20,7 @@ import type { Who } from "@/lib/planner";
 import { loadKnowledge } from "./knowledge/load";
 import { plannable, type Knowledge } from "./knowledge/types";
 import type { Answers } from "./profile/profile";
-import { planTrips, type PlanResult } from "./plan";
+import { planMs, planTrips, type PlanResult } from "./plan";
 import type { Itinerary } from "./types";
 
 /** The share of benchmarks that must pass for the right reason (all of them must be honest). */
@@ -119,7 +119,7 @@ describe("benchmarks: today's ready trips (plan 2026-12-17 phase 3 task 10; S08-
       const a = benchmarkAnswers(t);
       const res = planTrips(a, k);
       const best = res.options[0]?.itinerary;
-      return { trip: t.slug, a, ...judge(a, res), status: res.status, nights: best?.totalNights ?? null, stays: best?.stays.map((s) => s.stop + s.nights).join(">") ?? "", ms: Math.round(res.trace.ms) };
+      return { trip: t.slug, a, ...judge(a, res), status: res.status, nights: best?.totalNights ?? null, stays: best?.stays.map((s) => s.stop + s.nights).join(">") ?? "", ms: Math.round(planMs(res) ?? NaN) };
     });
     const misses = rows.filter((r) => r.weak.length);
     console.log(`kotiya benchmarks: ${rows.length - misses.length}/${rows.length} pass for the right reason (${Math.round((100 * (rows.length - misses.length)) / rows.length)} %)`);
