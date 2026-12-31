@@ -223,6 +223,12 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
         const inRange = !!sk && it.totalNights >= sk.nights.min && it.totalNights <= sk.nights.max;
         const fits = !!sk && inRange && (!/one or two/.test(sk.plainLine) || hotels <= 2);
         if (fits && it.plainLine === sk!.plainLine) { expect(it.name, why).toBe(sk!.name); continue; }
+        // the same trip as an option above it names its own stops (WP3 fix 5, Dulan 2026-12-31, "Same trip, new name line")
+        if (it.plainLine.startsWith("The same kind of trip, with ")) {
+          expect(res.options.slice(0, res.options.indexOf(o)).some((x) => x.itinerary.name === it.name), why).toBe(true);
+          expect(it.plainLine, why).toMatch(/^The same kind of trip, with [A-Z][A-Za-z ]+(, [A-Z][A-Za-z ]+)*( and [A-Z][A-Za-z ]+)?\.$/);
+          continue;
+        }
         // a line that fits the nights and hotels is left out only when the trip has no stay in one of its optional regions (answer 3)
         // (answer 3), or when it promises something to do that nothing planned does (WP1-12 review, F-19)
         const stayed = new Set(it.stays.map((x) => k.stops[x.stop]?.region).filter((x): x is string => !!x));
@@ -258,12 +264,13 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expect(lines.length).toBeGreaterThan(0);
     for (const l of lines) {
       // a region whose word promises something to do is named by its stops when nothing there does it ("in Kitulgala"; WP1-12 review)
-      expect(l).toMatch(/^5 nights in (the [a-z]|[A-Z][a-z])/);
+      // in or on (a coast: "on the south coast"), as regionLine writes it
+      expect(l).toMatch(/^5 nights (in|on) (the [a-z]|[A-Z][a-z])/);
       expect(l).not.toMatch(/the Wildlife|and rivers and|Rainforest/);
     }
     // the regions in trip order, joined by "and" (since WP1-13 a 5-night Wildlife-first trip is a short trip in the areas of the
     // interest: Wilpattu in the north-west and the old cities; Dulan 2026-12-27, "Always, few stops")
-    expect(lines.some((l) => /^5 nights in (the [a-z -]+|[A-Z][a-z]+) and (the [a-z -]+|[A-Z][a-z]+)\.$/.test(l)), lines.join(" | ")).toBe(true);
+    expect(lines.some((l) => /^5 nights (in|on) (the [a-z -]+|[A-Z][a-z]+) and (in |on )?(the [a-z -]+|[A-Z][a-z]+)\.$/.test(l)), lines.join(" | ")).toBe(true);
     expect(lines.every((l) => !/ and the [a-z-]+ and /.test(l))).toBe(true);
   });
 
@@ -616,5 +623,26 @@ describe("a highlight is never a second safari (Dulan 2026-12-31, \"No second sa
       expect(r.options.length).toBeGreaterThan(0);
       for (const o of r.options) expect(things(o).filter((id) => SAFARI_THINGS.includes(id)).length, `${who} ${o.role}`).toBeLessThanOrEqual(1);
     }
+  });
+});
+
+describe("options are really different (WP3 fix 5; Dulan 2026-12-31, \"Same trip, new name line\")", () => {
+  it("no option but Slower pace repeats an earlier option's name and line; the same trip again names its own stops", () => {
+    const cases: Answers[] = [
+      { who: "solo", ages: [30], tiles: ["hist"], nights: 12, month: 0, start: null },
+      { who: "family", ages: [40, 38, 9], tiles: ["adv"], nights: 18, month: 0, start: null },
+    ];
+    let own = 0;
+    for (const a of cases) {
+      const r = planTrips(a, k);
+      expect(r.options.length, a.who).toBeGreaterThan(1);
+      r.options.forEach((o, i) => {
+        if (o.role === "slower") return;
+        const line = `${o.itinerary.name}|${o.itinerary.plainLine}`;
+        for (const x of r.options.slice(0, i)) expect(`${x.itinerary.name}|${x.itinerary.plainLine}`, a.who).not.toBe(line);
+        if (o.itinerary.plainLine.startsWith("The same kind of trip, with ")) own++;
+      });
+    }
+    expect(own).toBeGreaterThan(0);
   });
 });

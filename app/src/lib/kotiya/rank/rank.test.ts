@@ -223,10 +223,15 @@ describe("pickThree", () => {
     const same = cand("d", 0.85, "s1", ["x", "y", "z", "q"], 300);
     expect(pickThree([A, same]).map((o) => o.role)).toEqual(["best"]);
   });
-  it("alternative prefers another skeleton over half-different bases when it scores at least otherTrips x best (final review I1)", () => {
+  it("alternative: another skeleton with half its bases different first, then the same skeleton half different, then another skeleton (WP3 fix 5, Dulan 2026-12-31)", () => {
     const half = cand("b", 0.8, "s1", ["x", "y", "p", "q"], 300);
     const other = cand("c", SOFT.otherTrips.value * 0.9, "s2", ["x", "y", "z", "w"], 300);
-    expect(pickThree([A, half, other]).map((o) => [o.role, o.it.id])).toEqual([["best", "a"], ["alternative", "c"]]);
+    // another name with the same stops is not really different: the same skeleton with half its bases different wins
+    expect(pickThree([A, half, other]).map((o) => [o.role, o.it.id])).toEqual([["best", "a"], ["alternative", "b"]]);
+    const otherHalf = cand("e", SOFT.otherTrips.value * 0.9, "s2", ["x", "y", "p", "q"], 300);
+    expect(pickThree([A, half, other, otherHalf]).map((o) => [o.role, o.it.id])).toEqual([["best", "a"], ["alternative", "e"]]);
+    // nothing half different: another skeleton still counts (no answer gets fewer options than before)
+    expect(pickThree([A, other]).map((o) => [o.role, o.it.id])).toEqual([["best", "a"], ["alternative", "c"]]);
     // no other skeleton strong enough: the half-different one still counts
     const weak = cand("d", 0.4, "s2", ["x", "y", "z", "w"], 300);
     expect(pickThree([A, half, weak]).map((o) => [o.role, o.it.id])).toEqual([["best", "a"], ["alternative", "b"]]);
