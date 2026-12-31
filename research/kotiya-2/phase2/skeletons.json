@@ -61,7 +61,7 @@
     "name": "Summer on the Other Shore",
     "plainLine": "Old cities, hills and the east coast beaches, for the months when the south is wet.",
     "nights": {
-      "min": 10,
+      "min": 7,
       "max": 14
     },
     "stages": [
@@ -74,13 +74,13 @@
       {
         "region": "culture",
         "required": true,
-        "minNights": 3,
+        "minNights": 2,
         "maxNights": 4
       },
       {
         "region": "east-coast",
         "required": true,
-        "minNights": 3,
+        "minNights": 2,
         "maxNights": 5
       },
       {

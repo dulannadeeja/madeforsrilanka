@@ -130,12 +130,15 @@ it("0061 loads the approved knowledge: the seed and the migration give the same 
   const m62 = sqlOf(/^0062_.*\.sql$/);
   // 0075 runs later on the live database: December halfway to January (Dulan, 2026-12-31, WP3 Q3)
   const m75 = sqlOf(/^0075_.*\.sql$/).filter((s) => s.includes('UPDATE "'));
-  const replay = async () => { for (const s of [...m61, ...m75]) await pg.exec(s); };
-  const replay62 = async () => { for (const s of [...m62, ...m75]) await pg.exec(s); };
+  // 0076 also runs later: "Summer on the Other Shore" from 7 nights (Dulan, 2026-12-31, WP3 fix 7)
+  const m76 = sqlOf(/^0076_.*\.sql$/);
+  const late = [...m75, ...m76];
+  const replay = async () => { for (const s of [...m61, ...late]) await pg.exec(s); };
+  const replay62 = async () => { for (const s of [...m62, ...late]) await pg.exec(s); };
   const m67 = sqlOf(/^0067_.*\.sql$/);
-  const replay67 = async () => { for (const s of [...m67, ...m75]) await pg.exec(s); };
+  const replay67 = async () => { for (const s of [...m67, ...late]) await pg.exec(s); };
   const m73 = sqlOf(/^0073_.*\.sql$/);
-  const replay73 = async () => { for (const s of [...m73, ...m75]) await pg.exec(s); };
+  const replay73 = async () => { for (const s of [...m73, ...late]) await pg.exec(s); };
 
   // Replay on the seeded database: nothing changes, twice.
   await replay(); expect(await snap()).toBe(seeded);
@@ -269,13 +272,40 @@ it("0067 puts Summer on the Other Shore in the new order: old cities, east coast
   expect(await all()).toBe(seeded);
   // the live database before 0067: the old order (0061's); the migration changes only it
   const old = (await pg.query<{ stages: { region: string }[] }>(`SELECT stages FROM skeletons WHERE id = 'summer-on-the-other-coast'`)).rows[0].stages;
-  const byRegion = Object.fromEntries(old.map((g) => [g.region, g]));
-  await pg.query(`UPDATE skeletons SET stages = $1::jsonb WHERE id = 'summer-on-the-other-coast'`, [JSON.stringify(["gateway", "culture", "hills", "wildlife", "east-coast"].map((r) => byRegion[r]))]);
+  // (0061's nights too: 0076 later starts old cities and the east coast at 2 nights)
+  const byRegion = Object.fromEntries(old.map((g) => [g.region, { ...g, ...(g.region === "culture" || g.region === "east-coast" ? { minNights: 3 } : {}) }]));
+  await pg.query(`UPDATE skeletons SET nights_min = 10, stages = $1::jsonb WHERE id = 'summer-on-the-other-coast'`, [JSON.stringify(["gateway", "culture", "hills", "wildlife", "east-coast"].map((r) => byRegion[r]))]);
   expect(await all()).not.toBe(seeded);
-  for (let i = 0; i < 2; i++) for (const s of m67) await pg.exec(s);
+  const m76 = sqlOf(/^0076_.*\.sql$/);
+  for (let i = 0; i < 2; i++) for (const s of [...m67, ...m76]) await pg.exec(s);
   expect(await all()).toBe(seeded);
   // guarded: another order set by hand stays
   await pg.query(`UPDATE skeletons SET stages = $1::jsonb WHERE id = 'summer-on-the-other-coast'`, [JSON.stringify(["gateway", "east-coast", "culture", "hills", "wildlife"].map((r) => byRegion[r]))]);
   for (const s of m67) await pg.exec(s);
   expect(await order()).toEqual(["gateway", "east-coast", "culture", "hills", "wildlife"]);
 }, 60_000);
+
+it("0076 lets Summer on the Other Shore start at 7 nights; the seed agrees; safe twice; a hand change stays (Dulan 2026-12-31, WP3 fix 7)", async () => {
+  const pg = new PGlite(), db = drizzle(pg, { schema: t });
+  await migrate(db, { migrationsFolder: "src/db/migrations" });
+  await seed(db);
+  const row = async () => (await pg.query<{ nights_min: number; nights_max: number; stages: { region: string; minNights: number }[] }>(`SELECT nights_min, nights_max, stages FROM skeletons WHERE id = 'summer-on-the-other-coast'`)).rows[0];
+  const r = await row();
+  expect([r.nights_min, r.nights_max]).toEqual([7, 14]);
+  expect(r.stages.map((g) => [g.region, g.minNights])).toEqual([["gateway", 0], ["culture", 2], ["east-coast", 2], ["hills", 2], ["wildlife", 1]]);
+  const all = async () => JSON.stringify((await pg.query(`SELECT * FROM skeletons ORDER BY id`)).rows);
+  const seeded = await all();
+  const m76 = sqlOf(/^0076_.*\.sql$/);
+  for (let i = 0; i < 2; i++) for (const s of m76) await pg.exec(s);
+  expect(await all()).toBe(seeded);
+  // the live database before 0076: 10 nights, 3 in old cities and on the east coast
+  const old = r.stages.map((g) => (g.region === "culture" || g.region === "east-coast" ? { ...g, minNights: 3 } : g));
+  await pg.query(`UPDATE skeletons SET nights_min = 10, stages = $1::jsonb WHERE id = 'summer-on-the-other-coast'`, [JSON.stringify(old)]);
+  expect(await all()).not.toBe(seeded);
+  for (let i = 0; i < 2; i++) for (const s of m76) await pg.exec(s);
+  expect(await all()).toBe(seeded);
+  // guarded: a value set by hand stays
+  await pg.query(`UPDATE skeletons SET nights_min = 9 WHERE id = 'summer-on-the-other-coast'`);
+  for (const s of m76) await pg.exec(s);
+  expect((await row()).nights_min).toBe(9);
+});

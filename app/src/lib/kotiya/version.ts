@@ -143,7 +143,8 @@ import type { Itinerary } from "./types";
 // 2.34.0: Another idea is first another route type than Best match and Slower pace with half its stops different;
 //   the same route type gets its own plain line (planner/names.ts; Dulan 2026-12-31, "Strict, lower the bar", "Same
 //   trip, new name line")
-export const ALGO_VERSION = "2.34.0";
+// 2.35.0: May to September a Beaches guest gets a trip with east-coast beach nights first (WP3 fix 7, Dulan 2026-12-31)
+export const ALGO_VERSION = "2.35.0";
 // Rules versions, one entry each (oldest first; a long entry goes on over indented lines):
 // 2.2.0: airportDays checks only the arrival and departure days (2026-12-18)
 // 2.3.0: stopNights checks each airport stay on its own, chipKept reads chip-x tags (2026-12-18)

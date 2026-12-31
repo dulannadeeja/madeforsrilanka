@@ -15,10 +15,18 @@ const hotels = (c: Candidate) => c.route.bases.filter((b) => b.stop !== "airport
  */
 const travelMinutes = (it: Itinerary) => it.days.reduce((a, d) => a + d.driveMin + (d.trainMin ?? 0), 0);
 
-/** Up to 3 trips, in role order. A role with no candidate is left out. Ties break by itinerary id (S08-12). */
-export function pickThree(c: Candidate[]): { role: Role; it: Itinerary; score: Score }[] {
+/**
+ * Up to 3 trips, in role order. A role with no candidate is left out. Ties break by itinerary id (S08-12). `first`:
+ * trips it holds come before the others, whatever their score (summer beach on the east coast, planner/summer.ts).
+ */
+export function pickThree(
+  c: Candidate[],
+  first?: (x: Candidate) => boolean,
+): { role: Role; it: Itinerary; score: Score }[] {
+  const tier = (x: Candidate) => (first?.(x) ? 1 : 0);
   const sorted = [...c].sort(
-    (a, b) => b.score.total - a.score.total || (a.it.id < b.it.id ? -1 : a.it.id > b.it.id ? 1 : 0),
+    (a, b) =>
+      tier(b) - tier(a) || b.score.total - a.score.total || (a.it.id < b.it.id ? -1 : a.it.id > b.it.id ? 1 : 0),
   );
   if (!sorted.length) return [];
   const [best, ...rest] = sorted;

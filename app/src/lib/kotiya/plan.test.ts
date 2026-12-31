@@ -664,3 +664,19 @@ describe("arrival and flight-home days allow 4 h of road (WP3 fix 6; Dulan 2026-
     expect(r.options.some((o) => o.itinerary.stays[0].stop !== "airport")).toBe(true);
   });
 });
+
+describe("summer beach on the east coast (WP3 fix 7; Dulan 2026-12-31, \"East coast first\", \"Widen it\")", () => {
+  const coastOf = (o: { itinerary: { stays: { stop: string; nights: number }[] } }) =>
+    o.itinerary.stays.filter((s) => s.nights > 0 && k.stops[s.stop]?.kind === "beach").map((s) => k.stops[s.stop]?.coast);
+  it("May to September, a Beaches guest's Best fit sleeps on the east coast, also for 7 to 9 nights", () => {
+    for (const [nights, month] of [[8, 6], [7, 4], [12, 7]] as const) {
+      const r = planTrips({ who: "couple", ages: [35, 33], tiles: ["beach"], nights, month, start: null }, k);
+      expect(r.options[0]?.role, `${nights}N m${month}`).toBe("best");
+      expect(coastOf(r.options[0]), `${nights}N m${month}`).toContain("east");
+    }
+  });
+  it("the rule is only for summer and only for Beaches guests", () => {
+    const jan = planTrips({ who: "couple", ages: [35, 33], tiles: ["beach"], nights: 8, month: 0, start: null }, k);
+    expect(coastOf(jan.options[0])).not.toContain("east");
+  });
+});

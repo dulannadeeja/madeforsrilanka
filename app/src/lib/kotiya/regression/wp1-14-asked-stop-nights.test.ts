@@ -232,10 +232,18 @@ describe("WP1-14 an asked stop keeps the asked nights (N2, T2; Dulan 2026-12-19,
 
   it("4 nights, Beaches, Arugam Bay, Galle and Kalpitiya: a 4-night trip stays in Kalpitiya", () => {
     const a = couple({ nights: 4, tiles: ["beach"], include: ["arugam", "galle", "kalpitiya"] });
-    const r = planTrips(a, k);
-    checked(a, r);
-    expect(r.options.some((o) => nightsOf(o) === 4 && has(o, "kalpitiya"))).toBe(true);
-    expect(r.conflicts).not.toContainEqual(expect.objectContaining({ key: "includeNeedsNights", params: expect.objectContaining({ stop: "Kalpitiya" }) }));
+    // at today's 4 h airport days (WP3 fix 6): at the file's 3 h, the 7-night "Summer on the Other Shore" with Arugam
+    // Bay (WP3 fix 7) takes the place of the 4-night Kalpitiya trip
+    const was = SOFT.airportDrive.value;
+    SOFT.airportDrive.value = 240;
+    try {
+      const r = planTrips(a, k);
+      checked(a, r);
+      expect(r.options.some((o) => nightsOf(o) === 4 && has(o, "kalpitiya"))).toBe(true);
+      expect(r.conflicts).not.toContainEqual(expect.objectContaining({ key: "includeNeedsNights", params: expect.objectContaining({ stop: "Kalpitiya" }) }));
+    } finally {
+      SOFT.airportDrive.value = was;
+    }
   }, 120_000);
 
   it("the first interest with more asked stops wins: 9 nights, Tea, Arugam Bay, Yala, Ella and Kitulgala: Best match keeps 3 asked stops", () => {
@@ -308,16 +316,17 @@ describe("WP1-14 an asked stop keeps the asked nights (N2, T2; Dulan 2026-12-19,
     expect(anyWith(a, ["galle", "arugam"], "hist")).toBeNull();
   }, 300_000);
 
-  it("5 nights, Wildlife, family: the longer trip lets Wildlife go only because no Wildlife trip with Arugam Bay fits in 10 nights, and says so", () => {
+  it("5 nights, Wildlife, family: the longer trip with Arugam Bay keeps Wildlife, now that one fits in 10 nights", () => {
+    // was: no Wildlife trip with Arugam Bay fitted in 10 nights, so the longer trip let Wildlife go; "Summer on the
+    // Other Shore" from 7 nights (WP3 fix 7, Dulan 2026-12-31) has the wildlife parks after the east coast
     const a: Answers = { who: "family", ages: [40, 38, 8, 5], tiles: ["wild"], nights: 5, month: 0, start: null, include: ["arugam", "yala", "ella", "kitulgala"] };
     const r = planTrips(a, k);
     checked(a, r);
     const longer = longerOf(r);
     expect(has(longer, "arugam")).toBe(true);
-    expect(anyWith(a, ["arugam"], "wild")).toBeNull();
-    expect(longer.longer).toEqual({ key: "longerForStopNoFirst", params: { nights: nightsOf(longer), extra: nightsOf(longer) - 5, stops: "Arugam Bay", tile: "Wildlife" } });
-    // Best match stays at a safari base, so the record says another option has one (WP1-16; was noTripFits, untrue here)
-    expect(longer.itinerary.unresolved).toContainEqual({ kind: "firstTile", ref: "wild", reason: "otherOption" });
+    expect(anyWith(a, ["arugam"], "wild")).not.toBeNull();
+    expect(hasFirstTileStop(longer.itinerary.stays, k, "wild")).toBe(true);
+    expect(longer.longer?.key).toBe("longerForStop");
   }, 300_000);
 
   it("a stop another shown option stays at has the record otherOption", () => {
