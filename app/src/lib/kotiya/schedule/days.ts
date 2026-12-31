@@ -402,6 +402,14 @@ function openDays(r: Route, days: Day[], p: Profile) {
   return { monthAt, usable, doable, openOn, shut, openAt, shutNear };
 }
 
+/**
+ * A Hard climb for the Slow and easy group is not planned in the days, only offered as an extra the guest can add
+ * (WP3; Dulan 2026-12-31, "Offer as an extra"). Planned all the same when the guest asked for it (a must-do or a ticked
+ * chip). With "no climbing" it is not even a candidate (suitable).
+ */
+export const extraOnly = (t: KThing | undefined, p: Profile) =>
+  p.who === "slow" && t?.effort === "Hard" && !p.mustDo.includes(t.id) && !ticked(t, p);
+
 /** The things to try: every stop's candidates, the en-route things the guest would like, and the Ella train. */
 function wantedPool(p: Profile, k: Knowledge, days: Day[], cand: Record<string, Set<string>>, open: Open) {
   const wanted = (id: string) =>
@@ -420,7 +428,9 @@ function wantedPool(p: Profile, k: Knowledge, days: Day[], cand: Record<string, 
   const trainWanted =
     [...REPLACES_DRIVE].some((id) => wanted(id)) && days.some((d) => d.move && !d.airport && d.stop === TRAIN_TO);
   const trains = trainWanted ? [...REPLACES_DRIVE].filter(wanted) : [];
-  const pool = new Set<string>([...Object.values(cand).flatMap((s) => [...s]), ...enRoute, ...trains]);
+  const pool = new Set<string>(
+    [...Object.values(cand).flatMap((s) => [...s]), ...enRoute, ...trains].filter((id) => !extraOnly(k.things[id], p)),
+  );
   return { pool, trainWanted };
 }
 

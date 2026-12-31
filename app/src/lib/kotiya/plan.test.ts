@@ -532,3 +532,23 @@ describe("reasons (S10-16)", () => {
     expect(rs[1]).toEqual({ key: "seasonPoor", params: { month: "February" } });
   });
 });
+
+describe("hard climbs for the Slow and easy group (WP3; Dulan 2026-12-31, \"Offer as an extra\")", () => {
+  const slow: Answers = { who: "slow", ages: [68, 66], tiles: ["hist", "tea"], nights: 12, month: 1, start: null };
+  const hard = (id: string) => k.things[id]?.effort === "Hard";
+  const extras = (o: PlanResult["options"][number]) => Object.values(o.extras).flat();
+
+  it("plans no Hard climb in the days, and offers one as an extra", () => {
+    const r = planTrips(slow, k);
+    expect(r.options.length).toBeGreaterThan(0);
+    for (const o of r.options) expect(things(o).filter(hard), o.role).toEqual([]);
+    expect(r.options.some((o) => extras(o).some(hard))).toBe(true);
+    // the same trip for a couple plans the climb: the rule is the group's, not the route's
+    expect(planTrips({ ...slow, who: "couple", ages: [35, 33] }, k).options.some((o) => things(o).some(hard))).toBe(true);
+  });
+
+  it("plans it when the guest asks for it (a must-do), and never offers it with no climbing", () => {
+    for (const o of planTrips({ ...slow, mustDo: ["sigiriya"] }, k).options) expect(things(o)).toContain("sigiriya");
+    for (const o of planTrips({ ...slow, needs: ["noclimb"] }, k).options) expect([...things(o), ...extras(o)].filter(hard)).toEqual([]);
+  });
+});
