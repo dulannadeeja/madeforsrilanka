@@ -219,7 +219,9 @@ export const ALGO_VERSION = "2.29.1";
 //   (PlanResult.tries; WP2-05 part 3, audit B)
 // 2.32.0: the objective registry (rank/objectives.ts): each score signal has one owner; the first tile's share is read
 //   again by firstTileLead on purpose (WP2-06; Dulan 2026-12-31, "Keep today's answers")
-export const RULES_VERSION = "2.32.0";
+// 2.33.0: unknownMonth: a month score we do not have counts 75 (OK), not 100 (WP2-04; Dulan 2026-12-31, "Count it as
+//   OK, 75"; 25 of the 766 golden answers moved, listed in research/kotiya-2/wp0/14-wp2-04-moved-answers.md)
+export const RULES_VERSION = "2.33.0";
 
 // JSON with object keys sorted recursively; array order is kept.
 function stableStringify(value: unknown): string {

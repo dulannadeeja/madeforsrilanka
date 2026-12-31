@@ -166,7 +166,8 @@ export function nearThings(p: Profile, k: Knowledge): Record<string, Near[]> {
       0,
     );
     if (value <= 0) continue;
-    const score = p.month != null ? (t.monthScores[p.month]?.score ?? 100) : 100;
+    // a month score we do not have is OK, never great (WP2-04, Dulan 2026-12-31); no month asked: every thing alike
+    const score = p.month != null ? (t.monthScores[p.month]?.score ?? SOFT.unknownMonth.value) : 100;
     const at = new Set<string>();
     if (t.stop) at.add(t.stop);
     if (t.driveStop && (t.driveMinutes ?? 0) <= max) at.add(t.driveStop);
