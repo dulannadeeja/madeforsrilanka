@@ -21,3 +21,7 @@ The 51 left: Kalpitiya 43, Kandy 6, Yala 1, Polonnaruwa 1 (nothing near that sui
 - Added most often: Little Adam's Peak 266, Temple of the Tooth 230, Peradeniya gardens 116, Udawalawe safari 101, Sigiriya 84, Ella Rock 73, Horton Plains 71, Yala 54, Sinharaja 52.
 - Taken out most often (other routes won): a planned free day 35, Bentota water sports 14, Dambulla 13, Horton Plains 12, Sigiriya 12.
 - Hard climbs as a highlight (Sigiriya 84, Ella Rock 73) for guests who did not ask for adventure: Dulan kept them.
+
+## After the review: no second safari
+
+Dulan (2026-12-31): **"No second safari"**. A highlight is never a safari when the trip already has one. 2 of 766 answers moved: added Horton Plains, Kataragama, Madu river, Elephant Transit Home; taken out Little Adam's Peak, Unawatuna nights, Bundala, Udawalawe.

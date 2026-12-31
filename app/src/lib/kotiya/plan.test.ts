@@ -606,3 +606,15 @@ describe("an empty day at a stop that is not a beach gets the place's highlight 
     expect(r.options.some((o) => o.itinerary.stays.some((s) => k.stops[s.stop]?.kind !== "beach" && s.stop !== "airport"))).toBe(true);
   });
 });
+
+describe("a highlight is never a second safari (Dulan 2026-12-31, \"No second safari\")", () => {
+  it("guests without the wildlife tile get at most one safari (the review's case: 21 nights in July, Yala and then Udawalawe)", async () => {
+    const { SAFARI_THINGS } = await import("./knowledge/safari");
+    for (const who of ["slow", "family"] as const) {
+      const a: Answers = { who, ages: who === "family" ? [40, 38, 12] : [68, 66], tiles: ["tea"], nights: 21, month: 6, start: null };
+      const r = planTrips(a, k);
+      expect(r.options.length).toBeGreaterThan(0);
+      for (const o of r.options) expect(things(o).filter((id) => SAFARI_THINGS.includes(id)).length, `${who} ${o.role}`).toBeLessThanOrEqual(1);
+    }
+  });
+});

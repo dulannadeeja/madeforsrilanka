@@ -17,6 +17,7 @@ import { validate, type Violation } from "../validate/validate";
 import type { DayItem, Itinerary, ItineraryDay, Substitution, Unresolved } from "../types";
 import { ALGO_VERSION, RULES_VERSION, itineraryId } from "../version";
 import { logged, made } from "../ops";
+import { SAFARI_THINGS } from "../knowledge/safari";
 
 export type Built = { itinerary: Itinerary; extras: Record<string, string[]> };
 
@@ -79,25 +80,7 @@ const REGION_CLAIMS: { re: RegExp; regions: string[] }[] = [
   { re: /\b((?<!(south|east) )coast|beach(es)?|surf|sunsets?|sea)\b/gi, regions: ["south-coast", "east-coast"] },
   { re: /\bkalpitiya\b/gi, regions: ["north-west"] },
 ];
-/**
- * The safari things: a jeep or boat drive in a national park or eco park, as the data names them (place "… National
- * Park", "Eco Park", or "safari" in the id or name; checked against the data in repair.test.ts). Whale trips, turtle
- * hatcheries, forest walks, Horton Plains, dolphins, bird walks and the elephant homes are wildlife but not a safari
- * (WP1-12 review 2; builder, to confirm with Dulan). LEOPARD_PARKS: the safaris whose park the data names for leopards
- * (Yala, Wilpattu, Kumana).
- */
-export const SAFARI_THINGS = [
-  "yala",
-  "udawalawe",
-  "minneriya",
-  "kaudulla",
-  "wasgamuwa",
-  "kumana-safari",
-  "gal-oya-boat-safari",
-  "hurulu",
-  "wilpattu-leopard-safari",
-  "bundala",
-];
+export { SAFARI_THINGS };
 export const LEOPARD_PARKS = ["yala", "wilpattu-leopard-safari", "kumana-safari"];
 /**
  * "Kalpitiya lagoon days" and "Leopards and Lagoons" are the only lagoon words in the route types: a lagoon thing in

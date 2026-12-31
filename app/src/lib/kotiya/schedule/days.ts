@@ -13,6 +13,7 @@ import { listedNear } from "./slot-day";
 import { FEELINGS, type Profile } from "../profile/profile";
 import { nearThings, type Route } from "../routing/routes";
 import { SOFT, relaxedReserve } from "../rules/soft";
+import { SAFARI_THINGS } from "../knowledge/safari";
 import { loadData, thingLoad, withTravel } from "./load";
 import type { DayItem, ItineraryDay, ItineraryStay, Substitution, Unresolved } from "../types";
 
@@ -679,18 +680,20 @@ function fillByValue(run: Run): void {
  * An empty full day at a stop that is not a beach gets the stop's highlight (WP3; Dulan 2026-12-31, "Beach free is
  * fine", then "Add the place's highlight"): the most popular thing near the stop (at it, or a side trip of at most
  * sideTripMax) that suits the guest (age, children, walking, not only an extra), is not in the trip and fits the day
- * within the pace caps, even when it matches none of the guest's tiles. Not the free day, the arrival or the flight
- * home, and not a move day. A beach day may stay free.
+ * within the pace caps, even when it matches none of the guest's tiles; never a second safari ("No second safari").
+ * Not the free day, the arrival or the flight home, and not a move day. A beach day may stay free.
  */
 function fillEmptyDays(run: Run): void {
-  const { p, k, cand, days } = run;
+  const { p, k, cand, days, used } = run;
+  // never a second safari as a highlight (Dulan 2026-12-31, "No second safari")
+  const safari = (id: string) => SAFARI_THINGS.includes(id);
   const things = Object.values(k.things)
     .filter((t) => plannable(t) && suitable(t, p, false) && !extraOnly(t, p))
     .sort((a, b) => b.popularity - a.popularity || cmp(a.id, b.id));
   for (const d of days) {
     if (!d.full || d.free || d.airport || d.stay < 0 || d.items.length || k.stops[d.stop]?.kind === "beach") continue;
     for (const t of things) {
-      if (!nearBase(t, d.stop) || run.clash(t.id)) continue;
+      if (!nearBase(t, d.stop) || run.clash(t.id) || (safari(t.id) && used.some(safari))) continue;
       const had = cand[d.stop].has(t.id);
       cand[d.stop].add(t.id); // slot() takes only a candidate of the night's stop
       if (run.placeOn(d, t.id, false)) break;
