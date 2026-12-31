@@ -12,6 +12,10 @@ import { HARD } from "./rules";
 import { validate as check, type Guest } from "./validate";
 import { roadMinutes, trainMinutes } from "./count";
 import { guestOf, toProfile } from "../profile/profile";
+import { oldAirportDrive } from "../testing/airport-drive";
+
+// built with the 3 h airport days (testing/airport-drive.ts; WP3 fix 6)
+oldAirportDrive();
 
 let seeded: Knowledge;
 beforeAll(async () => {

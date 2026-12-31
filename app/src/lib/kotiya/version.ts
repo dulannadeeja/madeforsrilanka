@@ -233,7 +233,10 @@ export const ALGO_VERSION = "2.34.0";
 //   OK, 75"; 25 of the 766 golden answers moved, listed in research/kotiya-2/wp0/14-wp2-04-moved-answers.md)
 // 2.34.0: paceDriveRelaxed 240 (4 h), not 180: Sri Lanka's roads (WP3 long drives; Dulan 2026-12-31, "Raise the
 //   Relaxed limit", "Yes, Relaxed 4 h")
-export const RULES_VERSION = "2.34.0";
+// 2.35.0: airportDrive 240 (4 h), not 180: guests drive straight to Kandy, Sigiriya, Galle or the south coast; a night
+//   by the airport only when the first or last stop is further (WP3 fix 6; Dulan 2026-12-31, "4 h, airport night if
+//   over")
+export const RULES_VERSION = "2.35.0";
 
 // JSON with object keys sorted recursively; array order is kept.
 function stableStringify(value: unknown): string {

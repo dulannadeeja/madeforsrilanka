@@ -9,6 +9,10 @@ import type { Answers } from "../profile/profile";
 import type { Itinerary } from "../types";
 import { lineProblems } from "./lines";
 import { RESULT } from "./result";
+import { oldAirportDrive } from "../testing/airport-drive";
+
+// built with the 3 h airport days (testing/airport-drive.ts; WP3 fix 6)
+oldAirportDrive();
 
 let k: Knowledge;
 beforeAll(async () => {

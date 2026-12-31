@@ -18,6 +18,10 @@ import { validate } from "../validate/validate";
 import { fitExtras } from "../repair/repair";
 import { dayCost } from "../validate/count";
 import { SOFT } from "../rules/soft";
+import { oldAirportDrive } from "../testing/airport-drive";
+
+// built with the 3 h airport days (testing/airport-drive.ts; WP3 fix 6)
+oldAirportDrive();
 
 let k: Knowledge;
 beforeAll(async () => { k = await loadKnowledge(await getDb()); }, 120_000);

@@ -17,6 +17,10 @@ import { LEOPARD_PARKS, SAFARI_THINGS, actsPlanned, buildItinerary, falseClaims,
 import { plannable } from "../knowledge/types";
 import { scheduleDays } from "../schedule/days";
 import { made as opsMade, replayOps, contentOf, type OpKind } from "../ops";
+import { oldAirportDrive } from "../testing/airport-drive";
+
+// built with the 3 h airport days (testing/airport-drive.ts; WP3 fix 6)
+oldAirportDrive();
 
 // A test can make splitNights return its own splits (the later-split test); otherwise the real one runs.
 const splits = vi.hoisted(() => ({ override: null as number[][] | null }));

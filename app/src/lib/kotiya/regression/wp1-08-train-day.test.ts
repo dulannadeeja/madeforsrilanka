@@ -16,6 +16,10 @@ import { roadOf, trainOf, withTravel } from "../schedule/load";
 import type { Itinerary, ItineraryDay } from "../types";
 import { roadMinutes, trainMinutes } from "../validate/count";
 import { validate } from "../validate/validate";
+import { oldAirportDrive } from "../testing/airport-drive";
+
+// built with the 3 h airport days (testing/airport-drive.ts; WP3 fix 6)
+oldAirportDrive();
 
 let k: Knowledge;
 // friends, tea, 8 nights, January: Best match drives Kandy -> Ella with the train (WP1-08 grid). Kitulgala -> Ella: friends, Tea and

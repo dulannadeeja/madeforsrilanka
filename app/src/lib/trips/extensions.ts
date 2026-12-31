@@ -6,7 +6,9 @@ import { dayLength, dayPlaces, isDeparture, leg, type Day, type LatLng, type Leg
 import { DRIVE_LIMIT } from "./day-load";
 
 /** wild = wildlife, hill = hill country, well = wellness (an Ayurveda stay), coast = Coastal Living, beach = beach nights. */
-export type ExtKind = "wild" | "hill" | "well" | "coast" | "beach";
+/** "home": one night by the airport after a last extension stay over a light airport day's drive from it (Dulan
+ * 2026-12-31, WP3 fix 6, "Last night by the airport"); never picked by the guest, never in the link. */
+export type ExtKind = "wild" | "hill" | "well" | "coast" | "beach" | "home";
 export const EXT_KINDS: ExtKind[] = ["wild", "hill", "well", "coast", "beach"];
 /** The sea ones: at most one of them, and always last (EQ5). */
 export const SEA_KINDS: ExtKind[] = ["coast", "beach"];
@@ -19,6 +21,7 @@ export const EXT_NIGHTS: Record<ExtKind, { min: number; max: number }> = {
   well: { min: 3, max: 7 },
   coast: { min: 2, max: 14 },
   beach: { min: 1, max: 14 },
+  home: { min: 1, max: 1 },
 };
 
 /** The extensions of a trip's own main kind (EQ1, EQ3): a beach trip gets no sea extension, and so on. */
@@ -62,9 +65,12 @@ export function keepsFixed(fixed: FixedPart[], now: FixedPart[]): boolean {
 }
 
 /** An extension the guest picked: its kind and nights (the link's `ext=wild:2,coast:4`). Beach nights stay `nd`. */
-export type ExtPick = { kind: Exclude<ExtKind, "beach">; nights: number };
+export type ExtPick = { kind: Exclude<ExtKind, "beach" | "home">; nights: number };
 /** One stay of an extension: where, how many nights, and the thing it is for (included, its ticket in the price). */
 export type ExtPart = { kind: ExtKind; stop: string; nights: number; thing: string | null };
+
+/** The night by the airport after the extensions (kind "home", priced as any night there). */
+export const HOME_NIGHT: ExtPart = { kind: "home", stop: "airport", nights: 1, thing: null };
 
 /**
  * Where each extension can go, in order of choice (builder's choice, 2026-12-30, to confirm with Dulan): the first that

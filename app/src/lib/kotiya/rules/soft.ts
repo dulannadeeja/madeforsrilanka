@@ -190,11 +190,11 @@ export const SOFT: Record<string, SoftRule> = Object.fromEntries([
   ),
   rule(
     "airportDrive",
-    180,
+    240,
     60,
     360,
     "Most driving, in minutes, on the arrival day and on the departure day.",
-    "Dulan 2026-12-18",
+    "Dulan 2026-12-31 (WP3 fix 6, 4 h; was 3 h of 2026-12-18)",
     "H14",
   ),
   rule(

@@ -17,6 +17,10 @@ import { dayCost } from "../validate/count";
 import { resultLines, validateResult } from "../validate/result";
 import type { Guest } from "../validate/rules";
 import { validate } from "../validate/validate";
+import { oldAirportDrive } from "../testing/airport-drive";
+
+// built with the 3 h airport days (testing/airport-drive.ts; WP3 fix 6)
+oldAirportDrive();
 
 let k: Knowledge;
 beforeAll(async () => { k = await loadKnowledge(await getDb()); }, 120_000);

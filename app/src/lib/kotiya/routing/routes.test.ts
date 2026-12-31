@@ -11,6 +11,10 @@ import { toProfile, type Answers } from "../profile/profile";
 import { SOFT } from "../rules/soft";
 import { TIMING } from "../testing/speed";
 import { candidateRoutes, searchRoutes, type Route, type SearchStats } from "./routes";
+import { oldAirportDrive } from "../testing/airport-drive";
+
+// built with the 3 h airport days (testing/airport-drive.ts; WP3 fix 6)
+oldAirportDrive();
 
 let k: Knowledge;
 beforeAll(async () => {

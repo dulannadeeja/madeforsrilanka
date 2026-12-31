@@ -8,6 +8,10 @@ import type { Knowledge } from "../knowledge/types";
 import type { Answers } from "../profile/profile";
 import { planMs, planTrips } from "../plan";
 import { expectFast, expectWorkBand, TIMING } from "../testing/speed";
+import { oldAirportDrive } from "../testing/airport-drive";
+
+// built with the 3 h airport days (testing/airport-drive.ts; WP3 fix 6)
+oldAirportDrive();
 
 let k: Knowledge;
 beforeAll(async () => { k = await loadKnowledge(await getDb()); }, 120_000);

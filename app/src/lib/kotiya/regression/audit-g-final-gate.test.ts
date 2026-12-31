@@ -14,6 +14,10 @@ import * as plan from "../plan";
 import type { PlanResult } from "../plan";
 import type { Itinerary } from "../types";
 import type { SearchEvidence, SearchRun } from "../validate/result";
+import { oldAirportDrive } from "../testing/airport-drive";
+
+// built with the 3 h airport days (testing/airport-drive.ts; WP3 fix 6)
+oldAirportDrive();
 
 /** No search evidence: nothing was cut, nothing proved (audit C). */
 const NONE: SearchEvidence = { cut: false, alone: [], fits: [], firstFits: false, firstChecked: true, nights: null };

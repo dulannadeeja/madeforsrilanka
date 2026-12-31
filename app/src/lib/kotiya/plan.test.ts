@@ -1,3 +1,4 @@
+import { SOFT } from "./rules/soft";
 import { describe, it, expect, beforeAll } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
@@ -629,8 +630,9 @@ describe("a highlight is never a second safari (Dulan 2026-12-31, \"No second sa
 describe("options are really different (WP3 fix 5; Dulan 2026-12-31, \"Same trip, new name line\")", () => {
   it("no option but Slower pace repeats an earlier option's name and line; the same trip again names its own stops", () => {
     const cases: Answers[] = [
-      { who: "solo", ages: [30], tiles: ["hist"], nights: 12, month: 0, start: null },
-      { who: "family", ages: [40, 38, 9], tiles: ["adv"], nights: 18, month: 0, start: null },
+      // two of the golden answers with such a line (since the 4 h airport days, WP3 fix 6)
+      { who: "honeymoon", ages: [30, 29], tiles: ["ayur"], nights: 10, month: 0, start: null },
+      { who: "slow", ages: [68, 66], tiles: ["hist", "wild", "beach"], nights: 12, month: 0, start: null },
     ];
     let own = 0;
     for (const a of cases) {
@@ -644,5 +646,21 @@ describe("options are really different (WP3 fix 5; Dulan 2026-12-31, \"Same trip
       });
     }
     expect(own).toBeGreaterThan(0);
+  });
+});
+
+describe("arrival and flight-home days allow 4 h of road (WP3 fix 6; Dulan 2026-12-31, \"4 h, airport night if over\")", () => {
+  it("a first stop within 4 h of the airport (Kandy 3 h 30, Sigiriya 3 h 50) needs no night by the airport", () => {
+    const r = planTrips({ who: "couple", ages: [35, 33], tiles: ["hist"], nights: 7, month: 0, start: null }, k);
+    expect(r.options.length).toBeGreaterThan(0);
+    const air = (s: string) => k.legs.find((l) => (l.a === "airport" && l.b === s) || (l.b === "airport" && l.a === s))?.minutes ?? 0;
+    for (const o of r.options) {
+      const stays = o.itinerary.stays.filter((s) => s.nights > 0);
+      const first = stays[0], firstReal = stays.find((s) => s.stop !== "airport")!;
+      // a night by the airport only when the first real stop is further than 4 h
+      expect(first.stop === "airport", `${o.role} ${stays.map((s) => s.stop).join(",")}`).toBe(air(firstReal.stop) > SOFT.airportDrive.value);
+      for (const d of [o.itinerary.days[0], o.itinerary.days.at(-1)!]) expect(d.driveMin).toBeLessThanOrEqual(SOFT.airportDrive.value);
+    }
+    expect(r.options.some((o) => o.itinerary.stays[0].stop !== "airport")).toBe(true);
   });
 });

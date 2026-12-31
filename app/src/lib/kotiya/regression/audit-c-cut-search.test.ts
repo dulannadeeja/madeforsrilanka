@@ -22,6 +22,10 @@ import { guestOf, toProfile, type Answers } from "@/lib/kotiya/profile/profile";
 import { SOFT } from "@/lib/kotiya/rules/soft";
 import { expectFast, expectWorkBand } from "@/lib/kotiya/testing/speed";
 import { validateResult, type SearchEvidence, type SearchRun } from "@/lib/kotiya/validate/result";
+import { oldAirportDrive } from "../testing/airport-drive";
+
+// built with the 3 h airport days (testing/airport-drive.ts; WP3 fix 6)
+oldAirportDrive();
 
 let k: Knowledge;
 beforeAll(async () => { k = await loadKnowledge(await getDb()); }, 120_000);

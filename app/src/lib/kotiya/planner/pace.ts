@@ -24,7 +24,7 @@ export function pace(p: Profile, k: Knowledge, tile: string | null) {
   // planned for the tile only when nothing else is left (WP1-13 review 4). A far interest stop with nothing planned for
   // it (Dulan 2026-12-27, "Park only if activity"; WP1-13 review 3): in a short route (`short:`), a stop is an interest
   // stop when the guest did not ask for it (not an asked stop, not a stop of a must-do); it is far when its road from
-  // the airport is longer than SOFT.airportDrive (180 min, a light airport day). Such a stop is in the trip only for
+  // the airport is longer than SOFT.airportDrive (240 min, a light airport day). Such a stop is in the trip only for
   // the guest's tiles, so it must plan, on its own days, at least one thing whose main tag is one of the tiles
   // (Beaches: a beach stop is enough; its days are the days that end there or leave from it). Otherwise the trip is
   // thin. Nearer stops and asked stops are not checked here.
@@ -61,7 +61,7 @@ const legOf = (k: Knowledge, a: string, b: string) =>
 const fromAirport = (k: Knowledge, s: string) => legOf(k, "airport", s)?.minutes ?? Infinity;
 
 // A stopover (WP1-13 review 4) is not an idle interest stop: a stop of 1 night where going straight from the stop
-// before it to the stop after it would pass the day's road limit: SOFT.airportDrive (180 min) when that drive starts
+// before it to the stop after it would pass the day's road limit: SOFT.airportDrive (240 min) when that drive starts
 // or ends at the airport, else DRIVE_LIMIT (360 min), or no allowed road. The stop before the first stay and after
 // the last is the airport. Example: airport > Kandy 1 > Nuwara Eliya: airport to Nuwara Eliya is 330 min, over 180,
 // so Kandy breaks the drive. Polonnaruwa 2 nights is not. It must also be on the way (below).
