@@ -275,7 +275,8 @@ const slotsOf = (d: Day, k: Knowledge, extra?: Placed) => {
 /**
  * Stays and days for a route with its nights (one number per base, as splitNights gives them). Must-dos first (S03-05),
  * then the best thing by value; each goes on the first day it fits within the pace caps (p.dayCap, p.driveCap, and
- * relaxedFreeMinutes left on a Relaxed full day), never over DAY_LIMIT / DRIVE_LIMIT. Only when no day of the trip
+ * relaxedFreeMinutes left on a Relaxed full day with 2 or more things: one thing alone may use the whole Relaxed day,
+ * WP3 2026-12-31), never over DAY_LIMIT / DRIVE_LIMIT. Only when no day of the trip
  * (travel days included) keeps those, a must-do or a ticked chip's thing may use the hard limits and the Relaxed
  * reserve, as the last resort. On a move day things of the origin count too (S05-07, S07-08), costed as a detour;
  * en-route stops come from `legStops`. The arrival day (day 1) and the departure day stay light: no en-route stop, no

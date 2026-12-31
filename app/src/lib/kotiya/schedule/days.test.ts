@@ -222,13 +222,21 @@ describe("scheduleDays (Kotiya 2.0 day scheduler, plan 2026-12-17 phase 3 task 6
     expect(one("active", 4).days.some((d) => d.items.some((i) => i.kind === "free"))).toBe(false);
   });
 
-  it("every Relaxed full day keeps at least relaxedFreeMinutes free", () => {
+  it("every Relaxed full day with 2 or more things keeps relaxedFreeMinutes free; one thing alone may use the whole day", () => {
+    // one big activity alone keeps no free hour (WP3; Dulan 2026-12-31, "Yes, let the safari go over", "Any one big
+    // activity")
     const p = prof({ who: "slow", tiles: ["hist", "tea", "wild"] });
     expect(p.pace).toBe("relaxed");
+    let two = 0;
     for (const { r, nights } of realTrips(p)) {
       const s = scheduleDays(r, nights, p, k);
-      for (const d of fullDays(s)) expect(p.dayCap - loadOf(d, k).total).toBeGreaterThanOrEqual(SOFT.relaxedFreeMinutes.value);
+      for (const d of fullDays(s)) {
+        const n = d.items.filter((i) => i.kind !== "free").length;
+        if (n > 1) two++;
+        expect(p.dayCap - loadOf(d, k).total, `day ${d.n}, ${n} things`).toBeGreaterThanOrEqual(n > 1 ? SOFT.relaxedFreeMinutes.value : 0);
+      }
     }
+    expect(two).toBeGreaterThan(0); // days with 2 or more things were checked
   });
 
   it("must-do sigiriya appears", () => {
