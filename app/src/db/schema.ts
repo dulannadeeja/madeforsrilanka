@@ -564,6 +564,23 @@ export const thingDrives = pgTable("thing_drives", {
   checkedOn: date("checked_on"),
 }, (t) => [primaryKey({ columns: [t.thingId, t.stopId] })]);
 
+/**
+ * Where one fact of a thing to do came from and when a person checked it (WP2-04; Dulan 2026-12-31). One row per thing
+ * and fact; a fact with no row has no source yet (the data check lists them). Rows are written only with a real source,
+ * never made up. Kotiya does not read this table: an unknown fact is treated by its own rule (a month score we do not
+ * have counts as OK, SOFT.unknownMonth).
+ */
+export const factSources = pgTable("fact_sources", {
+  thingId: text("thing_id").notNull().references(() => experiences.id, { onDelete: "cascade" }),
+  fact: text("fact").notNull(),
+  source: text("source").notNull(),
+  checkedOn: date("checked_on"),
+}, (t) => [
+  primaryKey({ columns: [t.thingId, t.fact] }),
+  check("fact_sources_fact_check", sql`${t.fact} in ('months', 'minutes', 'min_age', 'effort', 'kids')`),
+  check("fact_sources_source_check", sql`length(trim(${t.source})) > 0`),
+]);
+
 /** A thing to do on the way between two stops, by hand (quick, short or excursion detour). Empty until the crew fills it. */
 export const legStops = pgTable("leg_stops", {
   a: text("a").notNull(),

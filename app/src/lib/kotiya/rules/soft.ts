@@ -216,6 +216,15 @@ export const SOFT: Record<string, SoftRule> = Object.fromEntries([
     "S05",
   ),
   rule(
+    "unknownMonth",
+    75,
+    0,
+    100,
+    "A month score we do not have (a thing or a stop with no row for the month) counts this, an OK month, never a great one.",
+    'Dulan 2026-12-31 (WP2-04, "Count it as OK, 75")',
+    "—",
+  ),
+  rule(
     "outOfSeason",
     0.7,
     0,

@@ -147,8 +147,9 @@ function shares(it: Itinerary, p: Profile, k: Knowledge): Record<string, number>
 }
 
 /**
- * Night-weighted mean of the stops' month scores / 100 (S06-01); the 12-month mean when the month is unknown. A stop
- * without rows counts 100. WP1-02 (A01): each night is scored in its own month (night j is slept on trip day j; the
+ * Night-weighted mean of the stops' month scores / 100 (S06-01); the 12-month mean when the month is unknown. A month
+ * score we do not have counts unknownMonth, an OK month (WP2-04, Dulan 2026-12-31; it was 100). WP1-02 (A01): each
+ * night is scored in its own month (night j is slept on trip day j; the
  * stays follow one another from day 1).
  */
 function season(it: Itinerary, p: Profile, k: Knowledge): number {
@@ -163,7 +164,11 @@ function season(it: Itinerary, p: Profile, k: Knowledge): number {
     for (let j = first + 1; j <= first + s.nights; j++) {
       const mo = monthOfDay(it.start ?? p.start, it.month ?? p.month, j);
       sum +=
-        mo != null ? (m[mo]?.score ?? 100) : Object.keys(m).length ? mean(Object.values(m).map((x) => x.score)) : 100;
+        mo != null
+          ? (m[mo]?.score ?? SOFT.unknownMonth.value)
+          : Object.keys(m).length
+            ? mean(Object.values(m).map((x) => x.score))
+            : SOFT.unknownMonth.value;
       nights++;
     }
   }
