@@ -43,3 +43,14 @@ Decision: Keep a simple previous-visit question; offer optional familiar destina
 Evidence: profile/profile.ts been boolean; serve/from-planner.ts 42–43; planner.ts SPECIALS; rank/score.ts 26–27 and 75; rules/soft.ts 99–107 (0.6 multiplier when at least three bases from sigiriya/kandy/ella/galle, Dulan 2026-12-17 Q6). No direct familiarity logic found in routes.ts or schedule/days.ts at reviewed baseline.
 
 Integration: extend Q03.7 and Q04.5, route generation, experience selection, ranking/objective ownership, explanations, saved answer migration and tests. Preserve deterministic planning, explicit commitments, R01.01–03, safety and approved rules. Acceptance: returning visitor with south-coast-only history can see cultural triangle; classic-tour returner seeking novelty can discover other regions; revisiting Ella can offer genuinely new experiences; unknown history does not fabricate visited places; first-time travellers unaffected except intended shared improvements; compare golden answers, expert quality and runtime. No implementation or runtime benchmark performed.
+
+## R01.05 — Group-level planning and commercial simplicity
+Date: 2026-12-31
+Status: Gihan approved group-level scope; reconcile earlier Q03.4 subgroup proposal with this decision.
+Reviewed baseline: PR #148, ad92c26.
+
+Decision: Do not introduce individual traveller profiles, participant-specific itineraries or automated subgroup/parallel scheduling. Plan one personalized, commercially sellable holiday for the whole group. Preserve individual child ages as existing factual inputs for eligibility and pricing; enforce minimum age and group walking needs for shared activities. No additional questionnaire complexity for individual preferences. Any exceptional split activity is outside automatic planner scope and can be handled manually if the business chooses. This supersedes the proposed subgroup expansion for current scope, not existing safety or frozen owner rules.
+
+Product principle for subsequent reviews: the ultimate purpose is to generate personalized tour plans that can be sold. Evaluate improvements by customer value, operational feasibility, commercial viability, simplicity, implementation and maintenance cost, and cross-engine impact. Do not add complexity merely for theoretical personalization. Prefer existing capabilities and practical solutions; defer low-value features.
+
+Separate source-level defect: serve/thing-rank.ts pickRanked (37–60) filters kidsFine but does not independently enforce minimum age as schedule/days.ts suitable (108–120) does. Reproduce and align suggestion eligibility with scheduler/independent validator while retaining Dulan's approved kids policy. Test under-12 kids=true but below minimum age, older children below minimum age, valid ages, walking restrictions, and legacy behavior. Do not weaken independent validation. No code changes or runtime tests performed.
