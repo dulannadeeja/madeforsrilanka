@@ -588,3 +588,21 @@ describe("one big activity on a Relaxed day (WP3; Dulan 2026-12-31, \"Yes, let t
       }
   });
 });
+
+describe("an empty day at a stop that is not a beach gets the place's highlight (WP3; Dulan 2026-12-31)", () => {
+  // "Beach free is fine", then "Add the place's highlight": a beach guest in Kandy got nothing, not even the Temple of
+  // the Tooth, because only things for the guest's tiles were planned
+  const friends: Answers = { who: "friends", ages: [30, 31], tiles: ["beach"], nights: 14, month: 0, start: null };
+  const emptyAway = (o: PlanResult["options"][number]) =>
+    o.itinerary.days.filter(
+      (d, i, all) =>
+        i > 0 && i < all.length - 1 && d.from === d.stop && d.stop !== "airport" && k.stops[d.stop]?.kind !== "beach" && d.items.length === 0,
+    );
+
+  it("a beach-only group has no empty full day away from the beach, and a free beach day may stay", () => {
+    const r = planTrips(friends, k);
+    expect(r.options.length).toBeGreaterThan(0);
+    for (const o of r.options) expect(emptyAway(o).map((d) => `${d.n} ${d.stop}`), o.role).toEqual([]);
+    expect(r.options.some((o) => o.itinerary.stays.some((s) => k.stops[s.stop]?.kind !== "beach" && s.stop !== "airport"))).toBe(true);
+  });
+});

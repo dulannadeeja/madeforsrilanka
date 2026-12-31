@@ -137,7 +137,9 @@ import type { Itinerary } from "./types";
 //   asked for it (WP3; Dulan 2026-12-31, "Offer as an extra")
 // 2.31.0: one thing alone on a Relaxed full day keeps no free hour, so the Udawalawe safari fits (WP3; Dulan
 //   2026-12-31, "Yes, let the safari go over", "Any one big activity")
-export const ALGO_VERSION = "2.31.0";
+// 2.32.0: an empty full day at a stop that is not a beach gets the stop's most popular thing that suits the guest
+//   (WP3; Dulan 2026-12-31, "Beach free is fine", "Add the place's highlight")
+export const ALGO_VERSION = "2.32.0";
 // Rules versions, one entry each (oldest first; a long entry goes on over indented lines):
 // 2.2.0: airportDays checks only the arrival and departure days (2026-12-18)
 // 2.3.0: stopNights checks each airport stay on its own, chipKept reads chip-x tags (2026-12-18)

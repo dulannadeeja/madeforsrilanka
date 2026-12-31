@@ -321,6 +321,7 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
   // relaxed free time, so the trip says so instead (repair's tile records: "noFit" when one is near but none fits,
   // WP1-12).
   fillByValue(run);
+  fillEmptyDays(run);
   const out = itineraryDays(days, k);
   for (const d of out)
     for (const i of d.items)
@@ -503,25 +504,26 @@ function placer(
     return slotsOf(d, k, x) ? x : null;
   }
 
+  /** On day `d` when it fits there: within the pace caps, or with `hard` within the hard limits. */
+  function placeOn(d: Day, id: string, hard: boolean): boolean {
+    const x = slot(d, id);
+    if (!x) return false;
+    const l = dayLoad(d, x);
+    const capT = hard
+      ? DAY_LIMIT
+      : Math.min(p.dayCap, DAY_LIMIT) - (p.pace === "relaxed" && d.full ? relaxedReserve(d.items.length + 1) : 0);
+    const capD = hard ? DRIVE_LIMIT : Math.min(p.driveCap, DRIVE_LIMIT);
+    if (l.minutes > capT || l.driving > capD) return false;
+    d.items.push(x);
+    used.push(id);
+    return true;
+  }
+
   /** On the first day it fits: within the pace caps, or with `hard` within the hard limits. */
   function place(id: string, hard: boolean): boolean {
-    for (const d of days) {
-      const x = slot(d, id);
-      if (!x) continue;
-      const l = dayLoad(d, x);
-      const capT = hard
-        ? DAY_LIMIT
-        : Math.min(p.dayCap, DAY_LIMIT) - (p.pace === "relaxed" && d.full ? relaxedReserve(d.items.length + 1) : 0);
-      const capD = hard ? DRIVE_LIMIT : Math.min(p.driveCap, DRIVE_LIMIT);
-      if (l.minutes <= capT && l.driving <= capD) {
-        d.items.push(x);
-        used.push(id);
-        return true;
-      }
-    }
-    return false;
+    return days.some((d) => placeOn(d, id, hard));
   }
-  return { clash, slot, place };
+  return { clash, slot, place, placeOn };
 }
 
 /**
@@ -670,6 +672,30 @@ function fillByValue(run: Run): void {
     }
     pool.delete(best);
     if (!run.clash(best)) run.place(best, false);
+  }
+}
+
+/**
+ * An empty full day at a stop that is not a beach gets the stop's highlight (WP3; Dulan 2026-12-31, "Beach free is
+ * fine", then "Add the place's highlight"): the most popular thing near the stop (at it, or a side trip of at most
+ * sideTripMax) that suits the guest (age, children, walking, not only an extra), is not in the trip and fits the day
+ * within the pace caps, even when it matches none of the guest's tiles. Not the free day, the arrival or the flight
+ * home, and not a move day. A beach day may stay free.
+ */
+function fillEmptyDays(run: Run): void {
+  const { p, k, cand, days } = run;
+  const things = Object.values(k.things)
+    .filter((t) => plannable(t) && suitable(t, p, false) && !extraOnly(t, p))
+    .sort((a, b) => b.popularity - a.popularity || cmp(a.id, b.id));
+  for (const d of days) {
+    if (!d.full || d.free || d.airport || d.stay < 0 || d.items.length || k.stops[d.stop]?.kind === "beach") continue;
+    for (const t of things) {
+      if (!nearBase(t, d.stop) || run.clash(t.id)) continue;
+      const had = cand[d.stop].has(t.id);
+      cand[d.stop].add(t.id); // slot() takes only a candidate of the night's stop
+      if (run.placeOn(d, t.id, false)) break;
+      if (!had) cand[d.stop].delete(t.id);
+    }
   }
 }
 
