@@ -30,7 +30,7 @@ describe("toProfile", () => {
     expect(p({ who: "slow", pace: "active" }).pace).toBe("active");
   });
   it("caps follow the pace", () => {
-    expect(p({ pace: "relaxed" })).toMatchObject({ driveCap: 180, dayCap: 360 });
+    expect(p({ pace: "relaxed" })).toMatchObject({ driveCap: 240, dayCap: 360 }); // 4 h (Dulan 2026-12-31)
     expect(p({ pace: "balanced" })).toMatchObject({ driveCap: 240, dayCap: 480 });
     expect(p({ pace: "active" })).toMatchObject({ driveCap: 300, dayCap: 600 });
   });

@@ -142,7 +142,7 @@ describe("WP1-12 honest tiles, status and reasons", () => {
 
   it("Keep Relaxed limits (Dulan 2026-12-27): a thing for an unserved tile never takes a day past the guest's pace", () => {
     // the review's case: a family on Relaxed, Temples and kings + Wildlife + Beaches, 10 N January got Horton Plains "for Wildlife" at
-    // Nuwara Eliya on a 520-minute day (Relaxed: 360 planned, 1 h of it free, 180 of road) and still no safari base ("noStop")
+    // Nuwara Eliya on a 520-minute day (Relaxed: 360 planned, 1 h of it free, 180 of road then; 240 since 2026-12-31) and still no safari base ("noStop")
     for (const month of [0, 2]) {
       const a: Answers = { who: "family", ages: [40, 38, 10, 7], tiles: ["hist", "wild", "beach"], nights: 10, month, start: null };
       const p = toProfile(a);

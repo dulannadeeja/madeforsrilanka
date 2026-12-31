@@ -123,7 +123,7 @@ describe("WP1-15 a long label counts its road (N3)", () => {
   }, 300_000);
 
   it("Relaxed pace: a long thing the guest did not insist on stays within the pace (no day over the Relaxed limits for it)", () => {
-    // slow travellers are Relaxed: 360 minutes a day, 60 of them free on a full day, 180 minutes of driving
+    // slow travellers are Relaxed: 360 minutes a day, 60 of them free on a full day, 240 minutes of driving
     const bad: string[] = [];
     for (const [tiles, nights, month] of [[["adv"], 10, 0], [["loc"], 8, 7], [["hist", "adv"], 12, 1], [["adv", "tea"], 9, 3]] as [string[], number, number][]) {
       const a: Answers = { who: "slow", ages: [68, 66], tiles, nights, month, start: null };

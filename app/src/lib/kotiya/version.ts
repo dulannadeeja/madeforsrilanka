@@ -228,7 +228,9 @@ export const ALGO_VERSION = "2.33.0";
 //   again by firstTileLead on purpose (WP2-06; Dulan 2026-12-31, "Keep today's answers")
 // 2.33.0: unknownMonth: a month score we do not have counts 75 (OK), not 100 (WP2-04; Dulan 2026-12-31, "Count it as
 //   OK, 75"; 25 of the 766 golden answers moved, listed in research/kotiya-2/wp0/14-wp2-04-moved-answers.md)
-export const RULES_VERSION = "2.33.0";
+// 2.34.0: paceDriveRelaxed 240 (4 h), not 180: Sri Lanka's roads (WP3 long drives; Dulan 2026-12-31, "Raise the
+//   Relaxed limit", "Yes, Relaxed 4 h")
+export const RULES_VERSION = "2.34.0";
 
 // JSON with object keys sorted recursively; array order is kept.
 function stableStringify(value: unknown): string {

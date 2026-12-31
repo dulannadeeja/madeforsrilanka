@@ -30,11 +30,11 @@ export const SOFT: Record<string, SoftRule> = Object.fromEntries([
   rule("tile3", 0.4, 0, 2, "The third feeling tile counts 0.4.", "S09-05, Dulan 2026-12-10", "S02"),
   rule(
     "paceDriveRelaxed",
-    180,
+    240,
     60,
     360,
     "Preferred driving on Relaxed: minutes a day.",
-    "S05-04, Dulan 2026-12-17 point 5",
+    "S05-04, Dulan 2026-12-31 (WP3, 4 h, replaces 3 h of 2026-12-17 point 5)",
     "S01",
   ),
   rule(
