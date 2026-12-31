@@ -5,6 +5,7 @@ import { HARD } from "../validate/rules";
 import { RESULT } from "../validate/result";
 import { dataVersion } from "../version";
 import { BASES_PREFERRED, SOFT } from "./soft";
+import { SIGNALS } from "../rank/objectives";
 
 export { ALGO_VERSION, RULES_VERSION } from "../version";
 
@@ -14,6 +15,8 @@ export const REGISTRY = {
   result: RESULT.map(({ id, kind, says, decided, ref }) => ({ id, kind, says, decided, ref })),
   soft: SOFT,
   bases: BASES_PREFERRED,
+  // the objective registry: each score signal and its one owner (WP2-06)
+  signals: SIGNALS,
 };
 
 export const registryHash = (): string => dataVersion(REGISTRY);
