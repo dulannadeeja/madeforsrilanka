@@ -41,6 +41,9 @@ export type Guest = {
   // a tile "does not fit" is judged at the guest's pace); left out, the checker takes the tightest (Relaxed), so it
   // never refuses more
   pace?: "relaxed" | "balanced" | "active";
+  // a Hard thing is only an extra unless asked for (the Slow and easy group; WP3, Dulan 2026-12-31, "Offer as an
+  // extra"); left out: no thing is extra-only
+  hardAsExtra?: boolean;
 };
 
 export type HardRule = {
@@ -309,8 +312,13 @@ function tileMissTrue(r: MissReason, it: Itinerary, k: Knowledge, g: Guest, tile
   if (!tileHasStop(it, k, tile) || tileMainPlanned(it, k, tile)) return false;
   // audit B: "noFit" only when no thing whose main tag is the tile fits a day of the trip at the guest's pace (no try
   // beyond it, Dulan 2026-12-27, "Keep Relaxed limits")
+  // a Hard thing that is only an extra for this guest (not asked for) does not count: the scheduler never plans it
+  const asExtra = (t: KThing) =>
+    !!g.hardAsExtra && t.effort === "Hard" && !g.mustDo.includes(t.id) && !(g.chips ?? []).includes(`chip-${t.chip}`);
   if (r === "noFit")
-    return !Object.values(k.things).some((t) => t.tags[tile] === "primary" && fitsSomeDay(it, t.id, k, g, false));
+    return !Object.values(k.things).some(
+      (t) => t.tags[tile] === "primary" && !asExtra(t) && fitsSomeDay(it, t.id, k, g, false),
+    );
   return r === "noneNear" && tileNoneNear(it, k, g, tile);
 }
 
@@ -476,7 +484,8 @@ function dayTakes(
   // Relaxed keeps its free hour on a full day at a stop: a day without a move that is not the stay's first day (day 1
   // at an airport stay is its first day; audit B review, minor 1), as the scheduler keeps it
   const full = !move && d.n > 1;
-  if (c.total > caps.day - (full ? caps.free : 0) || c.drive > caps.drive) return false;
+  // one thing alone keeps no free hour (WP3; Dulan 2026-12-31, "Yes, let the safari go over")
+  if (c.total > caps.day - (full && items.length > 0 ? caps.free : 0) || c.drive > caps.drive) return false;
   // on a moving day the thing is done at the night's stop when it is listed there (as the scheduler counts it), else on
   // the road (a named must-do listed at any distance, anything else within sideTripMax); the day's own must-dos the
   // same way

@@ -9,7 +9,7 @@ import { guestOf, type Profile } from "../profile/profile";
 import type { Route } from "../routing/routes";
 import { splitNights } from "../nights/split";
 import { listedAt, nearBase, openAlternative, scheduleDays, suitable, thingValue } from "../schedule/days";
-import { SOFT } from "../rules/soft";
+import { relaxedReserve } from "../rules/soft";
 import { fitsTimeline, slotDay } from "../schedule/slot-day";
 import { FIRST_TILE_STOPS, firstTileKey, hasFirstTileStop, tileHasStop, tileServed } from "../validate/rules";
 import { loadData, roadOf, thingLoad, withTravel } from "../schedule/load";
@@ -500,7 +500,8 @@ function fixDays(b: Built, at: Violation[], p: Profile, k: Knowledge): { b: Buil
     const fitsPace = (d: ItineraryDay) => {
       const l = loadWith(d);
       const full = d.from === d.stop;
-      const capT = Math.min(p.dayCap, DAY_LIMIT) - (p.pace === "relaxed" && full ? SOFT.relaxedFreeMinutes.value : 0);
+      const n = d.items.filter((i) => i.kind !== "free").length + 1;
+      const capT = Math.min(p.dayCap, DAY_LIMIT) - (p.pace === "relaxed" && full ? relaxedReserve(n) : 0);
       return l.minutes <= capT && l.driving <= Math.min(p.driveCap, DRIVE_LIMIT) && timeOk(d);
     };
     // another day of the same stay, not the arrival or the departure day, not a protected free day; the train never

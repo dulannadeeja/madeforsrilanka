@@ -320,3 +320,10 @@ export const BASES_PREFERRED: { maxNights: number; min: number; max: number }[] 
   { maxNights: 28, min: 6, max: 8 },
   { maxNights: 35, min: 7, max: 10 },
 ];
+
+/**
+ * The free reserve a Relaxed full day keeps (relaxedFreeMinutes), for a day that would hold `things` things: none for
+ * one thing alone, so a big activity such as the Udawalawe safari (320 minutes with its road) fits a Relaxed day on its
+ * own, up to paceDayRelaxed (WP3; Dulan 2026-12-31, "Yes, let the safari go over").
+ */
+export const relaxedReserve = (things: number): number => (things > 1 ? SOFT.relaxedFreeMinutes.value : 0);

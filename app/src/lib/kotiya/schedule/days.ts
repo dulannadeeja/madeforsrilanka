@@ -12,7 +12,7 @@ import { arrivalHour, assignSlots, firstSlotOn, SLOTS, type TimeItem } from "./t
 import { listedNear } from "./slot-day";
 import { FEELINGS, type Profile } from "../profile/profile";
 import { nearThings, type Route } from "../routing/routes";
-import { SOFT } from "../rules/soft";
+import { SOFT, relaxedReserve } from "../rules/soft";
 import { loadData, thingLoad, withTravel } from "./load";
 import type { DayItem, ItineraryDay, ItineraryStay, Substitution, Unresolved } from "../types";
 
@@ -510,7 +510,7 @@ function placer(
       const l = dayLoad(d, x);
       const capT = hard
         ? DAY_LIMIT
-        : Math.min(p.dayCap, DAY_LIMIT) - (p.pace === "relaxed" && d.full ? SOFT.relaxedFreeMinutes.value : 0);
+        : Math.min(p.dayCap, DAY_LIMIT) - (p.pace === "relaxed" && d.full ? relaxedReserve(d.items.length + 1) : 0);
       const capD = hard ? DRIVE_LIMIT : Math.min(p.driveCap, DRIVE_LIMIT);
       if (l.minutes <= capT && l.driving <= capD) {
         d.items.push(x);

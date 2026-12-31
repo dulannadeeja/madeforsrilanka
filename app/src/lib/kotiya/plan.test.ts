@@ -548,7 +548,43 @@ describe("hard climbs for the Slow and easy group (WP3; Dulan 2026-12-31, \"Offe
   });
 
   it("plans it when the guest asks for it (a must-do), and never offers it with no climbing", () => {
-    for (const o of planTrips({ ...slow, mustDo: ["sigiriya"] }, k).options) expect(things(o)).toContain("sigiriya");
-    for (const o of planTrips({ ...slow, needs: ["noclimb"] }, k).options) expect([...things(o), ...extras(o)].filter(hard)).toEqual([]);
+    const must = planTrips({ ...slow, mustDo: ["sigiriya"] }, k).options;
+    expect(must.length).toBeGreaterThan(0);
+    for (const o of must) expect(things(o)).toContain("sigiriya");
+    const none = planTrips({ ...slow, needs: ["noclimb"] }, k).options;
+    expect(none.length).toBeGreaterThan(0);
+    for (const o of none) expect([...things(o), ...extras(o)].filter(hard)).toEqual([]);
+  });
+
+  it("the checker knows it: where only Hard things serve a tile, 'does not fit' is true and the route still builds (review)", () => {
+    // data where every Adventure thing that is not Hard is gone: before the checker knew the rule, 131 of 540 routes
+    // were refused for a "noFit" record it called false
+    const k2: Knowledge = {
+      ...k,
+      things: Object.fromEntries(Object.entries(k.things).filter(([, t]) => t.tags.adv !== "primary" || t.effort === "Hard")),
+    };
+    const p = toProfile({ ...slow, tiles: ["adv"], nights: 4, month: 0 });
+    const routes = candidateRoutes(p, k2);
+    expect(routes.length).toBeGreaterThan(0);
+    const built = routes.map((r) => buildItinerary(r, p, k2));
+    expect(built.filter((b) => b == null).length).toBe(0);
+    for (const b of built) expect(b!.itinerary.days.flatMap((d) => d.items.map((i) => i.thing)).filter((id) => k2.things[id]?.effort === "Hard")).toEqual([]);
+  });
+});
+
+describe("one big activity on a Relaxed day (WP3; Dulan 2026-12-31, \"Yes, let the safari go over\")", () => {
+  // panel scenario S06: a family with a child of 4 (Relaxed) got "baby elephants" but no safari: 320 minutes did not
+  // fit the 300 a Relaxed full day planned (360 less the free hour)
+  const s06: Answers = { who: "family", ages: [38, 36, 4], tiles: ["wild", "beach"], nights: 12, month: 7, start: null };
+
+  it("the Udawalawe safari fits a Relaxed day on its own, and a day with it holds nothing else", () => {
+    expect(toProfile(s06).pace).toBe("relaxed");
+    const r = planTrips(s06, k);
+    expect(r.options.some((o) => things(o).includes("udawalawe"))).toBe(true);
+    for (const o of r.options)
+      for (const d of o.itinerary.days) {
+        const ts = d.items.filter((i) => i.kind !== "free").map((i) => i.thing);
+        if (ts.includes("udawalawe") && d.from === d.stop) expect(ts, `${o.role} day ${d.n}`).toEqual(["udawalawe"]);
+      }
   });
 });

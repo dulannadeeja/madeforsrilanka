@@ -152,8 +152,9 @@ describe("WP1-12 honest tiles, status and reasons", () => {
         const free = SOFT.relaxedFreeMinutes.value;
         for (const d of it.days) {
           const c = dayCost(d, k);
-          const cap = Math.min(p.dayCap, 600) - (d.from === d.stop ? free : 0);
           const things = d.items.filter((i) => i.kind !== "free").map((i) => i.thing);
+          // one thing alone keeps no free hour (WP3; Dulan 2026-12-31, "Yes, let the safari go over")
+          const cap = Math.min(p.dayCap, 600) - (d.from === d.stop && things.length > 1 ? free : 0);
           if (c.total > cap || c.drive > p.driveCap) expect(things.filter((id) => p.tiles.some((t) => t !== "beach" && k.things[id]?.tags[t] === "primary")), `${month} ${o.role} day ${d.n}`).toEqual([]);
         }
       }

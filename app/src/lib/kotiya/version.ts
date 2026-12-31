@@ -135,7 +135,9 @@ import type { Itinerary } from "./types";
 // 2.29.1: a record the final check points again at "no trip fits" gets that reason's words (WP2-05 part 2 review)
 // 2.30.0: a Hard climb for the Slow and easy group is offered as an extra, not planned in the days, unless the guest
 //   asked for it (WP3; Dulan 2026-12-31, "Offer as an extra")
-export const ALGO_VERSION = "2.30.0";
+// 2.31.0: one thing alone on a Relaxed full day keeps no free hour, so the Udawalawe safari fits (WP3; Dulan
+//   2026-12-31, "Yes, let the safari go over", "Any one big activity")
+export const ALGO_VERSION = "2.31.0";
 // Rules versions, one entry each (oldest first; a long entry goes on over indented lines):
 // 2.2.0: airportDays checks only the arrival and departure days (2026-12-18)
 // 2.3.0: stopNights checks each airport stay on its own, chipKept reads chip-x tags (2026-12-18)
