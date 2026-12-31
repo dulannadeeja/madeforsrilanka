@@ -32,5 +32,6 @@ it("0058 on a filled database gives the same rows as the seed, and is safe to ru
   expect(await snap()).not.toBe(want);
   const file = readFileSync("src/db/migrations/0058_new_wildlife_trip.sql", "utf8");
   for (let i = 0; i < 2; i++) for (const s of file.split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
+  for (const s of readFileSync("src/db/migrations/0075_season_main.sql", "utf8").split("--> statement-breakpoint")) if (s.includes('UPDATE "')) await pg.exec(s); // 0075: each route's main stop, thing or event, and December halfway to January (Dulan, 2026-12-31)
   expect(await snap()).toBe(want);
 }, 120_000);

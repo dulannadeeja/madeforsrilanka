@@ -13,8 +13,12 @@ export function fit(s: SeasonType | undefined, month: number): { fit: Fit; note:
   return { fit: "bad", note: s.badNote };
 }
 
-/** The months a trip is sold for: its great months ("Best months"); null = all year (no season type). */
-export const tripMonths = (s: SeasonType | undefined | null): number[] | null => (s && s.greatMonths.length < 12 ? [...s.greatMonths] : null);
+/**
+ * The months a trip is sold for ("Best months"): its great months, else its OK months (a trip's months are calculated,
+ * Dulan 2026-12-31, lib/trips/trip-season.ts); null = all year.
+ */
+export const tripMonths = (s: SeasonType | undefined | null): number[] | null =>
+  !s || s.greatMonths.length >= 12 ? null : s.greatMonths.length ? [...s.greatMonths] : [...s.okMonths];
 
 /**
  * An extra that does not run in all of the trip's months (decisions.md 2026-12-06): its months, for an "Only Jul–Oct" warning,

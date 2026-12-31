@@ -72,6 +72,7 @@ describe("No Elpitiya (migration 0044)", () => {
     for (const s of readFileSync("src/db/migrations/0061_kotiya2_data.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0061: nights, roles and clusters of the stops this test rebuilt (Kotiya 2.0)
     for (const s of readFileSync("src/db/migrations/0062_kotiya2_stop_nights.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0062: the widened stop limits (Dulan, 2026-12-17)
     for (const s of readFileSync("src/db/migrations/0073_extensions_stops_treatment.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0073: the extension stops and the hotel treatment (Dulan, 2026-12-30)
+    for (const s of readFileSync("src/db/migrations/0075_season_main.sql", "utf8").split("--> statement-breakpoint")) if (s.includes('UPDATE "')) await pg.exec(s); // 0075: each route's main stop, thing or event, and December halfway to January (Dulan, 2026-12-31)
     expect(await snap()).toBe(before);
     // Nothing names Elpitiya any more, not even the 4 hidden things (their place is "South coast").
     // Every table, so no text is missed.

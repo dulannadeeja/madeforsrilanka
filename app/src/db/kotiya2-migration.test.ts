@@ -128,12 +128,14 @@ it("0061 loads the approved knowledge: the seed and the migration give the same 
   const seeded = await snap();
   const m61 = sqlOf(/^0061_.*\.sql$/);
   const m62 = sqlOf(/^0062_.*\.sql$/);
-  const replay = async () => { for (const s of m61) await pg.exec(s); };
-  const replay62 = async () => { for (const s of m62) await pg.exec(s); };
+  // 0075 runs later on the live database: December halfway to January (Dulan, 2026-12-31, WP3 Q3)
+  const m75 = sqlOf(/^0075_.*\.sql$/).filter((s) => s.includes('UPDATE "'));
+  const replay = async () => { for (const s of [...m61, ...m75]) await pg.exec(s); };
+  const replay62 = async () => { for (const s of [...m62, ...m75]) await pg.exec(s); };
   const m67 = sqlOf(/^0067_.*\.sql$/);
-  const replay67 = async () => { for (const s of m67) await pg.exec(s); };
+  const replay67 = async () => { for (const s of [...m67, ...m75]) await pg.exec(s); };
   const m73 = sqlOf(/^0073_.*\.sql$/);
-  const replay73 = async () => { for (const s of m73) await pg.exec(s); };
+  const replay73 = async () => { for (const s of [...m73, ...m75]) await pg.exec(s); };
 
   // Replay on the seeded database: nothing changes, twice.
   await replay(); expect(await snap()).toBe(seeded);

@@ -32,13 +32,13 @@ export function AllTrips({ trips, groups, seasonTypes, monthNotes }: { trips: Tr
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
   const grouped = month === null && who === "all" && theme === "any" && len === "any" && sort === "rec";
   const bySlug = useMemo(() => Object.fromEntries(trips.map((t) => [t.slug, t])), [trips]);
-  const fitOf = (t: TripSummary) => (month === null ? undefined : fit(t.seasonType ? seasonTypes[t.seasonType] : undefined, month));
+  const fitOf = (t: TripSummary) => (month === null ? undefined : fit(seasonTypes[t.slug], month));
 
   const list = useMemo(() => {
     const L = trips.filter((t) => (!t.listOnlyUnderTheme || t.listOnlyUnderTheme === theme)
       && (who === "all" || t.whoFor.includes(who)) && (theme === "any" || t.themes.includes(theme))
       && (len === "any" || (len === "short" ? t.nights <= 5 : len === "week" ? t.nights >= 6 && t.nights <= 9 : t.nights >= 10)));
-    const f = (t: TripSummary) => (month === null ? 0 : order[fit(t.seasonType ? seasonTypes[t.seasonType] : undefined, month).fit]);
+    const f = (t: TripSummary) => (month === null ? 0 : order[fit(seasonTypes[t.slug], month).fit]);
     return [...L].sort((a, b) => sort === "price" ? a.from[level] - b.from[level] : sort === "short" ? a.nights - b.nights : f(a) - f(b) || Number(b.isPick) - Number(a.isPick));
   }, [trips, who, theme, len, sort, level, month, seasonTypes]);
 

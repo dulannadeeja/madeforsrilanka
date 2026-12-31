@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import type { TripSummary } from "@/lib/data/catalog";
 import type { HotelLevel } from "@/lib/pricing";
 import type { Fit } from "@/lib/seasons";
-import { useMonths } from "@/i18n/months";
+import { useBestMonths, useMonths } from "@/i18n/months";
 import { cx } from "@/components/ui/cx";
 import { CompareButton } from "./Compare";
 import { Money } from "@/components/ui/Money";
@@ -15,7 +15,7 @@ import { Money } from "@/components/ui/Money";
  */
 /** `eager`: the first card on a page loads its photo first (step 8.2: it is the biggest thing on screen). */
 export function TripCard({ trip, level = "Simple", month, monthFit, monthNote, eager }: { trip: TripSummary; level?: HotelLevel; month?: number | null; monthFit?: { fit: Fit; note: string | null }; monthNote?: string; eager?: boolean }) {
-  const t = useTranslations("TripCard"), tl = useTranslations("Levels"), tf = useTranslations("Fit"), months = useMonths();
+  const t = useTranslations("TripCard"), tl = useTranslations("Levels"), tf = useTranslations("Fit"), months = useMonths(), bestText = useBestMonths(), best = bestText(trip.bestMonths);
   const fitNote = monthFit ? monthFit.note ?? tf(monthFit.fit === "bad" ? "badNote" : "okNote") : "";
   const fitColor: Record<Fit, string> = { great: "bg-lime/60", ok: "bg-[#F6E7C1]", bad: "bg-[#F3D9CF]" };
   return (
@@ -38,7 +38,7 @@ export function TripCard({ trip, level = "Simple", month, monthFit, monthNote, e
             {fitNote && <span className="block">{fitNote}</span>}
             {monthNote && <span className="block">{monthNote}</span>}
           </p>
-        ) : trip.bestMonthsText ? <p className="mt-1.5 text-[14px] font-semibold text-forest">{t("best", { months: trip.bestMonthsText })}</p> : null}
+        ) : best ? <p className="mt-1.5 text-[14px] font-semibold text-forest">{t("best", { months: best })}</p> : null}
       </div>
         <div className="mx-3.5 mt-auto border-t border-line pb-3 pt-4">
           <p className="tabular-nums"><span className="text-small text-mute">{t("from")}</span><b className="text-[22px] font-medium"><Money usd={trip.from[level]} /></b><span className="text-small text-mute">{t("perPerson")}</span></p>

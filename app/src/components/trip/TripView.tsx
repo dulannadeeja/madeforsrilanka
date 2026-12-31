@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useBestMonths } from "@/i18n/months";
 
 import type { TripDetail } from "@/lib/data/trip";
 import { PhotoGallery } from "@/components/ui/PhotoGallery";
@@ -25,7 +26,7 @@ import { FullMap } from "./FullMap";
 
 /** The trip page (website/fresh-short.html, "Trip page, 9 parts", Dulan 2026-12-01). Everything follows one plan; the price is the price engine's. */
 export function TripView({ t }: { t: TripDetail }) {
-  const tr = useTranslations("Trip"), tv = useTranslations("Trip.View"), tl = useTranslations("Levels");
+  const tr = useTranslations("Trip"), tv = useTranslations("Trip.View"), tl = useTranslations("Levels"), bestText = useBestMonths();
   const formatMoney = useMoney(); // prices in the visitor's currency
   const plan = usePlan(t);
   const [stop, setStop] = useState<string | null>(null), [map, setMap] = useState<number | null>(null), [sheet, setSheet] = useState(false);
@@ -66,7 +67,7 @@ export function TripView({ t }: { t: TripDetail }) {
           <li className="flex items-center gap-1.5"><Icon name="tick" size={16} />{tv("facts.move")}</li>
         </ul>
         <p className="mt-4 max-w-[62ch] text-lead text-mute">{tv("lead", { nights, middle: t.lead ?? (t.bestFor ? tv("bestFor", { who: t.bestFor }) : "") })}</p>
-        {t.bestMonthsText && <p className="mt-2 text-small font-semibold">{tv("bestMonths", { months: t.bestMonthsText })}</p>}
+        {bestText(t.bestMonths) && <p className="mt-2 text-small font-semibold">{tv("bestMonths", { months: bestText(t.bestMonths) })}</p>}
         {variants.length > 0 && <div role="group" aria-label={tv("route")} className="mt-3 flex flex-wrap gap-2">
           {variants.map((v) => <button key={v.variant} type="button" aria-pressed={P.variant === v.variant} onClick={() => set({ variant: v.variant, nd: P.nd, adds: [] })} className={`min-h-[44px] rounded-full px-4 font-medium ${P.variant === v.variant ? "bg-ink text-white" : "bg-card shadow-[inset_0_0_0_1px_var(--color-sand)]"}`}>{v.label ?? v.variant}</button>)}
         </div>}

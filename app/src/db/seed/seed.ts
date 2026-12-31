@@ -11,6 +11,7 @@ import data from "./mockup-data.json";
 import xll from "./xll.json"; // approximate map pins for things to do (the mockup's XLL), samples
 import xsea from "./xsea.json"; // months each thing runs, and why not (the mockup's XSEA, XWHY)
 import PLAIN from "./plain-names.json"; // plain, search-friendly trip names shown first (Dulan, 2026-12-03)
+import SEASON_MAIN from "./season-main.json"; // each route's main stop, thing or event for its calculated months (Dulan, 2026-12-31, WP3 Q3)
 import REGIONS from "./regions.json"; // Kotiya 2.0 regions (builder, to confirm with Dulan; decisions.md 2026-12-17)
 import K2STOPS from "./kotiya2/stops.json"; // the 24 launch stops: nights, roles, clusters (Dulan approved 2026-12-17)
 import K2CLUSTERS from "./kotiya2/clusters.json";
@@ -224,6 +225,8 @@ export async function seed(db: Db) {
       routes.push({ tripSlug: slug, variant: "s", label: SUMMER.label, placeIds: x.r, months: SUMMER.months });
       addDays(slug, "s", x.d);
     }
+    // Each route's main stop, thing or event for its calculated months (Dulan, 2026-12-31, WP3 Q3; seed/season-main.json)
+    for (const r of routes) r.seasonMain = (SEASON_MAIN as Record<string, string>)[`${r.tripSlug}/${r.variant ?? "main"}`] ?? null;
     await tx.insert(t.tripRoutes).values(routes);
     // Add-ons from the researched things to do, by stop (Dulan, 2026-12-05; seed/trip-addons.json)
     for (const d of days) d.addOns = [...(d.addOns ?? []), ...((TADD.days as Record<string, Record<string, Record<string, string[]>>>)[d.tripSlug]?.[d.variant ?? "main"]?.[String(d.position)] ?? [])];

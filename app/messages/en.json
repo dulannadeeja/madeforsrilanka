@@ -2212,7 +2212,8 @@
     "ok": "OK in {month}",
     "bad": "Not ideal in {month}",
     "okNote": "Some rain is possible",
-    "badNote": "Not the best month"
+    "badNote": "Not the best month",
+    "allYear": "All year"
   },
   "Drive": {
     "time": "{h, plural, =0 {{m} min} other {{h} h{m, plural, =0 {} other { {m}}}}}"
