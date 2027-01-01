@@ -132,7 +132,8 @@ it("0061 loads the approved knowledge: the seed and the migration give the same 
   const m75 = sqlOf(/^0075_.*\.sql$/).filter((s) => s.includes('UPDATE "'));
   // 0076 also runs later: "Summer on the Other Shore" from 7 nights (Dulan, 2026-12-31, WP3 fix 7)
   const m76 = sqlOf(/^0076_.*\.sql$/);
-  const late = [...m75, ...m76];
+  const m77 = sqlOf(/^0077_.*\.sql$/); // child minimum ages (WP3 fix 8)
+  const late = [...m75, ...m76, ...m77];
   const replay = async () => { for (const s of [...m61, ...late]) await pg.exec(s); };
   const replay62 = async () => { for (const s of [...m62, ...late]) await pg.exec(s); };
   const m67 = sqlOf(/^0067_.*\.sql$/);
@@ -308,4 +309,30 @@ it("0076 lets Summer on the Other Shore start at 7 nights; the seed agrees; safe
   await pg.query(`UPDATE skeletons SET nights_min = 9 WHERE id = 'summer-on-the-other-coast'`);
   for (const s of m76) await pg.exec(s);
   expect((await row()).nights_min).toBe(9);
+});
+
+it("0077 sets the child minimum ages with a source each; the seed agrees; safe twice; an age set by hand stays (Dulan 2026-12-31, WP3 fix 8)", async () => {
+  const pg = new PGlite(), db = drizzle(pg, { schema: t });
+  await migrate(db, { migrationsFolder: "src/db/migrations" });
+  await seed(db);
+  const AGES = JSON.parse(readFileSync("src/db/seed/min-ages.json", "utf8")) as Record<string, { minAge: number; source: string }>;
+  const ages = async () => Object.fromEntries((await pg.query<{ id: string; min_age: number }>(`SELECT id, min_age FROM experiences WHERE min_age IS NOT NULL ORDER BY id`)).rows.map((r) => [r.id, r.min_age]));
+  expect(await ages()).toEqual(Object.fromEntries(Object.entries(AGES).map(([id, x]) => [id, x.minAge]).sort()));
+  expect((await pg.query<{ c: number }>(`SELECT count(*)::int AS c FROM fact_sources WHERE fact = 'min_age' AND checked_on IS NULL`)).rows[0].c).toBe(Object.keys(AGES).length);
+  expect(AGES.rafting.minAge).toBe(14);
+  expect(AGES.adams).toBeUndefined(); // Little Adam's Peak: no limit (Dulan, "No limit for both")
+  const all = async () => JSON.stringify([(await pg.query(`SELECT id, min_age FROM experiences ORDER BY id`)).rows, (await pg.query(`SELECT * FROM fact_sources ORDER BY thing_id, fact`)).rows]);
+  const seeded = await all();
+  const m77 = sqlOf(/^0077_.*\.sql$/);
+  for (let i = 0; i < 2; i++) for (const s of m77) await pg.exec(s);
+  expect(await all()).toBe(seeded);
+  // the live database before 0077: no ages, no sources
+  await pg.exec(`UPDATE experiences SET min_age = NULL; DELETE FROM fact_sources WHERE fact = 'min_age'`);
+  expect(await all()).not.toBe(seeded);
+  for (let i = 0; i < 2; i++) for (const s of m77) await pg.exec(s);
+  expect(await all()).toBe(seeded);
+  // guarded: an age set by hand stays
+  await pg.exec(`UPDATE experiences SET min_age = 15 WHERE id = 'rafting'`);
+  for (const s of m77) await pg.exec(s);
+  expect((await ages()).rafting).toBe(15);
 });

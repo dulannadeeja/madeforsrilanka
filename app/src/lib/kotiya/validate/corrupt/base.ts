@@ -32,8 +32,9 @@ export const BASES: BaseSpec[] = [
   },
   { id: "train", what: "friends, tea, 8 nights, January: Kandy -> Ella with the train", made: "planner", answers: { who: "friends", ages: [28, 29, 30], tiles: ["tea"], nights: 8, month: 0, start: null } },
   {
-    id: "family", what: "family with children of 6 and 4, beach, 10 nights, January, must-dos whales + Sigiriya (a free day)", made: "planner",
-    answers: { who: "family", ages: [40, 38, 6, 4], tiles: ["beach"], nights: 10, month: 0, start: null, mustDo: ["whales", "sigiriya"] },
+    // children of 8 and 7 since the whale trip starts at 7 (WP3 fix 8; were 6 and 4)
+    id: "family", what: "family with children of 8 and 7, beach, 10 nights, January, must-dos whales + Sigiriya (a free day)", made: "planner",
+    answers: { who: "family", ages: [40, 38, 8, 7], tiles: ["beach"], nights: 10, month: 0, start: null, mustDo: ["whales", "sigiriya"] },
   },
   {
     id: "nofit", what: "couple, beach, 3 nights, must-dos Sigiriya + Yala that do not fit (typed records)", made: "planner",

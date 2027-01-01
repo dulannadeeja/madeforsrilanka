@@ -879,7 +879,10 @@ export const HARD: HardRule[] = [
             .filter((x) => x.id !== "free")
             .map((x) => x.id),
         ),
-      ].filter((id) => k.things[id] && !childFine(k.things[id], g.ages)),
+      ]
+        // only with a guest under YOUNG_CHILD; a minimum age over it is ageLimit's alone (WP3 fix 8)
+        .filter(() => g.ages.some((a) => !(a >= YOUNG_CHILD)))
+        .filter((id) => k.things[id] && !childFine(k.things[id], g.ages)),
   },
   {
     id: "beachStay",

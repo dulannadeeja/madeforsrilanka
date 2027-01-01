@@ -7,7 +7,7 @@ import * as t from "@/db/schema";
 import { seed } from "@/db/seed/seed";
 import en from "../../../messages/en.json";
 import { loadKnowledge, type Db } from "./knowledge/load";
-import type { Knowledge } from "./knowledge/types";
+import { kidsOk, type Knowledge } from "./knowledge/types";
 import { guestOf, toProfile, type Answers } from "./profile/profile";
 import { validate } from "./validate/validate";
 import { dayCost } from "./validate/count";
@@ -583,7 +583,8 @@ describe("hard climbs for the Slow and easy group (WP3; Dulan 2026-12-31, \"Offe
 describe("one big activity on a Relaxed day (WP3; Dulan 2026-12-31, \"Yes, let the safari go over\")", () => {
   // panel scenario S06: a family with a child of 4 (Relaxed) got "baby elephants" but no safari: 320 minutes did not
   // fit the 300 a Relaxed full day planned (360 less the free hour)
-  const s06: Answers = { who: "family", ages: [38, 36, 4], tiles: ["wild", "beach"], nights: 12, month: 7, start: null };
+  // the child is 5 since the safaris start at 5 (WP3 fix 8; S06 had a child of 4)
+  const s06: Answers = { who: "family", ages: [38, 36, 5], tiles: ["wild", "beach"], nights: 12, month: 7, start: null };
 
   it("the Udawalawe safari fits a Relaxed day on its own, and a day with it holds nothing else", () => {
     expect(toProfile(s06).pace).toBe("relaxed");
@@ -678,5 +679,26 @@ describe("summer beach on the east coast (WP3 fix 7; Dulan 2026-12-31, \"East co
   it("the rule is only for summer and only for Beaches guests", () => {
     const jan = planTrips({ who: "couple", ages: [35, 33], tiles: ["beach"], nights: 8, month: 0, start: null }, k);
     expect(coastOf(jan.options[0])).not.toContain("east");
+  });
+});
+
+describe("child minimum ages (WP3 fix 8; Dulan 2026-12-31, \"Use it, higher age\", \"Leave it out, say why\")", () => {
+  it("a family with a 7-year-old gets no thing whose minimum age is over 7, even one marked good with kids", () => {
+    const r = planTrips({ who: "family", ages: [40, 38, 10, 7], tiles: ["adv", "wild"], nights: 12, month: 0, start: null }, k);
+    expect(r.options.length).toBeGreaterThan(0);
+    expect(k.things.pidurangala).toMatchObject({ kids: true, minAge: 16 }); // the case the old check let through
+    for (const o of r.options)
+      for (const d of o.itinerary.days)
+        for (const s of d.items) {
+          const a = k.things[s.thing]?.minAge;
+          if (a != null) expect(a, `${o.role} day ${d.n} ${s.thing}`).toBeLessThanOrEqual(7);
+        }
+  });
+  it("a minimum age wins over the kids flag and the under-12 line", () => {
+    const t = { ...k.things.pidurangala, kids: true, minAge: 16 };
+    expect(kidsOk(t, [40, 7])).toBe(false);
+    expect(kidsOk({ ...t, minAge: 14 }, [40, 12])).toBe(false);
+    expect(kidsOk({ ...t, minAge: 14 }, [40, 14])).toBe(true);
+    expect(kidsOk({ ...t, minAge: null }, [40, 7])).toBe(true);
   });
 });

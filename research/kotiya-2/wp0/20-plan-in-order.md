@@ -39,14 +39,14 @@ Each: measure, fix through ranking, build only if ranking cannot. Dulan sees eve
 
 | Order | Fix | State |
 | --- | --- | --- |
-| 1 | Older guests: hard climbs as an extra for Slow and easy | **Decided, build next** |
-| 2 | Older guests: Relaxed days keep the safari | Question in step 2 |
-| 3 | Empty days (266 of 559) | Needs a rule: what an empty day holds |
-| 4 | Long drives (99 days) | |
-| 5 | Options: 3 really different, no repeated names | |
-| 6 | Hotel hops and 2 airport nights | |
-| 7 | Summer beach trips and the east coast | |
-| 8 | Child rules (minimum ages) | Needs data with sources |
+| 1 | Older guests: hard climbs as an extra for Slow and easy | Done |
+| 2 | Older guests: Relaxed days keep the safari | Done (Relaxed 4 h of driving) |
+| 3 | Empty days (266 of 559) | Done (the place's highlight; beach days free) |
+| 4 | Long drives (99 days) | Done (Relaxed 4 h; long drives kept) |
+| 5 | Options: 3 really different, no repeated names | Done |
+| 6 | Hotel hops and 2 airport nights | Done (4 h airport days; Slower pace kept) |
+| 7 | Summer beach trips and the east coast | Done (3–5 nights left: N10) |
+| 8 | Child rules (minimum ages) | Done (36 ages, AI research approved by Dulan) |
 
 ### Step 5. Waiting on the owner (no work possible until then)
 Real prices, real hotel and photo data, a human review, the SLTDA licence and other claims.

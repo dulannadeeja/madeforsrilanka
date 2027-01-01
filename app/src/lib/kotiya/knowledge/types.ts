@@ -106,7 +106,9 @@ export const CHILD_UNDER = 12;
  */
 export function kidsOk(t: KThing, ages: number[]): boolean {
   const youngest = ages.length ? Math.min(...ages) : Infinity;
-  return youngest >= CHILD_UNDER || t.kids === true || (t.minAge != null && t.minAge <= youngest);
+  // a stated minimum age wins over the kids flag and the CHILD_UNDER line (rafting from 14 for a 12-year-old; fix 8)
+  if (t.minAge != null) return t.minAge <= youngest;
+  return youngest >= CHILD_UNDER || t.kids === true;
 }
 
 // A thing to do on the way between two stops, entered by hand: quick, short or excursion detour

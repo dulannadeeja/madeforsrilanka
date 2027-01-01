@@ -1,4 +1,6 @@
-# Child minimum ages: research draft (2026-12-31), NOT approved
+# Child minimum ages: research (2026-12-31), approved by Dulan ("Use it, higher age")
+
+Built in `app/src/db/seed/min-ages.json` (migration 0077). Little Adam's Peak and the tuk-tuk tour: no limit (Dulan).
 
 By an AI research helper (not a human). P = page read; E = search excerpt only (check before use). Where sources disagree, the higher age.
 

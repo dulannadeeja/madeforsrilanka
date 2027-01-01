@@ -540,6 +540,13 @@
       "when": 1798727389243,
       "tag": "0076_summer_other_shore_nights",
       "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1798741024294,
+      "tag": "0077_min_ages",
+      "breakpoints": true
     }
   ]
 }

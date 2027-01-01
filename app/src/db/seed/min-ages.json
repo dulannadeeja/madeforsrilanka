@@ -1,0 +1,146 @@
+{
+  "rafting": {
+    "minAge": 14,
+    "source": "https://www.sltda.gov.lk/storage/common_media/1%20Guideline%20for%20Rafting.%20White%20Water%20Rafting.pdf (page read); AI research 2026-12-31, not checked by a person"
+  },
+  "kitulgala-canyoning": {
+    "minAge": 14,
+    "source": "https://srilanka.travel/wellness-tourism/Thrills_and_spills_on_the_Kelani_River (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "koggala-kayak": {
+    "minAge": 8,
+    "source": "https://www.sltda.gov.lk/storage/common_media/11GuidelineForCanoeingKayaking&DragonBoatingWaterBasedAdventureTourismActivities.pdf (page read); AI research 2026-12-31, not checked by a person"
+  },
+  "ella-zipline": {
+    "minAge": 6,
+    "source": "https://www.lakpura.com/products/flying-ravana-mega-zipline-from-ella (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "balloon": {
+    "minAge": 12,
+    "source": "https://lakpura.com/pages/ballooning (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "whales": {
+    "minAge": 7,
+    "source": "https://www.lakpura.com/products/whale-watching-from-mirissa (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "trinco-whales": {
+    "minAge": 5,
+    "source": "https://www.lakpura.com/products/whale-watching-from-trincomalee-on-private-boat (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "kalpitiya-dolphins": {
+    "minAge": 5,
+    "source": "https://www.lakpura.com/products/whale-watching-from-kalpitiya-on-private-boat (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "south-diving": {
+    "minAge": 12,
+    "source": "https://travel.padi.com/dive-course/sri-lanka/padi-discover-scuba-diving-15709/ (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "snorkel": {
+    "minAge": 6,
+    "source": "https://www.lakpura.com/products/turtle-snorkeling-with-a-personal-instructor-from-mirissa-city (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "polhena-snorkel": {
+    "minAge": 6,
+    "source": "https://travel.padi.com/snorkeling-trip/sri-lanka/half-day-snorkelling-with-turtles-in-polhena-11558 (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "hikkaduwa-snorkel": {
+    "minAge": 6,
+    "source": "https://www.booking.com/attractions/lk/prylyoejihhw-snorkeling-at-hikkaduwa.en-gb.html (page read); AI research 2026-12-31, not checked by a person"
+  },
+  "pigeon-island-snorkel": {
+    "minAge": 12,
+    "source": "https://www.lakpura.com/products/snorkeling-in-pigeon-island-from-nilaveli (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "weligama-surf": {
+    "minAge": 7,
+    "source": "https://www.soulandsurf.com/?p=8183 (page read); AI research 2026-12-31, not checked by a person"
+  },
+  "arugam-bay-surf": {
+    "minAge": 10,
+    "source": "https://theabroadguide.com/arugam-bay-surfing-lesson/ (page read); AI research 2026-12-31, not checked by a person"
+  },
+  "kalpitiya-kitesurfing": {
+    "minAge": 12,
+    "source": "https://www.expedia.co.th/things-to-do/a.a52175385.activity-details (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "bentota-watersports": {
+    "minAge": 10,
+    "source": "https://www.lakpura.com/products/water-sports-from-bentota (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "ayurveda": {
+    "minAge": 12,
+    "source": "https://www.expedia.com/Negombo-Hotels-Jetwing-Ayurveda-Pavilions.h4733821.Hotel-Information (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "ayurveda-at-hotel": {
+    "minAge": 12,
+    "source": "https://www.expedia.com/Negombo-Hotels-Jetwing-Ayurveda-Pavilions.h4733821.Hotel-Information (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "adams-peak": {
+    "minAge": 12,
+    "source": "https://www.thrillophilia.com/tours/trek-to-adam-s-peak (page read); AI research 2026-12-31, not checked by a person"
+  },
+  "pidurangala": {
+    "minAge": 16,
+    "source": "https://www.srilankainstyle.com/experience/pidurangala (page read); AI research 2026-12-31, not checked by a person"
+  },
+  "ella-rock": {
+    "minAge": 10,
+    "source": "https://www.lakpura.com/products/hike-to-ella-rock (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "knuckles-trek": {
+    "minAge": 12,
+    "source": "https://www.lakpura.com/products/knuckles-mountain-range-hike-from-kandy (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "horton-plains": {
+    "minAge": 10,
+    "source": "https://www.lakpura.com/products/horton-plains-national-park-hike-from-nuwara-eliya (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "sinharaja": {
+    "minAge": 10,
+    "source": "https://www.lakpura.com/products/trekking-in-sinharaja-rainforest (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "mulkirigala": {
+    "minAge": 5,
+    "source": "https://www.resplendentceylon.com/experience/explore-mulkirigala/ (page read); AI research 2026-12-31, not checked by a person"
+  },
+  "cycling-colombo-countryside": {
+    "minAge": 12,
+    "source": "https://activities.marriott.com/asia/sri-lanka/colombo/activities/countryside_cycling_tour_in_colombo-X6MG3X (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "ratnapura-gem-mining": {
+    "minAge": 11,
+    "source": "https://www.lakpura.com/products/explore-gem-mines-in-ratnapura-from-negombo (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "colombo-street-food-tour": {
+    "minAge": 12,
+    "source": "https://www.lakpura.com/products/colombo-tuk-tuk-safari (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "yala": {
+    "minAge": 6,
+    "source": "https://www.lakpura.com/products/yala-national-park-leopard-safari (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "udawalawe": {
+    "minAge": 5,
+    "source": "https://www.lakpura.com/products/udawalawe-national-park-safari-from-unawatuna-city (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "minneriya": {
+    "minAge": 5,
+    "source": "https://www.lakpura.com/products/minneriya-national-park-private-safari-from-habarana-city (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "kaudulla": {
+    "minAge": 5,
+    "source": "https://www.lakpura.com/products/kaudulla-national-park-safari-from-habarana-city (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "hurulu": {
+    "minAge": 5,
+    "source": "https://www.lakpura.com/products/hurulu-eco-park-private-safari-with-naturalist-1 (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "wilpattu-leopard-safari": {
+    "minAge": 5,
+    "source": "https://www.lakpura.com/products/wilpattu-national-park-safari-from-habarana (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  },
+  "wasgamuwa": {
+    "minAge": 5,
+    "source": "https://www.lakpura.com/products/wasgamuwa-national-park-safari-from-polonnaruwa-city (search excerpt; check the page); AI research 2026-12-31, not checked by a person"
+  }
+}

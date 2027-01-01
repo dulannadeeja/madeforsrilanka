@@ -1,14 +1,14 @@
 {
  "id": "family",
- "what": "family with children of 6 and 4, beach, 10 nights, January, must-dos whales + Sigiriya (a free day)",
+ "what": "family with children of 8 and 7, beach, 10 nights, January, must-dos whales + Sigiriya (a free day)",
  "made": "planner",
  "answers": {
   "who": "family",
   "ages": [
    40,
    38,
-   6,
-   4
+   8,
+   7
   ],
   "tiles": [
    "beach"
@@ -25,8 +25,8 @@
   "ages": [
    40,
    38,
-   6,
-   4
+   8,
+   7
   ],
   "month": 0,
   "start": null,

@@ -11,6 +11,7 @@ import data from "./mockup-data.json";
 import xll from "./xll.json"; // approximate map pins for things to do (the mockup's XLL), samples
 import xsea from "./xsea.json"; // months each thing runs, and why not (the mockup's XSEA, XWHY)
 import PLAIN from "./plain-names.json"; // plain, search-friendly trip names shown first (Dulan, 2026-12-03)
+import MIN_AGES from "./min-ages.json"; // child minimum ages with their sources (Dulan, 2026-12-31, WP3 fix 8; migration 0077)
 import SEASON_MAIN from "./season-main.json"; // each route's main stop, thing or event for its calculated months (Dulan, 2026-12-31, WP3 Q3)
 import REGIONS from "./regions.json"; // Kotiya 2.0 regions (builder, to confirm with Dulan; decisions.md 2026-12-17)
 import K2STOPS from "./kotiya2/stops.json"; // the 24 launch stops: nights, roles, clusters (Dulan approved 2026-12-17)
@@ -74,6 +75,12 @@ export async function seed(db: Db) {
     await tx.update(t.experiences).set({ needsBooking: true }).where(inArray(t.experiences.id, ["train", "coast-train-colombo-galle"]));
     // The Ella train, Nanu Oya to Ella, takes about 3.5 hours (Dulan 2026-12-19, answer 5; migration 0066). Kotiya 2.0 reads minutes; today's site keeps its "7 h" label.
     await tx.update(t.experiences).set({ minutes: 210 }).where(eq(t.experiences.id, "train"));
+    // Child minimum ages (Dulan, 2026-12-31, WP3 fix 8, "Use it, higher age"; seed/min-ages.json, migration 0077): AI
+    // research with a source link each, not checked by a person yet (no checked_on).
+    for (const [id, x] of Object.entries(MIN_AGES as Record<string, { minAge: number; source: string }>)) {
+      await tx.update(t.experiences).set({ minAge: x.minAge }).where(eq(t.experiences.id, id));
+      await tx.insert(t.factSources).values({ thingId: id, fact: "min_age", source: x.source, checkedOn: null });
+    }
     // 4 day trips whose label is the whole day from the pickup town, road included (migration 0068; WP1-15 review, interim until Dulan
     // gives their time at the place, Dulan 2026-12-28 "I will give the times"). Kotiya 2.0 adds no road for them.
     await tx.update(t.experiences).set({ roadIncluded: true }).where(inArray(t.experiences.id, ROAD_INCLUDED));
