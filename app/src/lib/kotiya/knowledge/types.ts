@@ -91,8 +91,8 @@ export const closedIn = (t: KThing, m: number): boolean =>
 
 /**
  * A thing that runs in only a few months of the year (a festival: Esala Perahera, the Vesak lanterns). With no month
- * from the guest it is not planned: the trip may be in any month (WP3 finish check, 2027-01-01; builder, to confirm
- * with Dulan). The data has a gap here: the others run in 4 months or more.
+ * from the guest it is not planned: the trip may be in any month (WP3 finish check, 2027-01-01; Dulan,
+ * "Keep 3 months"). The data has a gap here: the others run in 4 months or more.
  */
 export const SHORT_SEASON = 3;
 export const shortSeason = (t: KThing): boolean =>

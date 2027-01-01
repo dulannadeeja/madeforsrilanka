@@ -4,7 +4,7 @@
 
 ## Verdict
 
-**The WP3 exit gate ("no hard regression; panel scores improve") is not met yet:** scores improve on average, but 3 answers got worse.
+**The WP3 exit gate ("no hard regression; panel scores improve") was not met at first:** scores improved on average, but 3 answers got worse. After the fixes below (same day), 2 are fixed and the third is kept by Dulan's choice, so the gate is met (the scores were not re-scored by an AI after the fixes).
 
 | Average | F | S | R | I | V | C |
 |---|---|---|---|---|---|---|
@@ -26,7 +26,7 @@
 |---|---|
 | 1 Two sunrise things | **Fixed**: one dawn a day, in the day planner and the checker (rules 2.36.0, algorithm 2.38.0). 766 answers: days with 2+ sunrise things 23 → 0 |
 | 2 Festival with no month | **Fixed**: with no month, no thing that runs 3 months or fewer a year. 766 answers: 1 → 0 |
-| 3 35 nights → 33 | **Not a fault**: the trip says "the closest trip is 33 nights" (the reviewer missed the line). Fix 6 took away the 2 airport nights, and every other stop is at its most nights (Galle 6, Mirissa 6). A question for Dulan |
+| 3 35 nights → 33 | **Not a fault**: the trip says "the closest trip is 33 nights" (the reviewer missed the line). Fix 6 took away the 2 airport nights, and every other stop is at its most nights (Galle 6, Mirissa 6). Dulan 2027-01-01: "Keep 33 with the line" |
 
 25 of 766 answers change; none loses an option.
 
