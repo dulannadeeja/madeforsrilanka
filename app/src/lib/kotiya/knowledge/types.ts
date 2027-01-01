@@ -128,6 +128,12 @@ export type KSkeleton = {
   directions: string[];
   months: number[];
   whoFor: string[];
+  /**
+   * For some guests only (N10; Dulan 2027-01-01): a guest whose first tile is `forTile`, or who asks for a stop in
+   * `forRegion`; a Relaxed guest only by the asked stop. Unset: for every guest.
+   */
+  forTile?: string;
+  forRegion?: string;
 };
 
 // kind: feeling (the 8 tiles), chip or need

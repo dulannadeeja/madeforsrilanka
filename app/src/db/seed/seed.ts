@@ -261,7 +261,7 @@ export async function seed(db: Db) {
     // thing_tags.strength: 2 = primary, 1 = secondary
     await tx.insert(t.thingTags).values(Object.entries(K2TAGS.thingTags).flatMap(([thingId, m]) => Object.entries(m as Record<string, string>).map(([tagId, v]) => ({ thingId, tagId, strength: v === "primary" ? 2 : 1 }))));
     await tx.insert(t.thingDrives).values(Object.entries(K2DRIVES as Record<string, Record<string, number>>).flatMap(([stopId, m]) => Object.entries(m).map(([thingId, minutes]) => ({ thingId, stopId, minutes, source: "map", checkedOn: K2ROADS.measured }))));
-    await tx.insert(t.skeletons).values(Object.entries(K2SKELETONS).map(([id, k]) => ({ id, name: k.name, plainLine: k.plainLine, nightsMin: k.nights.min, nightsMax: k.nights.max, stages: k.stages, directions: k.directions, months: k.months, whoFor: k.whoFor, status: "live" })));
+    await tx.insert(t.skeletons).values(Object.entries(K2SKELETONS).map(([id, k]) => ({ id, name: k.name, plainLine: k.plainLine, nightsMin: k.nights.min, nightsMax: k.nights.max, stages: k.stages, directions: k.directions, months: k.months, whoFor: k.whoFor, forTile: (k as { forTile?: string }).forTile ?? null, forRegion: (k as { forRegion?: string }).forRegion ?? null, status: "live" })));
 
     // Prices, vehicles, driver-guides
     await tx.insert(t.priceSettings).values(PRICE_SETTINGS);

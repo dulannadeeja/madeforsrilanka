@@ -542,6 +542,11 @@ export const skeletons = pgTable("skeletons", {
   nightsMin: smallint("nights_min"),
   nightsMax: smallint("nights_max"),
   isSample: boolean("is_sample").notNull().default(true),
+  // A route type for some guests only (N10, Dulan 2027-01-01): a guest whose first tile is `for_tile` ("Beaches as
+  // first tile") or asks for a stop in the region `for_region`; a Relaxed guest only by the asked stop ("Not
+  // Relaxed unless asked": the east-coast trips have 4-5 long driving days). Both null: for every guest
+  forTile: text("for_tile"),
+  forRegion: text("for_region"),
 });
 
 export const tags = pgTable("tags", {

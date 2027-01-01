@@ -561,6 +561,20 @@
       "when": 1798784088865,
       "tag": "0079_other_shore_line_train_label",
       "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1798818597748,
+      "tag": "0080_skeleton_for_guests",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1798818613164,
+      "tag": "0081_east_coast_short_trips",
+      "breakpoints": true
     }
   ]
 }

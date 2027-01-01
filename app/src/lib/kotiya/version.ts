@@ -146,7 +146,10 @@ import type { Itinerary } from "./types";
 // 2.35.0: May to September a Beaches guest gets a trip with east-coast beach nights first (WP3 fix 7, Dulan 2026-12-31)
 // 2.36.0: a stated minimum age wins over the kids flag and the under-12 line (kidsOk; WP3 fix 8, Dulan 2026-12-31);
 //   a near stay (not a beach) of 2+ nights with nothing planned gives way (Dulan 2027-01-01, "Use the narrower one")
-export const ALGO_VERSION = "2.36.0";
+// 2.37.0: a route type may be for some guests only (skeletons.for_tile, for_region: the N10 east-coast short trips, for
+//   a first tile Beaches or an asked east-coast stop; Relaxed only by the asked stop; Dulan 2027-01-01), and such a
+//   route type is never stretched past its nights (builder; to confirm with Dulan)
+export const ALGO_VERSION = "2.37.0";
 // Rules versions, one entry each (oldest first; a long entry goes on over indented lines):
 // 2.2.0: airportDays checks only the arrival and departure days (2026-12-18)
 // 2.3.0: stopNights checks each airport stay on its own, chipKept reads chip-x tags (2026-12-18)

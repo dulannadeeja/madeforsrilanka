@@ -114,9 +114,10 @@ describe("WP1-16 T1: the must-do comes before the first choice; another option k
 describe("WP1-16: a must-do, the first choice and asked places that do not all fit: 3 trips (Dulan 2026-12-28, \"Drop 'most places'\")", () => {
   // the 7 answers of the targeted probe (480 answers) that wanted 4 trips: Best match (the must-do), the first-choice trip, the
   // "most places" trip and the longer trip
+  // re-aimed for N10 (2027-01-01): Galle + Arugam Bay at 7 nights (wild) now fits another option, so no longer trip; Kandy + Arugam Bay still needs one
   const CASES: [string, string, string[], number, number][] = [
     ["wilpattu-leopard-safari", "hist", ["kandy", "yala"], 3, 1], ["wilpattu-leopard-safari", "hist", ["kandy", "yala"], 3, 7],
-    ["wilpattu-leopard-safari", "wild", ["galle", "arugam"], 7, 1], ["wilpattu-leopard-safari", "wild", ["galle", "arugam"], 7, 7],
+    ["wilpattu-leopard-safari", "wild", ["kandy", "arugam"], 7, 1], ["wilpattu-leopard-safari", "wild", ["kandy", "arugam"], 7, 7],
     ["whales", "hist", ["kandy", "yala"], 3, 1],
     ["minneriya", "beach", ["kandy", "yala"], 3, 1], ["minneriya", "beach", ["kandy", "yala"], 3, 7],
   ];

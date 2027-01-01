@@ -682,6 +682,36 @@ describe("summer beach on the east coast (WP3 fix 7; Dulan 2026-12-31, \"East co
   });
 });
 
+describe("east-coast short trips (N10; Dulan 2027-01-01, \"Yes, 6-9 nights, Apr-Sep\", \"Beaches as first tile\", \"Not Relaxed unless asked\")", () => {
+  const NEW = ["temples-to-the-tide", "over-the-hills-to-the-bay"];
+  const kindOf = (o: { itinerary: { source: { kind: string; skeleton?: string } } }) =>
+    o.itinerary.source.kind === "built" ? (o.itinerary.source.skeleton ?? "") : "ready";
+  const sleepsAt = (o: { itinerary: { stays: { stop: string; nights: number }[] } }, s: string) =>
+    o.itinerary.stays.some((x) => x.stop === s && x.nights > 0);
+  it("an asked Trincomalee, Pasikudah or Arugam Bay fits in 6 nights in July (before: 10 to 16)", () => {
+    for (const stop of ["trinco", "pasikudah", "arugam"]) {
+      const r = planTrips({ who: "couple", ages: [35, 33], tiles: ["beach"], nights: 6, month: 6, start: null, include: [stop] }, k);
+      expect(r.options[0]?.itinerary.totalNights, stop).toBe(6);
+      expect(sleepsAt(r.options[0], stop), stop).toBe(true);
+      expect(NEW, stop).toContain(kindOf(r.options[0]));
+    }
+  });
+  it("never for a guest whose first tile is not Beaches, nor for a Relaxed guest who did not ask for the east coast", () => {
+    for (const a of [
+      { who: "couple", ages: [35, 33], tiles: ["ayur"], nights: 8, month: 5 },
+      { who: "solo", ages: [30], tiles: ["wild", "beach"], nights: 7, month: 3 },
+      { who: "slow", ages: [68, 66], tiles: ["beach"], nights: 7, month: 6 },
+    ] as const) {
+      const r = planTrips({ ...a, ages: [...a.ages], tiles: [...a.tiles], start: null }, k);
+      for (const o of r.options) expect(NEW, `${a.tiles} ${o.role}`).not.toContain(kindOf(o));
+    }
+  });
+  it("a Relaxed guest who asks for Arugam Bay may get one", () => {
+    const r = planTrips({ who: "slow", ages: [68, 66], tiles: ["beach"], nights: 7, month: 6, start: null, include: ["arugam"] }, k);
+    expect(sleepsAt(r.options[0], "arugam")).toBe(true);
+  });
+});
+
 describe("child minimum ages (WP3 fix 8; Dulan 2026-12-31, \"Use it, higher age\", \"Leave it out, say why\")", () => {
   it("a family with a 7-year-old gets no thing whose minimum age is over 7, even one marked good with kids", () => {
     const r = planTrips({ who: "family", ages: [40, 38, 10, 7], tiles: ["adv", "wild"], nights: 12, month: 0, start: null }, k);

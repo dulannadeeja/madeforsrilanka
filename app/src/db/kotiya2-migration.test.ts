@@ -135,7 +135,8 @@ it("0061 loads the approved knowledge: the seed and the migration give the same 
   const m77 = sqlOf(/^0077_.*\.sql$/); // child minimum ages (WP3 fix 8)
   const m78 = sqlOf(/^0078_.*\.sql$/); // Ahangama and Hiriketiya take Galle's and Mirissa's month scores
   const m79 = sqlOf(/^0079_.*\.sql$/); // the Other Shore's plain line and the train label
-  const late = [...m75, ...m76, ...m77, ...m78, ...m79];
+  const m81 = sqlOf(/^0081_.*\.sql$/); // the two east-coast short trips (N10)
+  const late = [...m75, ...m76, ...m77, ...m78, ...m79, ...m81];
   const replay = async () => { for (const s of [...m61, ...late]) await pg.exec(s); };
   const replay62 = async () => { for (const s of [...m62, ...late]) await pg.exec(s); };
   const m67 = sqlOf(/^0067_.*\.sql$/);
@@ -373,4 +374,25 @@ it("0079 puts the Other Shore's line in route order and the Ella train at 3½ h;
   await pg.exec(`UPDATE experiences SET time_text = '4 h' WHERE id = 'train'`);
   for (const s of m79) await pg.exec(s);
   expect(await label()).toBe("4 h");
+});
+
+it("0081 adds the two east-coast short trips for first-tile Beaches or an asked east stop; the seed agrees; safe twice; a hand change stays (Dulan 2027-01-01, N10)", async () => {
+  const pg = new PGlite(), db = drizzle(pg, { schema: t });
+  await migrate(db, { migrationsFolder: "src/db/migrations" });
+  const rows = async () => JSON.stringify((await pg.query(`SELECT id, name, plain_line, nights_min, nights_max, stages, directions, months, who_for, status, is_sample, for_tile, for_region FROM skeletons WHERE id IN ('temples-to-the-tide', 'over-the-hills-to-the-bay') ORDER BY id`)).rows);
+  const migrated = await rows();
+  expect(JSON.parse(migrated)).toHaveLength(2);
+  await pg.exec(`DELETE FROM skeletons WHERE id IN ('temples-to-the-tide', 'over-the-hills-to-the-bay')`);
+  await seed(db);
+  expect(await rows()).toBe(migrated); // the migration and the seed give the same rows
+  const m81 = sqlOf(/^0081_.*\.sql$/);
+  for (let i = 0; i < 2; i++) for (const s of m81) await pg.exec(s);
+  expect(await rows()).toBe(migrated);
+  expect(JSON.parse(migrated).map((r: { for_tile: string; for_region: string; months: number[] }) => [r.for_tile, r.for_region, r.months])).toEqual([
+    ["beach", "east-coast", [3, 4, 5, 6, 7, 8]],
+    ["beach", "east-coast", [3, 4, 5, 6, 7, 8]],
+  ]);
+  await pg.exec(`UPDATE skeletons SET nights_max = 8 WHERE id = 'temples-to-the-tide'`);
+  for (const s of m81) await pg.exec(s);
+  expect((await pg.query<{ nights_max: number }>(`SELECT nights_max FROM skeletons WHERE id = 'temples-to-the-tide'`)).rows[0].nights_max).toBe(8);
 });

@@ -226,6 +226,8 @@ function toSkeletons(skelRows: Row<typeof t.skeletons>[]): Record<string, KSkele
       directions: [...s.directions],
       months: [...s.months].sort((x, y) => x - y),
       whoFor: [...s.whoFor],
+      ...(s.forTile ? { forTile: s.forTile } : {}),
+      ...(s.forRegion ? { forRegion: s.forRegion } : {}),
     };
   }
   return skeletons;

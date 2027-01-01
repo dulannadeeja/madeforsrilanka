@@ -45,7 +45,7 @@ Each: measure, fix through ranking, build only if ranking cannot. Dulan sees eve
 | 4 | Long drives (99 days) | Done (Relaxed 4 h; long drives kept) |
 | 5 | Options: 3 really different, no repeated names | Done |
 | 6 | Hotel hops and 2 airport nights | Done (4 h airport days; Slower pace kept) |
-| 7 | Summer beach trips and the east coast | Done (3–5 nights left: N10) |
+| 7 | Summer beach trips and the east coast | Done; N10 done 2027-01-01 (east coast in 6 nights when asked) |
 | 8 | Child rules (minimum ages) | Done (36 ages, AI research approved by Dulan) |
 
 ### Step 5. Waiting on the owner (no work possible until then)
