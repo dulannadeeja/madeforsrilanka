@@ -355,7 +355,7 @@ describe("scheduleDays (Kotiya 2.0 day scheduler, plan 2026-12-17 phase 3 task 6
 
   it("the Ella train takes 3.5 hours (Dulan 2026-12-19, answer 5): a Relaxed tea guest going Nuwara Eliya -> Ella takes it, no chip needed", () => {
     expect(k.things.train.minutes).toBe(210);
-    expect(k.things.train.timeText).toBe("7 h"); // today's site keeps its label (Kotiya 1 is frozen)
+    expect(k.things.train.timeText).toBe("3½ h"); // the site's label follows since migration 0079 (Dulan, 2027-01-01)
     expect(thingLoad("train", "ella", loadData(k), "nuwara")).toEqual({ total: 210, drive: 0 });
     const p = prof({ who: "slow", tiles: ["tea"], month: 1 });
     expect(p.pace).toBe("relaxed");

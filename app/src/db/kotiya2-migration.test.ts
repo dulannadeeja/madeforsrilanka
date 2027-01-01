@@ -134,7 +134,8 @@ it("0061 loads the approved knowledge: the seed and the migration give the same 
   const m76 = sqlOf(/^0076_.*\.sql$/);
   const m77 = sqlOf(/^0077_.*\.sql$/); // child minimum ages (WP3 fix 8)
   const m78 = sqlOf(/^0078_.*\.sql$/); // Ahangama and Hiriketiya take Galle's and Mirissa's month scores
-  const late = [...m75, ...m76, ...m77, ...m78];
+  const m79 = sqlOf(/^0079_.*\.sql$/); // the Other Shore's plain line and the train label
+  const late = [...m75, ...m76, ...m77, ...m78, ...m79];
   const replay = async () => { for (const s of [...m61, ...late]) await pg.exec(s); };
   const replay62 = async () => { for (const s of [...m62, ...late]) await pg.exec(s); };
   const m67 = sqlOf(/^0067_.*\.sql$/);
@@ -246,13 +247,13 @@ it("0066 gives the Ella train its Kotiya 2.0 time, 210 minutes; the label of tod
   const train = async () => (await pg.query<{ minutes: number | null; time_text: string | null }>(`SELECT minutes, time_text FROM experiences WHERE id = 'train'`)).rows[0];
   expect((await train())?.minutes ?? 210).toBe(210); // migrate only (when the migrations hold the thing)
   await seed(db);
-  expect(await train()).toEqual({ minutes: 210, time_text: "7 h" }); // migrate + seed; Kotiya 1's label is not changed
+  expect(await train()).toEqual({ minutes: 210, time_text: "3½ h" }); // migrate + seed; the label follows since 0079 (Dulan, 2027-01-01)
   const others = async () => JSON.stringify((await pg.query(`SELECT id, minutes, time_text FROM experiences WHERE id <> 'train' ORDER BY id`)).rows);
   const o = await others();
   const m66 = sqlOf(/^0066_.*\.sql$/);
   await pg.exec(`UPDATE experiences SET minutes = NULL WHERE id = 'train'`); // the live database before 0066
   for (let i = 0; i < 2; i++) for (const s of m66) await pg.exec(s);
-  expect(await train()).toEqual({ minutes: 210, time_text: "7 h" });
+  expect(await train()).toEqual({ minutes: 210, time_text: "3½ h" }); // 0066 leaves the label alone
   expect(await others()).toBe(o);
   await pg.exec(`UPDATE experiences SET minutes = 200 WHERE id = 'train'`);
   for (const s of m66) await pg.exec(s);
@@ -352,4 +353,24 @@ it("0078 gives Ahangama Galle's month scores and Hiriketiya Mirissa's; the seed 
   expect(await all()).not.toBe(seeded);
   for (let i = 0; i < 2; i++) for (const s of sqlOf(/^0078_.*\.sql$/)) await pg.exec(s);
   expect(await all()).toBe(seeded);
+});
+
+it("0079 puts the Other Shore's line in route order and the Ella train at 3½ h; the seed agrees; safe twice; a hand change stays (Dulan 2027-01-01)", async () => {
+  const pg = new PGlite(), db = drizzle(pg, { schema: t });
+  await migrate(db, { migrationsFolder: "src/db/migrations" });
+  await seed(db);
+  const line = async () => (await pg.query<{ plain_line: string }>(`SELECT plain_line FROM skeletons WHERE id = 'summer-on-the-other-coast'`)).rows[0].plain_line;
+  const label = async () => (await pg.query<{ time_text: string }>(`SELECT time_text FROM experiences WHERE id = 'train'`)).rows[0].time_text;
+  expect(await line()).toBe("Old cities, the east coast beaches and the hills, for the months when the south is wet.");
+  expect(await label()).toBe("3½ h");
+  const m79 = sqlOf(/^0079_.*\.sql$/);
+  // the live database before 0079
+  await pg.query(`UPDATE skeletons SET plain_line = $1 WHERE id = 'summer-on-the-other-coast'`, ["Old cities, hills and the east coast beaches, for the months when the south is wet."]);
+  await pg.exec(`UPDATE experiences SET time_text = '7 h' WHERE id = 'train'`);
+  for (let i = 0; i < 2; i++) for (const s of m79) await pg.exec(s);
+  expect([await line(), await label()]).toEqual(["Old cities, the east coast beaches and the hills, for the months when the south is wet.", "3½ h"]);
+  // guarded: a label set by hand stays
+  await pg.exec(`UPDATE experiences SET time_text = '4 h' WHERE id = 'train'`);
+  for (const s of m79) await pg.exec(s);
+  expect(await label()).toBe("4 h");
 });

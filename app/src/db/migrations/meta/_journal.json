@@ -554,6 +554,13 @@
       "when": 1798776623468,
       "tag": "0078_beach_town_scores",
       "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "7",
+      "when": 1798784088865,
+      "tag": "0079_other_shore_line_train_label",
+      "breakpoints": true
     }
   ]
 }

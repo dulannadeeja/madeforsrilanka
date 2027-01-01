@@ -12,7 +12,7 @@ A check of the work tree, the branches, the pull requests and decisions.md after
 | 4 | Work tree, branches | Clean. Every branch is pushed. Nothing is left only on this computer |
 | 5 | **23 pull requests are open, one on top of the other (#126 to #148), none merged** | The live site has none of Kotiya 2.0, the switchover, extensions, WP2 or WP3. Each new branch makes the pile taller |
 | 6 | WP3 (`feat/kotiya-2-wp3`, 2 commits) has no pull request | Needs Dulan's OK to open one |
-| 7 | **105 builder choices say "to confirm with Dulan"** | Never confirmed. 22 are from 29–31 December |
+| 7 | Builder choices | Done: 92 confirmed by Dulan 2027-01-01 (`29-builder-choices.md`) |
 | 8 | 3 data flags (answered 2027-01-01) | Ahangama and Hiriketiya score above Galle and Mirissa in every month (no weather source); Little Trackers is poor in Oct–Nov; Christmas has no great month (December is OK) |
 | 9 | The safety check-in for the pull requests fired and is gone | The pull request watch itself is still on (GitHub events still arrive) |
 | 10 | Old season notes ("planned for October and November…") | Done: the usual words (Dulan 2027-01-01) |

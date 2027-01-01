@@ -73,8 +73,10 @@ export async function seed(db: Db) {
     // Kotiya 2.0 catalogue layers (migration 0064; builder choices, to confirm with Dulan): a live thing with no price is offered as a discovery; the 2 train rides need booking; the 3 removed products are editorial.
     await tx.update(t.experiences).set({ offer: "discovery" }).where(and(eq(t.experiences.status, "live"), isNull(t.experiences.fromPriceUsd)));
     await tx.update(t.experiences).set({ needsBooking: true }).where(inArray(t.experiences.id, ["train", "coast-train-colombo-galle"]));
-    // The Ella train, Nanu Oya to Ella, takes about 3.5 hours (Dulan 2026-12-19, answer 5; migration 0066). Kotiya 2.0 reads minutes; today's site keeps its "7 h" label.
+    // The Ella train, Nanu Oya to Ella, takes about 3.5 hours (Dulan 2026-12-19, answer 5; migration 0066). Kotiya 2.0 reads minutes.
     await tx.update(t.experiences).set({ minutes: 210 }).where(eq(t.experiences.id, "train"));
+    // the label follows the 3.5 hours too (Dulan, 2027-01-01, "Change to about 3 h 30"; migration 0079; was "7 h")
+    await tx.update(t.experiences).set({ timeText: "3½ h" }).where(eq(t.experiences.id, "train"));
     // Child minimum ages (Dulan, 2026-12-31, WP3 fix 8, "Use it, higher age"; seed/min-ages.json, migration 0077): AI
     // research with a source link each, not checked by a person yet (no checked_on).
     for (const [id, x] of Object.entries(MIN_AGES as Record<string, { minAge: number; source: string }>)) {
