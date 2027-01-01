@@ -133,7 +133,8 @@ it("0061 loads the approved knowledge: the seed and the migration give the same 
   // 0076 also runs later: "Summer on the Other Shore" from 7 nights (Dulan, 2026-12-31, WP3 fix 7)
   const m76 = sqlOf(/^0076_.*\.sql$/);
   const m77 = sqlOf(/^0077_.*\.sql$/); // child minimum ages (WP3 fix 8)
-  const late = [...m75, ...m76, ...m77];
+  const m78 = sqlOf(/^0078_.*\.sql$/); // Ahangama and Hiriketiya take Galle's and Mirissa's month scores
+  const late = [...m75, ...m76, ...m77, ...m78];
   const replay = async () => { for (const s of [...m61, ...late]) await pg.exec(s); };
   const replay62 = async () => { for (const s of [...m62, ...late]) await pg.exec(s); };
   const m67 = sqlOf(/^0067_.*\.sql$/);
@@ -335,4 +336,20 @@ it("0077 sets the child minimum ages with a source each; the seed agrees; safe t
   await pg.exec(`UPDATE experiences SET min_age = 15 WHERE id = 'rafting'`);
   for (const s of m77) await pg.exec(s);
   expect((await ages()).rafting).toBe(15);
+});
+
+it("0078 gives Ahangama Galle's month scores and Hiriketiya Mirissa's; the seed agrees; safe twice (Dulan 2027-01-01)", async () => {
+  const pg = new PGlite(), db = drizzle(pg, { schema: t });
+  await migrate(db, { migrationsFolder: "src/db/migrations" });
+  await seed(db);
+  const rows = async (id: string) => JSON.stringify((await pg.query(`SELECT month, score, closed, note FROM location_months WHERE place_id = '${id}' ORDER BY month`)).rows);
+  expect(await rows("ahangama")).toBe(await rows("galle"));
+  expect(await rows("hiriketiya")).toBe(await rows("mirissa"));
+  const all = async () => JSON.stringify((await pg.query(`SELECT * FROM location_months ORDER BY place_id, month`)).rows);
+  const seeded = await all();
+  // the live database before 0078: the old sample scores, higher than Galle and Mirissa
+  await pg.exec(`UPDATE location_months SET score = LEAST(100, score + 7), note = 'old sample' WHERE place_id IN ('ahangama', 'hiriketiya')`);
+  expect(await all()).not.toBe(seeded);
+  for (let i = 0; i < 2; i++) for (const s of sqlOf(/^0078_.*\.sql$/)) await pg.exec(s);
+  expect(await all()).toBe(seeded);
 });

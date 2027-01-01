@@ -547,6 +547,13 @@
       "when": 1798741024294,
       "tag": "0077_min_ages",
       "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1798776623468,
+      "tag": "0078_beach_town_scores",
+      "breakpoints": true
     }
   ]
 }

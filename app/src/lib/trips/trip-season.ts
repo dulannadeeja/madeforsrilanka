@@ -44,6 +44,9 @@ export function routeScore(r: SeasonRoute, month: number, data: SeasonData): num
   }
   if (!nights) return null;
   const avg = Math.round(sum / nights), cap = mainCap(r.seasonMain, month, data);
+  // a trip for an event (Christmas) is a great trip in the event's months: the event is why guests go (Dulan, 2027-01-01,
+  // "Show December as its month")
+  if (r.seasonMain?.startsWith("event:") && cap === 100) return Math.max(avg, GREAT_FROM);
   return cap == null ? avg : Math.min(avg, cap);
 }
 

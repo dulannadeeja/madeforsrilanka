@@ -372,129 +372,55 @@
  "ahangama": [
   {
    "month": 0,
-   "score": 95,
+   "score": 85,
    "closed": false,
-   "note": "Peak surf and dry. Very busy."
+   "note": "Dry and sunny. Calm sea."
   },
   {
    "month": 1,
-   "score": 95,
+   "score": 88,
    "closed": false,
    "note": "Dry and sunny. Calm sea."
   },
   {
    "month": 2,
-   "score": 88,
+   "score": 84,
    "closed": false,
    "note": "Hot and dry. Good sea."
   },
   {
    "month": 3,
-   "score": 66,
-   "closed": false,
-   "note": "Surf fading. Sea is changing."
-  },
-  {
-   "month": 4,
-   "score": 30,
-   "closed": false,
-   "note": "Monsoon starts. Rain and rough sea."
-  },
-  {
-   "month": 5,
-   "score": 20,
-   "closed": false,
-   "note": "Heavy rain. Rough sea."
-  },
-  {
-   "month": 6,
-   "score": 20,
-   "closed": false,
-   "note": "Rain and wind. Rough sea."
-  },
-  {
-   "month": 7,
-   "score": 24,
-   "closed": false,
-   "note": "Rain and wind. Sea still rough."
-  },
-  {
-   "month": 8,
-   "score": 38,
-   "closed": false,
-   "note": "Rain eases. Sea is mixed."
-  },
-  {
-   "month": 9,
-   "score": 52,
-   "closed": false,
-   "note": "Surf starts. Showers most days."
-  },
-  {
-   "month": 10,
-   "score": 56,
-   "closed": false,
-   "note": "Nov is wet: about 300 mm at Galle, sea unsettled"
-  },
-  {
-   "month": 11,
-   "score": 88,
-   "closed": false,
-   "note": "Dec still has 180 mm at Galle, less dry than Jan-Feb"
-  }
- ],
- "hiriketiya": [
-  {
-   "month": 0,
-   "score": 95,
-   "closed": false,
-   "note": "Peak surf and dry. Small bay is full."
-  },
-  {
-   "month": 1,
-   "score": 94,
-   "closed": false,
-   "note": "Dry and sunny. Calm sea."
-  },
-  {
-   "month": 2,
-   "score": 88,
-   "closed": false,
-   "note": "Hot and dry. Good sea."
-  },
-  {
-   "month": 3,
-   "score": 64,
+   "score": 68,
    "closed": false,
    "note": "Getting hotter. Sea is still fine."
   },
   {
    "month": 4,
-   "score": 30,
+   "score": 38,
    "closed": false,
-   "note": "Monsoon starts. Rain and rough sea."
+   "note": "Rain starts. Fort walls still fine."
   },
   {
    "month": 5,
-   "score": 20,
+   "score": 28,
    "closed": false,
-   "note": "Rough sea. Strong currents."
+   "note": "Heavy rain. Fort walks are wet."
   },
   {
    "month": 6,
-   "score": 20,
+   "score": 30,
    "closed": false,
    "note": "Rain and wind. Rough sea."
   },
   {
    "month": 7,
-   "score": 24,
+   "score": 32,
    "closed": false,
    "note": "Rain and wind. Sea still rough."
   },
   {
    "month": 8,
-   "score": 36,
+   "score": 42,
    "closed": false,
    "note": "Rain eases. Sea is mixed."
   },
@@ -506,13 +432,87 @@
   },
   {
    "month": 10,
-   "score": 56,
+   "score": 50,
    "closed": false,
    "note": "Nov is wet: about 300 mm at Galle, sea unsettled"
   },
   {
    "month": 11,
-   "score": 89,
+   "score": 79,
+   "closed": false,
+   "note": "Dec still has 180 mm at Galle, less dry than Jan-Feb"
+  }
+ ],
+ "hiriketiya": [
+  {
+   "month": 0,
+   "score": 88,
+   "closed": false,
+   "note": "Dry and sunny. Calm sea."
+  },
+  {
+   "month": 1,
+   "score": 92,
+   "closed": false,
+   "note": "Dry and sunny. Calm sea."
+  },
+  {
+   "month": 2,
+   "score": 86,
+   "closed": false,
+   "note": "Hot and dry. Good sea."
+  },
+  {
+   "month": 3,
+   "score": 66,
+   "closed": false,
+   "note": "Getting hotter. Sea is still fine."
+  },
+  {
+   "month": 4,
+   "score": 32,
+   "closed": false,
+   "note": "Rough sea. Whale boats mostly stop."
+  },
+  {
+   "month": 5,
+   "score": 22,
+   "closed": false,
+   "note": "Heavy rain. Rough sea."
+  },
+  {
+   "month": 6,
+   "score": 24,
+   "closed": false,
+   "note": "Rain and wind. Rough sea."
+  },
+  {
+   "month": 7,
+   "score": 28,
+   "closed": false,
+   "note": "Rain and wind. Sea still rough."
+  },
+  {
+   "month": 8,
+   "score": 40,
+   "closed": false,
+   "note": "Rain eases. Sea is mixed."
+  },
+  {
+   "month": 9,
+   "score": 48,
+   "closed": false,
+   "note": "Inter-monsoon. Showers most days."
+  },
+  {
+   "month": 10,
+   "score": 50,
+   "closed": false,
+   "note": "Nov is wet: about 300 mm at Galle, sea unsettled"
+  },
+  {
+   "month": 11,
+   "score": 81,
    "closed": false,
    "note": "Dec still has 180 mm at Galle, less dry than Jan-Feb"
   }

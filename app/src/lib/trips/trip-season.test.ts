@@ -67,7 +67,8 @@ describe("the ready trips' calculated months (data; research/kotiya-2/wp0/16-wp3
     const { seasonTypes } = await getCatalog();
     const months = (slug: string) => [seasonTypes[slug].greatMonths, seasonTypes[slug].okMonths];
     expect(months("the-classic")).toEqual([[0, 1, 2], [3, 4, 5, 6, 7, 8, 11]]);
-    expect(months("christmas")).toEqual([[], [11]]); // December averages 68 even with the raised December
+    // December averages 68 even with the raised December; an event trip is great in its event month (Dulan, 2027-01-01)
+    expect(months("christmas")).toEqual([[11], []]);
     expect(months("summer-island")).toEqual([[6, 7], [2, 3, 4, 5, 8]]); // capped by Trincomalee
     expect(months("kandy-perahera")).toEqual([[6, 7], []]); // capped by the Perahera
     expect(months("culture-temples")).toEqual([[0, 1, 2, 6, 7], [3, 4, 5, 8, 11]]);
