@@ -10,6 +10,8 @@ import { loadKnowledge, type Db } from "./knowledge/load";
 import { kidsOk, type Knowledge } from "./knowledge/types";
 import { guestOf, toProfile, type Answers } from "./profile/profile";
 import { validate } from "./validate/validate";
+import { timelineOk } from "./validate/rules";
+import { assignSlots } from "./schedule/timeline";
 import { dayCost } from "./validate/count";
 import { expectFast } from "./testing/speed";
 import { CHIPS_SHOWN, chipsFor, reasons, type Reason } from "./explain/explain";
@@ -679,6 +681,45 @@ describe("summer beach on the east coast (WP3 fix 7; Dulan 2026-12-31, \"East co
   it("the rule is only for summer and only for Beaches guests", () => {
     const jan = planTrips({ who: "couple", ages: [35, 33], tiles: ["beach"], nights: 8, month: 0, start: null }, k);
     expect(coastOf(jan.options[0])).not.toContain("east");
+  });
+});
+
+describe("WP3 finish check (2027-01-01): one dawn a day; a festival needs the month", () => {
+  const dawns = (r: PlanResult) =>
+    r.options.flatMap((o) => o.itinerary.days.filter((d) => d.items.filter((i) => i.slot === "sunrise").length > 1).map((d) => `${o.role} day ${d.n}`));
+  it("the day planner gives a day at most one sunrise thing, at the stop and on the road; a fixed dawn trip keeps its dawn", () => {
+    const x = (id: string, o: Partial<{ fixed: boolean; dest: boolean; alt: string | null }> = {}) => ({ id, minutes: 60, slot: "sunrise", alt: null, fixed: false, dest: true, ...o });
+    expect(assignSlots([x("a"), x("b")], 0)).toBeNull(); // two 60-minute dawn things fitted the 180-minute slot before
+    expect(assignSlots([x("a"), x("b", { alt: "evening" })], 0)).toEqual({ a: "sunrise", b: "evening" });
+    // on a moving day: the fixed dawn trip on the road wins; the other dawn thing takes its other slot or the day fails
+    expect(assignSlots([x("whale", { fixed: true, dest: false }), x("hill", { dest: false })], 14)).toBeNull();
+    expect(assignSlots([x("whale", { fixed: true, dest: false }), x("stilt", { dest: false, alt: "evening" })], 14)).toEqual({ whale: "sunrise", stilt: "evening" });
+  });
+  it("the checker refuses a day with two sunrise things (its own copy of the rule)", () => {
+    const day = { n: 9, stop: "ahangama", from: "ahangama", driveMin: 0, items: [
+      { thing: "coconut-tree-hill", slot: "sunrise", minutes: 60, kind: "included" as const },
+      { thing: "stilt-fishermen", slot: "sunrise", minutes: 60, kind: "included" as const },
+    ] };
+    expect(timelineOk(day, k)).toBe(false);
+    expect(timelineOk({ ...day, items: [day.items[0]] }, k)).toBe(true);
+  });
+  it("the panel guests with two dawn things (S02 July, S14 from 28 December) now have one a day", () => {
+    const a = { who: "couple", ages: [35, 33], start: null } as const;
+    expect(dawns(planTrips({ ...a, ages: [35, 33], tiles: [], nights: 10, month: 6 }, k))).toEqual([]);
+    expect(dawns(planTrips({ ...a, ages: [35, 33], tiles: ["beach", "hist"], nights: 7, month: null, start: "2026-12-28" }, k))).toEqual([]);
+  });
+  it("with no month no festival is planned (Esala Perahera, the Vesak lanterns); with its month it may be", () => {
+    const fest = (r: PlanResult) => r.options.flatMap((o) => o.itinerary.days.flatMap((d) => d.items.map((i) => i.thing))).filter((id) => ["esala-perahera", "vesak-lantern-festival"].includes(id));
+    expect(fest(planTrips({ who: "slow", ages: [68, 66], tiles: ["hist"], nights: 5, month: null, start: null }, k))).toEqual([]);
+    const r = planTrips({ who: "couple", ages: [35, 33], tiles: ["hist"], nights: 7, month: null, start: null }, k);
+    expect(fest(r)).toEqual([]);
+  });
+  it("the checker refuses a festival on a trip with no month (openInMonth)", () => {
+    const r = planTrips({ who: "couple", ages: [35, 33], tiles: ["hist"], nights: 5, month: 6, start: null }, k);
+    const it0 = r.options[0].itinerary;
+    const kandy = it0.days.find((d) => d.stop === "kandy" && d.from === "kandy") ?? it0.days[1];
+    const forged = { ...it0, month: null, days: it0.days.map((d) => (d === kandy ? { ...d, items: [...d.items, { thing: "esala-perahera", slot: "evening", minutes: 180, kind: "included" as const }] } : d)) };
+    expect(validate(forged, k, guestOf(toProfile({ who: "couple", ages: [35, 33], tiles: ["hist"], nights: 5, month: null, start: null }))).map((v) => v.rule)).toContain("openInMonth");
   });
 });
 

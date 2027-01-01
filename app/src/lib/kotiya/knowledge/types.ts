@@ -89,6 +89,15 @@ export type KThing = {
 export const closedIn = (t: KThing, m: number): boolean =>
   Object.keys(t.monthScores).length ? !!t.monthScores[m]?.closed : t.months != null && !t.months.includes(m);
 
+/**
+ * A thing that runs in only a few months of the year (a festival: Esala Perahera, the Vesak lanterns). With no month
+ * from the guest it is not planned: the trip may be in any month (WP3 finish check, 2027-01-01; builder, to confirm
+ * with Dulan). The data has a gap here: the others run in 4 months or more.
+ */
+export const SHORT_SEASON = 3;
+export const shortSeason = (t: KThing): boolean =>
+  Array.from({ length: 12 }, (_, m) => m).filter((m) => !closedIn(t, m)).length <= SHORT_SEASON;
+
 /** Only these are planned: live, facts checked, and offered as paid or discovery. A missing fact is never a pass. */
 export function plannable(t: KThing): boolean {
   return t.live && t.facts === "checked" && (t.offer === "paid" || t.offer === "discovery");

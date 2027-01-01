@@ -6,7 +6,7 @@ import { tick } from "../work";
 import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, labelMinutes, spreadLoad, type LoadData } from "@/lib/trips/day-load";
 import { TRAIN_STATION } from "@/lib/trips/days";
 import { legOf } from "../knowledge/load";
-import { closedIn, kidsOk, plannable, type Knowledge, type KThing } from "../knowledge/types";
+import { closedIn, kidsOk, plannable, shortSeason, type Knowledge, type KThing } from "../knowledge/types";
 import { monthOfDay } from "../dates";
 import { arrivalHour, assignSlots, firstSlotOn, SLOTS, type TimeItem } from "./timeline";
 import { listedNear } from "./slot-day";
@@ -110,6 +110,7 @@ export function suitable(t: KThing | undefined, p: Profile, byMonth = true): t i
   if (!t || !plannable(t)) return false;
   // byMonth false: open or closed is judged per day by the caller (the scheduler, audit D)
   if (byMonth && p.month != null && closedIn(t, p.month)) return false;
+  if (p.month == null && shortSeason(t)) return false; // a festival needs the month (WP3 finish check)
   const youngest = p.ages.length ? Math.min(...p.ages) : Infinity;
   if (t.minAge != null && youngest < t.minAge) return false;
   // a guest under 12: only things good with kids, or with a minimum age the youngest meets (checker kidsOnly; final

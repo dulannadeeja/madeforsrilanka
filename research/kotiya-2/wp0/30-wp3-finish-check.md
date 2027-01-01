@@ -20,6 +20,16 @@
 | 2 | Esala Perahera with no month | The ready culture-temples answers (no month): Best day 5 plans `esala-perahera` (July–August only). The home page lets a guest skip the season. |
 | 3 | 35 nights asked, 33 given, no line says why | S13: status `alternatives`, options at 33 nights, no conflict (17-: 35 nights, `provisional`). |
 
+## Fixes after the check (2027-01-01)
+
+| # | State |
+|---|---|
+| 1 Two sunrise things | **Fixed**: one dawn a day, in the day planner and the checker (rules 2.36.0, algorithm 2.38.0). 766 answers: days with 2+ sunrise things 23 → 0 |
+| 2 Festival with no month | **Fixed**: with no month, no thing that runs 3 months or fewer a year. 766 answers: 1 → 0 |
+| 3 35 nights → 33 | **Not a fault**: the trip says "the closest trip is 33 nights" (the reviewer missed the line). Fix 6 took away the 2 airport nights, and every other stop is at its most nights (Galle 6, Mirissa 6). A question for Dulan |
+
+25 of 766 answers change; none loses an option.
+
 ## Counts (builder's script, the same for both runs)
 
 | Measure (24 guests) | 2026-12-31 | 2027-01-01 |

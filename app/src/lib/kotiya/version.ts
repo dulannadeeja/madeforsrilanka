@@ -149,7 +149,9 @@ import type { Itinerary } from "./types";
 // 2.37.0: a route type may be for some guests only (skeletons.for_tile, for_region: the N10 east-coast short trips, for
 //   a first tile Beaches or an asked east-coast stop; Relaxed only by the asked stop; Dulan 2027-01-01), and such a
 //   route type is never stretched past its nights (Dulan 2027-01-01, "Keep the 9-night cap")
-export const ALGO_VERSION = "2.37.0";
+// 2.38.0: one dawn a day, on the road or at the stop; with no month no festival (3 months or fewer a year) is planned
+//   (WP3 finish check, 2027-01-01)
+export const ALGO_VERSION = "2.38.0";
 // Rules versions, one entry each (oldest first; a long entry goes on over indented lines):
 // 2.2.0: airportDays checks only the arrival and departure days (2026-12-18)
 // 2.3.0: stopNights checks each airport stay on its own, chipKept reads chip-x tags (2026-12-18)
@@ -242,7 +244,8 @@ export const ALGO_VERSION = "2.37.0";
 // 2.35.0: airportDrive 240 (4 h), not 180: guests drive straight to Kandy, Sigiriya, Galle or the south coast; a night
 //   by the airport only when the first or last stop is further (WP3 fix 6; Dulan 2026-12-31, "4 h, airport night if
 //   over")
-export const RULES_VERSION = "2.35.0";
+// 2.36.0: timeline says one sunrise thing a day; openInMonth says no festival with no month (WP3 finish check)
+export const RULES_VERSION = "2.36.0";
 
 // JSON with object keys sorted recursively; array order is kept.
 function stableStringify(value: unknown): string {

@@ -33,6 +33,16 @@ export function shutIn(t: KThing, m: number): boolean {
 }
 
 /**
+ * Runs in 3 months or fewer a year (a festival): with no month it is never planned (WP3 finish check; the checker's own
+ * copy of the planner's shortSeason).
+ */
+export function fewMonths(t: KThing): boolean {
+  let open = 0;
+  for (let m = 0; m < 12; m++) if (!shutIn(t, m)) open++;
+  return open <= 3;
+}
+
+/**
  * Fine for the group's children: a thing with a minimum age, when the youngest meets it; else no one under
  * YOUNG_CHILD, or the thing is marked good with kids. Unknown is never fine (kids not true and no minimum age).
  */
