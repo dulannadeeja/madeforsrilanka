@@ -148,7 +148,7 @@ import type { Itinerary } from "./types";
 //   a near stay (not a beach) of 2+ nights with nothing planned gives way (Dulan 2027-01-01, "Use the narrower one")
 // 2.37.0: a route type may be for some guests only (skeletons.for_tile, for_region: the N10 east-coast short trips, for
 //   a first tile Beaches or an asked east-coast stop; Relaxed only by the asked stop; Dulan 2027-01-01), and such a
-//   route type is never stretched past its nights (builder; to confirm with Dulan)
+//   route type is never stretched past its nights (Dulan 2027-01-01, "Keep the 9-night cap")
 export const ALGO_VERSION = "2.37.0";
 // Rules versions, one entry each (oldest first; a long entry goes on over indented lines):
 // 2.2.0: airportDays checks only the arrival and departure days (2026-12-18)

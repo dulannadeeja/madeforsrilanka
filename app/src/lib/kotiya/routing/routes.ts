@@ -306,7 +306,7 @@ function variants(c: Ctx, stretch: boolean): Variant[] {
     const sk = k.skeletons[id];
     if (!forGuest(k, p, sk)) continue;
     // a route type for some guests is a short trip: never stretched past its nights (builder, N10: at 18-21 nights its
-    // stretched routes crowded out the usual ones; to confirm with Dulan)
+    // stretched routes crowded out the usual ones; Dulan 2027-01-01, "Keep the 9-night cap")
     if (stretch && (sk.forTile || sk.forRegion) && nights > sk.nights.max) continue;
     const inSeason = p.month == null || sk.months.includes(p.month);
     const gateMax = sk.stages.filter((g) => g.region === "gateway").reduce((a, g) => a + g.maxNights, 0);
