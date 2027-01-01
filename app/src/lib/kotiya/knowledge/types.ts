@@ -89,6 +89,15 @@ export type KThing = {
 export const closedIn = (t: KThing, m: number): boolean =>
   Object.keys(t.monthScores).length ? !!t.monthScores[m]?.closed : t.months != null && !t.months.includes(m);
 
+/**
+ * A thing that runs in only a few months of the year (a festival: Esala Perahera, the Vesak lanterns). With no month
+ * from the guest it is not planned: the trip may be in any month (WP3 finish check, 2027-01-01; Dulan,
+ * "Keep 3 months"). The data has a gap here: the others run in 4 months or more.
+ */
+export const SHORT_SEASON = 3;
+export const shortSeason = (t: KThing): boolean =>
+  Array.from({ length: 12 }, (_, m) => m).filter((m) => !closedIn(t, m)).length <= SHORT_SEASON;
+
 /** Only these are planned: live, facts checked, and offered as paid or discovery. A missing fact is never a pass. */
 export function plannable(t: KThing): boolean {
   return t.live && t.facts === "checked" && (t.offer === "paid" || t.offer === "discovery");
@@ -106,7 +115,9 @@ export const CHILD_UNDER = 12;
  */
 export function kidsOk(t: KThing, ages: number[]): boolean {
   const youngest = ages.length ? Math.min(...ages) : Infinity;
-  return youngest >= CHILD_UNDER || t.kids === true || (t.minAge != null && t.minAge <= youngest);
+  // a stated minimum age wins over the kids flag and the CHILD_UNDER line (rafting from 14 for a 12-year-old; fix 8)
+  if (t.minAge != null) return t.minAge <= youngest;
+  return youngest >= CHILD_UNDER || t.kids === true;
 }
 
 // A thing to do on the way between two stops, entered by hand: quick, short or excursion detour
@@ -126,6 +137,12 @@ export type KSkeleton = {
   directions: string[];
   months: number[];
   whoFor: string[];
+  /**
+   * For some guests only (N10; Dulan 2027-01-01): a guest whose first tile is `forTile`, or who asks for a stop in
+   * `forRegion`; a Relaxed guest only by the asked stop. Unset: for every guest.
+   */
+  forTile?: string;
+  forRegion?: string;
 };
 
 // kind: feeling (the 8 tiles), chip or need

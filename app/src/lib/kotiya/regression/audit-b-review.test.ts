@@ -12,6 +12,10 @@ import { loadKnowledge } from "@/lib/kotiya/knowledge/load";
 import type { Knowledge } from "@/lib/kotiya/knowledge/types";
 import { guestOf, toProfile, type Answers } from "@/lib/kotiya/profile/profile";
 import type { Itinerary, Unresolved } from "@/lib/kotiya/types";
+import { oldAirportDrive } from "../testing/airport-drive";
+
+// built with the 3 h airport days (testing/airport-drive.ts; WP3 fix 6)
+oldAirportDrive();
 
 const refused = vi.hoisted(() => [] as { rule: string; at: string }[]);
 vi.mock("@/lib/kotiya/validate/validate", async (io) => {

@@ -1,0 +1,21 @@
+{
+ "_note": "Each route's main stop, thing or event (Dulan, 2026-12-31, WP3 Q3, \"Approve the table\"): the trip's calculated months are never better than this one's that month (lib/trips/trip-season.ts). Routes not listed: no cap.",
+ "big-kids-island/main": "stop:arugam",
+ "christmas/main": "event:christmas",
+ "giants-at-the-water/main": "thing:minneriya",
+ "kandy-perahera/main": "thing:esala-perahera",
+ "little-trackers/main": "thing:kaudulla",
+ "wildlife-whales/main": "thing:whales",
+ "surf-chill/w": "thing:weligama-surf",
+ "surf-chill/s": "thing:arugam-bay-surf",
+ "green-season-east/main": "stop:trinco",
+ "summer-island/main": "stop:trinco",
+ "summer-family/main": "stop:trinco",
+ "summer-honeymoon/main": "stop:trinco",
+ "culture-calm/s": "stop:trinco",
+ "family-island/s": "stop:trinco",
+ "full-island/s": "stop:trinco",
+ "grand-island/s": "stop:trinco",
+ "slow-gentle/s": "stop:trinco",
+ "winter-sun/s": "stop:trinco"
+}

@@ -276,11 +276,38 @@ const drive = (c: Ctx, a: string, b: string): number | null => {
 const clusterCount = (k: Knowledge, region: string) =>
   Object.values(k.clusters).filter((x) => x.region === region && x.stops.length > 0).length;
 
+/** The guest asked for a stop in `region`: an asked stop, or the stop of a must-do (its stop, driveStop or drives). */
+function askedIn(k: Knowledge, p: Profile, region: string): boolean {
+  const stops = [
+    ...p.include,
+    ...p.mustDo.flatMap((id) => {
+      const t = k.things[id];
+      return t ? [t.stop, t.driveStop, ...Object.keys(t.drives)] : [];
+    }),
+  ];
+  return stops.some((s) => s != null && k.stops[s]?.region === region);
+}
+
+/**
+ * A route type for some guests only (N10, Dulan 2027-01-01): the east-coast short trips go to a guest whose first tile
+ * is Beaches ("Beaches as first tile") or who asks for an east-coast stop ("Beaches or an asked east stop"), and to a
+ * Relaxed guest only by the asked stop ("Not Relaxed unless asked": 4-5 long driving days). Neither field: every guest.
+ */
+function forGuest(k: Knowledge, p: Profile, sk: Knowledge["skeletons"][string]): boolean {
+  if (!sk.forTile && !sk.forRegion) return true;
+  if (sk.forRegion && askedIn(k, p, sk.forRegion)) return true;
+  return !!sk.forTile && p.tiles[0] === sk.forTile && p.pace !== "relaxed";
+}
+
 function variants(c: Ctx, stretch: boolean): Variant[] {
   const { k, p, nights } = c;
   const out: Variant[] = [];
   for (const id of Object.keys(k.skeletons).sort()) {
     const sk = k.skeletons[id];
+    if (!forGuest(k, p, sk)) continue;
+    // a route type for some guests is a short trip: never stretched past its nights (builder, N10: at 18-21 nights its
+    // stretched routes crowded out the usual ones; Dulan 2027-01-01, "Keep the 9-night cap")
+    if (stretch && (sk.forTile || sk.forRegion) && nights > sk.nights.max) continue;
     const inSeason = p.month == null || sk.months.includes(p.month);
     const gateMax = sk.stages.filter((g) => g.region === "gateway").reduce((a, g) => a + g.maxNights, 0);
     const core = sk.stages.filter((g) => g.region !== "gateway");

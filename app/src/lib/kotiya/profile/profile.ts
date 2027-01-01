@@ -162,5 +162,6 @@ export function guestOf(p: Profile): Guest {
     earlyFlight: p.earlyFlight,
     tiles: p.tiles,
     pace: p.pace,
+    ...(p.who === "slow" ? { hardAsExtra: true } : {}),
   };
 }

@@ -9,6 +9,10 @@ import { planTrips, type PlanResult } from "../plan";
 import { guestOf, toProfile, type Answers } from "../profile/profile";
 import { forGuest } from "../serve/serve";
 import { RESULT, type SearchEvidence } from "../validate/result";
+import { oldAirportDrive } from "../testing/airport-drive";
+
+// built with the 3 h airport days (testing/airport-drive.ts; WP3 fix 6)
+oldAirportDrive();
 
 let k: Knowledge;
 beforeAll(async () => {

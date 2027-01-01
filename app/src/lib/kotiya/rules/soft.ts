@@ -30,11 +30,11 @@ export const SOFT: Record<string, SoftRule> = Object.fromEntries([
   rule("tile3", 0.4, 0, 2, "The third feeling tile counts 0.4.", "S09-05, Dulan 2026-12-10", "S02"),
   rule(
     "paceDriveRelaxed",
-    180,
+    240,
     60,
     360,
     "Preferred driving on Relaxed: minutes a day.",
-    "S05-04, Dulan 2026-12-17 point 5",
+    "S05-04, Dulan 2026-12-31 (WP3, 4 h, replaces 3 h of 2026-12-17 point 5)",
     "S01",
   ),
   rule(
@@ -190,11 +190,11 @@ export const SOFT: Record<string, SoftRule> = Object.fromEntries([
   ),
   rule(
     "airportDrive",
-    180,
+    240,
     60,
     360,
     "Most driving, in minutes, on the arrival day and on the departure day.",
-    "Dulan 2026-12-18",
+    "Dulan 2026-12-31 (WP3 fix 6, 4 h; was 3 h of 2026-12-18)",
     "H14",
   ),
   rule(
@@ -206,6 +206,7 @@ export const SOFT: Record<string, SoftRule> = Object.fromEntries([
     "debate 2026-12-18; builder, to confirm with Dulan",
     "S04",
   ),
+  // kept on a Relaxed full day with 2 or more activities; one activity alone may use it (relaxedReserve below; WP3)
   rule(
     "relaxedFreeMinutes",
     60,
@@ -320,3 +321,10 @@ export const BASES_PREFERRED: { maxNights: number; min: number; max: number }[] 
   { maxNights: 28, min: 6, max: 8 },
   { maxNights: 35, min: 7, max: 10 },
 ];
+
+/**
+ * The free reserve a Relaxed full day keeps (relaxedFreeMinutes), for a day that would hold `things` things: none for
+ * one thing alone, so a big activity such as the Udawalawe safari (320 minutes with its road) fits a Relaxed day on its
+ * own, up to paceDayRelaxed (WP3; Dulan 2026-12-31, "Yes, let the safari go over").
+ */
+export const relaxedReserve = (things: number): number => (things > 1 ? SOFT.relaxedFreeMinutes.value : 0);

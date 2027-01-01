@@ -2,13 +2,14 @@
 import { useMoney } from "@/lib/pricing/useMoney";
 import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
+import { useBestMonths } from "@/i18n/months";
 import type { TripSummary } from "@/lib/data/catalog";
 
 import { Sheet } from "@/components/ui/Sheet";
 import { ButtonLink } from "@/components/ui/Button";
 
 /** Compare up to 3 trips (mockup cmpBar / cmpSheet). The picks live in this browser tab only. */
-type TripPick = Pick<TripSummary, "slug" | "name" | "nights" | "bestMonthsText" | "pickThisIf" | "startStops" | "from" | "totalFor2" | "beachDays" | "hardDays">;
+type TripPick = Pick<TripSummary, "slug" | "name" | "nights" | "bestMonths" | "pickThisIf" | "startStops" | "from" | "totalFor2" | "beachDays" | "hardDays">;
 let picks: TripPick[] = [];
 const subs = new Set<() => void>();
 const emit = () => subs.forEach((l) => l());
@@ -34,12 +35,12 @@ export function CompareButton({ trip }: { trip: TripPick }) {
 
 /** The dark bar at the bottom while trips are picked, and the comparison sheet. */
 export function CompareBar() {
-  const t = useTranslations("Compare");
+  const t = useTranslations("Compare"), bestText = useBestMonths();
   const formatMoney = useMoney(); // prices in the visitor's currency
   const list = useCompare(), [open, setOpen] = useState(false);
   if (!list.length) return null;
   const rows: [string, (t: TripPick) => React.ReactNode][] = [
-    [t("rows.nights"), (x) => x.nights], [t("rows.best"), (x) => x.bestMonthsText ?? ""], [t("rows.pickIf"), (x) => x.pickThisIf ?? ""],
+    [t("rows.nights"), (x) => x.nights], [t("rows.best"), (x) => bestText(x.bestMonths)], [t("rows.pickIf"), (x) => x.pickThisIf ?? ""],
     [t("rows.route"), (x) => x.startStops.join(" · ")], [t("rows.beach"), (x) => x.beachDays ?? "–"], [t("rows.hard"), (x) => x.hardDays ?? "–"], [t("rows.from"), (x) => formatMoney(x.from.Simple)], [t("rows.total"), (x) => formatMoney(x.totalFor2.Simple)],
   ];
   return (

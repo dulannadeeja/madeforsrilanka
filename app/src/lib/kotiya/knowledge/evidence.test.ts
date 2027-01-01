@@ -2,7 +2,7 @@
 // check lists every fact with no source; the database refuses a source row that says nothing; a month score we do not
 // have counts as OK (75), below a month we know is great (95).
 import { beforeAll, describe, expect, it } from "vitest";
-import { and, eq } from "drizzle-orm";
+import { and, eq, ne } from "drizzle-orm";
 import * as t from "@/db/schema";
 import { getDb } from "@/lib/data/db";
 import { toProfile } from "../profile/profile";
@@ -21,11 +21,14 @@ beforeAll(async () => {
 }, 120_000);
 
 describe("WP2-04: facts and their sources", () => {
-  it("the data check lists every fact of every planned thing with no source (none has one yet)", async () => {
+  it("the data check lists every fact of every planned thing with no source (only the child minimum ages have one)", async () => {
     const gaps = await factGaps(db);
     const planned = Object.values(k.things).filter(plannable).map((x) => x.id).sort();
     expect(gaps.map((g) => g.thing)).toEqual(planned);
-    expect(gaps.every((g) => g.missing.join() === FACTS.join())).toBe(true);
+    // the minimum ages of seed/min-ages.json have a source (WP3 fix 8, Dulan 2026-12-31); every other fact has none yet
+    const aged = new Set(Object.values(k.things).filter((x) => x.minAge != null).map((x) => x.id));
+    expect(aged.size).toBeGreaterThan(0);
+    for (const g of gaps) expect(g.missing, g.thing).toEqual(aged.has(g.thing) ? FACTS.filter((f) => f !== "min_age") : [...FACTS]);
   });
 
   it("a fact with a real source leaves the list", async () => {
@@ -51,7 +54,7 @@ describe("WP2-04: facts and their sources", () => {
     await expect(db.insert(t.factSources).values({ thingId: id, fact: "months", source: "  " })).rejects.toThrow();
     await expect(db.insert(t.factSources).values({ thingId: id, fact: "price", source: "x" })).rejects.toThrow();
     await expect(db.insert(t.factSources).values({ thingId: "no-such-thing", fact: "months", source: "x" })).rejects.toThrow();
-    expect(await db.select().from(t.factSources)).toEqual([]);
+    expect(await db.select().from(t.factSources).where(ne(t.factSources.fact, "min_age"))).toEqual([]);
   });
 });
 

@@ -33,8 +33,18 @@ export function shutIn(t: KThing, m: number): boolean {
 }
 
 /**
- * Fine for the group's children: no one under YOUNG_CHILD, or the thing is marked good with kids, or it has a minimum
- * age the youngest meets. Unknown is never fine (kids not true and no minimum age).
+ * Runs in 3 months or fewer a year (a festival): with no month it is never planned (WP3 finish check; the checker's own
+ * copy of the planner's shortSeason).
+ */
+export function fewMonths(t: KThing): boolean {
+  let open = 0;
+  for (let m = 0; m < 12; m++) if (!shutIn(t, m)) open++;
+  return open <= 3;
+}
+
+/**
+ * Fine for the group's children: a thing with a minimum age, when the youngest meets it; else no one under
+ * YOUNG_CHILD, or the thing is marked good with kids. Unknown is never fine (kids not true and no minimum age).
  */
 export function childFine(t: KThing, ages: readonly number[]): boolean {
   let youngest = Infinity;
@@ -42,9 +52,10 @@ export function childFine(t: KThing, ages: readonly number[]): boolean {
   for (const a of ages)
     if (!Number.isFinite(a)) youngest = -Infinity;
     else if (a < youngest) youngest = a;
+  // a stated minimum age wins over the kids flag and the YOUNG_CHILD line (WP3 fix 8, Dulan 2026-12-31)
+  if (t.minAge != null) return youngest >= t.minAge;
   if (youngest >= YOUNG_CHILD) return true;
-  if (t.kids === true) return true;
-  return t.minAge != null && youngest >= t.minAge;
+  return t.kids === true;
 }
 
 const DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];

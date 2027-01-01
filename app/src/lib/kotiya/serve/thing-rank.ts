@@ -37,7 +37,8 @@ export function rankThings(things: Iterable<KThing>): RankThing[] {
 /** As kidsOk in knowledge/types.ts: fine for the youngest guest. */
 const kidsFine = (t: RankThing, ages: number[]) => {
   const youngest = ages.length ? Math.min(...ages) : Infinity;
-  return youngest >= CHILD_UNDER || t.kids || (t.minAge != null && t.minAge <= youngest);
+  if (t.minAge != null) return t.minAge <= youngest; // a stated minimum age wins (WP3 fix 8)
+  return youngest >= CHILD_UNDER || t.kids;
 };
 /** Walking needs as noHardClimbs reads them: Hard is out with any need, Moderate with "easy". */
 const tooHard = (t: RankThing, needs: string[]) =>

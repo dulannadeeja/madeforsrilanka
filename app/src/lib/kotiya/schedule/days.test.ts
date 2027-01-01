@@ -222,13 +222,21 @@ describe("scheduleDays (Kotiya 2.0 day scheduler, plan 2026-12-17 phase 3 task 6
     expect(one("active", 4).days.some((d) => d.items.some((i) => i.kind === "free"))).toBe(false);
   });
 
-  it("every Relaxed full day keeps at least relaxedFreeMinutes free", () => {
+  it("every Relaxed full day with 2 or more things keeps relaxedFreeMinutes free; one thing alone may use the whole day", () => {
+    // one big activity alone keeps no free hour (WP3; Dulan 2026-12-31, "Yes, let the safari go over", "Any one big
+    // activity")
     const p = prof({ who: "slow", tiles: ["hist", "tea", "wild"] });
     expect(p.pace).toBe("relaxed");
+    let two = 0;
     for (const { r, nights } of realTrips(p)) {
       const s = scheduleDays(r, nights, p, k);
-      for (const d of fullDays(s)) expect(p.dayCap - loadOf(d, k).total).toBeGreaterThanOrEqual(SOFT.relaxedFreeMinutes.value);
+      for (const d of fullDays(s)) {
+        const n = d.items.filter((i) => i.kind !== "free").length;
+        if (n > 1) two++;
+        expect(p.dayCap - loadOf(d, k).total, `day ${d.n}, ${n} things`).toBeGreaterThanOrEqual(n > 1 ? SOFT.relaxedFreeMinutes.value : 0);
+      }
     }
+    expect(two).toBeGreaterThan(0); // days with 2 or more things were checked
   });
 
   it("must-do sigiriya appears", () => {
@@ -347,7 +355,7 @@ describe("scheduleDays (Kotiya 2.0 day scheduler, plan 2026-12-17 phase 3 task 6
 
   it("the Ella train takes 3.5 hours (Dulan 2026-12-19, answer 5): a Relaxed tea guest going Nuwara Eliya -> Ella takes it, no chip needed", () => {
     expect(k.things.train.minutes).toBe(210);
-    expect(k.things.train.timeText).toBe("7 h"); // today's site keeps its label (Kotiya 1 is frozen)
+    expect(k.things.train.timeText).toBe("3½ h"); // the site's label follows since migration 0079 (Dulan, 2027-01-01)
     expect(thingLoad("train", "ella", loadData(k), "nuwara")).toEqual({ total: 210, drive: 0 });
     const p = prof({ who: "slow", tiles: ["tea"], month: 1 });
     expect(p.pace).toBe("relaxed");

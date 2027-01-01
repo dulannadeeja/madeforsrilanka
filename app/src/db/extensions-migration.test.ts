@@ -35,5 +35,7 @@ it("0073 adds Ahangama and Hiriketiya as stops and the hotel Ayurveda treatment,
     DELETE FROM experiences WHERE id = 'ayurveda-at-hotel';`);
   expect(await snap()).not.toBe(seeded);
   await run(pg); await run(pg);
+  // 0077 runs later: the treatment's minimum age (WP3 fix 8)
+  for (const s of readFileSync("src/db/migrations/0077_min_ages.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
   expect(await snap()).toBe(seeded);
 }, 120_000);

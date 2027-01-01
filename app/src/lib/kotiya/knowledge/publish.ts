@@ -14,7 +14,8 @@ import type { Knowledge } from "./types";
  * a copy of another format is refused on load, so the planner never reads a copy that lacks a field it needs.
  * `publish.test.ts` pins the shape and fails when it changes without this number.
  */
-export const KNOWLEDGE_FORMAT = 1;
+// 2: route types may carry forTile and forRegion (N10, 2027-01-01)
+export const KNOWLEDGE_FORMAT = 2;
 
 /** Another publish happened while this one read the tables: nothing was published; run it again. */
 export class PublishedMeanwhile extends Error {

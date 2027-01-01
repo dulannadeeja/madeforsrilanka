@@ -1,6 +1,6 @@
 # N10: the east coast in short trips (design, read-only analysis)
 
-Copied into the repository at the WP1 acceptance gate (2026-12-29). Not built: a design for after WP1 (WP3). The questions in section 6 are also on `08-owner-confirm.md`.
+Copied into the repository at the WP1 acceptance gate (2026-12-29). **Built 2027-01-01 (WP3, migrations 0080–0081; Dulan's answers in decisions.md).** First a design for after WP1 (WP3). The questions in section 6 are also on `08-owner-confirm.md`.
 
 Base: HEAD 9380440 (feat/kotiya-2-wp1). Evidence: probes run in a scratch copy (today's data, and with data rows added); the probe outputs were temporary files and are not kept in the repository.
 All road minutes below come from the loaded knowledge (`road_legs`, seeded from `roads.json` and `kotiya2/roads-new.json`).

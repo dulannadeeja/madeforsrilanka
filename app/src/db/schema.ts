@@ -260,7 +260,10 @@ export const tripRoutes = pgTable("trip_routes", {
   placeIds: text("place_ids").array().notNull(),
   // The months (0–11) this route runs, for a trip with a route per season (Ride the Waves): home and Kotiya use the route of the guest's month (Dulan, 2026-12-12). null = any month.
   months: smallint("months").array(),
-}, (t) => [primaryKey({ columns: [t.tripSlug, t.variant] })]);
+  // The trip's main stop, thing or event: its months are never better than this one's (Dulan, 2026-12-31, WP3 Q3; lib/trips/trip-season.ts).
+  // "stop:<place>", "thing:<experience>" or "event:<event>"; null = no cap.
+  seasonMain: text("season_main"),
+}, (t) => [primaryKey({ columns: [t.tripSlug, t.variant] }), check("trip_routes_season_main_check", sql`${t.seasonMain} ~ '^(stop|thing|event):[a-z0-9-]+$'`)]);
 
 export const tripDays = pgTable("trip_days", {
   id: serial("id").primaryKey(),
@@ -539,6 +542,11 @@ export const skeletons = pgTable("skeletons", {
   nightsMin: smallint("nights_min"),
   nightsMax: smallint("nights_max"),
   isSample: boolean("is_sample").notNull().default(true),
+  // A route type for some guests only (N10, Dulan 2027-01-01): a guest whose first tile is `for_tile` ("Beaches as
+  // first tile") or asks for a stop in the region `for_region`; a Relaxed guest only by the asked stop ("Not
+  // Relaxed unless asked": the east-coast trips have 4-5 long driving days). Both null: for every guest
+  forTile: text("for_tile"),
+  forRegion: text("for_region"),
 });
 
 export const tags = pgTable("tags", {

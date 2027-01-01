@@ -11,6 +11,8 @@ import data from "./mockup-data.json";
 import xll from "./xll.json"; // approximate map pins for things to do (the mockup's XLL), samples
 import xsea from "./xsea.json"; // months each thing runs, and why not (the mockup's XSEA, XWHY)
 import PLAIN from "./plain-names.json"; // plain, search-friendly trip names shown first (Dulan, 2026-12-03)
+import MIN_AGES from "./min-ages.json"; // child minimum ages with their sources (Dulan, 2026-12-31, WP3 fix 8; migration 0077)
+import SEASON_MAIN from "./season-main.json"; // each route's main stop, thing or event for its calculated months (Dulan, 2026-12-31, WP3 Q3)
 import REGIONS from "./regions.json"; // Kotiya 2.0 regions (builder, to confirm with Dulan; decisions.md 2026-12-17)
 import K2STOPS from "./kotiya2/stops.json"; // the 24 launch stops: nights, roles, clusters (Dulan approved 2026-12-17)
 import K2CLUSTERS from "./kotiya2/clusters.json";
@@ -71,8 +73,16 @@ export async function seed(db: Db) {
     // Kotiya 2.0 catalogue layers (migration 0064; builder choices, to confirm with Dulan): a live thing with no price is offered as a discovery; the 2 train rides need booking; the 3 removed products are editorial.
     await tx.update(t.experiences).set({ offer: "discovery" }).where(and(eq(t.experiences.status, "live"), isNull(t.experiences.fromPriceUsd)));
     await tx.update(t.experiences).set({ needsBooking: true }).where(inArray(t.experiences.id, ["train", "coast-train-colombo-galle"]));
-    // The Ella train, Nanu Oya to Ella, takes about 3.5 hours (Dulan 2026-12-19, answer 5; migration 0066). Kotiya 2.0 reads minutes; today's site keeps its "7 h" label.
+    // The Ella train, Nanu Oya to Ella, takes about 3.5 hours (Dulan 2026-12-19, answer 5; migration 0066). Kotiya 2.0 reads minutes.
     await tx.update(t.experiences).set({ minutes: 210 }).where(eq(t.experiences.id, "train"));
+    // the label follows the 3.5 hours too (Dulan, 2027-01-01, "Change to about 3 h 30"; migration 0079; was "7 h")
+    await tx.update(t.experiences).set({ timeText: "3½ h" }).where(eq(t.experiences.id, "train"));
+    // Child minimum ages (Dulan, 2026-12-31, WP3 fix 8, "Use it, higher age"; seed/min-ages.json, migration 0077): AI
+    // research with a source link each, not checked by a person yet (no checked_on).
+    for (const [id, x] of Object.entries(MIN_AGES as Record<string, { minAge: number; source: string }>)) {
+      await tx.update(t.experiences).set({ minAge: x.minAge }).where(eq(t.experiences.id, id));
+      await tx.insert(t.factSources).values({ thingId: id, fact: "min_age", source: x.source, checkedOn: null });
+    }
     // 4 day trips whose label is the whole day from the pickup town, road included (migration 0068; WP1-15 review, interim until Dulan
     // gives their time at the place, Dulan 2026-12-28 "I will give the times"). Kotiya 2.0 adds no road for them.
     await tx.update(t.experiences).set({ roadIncluded: true }).where(inArray(t.experiences.id, ROAD_INCLUDED));
@@ -224,6 +234,8 @@ export async function seed(db: Db) {
       routes.push({ tripSlug: slug, variant: "s", label: SUMMER.label, placeIds: x.r, months: SUMMER.months });
       addDays(slug, "s", x.d);
     }
+    // Each route's main stop, thing or event for its calculated months (Dulan, 2026-12-31, WP3 Q3; seed/season-main.json)
+    for (const r of routes) r.seasonMain = (SEASON_MAIN as Record<string, string>)[`${r.tripSlug}/${r.variant ?? "main"}`] ?? null;
     await tx.insert(t.tripRoutes).values(routes);
     // Add-ons from the researched things to do, by stop (Dulan, 2026-12-05; seed/trip-addons.json)
     for (const d of days) d.addOns = [...(d.addOns ?? []), ...((TADD.days as Record<string, Record<string, Record<string, string[]>>>)[d.tripSlug]?.[d.variant ?? "main"]?.[String(d.position)] ?? [])];
@@ -249,7 +261,7 @@ export async function seed(db: Db) {
     // thing_tags.strength: 2 = primary, 1 = secondary
     await tx.insert(t.thingTags).values(Object.entries(K2TAGS.thingTags).flatMap(([thingId, m]) => Object.entries(m as Record<string, string>).map(([tagId, v]) => ({ thingId, tagId, strength: v === "primary" ? 2 : 1 }))));
     await tx.insert(t.thingDrives).values(Object.entries(K2DRIVES as Record<string, Record<string, number>>).flatMap(([stopId, m]) => Object.entries(m).map(([thingId, minutes]) => ({ thingId, stopId, minutes, source: "map", checkedOn: K2ROADS.measured }))));
-    await tx.insert(t.skeletons).values(Object.entries(K2SKELETONS).map(([id, k]) => ({ id, name: k.name, plainLine: k.plainLine, nightsMin: k.nights.min, nightsMax: k.nights.max, stages: k.stages, directions: k.directions, months: k.months, whoFor: k.whoFor, status: "live" })));
+    await tx.insert(t.skeletons).values(Object.entries(K2SKELETONS).map(([id, k]) => ({ id, name: k.name, plainLine: k.plainLine, nightsMin: k.nights.min, nightsMax: k.nights.max, stages: k.stages, directions: k.directions, months: k.months, whoFor: k.whoFor, forTile: (k as { forTile?: string }).forTile ?? null, forRegion: (k as { forRegion?: string }).forRegion ?? null, status: "live" })));
 
     // Prices, vehicles, driver-guides
     await tx.insert(t.priceSettings).values(PRICE_SETTINGS);

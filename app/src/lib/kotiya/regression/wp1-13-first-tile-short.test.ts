@@ -15,6 +15,10 @@ import { OTHER_NAME, SHORT_NAME } from "../repair/repair";
 import { SOFT } from "../rules/soft";
 import { validate } from "../validate/validate";
 import en from "../../../../messages/en.json";
+import { oldAirportDrive } from "../testing/airport-drive";
+
+// built with the 3 h airport days (testing/airport-drive.ts; WP3 fix 6)
+oldAirportDrive();
 
 let k: Knowledge;
 beforeAll(async () => { k = await loadKnowledge(await getDb()); }, 120_000);

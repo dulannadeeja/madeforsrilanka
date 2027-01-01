@@ -280,12 +280,15 @@ export const CASES: Case[] = [
   C("ready-perahera-january", "ready", "openInMonth", "the Perahera added to the ready trip's Kandy day in January", ({ it }) => { add(it, 3, item("esala-perahera", "evening")); }),
 
   // ---- the guests (ageLimit, kidsOnly, noHardClimbs)
-  C("family-whales-min-age-16", "family", "ageLimit", "whales has a minimum age of 16; the children are 6 and 4", ({ k }) => { k.things.whales = { ...k.things.whales, minAge: 16 }; }, true),
+  C("family-whales-min-age-16", "family", "ageLimit", "whales has a minimum age of 16; the children are 8 and 7", ({ k }) => { k.things.whales = { ...k.things.whales, minAge: 16 }; }, true),
   C("n7-sigiriya-min-age", "n7", "ageLimit", "Sigiriya has a minimum age of 12; a guest is 10", ({ g, k }) => { g.ages = [35, 10]; k.things.sigiriya = { ...k.things.sigiriya, minAge: 12 }; }, true),
-  C("family-ella-rock", "family", "kidsOnly", "Ella Rock (not for kids) planned for children of 6 and 4", ({ it }) => { add(it, 3, item("ella-rock", "sunrise")); }),
+  // over the under-12 line only ageLimit catches it (kidsOnly is for children under 12; WP3 fix 8)
+  C("n7-sigiriya-min-age-teen", "n7", "ageLimit", "Sigiriya has a minimum age of 14; a guest is 13", ({ g, k }) => { g.ages = [35, 13]; k.things.sigiriya = { ...k.things.sigiriya, minAge: 14 }; }, true),
+  // Ella Rock with no minimum age on file (unknown is not safe): only kidsOnly catches it (its real age 10 is ageLimit's too)
+  C("family-ella-rock", "family", "kidsOnly", "Ella Rock (not for kids, no age on file) planned for children of 8 and 7", ({ it, k }) => { k.things["ella-rock"] = { ...k.things["ella-rock"], minAge: null }; add(it, 3, item("ella-rock", "sunrise")); }, true),
   C("kids-ella-rock-planned", "kids", "kidsOnly", "Ella Rock planned after all, with its kids record left in", ({ it }) => { add(it, 3, item("ella-rock", "sunrise")); }),
   C("n7-child-added", "n7", "kidsOnly", "a child of 7 joins a trip with no-kids things", ({ it, g }) => { g.ages = [35, 33, 7]; add(it, 6, item("adams-peak", "sunrise")); }),
-  C("family-knuckles", "family", "kidsOnly", "a Knuckles trek for a family with small children", ({ it }) => { add(it, 3, item("knuckles-trek", "morning")); }),
+  C("family-knuckles", "family", "kidsOnly", "a Knuckles trek for a family with children of 8 and 7", ({ it }) => { add(it, 3, item("knuckles-trek", "morning")); }),
   C("n7-noclimb", "n7", "noHardClimbs", "\"No hard climbs\": Sigiriya (Hard) stays in", ({ g }) => { g.needs = ["noclimb"]; }),
   C("n7-easy", "n7", "noHardClimbs", "\"Easy walking\": Pidurangala and Ritigala (Moderate) stay in", ({ g }) => { g.needs = ["easy", "noclimb"]; }),
   C("needs-pidurangala", "needs", "noHardClimbs", "Pidurangala (Moderate) added for an easy-walking guest", ({ it }) => { add(it, 4, item("pidurangala", "sunrise")); }),

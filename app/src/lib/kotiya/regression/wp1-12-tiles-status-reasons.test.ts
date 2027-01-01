@@ -18,6 +18,10 @@ import { validate } from "../validate/validate";
 import { fitExtras } from "../repair/repair";
 import { dayCost } from "../validate/count";
 import { SOFT } from "../rules/soft";
+import { oldAirportDrive } from "../testing/airport-drive";
+
+// built with the 3 h airport days (testing/airport-drive.ts; WP3 fix 6)
+oldAirportDrive();
 
 let k: Knowledge;
 beforeAll(async () => { k = await loadKnowledge(await getDb()); }, 120_000);
@@ -142,7 +146,7 @@ describe("WP1-12 honest tiles, status and reasons", () => {
 
   it("Keep Relaxed limits (Dulan 2026-12-27): a thing for an unserved tile never takes a day past the guest's pace", () => {
     // the review's case: a family on Relaxed, Temples and kings + Wildlife + Beaches, 10 N January got Horton Plains "for Wildlife" at
-    // Nuwara Eliya on a 520-minute day (Relaxed: 360 planned, 1 h of it free, 180 of road) and still no safari base ("noStop")
+    // Nuwara Eliya on a 520-minute day (Relaxed: 360 planned, 1 h of it free, 180 of road then; 240 since 2026-12-31) and still no safari base ("noStop")
     for (const month of [0, 2]) {
       const a: Answers = { who: "family", ages: [40, 38, 10, 7], tiles: ["hist", "wild", "beach"], nights: 10, month, start: null };
       const p = toProfile(a);
@@ -152,8 +156,9 @@ describe("WP1-12 honest tiles, status and reasons", () => {
         const free = SOFT.relaxedFreeMinutes.value;
         for (const d of it.days) {
           const c = dayCost(d, k);
-          const cap = Math.min(p.dayCap, 600) - (d.from === d.stop ? free : 0);
           const things = d.items.filter((i) => i.kind !== "free").map((i) => i.thing);
+          // one thing alone keeps no free hour (WP3; Dulan 2026-12-31, "Yes, let the safari go over")
+          const cap = Math.min(p.dayCap, 600) - (d.from === d.stop && things.length > 1 ? free : 0);
           if (c.total > cap || c.drive > p.driveCap) expect(things.filter((id) => p.tiles.some((t) => t !== "beach" && k.things[id]?.tags[t] === "primary")), `${month} ${o.role} day ${d.n}`).toEqual([]);
         }
       }

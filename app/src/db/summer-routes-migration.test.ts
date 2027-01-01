@@ -26,5 +26,6 @@ it("0057 on a filled database gives the same rows as the seed", async () => {
     DELETE FROM season_types WHERE code IN ('G','T','Q');
     UPDATE trips SET plain_line = 'old' WHERE slug IN ('family-island','rapids-peaks-mist');`);
   for (const s of readFileSync("src/db/migrations/0057_summer_routes.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
+  for (const s of readFileSync("src/db/migrations/0075_season_main.sql", "utf8").split("--> statement-breakpoint")) if (s.includes('UPDATE "')) await pg.exec(s); // 0075: each route's main stop, thing or event, and December halfway to January (Dulan, 2026-12-31)
   expect(await snap()).toBe(before);
 }, 60_000);

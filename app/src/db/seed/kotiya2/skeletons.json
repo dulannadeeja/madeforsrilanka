@@ -59,9 +59,9 @@
   },
   "summer-on-the-other-coast": {
     "name": "Summer on the Other Shore",
-    "plainLine": "Old cities, hills and the east coast beaches, for the months when the south is wet.",
+    "plainLine": "Old cities, the east coast beaches and the hills, for the months when the south is wet.",
     "nights": {
-      "min": 10,
+      "min": 7,
       "max": 14
     },
     "stages": [
@@ -74,13 +74,13 @@
       {
         "region": "culture",
         "required": true,
-        "minNights": 3,
+        "minNights": 2,
         "maxNights": 4
       },
       {
         "region": "east-coast",
         "required": true,
-        "minNights": 3,
+        "minNights": 2,
         "maxNights": 5
       },
       {
@@ -552,5 +552,119 @@
       "older travellers"
     ],
     "isSample": true
+  },
+  "temples-to-the-tide": {
+    "name": "Temples to the Tide",
+    "plainLine": "Old cities and the east coast beaches, in 6 to 9 nights.",
+    "nights": {
+      "min": 6,
+      "max": 9
+    },
+    "stages": [
+      {
+        "region": "gateway",
+        "required": true,
+        "minNights": 0,
+        "maxNights": 1
+      },
+      {
+        "region": "culture",
+        "required": true,
+        "minNights": 1,
+        "maxNights": 2
+      },
+      {
+        "region": "east-coast",
+        "required": true,
+        "minNights": 2,
+        "maxNights": 4
+      },
+      {
+        "region": "culture",
+        "required": true,
+        "minNights": 1,
+        "maxNights": 2
+      }
+    ],
+    "directions": [
+      "linear"
+    ],
+    "months": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "whoFor": [
+      "couples",
+      "families",
+      "friends",
+      "first-timers"
+    ],
+    "isSample": true,
+    "forTile": "beach",
+    "forRegion": "east-coast"
+  },
+  "over-the-hills-to-the-bay": {
+    "name": "Over the Hills to the Bay",
+    "plainLine": "The hills, the east coast beaches and a safari on the way home, in 6 to 9 nights.",
+    "nights": {
+      "min": 6,
+      "max": 9
+    },
+    "stages": [
+      {
+        "region": "gateway",
+        "required": true,
+        "minNights": 0,
+        "maxNights": 1
+      },
+      {
+        "region": "culture",
+        "required": false,
+        "minNights": 1,
+        "maxNights": 2
+      },
+      {
+        "region": "hills",
+        "required": true,
+        "minNights": 1,
+        "maxNights": 2
+      },
+      {
+        "region": "east-coast",
+        "required": true,
+        "minNights": 2,
+        "maxNights": 4
+      },
+      {
+        "region": "wildlife",
+        "required": true,
+        "minNights": 1,
+        "maxNights": 2
+      }
+    ],
+    "directions": [
+      "linear"
+    ],
+    "months": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "whoFor": [
+      "couples",
+      "families",
+      "friends",
+      "first-timers"
+    ],
+    "isSample": true,
+    "forTile": "beach",
+    "forRegion": "east-coast"
   }
 }

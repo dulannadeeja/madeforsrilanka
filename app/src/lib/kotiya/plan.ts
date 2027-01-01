@@ -20,6 +20,8 @@ import { budgetCut, newAcc, work, type Acc, type Cand } from "./planner/budget";
 import { finalGate } from "./planner/gate";
 import { linesAndStatus } from "./planner/lines";
 import { longerTrip } from "./planner/longer";
+import { ownLines } from "./planner/names";
+import { summerFirst } from "./planner/summer";
 import { addOptions } from "./planner/options";
 import { policy, type Policy } from "./planner/policy";
 import { sayRecords } from "./planner/records";
@@ -71,9 +73,8 @@ function plan(a: Answers, k: Knowledge, opts: PlanOptions, meter: Meter): PlanRe
     reasons: reasons(c.it, c.score, c.p, k),
     extras: c.extras,
   });
-  let options: PlanOption[] = pickThree(pool.map((c) => ({ it: c.it, route: c.route, score: c.score }))).map((x) =>
-    option(x.role, byId.get(x.it.id)!),
-  );
+  const picks = pool.map((c) => ({ it: c.it, route: c.route, score: c.score }));
+  let options: PlanOption[] = pickThree(picks, summerFirst(p, k, picks)).map((x) => option(x.role, byId.get(x.it.id)!));
   const first = options.length ? byId.get(options[0].itinerary.id)! : null;
   const lacks = first ? missingAt(first) : [];
 
@@ -93,7 +94,7 @@ function plan(a: Answers, k: Knowledge, opts: PlanOptions, meter: Meter): PlanRe
   const shown = added.shown;
   const said = sayRecords(k, acc, pol, st, added.options, byId, shown, needsMore);
   const { firstFits, needs } = said;
-  options = said.options;
+  options = ownLines(said.options, k); // no repeated names (WP3 fix 5)
 
   // The final check (audit G, 2026-12-28; builder, to confirm with Dulan): the options above were changed after the
   // checker passed them (records and lines added, checked then against a sub-search's asked stops). Every shipped

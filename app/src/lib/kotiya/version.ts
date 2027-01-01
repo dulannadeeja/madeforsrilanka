@@ -133,7 +133,25 @@ import type { Itinerary } from "./types";
 // 2.29.0: every change to a candidate trip is an operation with a revision and a reason (`ops`, `revision`, ops.ts;
 //   WP2-05, audit H); trips and answers are the same
 // 2.29.1: a record the final check points again at "no trip fits" gets that reason's words (WP2-05 part 2 review)
-export const ALGO_VERSION = "2.29.1";
+// 2.30.0: a Hard climb for the Slow and easy group is offered as an extra, not planned in the days, unless the guest
+//   asked for it (WP3; Dulan 2026-12-31, "Offer as an extra")
+// 2.31.0: one thing alone on a Relaxed full day keeps no free hour, so the Udawalawe safari fits (WP3; Dulan
+//   2026-12-31, "Yes, let the safari go over", "Any one big activity")
+// 2.32.0: an empty full day at a stop that is not a beach gets the stop's most popular thing that suits the guest
+//   (WP3; Dulan 2026-12-31, "Beach free is fine", "Add the place's highlight")
+// 2.33.0: a highlight for an empty day is never a second safari (Dulan 2026-12-31, "No second safari")
+// 2.34.0: Another idea is first another route type than Best match and Slower pace with half its stops different;
+//   the same route type gets its own plain line (planner/names.ts; Dulan 2026-12-31, "Strict, lower the bar", "Same
+//   trip, new name line")
+// 2.35.0: May to September a Beaches guest gets a trip with east-coast beach nights first (WP3 fix 7, Dulan 2026-12-31)
+// 2.36.0: a stated minimum age wins over the kids flag and the under-12 line (kidsOk; WP3 fix 8, Dulan 2026-12-31);
+//   a near stay (not a beach) of 2+ nights with nothing planned gives way (Dulan 2027-01-01, "Use the narrower one")
+// 2.37.0: a route type may be for some guests only (skeletons.for_tile, for_region: the N10 east-coast short trips, for
+//   a first tile Beaches or an asked east-coast stop; Relaxed only by the asked stop; Dulan 2027-01-01), and such a
+//   route type is never stretched past its nights (Dulan 2027-01-01, "Keep the 9-night cap")
+// 2.38.0: one dawn a day, on the road or at the stop; with no month no festival (3 months or fewer a year) is planned
+//   (WP3 finish check, 2027-01-01)
+export const ALGO_VERSION = "2.38.0";
 // Rules versions, one entry each (oldest first; a long entry goes on over indented lines):
 // 2.2.0: airportDays checks only the arrival and departure days (2026-12-18)
 // 2.3.0: stopNights checks each airport stay on its own, chipKept reads chip-x tags (2026-12-18)
@@ -221,7 +239,13 @@ export const ALGO_VERSION = "2.29.1";
 //   again by firstTileLead on purpose (WP2-06; Dulan 2026-12-31, "Keep today's answers")
 // 2.33.0: unknownMonth: a month score we do not have counts 75 (OK), not 100 (WP2-04; Dulan 2026-12-31, "Count it as
 //   OK, 75"; 25 of the 766 golden answers moved, listed in research/kotiya-2/wp0/14-wp2-04-moved-answers.md)
-export const RULES_VERSION = "2.33.0";
+// 2.34.0: paceDriveRelaxed 240 (4 h), not 180: Sri Lanka's roads (WP3 long drives; Dulan 2026-12-31, "Raise the
+//   Relaxed limit", "Yes, Relaxed 4 h")
+// 2.35.0: airportDrive 240 (4 h), not 180: guests drive straight to Kandy, Sigiriya, Galle or the south coast; a night
+//   by the airport only when the first or last stop is further (WP3 fix 6; Dulan 2026-12-31, "4 h, airport night if
+//   over")
+// 2.36.0: timeline says one sunrise thing a day; openInMonth says no festival with no month (WP3 finish check)
+export const RULES_VERSION = "2.36.0";
 
 // JSON with object keys sorted recursively; array order is kept.
 function stableStringify(value: unknown): string {

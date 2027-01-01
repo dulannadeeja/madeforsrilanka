@@ -12,6 +12,10 @@ import { HARD } from "./rules";
 import { validate as check, type Guest } from "./validate";
 import { roadMinutes, trainMinutes } from "./count";
 import { guestOf, toProfile } from "../profile/profile";
+import { oldAirportDrive } from "../testing/airport-drive";
+
+// built with the 3 h airport days (testing/airport-drive.ts; WP3 fix 6)
+oldAirportDrive();
 
 let seeded: Knowledge;
 beforeAll(async () => {
@@ -184,7 +188,11 @@ describe("validate", () => {
     const it = withDays(trip().days.map((d) => (d.n === 2 ? day(2, "kandy", null, ["t-summer"]) : d)));
     expect(rules(it, k, guest())).toEqual(["openInMonth"]); // month 0, thing runs Jul-Aug
     expect(rules({ ...it, month: 6 }, k, guest({ month: 6 }))).toEqual([]); // 6 = July runs
-    expect(rules({ ...it, month: null }, k, guest({ month: null }))).toEqual([]); // no month: skipped
+    // no month: a thing of 3 months or fewer a year (a festival) is refused (WP3 finish check, 2027-01-01); one of 4
+    // months or more is not judged
+    expect(rules({ ...it, month: null }, k, guest({ month: null }))).toEqual(["openInMonth"]);
+    k.things["t-summer"] = { ...k.things["t-summer"], months: [5, 6, 7, 8], monthScores: {} };
+    expect(rules({ ...it, month: null }, k, guest({ month: null }))).toEqual([]);
     k.stops.ella.months = { 0: { score: 0, closed: true } };
     expect(rules(trip(), k, guest())).toEqual(["openInMonth"]);
   });

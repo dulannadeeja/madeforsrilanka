@@ -526,6 +526,55 @@
       "when": 1798688409207,
       "tag": "0074_fact_sources",
       "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1798692763935,
+      "tag": "0075_season_main",
+      "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1798727389243,
+      "tag": "0076_summer_other_shore_nights",
+      "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1798741024294,
+      "tag": "0077_min_ages",
+      "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1798776623468,
+      "tag": "0078_beach_town_scores",
+      "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "7",
+      "when": 1798784088865,
+      "tag": "0079_other_shore_line_train_label",
+      "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1798818597748,
+      "tag": "0080_skeleton_for_guests",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1798818613164,
+      "tag": "0081_east_coast_short_trips",
+      "breakpoints": true
     }
   ]
 }

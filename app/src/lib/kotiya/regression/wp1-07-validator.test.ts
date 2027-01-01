@@ -16,6 +16,10 @@ import { loadData, roadOf, thingLoad, TRAIN_TO as BUILDER_TRAIN_TO } from "../sc
 import type { Itinerary } from "../types";
 import { DAY_MAX, DRIVE_MAX, TRAIN, TRAIN_FROM, TRAIN_TO, roadMinutes, thingCost } from "../validate/count";
 import { validate } from "../validate/validate";
+import { oldAirportDrive } from "../testing/airport-drive";
+
+// built with the 3 h airport days (testing/airport-drive.ts; WP3 fix 6)
+oldAirportDrive();
 
 let k: Knowledge, good: Itinerary;
 const a: Answers = { who: "couple", ages: [35, 33], tiles: ["hist"], nights: 7, month: 0, start: null };

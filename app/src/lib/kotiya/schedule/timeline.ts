@@ -86,11 +86,9 @@ export function assignSlots(items: TimeItem[], arrive: number, from = 0): Record
   // combination is tried, in order, so the first that fits wins and the result stays deterministic.
   // `from`: no slot before it (the landing day: nothing before the afternoon); a thing on the road whose wish is
   // earlier takes its first allowed slot from there, else the day does not take it
-  for (const x of items.filter((i) => !i.dest && !i.fixed)) {
-    const s = slotIndex(x.slot) >= from ? slotIndex(x.slot) : allowedSlots(x.slot, x.alt, false).find((j) => j >= from);
-    if (s == null) return null;
-    out[x.id] = SLOTS[s];
-  }
+  // One dawn a day (WP3 finish check, F-02): sunrise is a moment, not 3 hours: a day holds at most one sunrise thing,
+  // on the road or at the stop (two 60-minute dawn things far apart both fitted the slot's minutes). The fixed times on
+  // the road choose first, so a fixed dawn trip keeps its dawn.
   const roadFixed = items.filter((i) => !i.dest && i.fixed).sort(byId);
   const road = SLOT_MINUTES.map(() => false);
   const onRoad = (i: number): Record<string, string> | null => {
@@ -110,6 +108,13 @@ export function assignSlots(items: TimeItem[], arrive: number, from = 0): Record
   const fixedOnRoad = onRoad(0);
   if (!fixedOnRoad) return null;
   Object.assign(out, fixedOnRoad);
+  let dawn = Object.values(fixedOnRoad).includes("sunrise");
+  for (const x of items.filter((i) => !i.dest && !i.fixed)) {
+    const s = [slotIndex(x.slot), ...allowedSlots(x.slot, x.alt, false)].find((j) => j >= from && !(j === 0 && dawn));
+    if (s == null) return null;
+    if (s === 0) dawn = true;
+    out[x.id] = SLOTS[s];
+  }
   const fixed = items
     .filter((i) => i.dest && i.fixed)
     .sort((a, b) => slotIndex(a.slot) - slotIndex(b.slot) || byId(a, b));
@@ -121,6 +126,7 @@ export function assignSlots(items: TimeItem[], arrive: number, from = 0): Record
 
   const room = (x: TimeItem, s: number) => {
     if (s < from || SLOT_START[s] < arrive) return false;
+    if (s === 0 && (dawn || used[0] > 0)) return false; // one dawn a day
     const span = spanOf(s, x.minutes);
     if (s + span > SLOTS.length) return false;
     return span === 1

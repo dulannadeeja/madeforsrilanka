@@ -95,7 +95,7 @@ describe("WP2-01 published knowledge", () => {
     expect(await fails(sql`truncate knowledge_publishes`)).toMatch(/cannot be changed/);
     expect(await fails(sql`truncate knowledge_snapshots cascade`)).toMatch(/cannot be changed/);
     expect(await fails(sql`delete from knowledge_publishes`)).toMatch(/cannot be changed/);
-    expect(await fails(sql`insert into knowledge_snapshots (version, data, format) values ('nothex', '{}', 1)`)).toMatch(
+    expect(await fails(sql`insert into knowledge_snapshots (version, data, format) values ('nothex', '{}', ${KNOWLEDGE_FORMAT})`)).toMatch(
       /knowledge_snapshots_version_check/,
     );
   });
@@ -103,14 +103,14 @@ describe("WP2-01 published knowledge", () => {
   it("WP2-01: a copy whose data does not give its version is refused on load", async () => {
     const x = await fresh();
     const ok = (await publishKnowledge(x, "test")).version;
-    await x.execute(sql`insert into knowledge_snapshots (version, data, format) values ('abcdefabcdef', '{"stops":{}}', 1)`);
+    await x.execute(sql`insert into knowledge_snapshots (version, data, format) values ('abcdefabcdef', '{"stops":{}}', ${KNOWLEDGE_FORMAT})`);
     await x.execute(sql`insert into knowledge_publishes (version, by) values ('abcdefabcdef', 'test')`);
     await expect(loadPublishedKnowledge(x)).rejects.toThrow(/does not match its version abcdefabcdef/);
     // the right data under another format is refused too: the code reads only its own format
     const [row] = (await x.execute(sql`select data from knowledge_snapshots where version = ${ok}`)).rows as { data: string }[];
     await x.execute(sql`insert into knowledge_snapshots (version, data, format) values ('0123456789ab', ${row.data}, ${KNOWLEDGE_FORMAT + 1})`);
     clearKnowledgeCache();
-    await expect(loadKnowledgeVersion(x, "0123456789ab")).rejects.toThrow(/has format 2; this code reads 1/);
+    await expect(loadKnowledgeVersion(x, "0123456789ab")).rejects.toThrow(new RegExp(`has format ${KNOWLEDGE_FORMAT + 1}; this code reads ${KNOWLEDGE_FORMAT}`));
   });
 
   it("WP2-01: of two publishes at the same moment one stops, and the last publish is the data that was read", async () => {
@@ -126,7 +126,7 @@ describe("WP2-01 published knowledge", () => {
     expect(n).toBe(2);
   });
 
-  it("WP2-01: the knowledge has the shape of KNOWLEDGE_FORMAT 1 (a new field needs a new format number)", async () => {
+  it("WP2-01: the knowledge has the shape of KNOWLEDGE_FORMAT 2 (a new field needs a new format number)", async () => {
     const k = await loadKnowledge(d);
     const ids = new Set(["stops", "things", "clusters", "skeletons", "tags", "things.*.tags", "things.*.monthScores", "stops.*.months"]);
     const paths = new Set<string>();
@@ -141,7 +141,7 @@ describe("WP2-01 published knowledge", () => {
     walk(k, "");
     // a failure here means the knowledge gained, lost or renamed a field: raise KNOWLEDGE_FORMAT, then pin the new shape
     const shape = createHash("sha256").update([...paths].sort().join("\n")).digest("hex").slice(0, 12);
-    expect({ format: KNOWLEDGE_FORMAT, shape }).toEqual({ format: 1, shape: "6afea70e4cbb" });
+    expect({ format: KNOWLEDGE_FORMAT, shape }).toEqual({ format: 2, shape: "5d16bb653ad4" });
   });
 
   it("WP2-01: the planner gives the same answer from the published copy as from the tables", async () => {

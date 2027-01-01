@@ -6,13 +6,14 @@ import { tick } from "../work";
 import { DAY_LIMIT, DRIVE_LIMIT, REPLACES_DRIVE, labelMinutes, spreadLoad, type LoadData } from "@/lib/trips/day-load";
 import { TRAIN_STATION } from "@/lib/trips/days";
 import { legOf } from "../knowledge/load";
-import { closedIn, kidsOk, plannable, type Knowledge, type KThing } from "../knowledge/types";
+import { closedIn, kidsOk, plannable, shortSeason, type Knowledge, type KThing } from "../knowledge/types";
 import { monthOfDay } from "../dates";
 import { arrivalHour, assignSlots, firstSlotOn, SLOTS, type TimeItem } from "./timeline";
 import { listedNear } from "./slot-day";
 import { FEELINGS, type Profile } from "../profile/profile";
 import { nearThings, type Route } from "../routing/routes";
-import { SOFT } from "../rules/soft";
+import { SOFT, relaxedReserve } from "../rules/soft";
+import { SAFARI_THINGS } from "../knowledge/safari";
 import { loadData, thingLoad, withTravel } from "./load";
 import type { DayItem, ItineraryDay, ItineraryStay, Substitution, Unresolved } from "../types";
 
@@ -109,6 +110,7 @@ export function suitable(t: KThing | undefined, p: Profile, byMonth = true): t i
   if (!t || !plannable(t)) return false;
   // byMonth false: open or closed is judged per day by the caller (the scheduler, audit D)
   if (byMonth && p.month != null && closedIn(t, p.month)) return false;
+  if (p.month == null && shortSeason(t)) return false; // a festival needs the month (WP3 finish check)
   const youngest = p.ages.length ? Math.min(...p.ages) : Infinity;
   if (t.minAge != null && youngest < t.minAge) return false;
   // a guest under 12: only things good with kids, or with a minimum age the youngest meets (checker kidsOnly; final
@@ -275,7 +277,8 @@ const slotsOf = (d: Day, k: Knowledge, extra?: Placed) => {
 /**
  * Stays and days for a route with its nights (one number per base, as splitNights gives them). Must-dos first (S03-05),
  * then the best thing by value; each goes on the first day it fits within the pace caps (p.dayCap, p.driveCap, and
- * relaxedFreeMinutes left on a Relaxed full day), never over DAY_LIMIT / DRIVE_LIMIT. Only when no day of the trip
+ * relaxedFreeMinutes left on a Relaxed full day with 2 or more things: one thing alone may use the whole Relaxed day,
+ * WP3 2026-12-31), never over DAY_LIMIT / DRIVE_LIMIT. Only when no day of the trip
  * (travel days included) keeps those, a must-do or a ticked chip's thing may use the hard limits and the Relaxed
  * reserve, as the last resort. On a move day things of the origin count too (S05-07, S07-08), costed as a detour;
  * en-route stops come from `legStops`. The arrival day (day 1) and the departure day stay light: no en-route stop, no
@@ -320,6 +323,7 @@ export function scheduleDays(r: Route, nights: number[], p: Profile, k: Knowledg
   // relaxed free time, so the trip says so instead (repair's tile records: "noFit" when one is near but none fits,
   // WP1-12).
   fillByValue(run);
+  fillEmptyDays(run);
   const out = itineraryDays(days, k);
   for (const d of out)
     for (const i of d.items)
@@ -402,6 +406,14 @@ function openDays(r: Route, days: Day[], p: Profile) {
   return { monthAt, usable, doable, openOn, shut, openAt, shutNear };
 }
 
+/**
+ * A Hard climb for the Slow and easy group is not planned in the days, only offered as an extra the guest can add
+ * (WP3; Dulan 2026-12-31, "Offer as an extra"). Planned all the same when the guest asked for it (a must-do or a ticked
+ * chip). With "no climbing" it is not even a candidate (suitable).
+ */
+export const extraOnly = (t: KThing | undefined, p: Profile) =>
+  p.who === "slow" && t?.effort === "Hard" && !p.mustDo.includes(t.id) && !ticked(t, p);
+
 /** The things to try: every stop's candidates, the en-route things the guest would like, and the Ella train. */
 function wantedPool(p: Profile, k: Knowledge, days: Day[], cand: Record<string, Set<string>>, open: Open) {
   const wanted = (id: string) =>
@@ -420,7 +432,9 @@ function wantedPool(p: Profile, k: Knowledge, days: Day[], cand: Record<string, 
   const trainWanted =
     [...REPLACES_DRIVE].some((id) => wanted(id)) && days.some((d) => d.move && !d.airport && d.stop === TRAIN_TO);
   const trains = trainWanted ? [...REPLACES_DRIVE].filter(wanted) : [];
-  const pool = new Set<string>([...Object.values(cand).flatMap((s) => [...s]), ...enRoute, ...trains]);
+  const pool = new Set<string>(
+    [...Object.values(cand).flatMap((s) => [...s]), ...enRoute, ...trains].filter((id) => !extraOnly(k.things[id], p)),
+  );
   return { pool, trainWanted };
 }
 
@@ -492,25 +506,26 @@ function placer(
     return slotsOf(d, k, x) ? x : null;
   }
 
+  /** On day `d` when it fits there: within the pace caps, or with `hard` within the hard limits. */
+  function placeOn(d: Day, id: string, hard: boolean): boolean {
+    const x = slot(d, id);
+    if (!x) return false;
+    const l = dayLoad(d, x);
+    const capT = hard
+      ? DAY_LIMIT
+      : Math.min(p.dayCap, DAY_LIMIT) - (p.pace === "relaxed" && d.full ? relaxedReserve(d.items.length + 1) : 0);
+    const capD = hard ? DRIVE_LIMIT : Math.min(p.driveCap, DRIVE_LIMIT);
+    if (l.minutes > capT || l.driving > capD) return false;
+    d.items.push(x);
+    used.push(id);
+    return true;
+  }
+
   /** On the first day it fits: within the pace caps, or with `hard` within the hard limits. */
   function place(id: string, hard: boolean): boolean {
-    for (const d of days) {
-      const x = slot(d, id);
-      if (!x) continue;
-      const l = dayLoad(d, x);
-      const capT = hard
-        ? DAY_LIMIT
-        : Math.min(p.dayCap, DAY_LIMIT) - (p.pace === "relaxed" && d.full ? SOFT.relaxedFreeMinutes.value : 0);
-      const capD = hard ? DRIVE_LIMIT : Math.min(p.driveCap, DRIVE_LIMIT);
-      if (l.minutes <= capT && l.driving <= capD) {
-        d.items.push(x);
-        used.push(id);
-        return true;
-      }
-    }
-    return false;
+    return days.some((d) => placeOn(d, id, hard));
   }
-  return { clash, slot, place };
+  return { clash, slot, place, placeOn };
 }
 
 /**
@@ -659,6 +674,32 @@ function fillByValue(run: Run): void {
     }
     pool.delete(best);
     if (!run.clash(best)) run.place(best, false);
+  }
+}
+
+/**
+ * An empty full day at a stop that is not a beach gets the stop's highlight (WP3; Dulan 2026-12-31, "Beach free is
+ * fine", then "Add the place's highlight"): the most popular thing near the stop (at it, or a side trip of at most
+ * sideTripMax) that suits the guest (age, children, walking, not only an extra), is not in the trip and fits the day
+ * within the pace caps, even when it matches none of the guest's tiles; never a second safari ("No second safari").
+ * Not the free day, the arrival or the flight home, and not a move day. A beach day may stay free.
+ */
+function fillEmptyDays(run: Run): void {
+  const { p, k, cand, days, used } = run;
+  // never a second safari as a highlight (Dulan 2026-12-31, "No second safari")
+  const safari = (id: string) => SAFARI_THINGS.includes(id);
+  const things = Object.values(k.things)
+    .filter((t) => plannable(t) && suitable(t, p, false) && !extraOnly(t, p))
+    .sort((a, b) => b.popularity - a.popularity || cmp(a.id, b.id));
+  for (const d of days) {
+    if (!d.full || d.free || d.airport || d.stay < 0 || d.items.length || k.stops[d.stop]?.kind === "beach") continue;
+    for (const t of things) {
+      if (!nearBase(t, d.stop) || run.clash(t.id) || (safari(t.id) && used.some(safari))) continue;
+      const had = cand[d.stop].has(t.id);
+      cand[d.stop].add(t.id); // slot() takes only a candidate of the night's stop
+      if (run.placeOn(d, t.id, false)) break;
+      if (!had) cand[d.stop].delete(t.id);
+    }
   }
 }
 

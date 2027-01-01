@@ -1,3 +1,4 @@
+import { SOFT } from "./rules/soft";
 import { describe, it, expect, beforeAll } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
@@ -6,9 +7,11 @@ import * as t from "@/db/schema";
 import { seed } from "@/db/seed/seed";
 import en from "../../../messages/en.json";
 import { loadKnowledge, type Db } from "./knowledge/load";
-import type { Knowledge } from "./knowledge/types";
+import { kidsOk, type Knowledge } from "./knowledge/types";
 import { guestOf, toProfile, type Answers } from "./profile/profile";
 import { validate } from "./validate/validate";
+import { timelineOk } from "./validate/rules";
+import { assignSlots } from "./schedule/timeline";
 import { dayCost } from "./validate/count";
 import { expectFast } from "./testing/speed";
 import { CHIPS_SHOWN, chipsFor, reasons, type Reason } from "./explain/explain";
@@ -223,6 +226,12 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
         const inRange = !!sk && it.totalNights >= sk.nights.min && it.totalNights <= sk.nights.max;
         const fits = !!sk && inRange && (!/one or two/.test(sk.plainLine) || hotels <= 2);
         if (fits && it.plainLine === sk!.plainLine) { expect(it.name, why).toBe(sk!.name); continue; }
+        // the same trip as an option above it names its own stops (WP3 fix 5, Dulan 2026-12-31, "Same trip, new name line")
+        if (it.plainLine.startsWith("The same kind of trip, with ")) {
+          expect(res.options.slice(0, res.options.indexOf(o)).some((x) => x.itinerary.name === it.name), why).toBe(true);
+          expect(it.plainLine, why).toMatch(/^The same kind of trip, with [A-Z][A-Za-z ]+(, [A-Z][A-Za-z ]+)*( and [A-Z][A-Za-z ]+)?\.$/);
+          continue;
+        }
         // a line that fits the nights and hotels is left out only when the trip has no stay in one of its optional regions (answer 3)
         // (answer 3), or when it promises something to do that nothing planned does (WP1-12 review, F-19)
         const stayed = new Set(it.stays.map((x) => k.stops[x.stop]?.region).filter((x): x is string => !!x));
@@ -258,12 +267,13 @@ describe("planTrips (plan 2026-12-17 phase 3 task 9)", () => {
     expect(lines.length).toBeGreaterThan(0);
     for (const l of lines) {
       // a region whose word promises something to do is named by its stops when nothing there does it ("in Kitulgala"; WP1-12 review)
-      expect(l).toMatch(/^5 nights in (the [a-z]|[A-Z][a-z])/);
+      // in or on (a coast: "on the south coast"), as regionLine writes it
+      expect(l).toMatch(/^5 nights (in|on) (the [a-z]|[A-Z][a-z])/);
       expect(l).not.toMatch(/the Wildlife|and rivers and|Rainforest/);
     }
     // the regions in trip order, joined by "and" (since WP1-13 a 5-night Wildlife-first trip is a short trip in the areas of the
     // interest: Wilpattu in the north-west and the old cities; Dulan 2026-12-27, "Always, few stops")
-    expect(lines.some((l) => /^5 nights in (the [a-z -]+|[A-Z][a-z]+) and (the [a-z -]+|[A-Z][a-z]+)\.$/.test(l)), lines.join(" | ")).toBe(true);
+    expect(lines.some((l) => /^5 nights (in|on) (the [a-z -]+|[A-Z][a-z]+) and (in |on )?(the [a-z -]+|[A-Z][a-z]+)\.$/.test(l)), lines.join(" | ")).toBe(true);
     expect(lines.every((l) => !/ and the [a-z-]+ and /.test(l))).toBe(true);
   });
 
@@ -530,5 +540,236 @@ describe("reasons (S10-16)", () => {
     const s = scoreItinerary(b.itinerary, r, p, k);
     const rs = reasons(b.itinerary, { ...s, parts: { ...s.parts, season: 0.3 } }, p, k);
     expect(rs[1]).toEqual({ key: "seasonPoor", params: { month: "February" } });
+  });
+});
+
+describe("hard climbs for the Slow and easy group (WP3; Dulan 2026-12-31, \"Offer as an extra\")", () => {
+  const slow: Answers = { who: "slow", ages: [68, 66], tiles: ["hist", "tea"], nights: 12, month: 1, start: null };
+  const hard = (id: string) => k.things[id]?.effort === "Hard";
+  const extras = (o: PlanResult["options"][number]) => Object.values(o.extras).flat();
+
+  it("plans no Hard climb in the days, and offers one as an extra", () => {
+    const r = planTrips(slow, k);
+    expect(r.options.length).toBeGreaterThan(0);
+    for (const o of r.options) expect(things(o).filter(hard), o.role).toEqual([]);
+    expect(r.options.some((o) => extras(o).some(hard))).toBe(true);
+    // the same trip for a couple plans the climb: the rule is the group's, not the route's
+    expect(planTrips({ ...slow, who: "couple", ages: [35, 33] }, k).options.some((o) => things(o).some(hard))).toBe(true);
+  });
+
+  it("plans it when the guest asks for it (a must-do), and never offers it with no climbing", () => {
+    const must = planTrips({ ...slow, mustDo: ["sigiriya"] }, k).options;
+    expect(must.length).toBeGreaterThan(0);
+    for (const o of must) expect(things(o)).toContain("sigiriya");
+    const none = planTrips({ ...slow, needs: ["noclimb"] }, k).options;
+    expect(none.length).toBeGreaterThan(0);
+    for (const o of none) expect([...things(o), ...extras(o)].filter(hard)).toEqual([]);
+  });
+
+  it("the checker knows it: where only Hard things serve a tile, 'does not fit' is true and the route still builds (review)", () => {
+    // data where every Adventure thing that is not Hard is gone: before the checker knew the rule, 131 of 540 routes
+    // were refused for a "noFit" record it called false
+    const k2: Knowledge = {
+      ...k,
+      things: Object.fromEntries(Object.entries(k.things).filter(([, t]) => t.tags.adv !== "primary" || t.effort === "Hard")),
+    };
+    const p = toProfile({ ...slow, tiles: ["adv"], nights: 4, month: 0 });
+    const routes = candidateRoutes(p, k2);
+    expect(routes.length).toBeGreaterThan(0);
+    const built = routes.map((r) => buildItinerary(r, p, k2));
+    expect(built.filter((b) => b == null).length).toBe(0);
+    for (const b of built) expect(b!.itinerary.days.flatMap((d) => d.items.map((i) => i.thing)).filter((id) => k2.things[id]?.effort === "Hard")).toEqual([]);
+  });
+});
+
+describe("one big activity on a Relaxed day (WP3; Dulan 2026-12-31, \"Yes, let the safari go over\")", () => {
+  // panel scenario S06: a family with a child of 4 (Relaxed) got "baby elephants" but no safari: 320 minutes did not
+  // fit the 300 a Relaxed full day planned (360 less the free hour)
+  // the child is 5 since the safaris start at 5 (WP3 fix 8; S06 had a child of 4)
+  const s06: Answers = { who: "family", ages: [38, 36, 5], tiles: ["wild", "beach"], nights: 12, month: 7, start: null };
+
+  it("the Udawalawe safari fits a Relaxed day on its own, and a day with it holds nothing else", () => {
+    expect(toProfile(s06).pace).toBe("relaxed");
+    const r = planTrips(s06, k);
+    expect(r.options.some((o) => things(o).includes("udawalawe"))).toBe(true);
+    for (const o of r.options)
+      for (const d of o.itinerary.days) {
+        const ts = d.items.filter((i) => i.kind !== "free").map((i) => i.thing);
+        if (ts.includes("udawalawe") && d.from === d.stop) expect(ts, `${o.role} day ${d.n}`).toEqual(["udawalawe"]);
+      }
+  });
+});
+
+describe("an empty day at a stop that is not a beach gets the place's highlight (WP3; Dulan 2026-12-31)", () => {
+  // "Beach free is fine", then "Add the place's highlight": a beach guest in Kandy got nothing, not even the Temple of
+  // the Tooth, because only things for the guest's tiles were planned
+  const friends: Answers = { who: "friends", ages: [30, 31], tiles: ["beach"], nights: 14, month: 0, start: null };
+  const emptyAway = (o: PlanResult["options"][number]) =>
+    o.itinerary.days.filter(
+      (d, i, all) =>
+        i > 0 && i < all.length - 1 && d.from === d.stop && d.stop !== "airport" && k.stops[d.stop]?.kind !== "beach" && d.items.length === 0,
+    );
+
+  it("a beach-only group has no empty full day away from the beach, and a free beach day may stay", () => {
+    const r = planTrips(friends, k);
+    expect(r.options.length).toBeGreaterThan(0);
+    for (const o of r.options) expect(emptyAway(o).map((d) => `${d.n} ${d.stop}`), o.role).toEqual([]);
+    expect(r.options.some((o) => o.itinerary.stays.some((s) => k.stops[s.stop]?.kind !== "beach" && s.stop !== "airport"))).toBe(true);
+  });
+});
+
+describe("a highlight is never a second safari (Dulan 2026-12-31, \"No second safari\")", () => {
+  it("guests without the wildlife tile get at most one safari (the review's case: 21 nights in July, Yala and then Udawalawe)", async () => {
+    const { SAFARI_THINGS } = await import("./knowledge/safari");
+    for (const who of ["slow", "family"] as const) {
+      const a: Answers = { who, ages: who === "family" ? [40, 38, 12] : [68, 66], tiles: ["tea"], nights: 21, month: 6, start: null };
+      const r = planTrips(a, k);
+      expect(r.options.length).toBeGreaterThan(0);
+      for (const o of r.options) expect(things(o).filter((id) => SAFARI_THINGS.includes(id)).length, `${who} ${o.role}`).toBeLessThanOrEqual(1);
+    }
+  });
+});
+
+describe("options are really different (WP3 fix 5; Dulan 2026-12-31, \"Same trip, new name line\")", () => {
+  it("no option but Slower pace repeats an earlier option's name and line; the same trip again names its own stops", () => {
+    const cases: Answers[] = [
+      // two of the golden answers with such a line (since the 4 h airport days, WP3 fix 6)
+      { who: "honeymoon", ages: [30, 29], tiles: ["ayur"], nights: 10, month: 0, start: null },
+      { who: "slow", ages: [68, 66], tiles: ["hist", "wild", "beach"], nights: 12, month: 0, start: null },
+    ];
+    let own = 0;
+    for (const a of cases) {
+      const r = planTrips(a, k);
+      expect(r.options.length, a.who).toBeGreaterThan(1);
+      r.options.forEach((o, i) => {
+        if (o.role === "slower") return;
+        const line = `${o.itinerary.name}|${o.itinerary.plainLine}`;
+        for (const x of r.options.slice(0, i)) expect(`${x.itinerary.name}|${x.itinerary.plainLine}`, a.who).not.toBe(line);
+        if (o.itinerary.plainLine.startsWith("The same kind of trip, with ")) own++;
+      });
+    }
+    expect(own).toBeGreaterThan(0);
+  });
+});
+
+describe("arrival and flight-home days allow 4 h of road (WP3 fix 6; Dulan 2026-12-31, \"4 h, airport night if over\")", () => {
+  it("a first stop within 4 h of the airport (Kandy 3 h 30, Sigiriya 3 h 50) needs no night by the airport", () => {
+    const r = planTrips({ who: "couple", ages: [35, 33], tiles: ["hist"], nights: 7, month: 0, start: null }, k);
+    expect(r.options.length).toBeGreaterThan(0);
+    const air = (s: string) => k.legs.find((l) => (l.a === "airport" && l.b === s) || (l.b === "airport" && l.a === s))?.minutes ?? 0;
+    for (const o of r.options) {
+      const stays = o.itinerary.stays.filter((s) => s.nights > 0);
+      const first = stays[0], firstReal = stays.find((s) => s.stop !== "airport")!;
+      // a night by the airport only when the first real stop is further than 4 h
+      expect(first.stop === "airport", `${o.role} ${stays.map((s) => s.stop).join(",")}`).toBe(air(firstReal.stop) > SOFT.airportDrive.value);
+      for (const d of [o.itinerary.days[0], o.itinerary.days.at(-1)!]) expect(d.driveMin).toBeLessThanOrEqual(SOFT.airportDrive.value);
+    }
+    expect(r.options.some((o) => o.itinerary.stays[0].stop !== "airport")).toBe(true);
+  });
+});
+
+describe("summer beach on the east coast (WP3 fix 7; Dulan 2026-12-31, \"East coast first\", \"Widen it\")", () => {
+  const coastOf = (o: { itinerary: { stays: { stop: string; nights: number }[] } }) =>
+    o.itinerary.stays.filter((s) => s.nights > 0 && k.stops[s.stop]?.kind === "beach").map((s) => k.stops[s.stop]?.coast);
+  it("May to September, a Beaches guest's Best fit sleeps on the east coast, also for 7 to 9 nights", () => {
+    for (const [nights, month] of [[8, 6], [7, 4], [12, 7]] as const) {
+      const r = planTrips({ who: "couple", ages: [35, 33], tiles: ["beach"], nights, month, start: null }, k);
+      expect(r.options[0]?.role, `${nights}N m${month}`).toBe("best");
+      expect(coastOf(r.options[0]), `${nights}N m${month}`).toContain("east");
+    }
+  });
+  it("the rule is only for summer and only for Beaches guests", () => {
+    const jan = planTrips({ who: "couple", ages: [35, 33], tiles: ["beach"], nights: 8, month: 0, start: null }, k);
+    expect(coastOf(jan.options[0])).not.toContain("east");
+  });
+});
+
+describe("WP3 finish check (2027-01-01): one dawn a day; a festival needs the month", () => {
+  const dawns = (r: PlanResult) =>
+    r.options.flatMap((o) => o.itinerary.days.filter((d) => d.items.filter((i) => i.slot === "sunrise").length > 1).map((d) => `${o.role} day ${d.n}`));
+  it("the day planner gives a day at most one sunrise thing, at the stop and on the road; a fixed dawn trip keeps its dawn", () => {
+    const x = (id: string, o: Partial<{ fixed: boolean; dest: boolean; alt: string | null }> = {}) => ({ id, minutes: 60, slot: "sunrise", alt: null, fixed: false, dest: true, ...o });
+    expect(assignSlots([x("a"), x("b")], 0)).toBeNull(); // two 60-minute dawn things fitted the 180-minute slot before
+    expect(assignSlots([x("a"), x("b", { alt: "evening" })], 0)).toEqual({ a: "sunrise", b: "evening" });
+    // on a moving day: the fixed dawn trip on the road wins; the other dawn thing takes its other slot or the day fails
+    expect(assignSlots([x("whale", { fixed: true, dest: false }), x("hill", { dest: false })], 14)).toBeNull();
+    expect(assignSlots([x("whale", { fixed: true, dest: false }), x("stilt", { dest: false, alt: "evening" })], 14)).toEqual({ whale: "sunrise", stilt: "evening" });
+  });
+  it("the checker refuses a day with two sunrise things (its own copy of the rule)", () => {
+    const day = { n: 9, stop: "ahangama", from: "ahangama", driveMin: 0, items: [
+      { thing: "coconut-tree-hill", slot: "sunrise", minutes: 60, kind: "included" as const },
+      { thing: "stilt-fishermen", slot: "sunrise", minutes: 60, kind: "included" as const },
+    ] };
+    expect(timelineOk(day, k)).toBe(false);
+    expect(timelineOk({ ...day, items: [day.items[0]] }, k)).toBe(true);
+  });
+  it("the panel guests with two dawn things (S02 July, S14 from 28 December) now have one a day", () => {
+    const a = { who: "couple", ages: [35, 33], start: null } as const;
+    expect(dawns(planTrips({ ...a, ages: [35, 33], tiles: [], nights: 10, month: 6 }, k))).toEqual([]);
+    expect(dawns(planTrips({ ...a, ages: [35, 33], tiles: ["beach", "hist"], nights: 7, month: null, start: "2026-12-28" }, k))).toEqual([]);
+  });
+  it("with no month no festival is planned (Esala Perahera, the Vesak lanterns); with its month it may be", () => {
+    const fest = (r: PlanResult) => r.options.flatMap((o) => o.itinerary.days.flatMap((d) => d.items.map((i) => i.thing))).filter((id) => ["esala-perahera", "vesak-lantern-festival"].includes(id));
+    expect(fest(planTrips({ who: "slow", ages: [68, 66], tiles: ["hist"], nights: 5, month: null, start: null }, k))).toEqual([]);
+    const r = planTrips({ who: "couple", ages: [35, 33], tiles: ["hist"], nights: 7, month: null, start: null }, k);
+    expect(fest(r)).toEqual([]);
+  });
+  it("the checker refuses a festival on a trip with no month (openInMonth)", () => {
+    const r = planTrips({ who: "couple", ages: [35, 33], tiles: ["hist"], nights: 5, month: 6, start: null }, k);
+    const it0 = r.options[0].itinerary;
+    const kandy = it0.days.find((d) => d.stop === "kandy" && d.from === "kandy") ?? it0.days[1];
+    const forged = { ...it0, month: null, days: it0.days.map((d) => (d === kandy ? { ...d, items: [...d.items, { thing: "esala-perahera", slot: "evening", minutes: 180, kind: "included" as const }] } : d)) };
+    expect(validate(forged, k, guestOf(toProfile({ who: "couple", ages: [35, 33], tiles: ["hist"], nights: 5, month: null, start: null }))).map((v) => v.rule)).toContain("openInMonth");
+  });
+});
+
+describe("east-coast short trips (N10; Dulan 2027-01-01, \"Yes, 6-9 nights, Apr-Sep\", \"Beaches as first tile\", \"Not Relaxed unless asked\")", () => {
+  const NEW = ["temples-to-the-tide", "over-the-hills-to-the-bay"];
+  const kindOf = (o: { itinerary: { source: { kind: string; skeleton?: string } } }) =>
+    o.itinerary.source.kind === "built" ? (o.itinerary.source.skeleton ?? "") : "ready";
+  const sleepsAt = (o: { itinerary: { stays: { stop: string; nights: number }[] } }, s: string) =>
+    o.itinerary.stays.some((x) => x.stop === s && x.nights > 0);
+  it("an asked Trincomalee, Pasikudah or Arugam Bay fits in 6 nights in July (before: 10 to 16)", () => {
+    for (const stop of ["trinco", "pasikudah", "arugam"]) {
+      const r = planTrips({ who: "couple", ages: [35, 33], tiles: ["beach"], nights: 6, month: 6, start: null, include: [stop] }, k);
+      expect(r.options[0]?.itinerary.totalNights, stop).toBe(6);
+      expect(sleepsAt(r.options[0], stop), stop).toBe(true);
+      expect(NEW, stop).toContain(kindOf(r.options[0]));
+    }
+  });
+  it("never for a guest whose first tile is not Beaches, nor for a Relaxed guest who did not ask for the east coast", () => {
+    for (const a of [
+      { who: "couple", ages: [35, 33], tiles: ["ayur"], nights: 8, month: 5 },
+      { who: "solo", ages: [30], tiles: ["wild", "beach"], nights: 7, month: 3 },
+      { who: "slow", ages: [68, 66], tiles: ["beach"], nights: 7, month: 6 },
+    ] as const) {
+      const r = planTrips({ ...a, ages: [...a.ages], tiles: [...a.tiles], start: null }, k);
+      for (const o of r.options) expect(NEW, `${a.tiles} ${o.role}`).not.toContain(kindOf(o));
+    }
+  });
+  it("a Relaxed guest who asks for Arugam Bay may get one", () => {
+    const r = planTrips({ who: "slow", ages: [68, 66], tiles: ["beach"], nights: 7, month: 6, start: null, include: ["arugam"] }, k);
+    expect(sleepsAt(r.options[0], "arugam")).toBe(true);
+  });
+});
+
+describe("child minimum ages (WP3 fix 8; Dulan 2026-12-31, \"Use it, higher age\", \"Leave it out, say why\")", () => {
+  it("a family with a 7-year-old gets no thing whose minimum age is over 7, even one marked good with kids", () => {
+    const r = planTrips({ who: "family", ages: [40, 38, 10, 7], tiles: ["adv", "wild"], nights: 12, month: 0, start: null }, k);
+    expect(r.options.length).toBeGreaterThan(0);
+    expect(k.things.pidurangala).toMatchObject({ kids: true, minAge: 16 }); // the case the old check let through
+    for (const o of r.options)
+      for (const d of o.itinerary.days)
+        for (const s of d.items) {
+          const a = k.things[s.thing]?.minAge;
+          if (a != null) expect(a, `${o.role} day ${d.n} ${s.thing}`).toBeLessThanOrEqual(7);
+        }
+  });
+  it("a minimum age wins over the kids flag and the under-12 line", () => {
+    const t = { ...k.things.pidurangala, kids: true, minAge: 16 };
+    expect(kidsOk(t, [40, 7])).toBe(false);
+    expect(kidsOk({ ...t, minAge: 14 }, [40, 12])).toBe(false);
+    expect(kidsOk({ ...t, minAge: 14 }, [40, 14])).toBe(true);
+    expect(kidsOk({ ...t, minAge: null }, [40, 7])).toBe(true);
   });
 });

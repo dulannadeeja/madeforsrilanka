@@ -12,6 +12,10 @@ import { HARD } from "../rules";
 import { validate } from "../validate";
 import { BASES, type BaseFixture } from "./base";
 import { CASES, LIMITS, type Case } from "./cases";
+import { oldAirportDrive } from "../../testing/airport-drive";
+
+// built with the 3 h airport days (testing/airport-drive.ts; WP3 fix 6)
+oldAirportDrive();
 
 const DIR = new URL("./", import.meta.url);
 let k: Knowledge;

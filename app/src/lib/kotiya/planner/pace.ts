@@ -24,7 +24,7 @@ export function pace(p: Profile, k: Knowledge, tile: string | null) {
   // planned for the tile only when nothing else is left (WP1-13 review 4). A far interest stop with nothing planned for
   // it (Dulan 2026-12-27, "Park only if activity"; WP1-13 review 3): in a short route (`short:`), a stop is an interest
   // stop when the guest did not ask for it (not an asked stop, not a stop of a must-do); it is far when its road from
-  // the airport is longer than SOFT.airportDrive (180 min, a light airport day). Such a stop is in the trip only for
+  // the airport is longer than SOFT.airportDrive (240 min, a light airport day). Such a stop is in the trip only for
   // the guest's tiles, so it must plan, on its own days, at least one thing whose main tag is one of the tiles
   // (Beaches: a beach stop is enough; its days are the days that end there or leave from it). Otherwise the trip is
   // thin. Nearer stops and asked stops are not checked here.
@@ -61,7 +61,7 @@ const legOf = (k: Knowledge, a: string, b: string) =>
 const fromAirport = (k: Knowledge, s: string) => legOf(k, "airport", s)?.minutes ?? Infinity;
 
 // A stopover (WP1-13 review 4) is not an idle interest stop: a stop of 1 night where going straight from the stop
-// before it to the stop after it would pass the day's road limit: SOFT.airportDrive (180 min) when that drive starts
+// before it to the stop after it would pass the day's road limit: SOFT.airportDrive (240 min) when that drive starts
 // or ends at the airport, else DRIVE_LIMIT (360 min), or no allowed road. The stop before the first stay and after
 // the last is the airport. Example: airport > Kandy 1 > Nuwara Eliya: airport to Nuwara Eliya is 330 min, over 180,
 // so Kandy breaks the drive. Polonnaruwa 2 nights is not. It must also be on the way (below).
@@ -83,6 +83,9 @@ function stopover(k: Knowledge, it: Itinerary, i: number): boolean {
 // a stay at a stop the guest did not ask for, far from the airport, not a stopover, where the trip's days (those that
 // end there or leave from it) plan nothing whose main tag is one of the tiles; a beach stop is allowed for a beach
 // guest only (Dulan 2026-12-28, "Only for beach guests")
+// A near stop (not a beach) of 2+ nights with nothing planned at all is idle too (WP3 fix 8; Dulan 2027-01-01, "Use the
+// narrower one"): since the child minimum ages, a family could get 2 nights at Sinharaja (3 h 30 from the airport) with
+// nothing the child may do there. Far stops keep the check for the feelings.
 function idleStay(p: Profile, k: Knowledge, asked: Set<string | null>, it: Itinerary): boolean {
   return (
     p.tiles.length > 0 &&
@@ -91,14 +94,17 @@ function idleStay(p: Profile, k: Knowledge, asked: Set<string | null>, it: Itine
         nights > 0 &&
         stop !== "airport" &&
         !asked.has(stop) &&
-        fromAirport(k, stop) > SOFT.airportDrive.value &&
         !(p.tiles.includes("beach") && k.stops[stop]?.kind === "beach") &&
         !stopover(k, it, i) &&
-        !it.days.some(
-          (d) =>
-            (d.stop === stop || d.from === stop) &&
-            d.items.some((i) => i.kind !== "free" && p.tiles.some((t) => k.things[i.thing]?.tags[t] === "primary")),
-        ),
+        (fromAirport(k, stop) > SOFT.airportDrive.value
+          ? !it.days.some(
+              (d) =>
+                (d.stop === stop || d.from === stop) &&
+                d.items.some((i) => i.kind !== "free" && p.tiles.some((t) => k.things[i.thing]?.tags[t] === "primary")),
+            )
+          : nights > 1 &&
+            k.stops[stop]?.kind !== "beach" &&
+            !it.days.some((d) => (d.stop === stop || d.from === stop) && d.items.some((i) => i.kind !== "free"))),
     )
   );
 }

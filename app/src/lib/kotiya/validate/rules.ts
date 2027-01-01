@@ -2,7 +2,7 @@
 // Itinerary, the Knowledge and the Guest: it never calls the engine that built the trip (S10-06).
 import type { CommitKind, Itinerary, ItineraryDay, MissReason, Substitution, Unresolved } from "../types";
 import type { Knowledge, KStop, KThing } from "../knowledge/types";
-import { YOUNG_CHILD, childFine, dayMonth, offered, shutIn } from "./facts";
+import { YOUNG_CHILD, childFine, dayMonth, fewMonths, offered, shutIn } from "./facts";
 import { SOFT } from "../rules/soft";
 // The checker's own day counting and road lookup (WP1-07, audit A10): never the builder's day-load.ts or
 // schedule/load.ts.
@@ -41,6 +41,9 @@ export type Guest = {
   // a tile "does not fit" is judged at the guest's pace); left out, the checker takes the tightest (Relaxed), so it
   // never refuses more
   pace?: "relaxed" | "balanced" | "active";
+  // a Hard thing is only an extra unless asked for (the Slow and easy group; WP3, Dulan 2026-12-31, "Offer as an
+  // extra"); left out: no thing is extra-only
+  hardAsExtra?: boolean;
 };
 
 export type HardRule = {
@@ -91,7 +94,8 @@ const daysFor = (t: KThing, it: Itinerary) => {
 };
 const closedOn = (t: KThing, it: Itinerary, d: ItineraryDay) => {
   const m = dayMonth(it.start, it.month, d.n);
-  return m != null && shutIn(t, m);
+  // with no month, a festival (3 months or fewer a year) counts as closed: the trip may be in any month
+  return m != null ? shutIn(t, m) : fewMonths(t);
 };
 const shutOnTrip = (t: KThing, it: Itinerary) => {
   const ds = daysFor(t, it);
@@ -295,7 +299,7 @@ function tileNoneNear(it: Itinerary, k: Knowledge, g: Guest, tile: string): bool
       !(t.tags.ayur === "primary" && !(g.tiles ?? []).includes("ayur")) &&
       days.some((d) => {
         const m = dayMonth(it.start, it.month, d.n);
-        return nearStay(t, d.stop) && !(m != null && shutIn(t, m));
+        return nearStay(t, d.stop) && !(m != null ? shutIn(t, m) : fewMonths(t));
       }),
   );
 }
@@ -309,8 +313,13 @@ function tileMissTrue(r: MissReason, it: Itinerary, k: Knowledge, g: Guest, tile
   if (!tileHasStop(it, k, tile) || tileMainPlanned(it, k, tile)) return false;
   // audit B: "noFit" only when no thing whose main tag is the tile fits a day of the trip at the guest's pace (no try
   // beyond it, Dulan 2026-12-27, "Keep Relaxed limits")
+  // a Hard thing that is only an extra for this guest (not asked for) does not count: the scheduler never plans it
+  const asExtra = (t: KThing) =>
+    !!g.hardAsExtra && t.effort === "Hard" && !g.mustDo.includes(t.id) && !(g.chips ?? []).includes(`chip-${t.chip}`);
   if (r === "noFit")
-    return !Object.values(k.things).some((t) => t.tags[tile] === "primary" && fitsSomeDay(it, t.id, k, g, false));
+    return !Object.values(k.things).some(
+      (t) => t.tags[tile] === "primary" && !asExtra(t) && fitsSomeDay(it, t.id, k, g, false),
+    );
   return r === "noneNear" && tileNoneNear(it, k, g, tile);
 }
 
@@ -354,6 +363,8 @@ export function timelineOk(d: ItineraryDay, k: Knowledge, atStop?: ReadonlySet<s
   const side = SOFT.sideTripMax.value;
   const items = d.items.filter((i) => i.kind !== "free");
   if (!items.length) return true;
+  // one dawn a day, on the road or at the stop (WP3 finish check, F-02; the checker's own copy)
+  if (items.filter((i) => i.slot === "sunrise").length > 1) return false;
   const move = !!d.from && d.from !== d.stop;
   const near = (t: KThing) =>
     t.stop === d.stop ||
@@ -461,7 +472,7 @@ function dayTakes(
   const last = it.days[it.days.length - 1];
   if (d === last || d.items.some((i) => i.kind === "free")) return false;
   const m = dayMonth(it.start, it.month, d.n);
-  if (m != null && shutIn(t, m)) return false;
+  if (m != null ? shutIn(t, m) : fewMonths(t)) return false;
   const move = !!d.from && d.from !== d.stop;
   const at = (s: string) => t.stop === s || (far ? t.driveStop === s || s in t.drives : nearStay(t, s));
   if (
@@ -476,7 +487,8 @@ function dayTakes(
   // Relaxed keeps its free hour on a full day at a stop: a day without a move that is not the stay's first day (day 1
   // at an airport stay is its first day; audit B review, minor 1), as the scheduler keeps it
   const full = !move && d.n > 1;
-  if (c.total > caps.day - (full ? caps.free : 0) || c.drive > caps.drive) return false;
+  // one thing alone keeps no free hour (WP3; Dulan 2026-12-31, "Yes, let the safari go over")
+  if (c.total > caps.day - (full && items.length > 0 ? caps.free : 0) || c.drive > caps.drive) return false;
   // on a moving day the thing is done at the night's stop when it is listed there (as the scheduler counts it), else on
   // the road (a named must-do listed at any distance, anything else within sideTripMax); the day's own must-dos the
   // same way
@@ -794,8 +806,8 @@ export const HARD: HardRule[] = [
     kind: "hard",
     ref: "H04",
     decided:
-      "decisions.md 2026-12-19 (WP0 approved; WP1-04, audit A02, R03.06, Q08.2); slots and the 8 am start: decisions.md 2026-12-06 (day-order.ts); fixed times on the road: audit E, 2026-12-28",
-    says: "Each day's things fit its time line: a fixed time is kept (its slot or its other slot) and has that slot alone, a slot never holds more than its minutes, nothing at the night's stop starts before the guest arrives (8 am + the road), and a fixed-time thing on the road starts before then and has its slot alone among the fixed times on the road (audit E, 2026-12-28) (a thing twice on one day: oneEachDay).",
+      "decisions.md 2026-12-19 (WP0 approved; WP1-04, audit A02, R03.06, Q08.2); slots and the 8 am start: decisions.md 2026-12-06 (day-order.ts); fixed times on the road: audit E, 2026-12-28; one dawn a day: WP3 finish check 2027-01-01 (panel fault F-02)",
+    says: "Each day's things fit its time line: a fixed time is kept (its slot or its other slot) and has that slot alone, a slot never holds more than its minutes, nothing at the night's stop starts before the guest arrives (8 am + the road), and a fixed-time thing on the road starts before then and has its slot alone among the fixed times on the road (audit E, 2026-12-28), and a day has at most one sunrise thing (WP3 finish check, F-02) (a thing twice on one day: oneEachDay).",
     check: (it, k) => it.days.filter((d) => !timelineOk(d, k)).map((d) => `day ${d.n}`),
   },
   {
@@ -819,14 +831,17 @@ export const HARD: HardRule[] = [
     kind: "hard",
     ref: "H07",
     decided: "S06-07",
-    says: "No thing is planned in a month it is closed, and no stop in a month it is closed.",
+    says: "No thing is planned in a month it is closed, and no stop in a month it is closed. With no month, no thing that runs in 3 months or fewer a year (a festival; WP3 finish check, 2027-01-01).",
     check: (it, k) => {
       // WP1-02 (A01): each day is judged by its own month (from the start date); with no start date every day is
       // it.month
       const bad = new Set<string>();
       for (const d of it.days) {
         const m = dayMonth(it.start, it.month, d.n);
-        if (m == null) continue;
+        if (m == null) {
+          for (const x of d.items) if (k.things[x.thing] && fewMonths(k.things[x.thing])) bad.add(x.thing);
+          continue;
+        }
         for (const x of d.items) {
           const t = k.things[x.thing];
           // Kotiya 2 month rows win (rafting is open all year, Dulan 2026-12-17); Kotiya 1 months are the fallback
@@ -870,7 +885,10 @@ export const HARD: HardRule[] = [
             .filter((x) => x.id !== "free")
             .map((x) => x.id),
         ),
-      ].filter((id) => k.things[id] && !childFine(k.things[id], g.ages)),
+      ]
+        // only with a guest under YOUNG_CHILD; a minimum age over it is ageLimit's alone (WP3 fix 8)
+        .filter(() => g.ages.some((a) => !(a >= YOUNG_CHILD)))
+        .filter((id) => k.things[id] && !childFine(k.things[id], g.ages)),
   },
   {
     id: "beachStay",

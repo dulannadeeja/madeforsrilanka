@@ -1008,7 +1008,7 @@
       "easierDefault": "a gentle morning nearby, chosen with your driver-guide",
       "easy": "Easy",
       "extLabel": "Day {range} · Added after your trip",
-      "extTitle": "{kind, select, wild {Wildlife} hill {Hill country} well {Wellness} other {Coastal Living}} in {place}: {n, plural, one {# night} other {# nights}}",
+      "extTitle": "{kind, select, wild {Wildlife} hill {Hill country} well {Wellness} home {A last night by the airport} other {Coastal Living}} in {place}: {n, plural, one {# night} other {# nights}}",
       "extFrom": "Drive from {from}",
       "extWith": "Drive from {from} · {thing} included",
       "beachLabel": "Day {range} · Beach at the end",
@@ -2212,7 +2212,8 @@
     "ok": "OK in {month}",
     "bad": "Not ideal in {month}",
     "okNote": "Some rain is possible",
-    "badNote": "Not the best month"
+    "badNote": "Not the best month",
+    "allYear": "All year"
   },
   "Drive": {
     "time": "{h, plural, =0 {{m} min} other {{h} h{m, plural, =0 {} other { {m}}}}}"
@@ -2223,7 +2224,7 @@
     "eastCoast": "The east coast",
     "southCoast": "The south coast",
     "seaNights": "{n, plural, one {# extra night} other {# extra nights}} by the sea",
-    "extNights": "{kind, select, wild {Wildlife} hill {Hill country} well {Wellness} other {Coastal Living}}: {n, plural, one {# night} other {# nights}}",
+    "extNights": "{kind, select, wild {Wildlife} hill {Hill country} well {Wellness} home {A last night by the airport} other {Coastal Living}}: {n, plural, one {# night} other {# nights}}",
     "airport": "The airport",
     "flyOn": "Short drive to the airport for your onward flight",
     "flyHome": "Drive to the airport for your flight",

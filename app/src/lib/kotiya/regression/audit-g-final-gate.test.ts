@@ -14,6 +14,10 @@ import * as plan from "../plan";
 import type { PlanResult } from "../plan";
 import type { Itinerary } from "../types";
 import type { SearchEvidence, SearchRun } from "../validate/result";
+import { oldAirportDrive } from "../testing/airport-drive";
+
+// built with the 3 h airport days (testing/airport-drive.ts; WP3 fix 6)
+oldAirportDrive();
 
 /** No search evidence: nothing was cut, nothing proved (audit C). */
 const NONE: SearchEvidence = { cut: false, alone: [], fits: [], firstFits: false, firstChecked: true, nights: null };
@@ -53,9 +57,10 @@ const stays = (o: Opt) => o.itinerary.stays.map((s) => `${s.stop}${s.nights}`).j
 // (firstTile otherOption); an asked stop that needs a longer trip
 const CASES: Answers[] = [
   couple({}),
-  couple({ include: ["sigiriya", "arugam"] }),
+  // re-aimed for N10 (2027-01-01): Sigiriya + Arugam Bay at 7 nights and Arugam Bay at 5 now fit
+  couple({ nights: 4, include: ["sigiriya", "arugam"] }),
   couple({ nights: 3, month: 1, mustDo: ["wilpattu-leopard-safari"] }),
-  couple({ nights: 5, include: ["arugam"] }),
+  couple({ nights: 4, include: ["arugam"] }),
 ];
 
 describe("audit G: every shipped option is checked as it ships", () => {
@@ -69,7 +74,8 @@ describe("audit G: every shipped option is checked as it ships", () => {
   });
 
   it("the scenario of the audit: Best match ships needsNights for Arugam Bay, and that record was checked", () => {
-    const a = couple({ include: ["sigiriya", "arugam"] });
+    // re-aimed for N10 (2027-01-01): 7 nights with both now fits
+    const a = couple({ nights: 4, include: ["sigiriya", "arugam"] });
     passed.clear();
     const r = plan.planTrips(a, k);
     const best = r.options[0];
@@ -93,15 +99,16 @@ describe("audit G: the result checker refuses forged records (corruption cases)"
 
   it("a forged needsNights with no longer option is refused (needsNightsLonger)", async () => {
     const { validateResult } = await load();
-    const a = couple({ include: ["sigiriya", "arugam"] });
+    // re-aimed for N10 (2027-01-01): 7 nights with both now fits
+    const a = couple({ nights: 4, include: ["sigiriya", "arugam"] });
     const r = plan.planTrips(a, k);
     expect(r.options.some((o) => o.longer)).toBe(true);
     // the longer option taken away: Best match still says the longer trip has Arugam Bay
     const os = r.options.filter((o) => !o.longer);
-    expect(validateResult(os, k, guestAt(a, 7), NONE, DONE).map((v) => `${v.option} ${v.rule} ${v.at}`)).toContain("0 needsNightsLonger arugam");
+    expect(validateResult(os, k, guestAt(a, 4), NONE, DONE).map((v) => `${v.option} ${v.rule} ${v.at}`)).toContain("0 needsNightsLonger arugam");
     // the longer option kept, but no longer marked as longer
     const os2 = r.options.map((o) => ({ ...o, longer: undefined }));
-    expect(validateResult(os2, k, guestAt(a, 7), NONE, DONE).map((v) => v.rule)).toContain("needsNightsLonger");
+    expect(validateResult(os2, k, guestAt(a, 4), NONE, DONE).map((v) => v.rule)).toContain("needsNightsLonger");
   });
 
   it("a forged otherOption for an asked stop no other option stays at is refused (includeOtherOption)", async () => {
@@ -127,7 +134,8 @@ describe("audit G: the result checker refuses forged records (corruption cases)"
   });
 
   it("a record added after validation: the final gate drops that option; on Best match nothing ships", () => {
-    const a = couple({ include: ["sigiriya", "arugam"] });
+    // re-aimed for N10 (2027-01-01): 7 nights with both now fits
+    const a = couple({ nights: 4, include: ["sigiriya", "arugam"] });
     const r = plan.planTrips(a, k);
     expect(r.options.length).toBeGreaterThan(1);
     expect(gate(a, r.options, r.evidence, r).kept).toHaveLength(r.options.length);
@@ -176,7 +184,8 @@ describe("audit G: the result checker refuses forged records (corruption cases)"
   it("reviewer M1 and M4: when the longer trip fails the gate inside planTrips, Best match still ships, its lines and the roles agree", async () => {
     const mod = await load();
     const real = mod.validateResult;
-    const a = couple({ include: ["sigiriya", "arugam"] });
+    // re-aimed for N10 (2027-01-01): 7 nights with both now fits
+    const a = couple({ nights: 4, include: ["sigiriya", "arugam"] });
     const r0 = plan.planTrips(a, k);
     const longerId = r0.options.find((o) => o.longer)!.itinerary.id;
     // the longer trip is said to fail the gate once; everything else is checked for real
@@ -198,7 +207,7 @@ describe("audit G: the result checker refuses forged records (corruption cases)"
       expect(r.options.some((o) => o.longer)).toBe(false);
       expect(r.conflicts.map((c) => c.key)).not.toContain("includeNeedsNights");
       expect(r.status).not.toBe("exact");
-      expect(real(r.options, k, guestAt(a, 7), r.evidence, r)).toEqual([]);
+      expect(real(r.options, k, guestAt(a, 4), r.evidence, r)).toEqual([]);
     } finally { spy.mockRestore(); }
   });
   it("audit B review minor 3: when the option with the first tile's stop is dropped, Best match does not say 'no trip … fits'", async () => {

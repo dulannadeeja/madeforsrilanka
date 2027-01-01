@@ -54,6 +54,8 @@ describe("wildlife trips stay in the south (answer 7)", () => {
     const file = readFileSync("src/db/migrations/0046_south_wildlife_trips.sql", "utf8");
     for (let i = 0; i < 2; i++) for (const s of file.split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s);
     for (const s of readFileSync("src/db/migrations/0051_open_answers.sql", "utf8").split("--> statement-breakpoint")) if (s.trim()) await pg.exec(s); // 0051: extras near the stop and along the way, and Dulan's other open answers (2026-12-13)
+    // 0075 runs later on the live database: each route's main stop, thing or event (Dulan, 2026-12-31, WP3 Q3)
+    for (const s of readFileSync("src/db/migrations/0075_season_main.sql", "utf8").split("--> statement-breakpoint")) if (s.includes('UPDATE "trip_routes"')) await pg.exec(s);
     expect(await snap()).toBe(want);
   }, 120_000);
 });

@@ -22,11 +22,15 @@ import { guestOf, toProfile, type Answers } from "@/lib/kotiya/profile/profile";
 import { SOFT } from "@/lib/kotiya/rules/soft";
 import { expectFast, expectWorkBand } from "@/lib/kotiya/testing/speed";
 import { validateResult, type SearchEvidence, type SearchRun } from "@/lib/kotiya/validate/result";
+import { oldAirportDrive } from "../testing/airport-drive";
+
+// built with the 3 h airport days (testing/airport-drive.ts; WP3 fix 6)
+oldAirportDrive();
 
 let k: Knowledge;
 beforeAll(async () => { k = await loadKnowledge(await getDb()); }, 120_000);
-const BUDGET = SOFT.workBudget.value, BEAM = SOFT.beamWidth.value, LIMIT = SOFT.candidateLimit.value;
-afterEach(() => { SOFT.workBudget.value = BUDGET; SOFT.beamWidth.value = BEAM; SOFT.candidateLimit.value = LIMIT; });
+const BUDGET = SOFT.workBudget.value, BEAM = SOFT.beamWidth.value, LIMIT = SOFT.candidateLimit.value, FACTOR = SOFT.askedStopFactor.value;
+afterEach(() => { SOFT.workBudget.value = BUDGET; SOFT.beamWidth.value = BEAM; SOFT.candidateLimit.value = LIMIT; SOFT.askedStopFactor.value = FACTOR; });
 
 /** The family case's work, pinned (Phase A, 2026-12-29: 4,002 units, a cut search that searches longer to the cap). */
 const WORK_BAND = [3400, 4050] as const;
@@ -58,8 +62,9 @@ describe("audit C: a cut search is never shown as \"no trip fits\"", () => {
   }, 120_000);
 
   it("a lowered budget: Sigiriya (it fits) is 'not checked' or kept, never 'no trip fits'; 'not checked' only when the search was cut", () => {
-    const a = couple({ include: ["sigiriya", "arugam", "kandy"] });
-    expect(stays(planTrips(a, k), "sigiriya")).toBe(true);
+    // re-aimed for N10 (2027-01-01): 7 nights with these stops now fits, and no budget gives "not checked"
+    const a = couple({ nights: 5, include: ["sigiriya", "arugam", "kandy", "yala", "ella"] });
+    expect(stays(planTrips(a, k), "sigiriya", 5)).toBe(true);
     let notChecked = 0;
     for (const budget of [20, 40, 60, 80, 100, 120, 160, 240, 320, 480]) {
       SOFT.workBudget.value = budget;
@@ -92,6 +97,9 @@ describe("audit C: a cut search is never shown as \"no trip fits\"", () => {
   it("review I1: a search trimmed by the beam or the candidate limit proves nothing (asked stop alone, first tile)", () => {
     // Trincomalee and Arugam Bay at 3 nights in January: with the full beam no part of the search is trimmed and each, tried alone,
     // gives no trip (noTripFits, proven); with a beam of 3 partial routes the alone searches are trimmed, so they are notChecked
+    // re-aimed for N10 (2027-01-01): Arugam Bay at 3 nights now has a longer option (needsNights); with no longer option
+    // (factor 1) the asked nights alone decide, as before
+    SOFT.askedStopFactor.value = 1;
     const a = couple({ nights: 3, include: ["trinco", "arugam", "yala"] });
     const full = planTrips(a, k);
     expect(full.truncation).toEqual([]);
@@ -103,6 +111,7 @@ describe("audit C: a cut search is never shown as \"no trip fits\"", () => {
     expect(records(r)).toEqual(expect.arrayContaining(["trinco notChecked", "arugam notChecked"]));
     expect(r.conflicts.map((c) => c.key)).toContain("includeNotChecked");
     honest(a, r);
+    SOFT.askedStopFactor.value = FACTOR;
     // the first tile: History (or Beaches) at 3 nights with a must-do far from it; trimmed, "no trip that stays near it fits" is not proven
     for (const b of [couple({ nights: 3, month: 1, mustDo: ["yala"] }), couple({ nights: 3, month: 1, tiles: ["beach"], mustDo: ["adams-peak"] })]) {
       SOFT.beamWidth.value = BEAM;
@@ -116,6 +125,7 @@ describe("audit C: a cut search is never shown as \"no trip fits\"", () => {
       expect(g.conflicts.map((c) => c.key), JSON.stringify(b)).toContain("firstTileNotChecked");
       honest(b, g);
     }
+    SOFT.askedStopFactor.value = 1;
     // the candidate limit: every "no trip fits" left is one no one can stay at, or a stop tried alone in an untrimmed search
     SOFT.beamWidth.value = BEAM;
     SOFT.candidateLimit.value = 2;
@@ -129,7 +139,9 @@ describe("audit C: a cut search is never shown as \"no trip fits\"", () => {
 describe("review I2: the checker cross-checks the search's evidence against the result (corruption cases)", () => {
   const a = couple({ nights: 3, include: ["trinco", "arugam", "yala"] });
   const rules = (r: PlanResult, ev: SearchEvidence, run: SearchRun = r) => validateResult(r.options, k, guestAt(a, r.options[0].itinerary.totalNights), ev, run).map((v) => `${v.option} ${v.rule}`);
+  // re-aimed for N10 (2027-01-01): Arugam Bay now has a longer option at 2 x 3 nights; factor 1 keeps "noTripFits" (afterEach restores it)
   it("each forged evidence or search record is refused with its rule; the real one passes; the final gate ships nothing", () => {
+    SOFT.askedStopFactor.value = 1;
     const r = planTrips(a, k);
     expect(r.options.length).toBeGreaterThan(1);
     expect(rules(r, r.evidence)).toEqual([]);
