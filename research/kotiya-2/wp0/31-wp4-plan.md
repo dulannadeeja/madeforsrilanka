@@ -44,9 +44,9 @@ Each step: measure first, test first, the full check and build before each commi
 
 | # | Question | Step |
 | --- | --- | --- |
-| W1 | When is the rest of the money due (the balance), and how? | WP4-1 |
-| W2 | What happens to the deposit when our crew cannot confirm the price or hotels (full refund, or a new price the guest accepts)? | WP4-1 |
-| W3 | What does the "pending confirmation" line say, and how long does the crew take to confirm? | WP4-1 |
+| W1 | ~~Balance~~ **30 days before arrival**; under 30 days, pay in full (Dulan 2027-01-02) | WP4-1 |
+| W2 | ~~Not confirmed~~ **new price; the guest accepts or gets the whole deposit back** (Dulan 2027-01-02) | WP4-1 |
+| W3 | ~~Confirm time~~ **within 2 days** (Dulan 2027-01-02) | WP4-1 |
 | W4 | Which room kinds do we sell (double, twin, triple, family room), and at what price compared with a double? | WP4-4 |
 | W5 | Meal plans (breakfast only, half board) and villas: in v1 or later? | WP4-4 / WP4-5 |
 | W6 | The owner's real costs, margins and hotels, to replace the samples | WP4-6 |
